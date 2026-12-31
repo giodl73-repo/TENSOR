@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>649 · Can a trace table agree everywhere and still miss a sheaf? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-65">Volume VII</a>
+<a href="curriculum.html#unit-65">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 649 · Turn a cover into a trace function</p>
+<h1>Can a trace table agree everywhere and still miss a sheaf?</h1>
+<p>Two trace tables agree at every element of the base field. A reviewer certifies that both lines are constant. Decide whether it is enough to return to those same points over and over, or whether we need genuinely new inputs.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-sheaves.html#extension-point-test">Testing a trace function beyond the prime field</a></p>
+<p>Over three use the <a href="concepts/book-trace-sheaves.html#artin-schreier-line">additive character line</a> with weights ζʲ and compare its pullbacks by g(x)=x³−x and by h(x)=xg(x) with the constant line. At every base-field element both polynomials vanish. For an extension of degree r evaluate by the <a href="concepts/book-trace-sheaves.html#additive-field-trace">field trace</a> in the exponent.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The last row describes either pullback and the constant line at the three rational inputs. Revisiting any of these points only raises a 1 to another power." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three indistinguishable columns</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="232.5" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">g</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="232.5" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">h</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="232.5" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">scalar</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="232.5" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last row describes either pullback and the constant line at the three rational inputs. Revisiting any of these points only raises a 1 to another power.</figcaption>
+</figure>
+<h2>Which table will fail first?</h2>
+<p class="math" data-tex-display="\operatorname{Tr}(x^3-x)=0" style="--fit:14.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Tr}(x^3-x)=0</annotation></semantics></math></span></p>
+<p>Prove this equality over every finite extension in characteristic three. Show that z³−z=g(x) even has a global polynomial solution. In the field of size nine with i²=−1, compute Tr(h(i)) and compare the two pulled-back traces.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The trace of x³ is the cyclic rearrangement of the trace of x. Alternatively the expression telescopes to x raised to the field size minus x. The cover for g splits, since z=x is a global solution and translating by the three constants gives all the labels. Thus the weighted line really is constant.</p>
+<p>At i we have i³=−i and g(i)=−2i=i. Multiplying by i gives h(i)=−1=2. Its trace is 2+2=1 in the field of three, so the line for h gives ζ. The constant line gives 1. This discrepancy rules out an isomorphism, although no power at the original three inputs could have done so.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first two inputs form one degree-two orbit. Both values differ from the constant line in the same way. The third is an old input and remains uninformative." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A new orbit of inputs</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">g(x)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">h(x)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">line for h</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">ζ</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−i</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">ζ</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The first two inputs form one degree-two orbit. Both values differ from the constant line in the same way. The third is an old input and remains uninformative.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare three trace functions over nine</h3>
+<p>Use x=a+bi with i²=−1 and g=x³−x. Predict which new inputs will distinguish the constant line from the additive line for xg. Compare with the line for g itself.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Real coordinate a<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option>
+</select></label>
+<label>Coefficient of i<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Polynomial<select>
+<option value="1">x times g</option><option value="0">g</option><option value="2">g squared</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Polynomial value 2 + 0i. Field trace 1. Scalar ζ.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Polynomial value 2 + 0i. Field trace 1. Scalar ζ." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">At x = 0 + 1i</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Constant</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Coefficient of i</text>
+<circle cx="165" cy="142" r="4" fill="#a44320"/>
+<text x="172" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Exponent</text>
+<line x1="165" y1="205.33333333333334" x2="243.5" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The top two bars give the coordinates of the polynomial value in the field of nine. The last gives the exponent of ζ, the field trace reduced modulo three.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An extension can change the action at an old point or introduce new points. The workshop will require both kinds of reasoning in a sum that also depends on its boundary.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace h by h₁(x)=(x³−x)². Check all three base inputs, then i and 1+i. Decide whether h₁ can equal b(x)³−b(x) for a polynomial b over the field of three elements.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The value of g is unchanged when x increases by one. A polynomial of the proposed form would have field trace zero after evaluating at any point of any finite extension.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>All three original values vanish. At i and 1+i the value of g is i, so h₁=2 and the field trace is 1. Either input disproves the claimed polynomial identity by the telescoping argument. The two sheaf traces there are ζ for h₁ and 1 for the constant line.</p>
+<p class="answer-note">A mismatch is decisive. A converse asserting isomorphism from trace agreements needs the appropriate data at all closed points and additional hypotheses such as semisimplicity.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0A3J">The Stacks Project · The Artin–Schreier sequence, §59.63</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+<a href="one-return-many-translations.html">Review · 647 · Why does the additive trace use a field trace?</a>
+<a href="two-characters-one-input.html">Previous · 648 · How can two field operations enter a single trace?</a>
+<a href="workshop-a-sum-of-stalk-traces.html">Next · 650 · Workshop · Which sheaf gives the Gauss sum?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b, m) {
+  const mul=([r,s],[u,v])=>[((r*u-s*v)%3+3)%3,(r*v+s*u)%3];
+  const x=[a,b],cube=mul(mul(x,x),x),g=[(cube[0]-a+3)%3,(cube[1]-b+3)%3];
+  const [c,d]=m===0?g:m===1?mul(x,g):mul(g,g);
+  const t=2*c%3;
+  return {message:"Polynomial value "+c+" + "+d+"i. Field trace "+t+". Scalar "+["1","ζ","ζ²"][t]+".",
+   svg:experiment.bars("At x = "+a+" + "+b+"i",[["Constant",c],["Coefficient of i",d],["Exponent",t]])};
+});
+</script>
+</body>
+</html>

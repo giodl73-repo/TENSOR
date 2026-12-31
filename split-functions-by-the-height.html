@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>611 · How does a function remember the two sheets? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-62">Volume VII</a>
+<a href="curriculum.html#unit-62">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 611 · Find the obstruction in a Laurent expansion</p>
+<h1>How does a function remember the two sheets?</h1>
+<p>Matching points on the charts gave us a curve. Now match functions. One part of a function is insensitive to swapping the two sheets. Track the other part carefully and the exponent chosen at infinity returns as a line bundle.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-coherent-classes.html#cover-pushforward">Pushing the functions down a double cover</a></p>
+<p>Let O denote the sheaf of regular functions and π our cubic projection. On the x chart its <a href="concepts/book-two-charts.html#projection-algebra">two basis elements</a> are 1,y. The involution σ replaces y by −y. On the t chart choose 1,v. Work over a field k of odd characteristic. Write O(d) for the <a href="concepts/book-gluing-proofs.html#twisting-line-bundle">line bundle</a> whose second basis vector equals xᵈ times its first.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first two rows express the basis from the t chart in terms of the x chart. The third follows the product of the two sign factors." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two changes of frame</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">fixed</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x⁻²y</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">sign</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v²</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x⁻⁴(x³−x)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">fixed</text>
+</svg>
+<figcaption>The first two rows express the basis from the t chart in terms of the x chart. The third follows the product of the two sign factors.</figcaption>
+</figure>
+<h2>Can we separate the pieces without solving for a height?</h2>
+<p class="math" data-tex-display="h_{\pm}=\frac{h\pm\sigma h}{2}" style="--fit:17.38cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mo lspace="0em" rspace="0em">±</mo></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mo>±</mo><mi>σ</mi><mi>h</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">h_{\pm}=\frac{h\pm\sigma h}{2}</annotation></semantics></math></span></p>
+<p>For h=3+x+(2−x)y compute both projections. Show they still make sense as functions on a chart containing a branch point. Then determine the transition for each part and test whether the two parts multiply like two separate rings.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Adding the two expressions for h and σh gives twice 3+x. Subtracting gives twice (2−x)y. This works in the coordinate ring, including where two heights meet. For general h=A+By the projections give A and By. Each is fixed or negated as required.</p>
+<p>On the overlap the fixed basis is unchanged and v=x⁻²y. Thus the direct image of O is O ⊕ O(−2) as a module over the base. Multiplication carries information beyond this splitting. For example the product of y with y is x³−x in the fixed part. The sign part alone is not a subring.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A pair of sign changes cancels. To recover the equation one still needs the actual function occupying the last cell." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which part receives the product?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">factor</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">y</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">fixed</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">sign</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">y</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">sign</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">fixed</text>
+</svg>
+<figcaption>A pair of sign changes cancels. To recover the equation one still needs the actual function occupying the last cell.</figcaption>
+</figure>
+</details>
+<p class="reason">The transition separates the problem of matching functions into two exponent comparisons. We will first find the functions that need no repair at all.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over seven take y²=x⁵−x+1 and h=2x+y+y². Find its two projections. Identify the bundle for the second piece on the line. State what fails in this calculation in characteristic two.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce h in the free basis before averaging. Use the second coordinate y/x³ from the simple-zero test at infinity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Reduction gives x⁵+x+1+y, so the fixed part is x⁵+x+1 and the sign part is y. The transition v=x⁻³y gives O(−3). In characteristic two division by two fails and negating y leaves y unchanged.</p>
+<p class="answer-note">We used the sign decomposition of functions with coefficients in k. A later sign decomposition of locally constant functions on geometric fibers will use a different coefficient field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/01S5">The Stacks Project · Affine morphisms, §29.11</a>
+<a href="https://stacks.math.columbia.edu/tag/01XS">The Stacks Project · Cohomology of projective space, §30.8</a></p>
+<div class="book-links">
+<a href="a-basis-that-changes.html">Review · 346 · What if the two charts use different units?</a>
+<a href="workshop-the-two-infinities.html">Previous · 610 · Workshop · Does completing a curve always add one point?</a>
+<a href="why-the-global-height-vanishes.html">Next · 612 · Why can no height term survive globally?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

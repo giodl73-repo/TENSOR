@@ -1,5 +1,17 @@
 # TENSOR curriculum review
 
+## Volume VII and the geometry path
+
+Use [Defend the family](output/pdf/defend-the-family.pdf) to test transfer from [601–700](geometry-book.html). Give pages 1–4 before disclosing the table in the key. Ask what polynomial a student expects after a deletion. Ask the same question again after moving from the x-line to the t-line. Keep a record of which space they name each time.
+
+- **Mathematical argument.** Try omitting the infinity term, transposing the Hasse–Witt matrix, replacing a full extension sum by old parameters and interpreting a power trace as a symmetric trace. Identify the first exercise that detects each error.
+- **Prerequisites and pacing.** The [short route](geometry-path.html) assumes facility with quadratic characters, exterior powers and return polynomials. Return to the ten-lesson unit when a reader cannot justify a shortcut. In particular, ask for the two restrictions on an overlap before using the word stalk.
+- **Sources.** In [unit 66](geometry-book.html#unit-66) check the limit maps and the product condition on a concrete residue. In [unit 70](geometry-book.html#unit-70) ask which result supplies the monodromy group and which elementary calculation uses that result. Record an imported theorem as an input.
+- **Independent test.** Run `python projects/tensor/check_geometry.py` to enumerate the small fields, compare coefficient residues with counts and recalculate the first two moments across entire parameter fields. This tests the examples. The geometric theorems still need their stated hypotheses.
+- **Reader evidence still needed.** Try the two-chart calculation with a student returning from 600. Ask for a prediction before changing any control. Time the four exam sheets separately and have a second marker compare the awards for the two deletions.
+
+The first editorial pass has 100 scored pages, 230 diagrams including 30 experiments, ten workshop keys and a minimum of 28/32. The mean is 29.94. The source checks compare text and pinned Git objects. Classroom results, independent mathematical review and a local proof build remain open.
+
 ## Volume VI and the local to global path
 
 A working test of [lessons 501–600](local-global-book.html) is whether a reader can say which part of the calculation at 19 in the [new exam](output/pdf/defend-the-center.pdf) requires information outside a good-prime comparison. The [32-step path](local-global-path.html) rehearses that distinction with eight checkpoints. The full book includes the estimates and local calculations behind them.

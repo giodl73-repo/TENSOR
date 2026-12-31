@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>622 · Where can a pth power land? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 622 · Extract a trace modulo the characteristic</p>
+<h1>Where can a pth power land?</h1>
+<p>A fifth power of y/x looks far outside the range of the one surviving term. Reduce y⁵ using the equation and a single coefficient comes back into view. Compare five and seven on the original curve, where we already know the two traces differ.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#hasse-coefficient">The Hasse coefficient of a cubic</a></p>
+<p>Let f be a squarefree monic cubic over the prime field of odd size p. Write m=(p−1)/2 and e=[y/x]. The <a href="concepts/book-hasse-invariant.html#frobenius-on-classes">power map</a> F acts on the <a href="concepts/book-coherent-classes.html#cubic-cech-generator">one-dimensional quotient</a>. We need a term with y coefficient of exponent −1.</p>
+<figure>
+<svg viewBox="0 0 400 186" role="img" aria-label="The power row refers to the exponent after division by x⁵. Use f²=x⁶−2x⁴+x². Entries outside the gap disappear from the quotient." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A fifth power on the cubic</text>
+<text x="80" y="72" font-size="16" fill="#133830" text-anchor="end" font-weight="650">power</text>
+<rect x="92" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="119.7" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−3</text>
+<rect x="149.4" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="177.1" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−2</text>
+<rect x="206.8" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="234.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−1</text>
+<rect x="264.2" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="291.9" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="321.6" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="349.3" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<text x="80" y="116" font-size="16" fill="#133830" text-anchor="end" font-weight="650">from f²</text>
+<rect x="92" y="91" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="174.1" y1="110" x2="180.1" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="206.8" y="91" width="55.4" height="38" rx="3" fill="#f9deca"/>
+<text x="234.5" y="116" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="288.9" y1="110" x2="294.9" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="321.6" y="91" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="349.3" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="80" y="160" font-size="16" fill="#133830" text-anchor="end" font-weight="650">chart</text>
+<rect x="92" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<rect x="149.4" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="177.1" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<rect x="206.8" y="135" width="55.4" height="38" rx="3" fill="#e8e2f5"/>
+<text x="234.5" y="160" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">gap</text>
+<rect x="264.2" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="291.9" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<rect x="321.6" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="349.3" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+</svg>
+<figcaption>The power row refers to the exponent after division by x⁵. Use f²=x⁶−2x⁴+x². Entries outside the gap disappear from the quotient.</figcaption>
+</figure>
+<h2>Which exponent was there before division?</h2>
+<p class="math" data-tex-display="(y/x)^p=x^{-p}y f(x)^m" style="--fit:10.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>y</mi><mi mathvariant="normal">/</mi><mi>x</mi><msup><mo stretchy="false">)</mo><mi>p</mi></msup><mo>=</mo><msup><mi>x</mi><mrow><mo>−</mo><mi>p</mi></mrow></msup><mi>y</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">(y/x)^p=x^{-p}y f(x)^m</annotation></semantics></math></span></p>
+<p>Expand yᵖ by pulling out a single y. Name the exponent of fᵐ that will return to −1. Compute A for x³−x at five and seven. At seven try to decide whether the coefficient can occur before multiplying.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since p=2m+1, yᵖ=y(y²)ᵐ. A term of exponent j in fᵐ contributes xʲ⁻ᵖy, which survives only for j=p−1. At five the indicated coefficient of f² is −2≡3. Thus F(e)=3e.</p>
+<p>At seven m=3 and f³=x³(x²−1)³ has only odd powers. The desired exponent six is even, so F(e)=0. More generally for p≡3 modulo four, m is odd and all exponents m+2j are odd. This gives a zero in characteristic p. Relating it to an integer trace requires another argument.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="In the last row choose three factors x² from six copies of x²−1. The remaining three choices contribute the minus sign, so −20 reduces to 6." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same rule at three primes</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">m</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">needed</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A mod p</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+</svg>
+<figcaption>In the last row choose three factors x² from six copies of x²−1. The remaining three choices contribute the minus sign, so −20 reduces to 6.</figcaption>
+</figure>
+</details>
+<p class="reason">We have obtained a scalar from a cohomology calculation alone. Next we recover the same coefficient by summing over the base field, without using chart corrections.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seventeen compute the coefficient for the original cubic using a binomial choice. Repeat for y²=x³−4x. Decide whether the two scalars distinguish these curves over the given field.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In (x²−c)⁸ the target after removing x⁸ is x⁸ again. Compute 4⁴ modulo seventeen. For a possible coordinate change recall that a fourth power rescales the coefficient of x.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Choose four of eight copies of x² and take −c from the rest. The coefficient is 70c⁴. For c=1 this gives 2 modulo seventeen. Since 4⁴≡1 the other value is also 2. In fact 6²≡2 so 6⁴≡4. Scaling x and y by 6² and 6³ carries the first curve to the second.</p>
+<p class="answer-note">Equal Hasse coefficients by themselves give no coordinate change. Here the explicit fourth root gives stronger evidence than the scalar comparison.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/BristolLecture3.pdf#page=2">Andrew Sutherland · Computing zeta functions and L-functions, lecture 3, Hasse invariant</a>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a></p>
+<div class="book-links">
+<a href="why-the-primes-keep-coming.html">Review · 391 · Could our list of primes ever be complete?</a>
+<a href="a-power-that-respects-repairs.html">Previous · 621 · Which power can we take on a class?</a>
+<a href="the-same-coefficient-by-counting.html">Next · 623 · Why does the point count pick the same power?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

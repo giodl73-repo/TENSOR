@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>673 · Where do the two elliptic classes live on the line? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-68">Volume VII</a>
+<a href="curriculum.html#unit-68">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 673 · Recover the missing two dimensions</p>
+<h1>Where do the two elliptic classes live on the line?</h1>
+<p>The projective line has no H¹ with constant coefficients. Its direct image sheaf from the cubic nevertheless carries two degree-one classes. Locate them, and check that no unaccounted constant or top line remains in the sign contribution.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-sign-cohomology.html#sign-cohomology">Compact cohomology of the cubic sign line</a></p>
+<p>Write X for the complete base line, j for the inclusion of U away from the four branch values, and L for the rank-one sign system on U. With Λ=Qℓ as before, combine the <a href="concepts/book-sign-cohomology.html#finite-higher-image">finite-map comparison</a> and the <a href="concepts/book-sign-cohomology.html#branched-permutation-sheaf">sheaf decomposition</a>. Use the supplied dimensions 1,2,1 for the smooth genus-one curve E and 1,0,1 for X.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These are dimensions of geometric cohomology. Fill the last column and then ask which of the resulting isomorphisms is actually compatible with Frobenius." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Subtract the constant part</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">X</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">?</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">?</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">?</text>
+</svg>
+<figcaption>These are dimensions of geometric cohomology. Fill the last column and then ask which of the resulting isomorphisms is actually compatible with Frobenius.</figcaption>
+</figure>
+<h2>What relation gives the subtraction?</h2>
+<p class="math" data-tex-display="H^i(E)\simeq H^i(X)\oplus H^i_c(U,L)" style="--fit:8.36cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>H</mi><mi>i</mi></msup><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>≃</mo><msup><mi>H</mi><mi>i</mi></msup><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>⊕</mo><msubsup><mi>H</mi><mi>c</mi><mi>i</mi></msubsup><mo stretchy="false">(</mo><mi>U</mi><mo separator="true">,</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H^i(E)\simeq H^i(X)\oplus H^i_c(U,L)</annotation></semantics></math></span></p>
+<p>Explain the subscript c by naming the summand on the complete base. Why can we compare linear actions and not just dimensions? Which group alone can contribute to the alternating trace for L?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The second summand of π∗Λ is j!L. Its cohomology on X is by definition the <a href="concepts/book-compact-support.html#compact-support-by-completion">compactly supported cohomology</a> on U. Finite direct sums pass through cohomology. The maps and the sheet involution are defined over the ground field, so the resulting decomposition respects Frobenius.</p>
+<p>In degree zero the constant part already fills the space, and degree two behaves the same way. Degree one has zero constant part. The sign dimensions are 0,2,0. In particular H¹_c(U,L) is identified with H¹(E) with its action, and the other sign groups vanish. The alternating trace on the sign side is the negative of its degree-one trace.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="A rank-one sheaf has one value coordinate over each geometric input. The number of global cohomology classes in degree one can be different. The first and third bars are identified by the direct-image comparison." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Degree-one dimensions</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">E</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">X</text>
+<circle cx="108" cy="108" r="4" fill="#48695d"/>
+<text x="116" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">sign</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">stalk rank</text>
+<rect x="108" y="181" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>A rank-one sheaf has one value coordinate over each geometric input. The number of global cohomology classes in degree one can be different. The first and third bars are identified by the direct-image comparison.</figcaption>
+</figure>
+</details>
+<p class="reason">The four branch values were never counted explicitly in that subtraction. An independent Euler characteristic calculation will recover the same dimension just from the punctures and their ramification.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For a smooth degree-five model y²=f(x) with f squarefree in odd characteristic, repeat the subtraction. Recall its six geometric branch values. State the sign rank, the compactly supported dimensions and the relation of the two degree-one determinants.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The cover has genus two by the tame branch computation. Keep the base line unchanged. The same comparison uses the unbranched open for this new polynomial.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The sign rank remains one. The complete dimensions are 1,4,1, so the sign dimensions are 0,4,0. The two degree-one actions are isomorphic and have the same polynomial det(1−TF), of degree four since Frobenius is invertible.</p>
+<p class="answer-note">The argument uses a geometrically connected smooth proper cover. Two disjoint copies of the base line would contribute a further constant summand in degrees zero and two before deciding what open to use.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=87">J. S. Milne · Lectures on Étale Cohomology, §14, The cohomology of curves</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=139">J. S. Milne · Lectures on Étale Cohomology, §24, Poincaré duality</a></p>
+<div class="book-links">
+
+<a href="where-the-higher-images-went.html">Previous · 672 · Can pushing down a sheaf lose cohomology?</a>
+<a href="count-the-punctures-not-the-heights.html">Next · 674 · Can four punctures predict the dimension?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>618 · Where does the factor of two go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-62">Volume VII</a>
+<a href="curriculum.html#unit-62">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 618 · Find the obstruction in a Laurent expansion</p>
+<h1>Where does the factor of two go?</h1>
+<p>A direct product gives dx/(2x). A coefficient test from the previous lesson suggests the answer should be one. Decide where a factor of two enters and verify that the resulting measurement ignores every legal repair.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-coherent-classes.html#trace-residue-test">A trace and residue test for an overlap class</a></p>
+<p>On the cubic let ω=dx/(2y), the <a href="concepts/book-two-charts.html#regular-cubic-form">regular differential</a>. For an overlap function h=A+By, form hω. The trace down to the x line adds this differential to the expression obtained by replacing y by −y while fixing x and dx. On the line the residue at zero of a Laurent polynomial times dx means its x⁻¹ coefficient.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The height changes sign and so does the differential. Predict which two entries cancel and which double. The third row uses h=y/x." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two contributions before addition</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Aω</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−Aω</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Byω</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Byω</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">dx / (2x)</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dx / (2x)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+</svg>
+<figcaption>The height changes sign and so does the differential. Predict which two entries cancel and which double. The third row uses h=y/x.</figcaption>
+</figure>
+<h2>What survives the trace?</h2>
+<p class="math" data-tex-display="h\omega+\sigma(h\omega)=B(x)\,dx" style="--fit:9.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mi>ω</mi><mo>+</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>h</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">h\omega+\sigma(h\omega)=B(x)\,dx</annotation></semantics></math></span></p>
+<p>Show that this works in the function field even when x=0 is a branch value. Take h=x⁻¹+4y/x+2y/x² in characteristic seven. Compute its residue after trace. Would a change by a function from either chart alter the answer?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The terms A dx/(2y) cancel. The two terms B dx/2 add to B dx. The trace is a rational differential downstairs and we expand it there, so no substitution of a zero height is involved. For the sample we obtain (4x⁻¹+2x⁻²)dx, with residue 4.</p>
+<p>In a <a href="concepts/book-coherent-classes.html#cubic-cech-generator">chart correction</a> the B powers are at least zero or at most −2. None changes this residue. For the generator y/x it is one. One can also check locally at P=(0,0). Since x=y² times a unit u, dx/(2x)=dy/y+du/(2u), and the last term is regular. The local residue is one as well.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A double pole can have zero residue. Here no simple term is hidden in the last expression, so it contributes nothing after the trace." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Contributions to the measurement</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">h</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">trace of hω</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">residue</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x⁻¹</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4y/x</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4 dx/x</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2y/x²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2 dx/x²</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>A double pole can have zero residue. Here no simple term is hidden in the last expression, so it contributes nothing after the trace.</figcaption>
+</figure>
+</details>
+<p class="reason">This linear functional detects the unique class on the cubic. For the quintic one functional can vanish on a nonzero class. We need the second regular differential.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five consider h=y/x+2y/x² on the cubic. Use instead the regular differential η=3ω. Compute the measurement and repeat after adding x²−4v to h. Which part of the result depends on the chosen differential?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Perform the trace before extracting a coefficient. On the overlap the added sign term is −4y/x². Scaling a differential scales the trace as well.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The trace of hη is 3(x⁻¹+2x⁻²)dx, so the measurement is 3 modulo five. The change adds −12x⁻²dx to that trace and leaves the measurement 3. Replacing ω by 3ω scales the coordinate, while the test for zero is unchanged.</p>
+<p class="answer-note">The residue is attached to a differential and a specified point. Taking the coefficient of x⁻¹ of an arbitrary function without the differential would depend on the coordinate.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.dam.brown.edu/people/mumford/alg_geom/papers/AGII.pdf#page=289">David Mumford · Algebraic Geometry II, residue pairing and the appendix by John Tate</a>
+<a href="https://stacks.math.columbia.edu/tag/0B5B">The Stacks Project · Riemann–Roch, §53.5</a></p>
+<div class="book-links">
+<a href="a-form-without-a-pole.html">Review · 609 · How can a fraction stay regular where its denominator vanishes?</a>
+<a href="the-second-missing-power.html">Previous · 617 · Why does a quintic leave two gaps?</a>
+<a href="pair-the-two-gaps.html">Next · 619 · Which differential hears the second gap?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

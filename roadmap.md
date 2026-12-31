@@ -128,9 +128,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the six volumes
+## How to teach the seven volumes
 
-The [complete curriculum](curriculum.html) contains 60 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 70 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -199,6 +199,25 @@ In [Volume VI](local-global-book.html) return to the factors omitted in the fami
 | [591–600 · Central value](the-central-exponential-sum.html) | What would prove an exact zero? | Use a certified interval and Tunnell’s finite count on different cases. Identify what the cofinite comparison leaves open. |
 
 For the [cumulative exam](output/pdf/defend-the-center.pdf), record a prediction before computing a single Euler polynomial. Require a calculation that could have overturned it. Leave the question of why point counts are alternating traces for the next volume.
+
+## From the missing chart to a family of curves
+
+In [Volume VII](geometry-book.html), start with the completion of y² = x³ − x. Require a reader to write the actual map between the two charts before computing a cohomology class. Introduce the characteristic-p calculation and the ℓ-adic calculation separately. The first recovers a residue. The second uses comparison and trace theorems to account for an integer count.
+
+| Unit | Question for the group | What the reader carries forward |
+| --- | --- | --- |
+| [601–610 · Two charts](where-x-stops-working.html) | How can infinity contribute zero, one or two? | A gluing map, the ramification index and the geometric labels with their return action. |
+| [611–620 · Overlap](split-functions-by-the-height.html) | Which Laurent terms survive chart corrections? | An explicit quotient basis with two independent measurements in genus two. |
+| [621–630 · Hasse–Witt](a-power-that-respects-repairs.html) | Which coefficient recovers a trace? | A semilinear map, a bound on integer lifts and a vector test for transposition. |
+| [631–640 · Étale site](lifting-one-root-at-a-time.html) | How can an empty column give a cover? | A local choice, the agreement condition and a geometric stalk with transport. |
+| [641–650 · Trace functions](make-a-line-out-of-a-cover.html) | Which sheaf has a Gauss sum as its total? | A product of two characters, with a rule for the omitted point and for extension fields. |
+| [651–660 · Coefficients](which-prime-counts-the-roots.html) | What does a compatible matrix certify? | The exact reduction square and product condition in gln, plus the separate geometric comparison to request. |
+| [661–670 · Compact supports](one-point-changes-the-bottom-degree.html) | What is lost by deleting a point? | A boundary quotient with its eigenvalues and the product formula for an open curve times a line. |
+| [671–680 · Sign cohomology](why-the-sign-stalk-disappears.html) | Where do the two middle dimensions live? | A finite pushforward argument, a tame dimension check and a determinant with a specified domain. |
+| [681–690 · Genus two](matching-the-first-count.html) | How many counts determine a quartic? | Two traces, the exterior coefficient, a pairing and predictions that orbit counts and weights can test. |
+| [691–700 · Legendre family](move-one-branch-value.html) | Why does a symmetric-square sum stay at −3? | An exact moment, two shears, a compact polynomial and the extra factor after deleting one setting. |
+
+Use [the cumulative exam](output/pdf/defend-the-family.pdf) with the Legendre setting 3 over eleven. Require separate explanations of the loss of one x-column and the loss of one t-setting. Return to the two eigenvalues of a single good fiber. How should a local operator on another space be scaled to supply the same polynomial?
 
 ## Where more study would help
 

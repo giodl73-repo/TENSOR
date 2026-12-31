@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>657 · What must the determinant of a curve return be? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-66">Volume VII</a>
+<a href="curriculum.html#unit-66">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 657 · Keep the coefficient systems compatible</p>
+<h1>What must the determinant of a curve return be?</h1>
+<p>The two roots of the quadratic from our original point count had product five. So far that product has entered as an input in several recurrences. Derive it this time from a pairing, and find what changes when the vector space doubles in dimension.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-cohomology.html#cup-product-similitude">The Frobenius multiplier of the curve pairing</a></p>
+<p>For a smooth projective geometrically connected curve over the field of size q take ℓ different from the characteristic. Work over the algebraic closure with Qℓ coefficients. Use as theorem inputs the dimension 2g of H¹ for genus g, the perfect <a href="concepts/book-tensor-powers.html#alternating-form">alternating</a> cup pairing into H² and the identification of H² with the <a href="concepts/book-adic-cohomology.html#geometric-tate-twist">line Qℓ(−1)</a>. Perfect means it detects every nonzero vector.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Read each row as coordinates of a vector. The action matrix uses those images as columns. Compare the signed areas of the first pair and the second pair." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two basis images</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">vector</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Fe₁</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Fe₂</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−5</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>Read each row as coordinates of a vector. The action matrix uses those images as columns. Compare the signed areas of the first pair and the second pair.</figcaption>
+</figure>
+<h2>How does equivariance change the pairing?</h2>
+<p class="math" data-tex-display="B(Fv,Fw)=qB(v,w)" style="--fit:10.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo stretchy="false">(</mo><mi>F</mi><mi>v</mi><mo separator="true">,</mo><mi>F</mi><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mi>B</mi><mo stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B(Fv,Fw)=qB(v,w)</annotation></semantics></math></span></p>
+<p>Cup product commutes with transport. After choosing a basis of the target, write B for its scalar coordinate. Explain the displayed q. For genus one choose B(e₁,e₂)=1. Write the image vectors as two columns and expand the new pairing. Does the argument require distinct eigenvalues?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>F acts on H² by q. Equivariance gives the formula. If the columns are (a,c) and (b,d), alternating bilinearity gives ad−bc. This is the determinant, so in genus one det F=q. For the displayed pair we get 0·(−2)−(−5)·1=5. The calculation uses no diagonalization.</p>
+<p>The trace in this example is −2, so det(1−TF)=1+2T+5T². Its leading coefficient is constrained by the target of the cup product. The example is a matrix with those data, with no claim that the table supplies a geometric basis of actual classes.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The arrow from a pair of classes lands in a line with its own action. Treating that target as an untwisted scalar would predict determinant one." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where the five enters</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H¹ × H¹</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">H²</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">cup</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H²</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Qℓ(−1)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">identify</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">target</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">F acts by</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two columns</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">area</text>
+</svg>
+<figcaption>The arrow from a pair of classes lands in a line with its own action. Treating that target as an untwisted scalar would predict determinant one.</figcaption>
+</figure>
+</details>
+<p class="reason">The product of two classes gives a determinant restriction. For a sum of traces we also need a rule that works when no invariant choice of complementary vectors exists.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose genus two and a basis of four vectors with B(e₁,e₂)=B(e₃,e₄)=1 and all other pairings between distinct basis vectors zero apart from skew symmetry. Use the exterior square B∧B of the form to derive det F. Evaluate at q=7.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In the dual basis write B as the sum of the two indicated area forms. Their wedge square is twice a volume form. Pullback of a form here means applying F to each vector argument.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Each individual area form squares to zero and the two cross terms agree, so B∧B is twice the basis volume form and is nonzero over Qℓ. Its pullback is q² times itself. Pullback on a top form multiplies by det F, giving det F=q²=49 at seven.</p>
+<p class="answer-note">The multiplier is always q for this pairing. It equals the determinant only in dimension two. The higher exterior power tracks the missing exponent.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=139">J. S. Milne · Lectures on Étale Cohomology, §24, Poincaré duality</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=87">J. S. Milne · Lectures on Étale Cohomology, §14, The cohomology of curves</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Weil cohomology, §9.1, Lefschetz formula</a></p>
+<div class="book-links">
+<a href="symplectic-pairing.html">Review · 188 · Which half-dimensional planes qualify?</a>
+<a href="why-the-one-twist-divides.html">Previous · 656 · Which twist divides by the field size?</a>
+<a href="trace-without-an-invariant-complement.html">Next · 658 · Can trace split when the space does not?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

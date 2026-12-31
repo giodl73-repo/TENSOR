@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>694 · How much variance is hiding behind a small trace sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-70">Volume VII</a>
+<a href="curriculum.html#unit-70">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 694 · Vary the curve and explain the second moment</p>
+<h1>How much variance is hiding behind a small trace sum?</h1>
+<p>A zero sum could mean that all five traces vanish. It could also hide two large opposite traces. Square before adding and find exactly how much deviation remains. Aim for an identity valid over every odd extension field.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-legendre-family.html#legendre-second-moment">Second trace sum on the smooth parameter line</a></p>
+<p>Write a(t)=−Σₓ b(x)χ(x−t) with b(x)=χ(x(x−1)). Allow the formal singular settings for one calculation. Use the <a href="concepts/book-legendre-family.html#shift-correlation">two-shift sum</a> C(x,y) and the two <a href="concepts/book-legendre-family.html#legendre-first-moment">deleted traces</a>.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The off-diagonal correction is easiest to apply to every pair. Then add q on the diagonal to raise its coefficient from −1 to q−1." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Expand before deleting</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a(t)²</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x and y</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">two indices</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">sum over t</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">C(x,y)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">pair signs</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all pairs</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−(Σ b)²</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">subtract 1</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">diagonal</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">q Σ b²</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">add q</text>
+</svg>
+<figcaption>The off-diagonal correction is easiest to apply to every pair. Then add q on the diagonal to raise its coefficient from −1 to q−1.</figcaption>
+</figure>
+<h2>What is the exact sum over good parameters?</h2>
+<p class="math" data-tex-display="\sum_{t\ne0,1}a(t)^2=q(q-2)-3" style="--fit:8.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>t</mi><mo mathvariant="normal">≠</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn></mrow></munder><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sum_{t\ne0,1}a(t)^2=q(q-2)-3</annotation></semantics></math></span></p>
+<p>Expand as an ordered double sum and interchange it with summation over the parameter t. Predict the size of the correction if one removes only the two bad inputs and forgets the missing ratio.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The complete sum is Σₓ,ᵧ b(x)b(y)C(x,y). The diagonal part of qI contributes qΣₓ b(x)²=q(q−2). The all-ones part contributes −(Σₓ b(x))²=−1. Thus the completed sum is q(q−2)−1.</p>
+<p>Both singular values have square one, whatever the sign of −1 in k. Deletion therefore gives q(q−2)−3. At seven we get 35−1−2=32, agreeing with two squares of four. Skipping the ratio correction gives 33, impossible even by inspection of the smooth list.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="At three just one smooth parameter remains. At nine all seven good parameters count. The correction from the complete correlation and the correction from singular inputs are constant across rows." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate the three losses</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">q</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">q(q−2)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">complete</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">good</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">14</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">12</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">35</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">34</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">32</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">63</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">62</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">60</text>
+</svg>
+<figcaption>At three just one smooth parameter remains. At nine all seven good parameters count. The correction from the complete correlation and the correction from singular inputs are constant across rows.</figcaption>
+</figure>
+</details>
+<p class="reason">The leading term is q for each smooth parameter. We will now find a representation that removes exactly this term before summing.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five compute the mean trace, the mean square and the variance of traces across good settings. Do the same for counts of points. Over nine decide if every trace can be zero and bound the largest absolute trace from below.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The variance is the mean square minus the square of the mean. Counts differ from the negative traces by the constant q+1. At nine use the integer just above the square root of the mean square.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At five the trace statistics are −2/3, 4 and 32/9. The counts 8,4,8 have mean 20/3, mean square 48 and the same variance 32/9. At nine the mean square is 60/7, so some absolute trace is at least 3. In fact the traces are even because the four branch points contribute four and every other column has even size.</p>
+<p class="answer-note">A moment is a sum here. Dividing by q−2 gives an average. The mean square equals the variance only when the first sum vanishes.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a></p>
+<div class="book-links">
+
+<a href="product-of-two-shifts.html">Previous · 693 · Why do two distinct shifts always contribute minus one?</a>
+<a href="remove-the-determinant-line.html">Next · 695 · Which part of the tensor square contributes exactly q?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

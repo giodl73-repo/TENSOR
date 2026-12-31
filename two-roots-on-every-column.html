@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>638 · Can every fiber split while the cover stays connected? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 638 · Read a sheaf on a covering</p>
+<h1>Can every fiber split while the cover stays connected?</h1>
+<p>Enlarge the base field until every nonzero number has two square roots. Can we now choose a root algebraically at every input at once? Every closed fiber has split, yet the cover is still connected. Test the missing global choice in its ring of functions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#connected-square-cover">The connected square cover of the punctured line</a></p>
+<p>Let k be algebraically closed of characteristic different from two. The punctured line Gₘ is Spec k[s,s⁻¹]. Its <a href="concepts/book-etale-covers.html#etale-covering">étale cover</a> Y is another punctured line with coordinate z and s=z². A section would give a Laurent polynomial r(s) with r(s)²=s. For a nonzero Laurent polynomial measure its order at zero by the smallest exponent present.</p>
+<figure>
+<svg viewBox="0 0 400 219" role="img" aria-label="Every sample input is nonzero. Each pair of dots represents its two geometric roots. There is no chosen identification between roots in different columns. Does the picture force two connected components?" font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Sample geometric fibers</text>
+<line x1="58.4" y1="164" x2="48.4" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="48.4" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="58.4" y1="164" x2="68.4" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="68.4" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="58.4" cy="165" r="6" fill="#133830"/>
+<text x="58.4" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<line x1="129.2" y1="164" x2="119.2" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="119.2" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="129.2" y1="164" x2="139.2" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="139.2" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="129.2" cy="165" r="6" fill="#133830"/>
+<text x="129.2" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<line x1="200" y1="164" x2="190" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="190" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="200" y1="164" x2="210" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="210" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="200" cy="165" r="6" fill="#133830"/>
+<text x="200" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+<line x1="270.8" y1="164" x2="260.8" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="260.8" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="270.8" y1="164" x2="280.8" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="280.8" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="270.8" cy="165" r="6" fill="#133830"/>
+<text x="270.8" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">d</text>
+<line x1="341.6" y1="164" x2="331.6" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="331.6" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="341.6" y1="164" x2="351.6" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="351.6" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="341.6" cy="165" r="6" fill="#133830"/>
+<text x="341.6" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">e</text>
+</svg>
+<figcaption>Every sample input is nonzero. Each pair of dots represents its two geometric roots. There is no chosen identification between roots in different columns. Does the picture force two connected components?</figcaption>
+</figure>
+<h2>What goes wrong with a global choice?</h2>
+<p class="math" data-tex-display="2\operatorname{ord}_0(r)=1" style="--fit:16.61cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mrow><mi mathvariant="normal">ord</mi><mo>⁡</mo></mrow><mn>0</mn></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\operatorname{ord}_0(r)=1</annotation></semantics></math></span></p>
+<p>Prove that the displayed equality would be necessary. Check connectedness using the ring upstairs. Then describe the pullback Y times Y over Gₘ by factoring w²−z². Where is invertibility of z needed?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The smallest term in a square has twice the original exponent because its coefficient is a nonzero square. This gives the impossible odd value one. Also k[z,z⁻¹] is a domain, so its spectrum is irreducible and connected. The map has rank two and is étale since 2z is a unit.</p>
+<p>After pulling back, w²=z² gives two sections w=z and w=−z. The difference 2z is a unit, so the factors generate the unit ideal and the ring splits into a product. The <a href="concepts/book-etale-covers.html#etale-self-overlap">self-overlap</a> has two components even though Y is connected. These components encode the two sheet comparisons.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last row performs a base change along the cover. Merely studying the fibers one at a time would miss the distinction between the last two rows." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count the components</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Gₘ</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">domain</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Y</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">domain</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Y × Y over Gₘ</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">two factors</text>
+</svg>
+<figcaption>The last row performs a base change along the cover. Merely studying the fibers one at a time would miss the distinction between the last two rows.</figcaption>
+</figure>
+</details>
+<p class="reason">A connected double cover produces an exchange of labels even after all field extensions of the constants. We will use that exchange to decide which sections can survive on the whole base.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare with w²=s² on the same punctured line. Give the sections and the decomposition of the algebra. Now add zero to the base. Do the two graphs still form a disjoint union?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the ideals (w−s) and (w+s). Their difference involves 2s. Test the fiber at zero after allowing s=0.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>On the punctured line w=s and w=−s give two disjoint sections. Their factors are comaximal and the algebra is a product of two Laurent rings. On the full line they meet at (0,0). At zero the fiber ring has w²=0, so the cover there is neither split étale nor a pair of disjoint graphs.</p>
+<p class="answer-note">The order at zero argument used a missing point as a test for a rational function. It is valid even though that point lies outside the base of the étale cover.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=25">J. S. Milne · Lectures on Étale Cohomology, §3, The étale fundamental group</a>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://stacks.math.columbia.edu/tag/09Y8">The Stacks Project · Locally constant sheaves, §59.64</a></p>
+<div class="book-links">
+<a href="local-roots-that-disagree.html">Review · 635 · Does local solvability choose a global root?</a>
+<a href="the-rank-of-a-local-system.html">Previous · 637 · Can a rank-two sheaf have just one independent section?</a>
+<a href="a-return-without-a-field-extension.html">Next · 639 · What exchanges roots over an algebraically closed field?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

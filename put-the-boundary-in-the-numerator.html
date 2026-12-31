@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>669 · Why does the open line acquire a numerator? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-67">Volume VII</a>
+<a href="curriculum.html#unit-67">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 669 · Account for the points at the boundary</p>
+<h1>Why does the open line acquire a numerator?</h1>
+<p>Deleting a conjugate pair leaves the rational point count unchanged. In a zeta function the same deletion multiplies by 1−T². Show how a group of dimension one can account for that quadratic correction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-compact-support.html#compact-zeta-product">The zeta product by compact degree</a></p>
+<p>For a variety U over a field of size q write Nᵣ for the number of points over the degree-r extension. Define Z by its formal logarithm with coefficient Nᵣ/r at Tʳ and constant term Z(0)=1. Use compactly supported Qℓ cohomology over the algebraic closure, ℓ prime to q. Write Pᵢ(T)=det(1−TF) on degree i for geometric F. Recall the <a href="concepts/book-determinant-proofs.html#trace-log-derivative">power-trace identity</a>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Entries are determinants. The open loses a lower denominator at the same time as it gains a numerator. Predict the ratio Z(U)/Z(X) before expanding." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A line missing a pair</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">X = P¹</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">U</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1 − T</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1 + T</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − qT</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − qT</text>
+</svg>
+<figcaption>Entries are determinants. The open loses a lower denominator at the same time as it gains a numerator. Predict the ratio Z(U)/Z(X) before expanding.</figcaption>
+</figure>
+<h2>Which way do the factors go?</h2>
+<p class="math" data-tex-display="Z(U,T)=\prod_i P_i(T)^{(-1)^{i+1}}" style="--fit:8.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>U</mi><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>T</mi><msup><mo stretchy="false">)</mo><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></msup></mrow><annotation encoding="application/x-tex">Z(U,T)=\prod_i P_i(T)^{(-1)^{i+1}}</annotation></semantics></math></span></p>
+<p>Use the supplied trace formula for every extension. Track the sign in log det(1−TF). Apply the result to the <a href="concepts/book-compact-support.html#boundary-permutation">conjugate pair</a>. Then recover the correction independently by counting which extensions see the deleted labels.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The coefficient of Tʳ in log Pᵢ is minus the trace of Fʳ on the group divided by r. The extra minus makes an even degree contribute a reciprocal and an odd degree a numerator. Summing these logarithms gives the asserted identity because the alternating trace is Nᵣ and the constants agree.</p>
+<p>On the open line the middle eigenvalue is −1, giving Z=(1+T)/(1−qT). Dividing by the complete expression gives (1−T)(1+T)=1−T². Directly the count loses two in every even degree, so the log changes by the sum of −T²ʲ/j for j≥1. That is precisely log(1−T²).</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="At a multiple r=dj the loss of d geometric labels contributes −d/r=−1/j to the coefficient in the logarithm. This proves the correction in every degree." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Removing different closed points</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree 1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 − T</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">every step</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree 2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 − T²</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">even steps</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree 3</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 − T³</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">every third</text>
+</svg>
+<figcaption>At a multiple r=dj the loss of d geometric labels contributes −d/r=−1/j to the coefficient in the logarithm. This proves the correction in every degree.</figcaption>
+</figure>
+</details>
+<p class="reason">For a product with an affine line the count is multiplied by qʳ. The next workshop will ask for that change in the variable of the entire zeta function.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over three delete infinity and one closed point of degree three from the projective line. Derive the new zeta function and determine the determinant on H¹_c. Check the extension of degree three using a power trace.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First multiply the complete expression by 1−T and 1−T³. The open has no compact class in degree zero, and the top line is unchanged.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The result is (1−T³)/(1−3T), so P₁=1−T³. The middle group is the permutation space of a three-cycle after the extra fixed line has cancelled the diagonal. Its third power is identity with trace 3. Thus N₃=27−3=24, as obtained by removing four labels from the complete line.</p>
+<p class="answer-note">The signs in the compact zeta product encode the alternating trace. Individual determinant factors can cancel in the final fraction. To identify the groups themselves we used the open–closed sequence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a>
+<a href="https://stacks.math.columbia.edu/tag/03TK">The Stacks Project · Additivity of trace, Lemma 64.11.1</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a></p>
+<div class="book-links">
+<a href="one-polynomial-two-addresses.html">Review · 456 · How can a global product be one local denominator?</a>
+<a href="degrees-on-a-product.html">Previous · 668 · How can a negative term become a positive contribution?</a>
+<a href="workshop-a-punctured-product.html">Next · 670 · Workshop · Reconstruct a product from a missing orbit</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

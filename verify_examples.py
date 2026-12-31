@@ -1,4 +1,4 @@
-"""Reproduce numerical examples from all six volumes with the standard library.
+"""Reproduce numerical examples from the complete course with the standard library.
 
 Each check names a lesson, computes a witness independently and looks for a
 corresponding result on the page. These are examples, not proofs of the cited
@@ -2051,6 +2051,358 @@ def central_examples(check):
           "4−17=−13")
 
 
+def square_columns(p, polynomial):
+    """Affine solution counts in order of increasing base coordinate."""
+    return [sum((y*y-evaluate(polynomial, x)) % p == 0 for y in range(p))
+            for x in range(p)]
+
+
+def cubic_chart_examples(check):
+    x, y, p = 4, 3, 7
+    a, b = x*pow(y, -1, p) % p, pow(y, -1, p)
+    check(601, (y*y-x**3-2*x) % p == 0 and (a, b) == (6, 5)
+          and (1-2*a*b-x*a*a) % p == 0, "The pair [4:1]")
+    check(602, [6-j for j in (5, 1, 0)] == [1, 5, 6]
+          and all((5*x**4-1) % 5 != 0 for x in range(5)), "2r−5=1")
+    for p in (3, 5, 7, 11, 13, 17):
+        left = {(x, y) for x, y in product(range(p), repeat=2) if (y*y-x**3+x) % p == 0}
+        right = {(t, v) for t, v in product(range(p), repeat=2) if (v*v-t+t**3) % p == 0}
+        pairs = {(pow(x, -1, p), y*pow(x, -2, p) % p) for x, y in left if x}
+        if pairs != right-{(0, 0)} or len(pairs) != len(left)-1:
+            raise ValueError(f"Chart identification failed at {p}")
+    check(603, square_columns(7, [0, -1, 0, 1]) == [1, 1, 0, 0, 2, 2, 1]
+          and 2*pow(4, -2, 7) % 7 == 1, "1,1,0,0,2,2,1")
+    t, v, p = 2, 2, 7
+    d = (1+2*t*t) % p
+    a, b = v*pow(d, -1, p) % p, t*v*pow(d, -1, p) % p
+    h = (1-2*a*b) % p
+    check(604, (a, b, h) == (1, 2, 4) and d*h % p == 1
+          and ((a*a)*pow(h, -1, p) % p, a*pow(h, -1, p) % p) == (t, v), "a/h=2")
+    check(605, [-2*i-3*j for i, j in [(0, 0), (1, 0), (0, 1), (2, 0), (1, 1)]]
+          == [0, -2, -3, -4, -5] and 1-2 == -1, "0,−2,−3,−4,−5")
+    check(606, [(-s) % 5 for s in (0, 2, 4)] == [0, 3, 1]
+          and square_columns(5, [0, 1]) == [1, 2, 0, 0, 2], "determinants are 0,3,1")
+    check(607, square_columns(11, [0, -1, 0, 1])[2:4] == [0, 0]
+          and [1+pow(-1, j) for j in range(1, 5)] == [0, 2, 0, 2], "0,2,0,2")
+    check(608, [x for x in range(5) if (x**3+1) % 5 == 0] == [4]
+          and square_signs(5)[-3 % 5] == -1, "smallest extension degree is 2")
+    check(609, -4+6 == 2 and [2*(3-2-i) for i in range(2)] == [2, 0],
+          "2g−2=−4+6=2")
+    check(610, [sum(square_columns(5, [1, 0, 0, 0, c])) + 1 + square_signs(5)[c]
+                for c in (1, 2)] == [4, 2], "N=2 and 6−2=4")
+
+
+def cover_chart_powers(check):
+    f = [1, -1, 0, 0, 0, 1]
+    reduced = [a+b for a, b in zip(f, [0, 2, 0, 0, 0, 0])]
+    check(611, reduced == [1, 1, 0, 0, 0, 1] and 2*3-5 == 1, "fixed part is x⁵+x+1")
+    common = [(x, y) for x in range(1, 5) for y in range(5) if (y*y-x**3+x) % 5 == 0]
+    check(612, len(common) == 6 and all((x**4-1+x*y-y*pow(x, -3, 5)) % 5 == 0 for x, y in common),
+          "six rational overlap entries agree")
+    # Keys give the power of x and the exponent of y reduced to zero or one.
+    left = Counter({(2, 0): 1, (1, 1): 1})
+    left.subtract({(0, 0): -1, (-1, 0): -3, (-3, 1): 4})
+    check(613, left == {(2, 0): 1, (1, 1): 1, (0, 0): 1, (-1, 0): 3, (-3, 1): -4},
+          "v₀=−1−3t+4tv")
+    powers = {2: 1, -1: 5, -4: -1}
+    check(614, [{j: b % p for j, b in powers.items() if -2 < j < 0 and b % p}
+                for p in (5, 7)] == [{}, {-1: 5}], "At seven we retain 5[y/x]")
+    check(615, min(2*2-3, 4*2-3) > 0 and 2 % 5 != 0, "part 2/v")
+    orders = [2*i+3*j for i in range(8) for j in range(2)]
+    check(616, [sum(k <= bound for k in orders) for bound in (0, 1, 5)] == [1, 1, 5]
+          and len(set(orders)) == len(orders), "dimensions 1,1,5")
+    check(617, [7-2*j for j in (3, 2, 1)] == [1, 3, 5] and 8-4 == 2*3-2,
+          "2g−2=4")
+    check(618, (2*3*pow(2, -1, 5)) % 5 == 3 and 2*4*pow(2, -1, 7) % 7 == 4,
+          "the measurement is 3 modulo five")
+    check(619, [(a, b) for a, b in product(range(5), repeat=2)
+                if (a+b) % 5 == 4 and (2*a-b) % 5 == 1] == [(0, 4)]
+          and (2-2) % 3 == (1+2) % 3 == 0, "a=0 and b=4")
+    terms = {-1: 2, -2: -3, -3: 4}
+    check(620, [sum(c for j, c in terms.items() if j+i == -1) % 7 for i in range(2)] == [2, 4]
+          and square_signs(7)[3] == -1 and math.gcd(18, 7) == 1, "2 and −3≡4")
+
+
+def cover_power_coefficients(p, polynomial):
+    result = [1]
+    for _ in range((p-1)//2):
+        result = [c % p for c in multiply(result, polynomial)]
+    return result
+
+
+def gap_matrix(p, polynomial, genus=2):
+    c = cover_power_coefficients(p, polynomial)
+    return [[c[p*j-i] for j in range(1, genus+1)] for i in range(1, genus+1)]
+
+
+def count_over_25(a, b):
+    """Count y²=x³+(a+bu)x with u²=2. Return affine counts grouped by Im(x)."""
+    def mul(u, v):
+        c, d = u
+        e, f = v
+        return (c*e+2*d*f) % 5, (c*f+d*e) % 5
+
+    elements = list(product(range(5), repeat=2))
+    squares = Counter(mul(y, y) for y in elements)
+    totals = [0]*5
+    for x in elements:
+        e, f = mul(x, x)
+        totals[x[1]] += squares[mul(x, (e+a, f+b))]
+    return totals
+
+
+def frobenius_on_gaps(check):
+    check(621, [math.comb(5, i) % 5 for i in range(6)] == [1, 0, 0, 0, 0, 1]
+          and math.comb(3, 1) % 7 == 3, "class 3[h]")
+    check(622, [gap_matrix(p, [0, -1, 0, 1], 1)[0][0] for p in (5, 7, 13, 17)] == [3, 0, 6, 2]
+          and pow(6, 4, 17) == 4 and gap_matrix(17, [0, -4, 0, 1], 1) == [[2]], "70c⁴")
+    check(623, square_columns(7, [1, 0, 0, 1]) == [2, 2, 2, 1, 2, 1, 1]
+          and gap_matrix(7, [1, 0, 0, 1], 1) == [[3]], "N=12 and a=−4≡3")
+    check(624, [5-sum(square_columns(5, [b, 1, 0, 1])) for b in (1, 2)] == [-3, 2]
+          and [a for a in range(-13, 14) if a*a <= 52 and a % 13 == 6] == [-7, 6],
+          "residue 6 admits −7 and 6")
+    # If u²=2, multiplication by 1+u has rows (1,2), (1,1).
+    def times_basis(z):
+        return [(v % 5) for v in mv([[1, 2], [1, 1]], z)]
+
+    check(625, times_basis([1, 1]) == [3, 2] and times_basis([1, -1]) == [4, 0]
+          and times_basis([2, 2]) == [1, 4], "ordinary square is 3+2u")
+    check(626, math.comb(62, 31)*(-1)**31 % 5 == pow(3, 31, 5) == 2
+          and (4-8) % 5 == 1, "27≡2")
+    check(627, count_over_25(1, 1) == [1, 4, 5, 5, 4] and count_over_25(0, 1) == [9, 6, 6, 6, 6]
+          and 26-34 == -8 and -8 % 5 == 2, "N=34")
+    quintic = [1, -1, 0, 0, 0, 1]
+    check(628, gap_matrix(7, quintic) == [[1, 0], [3, 0]]
+          and gap_matrix(3, quintic) == [[0, 1], [2, 0]], "columns are (1,3) and (0,0)")
+    sextic = [1, 0, 0, 0, 0, 0, 3]
+    check(629, gap_matrix(7, sextic) == [[2, 0], [0, 6]] and sum(square_columns(7, sextic)) == 14
+          and square_signs(7)[3] == -1, "N=14 and a=−6≡1")
+    f = [1, 2, 0, 0, 0, 1]
+    check(630, gap_matrix(7, [1, 0, 0, 0, 0, 1]) == [[0, 0], [3, 0]]
+          and gap_matrix(7, f) == [[5, 0], [3, 0]] and sum(square_columns(7, f)) == 9
+          and mv(mm(gap_matrix(7, f), gap_matrix(7, f)), [1, 0]) == [25, 15]
+          and (4**5+4+1) % 7 == (5*4**4+1) % 7 == 0, "N=10 and a=−2≡5")
+
+
+def etale_site_examples(check):
+    def lifts(b, d):
+        return [c for c in range(7) if (2*b*c-d) % 7 == 0]
+
+    check(631, lifts(2, 1) == [2] and lifts(-2, 1) == [5] and not lifts(0, 1)
+          and len(lifts(0, 0)) == 7 and (-1) % 5 == 4, "the requested lift is 3+ε")
+    check(632, square_signs(7)[6] == -1 and len({s for s in range(7) if s or s-1}) == 7
+          and all(y**5 % 5 == y for y in range(5)), "field map would be injective")
+    # Idempotent (1-uz)/2 in the self-overlap: evaluate at z=u and z=-u.
+    check(633, [(1-sign*6)*pow(2, -1, 7) % 7 for sign in (1, -1)] == [1, 0],
+          "u⁻¹=−u")
+    check(634, [(a, b) for a, b in product(range(7), repeat=2) if b == -b % 7]
+          == [(a, 0) for a in range(7)] and 6 % 7 == 6, "last entry descends as 6")
+    roots = [r for r in range(7) if r*r % 7 == 2]
+    check(635, [v for v in product(roots, repeat=2) if v[0] == v[1]] == [(3, 3), (4, 4)],
+          "Exactly (3,3) and (4,4)")
+    check(636, [1+pow(square_signs(5)[3], r) for r in (1, 2, 3)] == [0, 2, 0],
+          "counts are 0,2,0")
+    check(637, [sum(all(v[j] == v[(j+r) % 3] for j in range(3))
+                    for v in product(range(3), repeat=4)) for r in (1, 2, 3)] == [9, 9, 81],
+          "9,9,81")
+    check(638, [sum((w*w-s*s) % 7 == 0 for w in range(7)) for s in range(7)]
+          == [1, 2, 2, 2, 2, 2, 2], "two disjoint sections")
+    check(639, [len({(a, a) for a in range(p)} & {(a, -a % p) for a in range(p)})
+                for p in (5, 2)] == [1, 2], "both proposed lines coincide")
+    check(640, all((x**3-x-1) % 3 != 0 for x in range(3))
+          and all((x**3+x+1) % 2 != 0 for x in range(2))
+          and [math.gcd(r, 3) for r in range(1, 7)] == [1, 1, 3, 1, 1, 3], "1,1,3,1,1,3")
+
+
+def character_lines(check):
+    check(641, [square_signs(11)[s] for s in (5, 6)] == [1, -1]
+          and [square_signs(7)[s] for s in (2, 3)] == [1, -1], "full trace 0 and K trace −1")
+    check(642, [square_signs(7)[(x**3-x) % 7] for x in range(2, 6)] == [-1, -1, 1, 1]
+          and square_columns(5, [1, 0, 1]) == [2, 0, 1, 1, 0], "traces 1,−1,−1")
+    check(643, all(square_signs(5)[x]*square_signs(5)[2*x % 5] == -1 for x in range(1, 5))
+          and [square_signs(7)[(x*x-1) % 7] for x in (2, 4)] == [-1, 1],
+          "signs −1 and 1")
+    check(644, [(5**j-1)*(-1)**j for j in (1, 2)] == [-4, 24]
+          and [5**j*(-1)**j for j in (1, 2)] == [-5, 25], "−4 and −5")
+    check(645, [next(k for k in range(3) if pow(2, k, 7) == x*x % 7) for x in (2, 3, 6)]
+          == [2, 1, 0] and [sum(u**3 % 7 == x for u in range(7)) for x in (2, 3, 6)]
+          == [0, 0, 3], "The trace is ζ² and there are no rational roots")
+    check(646, (0-3) % 5 == 2 and 2*3 % 5 == 1 and sorted(3*j % 5 for j in range(5))
+          == list(range(5)), "eigenvalue is ζ⁶=ζ")
+    check(647, (2*2 % 5, (2**2-2*3**2) % 5) == (4, 1)
+          and (0-4) % 5 == 1, "norm 4−18≡1")
+    check(648, [((a*a+b*b) % 3, 2*a % 3) for a, b in ((1, 1), (0, 1), (2, 1))]
+          == [(2, 2), (1, 0), (2, 1)] and square_signs(5)[4] == 1, "tensor scalar is −ζ")
+    # In F9 with i²=-1, x³ is the conjugate, so x³-x=b i for x=a+bi.
+    check(649, all((a**3-a) % 3 == 0 for a in range(3))
+          and [(-2*b*b) % 3 for b in range(3)] == [0, 1, 1], "field trace is 1")
+    # G(2) = z²-z. Reduce its square using z³=1, then z²+z=-1.
+    square = multiply([0, -1, 1], [0, -1, 1])
+    reduced = [sum(square[j::3]) for j in range(3)]
+    check(650, reduced == [-2, 1, 1] and reduced[0]-reduced[2] == -3
+          and (2*(1+1)) % 3 == 1 and square_signs(3)[2] == -1, "G(2)²=ζ−2+ζ²=−3")
+
+
+def adic_model_examples(check):
+    check(651, [sum(pow(x, n, 7) == 1 for x in range(7)) for n in (6, 7, 14)] == [6, 1, 2]
+          and [pow(7, r, 9) for r in (1, 2, 3)] == [7, 4, 1], "7,4,1")
+    check(652, [x for x in range(125) if x % 25 == 19 and x % 5 == 4]
+          == [19, 44, 69, 94, 119] and 17 % 9 == 8 and 16 % 9 == 7, "19,44,69,94,119")
+    check(653, [x for x in range(9) if (2*x) % 9 % 3 == x % 3] == [0, 3, 6]
+          and 7 % 5 == 2 and 7 % 25 != 2, "7 versus 2 modulo twenty-five")
+    check(654, all(3**n % 3**n == 0 and 3**n % 3**(n+1) != 0 for n in range(1, 17))
+          and all(Q(1, 3**n)*3**n == 1 for n in range(1, 17)), "rational dimension is 2")
+    check(655, 17*13 % 27 == 5 and (31*17 % 125) % 25 == (6*17) % 25 == 2
+          and (2*31*17 % 125) % 25 == 4, "4≠2 modulo twenty-five")
+    check(656, [pow(5, -1, 3**n) for n in range(1, 5)] == [2, 2, 11, 65]
+          and pow(7, -1, 25) == 18 and Q(1, 49)**2 == Q(1, 2401), "7·18=126")
+    m = [[0, -5], [1, -2]]
+    form = [[0, 1], [-1, 0]]
+    check(657, mm(list(zip(*m)), mm(form, m)) == [[0, 5], [-5, 0]]
+          and det(m) == 5 and trace(m) == -2, "1+2T+5T²")
+    upper = [[3, 5, 1], [0, -1, 4], [0, 0, 2]]
+    check(658, trace(mm(upper, upper)) == 14 and trace(mm([[3, 5], [0, -1]], [[3, 5], [0, -1]])) == 10
+          and trace([[2, 1], [0, 2]]) == 4, "9+1=10")
+    sums = [1+3**r-(u**r+(-2)**r+5**r)+5**r for u, r in ((3, 1), (3, 2), (4, 1))]
+    check(659, sums == [3, -3, 2], "10−38+25=−3")
+    models = [(p, [[0, -p], [1, a]]) for p, a in ((5, -2), (7, -4))]
+    check(660, [(det(f), p+1-trace(f), p*p+1-trace(mm(f, f))) for p, f in models]
+          == [(5, 8, 32), (7, 12, 48)] and sum(square_columns(7, [1, 0, 0, 1]))+1 == 12,
+          "N₂=50−2=48")
+
+
+def compact_curve_examples(check):
+    check(661, sum(x != 3 for x in range(49))+1 == 49 and 7**2 == 49, "48 remain")
+    check(662, [sum(x not in (0, 1) for x in range(5**r)) for r in (1, 2)] == [3, 23]
+          and len({(b-a, c-a) for a, b, c in product(range(2), repeat=3) if a == 0}) == 4,
+          "25−2=23")
+    check(663, [3**r+1-(1+sum((i+r) % 3 == i for i in range(3))) for r in (1, 2, 3)]
+          == [3, 9, 24], "3,9,24")
+    counts5 = square_columns(5, [1, 1, 0, 1])
+    check(664, 1+sum(counts5) == 9 and counts5[1] == 0
+          and 26-((-3)**2-10)-2 == 25, "second complete count 27")
+    check(665, 1+sum(square_columns(7, [0, 0, 3, 1])) == 9 and 7**3+1-(-1)**3 == 345
+          and [1+sum(square_columns(5, [0, 0, a, 1])) for a in (1, 2)] == [5, 7], "9 and 345")
+    check(666, rank2([[-1, 1], [-1, 1]]) == 1 and [2*(q+1)-2 for q in (5, 25)] == [10, 50],
+          "1−1+10=10")
+    check(667, [1-(-7)**r for r in (1, 2)] == [8, -48]
+          and [7**r-(-1)**r for r in (1, 2)] == [8, 48], "48 and −48")
+    check(668, [(5**r-(-1)**r)*(5**r-1) for r in (1, 2)] == [24, 576]
+          and (-5)**2+5**2 == 50, "576=24²")
+    cycle = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+    check(669, trace(cycle) == trace(mm(cycle, cycle)) == 0
+          and 3**3-trace(mm(mm(cycle, cycle), cycle)) == 24, "27−3=24")
+    check(670, 49*61 == 2401+588 == 2989 and ((9-1)*5, (27-3)*25) == (40, 600)
+          and multiply([1, 0, -25], [1, 15, 125]) == [1, 15, 100, -375, -3125], "40,600")
+
+
+def cubic_sign_examples(check):
+    check(671, square_signs(5)[2] == -1 and 1+square_signs(5)[2] == 0
+          and len([r for r in range(5) if (r*r-2) % 5 == 0]) == 0, "opposite trace is −1")
+    # A proper map can have a nonzero degree-two fiber class: P¹ over F5 has
+    # six rational points, with five coming from the top trace.
+    check(672, [(q**2-1)//(q-1) for q in (5, 25)] == [6, 26],
+          "projective fiber has 6 and 26 points")
+    check(673, [a-b for a, b in zip([1, 4, 1], [1, 0, 1])] == [0, 4, 0]
+          and [a-b for a, b in zip([1, 2, 1], [1, 0, 1])] == [0, 2, 0], "0,4,0")
+    check(674, [(s, (s-2), (s-1)) for s in (4, 6)] == [(4, 2, 3), (6, 4, 5)]
+          and 0-5+1 == 2-6, "sign dimensions are 0,4,0")
+    check(675, count_over_25(-1, 0) == [7, 8, 4, 4, 8] and 49+1+14 == 64, "7,8,4,4,8")
+    signs = [n-1 for n in square_columns(13, [0, -1, 0, 1])]
+    check(676, sum(signs) == -6 and 2*13-sum(signs)**2 == -10
+          and sum(signs)**2-13 == 23 and eta_coefficients(13)[13] == 6, "1+6T+23T²")
+    check(677, multiply([1, -1], [1, 2, 5]) == [1, 1, 3, -5]
+          and 49+1-4-1+13 == 58, "1+T+3T²−5T³")
+    turn = [[0, -1], [1, 0]]
+    check(678, square_signs(5)[3] == -1 and trace(turn) == 0 and trace(mm(turn, turn)) == -2
+          and square_signs(7)[4] == 1, "old sums 2,6 gives 2,8")
+    check(679, [1+sum(square_columns(13, [0, -c, 0, c])) for c in (1, 2)] == [8, 20]
+          and (13**2+1)-(6**2-26) == 160 and sum(square_columns(5, [0, -2, 0, 2]))+1 == 4,
+          "first counts are 8 and 4")
+    other = [n-1 for n in square_columns(11, [1, -1, 0, 1])]
+    check(680, sum(other) == -2 and other[2] == -1 and 22-sum(other)**2 == 18
+          and 22-sum(other)**2-other[2]**2 == 17, "second sums are 18 and 17")
+
+
+def genus_two_counts(p, c, f):
+    """Count a monic odd-degree example over p and over p² with u²=c."""
+    heights = square_table(p, c)
+    n2 = 1
+    for x, y in product(range(p), repeat=2):
+        a = b = 0
+        for v in reversed(f):
+            a, b = (x*a+c*y*b+v) % p, (x*b+y*a) % p
+        n2 += heights[a, b]
+    return 1+sum(square_columns(p, f)), n2
+
+
+def genus_two_examples(check):
+    check(681, [genus_two_counts(3, 2, f) for f in ([1, 0, 0, 0, 0, 1], [0, -1, 0, 0, 0, 1])]
+          == [(4, 10), (4, 6)] and math.gcd(5, 26) == 1, "Both first traces are zero")
+    f = [1, -1, 0, 0, 0, 1]
+    check(682, genus_two_counts(3, 2, f) == (7, 15)
+          and genus_two_counts(3, 2, [2*i for i in f]) == (1, 15), "N₂=15 and s₂=−5")
+    check(683, ((-3)**2+5)//2 == 7 and (9-4) % 2 == 1 and (6-10)//2 == -2,
+          "e₂=(9−(−5))/2=7")
+    check(684, (3*(-3), 3**2, 7*(-2)) == (-9, 9, -14), "1+2T+14T³+49T⁴")
+    a, b = -3, 7
+    poly = [1, -a, b, -3*a, 9]
+    check(685, poly == [1, 3, 7, 9, 9] and [i % 3 for i in poly] == [1, 0, 1, 0, 0]
+          and genus_two_counts(7, 3, [1, 2, 0, 0, 0, 1]) == (10, 46), "1+3T+7T²+9T³+9T⁴")
+    s = [4]
+    for r in range(1, 6):
+        s.append(-sum(poly[j]*s[r-j] for j in range(1, min(r, 5)))
+                 - (r*poly[r] if r < 5 else 0))
+    check(686, s == [4, -3, -5, 9, -1, 12]
+          and [3**r+1-s[r] for r in range(1, 6)] == [7, 15, 19, 83, 232], "244−12=232")
+    orbits = [0, 7, 4, 4, 17, 45]
+    check(687, [sum(d*orbits[d] for d in range(1, r+1) if r % d == 0) for r in range(1, 6)]
+          == [7, 15, 19, 83, 232] and (81-15) % 4 == 2, "B(5)=(232−7)/5=45")
+    check(688, 3+math.sqrt(5) < 4*math.sqrt(3) < 3+math.sqrt(17)
+          and 9-4*(9-6) == -3, "discriminant 9−12=−3")
+    check(689, [v*(-1)**i for i, v in enumerate(poly)] == [1, -3, 7, -9, 9]
+          and (15-1)//2 == 7 and (46-6)//2 == 20, "degree-two orbit count rises from 18 to 20")
+    models = [[1, 1, 0, 0, 0, 1], [0, -1, 0, 0, 0, 1], [1, 2, 0, 0, 0, 1]]
+    check(690, [genus_two_counts(5, 2, f) for f in models] == [(6, 46), (6, 6), (6, 26)]
+          and 5**4+1+4*25 == 726, "N₄=626+100=726")
+
+
+def legendre_examples(check):
+    def traces(p):
+        return [p-sum(square_columns(p, [0, t, -1-t, 1])) for t in range(p)]
+    a = traces(7)
+    b = traces(13)
+    check(691, a == [-1, 1, 0, 4, 0, -4, 0] and traces(5)[2:] == [-2, 2, -2],
+          "The traces are −2,2,−2")
+    check(692, b[:2] == [1, 1] and sum(14-i for i in b[2:]) == 156, "11·14+2=156")
+    signs = square_signs(5)
+    check(693, [signs[(2-i) % 5]*signs[(4-i) % 5] for i in range(5)] == [-1, -1, 0, 1, 0]
+          and sum(signs[(i*(i-1)) % 5] for i in range(5)) == -1, "products are −1,−1,0,1,0")
+    check(694, sum(x*x for x in a) == 34 and sum(x*x for x in a[2:]) == 32
+          and Q(4)-Q(2, 3)**2 == Q(32, 9), "35−1−2=32")
+    check(695, [sum(x*x-k*13 for x in b[2:]) for k in (0, 1, 2)] == [140, -3, -146],
+          "140, −3 and −146")
+    old = [49+1-genus_two_counts(7, 3, [0, t, -1-t, 1])[1] for t in range(2, 7)]
+    check(696, sum(old) == -38 and sum(x*x-49 for x in old) == 351
+          and (-3-351)//2 == -177, "−3−351=−354")
+    check(697, old[1] == 2 and old[2] == -14 and old[2]**2-49 == 147, "196−49=147")
+    # Solve the two shear equations on a small integer box, by evaluation.
+    fixed = []
+    for d, e, f in product(range(-2, 3), repeat=3):
+        def form(x, y):
+            return d*x*x + e*x*y + f*y*y
+        if all(form(x, y) == form(x+y, y) == form(x, x+y) for x, y in product(range(3), repeat=2)):
+            fixed.append((d, e, f))
+    check(698, fixed == [(0, 0, 0)], "A=B=0")
+    power = [3]*4
+    e = [1]
+    for i in range(1, 4):
+        e.append(sum((-1)**(j-1)*e[i-j]*power[j] for j in range(1, i+1))//i)
+    check(699, e == [1, 3, 3, 1], "1−3T+3T²−T³")
+    check(700, b[2:] == [6, -2, -2, -2, 2, -6, 2, -2, -2, -2, 6]
+          and [3+a[3]**2-7, 3+old[1]**2-49] == [12, -42], "new middle traces are 12 and −42")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -2108,7 +2460,17 @@ def verify():
     completion_examples(check)
     reflection_examples(check)
     central_examples(check)
-    missing = set(range(1, 601)) - findings.keys()
+    cubic_chart_examples(check)
+    cover_chart_powers(check)
+    frobenius_on_gaps(check)
+    etale_site_examples(check)
+    character_lines(check)
+    adic_model_examples(check)
+    compact_curve_examples(check)
+    cubic_sign_examples(check)
+    genus_two_examples(check)
+    legendre_examples(check)
+    missing = set(range(1, 701)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

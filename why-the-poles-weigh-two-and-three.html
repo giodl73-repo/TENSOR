@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>605 · Why does x have a double pole? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-61">Volume VII</a>
+<a href="curriculum.html#unit-61">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 605 · Rebuild the curve from two charts</p>
+<h1>Why does x have a double pole?</h1>
+<p>The x-coordinate goes to infinity once in our list of points. In a list of poles it appears twice. Learn how to measure that difference and predict which polynomials can have a small pole at O.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-charts.html#cubic-pole-weights">Pole orders of the two coordinates</a></p>
+<p>In the <a href="concepts/book-two-charts.html#infinity-isomorphism">chart just verified</a>, t=1/x and v=y/x² satisfy t(1−t²)=v². The order of a nonzero function at a smooth point is the exponent of a <a href="concepts/function-fields-and-shtukas.html#local-parameter">local parameter</a> after removing a unit. Positive order records a zero and negative order a pole.</p>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Each 1 marks the leading coefficient. Since the factor multiplying t has value one, t begins two powers above the unit column." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Local powers of v</text>
+<text x="80" y="72" font-size="16" fill="#133830" text-anchor="end" font-weight="650">order</text>
+<rect x="92" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="111.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−3</text>
+<rect x="133" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="152.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−2</text>
+<rect x="174" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="193.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−1</text>
+<rect x="215" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="234.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="256" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="275.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="297" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="316.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="338" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="357.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<text x="80" y="116" font-size="16" fill="#133830" text-anchor="end" font-weight="650">v</text>
+<line x1="108.5" y1="110" x2="114.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="149.5" y1="110" x2="155.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="190.5" y1="110" x2="196.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="231.5" y1="110" x2="237.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="256" y="91" width="39" height="38" rx="3" fill="#e8e2f5"/>
+<text x="275.5" y="116" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">1</text>
+<line x1="313.5" y1="110" x2="319.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="354.5" y1="110" x2="360.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="160" font-size="16" fill="#133830" text-anchor="end" font-weight="650">1 − t²</text>
+<line x1="108.5" y1="154" x2="114.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="149.5" y1="154" x2="155.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="190.5" y1="154" x2="196.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="215" y="135" width="39" height="38" rx="3" fill="#e8e2f5"/>
+<text x="234.5" y="160" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">1</text>
+<line x1="272.5" y1="154" x2="278.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="313.5" y1="154" x2="319.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="354.5" y1="154" x2="360.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="204" font-size="16" fill="#133830" text-anchor="end" font-weight="650">t</text>
+<line x1="108.5" y1="198" x2="114.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="149.5" y1="198" x2="155.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="190.5" y1="198" x2="196.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="231.5" y1="198" x2="237.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="272.5" y1="198" x2="278.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="297" y="179" width="39" height="38" rx="3" fill="#f9deca"/>
+<text x="316.5" y="204" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="354.5" y1="198" x2="360.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+</svg>
+<figcaption>Each 1 marks the leading coefficient. Since the factor multiplying t has value one, t begins two powers above the unit column.</figcaption>
+</figure>
+<h2>Which coordinate generates the local ideal?</h2>
+<p class="math" data-tex-display="x=1/t,\qquad y=v/t^2" style="--fit:10.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>t</mi><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo>=</mo><mi>v</mi><mi mathvariant="normal">/</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x=1/t,\qquad y=v/t^2</annotation></semantics></math></span></p>
+<p>At the origin the maximal ideal is generated by t and v. Show that one generator suffices. Give the orders of x, y, xy and y/x. Decide which leading terms in y²−x³ can cancel.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The factor 1−t² is a unit, so t belongs to the ideal (v²). Hence (t,v)=(v). Smoothness makes this a local parameter and v has order one. The equation gives order two for t. Inverting t gives order −2 for x. For y we obtain 1−4=−3.</p>
+<p>Products add orders, so xy has order −5 and y/x has order −1. In y²−x³ both leading powers have order −6 and the defining equation leaves −x, of order −2. On the affine chart x and y are regular. The quotient y/x requires a separate check where x vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 310" role="img" aria-label="Bars to the left measure poles and bars to the right measure zeros. The shortest left bar looks like a candidate for a function with one simple pole." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Orders at O</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">v</text>
+<rect x="291.14" y="55" width="31.43" height="22" rx="3" fill="#08614e"/>
+<text x="330.57" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">t</text>
+<rect x="291.14" y="97" width="62.86" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">x</text>
+<rect x="228.29" y="139" width="62.86" height="22" rx="3" fill="#a44320"/>
+<text x="220.29" y="156" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−2</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">y</text>
+<rect x="196.86" y="181" width="94.29" height="22" rx="3" fill="#a44320"/>
+<text x="188.86" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−3</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">xy</text>
+<rect x="134" y="223" width="157.14" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="240" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−5</text>
+<text x="92" y="282" font-size="17" fill="#133830" text-anchor="end">y/x</text>
+<rect x="259.71" y="265" width="31.43" height="22" rx="3" fill="#a44320"/>
+<text x="251.71" y="282" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<line x1="291.14" y1="45" x2="291.14" y2="296" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Bars to the left measure poles and bars to the right measure zeros. The shortest left bar looks like a candidate for a function with one simple pole.</figcaption>
+</figure>
+<div class="lab">
+<h3>Try to keep just one simple pole</h3>
+<p>Use the function x to the power a times y to the power b. A negative exponent of x is allowed. Try a=−1 and b=1 and compare the orders at the two possible poles. Can any choice give order −1 at O and a nonnegative order at P?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Power a<select>
+<option value="-1">−1</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="-2">−2</option>
+</select></label>
+<label>Power b<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Order at O is −1. Order at P is −1. Poles 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Order at O is −1. Order at P is −1. Poles 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Orders of the product</text>
+<line x1="322" y1="47" x2="322" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Infinity O</text>
+<line x1="322" y1="94.5" x2="165" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="100.5" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Origin P</text>
+<line x1="322" y1="189.5" x2="165" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="195.5" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>Each bar gives an order. A bar extending to the left means that the chosen point is a pole. No other point can be a pole for these choices.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Does the short bar for y/x solve the one-pole problem? The next unit will turn that question into a calculation on the overlap of the charts.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Test y/x at P=(0,0) on the affine chart. Give the orders of x, y and y/x there. Then find all linear combinations of 1,x,y,x²,xy whose only possible pole at O has order at most three.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At P write x(x²−1)=y² and check the factor in parentheses. At O compare the five distinct orders before allowing any cancellation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At P the factor x²−1 is a unit. Thus y generates the maximal ideal and x has order two. The order of y/x is 1−2=−1 there as well. At O the five orders are 0,−2,−3,−4,−5. To meet the bound we must discard xy and x². The answer is the span of 1,x,y.</p>
+<p class="answer-note">The rule for a sum with distinct orders uses the smallest order. When two orders coincide, a relation such as y²−x³=−x can change the answer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=33">J. S. Milne · Elliptic Curves, Regular functions and Riemann–Roch</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=54">J. S. Milne · Elliptic Curves, Weierstrass equations</a></p>
+<div class="book-links">
+<a href="local-parameter-series.html">Review · 73 · Local parameters and power series</a>
+<a href="a-formula-at-the-last-point.html">Previous · 604 · Can a triple of zeros be repaired?</a>
+<a href="two-basis-elements-everywhere.html">Next · 606 · What stays two when a column is empty?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b) {
+  const o=-2*a-3*b, z=2*a+b;
+  return {message:"Order at O is "+experiment.signed(o)+". Order at P is "+experiment.signed(z)+". Poles "+(Number(o<0)+Number(z<0))+".",
+   svg:experiment.bars("Orders of the product",[["Infinity O",o],["Origin P",z]])};
+});
+</script>
+</body>
+</html>

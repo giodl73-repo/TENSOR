@@ -23,6 +23,7 @@ HASHES = {
     "comparator.json": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
 }
 MODEL = "Results/Clauses/NumberFields/ReciprocityModels/"
+WEIL = "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/"
 # Anchor the reading to the actual declarations at the stated lines.
 LANDMARKS = {
     "AbcConjecture/Preliminaries/WittJets/LocalFiltration.lean": {
@@ -37,7 +38,19 @@ LANDMARKS = {
     "ForMathlib/Combinatorics/IdentityTensorDecomposition.lean": {
         9: "structure CrossingDecomposition", 29: "def levelTerm", 33: "theorem sum_levelTerm",
     },
+    WEIL + "AdicCohomology.lean": {
+        301: "def Zn", 305: "def Zn.r", 315: "abbrev TorsionEtaleCohomology",
+        319: "red X h i (x n) = x m", 324: "def IntegralAdicCohomology.map",
+        325: "if h : ∀ n m", 329: "else 0", 331: "abbrev RationalAdicCohomology",
+        332: "def W", 335: "tr c i",
+    },
+    WEIL + "Product.lean": {
+        114: "theorem red_mul", 115: ":= by", 116: "chg_symm_reduction_comp, cmp_red",
+    },
     "Challenge.lean": {
+        7488: "abbrev TorsionEtaleCohomology", 7494: "red X h i (x n) = x m",
+        7502: "if h : ∀ n m", 7506: "else 0", 7510: "abbrev RationalAdicCohomology",
+        7515: "tr c i", 7581: "theorem red_mul", 7582: ":= sorry",
         8273: "def IsLocalLanglandsData", 8289: "def LLC",
         8796: "structure Fam", 8818: ".Cuspidal", 8833: "def Automorphic",
         8834: "Antitone x ∧ P.Quotient", 9400: "def HasFrobeniusEigenvalues",
@@ -102,6 +115,16 @@ def check(checkout):
     # These particular challenge entries use ':= sorry'. Compare what is
     # written before that delimiter, ignoring differences in whitespace.
     challenge = files["Challenge.lean"]
+    # The geometric examples refer to definitions and to a target outside Results.
+    problem = challenge.splitlines()
+    adic = files[WEIL + "AdicCohomology.lean"].splitlines()
+    require([line for line in problem[7487:7515] if line.strip()] == adic[314:335],
+            "Adic definition blocks differ after removing blank lines")
+    implementation = files[WEIL + "Product.lean"].splitlines()
+    stated = " ".join(problem[7580:7582]).partition(":=")[0]
+    written = " ".join(implementation[113:115]).partition(":=")[0]
+    require(stated == written and names[1386] == "EtaleCohomologyTheory.red_mul",
+            "Check the reduction/product signature or target index in lesson 655")
     entry = source("Results/All.lean")
     solutions = []
     for module in ("Main", "Definitions", "Beyond"):
@@ -115,7 +138,7 @@ def check(checkout):
         require(sum(body.count(signature) for body in solutions) == 1, f"Check source text for {qualified}")
 
     # Earlier books also cite other revisions. Require every lesson on this pin.
-    expected = {53, 98, 299, *range(481, 491), 500, 599, 600}
+    expected = {53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660}
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")
     prefix = "https://github.com/constantterm/gln/blob/" + PIN + "/"
@@ -143,6 +166,7 @@ def check(checkout):
     print(f"Read Git objects at {PIN} (independent of working-tree edits).")
     print(f"Report parent {REPORT_COMMIT}, README addition only, two report hashes agree.")
     print(f"{len(names)} names, {len(targets)} Results signatures agree as text, {checked} source links in {len(seen)} lessons.")
+    print("Adic definitions agree, red_mul signature agrees and the comparator names it at index 1386.")
     print("Source checks only. No Lean build, axiom audit or proof verification was run.")
 
 

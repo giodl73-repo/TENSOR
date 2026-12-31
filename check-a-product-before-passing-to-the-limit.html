@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>655 · How do products pass through reduction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-5">Geometry path · 18 of 32</a>
+<a aria-label="Previous on the Geometry path · 653 · What if the maps fail to commute with reduction?" href="when-a-map-falls-back-to-zero.html#geometry-track">Previous · 653</a>
+<a aria-label="Next on the Geometry path · 659 · What exactly cancels in an alternating trace?" href="the-cancellation-inside-a-complex.html#geometry-track">Next · 659</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-66">Volume VII</a>
+<a href="curriculum.html#unit-66">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 655 · Keep the coefficient systems compatible</p>
+<h1>How do products pass through reduction?</h1>
+<p>Two classes have made it through every reduction. Multiply them at every level. Is the result still one integral class? Test a concrete square of residues, then read a theorem whose variables also keep track of three cohomological degrees.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-cohomology.html#reduction-product-identity">Reduction of a cohomology product</a></p>
+<p>Denote a finite-level product by μₙ. A cup product in cohomology combines classes in degrees i and j to make one in degree i+j. Use integers n≥m for precision levels and k for the output degree. The <a href="concepts/book-adic-cohomology.html#adic-map-condition">map condition</a> for one input now has a version for two. Separate this mathematical assertion from the <a href="concepts/book-reciprocity-source.html#verification-scope">evidence provided by a source comparison</a>.</p>
+<figure>
+<svg viewBox="0 0 400 196" role="img" aria-label="The first row is modulo 27 and the second modulo nine. Follow the right arrow down after multiplying, then compare with reducing both inputs before multiplying." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two paths to level nine</text>
+<rect x="49" y="52" width="112" height="44" rx="5" fill="#d5e9dc"/>
+<text x="105" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">17, 13</text>
+<line x1="174" y1="77" x2="226" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="217.32" y1="81.97" x2="226" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="217.32" y1="72.03" x2="226" y2="77" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="65" font-size="15" fill="#133830" text-anchor="middle">product</text>
+<rect x="239" y="52" width="112" height="44" rx="5" fill="#d5e9dc"/>
+<text x="295" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="49" y="136" width="112" height="44" rx="5" fill="#d5e9dc"/>
+<text x="105" y="164" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">8, 4</text>
+<line x1="105" y1="99" x2="105" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="100.03" y1="122.32" x2="105" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="109.97" y1="122.32" x2="105" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="174" y1="161" x2="226" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="217.32" y1="165.97" x2="226" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="217.32" y1="156.03" x2="226" y2="161" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="149" font-size="15" fill="#133830" text-anchor="middle">product</text>
+<rect x="239" y="136" width="112" height="44" rx="5" fill="#d5e9dc"/>
+<text x="295" y="164" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="295" y1="99" x2="295" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="290.03" y1="122.32" x2="295" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="299.97" y1="122.32" x2="295" y2="131" stroke="#48695d" stroke-width="2"/>
+</svg>
+<figcaption>The first row is modulo 27 and the second modulo nine. Follow the right arrow down after multiplying, then compare with reducing both inputs before multiplying.</figcaption>
+</figure>
+<h2>What equality is required at every pair of levels?</h2>
+<p class="math" data-tex-display="\rho\,\mu_n(x,y)=\mu_m(\rho x,\rho y)" style="--fit:9.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mtext> </mtext><msub><mi>μ</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>μ</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>ρ</mi><mi>x</mi><mo separator="true">,</mo><mi>ρ</mi><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho\,\mu_n(x,y)=\mu_m(\rho x,\rho y)</annotation></semantics></math></span></p>
+<p>The symbols ρ denote reductions in the indicated degrees. Verify the two rows, then use the identity on arbitrary compatible families. Inspect <code>Challenge.lean</code> at 7581–7582, <code>Product.lean</code> at 114–116 and the corresponding name in <code>comparator.json</code> at pin 9924a353b.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have 17·13=221=8·27+5, and 8·4=32≡5 modulo nine. In general the right side on compatible families is μₘ(xₘ,yₘ), so the level products obey every required reduction. This argument needs the identity at all levels, not a successful numerical test.</p>
+<p>The hypothesis e compares levels m≤n. The hypothesis h records i+j=k. The statement of <code>red_mul</code> agrees through the equality in both files. The challenge ends in <code>sorry</code>. The implementation starts a proof with <code>by</code> and a rewrite using earlier results. The name <code>EtaleCohomologyTheory.red_mul</code> is at zero-based index 1386 in <code>theorem_names</code>. These observations locate a target and a proof script.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A matching signature and a named target are source evidence. Compiling the proof term and checking its dependencies are separate tasks." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What each file supplies</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">file</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">observation</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Challenge</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">statement</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Product</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">rewrite proof</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">comparator</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">target name</text>
+</svg>
+<figcaption>A matching signature and a named target are source evidence. Compiling the proof term and checking its dependencies are separate tasks.</figcaption>
+</figure>
+</details>
+<p class="reason">A compatible product gives a way to pair classes. For a curve the target of a degree-one pairing has a nontrivial return of its own. A Tate twist will tell us which power of the field size appears.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At ℓ=5 compare levels 125 and 25 with inputs 31 and 17. Verify the ordinary product. Then replace only the product at level 125 by twice that product. Give the failing congruence and explain which part of the source statement it violates.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce 527 first modulo 125 and then modulo 25. Keep i=j=k=0 and distinguish changing μ from changing the input level.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The high product is 27 and its reduction is 2. The lower product 6·17=102 also gives 2. Doubling the high product gives 54 and a reduction of 4, so 4≠2 modulo twenty-five. This violates the equality of the two paths even though the level and degree hypotheses still hold.</p>
+<p class="answer-note">Our altered operation is a diagnostic example. The source assertion concerns the specific operation <code>mulN</code>. The source checker compares declarations and names. It makes no claim about elaboration or the axioms used.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7581-L7582">gln · Challenge.lean 7581–7582, statement of red_mul</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean#L114-L116">gln · Product.lean 114–116, the reduction identity</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json">gln · comparator.json at 9924a353b</a></p>
+<div class="book-links">
+<a href="one-name-two-files.html">Review · 481 · Which file states the challenge and which supplies the term?</a>
+<a href="why-the-limit-comes-first.html">Previous · 654 · Why must the limit come before the tensor product?</a>
+<a href="why-the-one-twist-divides.html">Next · 656 · Which twist divides by the field size?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

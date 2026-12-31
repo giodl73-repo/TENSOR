@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>632 · How can an empty rational column still cover a point? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-4">Geometry path · 13 of 32</a>
+<a aria-label="Previous on the Geometry path · 630 · Workshop · What can a zero trace hide?" href="workshop-a-zero-that-moves.html#geometry-track">Previous · 630</a>
+<a aria-label="Next on the Geometry path · 636 · What does a stalk remember over a field?" href="labels-at-a-geometric-point.html#geometry-track">Next · 636</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 632 · Read a sheaf on a covering</p>
+<h1>How can an empty rational column still cover a point?</h1>
+<p>At x=2 over seven the column y²=6 has no rational height. Yet the same column, regarded as a space over the base point, is an étale cover. Resolve the apparent contradiction and give an example where we also need more than one map.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#etale-covering">An étale covering family</a></p>
+<p>Write k for the field of size seven and K=k[u]/(u²−6). The <a href="concepts/book-two-charts.html#geometric-fiber-orbit">geometric heights</a> are u and −u. The space Spec k has one point. A covering for the étale topology consists of <a href="concepts/book-etale-covers.html#etale-lift">étale maps</a> whose images together contain every point of the target. A section of a map would be a choice upstairs over the target itself.</p>
+<figure>
+<svg viewBox="0 0 400 254" role="img" aria-label="The first cycle is the action on geometric heights. The label 0 on the right denotes the zero ideal of k. Count orbits before asking for a fixed height." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One closed point, two labels</text>
+<text x="108.25" y="233" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">K over k</text>
+<line x1="115.25" y1="90.75" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="110.28" y1="158.57" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="120.22" y1="158.57" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<circle cx="108.25" cy="66.75" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="108.25" y="72.75" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<line x1="101.25" y1="167.25" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<line x1="106.22" y1="99.43" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<line x1="96.28" y1="99.43" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<circle cx="108.25" cy="191.25" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="108.25" y="197.25" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<text x="292.75" y="233" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">target</text>
+<circle cx="292.75" cy="92" r="34" fill="none" stroke="#a44320" stroke-width="1.6"/>
+<line x1="323.75" y1="78" x2="326.75" y2="96" stroke="#a44320" stroke-width="2"/>
+<line x1="320.42" y1="88.26" x2="326.75" y2="96" stroke="#a44320" stroke-width="2"/>
+<line x1="330.22" y1="86.62" x2="326.75" y2="96" stroke="#a44320" stroke-width="2"/>
+<circle cx="292.75" cy="129" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="292.75" y="135" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>The first cycle is the action on geometric heights. The label 0 on the right denotes the zero ideal of k. Count orbits before asking for a fixed height.</figcaption>
+</figure>
+<h2>Can a surjective map lack a section?</h2>
+<p class="math" data-tex-display="\operatorname{Spec}K\longrightarrow\operatorname{Spec}k" style="--fit:13.53cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Spec</mi><mo>⁡</mo><mi>K</mi><mo>⟶</mo><mi mathvariant="normal">Spec</mi><mo>⁡</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\operatorname{Spec}K\longrightarrow\operatorname{Spec}k</annotation></semantics></math></span></p>
+<p>Use the derivative and the two spectra to check the cover. What direction would a ring map for a section have? Compare with covering the full s line by the squaring map on nonzero elements and the open subset where s−1 is invertible.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The polynomial u²−6 has no root in k, and 2u is a unit in K. The extension gives an étale map between one-point spaces, hence a cover. A section would give a k-algebra map K→k. Such a field map would be injective, impossible by size. After extending scalars to K we have two choices.</p>
+<p>On the line, squaring from the punctured line covers D(s), the locus where s is invertible. Every nonzero geometric value has a square root and the derivative is invertible there. The inclusion of D(s−1) is étale and contains zero. Together the maps cover the whole line even though the first misses zero and the second misses one.</p>
+<figure>
+<svg viewBox="0 0 400 187" role="img" aria-label="The two images are shown downstairs. Over some rational points in the left image every square root requires an extension." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Joint surjectivity</text>
+<rect x="13" y="48" width="270" height="93" rx="19" fill="#d5e9dc"/>
+<rect x="117" y="74" width="270" height="93" rx="19" fill="#f9deca"/>
+<rect x="117" y="74" width="166" height="67" rx="17" fill="#e8e2f5"/>
+<text x="65" y="115" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">s = 1</text>
+<text x="334" y="115" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">s = 0</text>
+<text x="200" y="114" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">s ≠ 0, 1</text>
+<text x="39" y="68" font-size="16" fill="#08614e" text-anchor="start">image of squaring</text>
+<text x="360" y="160" font-size="16" fill="#a44320" text-anchor="end">open D(s−1)</text>
+</svg>
+<figcaption>The two images are shown downstairs. Over some rational points in the left image every square root requires an extension.</figcaption>
+</figure>
+</details>
+<p class="reason">An ordinary open set meets itself in itself. An étale cover can meet itself in multiple ways. Those meetings determine which choices made upstairs descend.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the squaring map by the polynomial y⁵=s in characteristic five. It reaches every geometric value. Is it an étale cover? Also decide whether the family D(s),D(s²) covers the affine line.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Separate the two tests. Use a first-order lift for the polynomial and find a point missing from both open images.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For y⁵=s the input ε above zero admits no lift through the root zero. This surjective map is not étale. Both open inclusions are étale, but D(s²)=D(s), so both omit zero and the family fails to cover.</p>
+<p class="answer-note">Surjectivity, étaleness and existence of a section answer three distinct questions. The cover by a quadratic field is useful precisely because it supplies local choices without a chosen global one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PF">The Stacks Project · Étale coverings, §59.27</a>
+<a href="https://stacks.math.columbia.edu/tag/04JI">The Stacks Project · Schemes étale over a point, §58.2</a></p>
+<div class="book-links">
+<a href="a-point-without-a-height.html">Review · 607 · Can one closed point have two heights?</a>
+<a href="lifting-one-root-at-a-time.html">Previous · 631 · Can a chosen root follow a moving input?</a>
+<a href="the-overlap-of-a-field-with-itself.html">Next · 633 · Why does a one-point cover meet itself twice?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

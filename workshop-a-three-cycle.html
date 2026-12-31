@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>640 · Workshop · Which way does Frobenius turn? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 640 · Read a sheaf on a covering</p>
+<h1>Workshop · Which way does Frobenius turn?</h1>
+<p>A student has implemented Frobenius on a finite cover and tried every fixed-point count for the first six extensions. All six agree. Can the implementation still run backward? Use a cover where tracking a single label can reveal a mistake.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#frobenius-cycle-direction">Direction of a Frobenius cycle</a></p>
+<p>Let k have two elements and let K=k[u]/(u³+u+1). The map Spec K→Spec k is our candidate cover. Name a root in an algebraic closure u as well. Work with the <a href="concepts/book-etale-covers.html#geometric-stalk">geometric labels</a> of its three embeddings. Use arithmetic Frobenius F and its inverse separately.</p>
+<figure>
+<svg viewBox="0 0 400 254" role="img" aria-label="Read clockwise from the top in each diagram. Check the return to u using the size of the extension. On a fixed set of labels the two permutations are inverse." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two directions on three labels</text>
+<text x="108.25" y="233" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">arithmetic</text>
+<line x1="120.25" y1="87.53" x2="150.16" y2="139.34" stroke="#08614e" stroke-width="2"/>
+<line x1="141.52" y1="134.31" x2="150.16" y2="139.34" stroke="#08614e" stroke-width="2"/>
+<line x1="150.12" y1="129.34" x2="150.16" y2="139.34" stroke="#08614e" stroke-width="2"/>
+<circle cx="108.25" cy="66.75" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="108.25" y="72.75" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<line x1="138.16" y1="160.12" x2="78.34" y2="160.13" stroke="#08614e" stroke-width="2"/>
+<line x1="87.02" y1="155.16" x2="78.34" y2="160.13" stroke="#08614e" stroke-width="2"/>
+<line x1="87.02" y1="165.09" x2="78.34" y2="160.13" stroke="#08614e" stroke-width="2"/>
+<circle cx="162.16" cy="160.12" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="162.16" y="166.12" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u²</text>
+<line x1="66.34" y1="139.34" x2="96.25" y2="87.53" stroke="#08614e" stroke-width="2"/>
+<line x1="96.21" y1="97.53" x2="96.25" y2="87.53" stroke="#08614e" stroke-width="2"/>
+<line x1="87.61" y1="92.57" x2="96.25" y2="87.53" stroke="#08614e" stroke-width="2"/>
+<circle cx="54.34" cy="160.13" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="54.34" y="166.13" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u⁴</text>
+<text x="292.75" y="233" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">geometric</text>
+<line x1="304.75" y1="87.53" x2="334.66" y2="139.34" stroke="#a44320" stroke-width="2"/>
+<line x1="326.02" y1="134.31" x2="334.66" y2="139.34" stroke="#a44320" stroke-width="2"/>
+<line x1="334.62" y1="129.34" x2="334.66" y2="139.34" stroke="#a44320" stroke-width="2"/>
+<circle cx="292.75" cy="66.75" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="292.75" y="72.75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">u</text>
+<line x1="322.66" y1="160.12" x2="262.84" y2="160.13" stroke="#a44320" stroke-width="2"/>
+<line x1="271.52" y1="155.16" x2="262.84" y2="160.13" stroke="#a44320" stroke-width="2"/>
+<line x1="271.52" y1="165.09" x2="262.84" y2="160.13" stroke="#a44320" stroke-width="2"/>
+<circle cx="346.66" cy="160.12" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="346.66" y="166.12" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">u⁴</text>
+<line x1="250.84" y1="139.34" x2="280.75" y2="87.53" stroke="#a44320" stroke-width="2"/>
+<line x1="280.71" y1="97.53" x2="280.75" y2="87.53" stroke="#a44320" stroke-width="2"/>
+<line x1="272.11" y1="92.57" x2="280.75" y2="87.53" stroke="#a44320" stroke-width="2"/>
+<circle cx="238.84" cy="160.13" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="238.84" y="166.13" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">u²</text>
+</svg>
+<figcaption>Read clockwise from the top in each diagram. Check the return to u using the size of the extension. On a fixed set of labels the two permutations are inverse.</figcaption>
+</figure>
+<h2>Which result can a count certify?</h2>
+<p class="math" data-tex-display="u^4=u^2+u,\qquad u^8=u" style="--fit:9.03cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>u</mi><mn>4</mn></msup><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mi>u</mi><mo separator="true">,</mo><mspace width="2em"/><msup><mi>u</mi><mn>8</mn></msup><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">u^4=u^2+u,\qquad u^8=u</annotation></semantics></math></span></p>
+<p>Check irreducibility and the derivative. Compute the first six fixed-label counts and the dimensions of invariant functions on these labels over a coefficient field of five elements. Use the <a href="concepts/book-etale-covers.html#finite-local-system">permutation model</a> and explain why the two directions give the same dimensions.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The cubic has no root over two, so it is irreducible. The derivative u²+1 is nonzero at a root. The extension is separable and has eight elements. From u³=u+1 we get u⁴=u²+u and squaring gives u⁸=u. These labels are distinct, since u has degree three.</p>
+<p>The two cycles have fixed-label counts 0,0,3,0,0,3 over the first six extensions. The orbit counts are 1,1,3,1,1,3. These are the dimensions of invariant functions. Inversion leaves all orbits of each power unchanged, yet sends u to u⁴ instead of u². A one-label test distinguishes them.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="A transitive cycle has no fixed labels but still supports constant functions. Both rows are identical for the two directions of the cycle." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two tests of the return</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">degree</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="155.4" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="206.8" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="258.2" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="309.6" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="75" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">fixed</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="155.4" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="206.8" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="206.8" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="258.2" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="309.6" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">orbits</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="155.4" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="206.8" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="206.8" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="258.2" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="309.6" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>A transitive cycle has no fixed labels but still supports constant functions. Both rows are identical for the two directions of the cycle.</figcaption>
+</figure>
+<div class="lab">
+<h3>Turn a cycle in both directions</h3>
+<p>Number the labels from 0 through d−1 in arithmetic order. Predict which index receives 0 when you take r steps forward or backward. Change only the direction. Do any of the fixed counts or invariant dimensions change?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Cycle length d<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Steps r<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option>
+</select></label>
+<label>Direction<select>
+<option value="1">Arithmetic</option><option value="-1">Geometric</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Zero maps to 1. Fixed labels 0. Invariant dimension 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Zero maps to 1. Fixed labels 0. Invariant dimension 1." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">1 step on 3 labels</text>
+<text x="352" y="61" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<line x1="352" y1="78" x2="48" y2="189" stroke="#08614e" stroke-width="2"/>
+<circle cx="352" cy="78" r="6" fill="#08614e"/>
+<circle cx="48" cy="189" r="6" fill="#08614e"/>
+<text x="352" y="220" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<text x="200" y="61" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<line x1="200" y1="78" x2="352" y2="189" stroke="#08614e" stroke-width="2"/>
+<circle cx="200" cy="78" r="6" fill="#08614e"/>
+<circle cx="352" cy="189" r="6" fill="#08614e"/>
+<text x="200" y="220" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<text x="48" y="61" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<line x1="48" y1="78" x2="200" y2="189" stroke="#a44320" stroke-width="4"/>
+<circle cx="48" cy="78" r="6" fill="#a44320"/>
+<circle cx="200" cy="189" r="6" fill="#a44320"/>
+<text x="48" y="220" fill="#133830" font-size="18" text-anchor="middle">0</text>
+</svg>
+<figcaption>Each upper label maps to the lower label at the end of its segment. The distinguished segment begins at zero. Only vertical segments give fixed labels.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The order-two case hid the choice of inverse completely. We will use a specified convention to turn the action at each point into a trace, first for square roots and then for a longer cycle.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over three use K given by v³−v−1=0. Prove that it defines an étale cover, find both images of v, and give the section counts of the root sheaf and dimensions of invariant functions over extensions of degrees two and three. Can either list certify the direction?</p>
+<p><strong>Scoring.</strong> Give 2 points for the étale cover, 2 for the two explicit images, 2 for fixed labels and orbit dimensions and 2 for the inverse test with an explanation.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test all three residues. Start from v³=v+1, apply the cube to v+1 and use characteristic three. For a root sheaf count fixed labels. For invariant functions count orbits.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There is no root in the prime field and the derivative is −1. This gives a separable cubic field. The arithmetic cycle is v, v+1, v+2, then v, so geometric Frobenius takes v to v+2. The fixed-label counts are 0 and 3 and the invariant dimensions 1 and 3. Neither list distinguishes the inverse cycle.</p>
+<p class="answer-note">A permutation trace counts fixed labels. Once we take a character component of a larger permutation space the two directions can have different traces.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/04JI">The Stacks Project · Schemes étale over a point, §58.2</a>
+<a href="https://stacks.math.columbia.edu/tag/03QW">The Stacks Project · Galois action on stalks, §59.56</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=25">J. S. Milne · Lectures on Étale Cohomology, §3, The étale fundamental group</a></p>
+<div class="book-links">
+<a href="labels-at-a-geometric-point.html">Review · 636 · What does a stalk remember over a field?</a>
+<a href="a-return-without-a-field-extension.html">Previous · 639 · What exchanges roots over an algebraically closed field?</a>
+<a href="make-a-line-out-of-a-cover.html">Next · 641 · Where does the sign line live?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d, r, s) {
+  const {line,point,label,green,rust}=experiment;
+  const pos=j=>48+304*j/(d-1),move=j=>(j+s*r%d+d)%d;
+  let svg=label(200,28,r+(r===1?" step on ":" steps on ")+d+" labels"),fixed=0,orbits=0;
+  const visited=new Set();
+  for(let j=d-1;j>=0;j--){
+   if(!visited.has(j)){orbits++;let k=j;while(!visited.has(k)){visited.add(k);k=move(k);}}
+   if(j===move(j))fixed++;
+   const x=pos(j),y=pos(move(j)),c=j?green:rust;
+   svg+=label(x,61,j)+line(x,78,y,189,c,j?2:4)+point(x,78,6,c)+point(y,189,6,c)+label(x,220,j);
+  }
+  return {message:"Zero maps to "+move(0)+". Fixed labels "+fixed+". Invariant dimension "+orbits+".",svg};
+});
+</script>
+</body>
+</html>

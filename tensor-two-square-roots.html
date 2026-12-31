@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>643 · When does a tensor of sign lines become constant? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-65">Volume VII</a>
+<a href="curriculum.html#unit-65">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 643 · Turn a cover into a trace function</p>
+<h1>When does a tensor of sign lines become constant?</h1>
+<p>A product of sign tables is easy to calculate. An isomorphism of the corresponding sheaves must still work after changing either local choice of square root. Build that isomorphism and identify a point where cancelling a square may mislead us about the domain.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-sheaves.html#kummer-tensor-law">The tensor law for Kummer lines</a></p>
+<p>On an open set U assume f and g are invertible regular functions in odd characteristic. Denote their <a href="concepts/book-trace-sheaves.html#cubic-kummer-pullback">pulled-back sign lines</a> by K(f) and K(g). After an étale cover choose roots r and s. Use the frame eᵣ=δᵣ−δ₋ᵣ and similarly eₛ. The two choices together are available on the fiber product of their covers.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The signs in the first two columns indicate changes of the local roots. Check all four transitions. Equality in the last columns is the descent test." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Track the chosen frames</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">s</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">eᵣ ⊗ eₛ</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">eᵣₛ</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+</text>
+</svg>
+<figcaption>The signs in the first two columns indicate changes of the local roots. Check all four transitions. Equality in the last columns is the descent test.</figcaption>
+</figure>
+<h2>Does multiplication respect every relabeling?</h2>
+<p class="math" data-tex-display="e_r\otimes e_s\longmapsto e_{rs}" style="--fit:15.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>r</mi></msub><mo>⊗</mo><msub><mi>e</mi><mi>s</mi></msub><mo>⟼</mo><msub><mi>e</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_r\otimes e_s\longmapsto e_{rs}</annotation></semantics></math></span></p>
+<p>Check that the rule is an isomorphism on the chosen cover and descends to U. Use it for f=x(x−1) and g=x(x+1). At seven compare x=2 and x=4 after cancelling the square. Which point is still missing?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each chosen vector is a basis of a line, so the rule is locally invertible. A sign change of either root changes both sides by that sign. Hence the maps agree on every overlap, defining an isomorphism by the <a href="concepts/book-gluing-proofs.html#sheaf-axiom">sheaf rule</a>. In particular K(f) tensor K(f) is constant since f² has global root f.</p>
+<p>For the two polynomials we have fg=x²(x²−1). Dividing the product root by x identifies the line with K(x²−1) on U. At seven the two simplified values are 3 and 15≡1, giving signs −1 and 1. The point x=0 is still outside U even though the simplified polynomial has nonzero value there.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The middle entries are the two radicands modulo seven. At four both are nonsquares, so the tensor return is positive. The last row is outside the domain of the identification." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A product at seven</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 2</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">2 · 6</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 4</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">5 · 6</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 0</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">outside U</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">two zeros</text>
+</svg>
+<figcaption>The middle entries are the two radicands modulo seven. At four both are nonsquares, so the tensor return is positive. The last row is outside the domain of the identification.</figcaption>
+</figure>
+</details>
+<p class="reason">A simplified line can extend across a point where both original factors were undefined. Next we will compare two ways of extending a line at just such a point.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On the punctured line over five tensor K(x) with K(2x). Give the trace at every nonzero rational input and over 25 elements. Is the line constant over the original field? Does it become constant geometrically?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The product is 2x². Divide by x and ask where the constant 2 has a chosen square root. A constant sheaf over the original base has identity returns.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The result is the pullback of K at 2, with trace −1 at every nonzero input over five. It has nontrivial arithmetic action, so it is not the constant sheaf over five. Over 25 elements the root of 2 exists, yielding trace 1 everywhere and a constant line. This also proves geometric constancy.</p>
+<p class="answer-note">A constant numerical function on one finite set of inputs need not come from a constant sheaf over the ground field. The extension-field and descent data carry more information.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+<a href="a-return-without-a-field-extension.html">Review · 639 · What exchanges roots over an algebraically closed field?</a>
+<a href="pull-back-the-signs.html">Previous · 642 · How does a polynomial move a sheaf?</a>
+<a href="two-ways-to-fill-the-puncture.html">Next · 644 · What belongs at the missing point?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

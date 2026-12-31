@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>613 · What is the linear map behind a failed repair? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-62">Volume VII</a>
+<a href="curriculum.html#unit-62">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 613 · Find the obstruction in a Laurent expansion</p>
+<h1>What is the linear map behind a failed repair?</h1>
+<p>We want to know whether a prescribed difference h can be produced by choosing a regular function on each chart. Before guessing which exponents are missing, build the map that takes two proposed corrections and reports their difference. Its kernel will also tell us when two repairs are the same.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-coherent-classes.html#cech-difference-map">The two-chart difference map</a></p>
+<p>Write R(U), R(V) and R(W) for the regular functions on our two affine charts and their intersection W. On W use the basis 1,y and coefficients in k[x,x⁻¹], the Laurent polynomials. The <a href="concepts/book-gluing-proofs.html#cech-quotient">Čech calculation</a> here uses just one linear map δ. Our convention is U minus V.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Read the first two images before subtracting. The final row indicates one way two choices of corrections can give the same difference." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Restrict to the overlap</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x + 2y</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x + 2y</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">from U</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">t − v</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x⁻¹ − x⁻²y</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">from V</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">c</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">c</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">either</text>
+</svg>
+<figcaption>Read the first two images before subtracting. The final row indicates one way two choices of corrections can give the same difference.</figcaption>
+</figure>
+<h2>Which pairs make the same repair?</h2>
+<p class="math" data-tex-display="\delta(u,v_0)=u|_W-v_0|_W" style="--fit:9.93cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><msub><mi mathvariant="normal">∣</mi><mi>W</mi></msub><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><msub><mi mathvariant="normal">∣</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\delta(u,v_0)=u|_W-v_0|_W</annotation></semantics></math></span></p>
+<p>Find the image of the pair in the first two rows and compare it with the image after adding a common scalar c. Could two solutions to the same problem differ by more than this? Use the result about <a href="concepts/book-coherent-classes.html#constant-regular-functions">global functions</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>After converting t to x⁻¹ and v to x⁻²y, the difference is x−x⁻¹+(2+x⁻²)y. Replacing the pair by (x+2y+c,t−v+c) leaves this unchanged. If two solutions have equal images then their difference lies in the kernel. By gluing, that pair is a global function, hence a common constant.</p>
+<p>The quotient R(W) by the image of δ is called its cokernel. Here it computes the first cohomology H¹(E,O). We use the supplied affine-cover theorem for quasi-coherent sheaves, which applies because O comes from the coordinate modules on the charts and U, V and W are all affine. The kernel computes H⁰.</p>
+<figure>
+<svg viewBox="0 0 400 187" role="img" aria-label="Adding the same constant shifts both choices without changing the difference. Subtracting any two successful repairs gives such a pair of constants." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same constant on both sides</text>
+<rect x="13" y="48" width="270" height="93" rx="19" fill="#d5e9dc"/>
+<rect x="117" y="74" width="270" height="93" rx="19" fill="#f9deca"/>
+<rect x="117" y="74" width="166" height="67" rx="17" fill="#e8e2f5"/>
+<text x="65" y="115" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">u + c</text>
+<text x="334" y="115" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">v₀ + c</text>
+<text x="200" y="114" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">δ unchanged</text>
+<text x="39" y="68" font-size="16" fill="#08614e" text-anchor="start">U</text>
+<text x="360" y="160" font-size="16" fill="#a44320" text-anchor="end">V</text>
+</svg>
+<figcaption>Adding the same constant shifts both choices without changing the difference. Subtracting any two successful repairs gives such a pair of constants.</figcaption>
+</figure>
+</details>
+<p class="reason">We have classified the ambiguity in a successful repair. The cokernel will tell us exactly when success is possible.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Find a pair with difference 1+x²+3x⁻¹+(x−4x⁻³)y over the rationals. Normalize the U function to vanish at (0,0). Can a different normalized pair work?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start with u=1+x²+xy. Put all remaining terms on V, remembering the minus sign. Then shift both functions by a common constant.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take v₀=−3t+4tv. Subtracting it gives the required terms 3x⁻¹−4x⁻³y. Now subtract 1 from both choices, giving u=x²+xy and v₀=−1−3t+4tv. The value condition fixes the only free constant, so this pair is unique.</p>
+<p class="answer-note">For a general sheaf or cover the first Čech computation can require more terms or more hypotheses. We used affineness at the point where we interpreted the quotient as cohomology.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/01X8">The Stacks Project · Čech cohomology of quasi-coherent sheaves, §30.2</a>
+<a href="https://stacks.math.columbia.edu/tag/01XS">The Stacks Project · Cohomology of projective space, §30.8</a></p>
+<div class="book-links">
+<a href="find-the-unrepairable-power.html">Review · 348 · Which disagreements can no change of chart remove?</a>
+<a href="why-the-global-height-vanishes.html">Previous · 612 · Why can no height term survive globally?</a>
+<a href="the-surviving-height.html">Next · 614 · Which single term defeats both charts?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

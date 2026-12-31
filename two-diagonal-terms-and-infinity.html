@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>629 · What cancels the extra coefficient for a sextic? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 629 · Extract a trace modulo the characteristic</p>
+<h1>What cancels the extra coefficient for a sextic?</h1>
+<p>The cubic power sum left one exponent. A quintic leaves two, as the matrix predicts. But for a sextic a third power can survive. Before enlarging the matrix, look at the chart at infinity.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#hyperelliptic-trace-mod-p">The two diagonal terms in genus two</a></p>
+<p>Write fᵐ as the sum of cⱼxʲ, where m=(p−1)/2. Let r be the number of rational points at infinity. Then N=p+Σχ(f(x))+r. By the <a href="concepts/book-hasse-invariant.html#hasse-witt-columns">column rule</a>, the two diagonal entries are c at p−1 and at 2(p−1). We want their sum to give p+1−N in the prime field.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The columns refer to exponents in the cube of each listed polynomial. The highlighted top term is real. Find its partner in the correction 1−r." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At seven with m = 3</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">f</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">6</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">12</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">18</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x⁵−x+1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x⁶+1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The columns refer to exponents in the cube of each listed polynomial. The highlighted top term is real. Find its partner in the correction 1−r.</figcaption>
+</figure>
+<h2>Where does the upper endpoint go?</h2>
+<p class="math" data-tex-display="a\equiv1-r+\sum_{j=1}^3 c_{j(p-1)}" style="--fit:9.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>≡</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>c</mi><mrow><mi>j</mi><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">a\equiv1-r+\sum_{j=1}^3 c_{j(p-1)}</annotation></semantics></math></span></p>
+<p>Use zero coefficients beyond the degree. Prove the displayed congruence modulo p by summing powers. In degree six let d be the leading coefficient. Use the <a href="concepts/book-two-charts.html#even-degree-infinity">second chart</a> to express r and identify the final coefficient.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The constant sums to zero and each positive multiple of p−1 contributes −1 to the power sum. Since deg fᵐ≤3(p−1), the stated three slots suffice after changing the sign. For degree five r=1 and the top slot is absent. For degree six r=1+χ(d), and the top coefficient is dᵐ≡χ(d). Thus 1−r cancels exactly that coefficient.</p>
+<p>At seven for x⁶+1 the affine values are 1 at zero and 2 at all six other inputs. Both are nonzero squares. We obtain N=14+2=16 and a=8−16=−8≡6. The two diagonal entries give 3+3=6 as promised.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The last two individual contributions cancel. The scalar left after their cancellation is the matrix trace reduced modulo seven." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Terms for the monic sextic</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">c₆</text>
+<rect x="165.43" y="55" width="94.29" height="22" rx="3" fill="#08614e"/>
+<text x="267.71" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">c₁₂</text>
+<rect x="165.43" y="97" width="94.29" height="22" rx="3" fill="#08614e"/>
+<text x="267.71" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">c₁₈</text>
+<rect x="165.43" y="139" width="31.43" height="22" rx="3" fill="#08614e"/>
+<text x="204.86" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">1 − r</text>
+<rect x="134" y="181" width="31.43" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">sum</text>
+<rect x="165.43" y="223" width="188.57" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="240" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<line x1="165.43" y1="45" x2="165.43" y2="254" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The last two individual contributions cancel. The scalar left after their cancellation is the matrix trace reduced modulo seven.</figcaption>
+</figure>
+</details>
+<p class="reason">The same two diagonals work in both models for a reason that would be invisible in an affine count. In the workshop the trace will also hide a nonzero off-diagonal term.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seven use f=3x⁶+1. Determine the top coefficient and r. Count the points and check both diagonal coefficients. The derivative is 18x⁵, so all roots are simple.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For nonzero x the value is 4. Expand (3x⁶+1)³. Three is a nonsquare at seven.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The top coefficient is 27≡6=−1. The infinity count is zero, so 1−r=1 cancels it. All seven columns have two heights, giving N=14 and a=−6≡1. The two diagonal coefficients are 9 and 27, reducing to 2 and 6 with sum 1 modulo seven.</p>
+<p class="answer-note">Only the trace was obtained. A characteristic polynomial of a four-dimensional space in another cohomology theory would require more information, including a second independent point count.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/ICTPHyperellipticCurves.pdf#page=13">Andrew Sutherland · Computing L-functions of hyperelliptic curves, Hasse–Witt matrices</a>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a></p>
+<div class="book-links">
+<a href="the-same-coefficient-by-counting.html">Review · 623 · Why does the point count pick the same power?</a>
+<a href="which-index-gets-multiplied.html">Previous · 628 · Which index belongs to the pth power?</a>
+<a href="workshop-a-zero-that-moves.html">Next · 630 · Workshop · What can a zero trace hide?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>652 · What makes a list into one integral class? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-66">Volume VII</a>
+<a href="curriculum.html#unit-66">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 652 · Keep the coefficient systems compatible</p>
+<h1>What makes a list into one integral class?</h1>
+<p>Three entries are all valid cohomology classes at their own levels. Can they be the first entries of one integral class? Work first in degree zero where every reduction is ordinary arithmetic. Then read the same condition at the pinned source in any degree.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-cohomology.html#integral-adic-class">An integral ℓ-adic cohomology class</a></p>
+<p>Fix ℓ=3 away from the characteristic. On a connected geometric space the sections H⁰ of the constant sheaf with coefficients modulo 3ⁿ are just one residue. A reduction map forgets later digits. In higher degree it is induced on cohomology by the coefficient map. Use the <a href="concepts/book-lift-lab.html#compatible-residues">residue model</a> but keep the cohomology degree i fixed.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A family belongs to the product as soon as each entry has the right type. Check the two downward transitions in each column before using the stronger name inverse limit." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two proposed families</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">modulus</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">family A</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">family B</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">27</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">17</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">16</text>
+</svg>
+<figcaption>A family belongs to the product as soon as each entry has the right type. Check the two downward transitions in each column before using the stronger name inverse limit.</figcaption>
+</figure>
+<h2>Which equations cut out the limit?</h2>
+<p class="math" data-tex-display="\rho_{n,m}(x_n)=x_m\quad(m\le n)" style="--fit:8.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>n</mi><mo separator="true">,</mo><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mi>m</mi></msub><mspace width="1em"/><mo stretchy="false">(</mo><mi>m</mi><mo>≤</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_{n,m}(x_n)=x_m\quad(m\le n)</annotation></semantics></math></span></p>
+<p>Here ρ denotes reduction. Prove that adjacent compatibility at every level suffices if reductions compose and identity reductions are identities. Then inspect <code>AdicCohomology.lean</code> at the <a href="concepts/book-reciprocity-source.html#pinned-comparison">pinned revision</a> 9924a353b. Locate the ambient product and the condition on its members.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have 17≡8 modulo nine and 8≡2 modulo three. For the second family 16≡7 modulo nine, so it fails. An extension of A exists by using the integer 17 at every level. In a general infinite family, composing the finitely many adjacent reductions between any n and m verifies that pair. The reverse implication follows by taking m=n−1.</p>
+<p>In the cited file lines 301–314 define the coefficient objects and their reductions. Lines 315–317 pass to cohomology. At 318 the dependent function type indexes the product by n. At 319 <code>carrier</code> requires the reduction identity for all n,m and proofs of the inequality. The three following lines address closure under addition, zero and scalar multiplication.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The final condition applies to every pair in range. If natural numbers include zero, the coefficient ring at n=0 is modulo one and adds no choice." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reading the definition</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">line 315</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one level</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">fix i</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">line 318</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">product</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">all n</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">line 319</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">submodule</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">impose ρ</text>
+</svg>
+<figcaption>The final condition applies to every pair in range. If natural numbers include zero, the coefficient ring at n=0 is modulo one and adds no choice.</figcaption>
+</figure>
+</details>
+<p class="reason">Compatible classes give the input to a map of towers. A candidate operation on each level must itself respect reduction, even if a few sample families happen to pass.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At ℓ=5 start with 4 modulo five and 19 modulo twenty-five. How many choices at modulus 125 continue this pair? Give two infinite extensions and explain why a finite prefix can never establish compatibility of an unexamined list.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Add multiples of 25, keeping representatives in the interval from 0 through 124. Any fixed integer determines an entire sequence by reduction.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The five choices are 19,44,69,94,119. The integers 19 and 44 give two infinite compatible extensions. A list could use the same prefix and then put 20 at the third level, which would fail. A formula and proof for all transitions give more than a prefix check.</p>
+<p class="answer-note">This is a reading of the written definition and an arithmetic model in degree zero. It does not assert that every higher-degree class lifts along every coefficient reduction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=119">J. S. Milne · Lectures on Étale Cohomology, §19, Finiteness and ℓ-adic coefficients</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/SmallRank/EtaleCohomology/WeilCohomology/AdicCohomology.lean#L301-L314">gln · Coefficients and reduction, AdicCohomology.lean 301–314</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/SmallRank/EtaleCohomology/WeilCohomology/AdicCohomology.lean#L315-L335">gln · Integral and rational cohomology, AdicCohomology.lean 315–335</a></p>
+<div class="book-links">
+<a href="one-more-residue-digit.html">Review · 517 · Can the second digit change the phase?</a>
+<a href="which-prime-counts-the-roots.html">Previous · 651 · Why introduce a second prime?</a>
+<a href="when-a-map-falls-back-to-zero.html">Next · 653 · What if the maps fail to commute with reduction?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>650 · Workshop · Which sheaf gives the Gauss sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-4">Geometry path · 16 of 32</a>
+<a aria-label="Previous on the Geometry path · 642 · How does a polynomial move a sheaf?" href="pull-back-the-signs.html#geometry-track">Previous · 642</a>
+<a aria-label="Next on the Geometry path · 653 · What if the maps fail to commute with reduction?" href="when-a-map-falls-back-to-zero.html#geometry-track">Next · 653</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-65">Volume VII</a>
+<a href="curriculum.html#unit-65">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 650 · Turn a cover into a trace function</p>
+<h1>Workshop · Which sheaf gives the Gauss sum?</h1>
+<p>A familiar Gauss sum has reappeared as the sum of traces of one sheaf. Verify the input at zero, predict the effect of changing the additive character and check a genuinely new input after extending the field. Only then should we ask a theorem to compute the sum globally.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-sheaves.html#gauss-sum-sheaf">A Gauss sum as a sum of stalk traces</a></p>
+<p>Over five let ζ be a primitive fifth root of unity. On the punctured line take the <a href="concepts/book-trace-sheaves.html#mixed-character-line">tensor of K and the additive line</a> pulled back in the second factor along x↦ax. Use a≠0 in the base field. Apply <a href="concepts/book-trace-sheaves.html#extension-by-zero">extension by zero</a> at the missing origin. Call the trace sum G(a).</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The zero row comes from the chosen boundary stalk. In each nonzero row read the sign separately from the exponent. Try permuting the second sum into the order of the first." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The five contributions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(x)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a = 1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a = 2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">ζ</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">ζ²</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−ζ²</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−ζ⁴</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−ζ³</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">−ζ</text>
+<rect x="17" y="252" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="278" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="278" font-size="19" fill="#133830" text-anchor="middle">ζ⁴</text>
+<rect x="293" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="278" font-size="19" fill="#133830" text-anchor="middle">ζ³</text>
+</svg>
+<figcaption>The zero row comes from the chosen boundary stalk. In each nonzero row read the sign separately from the exponent. Try permuting the second sum into the order of the first.</figcaption>
+</figure>
+<h2>How does a change of scale affect the whole sum?</h2>
+<p class="math" data-tex-display="G(a)=\chi(a)G(1)" style="--fit:12.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>G</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(a)=\chi(a)G(1)</annotation></semantics></math></span></p>
+<p>Set y=ax and justify the multiplier. At a=2 test the table. Next use the field with 25 elements and u²=2. Compare the trace at the old input 2 with that at 1+u. Explain why simply squaring the old sum would miss information.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The substitution permutes the nonzero inputs. The new sign is χ(y/a)=χ(y)χ(a), giving the displayed identity. At five, 2 is a nonsquare. Each exponent in the second sum therefore has the opposite sign from its coefficient in the first sum.</p>
+<p>At a=2 and x=2 the original value is −ζ⁴, so its second return is ζ⁸=ζ³. At x=1+u the norm is −1, a square, and the field trace of 2x is 4. This new input contributes ζ⁴. Squaring a sum introduces cross terms and never evaluates the new points. Even summing the individual squares would account for only the old inputs.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first two inputs are defined over five. The final one is a member of a new degree-two orbit. Its trace requires both field operations." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Second returns at a = 2</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 0</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">zero stalk</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ζ³</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">square</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 1 + u</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ζ⁴</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">norm, trace</text>
+</svg>
+<figcaption>The first two inputs are defined over five. The final one is a member of a new degree-two orbit. Its trace requires both field operations.</figcaption>
+</figure>
+</details>
+<p class="reason">To compute a sum like this by an alternating trace we need cohomology with coefficients that can retain signs and roots of unity. We will build the coefficient system one finite level at a time.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over three take ζ of order three and a=2. Write the complete trace table, evaluate G(2) in terms of G(1) and prove G(2)²=−3. Over nine with i²=−1 compute the return at x=1 and at x=1+i. Explain the role of the zero stalk.</p>
+<p><strong>Scoring.</strong> Give 2 points for the three stalks including the boundary, 2 for scaling and the square, 2 for the old and new extension inputs and 2 for explaining how the two field operations and the boundary enter.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use 1+ζ+ζ²=0. The character of 2 over three is −1. At 1+i the norm is 2 and the field trace of 2(1+i) is 1 in the prime field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The traces at 0,1,2 are 0,ζ²,−ζ. Thus G(2)=ζ²−ζ=−G(1) and G(2)²=ζ−2+ζ²=−3. At x=1 the second return is ζ⁴=ζ. At 1+i it is −ζ by the norm and trace. The zero stalk contributes zero over every extension, so including zero in the sum agrees with summing over the punctured line.</p>
+<p class="answer-note">The square of the base Gauss sum was computed in the coefficient field. It cannot simply be relabeled as the sum over nine elements. A relation between those sums needs its own proof.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a>
+<a href="https://stacks.math.columbia.edu/tag/03S2">The Stacks Project · Extension by zero, §59.70</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+<a href="two-characters-one-input.html">Review · 648 · How can two field operations enter a single trace?</a>
+<a href="agreement-on-every-rational-input.html">Previous · 649 · Can a trace table agree everywhere and still miss a sheaf?</a>
+<a href="which-prime-counts-the-roots.html">Next · 651 · Why introduce a second prime?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>641 · Where does the sign line live? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-65">Volume VII</a>
+<a href="curriculum.html#unit-65">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 641 · Turn a cover into a trace function</p>
+<h1>Where does the sign line live?</h1>
+<p>Lesson 452 assigned a sign to each unbranched column. Those signs could have been entries in a table. Build one object over the whole punctured line whose return maps give all the entries, and explain why its rank stays one when the column has no rational point.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-sheaves.html#quadratic-kummer-line">The quadratic Kummer sheaf</a></p>
+<p>Use the finite étale cover π given by z²=s above Gₘ in odd characteristic. On each geometric fiber take functions with basis δᵤ,δ₋ᵤ, the indicators of the two labels. Use characteristic-zero coefficients for these finite permutation actions. For later cohomology we can choose a field of ℓ-adic numbers with ℓ different from the base characteristic. The <a href="concepts/book-etale-covers.html#geometric-return">permutation action</a> gives a local system, a family that becomes constant on a cover.</p>
+<figure>
+<svg viewBox="0 0 400 275" role="img" aria-label="A permutation sends a point indicator to the indicator of the image. The solid arrows describe a fixed pair and the dashed arrows an exchange. Track the sum and the difference of the two indicators." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Return on indicator functions</text>
+<line x1="87" y1="85" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="82.03" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="91.97" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="87" y1="86" x2="313" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="290.4" y1="172" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="303.1" y1="182.41" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="306.78" y1="173.17" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="313" y1="85" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="308.03" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="317.97" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="313" y1="86" x2="87" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="109.6" y1="172" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="93.22" y1="173.17" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="96.9" y1="182.41" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<rect x="43" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δᵤ</text>
+<rect x="43" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δᵤ</text>
+<rect x="269" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δ₋ᵤ</text>
+<rect x="269" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δ₋ᵤ</text>
+<line x1="22" y1="250" x2="57" y2="250" stroke="#08614e" stroke-width="2"/>
+<text x="68" y="256" font-size="16" fill="#133830" text-anchor="start">split column</text>
+<line x1="204" y1="250" x2="238" y2="250" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="249" y="256" font-size="16" fill="#133830" text-anchor="start">nonsplit column</text>
+</svg>
+<figcaption>A permutation sends a point indicator to the indicator of the image. The solid arrows describe a fixed pair and the dashed arrows an exchange. Track the sum and the difference of the two indicators.</figcaption>
+</figure>
+<h2>Which vectors define lines independent of the labeling?</h2>
+<p class="math" data-tex-display="e_+=\delta_u+\delta_{-u},\quad e_-=\delta_u-\delta_{-u}" style="--fit:6.92cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mo>+</mo></msub><mo>=</mo><msub><mi>δ</mi><mi>u</mi></msub><mo>+</mo><msub><mi>δ</mi><mrow><mo>−</mo><mi>u</mi></mrow></msub><mo separator="true">,</mo><mspace width="1em"/><msub><mi>e</mi><mo>−</mo></msub><mo>=</mo><msub><mi>δ</mi><mi>u</mi></msub><mo>−</mo><msub><mi>δ</mi><mrow><mo>−</mo><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_+=\delta_u+\delta_{-u},\quad e_-=\delta_u-\delta_{-u}</annotation></semantics></math></span></p>
+<p>Use geometric Frobenius, the <a href="concepts/book-etale-covers.html#frobenius-cycle-direction">inverse</a> of the field-size power on labels. Determine its two eigenvalues and both traces at s=2 and 3 over seven. Why does choosing the other square root not affect the sign line?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Renaming u as −u fixes e₊ and negates e₋, preserving both spans. The two vectors are independent since 2 is invertible in the coefficient field. On the cover we can name a root. On its self-overlap both possible changes preserve each span, so these lines descend. The first is constant. Denote the second by K.</p>
+<p>At 2 the roots 3,4 are rational. Both eigenvalues are 1, giving full trace 2 and K trace 1. At 3 the exchange acts by 1,−1, giving full trace 0 and K trace −1. A swap equals its inverse. In general the trace on K is the square sign in the residue field.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The last column counts rational roots. A zero in that column comes from cancellation of two lines. Neither line disappeared from the stalk." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Traces of geometric Frobenius</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">s</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">constant</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">K</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The last column counts rational roots. A zero in that column comes from cancellation of two lines. Neither line disappeared from the stalk.</figcaption>
+</figure>
+</details>
+<p class="reason">The fixed and opposite values give one sheaf on the base line. Pull it back along the polynomial from the original curve to produce a sign at every unbranched input at once.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over eleven evaluate both traces at s=5 and 6 and after passing to the quadratic extension. Give the dimensions of the stalks at all four inputs. Use the squares 1,3,4,5,9.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The extension replaces the permutation by its square. Compute the trace of the square on each line before adding.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 5 the K and full traces are 1 and 2. At 6 they are −1 and 0. After extension both inputs give 1 and 2. In every case the K stalk has dimension one and the full stalk dimension two.</p>
+<p class="answer-note">Over a ring where two is not invertible, the change to sum and difference need not be a basis. The two-line splitting here uses the specified coefficients.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://stacks.math.columbia.edu/tag/03SL">The Stacks Project · Frobenius conventions, §64.3</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a></p>
+<div class="book-links">
+<a href="a-swap-in-the-fiber.html">Review · 452 · What does one return do to the two sheets?</a>
+<a href="workshop-a-three-cycle.html">Previous · 640 · Workshop · Which way does Frobenius turn?</a>
+<a href="pull-back-the-signs.html">Next · 642 · How does a polynomial move a sheaf?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

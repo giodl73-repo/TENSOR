@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>630 · Workshop · What can a zero trace hide? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-3">Geometry path · 12 of 32</a>
+<a aria-label="Previous on the Geometry path · 628 · Which index belongs to the pth power?" href="which-index-gets-multiplied.html#geometry-track">Previous · 628</a>
+<a aria-label="Next on the Geometry path · 632 · How can an empty rational column still cover a point?" href="a-cover-without-a-section.html#geometry-track">Next · 632</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 630 · Extract a trace modulo the characteristic</p>
+<h1>Workshop · What can a zero trace hide?</h1>
+<p>A computation returns a zero trace. One report says the map kills everything. Another says the map moves one class once and then kills it. Find out which report survives and explain why even a long list of traces may miss this difference.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#nilpotent-hasse-action">A nonzero nilpotent Frobenius action</a></p>
+<p>At seven use y²=x⁵+1. The polynomial has no multiple roots since the only zero of 5x⁴ is zero. Work in the <a href="concepts/book-hasse-invariant.html#hasse-witt-columns">column convention</a> on the two classes e₁ and e₂. At first use the integer trace a=8−N from the count and its <a href="concepts/book-hasse-invariant.html#hyperelliptic-trace-mod-p">reduction</a> in the ground field.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="Use the nonzero squares 1,2,4. Add one at infinity. Is there any information here that could settle what happens to e₁?" font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count over seven</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="146.83" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="146.83" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="232.5" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="275.33" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="318.17" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="318.17" y="75" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<circle cx="361" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">f</text>
+<circle cx="104" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="146.83" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="146.83" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="189.67" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<circle cx="232.5" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="275.33" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="318.17" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="318.17" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="361" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">heights</text>
+<circle cx="104" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="146.83" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="146.83" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="189.67" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="232.5" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="275.33" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="318.17" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="318.17" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="361" cy="177" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Use the nonzero squares 1,2,4. Add one at infinity. Is there any information here that could settle what happens to e₁?</figcaption>
+</figure>
+<h2>What does the first column remember?</h2>
+<p class="math" data-tex-display="(x^5+1)^3=1+3x^5+3x^{10}+x^{15}" style="--fit:6.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>10</mn></msup><mo>+</mo><msup><mi>x</mi><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">(x^5+1)^3=1+3x^5+3x^{10}+x^{15}</annotation></semantics></math></span></p>
+<p>Find the coefficients with indices 6,5,13,12 in that order. Give the rank and the effect of two applications. Compare the traces of all positive powers with those of the zero matrix. Finish by checking the count.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Seven affine points and one at infinity give a=0. The coefficients at 6,5,13,12 are 0,3,0,0. Thus F(e₁)=3e₂ and F(e₂)=0. The image is the line spanned by e₂, and this line is in the kernel. The map has rank one and F²=0.</p>
+<p>Its first trace is zero and every later positive power vanishes. The zero matrix has the same power traces and a different rank. Over this prime field the scalar twist is trivial, so these are ordinary matrix powers. The point-count check confirms the trace but cannot decide which report gives the correct action.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first row distinguishes the reports even though they share the same trace in every positive degree. A nonzero off-diagonal entry is decisive." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two reports</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3e₂</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">first step</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3e₂</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">second</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">zero map</text>
+</svg>
+<figcaption>The first row distinguishes the reports even though they share the same trace in every positive degree. A nonzero off-diagonal entry is decisive.</figcaption>
+</figure>
+<div class="lab">
+<h3>Test a column before taking the trace</h3>
+<p>At seven put f=x⁵+ax+1 and choose an input class. The choices give squarefree polynomials. Compare the two image coordinates with what a transposed matrix would give. Is the trace useful for deciding the convention?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient a<select>
+<option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">−1</option>
+</select></label>
+<label>Input j<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Trace 0. Image (0,3). Transposed (0,0).</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Trace 0. Image (0,3). Transposed (0,0)." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Test e1</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Image 1</text>
+<circle cx="165" cy="70.75" r="4" fill="#08614e"/>
+<text x="172" y="76.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Image 2</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Transpose 1</text>
+<circle cx="165" cy="165.75" r="4" fill="#08614e"/>
+<text x="172" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Transpose 2</text>
+<circle cx="165" cy="213.25" r="4" fill="#a44320"/>
+<text x="172" y="219.25" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The first two bars give the actual image coefficients in the ordered basis. The last pair uses the transposed matrix on the same column.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Our calculation has followed functions and yielded residues of counts. To recover integer traces in a different coefficient field we will begin again with a question about covers and their fibers.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At seven switch to f=x⁵+2x+1. Verify smoothness, then compute F on both basis vectors and find F²(e₁). Check the trace against a direct count. Give one test that distinguishes your matrix from its transpose and state which inference about integer traces your evidence supports.</p>
+<p><strong>Scoring.</strong> Give 2 points for smoothness, 2 for both columns and the iterate, 2 for the count with its residue and 2 for the vector test and the precise scope of the trace.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A common root with 5x⁴+2 would have x⁴=1 and 3x+1=0. For coefficients 5 and 6 use 3x⁵(2x+1)². The two largest needed indices lie between 11 and 15.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The candidate x=2 has fourth power 2, ruling out a common root. The columns are (5,3) and (0,0) since 12≡5. Thus F²(e₁)=4e₁+e₂. The heights 2,2,2,0,2,1,0 give N=10 and a=−2≡5. The correct map kills e₂ and the transpose sends it to 3e₁. The matrix trace certifies a residue. The direct count supplies the integer.</p>
+<p class="answer-note">The choice x⁵+x+1 would fail the very first test. Both it and its derivative vanish at 4 modulo seven. Our computation with H¹ of the structure sheaf uses the characteristic of the curve. The later construction uses a different cohomology space and a different Frobenius convention. Keep those labels with every matrix.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/ICTPHyperellipticCurves.pdf#page=13">Andrew Sutherland · Computing L-functions of hyperelliptic curves, Hasse–Witt matrices</a>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=152">J. S. Milne · Elliptic Curves, Elliptic curves over finite fields</a></p>
+<div class="book-links">
+<a href="which-index-gets-multiplied.html">Review · 628 · Which index belongs to the pth power?</a>
+<a href="two-diagonal-terms-and-infinity.html">Previous · 629 · What cancels the extra coefficient for a sextic?</a>
+<a href="lifting-one-root-at-a-time.html">Next · 631 · Can a chosen root follow a moving input?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, j) {
+  const f=[1,a,0,0,0,1],c=Array(16).fill(0);
+  for(let i=0;i<=5;i++)for(let k=0;k<=5;k++)for(let h=0;h<=5;h++)c[i+k+h]=(c[i+k+h]+f[i]*f[k]*f[h])%7;
+  const v=[c[7*j-1],c[7*j-2]],w=[c[7-j],c[14-j]];
+  return {message:"Trace "+(c[6]+c[12])%7+". Image ("+v.join(",")+"). Transposed ("+w.join(",")+").",
+   svg:experiment.bars("Test e"+j,[["Image 1",v[0]],["Image 2",v[1]],["Transpose 1",w[0]],["Transpose 2",w[1]]])};
+});
+</script>
+</body>
+</html>

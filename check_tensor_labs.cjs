@@ -467,7 +467,172 @@ const localGlobalChecks = {
   },
 };
 
+// Volume VII uses independent expectations for each control setting.
+const geometryChecks = {
+  "a-curve-in-two-rings": ([p,a])=>{
+    const squares=new Set(Array.from({length:p},(_,y)=>y*y%p));
+    let n=0;
+    for(let x=1;x<p;x++){
+      const v=(x*x*x+a*x+p)%p;
+      n+=v===0?1:squares.has(v)?2:0;
+    }
+    return "U has "+(n+1)+". V has "+(n+1)+". In common "+n+". Total "+(n+2)+".";
+  },
+  "why-the-poles-weigh-two-and-three": ([a,b])=>{
+    const o=-(a+b)*2-b,p=(a+b)*2-b;
+    return "Order at O is "+signs(o)+". Order at P is "+signs(p)+". Poles "+[o,p].filter(v=>v<0).length+".";
+  },
+  "workshop-the-two-infinities": ([p,c])=>{
+    function roots(a){
+      const r=(a%p)**((p-1)/2)%p;
+      return r===0?1:r===1?2:0;
+    }
+    const count=Array.from({length:p},(_,i)=>roots(c*i**4+1)).reduce((a,b)=>a+b,0);
+    return "Affine "+count+". Infinity "+roots(c)+". Completed "+(count+roots(c))+". Add-one rule "+(count+1)+".";
+  },
+  "the-surviving-height": ([p,b,m])=>{
+    const term=m<0&&m+2>0?b%p:0;
+    return "Coefficient in the field "+(b%p)+". Class coordinate "+term+". Repair "+(!term?"possible":"impossible")+".";
+  },
+  "counting-poles-with-a-budget": ([n,d])=>{
+    const gaps=Math.min((d-1)/2,Math.floor((n+1)/2));
+    return "Bound "+n+". Dimension "+(n+1-gaps)+". Missing orders "+gaps+".";
+  },
+  "pair-the-two-gaps": ([p,a,b])=>{
+    const v=[[1,1],[2,p-1]].map(([i,j])=>(a*i+b*j)%p);
+    const rank=(p-1-2)%p===0?1:2;
+    return "Measurements "+v[0]+" and "+v[1]+". Matrix rank "+rank+".";
+  },
+  "two-lifts-in-the-hasse-interval": ([p,r])=>{
+    const list=[-p,0,p].map(d=>r%p+d).filter(x=>x*x<=4*p).map(signs);
+    return "Lifts modulo "+p+" inside the bound are "+(list.join(", ")||"none")+".";
+  },
+  "twenty-five-columns-by-two-routes": ([a,b])=>{
+    const sq=(x,y)=>((x*x+3*y*y)%5+5)%5;
+    let d=0;
+    for(let x=0;x<5;x++)for(let y=0;y<5;y++){
+      const norm=(sq(x,y)*sq(x*x+2*y*y+a,2*x*y+b))%5;
+      d-=norm===0?0:norm===1||norm===4?1:-1;
+    }
+    return "Count "+(26-d)+". Trace "+signs(d)+". Residue "+((d+25)%5)+". Norm "+sq(2*a,2*b)+".";
+  },
+  "workshop-a-zero-that-moves": ([a,j])=>{
+    const t=6*a%7;
+    return "Trace "+t+". Image ("+(j===1?t+",3":"0,0")+"). Transposed ("+(j===1?t:3)+",0).";
+  },
+  "lifting-one-root-at-a-time": ([p,b,d])=>{
+    const n=b!==0?1:d===0?p:0;
+    return "Starting square "+b**2%p+". Lifts "+n+".";
+  },
+  "labels-at-a-geometric-point": ([p,a,r])=>{
+    const fixed=(a**((p-1)/2)%p)**r%p===1;
+    return "Stalk size 2. Image of u is "+(fixed?"u":"−u")+". Sections "+(fixed?2:0)+".";
+  },
+  "workshop-a-three-cycle": ([d,r,s])=>{
+    let a=d,b=r;
+    while(b)[a,b]=[b,a%b];
+    return "Zero maps to "+(d*r+r*s)%d+". Fixed labels "+(d===a?d:0)+". Invariant dimension "+a+".";
+  },
+  "pull-back-the-signs": ([p,x,r])=>{
+    const v=(x**3-x)%p;
+    if(!v)return "Outside U. One rational height and no pullback value.";
+    const t=(v**((p-1)/2)%p)**r%p===1?1:-1;
+    return "Value "+v+". Kummer trace "+signs(t)+". Heights "+(1+t)+".";
+  },
+  "a-character-that-sees-the-inverse": ([x,s])=>{
+    const exponent=[0,0,2,1,1,2,0][x];
+    const index=s===1?(3-exponent)%3:exponent;
+    return "Index reaching zero "+index+". Scalar "+["1","ζ","ζ²"][index]+". Fixed labels "+(index===0?3:0)+".";
+  },
+  "agreement-on-every-rational-input": ([a,b,m])=>{
+    const c=m===0?0:2*b*b%3,d=m===0?b:m===1?a*b%3:0,t=b && m?1:0;
+    return "Polynomial value "+c+" + "+d+"i. Field trace "+t+". Scalar "+["1","ζ","ζ²"][t]+".";
+  },
+  "when-a-map-falls-back-to-zero": ([a,b,x])=>{
+    const failures=a%3===b%3?0:6;
+    return "Chosen input gives "+a*x%3+" and "+b*x%3+". Failures among nine inputs "+failures+".";
+  },
+  "why-the-one-twist-divides": ([q,n])=>{
+    const m=3**n;
+    let z=1;
+    for(let j=0;j<2*m/3-1;j++)z=z*q%m;
+    return "Modulus "+m+". Inverse "+z+". Previous inverse "+z%(m/3)+".";
+  },
+  "the-cancellation-inside-a-complex": ([r,u])=>{
+    const h=1-(-2)**r,loses=3**r-u**r;
+    return "Term sum "+signs(h+loses)+". Surviving sum "+signs(h)+". Difference "+signs(loses)+".";
+  },
+  "one-closed-puncture-two-labels": ([d,r])=>{
+    const lost=r%d===0?d:0;
+    return "Dimension "+(d-1)+". Middle trace "+signs(lost-1)+". Open count "+(3**r+1-lost)+".";
+  },
+  "a-node-remembers-two-branches": ([p,a,r])=>{
+    const sign=a**((p-1)/2)%p===1?1:-1,t=sign**r;
+    return "Branch labels fixed "+(t+1)+". Middle trace "+signs(t)+". Nodal count "+(p**r+1-t)+".";
+  },
+  "degrees-on-a-product": ([a,b,r])=>{
+    const q=5**r,first=q-(r%2?a:1),second=q-(r%2?b:1);
+    return "Degree-three trace "+signs(q*(2*q-first-second))+". Product count "+first*second+".";
+  },
+  "count-the-punctures-not-the-heights": ([s,a])=>{
+    const h=a?2*((s-2)/2):s-1,t=Number(!a);
+    return "Middle dimension "+h+". Top dimension "+t+". Euler characteristic "+signs(t-h)+".";
+  },
+  "delete-a-whole-orbit": ([d,e,r])=>{
+    const count=r%d===0?d:0,v=count?d*e**(r/d):0;
+    return "Fixed lines "+count+". Removed trace "+signs(v)+". Change "+signs(-v)+".";
+  },
+  "the-same-geometry-with-another-return": ([p,c])=>{
+    const delta=measuredDifference(1,p);
+    const twist=c**((p-1)/2)%p===1?1:-1;
+    return "Original count "+(p+1-delta)+". Twist count "+(p+1-twist*delta)+". Signs changed "+(twist===1?0:p-3)+".";
+  },
+  "nine-inputs-for-a-quintic": ([a,b,c])=>{
+    const mul=([i,j],[k,l])=>[i*k-j*l,i*l+j*k];
+    let n=1,m=1;
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+      const x=[i,j],y=mul(x,x),[e,f]=mul(mul(y,y),x);
+      for(let s=0;s<3;s++)for(let t=0;t<3;t++){
+        const [r,z]=mul([s,t],[s,t]);
+        if((r-c*(e+a*i+b))%3===0 && (z-c*(f+a*j))%3===0){
+          m++;
+          if(!j&&!t)n++;
+        }
+      }
+    }
+    return "First count "+n+". Second count "+m+".";
+  },
+  "check-the-four-root-sizes": ([a,b])=>{
+    const d=a*a-4*b+24,n=48-a*a-d;
+    const pass=n>=0 && n*n>=4*a*a*d;
+    return "Discriminant "+signs(d)+". Pair sums "+(d<0?"nonreal":pass?"inside":"outside")+".";
+  },
+  "workshop-two-extreme-counts": ([a])=>{
+    const n=a===1?5+40+1:a===-1?5+1:25+1;
+    return "First count 6. Second count "+n+". Pair coefficient "+signs({1:10,"-1":-10,2:0}[a])+".";
+  },
+  "move-one-branch-value": ([t])=>{
+    const count=[9,7,8,4,8,12,8][t];
+    return t<=1?"Singular. Formal trace "+signs(8-count)+".":"Trace "+signs(8-count)+". Completed count "+count+".";
+  },
+  "remove-the-determinant-line": ([p,k])=>{
+    const values=[];
+    for(let t=2;t<p;t++){
+      let n=0;
+      for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y-x*(x-1)*(x-t))%p===0)n++;
+      values.push((p-n)**2-k*p);
+    }
+    return "Settings "+(p-2)+". Sum "+signs(p*(p-2)*(1-k)-3)+". Range "+signs(Math.min(...values))+" to "+signs(Math.max(...values))+".";
+  },
+  "workshop-delete-a-setting": ([p,t,r])=>{
+    const a=(p===7?[0,4,0,-4,0]:[6,-2,-2,-2,2])[t-2];
+    const u=a*a-p,d=[0,u,u*u-2*p*u,u**3-3*p*u*u+3*p**3][r];
+    return "Stalk trace "+signs(d)+". New sum "+signs(-3-d)+". Middle trace "+signs(d+3)+".";
+  },
+};
+
 const checks = {
+  ...geometryChecks,
   ...localGlobalChecks,
   ...proofChecks,
   ...correspondenceChecks,
@@ -537,7 +702,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in localGlobalChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in localGlobalChecks || id in geometryChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

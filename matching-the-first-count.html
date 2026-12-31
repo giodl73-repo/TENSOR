@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>681 · Why does one trace stop being enough? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-69">Volume VII</a>
+<a href="curriculum.html#unit-69">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 681 · Test a higher genus prediction</p>
+<h1>Why does one trace stop being enough?</h1>
+<p>For an elliptic curve, one count and the pairing determined a quadratic. Try to repeat that argument on two curves with four middle dimensions. Both give the same first count. Find a field where their predictions must diverge.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-curve-weights.html#first-count-ambiguity">A first count in genus two</a></p>
+<p>Over three compare A given by y²=x⁵+1 and B given by y²=x⁵−x. Both have simple finite roots. For A the derivative vanishes only at zero, which is not a root. For B the derivative at zero is −1 and at another root it is 5−1≠0 in the field. By the <a href="concepts/book-coherent-classes.html#quintic-cech-basis">branch calculation</a> both have genus two and one point at infinity.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="Different columns produce the same total. Infinity adds one in both cases. Count the finite branch values already visible over three on each curve. Could either display all five?" font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Heights in the prime field</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="232.5" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">A</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="232.5" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">B</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="232.5" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Different columns produce the same total. Infinity adds one in both cases. Count the finite branch values already visible over three on each curve. Could either display all five?</figcaption>
+</figure>
+<h2>What lies beyond the first trace?</h2>
+<p class="math" data-tex-display="N_r=3^r+1-\sum_{j=1}^4\alpha_j^r" style="--fit:10.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>r</mi></msub><mo>=</mo><msup><mn>3</mn><mi>r</mi></msup><mo>+</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msubsup><mi>α</mi><mi>j</mi><mi>r</mi></msubsup></mrow><annotation encoding="application/x-tex">N_r=3^r+1-\sum_{j=1}^4\alpha_j^r</annotation></semantics></math></span></p>
+<p>Use the supplied smooth proper trace formula with geometric <a href="concepts/book-hecke-geometry.html#cohomology-trace">middle eigenvalues</a> αⱼ. In the field of nine elements use a generator of the cyclic group of eight nonzero elements. Show that x↦x⁵ is a permutation. For B split the nonzero x according to x⁴=1 or −1. Which half consists of squares?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since 5 is coprime to eight, x⁵ and then x⁵+1 permute the field. Summing the numbers of square roots of all nine values gives nine affine pairs on A, hence N₂=10. On B four nonzero elements have x⁴=1 and give value zero. They are exactly the squares. The other four have x⁴=−1 and x⁵−x=−2x=x, a nonsquare. Including zero gives five affine points, hence N₂=6.</p>
+<p>Both first traces are zero. The second traces are 0 and 4. A determinant polynomial prescribing every power trace cannot be the same in both cases. Only x=0,±1 are finite rational branch inputs for B over three. A has just one such input.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The first pair of bars matches and the second pair separates. A and B even share the third count, because x⁵ still permutes the field of 27 and B has an odd right side there." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Counts after the first test</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">A at 3</text>
+<rect x="108" y="55" width="92.8" height="22" rx="3" fill="#08614e"/>
+<text x="208.8" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">B at 3</text>
+<rect x="108" y="97" width="92.8" height="22" rx="3" fill="#08614e"/>
+<text x="208.8" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">A at 9</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">10</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">B at 9</text>
+<rect x="108" y="181" width="139.2" height="22" rx="3" fill="#08614e"/>
+<text x="255.2" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The first pair of bars matches and the second pair separates. A and B even share the third count, because x⁵ still permutes the field of 27 and B has an odd right side there.</figcaption>
+</figure>
+</details>
+<p class="reason">We will reconstruct the four-dimensional polynomial of a third curve. Its first trace is nonzero and the second field will provide the missing datum.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For each curve justify the shared third count over 27 elements without enumerating all columns. Explain why this extra agreement cannot override the second-field mismatch. Are all five finite branch values of either curve rational over three?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The nonzero group has size 26. In a field of size 3 modulo four the character of −1 is negative, so an odd polynomial gives cancelling signs in opposite pairs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fifth power permutes since gcd(5,26)=1. For B the opposite signs sum to zero, with zero inputs contributing zero sign. Both have N₃=28. Neither has all five finite branch values rational over three. The second power traces already disagree, so equality at degrees one and three is insufficient.</p>
+<p class="answer-note">An equal total can hide different marked fibers. Here even the unmarked zeta functions are different, as the degree-two counts prove.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=145">J. S. Milne · Lectures on Étale Cohomology, §26, The Weil conjectures</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Weil cohomology, §9.1, Lefschetz formula</a>
+<a href="https://stacks.math.columbia.edu/tag/0C1B">The Stacks Project · Riemann–Hurwitz, §53.12</a></p>
+<div class="book-links">
+<a href="two-dimensions-on-the-open.html">Review · 673 · Where do the two elliptic classes live on the line?</a>
+<a href="workshop-defend-the-sign-polynomial.html">Previous · 680 · Workshop · From a sign sheaf to an Euler factor</a>
+<a href="nine-inputs-for-a-quintic.html">Next · 682 · Can nine inputs determine the next coefficient?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

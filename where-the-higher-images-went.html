@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>672 · Can pushing down a sheaf lose cohomology? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-68">Volume VII</a>
+<a href="curriculum.html#unit-68">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 672 · Recover the missing two dimensions</p>
+<h1>Can pushing down a sheaf lose cohomology?</h1>
+<p>We have replaced a curve by a sheaf on a line. If the line has no degree-one class of its own, have we accidentally thrown away the two classes of the elliptic curve? Separate the cohomology inside a fiber from the cohomology needed to glue data across the base.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-sign-cohomology.html#finite-higher-image">Vanishing of higher direct images for a finite map</a></p>
+<p>Keep the <a href="concepts/book-sign-cohomology.html#branched-permutation-sheaf">finite cubic projection</a> π from E to X and constant coefficients Λ=Qℓ with ℓ invertible on the base. Write Rᵇπ∗Λ for the bth higher direct image. For b=0 it is the direct image itself. Use the supplied proper base change theorem for finite maps, first with finite coefficients and then in the ℓ-adic theory.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These entries are dimensions inside a fiber. A double root and its reduced point have the same étale cohomology. The zeros do not yet say what happens on the base." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Cohomology inside a geometric fiber</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">fiber</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H⁰</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H¹</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H²</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">two labels</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">one label</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">double root</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>These entries are dimensions inside a fiber. A double root and its reduced point have the same étale cohomology. The zeros do not yet say what happens on the base.</figcaption>
+</figure>
+<h2>Why does only one row remain?</h2>
+<p class="math" data-tex-display="H^a(X,R^b\pi_*\Lambda)\Rightarrow H^{a+b}(E,\Lambda)" style="--fit:7.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>H</mi><mi>a</mi></msup><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><msup><mi>R</mi><mi>b</mi></msup><msub><mi>π</mi><mo>∗</mo></msub><mi mathvariant="normal">Λ</mi><mo stretchy="false">)</mo><mo>⇒</mo><msup><mi>H</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup><mo stretchy="false">(</mo><mi>E</mi><mo separator="true">,</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H^a(X,R^b\pi_*\Lambda)\Rightarrow H^{a+b}(E,\Lambda)</annotation></semantics></math></span></p>
+<p>Read this supplied Leray spectral sequence as a table indexed by a,b. It assembles the group of total degree a+b from entries that survive successive differentials. Compute each stalk with b&gt;0. If only row zero remains, what can enter or leave that row?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A finite morphism is proper. Its geometric fiber is a finite union of points with possible <a href="concepts/book-fibers-lab.html#nilpotent">nilpotent</a> structure. Removing nilpotents leaves the étale site unchanged by the supplied invariance theorem. Over an algebraically closed field each point has only degree-zero cohomology for these coefficients. Proper base change thus gives zero stalks for every b&gt;0, so those sheaves vanish.</p>
+<p>The Leray table starts here on page two, whose differentials and all later ones change the row. They must vanish. Each total degree has a single surviving entry and hence no extension ambiguity. We get Hᵃ(E,Λ)≅Hᵃ(X,π∗Λ), compatibly with the geometric return. A changing coefficient sheaf on X can have nonzero H¹.</p>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="The lower row is determined here from the known cohomology of E and the comparison. The 2 counts classes across the base. No single geometric fiber supplied such a group in degree one." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The Leray dimensions for E</text>
+<text x="80" y="72" font-size="16" fill="#133830" text-anchor="end" font-weight="650">a</text>
+<rect x="92" y="47" width="93.67" height="38" rx="3" fill="#fcfbf2"/>
+<text x="138.83" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="187.67" y="47" width="93.67" height="38" rx="3" fill="#fcfbf2"/>
+<text x="234.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="283.33" y="47" width="93.67" height="38" rx="3" fill="#fcfbf2"/>
+<text x="330.17" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<text x="80" y="116" font-size="16" fill="#133830" text-anchor="end" font-weight="650">b = 2</text>
+<rect x="92" y="91" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="138.83" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="187.67" y="91" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="234.5" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="283.33" y="91" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="330.17" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="80" y="160" font-size="16" fill="#133830" text-anchor="end" font-weight="650">b = 1</text>
+<rect x="92" y="135" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="138.83" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="187.67" y="135" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="234.5" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="283.33" y="135" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="330.17" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="80" y="204" font-size="16" fill="#133830" text-anchor="end" font-weight="650">b = 0</text>
+<rect x="92" y="179" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="138.83" y="204" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="187.67" y="179" width="93.67" height="38" rx="3" fill="#f9deca"/>
+<text x="234.5" y="204" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="283.33" y="179" width="93.67" height="38" rx="3" fill="#d5e9dc"/>
+<text x="330.17" y="204" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The lower row is determined here from the known cohomology of E and the comparison. The 2 counts classes across the base. No single geometric fiber supplied such a group in degree one.</figcaption>
+</figure>
+</details>
+<p class="reason">The entire calculation now lives on the line. We will subtract the constant summand degree by degree to isolate the contribution of the changing sign.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare the projection from the product of two projective lines to its first factor over an algebraically closed field. Does the same proof discard every higher row? Give a specific nonzero stalk and name the property that changed. For a model over five with a rational base point, check the first two fiber counts.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The projection is still proper. Over a geometric point the fiber is now a complete projective line, with a known top cohomology group.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fiber has a one-dimensional H², so the stalk of R²π∗Λ is a Tate line. The map is proper but has positive-dimensional fibers and is not finite. The row b=2 can no longer be thrown out by the previous argument. The projective fiber has 6 and 26 points. Its H⁰ contributes one each time, leaving 5 and 25 from the top trace.</p>
+<p class="answer-note">The example distinguishes the roles of properness and finiteness. Proper base change identified the stalks. The actual cohomology of the finite fibers made the other rows vanish.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=111">J. S. Milne · Lectures on Étale Cohomology, §17, Proper base change</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=79">J. S. Milne · Lectures on Étale Cohomology, §12, Leray spectral sequence</a>
+<a href="https://stacks.math.columbia.edu/tag/04DY">The Stacks Project · Topological invariance of the small étale site, §59.45</a></p>
+<div class="book-links">
+<a href="a-cusp-and-a-crossing.html">Review · 666 · Do two branches always create a class?</a>
+<a href="why-the-sign-stalk-disappears.html">Previous · 671 · Why does a double fiber lose the sign line?</a>
+<a href="two-dimensions-on-the-open.html">Next · 673 · Where do the two elliptic classes live on the line?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>637 · Can a rank-two sheaf have just one independent section? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 637 · Read a sheaf on a covering</p>
+<h1>Can a rank-two sheaf have just one independent section?</h1>
+<p>A rank-two sheaf on a single point sounds like two independent choices. Let the two coordinates refer to conjugate roots and make those choices over the base. Where did one dimension go, and when can we recover it?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#finite-local-system">A finite locally constant sheaf</a></p>
+<p>Work over k of size seven. Use the two labels ±u with u²=6 and take functions on them with values in the coefficient field Λ of size three. Keep these fields separate. On the <a href="concepts/book-etale-covers.html#geometric-stalk">geometric stalk</a> write a function as (a,b). The Galois action transports functions along the permutation of labels. This gives a <a href="concepts/the-langlands-landscape.html#local-system">local system</a> by the field equivalence.</p>
+<figure>
+<svg viewBox="0 0 400 275" role="img" aria-label="Use dashed arrows for the exchange after one return. Use solid arrows for the action after a second return. Which pairs are unchanged by the dashed rule?" font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A permutation of coordinates</text>
+<line x1="87" y1="85" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="82.03" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="91.97" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="87" y1="86" x2="313" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="290.4" y1="172" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="303.1" y1="182.41" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="306.78" y1="173.17" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="313" y1="85" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="308.03" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="317.97" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="313" y1="86" x2="87" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="109.6" y1="172" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="93.22" y1="173.17" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="96.9" y1="182.41" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<rect x="43" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<rect x="43" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<rect x="269" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">b</text>
+<rect x="269" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">b</text>
+<line x1="22" y1="250" x2="57" y2="250" stroke="#08614e" stroke-width="2"/>
+<text x="68" y="256" font-size="16" fill="#133830" text-anchor="start">two steps</text>
+<line x1="204" y1="250" x2="238" y2="250" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="249" y="256" font-size="16" fill="#133830" text-anchor="start">one step</text>
+</svg>
+<figcaption>Use dashed arrows for the exchange after one return. Use solid arrows for the action after a second return. Which pairs are unchanged by the dashed rule?</figcaption>
+</figure>
+<h2>How many coordinates descend?</h2>
+<p class="math" data-tex-display="F(a,b)=(b,a)" style="--fit:14.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(a,b)=(b,a)</annotation></semantics></math></span></p>
+<p>Find the dimension and the number of invariant functions. Repeat over the quadratic extension of k. Compare with a constant rank-two sheaf on the base. A locally constant sheaf is one that becomes constant on a covering. Show why this example qualifies.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Over k a section is fixed by F, so a=b. We have one free scalar in Λ, giving three sections. Over the quadratic extension the relevant generator acts by F², the identity. Both labels now have names defined over that field, and all nine functions occur. In particular this cover makes the sheaf constant.</p>
+<p>A constant rank-two sheaf already has trivial action over k, with nine global sections. The dimensions of invariants distinguish the two sheaves despite their equal stalk dimensions. In this permutation example an invariant function is constant on each orbit, so the number of orbits gives the answer directly.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="Count the scalar choices, then take the dimension. Three functions give one dimension over the coefficient field. Extending the base increases the number of fixed functions." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Number of functions over Λ</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">all</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="66" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="66" r="10" fill="#08614e"/>
+<circle cx="203.75" cy="66" r="10" fill="#08614e"/>
+<circle cx="231" cy="66" r="10" fill="#08614e"/>
+<circle cx="258.25" cy="66" r="10" fill="#08614e"/>
+<circle cx="285.5" cy="66" r="10" fill="#08614e"/>
+<circle cx="312.75" cy="66" r="10" fill="#08614e"/>
+<circle cx="340" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">fixed by F</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="108" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">fixed by F²</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="150" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="150" r="10" fill="#08614e"/>
+<circle cx="203.75" cy="150" r="10" fill="#08614e"/>
+<circle cx="231" cy="150" r="10" fill="#08614e"/>
+<circle cx="258.25" cy="150" r="10" fill="#08614e"/>
+<circle cx="285.5" cy="150" r="10" fill="#08614e"/>
+<circle cx="312.75" cy="150" r="10" fill="#08614e"/>
+<circle cx="340" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+</svg>
+<figcaption>Count the scalar choices, then take the dimension. Three functions give one dimension over the coefficient field. Extending the base increases the number of fixed functions.</figcaption>
+</figure>
+</details>
+<p class="reason">Fields made the return action particularly easy to see. Even over an algebraically closed field, moving along the base of a connected cover can permute the sheets.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use a stalk of functions on four labels with generator acting by a three-cycle and one fixed point. Keep Λ of size three. Compute the number of sections over base extensions of degrees one, two and three. Is an averaging argument needed?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write one value per orbit of the appropriate power of the permutation. The order of the action is three, so division by the group order is unavailable.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first two permutations have two orbits each. For the third every label is fixed. The dimensions are 2,2,4 and the numbers of sections are 9,9,81. Counting orbits works even though dividing by three would be invalid.</p>
+<p class="answer-note">The coefficient field controls how many values a function can take. The base extension controls which permutations must preserve it. Changing one field is different from changing the other.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/09Y8">The Stacks Project · Locally constant sheaves, §59.64</a>
+<a href="https://stacks.math.columbia.edu/tag/03QW">The Stacks Project · Galois action on stalks, §59.56</a></p>
+<div class="book-links">
+<a href="matrix-transport.html">Review · 278 · Transport a whole plane around a loop</a>
+<a href="labels-at-a-geometric-point.html">Previous · 636 · What does a stalk remember over a field?</a>
+<a href="two-roots-on-every-column.html">Next · 638 · Can every fiber split while the cover stays connected?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

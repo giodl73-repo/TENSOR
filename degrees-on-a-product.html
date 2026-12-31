@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>668 · How can a negative term become a positive contribution? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-67">Volume VII</a>
+<a href="curriculum.html#unit-67">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 668 · Account for the points at the boundary</p>
+<h1>How can a negative term become a positive contribution?</h1>
+<p>Each punctured line contributes a negative term from its degree-one class. On the product of two such lines a positive constant reappears. Predict the degree that contains it before expanding the integer count.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-compact-support.html#compact-kunneth">Künneth with compact supports</a></p>
+<p>Use geometric Frobenius and compactly supported cohomology with Qℓ coefficients for ℓ different from the characteristic. Write Aⁱ and Bʲ for the groups on two separate factors. By the supplied Künneth theorem the degree-n group of the product is the direct sum of Aⁱ tensor Bʲ over i+j=n, compatibly with F. Use the <a href="concepts/book-symmetry-lab.html#tensor-character">tensor trace identity</a> on each summand.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Fill the missing cases 2 with 1 and 2 with 2. Count ordered pairs. A missing copy of the middle contribution would leave an incorrect coefficient of q." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two copies of the punctured line</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree pair</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1 with 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1 with 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">total degree</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">trace</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">q</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sign</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+</svg>
+<figcaption>Fill the missing cases 2 with 1 and 2 with 2. Count ordered pairs. A missing copy of the middle contribution would leave an incorrect coefficient of q.</figcaption>
+</figure>
+<h2>How do the signs distribute?</h2>
+<p class="math" data-tex-display="(-1)^{i+j}=(-1)^i(-1)^j" style="--fit:8.52cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mrow><mi>i</mi><mo>+</mo><mi>j</mi></mrow></msup><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>i</mi></msup><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">(-1)^{i+j}=(-1)^i(-1)^j</annotation></semantics></math></span></p>
+<p>Take both factors Gₘ. Their compact traces by degree are 0,1,q. Compute the trace and the signed contribution on every nonzero summand, then derive the product identity for arbitrary bounded lists using distributivity. Check the direct count at five.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The pair (1,1) gives a single class in degree two with trace one. The pairs (1,2) and (2,1) each give a line of trace q in degree three. The last pair gives q² in degree four. Thus the sum is 1−2q+q². At five it is 1−10+25=16, the number of ordered pairs of nonzero elements.</p>
+<p>In general the trace on each summand is the product of the two individual traces. The displayed sign rule lets the finite double sum factor into the product of the two alternating traces. As in <a href="concepts/book-adic-cohomology.html#alternating-trace-cancellation">the complex calculation</a>, the sign belongs to the degree. It is applied after computing the ordinary trace on that summand.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The two ordered mixed pairs combine in degree three. The constant contribution comes from degree two even though there is no compactly supported degree-zero class on either factor." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Signed contributions at five</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">degree 2</text>
+<rect x="196.86" y="55" width="6.29" height="22" rx="3" fill="#08614e"/>
+<text x="211.14" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">degree 3</text>
+<rect x="134" y="97" width="62.86" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="114" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−10</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">degree 4</text>
+<rect x="196.86" y="139" width="157.14" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">25</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">total</text>
+<rect x="196.86" y="181" width="100.57" height="22" rx="3" fill="#08614e"/>
+<text x="305.43" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">16</text>
+<line x1="196.86" y1="45" x2="196.86" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The two ordered mixed pairs combine in degree three. The constant contribution comes from degree two even though there is no compactly supported degree-zero class on either factor.</figcaption>
+</figure>
+<div class="lab">
+<h3>Cancel a trace and keep its space</h3>
+<p>Take two projective lines over five, each missing either a conjugate pair or two rational points. Choose the two boundary types. Which combinations make the degree-three trace vanish on the first return? Compare it with the second.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First boundary<select>
+<option value="-1">Conjugate pair</option><option value="1">Two rational</option>
+</select></label>
+<label>Second boundary<select>
+<option value="1">Two rational</option><option value="-1">Conjugate pair</option>
+</select></label>
+<label>Return r<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Degree-three trace 0. Product count 24.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Degree-three trace 0. Product count 24." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Signed terms over 5</text>
+<line x1="171.03846153846155" y1="47" x2="171.03846153846155" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Degree 2</text>
+<line x1="171.03846153846155" y1="78.66666666666667" x2="165" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Degree 3</text>
+<circle cx="171.03846153846155" cy="142" r="4" fill="#a44320"/>
+<text x="178.03846153846155" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Degree 4</text>
+<line x1="171.03846153846155" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">25</text>
+</svg>
+<figcaption>The bars give the three signed compact contributions. The degree-three space always has dimension two. A vanishing middle bar tells you only about the two scalars at this return.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can compute traces in many degrees. A determinant product will organize the answers for every extension at once, with exponents dictated by those same signs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the first factor by the projective line minus one conjugate pair over five. Keep the second factor Gₘ. Give the traces in degrees two through four and count the points over five and twenty-five elements.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>On the first factor the degree-one eigenvalue is −1, on the second it is 1. The two degree-three lines can cancel in trace while each still has a nonzero action.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The traces over five are −1,0,25 because the two middle summands have scalars −5 and 5. The count is 24, also 6·4. On the second return the traces become 1,50,625 and the count is 576=24². Squaring a vanishing sum of two traces would have missed the middle contribution.</p>
+<p class="answer-note">The point-count product is elementary. The Künneth input explains where the separate terms live. A vanishing trace in one degree does not imply that the group vanishes.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=130">J. S. Milne · Lectures on Étale Cohomology, §22, Künneth formula</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+<a href="the-cancellation-inside-a-complex.html">Review · 659 · What exactly cancels in an alternating trace?</a>
+<a href="the-other-side-of-open-duality.html">Previous · 667 · Why do the two H¹ groups on Gₘ have different eigenvalues?</a>
+<a href="put-the-boundary-in-the-numerator.html">Next · 669 · Why does the open line acquire a numerator?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b, r) {
+  const q=5**r,A=a**r,B=b**r;
+  const c=A*B,d=-q*(A+B),e=q*q;
+  return {message:"Degree-three trace "+experiment.signed(-d)+". Product count "+(c+d+e)+".",
+   svg:experiment.bars("Signed terms over "+q,[["Degree 2",c],["Degree 3",d],["Degree 4",e]])};
+});
+</script>
+</body>
+</html>

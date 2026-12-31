@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>700 · Workshop · Remove a single smooth setting · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-8">Geometry path · 32 of 32</a>
+<a aria-label="Previous on the Geometry path · 698 · Why is there no invariant symmetric functional?" href="two-shears-on-a-quadratic.html#geometry-track">Previous · 698</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-70">Volume VII</a>
+<a href="curriculum.html#unit-70">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 700 · Vary the curve and explain the second moment</p>
+<h1>Workshop · Remove a single smooth setting</h1>
+<p>A student reports a degree-six answer for a rank-three sheaf. Before rejecting it, inspect the parameter line. Recover the answer on the original open, then find out exactly when degree six is right.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-legendre-family.html#deleted-legendre-setting">Deleting a smooth parameter from the family sum</a></p>
+<p>On U, the projective t-line minus 0,1,∞, let S be the Legendre symmetric square. Label the compact middle group W. Use the <a href="concepts/book-legendre-family.html#symmetric-family-polynomial">family determinant</a>, the supplied vanishing of its outer groups and <a href="concepts/book-sign-cohomology.html#excision-of-a-stalk">excision</a>. At a good rational t₀ with rank-two trace a write D for the stalk of S.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The top and third rows alone contribute 108 to the square sum. Verify the total of the eleven traces as an independent check on the signs. Then project off the determinant." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the original open over thirteen</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t values</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">frequency</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2,12</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6,8</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">others</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>The top and third rows alone contribute 108 to the square sum. Verify the total of the eleven traces as an independent check on the signs. Then project off the determinant.</figcaption>
+</figure>
+<h2>Which polynomial changes when a setting disappears?</h2>
+<p class="math" data-tex-display="P_D(T)=(1-qT)(1-(a^2-2q)T+q^2T^2)" style="--fit:5.18cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>q</mi><mo stretchy="false">)</mo><mi>T</mi><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_D(T)=(1-qT)(1-(a^2-2q)T+q^2T^2)</annotation></semantics></math></span></p>
+<p>Verify the two moments at thirteen and find the polynomial after deleting t₀=2. Explain the origin of the two factors in the display and the direction of the change using the exact sequence. Is a direct sum decomposition needed?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The first sum is 12+4−6−12=−2. The square sum is 72+8+36+24=140. Removing 11·13 leaves −3, giving middle trace 3. The symmetric eigenvalues at t₀ are α²,q,β² with α²+β²=a²−2q and α²β²=q². At thirteen and a=6 this gives (1−13T)(1−10T+169T²).</p>
+<p>The point contributes only degree zero and the old compact degree zero vanishes. Excision gives 0→D→W′→W→0. Multiplication of determinants along this sequence gives (1−T)³ times the displayed stalk factor. This has degree six and first trace 3+23=26. No splitting is needed.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Removing a positive stalk contribution makes the sum more negative. The middle trace increases by the same amount. The second field uses the second return of the same stalk." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Over thirteen after deletion</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">on U</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">trace 3</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">sum −3</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">stalk at 2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">add 23</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">subtract 23</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">smaller open</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">trace 26</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">sum −26</text>
+</svg>
+<figcaption>Removing a positive stalk contribution makes the sum more negative. The middle trace increases by the same amount. The second field uses the second return of the same stalk.</figcaption>
+</figure>
+<div class="lab">
+<h3>Remove a setting and follow the return</h3>
+<p>Choose a smooth parameter, then predict the effect of removing it on both the sum and the compact middle trace. Can a positive change at the first turn become negative at the next?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="7">7</option><option value="13">13</option>
+</select></label>
+<label>Deleted setting<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Return<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Stalk trace 9. New sum −12. Middle trace 12.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Stalk trace 9. New sum −12. Middle trace 12." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Return 1</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Original</text>
+<line x1="243.5" y1="70.75" x2="263.125" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="270.125" y="76.75" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Stalk</text>
+<line x1="243.5" y1="118.25" x2="302.375" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="309.375" y="124.25" fill="#a44320" font-size="17" text-anchor="start">9</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">New middle</text>
+<line x1="243.5" y1="165.75" x2="322" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="171.75" fill="#08614e" font-size="17" text-anchor="start">12</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">New sum</text>
+<line x1="243.5" y1="213.25" x2="165" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="219.25" fill="#a44320" font-size="17" text-anchor="end">−12</text>
+</svg>
+<figcaption>The top two bars are the original middle trace and the deleted stalk trace. The new middle trace is their sum. Negate it for the sum on the smaller open.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">At each setting we carried a trace and determinant into a new representation. Next we will ask how the same operation is expressed at an unramified automorphic place and which normalization gives the matching roots.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over seven delete t₀=3, where the rank-two trace is 4. Derive the original square sum and symmetric sum. Find the new middle polynomial and the first two middle traces. Give an independent check of the new degree and explain whether the polynomial determines a splitting.</p>
+<p><strong>Scoring.</strong> Give 2 points for both sums with the correct sign, 2 for the stalk and excision factors, 2 for both returns and 2 for the independent degree check and the limitation of the polynomial.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the second power trace of the rank-two return before forming the second symmetric trace. At a removed good point inertia is trivial, so the tame Euler formula still applies with one more puncture.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The original square sum is 7·5−3=32 and subtracting 35 gives −3. The stalk factor is (1−7T)(1−2T+49T²), multiplied by (1−T)³ by excision. Its first two stalk traces are 9 and 2²−49=−45. Thus the new middle traces are 12 and −42. The tame formula gives −6 and the outer groups still vanish, so the dimension is six. The polynomial alone cannot certify a splitting.</p>
+<p class="answer-note">The degree here measures a cohomology group on the punctured parameter line. The fiber polynomial, the symmetric stalk factor and the compact middle determinant refer to three different spaces.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a>
+<a href="https://swc-math.github.io/aws/2016/2016MichelNotes.pdf#page=10">Philippe Michel · Lectures on Applied ℓ-adic Cohomology, Theorem 4.2</a></p>
+<div class="book-links">
+
+<a href="reconstruct-the-family-polynomial.html">Previous · 699 · What does the constant sum determine about the return?</a>
+<a href="where-x-stops-working.html">Return to · 601 · Where does the x-coordinate stop working?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, t, r) {
+  let a=0;
+  for(let x=0;x<p;x++){
+   const v=(x*(x-1)*(x-t)%p+p)%p;
+   if(v)a-=v**((p-1)/2)%p===1?1:-1;
+  }
+  let h=2,b=a;
+  for(let j=2;j<=r;j++)[h,b]=[b,a*b-p*h];
+  const d=b*b-p**r,w=3+d;
+  return {message:"Stalk trace "+experiment.signed(d)+". New sum "+experiment.signed(-w)+". Middle trace "+experiment.signed(w)+".",
+   svg:experiment.bars("Return "+r,[["Original",3],["Stalk",d],["New middle",w],["New sum",-w]])};
+});
+</script>
+</body>
+</html>

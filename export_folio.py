@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -368,6 +368,8 @@ def teaching_routes(curriculum, numbers):
             related.append("langlands-path")
         if 50 <= unit <= 60:
             related.append("local-global-path")
+        if 60 <= unit <= 70:
+            related.append("geometry-path")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -405,7 +407,10 @@ def teaching_routes(curriculum, numbers):
           "reciprocity-source", "twisted-family", "local-global-path")),
         ("local_global_path", "curve", 501,
          ("langlands-path", "exceptional-primes", "conductor", "local-fields",
-          "inertia-action", "tate-integral", "mellin", "reflection", "central-value")),
+          "inertia-action", "tate-integral", "mellin", "reflection", "central-value", "geometry-path")),
+        ("geometry_path", "curve", 601,
+         ("local-global-path", "two-charts", "coherent-classes", "hasse-invariant", "etale-covers",
+          "trace-sheaves", "adic-cohomology", "compact-support", "sign-cohomology", "curve-weights", "legendre-family")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = units[key]

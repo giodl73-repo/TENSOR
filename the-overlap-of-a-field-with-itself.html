@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>633 · Why does a one-point cover meet itself twice? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 633 · Read a sheaf on a covering</p>
+<h1>Why does a one-point cover meet itself twice?</h1>
+<p>A student thinks descent from the quadratic field is automatic because the cover has only one point. The self-overlap seems to have only one point to check. Compute its ring and find the second condition that catches a bad choice.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#etale-self-overlap">The self-overlap of a separable cover</a></p>
+<p>Again let K=k[u]/(u²−6) over seven. A <a href="concepts/book-universal-maps.html#fiber-product">fiber product</a> compares two choices upstairs with the same image downstairs. For affine schemes its ring is the <a href="concepts/book-scheme-fibers.html#algebra-pushout">tensor product</a> of the two coordinate rings over the base. Use the first copy of K as scalars and denote the second root by z.</p>
+<figure>
+<svg viewBox="0 0 400 275" role="img" aria-label="Both roots have square 6. Solid arrows match the chosen root and dashed arrows change its sign. Imagine choosing the first root, then ask how many choices of z are compatible with that choice." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two choices</text>
+<line x1="87" y1="85" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="82.03" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="91.97" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="87" y1="86" x2="313" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="290.4" y1="172" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="303.1" y1="182.41" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="306.78" y1="173.17" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="313" y1="85" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="308.03" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="317.97" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="313" y1="86" x2="87" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="109.6" y1="172" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="93.22" y1="173.17" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="96.9" y1="182.41" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<rect x="43" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="43" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="269" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<rect x="269" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<line x1="22" y1="250" x2="57" y2="250" stroke="#08614e" stroke-width="2"/>
+<text x="68" y="256" font-size="16" fill="#133830" text-anchor="start">z = u</text>
+<line x1="204" y1="250" x2="238" y2="250" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="249" y="256" font-size="16" fill="#133830" text-anchor="start">z = −u</text>
+</svg>
+<figcaption>Both roots have square 6. Solid arrows match the chosen root and dashed arrows change its sign. Imagine choosing the first root, then ask how many choices of z are compatible with that choice.</figcaption>
+</figure>
+<h2>How does the algebra split?</h2>
+<p class="math" data-tex-display="K\otimes_k K\simeq K[z]/(z^2-6)" style="--fit:9.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><msub><mo>⊗</mo><mi>k</mi></msub><mi>K</mi><mo>≃</mo><mi>K</mi><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K\otimes_k K\simeq K[z]/(z^2-6)</annotation></semantics></math></span></p>
+<p>Evaluate at z=u and z=−u. Prove that this gives an isomorphism to K×K by writing the inverse on a pair (r,s). Then compare the two restrictions of an arbitrary element a+bu from K with a,b in k.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The polynomial splits with distinct roots in K. The linear polynomial with values r,s at u,−u has constant term (r+s)/2 and z coefficient (r−s)/(2u). Both denominators are units. This gives a two-sided inverse because all remainders are linear in z.</p>
+<p>The first restriction takes a+bu to (a+bu,a+bu). The second gives (a+bu,a−bu). The first components always agree. Equality of the second components requires 2bu=0, hence b=0. The surviving elements form exactly the smaller field k. The self-overlap really has two components, each the spectrum of K.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Reading only the middle column accepts both u and 3. The last column rejects u. This extra comparison is invisible in the ordinary set of points of Spec K." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two restrictions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">entry</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">z = u</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">z = −u</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u ⊗ 1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">u</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">u</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 ⊗ u</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">u</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−u</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3 ⊗ 1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 ⊗ 3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Reading only the middle column accepts both u and 3. The last column rejects u. This extra comparison is invisible in the ordinary set of points of Spec K.</figcaption>
+</figure>
+</details>
+<p class="reason">The overlap has reconstructed the ground field as an equalizer. We can now write down the sheaf rule on an entire site of covers.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Find the element of K⊗ₖK corresponding to (1,0) and express it in the basis 1,z using u²=−1. Verify directly that it is an idempotent. What would change for z²=0?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the inverse with r=1 and s=0. Square the resulting expression and replace z² by −1. For the repeated root compare the two evaluations.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The element is (1−uz)/2 since u⁻¹=−u. Its square is (1−2uz+u²z²)/4=(2−2uz)/4, the same element. With z²=0 the two roots coincide and evaluation misses the nonzero nilpotent z, so it cannot give a product of two fields.</p>
+<p class="answer-note">A tensor product over a field can acquire several components. The separability of the defining equation is what allowed two independent evaluations here.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/04JI">The Stacks Project · Schemes étale over a point, §58.2</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=41">J. S. Milne · Lectures on Étale Cohomology, §6, Sheaves for the étale topology</a></p>
+<div class="book-links">
+<a href="tensor-two-rings.html">Review · 333 · How does tensoring enforce a common measurement?</a>
+<a href="a-cover-without-a-section.html">Previous · 632 · How can an empty rational column still cover a point?</a>
+<a href="what-the-sheaf-test-compares.html">Next · 634 · What counts as local on the étale site?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

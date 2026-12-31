@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>642 · How does a polynomial move a sheaf? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-4">Geometry path · 15 of 32</a>
+<a aria-label="Previous on the Geometry path · 636 · What does a stalk remember over a field?" href="labels-at-a-geometric-point.html#geometry-track">Previous · 636</a>
+<a aria-label="Next on the Geometry path · 650 · Workshop · Which sheaf gives the Gauss sum?" href="workshop-a-sum-of-stalk-traces.html#geometry-track">Next · 650</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-65">Volume VII</a>
+<a href="curriculum.html#unit-65">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 642 · Turn a cover into a trace function</p>
+<h1>How does a polynomial move a sheaf?</h1>
+<p>We already have one sheaf for square roots of the coordinate s. To handle a cubic do we need to start again at every point? Construct the whole new cover in a single operation and use it to explain two opposite entries at seven.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-sheaves.html#cubic-kummer-pullback">Pulling a sign sheaf back to a curve</a></p>
+<p>Let U be the projective line with 0,1,−1 and infinity removed. For x in U put f(x)=x³−x. This defines a map U→Gₘ because f has neither zeros nor poles on U. Take the <a href="concepts/book-trace-sheaves.html#quadratic-kummer-line">Kummer line</a> K there and form its pullback L=f* K. Pullback reads the old sheaf at the image of each new point with the induced field action.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The third row shows where the operation stops. A return map on the pulled-back line is available only where the image belongs to the original domain." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow a base input at seven</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 2</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s = 6</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">f</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 4</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s = 4</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">f</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">outside Gₘ</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">zero</text>
+</svg>
+<figcaption>The third row shows where the operation stops. A return map on the pulled-back line is available only where the image belongs to the original domain.</figcaption>
+</figure>
+<h2>What cover gives the pulled-back line?</h2>
+<p class="math" data-tex-display="U\times_{\mathbf G_m}\{z^2=s\}" style="--fit:15.04cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><msub><mo>×</mo><msub><mi mathvariant="bold">G</mi><mi>m</mi></msub></msub><mo stretchy="false">{</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mi>s</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">U\times_{\mathbf G_m}\{z^2=s\}</annotation></semantics></math></span></p>
+<p>A <a href="concepts/book-universal-maps.html#fiber-product">fiber product</a> keeps pairs above the same s. Eliminate s and determine the return on opposite functions for every rational x in U at seven. Derive the formula over any finite extension, allowing x to be new.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A pair (x,z) in the product satisfies s=f(x)=z², exactly the unbranched part of the cubic. Its two indicators and their difference are transported by the original permutation rule. At seven the allowed x are 2,3,4,5 with values 6,3,4,1. The signs are −1,−1,1,1.</p>
+<p>Over a field of size Q the Q-power map on a root sends it to that root multiplied by f(x) raised to (Q−1)/2. Its inverse gives the same sign. Consequently the trace of geometric Frobenius on the pulled-back line is χ_Q(f(x)). For a point arriving from a smaller field, the return may be a power of the old one. This matters even if f(x) stays the same.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The last row adds the constant line to the sign. Every listed x belongs to the same open set. The three finite zeros have been omitted intentionally." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Return at seven</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="189.67" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="275.33" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">f(x)</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="189.67" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="275.33" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">trace</text>
+<circle cx="104" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="189.67" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="275.33" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">heights</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="189.67" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="237" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="275.33" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="361" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The last row adds the constant line to the sign. Every listed x belongs to the same open set. The three finite zeros have been omitted intentionally.</figcaption>
+</figure>
+<div class="lab">
+<h3>Follow a stalk from an old input</h3>
+<p>Keep x in the prime field on the original cubic and choose an extension degree r. Decide whether x belongs to U before computing the return. At an omitted root, compare the actual height count with the domain of the pullback.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="7">7</option><option value="5">5</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Input x<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Extension degree<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Value 6. Kummer trace −1. Heights 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Value 6. Kummer trace −1. Heights 0." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Return on degree 1</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Constant</text>
+<line x1="243.5" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Sign</text>
+<line x1="243.5" y1="142" x2="165" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="148" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Heights</text>
+<circle cx="243.5" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>For a point of U the three bars give the two line traces and their sum. At a root the chart instead shows just the number of heights. The pullback has not been defined there.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Pullback moved the test from s to f(x). Tensoring two such lines will combine their tests. A common zero will force us to say exactly which open set is still in use.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take g(x)=x²+1 over five. Remove its zeros from the affine line. List the rational inputs that remain, their traces, and the traces at those same inputs after extending to the field of size 25. Can the pullback rule alone assign a stalk at the removed inputs?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The nonzero squares are 1 and 4. At a base-field input the new permutation after a degree-two extension is the square of the old one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The removed inputs are 2 and 3. At 0,1,4 the values are 1,2,2 with traces 1,−1,−1. All three become 1 over 25 elements. The map to Gₘ is undefined at a zero, so stalks there require an extension rule.</p>
+<p class="answer-note">The value 0 assigned to a quadratic character at a zero is convenient for sums. Its geometric interpretation still needs a sheaf on a larger domain.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=57">J. S. Milne · Lectures on Étale Cohomology, §8, Direct and inverse images</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a></p>
+<div class="book-links">
+<a href="a-cubic-changes-the-product.html">Review · 455 · What survives when the double cover is a cubic?</a>
+<a href="make-a-line-out-of-a-cover.html">Previous · 641 · Where does the sign line live?</a>
+<a href="tensor-two-square-roots.html">Next · 643 · When does a tensor of sign lines become constant?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, x, r) {
+  const f=((x*x*x-x)%p+p)%p;
+  if(!f)return {message:"Outside U. One rational height and no pullback value.",svg:experiment.bars("At a root of the cubic",[["Heights",1]])};
+  const square=Array.from({length:p},(_,y)=>y*y%p).includes(f);
+  const t=square || r%2===0?1:-1;
+  return {message:"Value "+f+". Kummer trace "+experiment.signed(t)+". Heights "+(t+1)+".",
+   svg:experiment.bars("Return on degree "+r,[["Constant",1],["Sign",t],["Heights",1+t]])};
+});
+</script>
+</body>
+</html>

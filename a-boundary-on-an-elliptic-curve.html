@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>664 · What survives when a punctured curve already has H¹? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-67">Volume VII</a>
+<a href="curriculum.html#unit-67">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 664 · Account for the points at the boundary</p>
+<h1>What survives when a punctured curve already has H¹?</h1>
+<p>We can account for two missing heights on the original elliptic curve by deleting their entire column. The boundary calculation says there is one new class. Does it replace one of the old two or enlarge the space? Track the exact sequence at seven.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-compact-support.html#punctured-curve-sequence">The degree-one sequence of a punctured curve</a></p>
+<p>Let E be y²=x³−x over seven with its point at infinity. Delete the two geometric points above x=2, where y²=6. Denote the remaining open by U and the pair by D. All groups here use geometric cohomology with Qℓ coefficients for ℓ≠7. Recall the <a href="concepts/book-compact-support.html#boundary-permutation">boundary quotient</a> B of functions on D by constants.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The boundary is one orbit of length two. Find the map from H⁰(E) into its two-dimensional function space before adding any dimensions." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The pieces of degree one</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">B of dim 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">quotient</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">E</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">H¹ of dim 2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">genus 1</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">H¹_c of dim ?</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">combine</text>
+</svg>
+<figcaption>The boundary is one orbit of length two. Find the map from H⁰(E) into its two-dimensional function space before adding any dimensions.</figcaption>
+</figure>
+<h2>What does exactness force?</h2>
+<p class="math" data-tex-display="0\to B\to H^1_c(U)\to H^1(E)\to0" style="--fit:7.41cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>→</mo><mi>B</mi><mo>→</mo><msubsup><mi>H</mi><mi>c</mi><mn>1</mn></msubsup><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo><mo>→</mo><msup><mi>H</mi><mn>1</mn></msup><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\to B\to H^1_c(U)\to H^1(E)\to0</annotation></semantics></math></span></p>
+<p>The open–closed sequence runs from H⁰(E) to H⁰(D) to H¹_c(U) to H¹(E) to H¹(D). Use H¹(D)=0 to justify the displayed sequence. The complete curve has trace zero and determinant seven on H¹. Compute the first two open counts without assuming an invariant splitting.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Restriction of constants on E is the diagonal injection. Exactness gives its cokernel B as the kernel of the map to H¹(E). That map is onto since H¹(D)=0. Thus the dimension is 1+2=3. The outer compactly supported groups are zero in degree zero and the unchanged top Tate line in degree two.</p>
+<p>The pair is exchanged, giving traces −1,1 on B. On H¹(E) the traces are 0 and 0²−2·7=−14. By <a href="concepts/book-adic-cohomology.html#trace-in-short-exact">additivity</a> the combined traces are −1 and −13. The open counts are 7+1=8 and 49+13=62. Directly, the complete counts 8,64 lose zero and two.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The last column is the field size minus the combined trace. Infinity remains part of the open. No extra constant term should be added after subtraction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to count</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H¹(E)</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H¹_c</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">open</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−14</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="273.6" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−13</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">62</text>
+</svg>
+<figcaption>The last column is the field size minus the combined trace. Infinity remains part of the open. No extra constant term should be added after subtraction.</figcaption>
+</figure>
+</details>
+<p class="reason">Deleting a pair leaves a boundary class. If we identify the pair to make one node, a new rational point enters but the two branches can still exchange. We will locate that action.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five take the complete curve y²=x³+x+1 and remove the points above x=1. The complete first count is nine. Determine how Frobenius permutes the missing points, determine the first two traces of H¹_c and compute the open counts.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The height square is 3, a nonsquare. Start with a=6−9 and use a²−10 for the complete second trace. Then apply the same boundary correction.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have a conjugate pair again. The complete traces are −3 and −1. Adding −1 and 1 gives −4 and 0. The open counts are 5+4=9 and 25−0=25. The second complete count 27 loses precisely the two points.</p>
+<p class="answer-note">The short exact sequence gives dimensions and traces even without naming an invariant copy of the quotient inside the middle space. A direct-sum description would require extra justification.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://stacks.math.columbia.edu/tag/03TK">The Stacks Project · Additivity of trace, Lemma 64.11.1</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Weil cohomology, §9.1, Lefschetz formula</a></p>
+<div class="book-links">
+<a href="trace-without-an-invariant-complement.html">Review · 658 · Can trace split when the space does not?</a>
+<a href="one-closed-puncture-two-labels.html">Previous · 663 · Can a deleted point increase the predicted count?</a>
+<a href="a-node-remembers-two-branches.html">Next · 665 · Which degree remembers the two branches of a node?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

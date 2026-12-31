@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>631 · Can a chosen root follow a moving input? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 631 · Read a sheaf on a covering</p>
+<h1>Can a chosen root follow a moving input?</h1>
+<p>We want a cohomology theory that can follow a sheet through changing inputs. Seeing two heights on many columns is a poor test near the place where they meet. Try to move the base by a tiny amount while keeping track of just one chosen height.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#etale-lift">The infinitesimal lifting test for étaleness</a></p>
+<p>Use the <a href="concepts/book-fibers-lab.html#dual-numbers">dual numbers</a> over seven with ε²=0. The map is y↦s=y². Start from a specified root y=b above s=b² and request a root b+cε over b²+dε. The scalar d prescribes the base motion. We are checking existence and uniqueness relative to that root.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last rows concern the same point. A zero derivative can produce no solution or many solutions depending on the requested change." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three choices of starting data</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">d</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">condition</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">4c = 1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0c = 1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0c = 0</text>
+</svg>
+<figcaption>The last rows concern the same point. A zero derivative can produce no solution or many solutions depending on the requested change.</figcaption>
+</figure>
+<h2>Which motion determines the other?</h2>
+<p class="math" data-tex-display="(b+c\varepsilon)^2=b^2+2bc\varepsilon" style="--fit:9.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mi>ε</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>b</mi><mi>c</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">(b+c\varepsilon)^2=b^2+2bc\varepsilon</annotation></semantics></math></span></p>
+<p>At b=2 and b=−2 solve for the lift when d=1. At zero count lifts for d=1 and d=0. Then upgrade the calculation to an arbitrary ring with an ideal I satisfying I²=0. What must be invertible for the correction to be unique?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At 2 the answer is c=2 because 4·2≡1. At −2 we get c=−2. These are two different starting roots and each has one lift. At zero the first request has no solution and the second has seven.</p>
+<p>In general choose any preliminary lift w of a root of a polynomial G modulo I. Then G(w) lies in I and G(w+h)=G(w)+G′(w)h for h in I. If G′(w) is a unit, h=−G(w)/G′(w) is the unique correction. For our finitely presented map this gives the supplied étale criterion away from the <a href="concepts/book-spectral-lab.html#ramification-point">ramification point</a> in odd characteristic. At zero the explicit failures rule out étaleness.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The first two answers become negatives of each other. Uniqueness refers to one starting root at a time." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow a chosen root</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 + 2ε</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">d = 1</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2 − 2ε</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">d = 1</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">no lift</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">d = 1</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7 lifts</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">d = 0</text>
+</svg>
+<figcaption>The first two answers become negatives of each other. Uniqueness refers to one starting root at a time.</figcaption>
+</figure>
+<div class="lab">
+<h3>Try a first-order motion</h3>
+<p>Choose a starting root b and base motion d in the field of p elements. Predict how many corrections c solve the problem. Keep b=0 and change only d to see both ways the lifting test can fail.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="7">7</option><option value="5">5</option><option value="3">3</option>
+</select></label>
+<label>Root b<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Motion d<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Starting square 4. Lifts 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Starting square 4. Lifts 1." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">Root 2 and requested motion 1</text>
+<text x="50" y="76" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<line x1="50" y1="86" x2="50" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="50" y="185" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="100" y="76" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<line x1="100" y1="86" x2="100" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="100" y="185" fill="#133830" font-size="18" text-anchor="middle">4</text>
+<text x="150" y="76" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<line x1="150" y1="86" x2="150" y2="157" stroke="#a44320" stroke-width="2"/>
+<text x="150" y="185" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<circle cx="150" cy="122" r="10" fill="#a44320"/>
+<text x="200" y="76" fill="#133830" font-size="18" text-anchor="middle">3</text>
+<line x1="200" y1="86" x2="200" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="200" y="185" fill="#133830" font-size="18" text-anchor="middle">5</text>
+<text x="250" y="76" fill="#133830" font-size="18" text-anchor="middle">4</text>
+<line x1="250" y1="86" x2="250" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="250" y="185" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<text x="300" y="76" fill="#133830" font-size="18" text-anchor="middle">5</text>
+<line x1="300" y1="86" x2="300" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="300" y="185" fill="#133830" font-size="18" text-anchor="middle">6</text>
+<text x="350" y="76" fill="#133830" font-size="18" text-anchor="middle">6</text>
+<line x1="350" y1="86" x2="350" y2="157" stroke="#08614e" stroke-width="2"/>
+<text x="350" y="185" fill="#133830" font-size="18" text-anchor="middle">3</text>
+<text x="200" y="231" fill="#133830" font-size="18" text-anchor="middle">c above, 2bc below</text>
+</svg>
+<figcaption>The top labels are proposed corrections c. Read the induced base motion below each one. A filled dot marks an exact match with the requested motion.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The lifting test describes the map near a point. The word cover adds a condition on the image, and a point may be in that image even when it has no rational height.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five study y⁵−y=s. Lift the root y=3 above zero to an input 4ε. Check all starting roots at zero. Does the derivative ever fail? Compare with y⁵=s over the same field.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>All elements in the field of five satisfy b⁵=b. In characteristic five a fifth power loses any ε term. Compare the coefficient remaining after subtraction.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For y⁵−y the ε coefficient is −c. Thus c=1 and the requested lift is 3+ε. All five starting roots lift uniquely by adding ε, and the derivative is the constant −1. For y⁵ the derivative is zero. Above 4ε starting at zero there is no lift.</p>
+<p class="answer-note">The first computation with dual numbers could disprove étaleness. To establish it here we used the unit derivative argument for arbitrary square-zero ideals.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PA">The Stacks Project · Étale morphisms, §59.26</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=16">J. S. Milne · Lectures on Étale Cohomology, §2, Étale morphisms</a>
+<a href="https://stacks.math.columbia.edu/tag/04DY">The Stacks Project · Topological invariance of the small étale site, §59.45</a></p>
+<div class="book-links">
+<a href="lifting-a-tangent.html">Review · 338 · When a tangent direction refuses to lift</a>
+<a href="workshop-a-zero-that-moves.html">Previous · 630 · Workshop · What can a zero trace hide?</a>
+<a href="a-cover-without-a-section.html">Next · 632 · How can an empty rational column still cover a point?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, b, d) {
+  const {point,line,label,rust,green}=experiment;
+  let n=0,svg=label(200,28,"Root "+b+" and requested motion "+d);
+  for(let c=0;c<p;c++){
+   const x=50+300*c/(p-1),v=2*b*c%p;
+   svg+=label(x,76,c)+line(x,86,x,157,v===d?rust:green,2)+label(x,185,v);
+   if(v===d){svg+=point(x,122,10,rust);n++;}
+  }
+  return {message:"Starting square "+b*b%p+". Lifts "+n+".",svg:svg+label(200,231,"c above, 2bc below")};
+});
+</script>
+</body>
+</html>

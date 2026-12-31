@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>627 · What does the product predict over 25 elements? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 627 · Extract a trace modulo the characteristic</p>
+<h1>What does the product predict over 25 elements?</h1>
+<p>We can make a prediction over 25 elements by multiplying only two numbers. A direct check takes 25 columns. Compare the two calculations and decide whether the answer is known modulo five or modulo twenty-five.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#extension-trace-residue">A trace residue over a nonprime field</a></p>
+<p>Work in K with u²=2 over five. Take f=x³+(1+u)x. Its roots are simple since 1+u≠0 and the derivative at a nonzero root is −2(1+u). Put q=25. Write x=a+bu with a,b taken modulo five. Count heights by squaring each possible y or using the <a href="concepts/book-square-characters.html#quadratic-character">quadratic character</a> on K.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="Read a across and b down. Check x=u first using (r+su)²=r²+2s²+2rsu. Sum rows before adding the point at infinity." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Heights grouped by x = a + bu</text>
+<rect x="17" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="46.67" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle" font-weight="650">b / a</text>
+<rect x="78.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="139.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="169.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="230.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="262.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="323.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="353.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="17" y="88" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="78.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="139.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="323.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="78.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="139.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="323.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="78.33" y="170" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="139.67" y="170" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="323.67" y="170" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="78.33" y="211" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="139.67" y="211" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="211" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="323.67" y="211" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="252" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="78.33" y="252" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="278" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="139.67" y="252" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="278" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="252" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="252" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="323.67" y="252" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Read a across and b down. Check x=u first using (r+su)²=r²+2s²+2rsu. Sum rows before adding the point at infinity.</figcaption>
+</figure>
+<h2>Which integer does the norm constrain?</h2>
+<p class="math" data-tex-display="q+1-N\equiv A^{1+p}\pmod p" style="--fit:7.5cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>N</mi><mo>≡</mo><msup><mi>A</mi><mrow><mn>1</mn><mo>+</mo><mi>p</mi></mrow></msup><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q+1-N\equiv A^{1+p}\pmod p</annotation></semantics></math></span></p>
+<p>Compute A from f². Use the <a href="concepts/book-hasse-invariant.html#frobenius-norm-product">two-step product</a> and justify the congruence by running the power-sum argument in K. Compare with the actual count. Explain why knowing q does not change the characteristic of the calculation.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The x⁴ term of f² is 2(1+u)x⁴. Thus the product is (2+2u)(2−2u)=−4=1 in K. Summing f(x)¹² over K kills the constant and all positive powers except 24 in this degree range. The surviving sum contributes a minus sign cancelled by the point-count convention. The coefficient at 24 is the norm just computed.</p>
+<p>At x=u the value is 2+3u, a square since (2+2u)²=2+3u. The rows sum to 1,4,5,5,4, giving N=20. Then 26−20=6. This equals 1 in characteristic five. It is different from 1 modulo twenty-five.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Each dot counts one rational pair in the row with that coefficient of u. The nineteen dots omit the single point above infinity." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Affine contributions by b</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">b = 0</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">b = 1</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<circle cx="180" cy="108" r="10" fill="#08614e"/>
+<circle cx="209" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">b = 2</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<circle cx="180" cy="150" r="10" fill="#08614e"/>
+<circle cx="209" cy="150" r="10" fill="#08614e"/>
+<circle cx="238" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">b = 3</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<circle cx="151" cy="192" r="10" fill="#08614e"/>
+<circle cx="180" cy="192" r="10" fill="#08614e"/>
+<circle cx="209" cy="192" r="10" fill="#08614e"/>
+<circle cx="238" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">b = 4</text>
+<circle cx="122" cy="234" r="10" fill="#08614e"/>
+<circle cx="151" cy="234" r="10" fill="#08614e"/>
+<circle cx="180" cy="234" r="10" fill="#08614e"/>
+<circle cx="209" cy="234" r="10" fill="#08614e"/>
+<text x="365" y="240" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Each dot counts one rational pair in the row with that coefficient of u. The nineteen dots omit the single point above infinity.</figcaption>
+</figure>
+<div class="lab">
+<h3>Count in the quadratic field</h3>
+<p>Take y²=x³+(a+bu)x with u²=2. Predict the norm of the coefficient of x⁴ in the square of the cubic. Change the two coefficients and compare the result with a direct count over 25 elements.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Constant a<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Coefficient b<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Count 20. Trace 6. Residue 1. Norm 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Count 20. Trace 6. Residue 1. Norm 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Columns over 25 elements</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="72" fill="#133830" font-size="17" text-anchor="start">Row 0</text>
+<line x1="165" y1="66" x2="196.4" y2="66" stroke="#08614e" stroke-width="20"/>
+<text x="203.4" y="72" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="110" fill="#133830" font-size="17" text-anchor="start">Row 1</text>
+<line x1="165" y1="104" x2="290.6" y2="104" stroke="#a44320" stroke-width="20"/>
+<text x="297.6" y="110" fill="#a44320" font-size="17" text-anchor="start">4</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Row 2</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="148" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="186" fill="#133830" font-size="17" text-anchor="start">Row 3</text>
+<line x1="165" y1="180" x2="322" y2="180" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="186" fill="#a44320" font-size="17" text-anchor="start">5</text>
+<text x="15" y="224" fill="#133830" font-size="17" text-anchor="start">Row 4</text>
+<line x1="165" y1="218" x2="290.6" y2="218" stroke="#08614e" stroke-width="20"/>
+<text x="297.6" y="224" fill="#08614e" font-size="17" text-anchor="start">4</text>
+</svg>
+<figcaption>A row groups the heights above all x whose coefficient of u is fixed. The five bars give the affine count. The result adds infinity and compares the trace modulo five with the norm.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can compare counts with a single cohomology coordinate on a cubic. On a quintic both gaps can contribute. We need all four entries of the map to follow them individually.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace 1+u by u. Predict the residue and check it against row totals 9,6,6,6,6. Verify the first row independently. Is the signed difference itself uniquely recoverable from the residue and Hasse bound?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For b=0 and a≠0, factor a³+ua=a(a²+u). The norm of each nonzero a is a² and the norm of a²+u is a⁴−2. A nonzero element z of K is a square precisely when its norm is a square in the prime field, by raising z⁶ to the second power.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The norm of 2u is −8≡2. For a≠0 its fourth power is 1 and the norm of a²+u is −1=4, a square. The first row gives 1+4·2=9. Now N=34, so the signed difference is −8≡2. The bound allows −8,−3,2,7, all with the same residue.</p>
+<p class="answer-note">An extension of degree two supplies more points and more factors in the norm. It leaves us in characteristic five, and the larger interval can admit more possible lifts.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/BristolLecture3.pdf#page=2">Andrew Sutherland · Computing zeta functions and L-functions, lecture 3, Hasse invariant</a>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=152">J. S. Milne · Elliptic Curves, Elliptic curves over finite fields</a></p>
+<div class="book-links">
+<a href="the-same-coefficient-by-counting.html">Review · 623 · Why does the point count pick the same power?</a>
+<a href="the-product-around-the-field.html">Previous · 626 · Which product is independent of the basis?</a>
+<a href="which-index-gets-multiplied.html">Next · 628 · Which index belongs to the pth power?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b) {
+  const elements=Array.from({length:25},(_,j)=>[j%5,Math.floor(j/5)]);
+  const mul=([x,y],[r,s])=>[(x*r+2*y*s)%5,(x*s+y*r)%5];
+  const squares=elements.map(z=>mul(z,z));
+  const counts=[0,0,0,0,0];
+  for(const x of elements){
+   const [c,d]=mul([a,b],x),[e,f]=mul(mul(x,x),x);
+   counts[x[1]]+=squares.filter(([r,s])=>r===(c+e)%5 && s===(d+f)%5).length;
+  }
+  const total=1+counts.reduce((x,y)=>x+y,0),norm=((4*(a*a-2*b*b))%5+5)%5;
+  return {message:"Count "+total+". Trace "+experiment.signed(26-total)+". Residue "+((26-total)%5+5)%5+". Norm "+norm+".",
+   svg:experiment.bars("Columns over 25 elements",counts.map((v,j)=>["Row "+j,v]))};
+});
+</script>
+</body>
+</html>

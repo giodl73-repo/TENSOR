@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>670 · Workshop · Reconstruct a product from a missing orbit · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-6">Geometry path · 23 of 32</a>
+<a aria-label="Previous on the Geometry path · 666 · Do two branches always create a class?" href="a-cusp-and-a-crossing.html#geometry-track">Previous · 666</a>
+<a aria-label="Next on the Geometry path · 680 · Workshop · From a sign sheaf to an Euler factor" href="workshop-defend-the-sign-polynomial.html#geometry-track">Next · 680</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-67">Volume VII</a>
+<a href="curriculum.html#unit-67">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 670 · Account for the points at the boundary</p>
+<h1>Workshop · Reconstruct a product from a missing orbit</h1>
+<p>Remove a rational point and one conjugate pair from a curve. Now give each remaining point a free affine coordinate. A spreadsheet multiplies every entry in the count table by seven. Find the first failure and explain it from the cohomology as well as the point sets.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-compact-support.html#affine-product-shift">A punctured curve times an affine line</a></p>
+<p>Over seven take E given by y²=x³−x and let U omit infinity and the entire column x=3. Its two heights satisfy y²=3. Denote by V the product of U with the affine line. Use the <a href="concepts/book-compact-support.html#punctured-curve-sequence">boundary sequence</a> and <a href="concepts/book-compact-support.html#compact-kunneth">Künneth formula</a>. We know the complete H¹ trace is 0 and its determinant 7.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The three removed geometric labels have one fixed point after one return and three after two. Check the two entries for U before deciding what went wrong on the right." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A proposed product count</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">U</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">proposed V</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">49</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">64</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">61</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">427</text>
+</svg>
+<figcaption>The three removed geometric labels have one fixed point after one return and three after two. Check the two entries for U before deciding what went wrong on the right.</figcaption>
+</figure>
+<h2>Which substitution changes every coefficient correctly?</h2>
+<p class="math" data-tex-display="Z(V,T)=Z(U,qT)" style="--fit:11.84cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Z</mi><mo stretchy="false">(</mo><mi>U</mi><mo separator="true">,</mo><mi>q</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z(V,T)=Z(U,qT)</annotation></semantics></math></span></p>
+<p>Derive this identity by counting free coordinates in each extension. Also find the determinant of F in the sense of det(1−TF) on H¹_c(U), the nonzero degrees on V, and the traces giving the first two product counts. State the supplied inputs.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On the boundary the fixed point and the swapped pair give the representation 1,1,−1 in eigenvalue notation. Quotient by the diagonal line, leaving 1,−1. Thus the degree-one determinant of U is (1−T²)(1+7T²). Its traces are 0 and 2−14=−12. Subtraction from the top traces gives 7 and 61.</p>
+<p>The affine line contributes only degree two with eigenvalue 7. Künneth puts the two nonzero groups of V in degrees three and four. Their first traces are 0 and 49. The second traces are −588 and 2401, giving 2989. Independently Nᵣ(V)=7ʳNᵣ(U), yielding the same two counts and the displayed substitution by the <a href="concepts/book-compact-support.html#compact-zeta-product">logarithm identity</a>.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The final row uses too few coordinate values. The field has grown along with the extension degree. The cohomological shift by two keeps the alternating sign unchanged." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A free coordinate at each point</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7 points</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">49</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">× 7</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">61 points</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2989</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">× 49</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">61 points</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">427</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">× 7</text>
+</svg>
+<figcaption>The final row uses too few coordinate values. The field has grown along with the extension degree. The cohomological shift by two keeps the alternating sign unchanged.</figcaption>
+</figure>
+</details>
+<p class="reason">We can now handle open curves, boundaries and products with constant coefficients. Next we will apply the same counting theorem to the changing sign line that records the two sheets of our original cubic.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over five take E given by y²=x³+x+1. Delete infinity and the points over x=1 to obtain U. The complete N₁ is 9. Determine the two boundary eigenvalues after quotienting, P₁ of U, and Z of U times the affine line. Compute its first two counts and verify them by deletion and multiplication.</p>
+<p><strong>Scoring.</strong> Give 2 points for the boundary action, 2 for the degree-one determinant, 2 for the entire zeta substitution and 2 for the independent count check in both extensions.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At x=1 the square is 3. Use 6−9 for the first complete trace. The affine factor substitutes 5T throughout the entire zeta expression. The top line on U has determinant 1−5T.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair is exchanged. Together with infinity and after quotienting the eigenvalues are 1 and −1. The complete traces are −3 and −1. We get P₁=(1−T²)(1+3T+5T²) and the product zeta function (1−25T²)(1+15T+125T²)/(1−25T). Counts on E are 9,27. Remove 1,3 to get 8,24. Multiply by 5,25 to get 40,600.</p>
+<p class="answer-note">The top eigenvalue of the product is 25 but the whole count need not equal that power. The odd-degree group retains the fluctuations of the original curve and the missing orbit.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=130">J. S. Milne · Lectures on Étale Cohomology, §22, Künneth formula</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=139">J. S. Milne · Lectures on Étale Cohomology, §24, Poincaré duality</a>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a></p>
+<div class="book-links">
+<a href="a-boundary-on-an-elliptic-curve.html">Review · 664 · What survives when a punctured curve already has H¹?</a>
+<a href="put-the-boundary-in-the-numerator.html">Previous · 669 · Why does the open line acquire a numerator?</a>
+<a href="why-the-sign-stalk-disappears.html">Next · 671 · Why does a double fiber lose the sign line?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

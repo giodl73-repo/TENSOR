@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>686 · Can the quartic predict two fresh counts? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-69">Volume VII</a>
+<a href="curriculum.html#unit-69">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 686 · Test a higher genus prediction</p>
+<h1>Can the quartic predict two fresh counts?</h1>
+<p>A table has empty entries for 27 and 81 elements. It would be tempting to start multiplying out powers of four algebraic numbers. Instead use one formal derivative and check two counts that played no role in choosing the polynomial.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-curve-weights.html#quartic-newton-recurrence">Power traces from a quartic</a></p>
+<p>Take the <a href="concepts/book-curve-weights.html#genus-two-numerator">quartic</a> 1+3T+7T²+9T³+9T⁴ over the base field of size three. Write it as P=1−aT+bT²−cT³+dT⁴. The power traces of geometric Frobenius are s₁=−3 and s₂=−5. Set s₀=4, the number of eigenvalues with multiplicity.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each nonconstant term picks up minus its degree in the last column. Use this column to avoid treating the cubic and quartic steps identically." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which coefficient moves where?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">term</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in P</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in −TP′</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T²</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−14</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T³</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−27</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T⁴</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−36</text>
+</svg>
+<figcaption>Each nonconstant term picks up minus its degree in the last column. Use this column to avoid treating the cubic and quartic steps identically.</figcaption>
+</figure>
+<h2>What changes at the third step?</h2>
+<p class="math" data-tex-display="P(T)\sum_{r\ge1}s_rT^r=-TP&#x27;(T)" style="--fit:8.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><munder><mo>∑</mo><mrow><mi>r</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mi>s</mi><mi>r</mi></msub><msup><mi>T</mi><mi>r</mi></msup><mo>=</mo><mo>−</mo><mi>T</mi><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(T)\sum_{r\ge1}s_rT^r=-TP&#x27;(T)</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-determinant-proofs.html#trace-log-derivative">formal logarithmic derivative</a> to compare coefficients at degrees three and four. Then state the recurrence for all higher degrees. Convert both new traces to counts. Why is the exponent in the fourth correction exactly four?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The degree-three equation gives s₃=a s₂−b s₁+3c=15+21−27=9. In degree four we get s₄=a s₃−b s₂+c s₁−4d=−27+35+27−36=−1. The 4 comes from differentiating T⁴. It also equals s₀, so the four-term recurrence can start at r=4. At larger indices the derivative contributes nothing.</p>
+<p>We obtain N₃=28−9=19 and N₄=82−(−1)=83. For an independent check use the fields defined over three by z³−z−1 and z⁴+z³+2. Enumerating all x and tallying square roots of x⁵−x+1 gives 18 and 82 affine pairs. The separate chart adds one in each case.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Only the first two counts were used to build P. The last row comes from direct field arithmetic. Subtract a count from qʳ+1 before testing the recurrence." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Prediction and direct count</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">r</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="275.33" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">sᵣ</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">−3</text>
+<circle cx="189.67" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#133830" text-anchor="middle">−5</text>
+<circle cx="275.33" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<circle cx="361" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">Nᵣ</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">7</text>
+<circle cx="189.67" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="183" font-size="16" fill="#133830" text-anchor="middle">15</text>
+<circle cx="275.33" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">19</text>
+<circle cx="361" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">83</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">affine</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="189.67" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="237" font-size="16" fill="#133830" text-anchor="middle">14</text>
+<circle cx="275.33" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="237" font-size="16" fill="#133830" text-anchor="middle">18</text>
+<circle cx="361" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#133830" text-anchor="middle">82</text>
+</svg>
+<figcaption>Only the first two counts were used to build P. The last row comes from direct field arithmetic. Subtract a count from qʳ+1 before testing the recurrence.</figcaption>
+</figure>
+</details>
+<p class="reason">A recurrence can generate integers forever, even for an impossible curve. Next we will check whether the new counts can be assembled from closed orbits.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the same coefficients to predict N₅. Someone instead applies the four-term recurrence directly to N₁,…,N₄. Compute that output and diagnose its failure.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start at s₄=−1 and retain the signs in c and d. The denominator of the full zeta function accounts for two terms absent from the quartic.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get s₅=3−63+45+27=12, so N₅=244−12=232. Applying the same recurrence to the counts gives −3·83−7·19−9·15−9·7=−580. Counts include the extra sequences 1 and 3ʳ. The quartic controls their difference from the count.</p>
+<p class="answer-note">The formal identity uses the variable T and ordinary power traces. Its coefficients are different from those of 1/P. A wrong recurrence can pass the two supplied rows by construction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=145">J. S. Milne · Lectures on Étale Cohomology, §26, The Weil conjectures</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=148">J. S. Milne · Lectures on Étale Cohomology, §27, Rationality and the functional equation</a></p>
+<div class="book-links">
+
+<a href="rebuild-the-quartic.html">Previous · 685 · Can two counts recover all four eigenvalues?</a>
+<a href="an-orbit-test-for-the-counts.html">Next · 687 · Can the predicted points be grouped into orbits?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

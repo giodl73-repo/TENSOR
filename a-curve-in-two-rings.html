@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>603 · When do two lists describe the same point? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-61">Volume VII</a>
+<a href="curriculum.html#unit-61">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 603 · Rebuild the curve from two charts</p>
+<h1>When do two lists describe the same point?</h1>
+<p>Two readers count the points on their own affine charts. Both report seven at five. The completed curve has eight points. Recover the six agreements that let us combine their reports, and make the identification work for functions as well as dots.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-charts.html#double-cover-overlap">Overlap of two double-cover charts</a></p>
+<p>Call the x,y chart U and the t,v chart V. The open part D(x) of U is obtained by <a href="concepts/book-fibers-lab.html#localization">inverting x</a> in its coordinate ring. On V use D(t). An identification of these opens requires a substitution of regular functions each way preserving both equations.</p>
+<figure>
+<svg viewBox="0 0 400 187" role="img" aria-label="The left origin has x=0 and the right origin has t=0. Neither can be inverted. The labels in the overlap refer to rational points over five." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The proposed overlap over five</text>
+<rect x="13" y="48" width="270" height="93" rx="19" fill="#d5e9dc"/>
+<rect x="117" y="74" width="270" height="93" rx="19" fill="#f9deca"/>
+<rect x="117" y="74" width="166" height="67" rx="17" fill="#e8e2f5"/>
+<text x="65" y="115" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">(0, 0)</text>
+<text x="334" y="115" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">(0, 0)</text>
+<text x="200" y="114" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">6 agreements</text>
+<text x="39" y="68" font-size="16" fill="#08614e" text-anchor="start">U   x and y</text>
+<text x="360" y="160" font-size="16" fill="#a44320" text-anchor="end">V   t and v</text>
+</svg>
+<figcaption>The left origin has x=0 and the right origin has t=0. Neither can be inverted. The labels in the overlap refer to rational points over five.</figcaption>
+</figure>
+<h2>Does the return trip preserve the height?</h2>
+<p class="math" data-tex-display="x=1/t,\qquad y=v/t^2" style="--fit:10.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>t</mi><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo>=</mo><mi>v</mi><mi mathvariant="normal">/</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x=1/t,\qquad y=v/t^2</annotation></semantics></math></span></p>
+<p>Start with U and set t=1/x, v=y/x². Verify the two ring maps by substitution. Predict the coordinates of the point on V corresponding to (3,1) on U if it exists. If it fails the equation, correct the height.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The first substitution sends v²−t+t³ to (y²−x³+x)/x⁴. The reverse sends y²−x³+x to (v²−t+t³)/t⁴. Composing on y gives (y/x²)/(1/x)²=y. The other three generators return as well. The <a href="concepts/book-gluing-proofs.html#affine-gluing">gluing construction</a> now identifies the two open pieces even over extension fields.</p>
+<p>Modulo five at x=3 the right side is 24≡4. Use y=2. Then t=2 and v=2/4=3. On U the columns x=1,2,3,4 give 1+2+2+1=6 points. These same six occur on V away from zero. We obtain 7+7−6=8.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="Read each upper pair as x,y and each lower pair as t,v. The highlighted arrow uses a height that actually occurs above 3." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One entry per common point</text>
+<rect x="19" y="45" width="55.33" height="41" rx="5" fill="#d5e9dc"/>
+<text x="46.67" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1,0</text>
+<line x1="46.67" y1="92" x2="46.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="41.7" y1="152.32" x2="46.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="51.64" y1="152.32" x2="46.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="80.33" y="45" width="55.33" height="41" rx="5" fill="#d5e9dc"/>
+<text x="108" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2,1</text>
+<line x1="108" y1="92" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="103.03" y1="152.32" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="112.97" y1="152.32" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="141.67" y="45" width="55.33" height="41" rx="5" fill="#d5e9dc"/>
+<text x="169.33" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2,4</text>
+<line x1="169.33" y1="92" x2="169.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="164.36" y1="152.32" x2="169.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="174.3" y1="152.32" x2="169.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="203" y="45" width="55.33" height="41" rx="5" fill="#f9deca"/>
+<text x="230.67" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">3,2</text>
+<line x1="230.67" y1="92" x2="230.67" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="225.7" y1="152.32" x2="230.67" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="235.64" y1="152.32" x2="230.67" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="264.33" y="45" width="55.33" height="41" rx="5" fill="#d5e9dc"/>
+<text x="292" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3,3</text>
+<line x1="292" y1="92" x2="292" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="287.03" y1="152.32" x2="292" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="296.97" y1="152.32" x2="292" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="325.67" y="45" width="55.33" height="41" rx="5" fill="#d5e9dc"/>
+<text x="353.33" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4,0</text>
+<line x1="353.33" y1="92" x2="353.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="348.36" y1="152.32" x2="353.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="358.3" y1="152.32" x2="353.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="19" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="46.67" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1,0</text>
+<rect x="80.33" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="108" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3,4</text>
+<rect x="141.67" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="169.33" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3,1</text>
+<rect x="203" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="230.67" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2,3</text>
+<rect x="264.33" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="292" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2,2</text>
+<rect x="325.67" y="167" width="55.33" height="42" rx="5" fill="#fcfbf2"/>
+<text x="353.33" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4,0</text>
+</svg>
+<figcaption>Read each upper pair as x,y and each lower pair as t,v. The highlighted arrow uses a height that actually occurs above 3.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find the overlap before adding</h3>
+<p>Replace −x by a times x in the cubic. Count both charts and predict what to subtract. The second equation becomes v²=t+a t³. All choices below keep the three geometric roots distinct.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option><option value="17">17</option>
+</select></label>
+<label>Coefficient a<select>
+<option value="-1">−1</option><option value="1">1</option><option value="2">2</option><option value="-2">−2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">U has 7. V has 7. In common 6. Total 8.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="U has 7. V has 7. In common 6. Total 8." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Two charts at 5</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">U</text>
+<line x1="165" y1="70.75" x2="302.375" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="309.375" y="76.75" fill="#08614e" font-size="17" text-anchor="start">7</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">V</text>
+<line x1="165" y1="118.25" x2="302.375" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="309.375" y="124.25" fill="#a44320" font-size="17" text-anchor="start">7</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">D(x)</text>
+<line x1="165" y1="165.75" x2="282.75" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="289.75" y="171.75" fill="#08614e" font-size="17" text-anchor="start">6</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Glued curve</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">8</text>
+</svg>
+<figcaption>The first two bars count points before identification. Each entry in the third occurs on both charts. The last counts each point once.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">These identifications produce a smooth curve over the projective line. To reuse the original cubic count we still owe an explicit comparison with the plane model at the new origin.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over seven compute the point in V coming from (4,2) in U. Count U and V and their intersection. A classmate also identifies the two origins since both have zero height. What goes wrong?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At seven the nonzero square values are 1,2,4. The t values on the overlap are a permutation of the nonzero x values. Use the two chart maps to the base line.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since 4³−4≡4, the point exists. It gives t=2 and v=2/16=1. The U counts are 1,1,0,0,2,2,1. The overlap has six points and V has one more, so the total is 8. The two origins have images [0:1] and [1:0] on the line. Identifying them would destroy the projection.</p>
+<p class="answer-note">Equality of coordinates written in different charts has no intrinsic meaning. The transition map and its domain decide which entries to count once.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/01JA">The Stacks Project · Gluing schemes, §26.14</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=46">J. S. Milne · Elliptic Curves, General algebraic curves</a></p>
+<div class="book-links">
+<a href="cancel-the-denominators.html">Review · 344 · Why can two fractions glue to a polynomial?</a>
+<a href="the-height-near-infinity.html">Previous · 602 · How much should we divide the height by?</a>
+<a href="a-formula-at-the-last-point.html">Next · 604 · Can a triple of zeros be repaired?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, a) {
+  let u=0,v=0,both=0;
+  for(let x=0;x<p;x++)for(let y=0;y<p;y++){
+   if((y*y-x**3-a*x)%p===0){u++;if(x!==0)both++;}
+   if((y*y-x-a*x**3)%p===0)v++;
+  }
+  return {message:"U has "+u+". V has "+v+". In common "+both+". Total "+(u+v-both)+".",
+   svg:experiment.bars("Two charts at "+p,[["U",u],["V",v],["D(x)",both],["Glued curve",u+v-both]])};
+});
+</script>
+</body>
+</html>

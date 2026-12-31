@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>635 · Does local solvability choose a global root? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 635 · Read a sheaf on a covering</p>
+<h1>Does local solvability choose a global root?</h1>
+<p>Suppose every student returns a correct square root on their own patch. Is the class done? A single patch can already disagree with itself. Use this to explain why the squaring map of sheaves can be locally onto even where the map on global units misses an element.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#local-root-descent">Descent of a chosen square root</a></p>
+<p>Work in odd characteristic. For an object U in the <a href="concepts/book-etale-covers.html#small-etale-site">étale site</a>, write Gₘ(U) for its invertible regular functions. For a fixed unit s on U the possible roots on V→U are units w with w² equal to the restriction of s. They form a sheaf because functions glue uniquely and the equation can be checked locally.</p>
+<figure>
+<svg viewBox="0 0 400 275" role="img" aria-label="Over seven take u²=6. On solid pairs the chosen roots agree. On dashed pairs the same rule applied to each projection produces opposite values. Can choosing −u everywhere fix this?" font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test a root with itself</text>
+<line x1="87" y1="85" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="82.03" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="91.97" y1="173.32" x2="87" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="87" y1="86" x2="313" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="290.4" y1="172" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="303.1" y1="182.41" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="306.78" y1="173.17" x2="313" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="313" y1="85" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="308.03" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="317.97" y1="173.32" x2="313" y2="182" stroke="#08614e" stroke-width="2.4"/>
+<line x1="313" y1="86" x2="87" y2="181" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="109.6" y1="172" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="93.22" y1="173.17" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<line x1="96.9" y1="182.41" x2="87" y2="181" stroke="#a44320" stroke-width="2.4"/>
+<rect x="43" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="43" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="87" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="269" y="43" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="68" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<rect x="269" y="185" width="88" height="38" rx="5" fill="#d5e9dc"/>
+<text x="313" y="210" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<line x1="22" y1="250" x2="57" y2="250" stroke="#08614e" stroke-width="2"/>
+<text x="68" y="256" font-size="16" fill="#133830" text-anchor="start">equal roots</text>
+<line x1="204" y1="250" x2="238" y2="250" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="249" y="256" font-size="16" fill="#133830" text-anchor="start">opposite roots</text>
+</svg>
+<figcaption>Over seven take u²=6. On solid pairs the chosen roots agree. On dashed pairs the same rule applied to each projection produces opposite values. Can choosing −u everywhere fix this?</figcaption>
+</figure>
+<h2>Why is the square map locally onto?</h2>
+<p class="math" data-tex-display="V=\operatorname{Spec}R[z]/(z^2-s)" style="--fit:9.74cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mi mathvariant="normal">Spec</mi><mo>⁡</mo><mi>R</mi><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V=\operatorname{Spec}R[z]/(z^2-s)</annotation></semantics></math></span></p>
+<p>Take U=Spec R with 2 and s units. Show V→U is an étale cover and z is a root upstairs. For the quadratic field cover over seven test both possible choices on the <a href="concepts/book-etale-covers.html#etale-self-overlap">two components</a>. State what local surjectivity means for the square map.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The derivative 2z is invertible since z²=s is a unit. Every geometric fiber has two distinct roots, giving a surjective étale map. The class of z is a root on V. Covering a general U first by affines gives the same local existence. Thus each section of the target of squaring lifts on some cover, the criterion for a surjection of sheaves of abelian groups.</p>
+<p>At seven the global unit 6 has no root. Upstairs u gives (u,u) against (u,−u). Choosing −u negates both pairs and leaves the mismatch. Neither local section satisfies the comparison. The sheaf condition only promises gluing for matching sections.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The square passes the comparison precisely because it is insensitive to a sign change. A local root supplies more data than its square." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three questions about 6 at seven</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">question</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">answer</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">root in k</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">root in K</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">matching root</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">no</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">matching square</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The square passes the comparison precisely because it is insensitive to a sign change. A local root supplies more data than its square.</figcaption>
+</figure>
+</details>
+<p class="reason">Each choice becomes available after picking a geometric point and a fine enough neighborhood. The next calculation records both choices in a stalk and follows the field action on them.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seven repeat with s=2 and a cover by two copies of the base. Use the roots 3 and 4. Which of the four possible ordered pairs of local roots descend? Contrast the number of local choices with the number of global choices.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The mixed overlaps compare the first root with the second. Each root squares to the same number, so check equality before squaring.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The four choices are (3,3),(3,4),(4,3),(4,4). Exactly (3,3) and (4,4) agree on the mixed overlaps. They give the two roots downstairs. Squaring would accept all four choices and forget the obstruction.</p>
+<p class="answer-note">The definition of a local lift allows passage to a cover. The existence of a global lift of every unit would be a stronger assertion and already fails over a field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://stacks.math.columbia.edu/tag/03PF">The Stacks Project · Étale coverings, §59.27</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=41">J. S. Milne · Lectures on Étale Cohomology, §6, Sheaves for the étale topology</a></p>
+<div class="book-links">
+<a href="the-overlap-of-a-field-with-itself.html">Review · 633 · Why does a one-point cover meet itself twice?</a>
+<a href="what-the-sheaf-test-compares.html">Previous · 634 · What counts as local on the étale site?</a>
+<a href="labels-at-a-geometric-point.html">Next · 636 · What does a stalk remember over a field?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

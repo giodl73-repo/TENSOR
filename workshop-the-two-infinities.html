@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>610 · Workshop · Does completing a curve always add one point? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-1">Geometry path · 4 of 32</a>
+<a aria-label="Previous on the Geometry path · 608 · Why does the cover branch four times?" href="four-places-where-the-sheets-meet.html#geometry-track">Previous · 608</a>
+<a aria-label="Next on the Geometry path · 612 · Why can no height term survive globally?" href="why-the-global-height-vanishes.html#geometry-track">Next · 612</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-61">Volume VII</a>
+<a href="curriculum.html#unit-61">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Workshop 610 · Rebuild the curve from two charts</p>
+<h1>Workshop · Does completing a curve always add one point?</h1>
+<p>Someone has automated the cubic count. The last line adds one for infinity every time. Run the routine on a quartic, repair the last line and show how the error affects the trace even when the predicted genus happens to be right.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-charts.html#even-degree-infinity">Infinity for an even-degree double cover</a></p>
+<p>Over five let C be the smooth completion of y²=x⁴+1. Construct it from two charts using the same <a href="concepts/book-two-charts.html#double-cover-overlap">overlap rule</a> as before. A finite cover of a projective line is proper, so this construction supplies a complete curve. The finite polynomial has no repeated roots since its derivative 4x³ vanishes only at zero.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each nonzero fourth power is one at five. Before filling the last column decide what equation belongs on the chart above t=0." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What should go in the last cell?</text>
+<rect x="17" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="42.29" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="69.57" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="94.86" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="122.14" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="147.43" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="174.71" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="227.29" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="252.57" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="279.86" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="305.14" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="332.43" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="357.71" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">∞</text>
+<rect x="17" y="88" width="50.57" height="39" rx="3" fill="#d5e9dc"/>
+<text x="42.29" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f(x)</text>
+<rect x="69.57" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="94.86" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="122.14" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="147.43" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="174.71" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="227.29" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="252.57" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="279.86" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="305.14" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="332.43" y="88" width="50.57" height="39" rx="3" fill="#f9deca"/>
+<text x="357.71" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">?</text>
+<rect x="17" y="129" width="50.57" height="39" rx="3" fill="#d5e9dc"/>
+<text x="42.29" y="155" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">count</text>
+<rect x="69.57" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="94.86" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="122.14" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="147.43" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="174.71" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="227.29" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="252.57" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="279.86" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="305.14" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="332.43" y="129" width="50.57" height="39" rx="3" fill="#f9deca"/>
+<text x="357.71" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">?</text>
+</svg>
+<figcaption>Each nonzero fourth power is one at five. Before filling the last column decide what equation belongs on the chart above t=0.</figcaption>
+</figure>
+<h2>What happens to the two heights?</h2>
+<p class="math" data-tex-display="t=1/x,\qquad v^2=1+t^4" style="--fit:8.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>x</mi><mo separator="true">,</mo><mspace width="2em"/><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">t=1/x,\qquad v^2=1+t^4</annotation></semantics></math></span></p>
+<p>Choose v so that the formula holds. Calculate the index at each point over t=0. Count the <a href="concepts/book-two-charts.html#cubic-branch-locus">geometric branch values</a>, apply tame Riemann–Hurwitz and give the projective count and the difference from six.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Taking v=y/x² works. At t=0 the two heights are 1 and −1, with derivative 2v nonzero. Each point has parameter t, so the index is one and x has a simple pole at each. The four simple finite roots account for all ramification over the algebraic closure.</p>
+<p>The map is connected because a function with simple zeros cannot be a square. The genus satisfies 2g−2=−4+4=0. The two affine and two new points give N=4 and 6−4=2. The automatic extra one would give N=3, making the difference too large by one.</p>
+<figure>
+<svg viewBox="0 0 400 219" role="img" aria-label="The filled pairs at zero and infinity each contribute two. The hollow pairs are exchanged under Frobenius. None of the four branch values is rational here." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The completed quartic at five</text>
+<line x1="52.5" y1="164" x2="42.5" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="42.5" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="52.5" y1="164" x2="62.5" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="62.5" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="52.5" cy="165" r="6" fill="#133830"/>
+<text x="52.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<line x1="111.5" y1="164" x2="101.5" y2="70" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="101.5" cy="70" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<line x1="111.5" y1="164" x2="121.5" y2="111" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="121.5" cy="111" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="111.5" cy="165" r="6" fill="#133830"/>
+<text x="111.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<line x1="170.5" y1="164" x2="160.5" y2="70" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="160.5" cy="70" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<line x1="170.5" y1="164" x2="180.5" y2="111" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="180.5" cy="111" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="170.5" cy="165" r="6" fill="#133830"/>
+<text x="170.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<line x1="229.5" y1="164" x2="219.5" y2="70" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="219.5" cy="70" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<line x1="229.5" y1="164" x2="239.5" y2="111" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="239.5" cy="111" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="229.5" cy="165" r="6" fill="#133830"/>
+<text x="229.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<line x1="288.5" y1="164" x2="278.5" y2="70" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="278.5" cy="70" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<line x1="288.5" y1="164" x2="298.5" y2="111" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="298.5" cy="111" r="7" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="288.5" cy="165" r="6" fill="#133830"/>
+<text x="288.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<line x1="347.5" y1="164" x2="337.5" y2="70" stroke="#08614e" stroke-width="2"/>
+<circle cx="337.5" cy="70" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="347.5" y1="164" x2="357.5" y2="111" stroke="#08614e" stroke-width="2"/>
+<circle cx="357.5" cy="111" r="7" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="347.5" cy="165" r="6" fill="#133830"/>
+<text x="347.5" y="195" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">∞</text>
+</svg>
+<figcaption>The filled pairs at zero and infinity each contribute two. The hollow pairs are exchanged under Frobenius. None of the four branch values is rational here.</figcaption>
+</figure>
+<div class="lab">
+<h3>Repair the extra column</h3>
+<p>Take y²=cx⁴+1. Choose a leading coefficient c and a prime. Predict which of zero, one or two new rational heights will appear and compare the completed count with the routine.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Leading coefficient c<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Affine 2. Infinity 2. Completed 4. Add-one rule 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Affine 2. Infinity 2. Completed 4. Add-one rule 3." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Quartic at 5</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Affine</text>
+<line x1="165" y1="70.75" x2="243.5" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="76.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Infinity</text>
+<line x1="165" y1="118.25" x2="243.5" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="124.25" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Completed</text>
+<line x1="165" y1="165.75" x2="322" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="171.75" fill="#08614e" font-size="17" text-anchor="start">4</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Add one</text>
+<line x1="165" y1="213.25" x2="282.75" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="289.75" y="219.25" fill="#a44320" font-size="17" text-anchor="start">3</text>
+</svg>
+<figcaption>The third and fourth bars agree only if the shortcut adds the right number of points. The second bar shows what belongs in the missing column.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The chart exponent stayed two even though the behavior at infinity changed. That exponent will determine which disagreements between local functions we can repair.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over five repeat the analysis for y²=2x⁴+1. Write the transition and the second equation. Give the number of geometric points, rational points and algebra dimension in the fiber at infinity. Compute g and the projective difference from six. Determine how the last line should change over extensions of degrees three and four.</p>
+<p><strong>Scoring.</strong> Give 2 points for the transition and equation, 2 for the three fiber answers with their reasons, 2 for genus and trace and 2 for the two extension corrections with the Frobenius argument.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep the leading coefficient when reversing the polynomial. At finite nonzero x the value is 3. Compare odd and even powers of the permutation of the two roots of v²=2.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take t=1/x, v=y/x² with v²=2+t⁴. At infinity there are two geometric points, zero rational points and dimension two. Both are unramified. The four simple finite roots again give g=1. Only x=0 gives affine points, so N=2 and 6−2=4. Frobenius swaps the two heights at infinity. Add zero after three steps and two after four.</p>
+<p class="answer-note">Changing a leading coefficient can alter the rational count at infinity while preserving the geometric branch count, the degree and the genus.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/01JA">The Stacks Project · Gluing schemes, §26.14</a>
+<a href="https://stacks.math.columbia.edu/tag/02K9">The Stacks Project · Finite locally free maps, §29.49</a>
+<a href="https://stacks.math.columbia.edu/tag/0C1B">The Stacks Project · Riemann–Hurwitz, §53.12</a></p>
+<div class="book-links">
+<a href="four-places-where-the-sheets-meet.html">Review · 608 · Why does the cover branch four times?</a>
+<a href="a-form-without-a-pole.html">Previous · 609 · How can a fraction stay regular where its denominator vanishes?</a>
+<a href="split-functions-by-the-height.html">Next · 611 · How does a function remember the two sheets?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, c) {
+  let affine=0,extra=0;
+  for(let y=0;y<p;y++){
+   if((y*y-c)%p===0)extra++;
+   for(let x=0;x<p;x++)if((y*y-c*x**4-1)%p===0)affine++;
+  }
+  return {message:"Affine "+affine+". Infinity "+extra+". Completed "+(affine+extra)+". Add-one rule "+(affine+1)+".",
+   svg:experiment.bars("Quartic at "+p,[["Affine",affine],["Infinity",extra],["Completed",affine+extra],["Add one",affine+1]])};
+});
+</script>
+</body>
+</html>

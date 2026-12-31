@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>688 · How can a quadratic test four root sizes? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-7">Geometry path · 27 of 32</a>
+<a aria-label="Previous on the Geometry path · 685 · Can two counts recover all four eigenvalues?" href="rebuild-the-quartic.html#geometry-track">Previous · 685</a>
+<a aria-label="Next on the Geometry path · 690 · Workshop · From the same first count to opposite extremes" href="workshop-two-extreme-counts.html#geometry-track">Next · 690</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-69">Volume VII</a>
+<a href="curriculum.html#unit-69">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 688 · Test a higher genus prediction</p>
+<h1>How can a quadratic test four root sizes?</h1>
+<p>A candidate quartic has the correct symmetry and gives nonnegative first orbit counts. It could still put one eigenvalue outside the allowed circle. Reduce a four-root calculation to a test on a real interval and find one such impostor.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-curve-weights.html#real-weil-quadratic">Testing the genus-two Weil bound by a real quadratic</a></p>
+<p>Use the <a href="concepts/book-curve-weights.html#genus-two-reciprocity">reciprocal shape</a> with coefficients 1,−a,b,−qa,q². For a smooth projective genus-two curve the supplied Weil theorem says that every eigenvalue on H¹ has complex absolute value √q. The zeros of the polynomial in T are their reciprocals. Work with the eigenvalues throughout.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="If an eigenvalue has size √q, dividing q by it gives its complex conjugate. What restrictions does that place on the sum of the two entries of a pair?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two parameters for four eigenvalues</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">α, q/α</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">t₁</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">q</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">β, q/β</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">t₂</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">q</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">both pairs</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">q²</text>
+</svg>
+<figcaption>If an eigenvalue has size √q, dividing q by it gives its complex conjugate. What restrictions does that place on the sum of the two entries of a pair?</figcaption>
+</figure>
+<h2>Which quadratic recovers the pair sums?</h2>
+<p class="math" data-tex-display="t^2-at+(b-2q)=0" style="--fit:9.69cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><mi>t</mi><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>2</mn><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t^2-at+(b-2q)=0</annotation></semantics></math></span></p>
+<p>Factor the polynomial into two factors 1−tᵢT+qT² by comparing coefficients. Prove both directions of the real interval test using X²−tX+q. Apply it to the <a href="concepts/book-curve-weights.html#genus-two-numerator">quartic over three</a> with a=−3 and b=7.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The product of the two factors has linear coefficient −(t₁+t₂) and second coefficient t₁t₂+2q. The remaining coefficients then agree automatically. In each pair the product of eigenvalues is q. If both have modulus √q they are conjugates, so their sum is real and bounded by 2√q in absolute value. Conversely a real t in that interval gives discriminant t²−4q≤0. The two roots are conjugates of product q or a repeated real root of size √q.</p>
+<p>Here the pair sums are (−3±√5)/2. Both lie strictly between −3 and 0, inside the allowed interval. Thus all four eigenvalues have the required size.</p>
+<figure>
+<svg viewBox="0 0 400 296" role="img" aria-label="The horizontal segment runs from −2√3 to 2√3. The upper pair uses b=7. The lower keeps a=−3 but takes b=4. Its left entry crosses the endpoint. Check the failure without relying on the drawing." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test at q = 3</text>
+<rect x="89.9" y="53" width="270.2" height="128" rx="1" fill="#d5e9dc"/>
+<line x1="89.9" y1="53" x2="89.9" y2="181" stroke="#08614e" stroke-width="2"/>
+<text x="89.9" y="46" font-size="15" fill="#08614e" text-anchor="middle">−2√3</text>
+<line x1="360.1" y1="53" x2="360.1" y2="181" stroke="#08614e" stroke-width="2"/>
+<text x="360.1" y="46" font-size="15" fill="#08614e" text-anchor="middle">2√3</text>
+<line x1="69" y1="85" x2="382" y2="85" stroke="#48695d" stroke-width="1.4"/>
+<text x="15" y="90" font-size="15" fill="#133830" text-anchor="start">b = 7</text>
+<circle cx="122.9" cy="85" r="4" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="210.1" cy="85" r="4" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<line x1="69" y1="145" x2="382" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<text x="15" y="150" font-size="15" fill="#133830" text-anchor="start">b = 4</text>
+<circle cx="86.1" cy="145" r="4" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="246.9" cy="145" r="4" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="200" y="207" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">Left endpoint, enlarged</text>
+<rect x="250.35" y="223" width="117.65" height="35" rx="1" fill="#d5e9dc"/>
+<line x1="28" y1="240" x2="368" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="250.35" y1="222" x2="250.35" y2="259" stroke="#08614e" stroke-width="2"/>
+<circle cx="125.61" cy="240" r="6" fill="#a44320"/>
+<text x="250.35" y="279" font-size="16" fill="#08614e" text-anchor="middle">−3.464…</text>
+<text x="125.61" y="279" font-size="16" fill="#a44320" text-anchor="middle">−3.561…</text>
+</svg>
+<figcaption>The horizontal segment runs from −2√3 to 2√3. The upper pair uses b=7. The lower keeps a=−3 but takes b=4. Its left entry crosses the endpoint. Check the failure without relying on the drawing.</figcaption>
+</figure>
+<div class="lab">
+<h3>Test a proposed numerator over three</h3>
+<p>In the reciprocal quartic choose trace a and pair coefficient b. First hold a at −3. Move b from 7 to 4 to 9 and distinguish an out-of-range pair from a nonreal one. Then try another trace.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Trace a<select>
+<option value="-3">−3</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Pair coefficient b<select>
+<option value="7">7</option><option value="4">4</option><option value="9">9</option><option value="0">0</option><option value="-2">−2</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Discriminant 5. Pair sums inside.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Discriminant 5. Pair sums inside." font-family="system-ui, sans-serif">
+<text x="200" y="27" fill="#133830" font-size="18" text-anchor="middle">Pair sums over three</text>
+<line x1="96.07695154586737" y1="63" x2="303.92304845413264" y2="63" stroke="#08614e" stroke-width="6"/>
+<line x1="96.07695154586737" y1="65" x2="96.07695154586737" y2="213" stroke="#08614e" stroke-width="1"/>
+<text x="96.07695154586737" y="237" fill="#08614e" font-size="18" text-anchor="middle">−2√3</text>
+<line x1="303.92304845413264" y1="65" x2="303.92304845413264" y2="213" stroke="#08614e" stroke-width="1"/>
+<text x="303.92304845413264" y="237" fill="#08614e" font-size="18" text-anchor="middle">2√3</text>
+<line x1="43" y1="112" x2="357" y2="112" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="121.45898033750315" cy="112" r="7" fill="#08614e"/>
+<text x="121.45898033750315" y="97" fill="#08614e" font-size="16" text-anchor="middle">−2.618</text>
+<line x1="43" y1="185" x2="357" y2="185" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="188.54101966249684" cy="185" r="7" fill="#08614e"/>
+<text x="188.54101966249684" y="170" fill="#08614e" font-size="16" text-anchor="middle">−0.382</text>
+</svg>
+<figcaption>The green segment is the allowed interval. Two labeled rows mark the candidate pair sums when real. A negative discriminant stops the test first. The result tests root sizes only.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The test constrains how far a trace can move. A quadratic twist will reflect both parameters and leave the same interval intact.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For q=3, a=−3 and b=4 compute the implied N₁,N₂ and B(2). Check that they pass the first orbit test. Prove one pair sum is outside the interval. Give a different reason for rejection when b=9.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The second power sum is a²−2b. For b=4 use √17&gt;4 and 2√3&lt;7/2. For b=9 inspect the discriminant of the pair-sum polynomial.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get N₁=7 and N₂=10−1=9, so B(2)=1. But (−3−√17)/2&lt;−7/2&lt;−2√3. The first orbit test misses this obstruction. At b=9 the discriminant 9−12=−3 makes the pair sums nonreal.</p>
+<p class="answer-note">Passing the Weil size test does not prove that a proposed quartic comes from the chosen curve. We are testing one consequence of the theorem and retaining the independent count evidence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=145">J. S. Milne · Lectures on Étale Cohomology, §26, The Weil conjectures</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=148">J. S. Milne · Lectures on Étale Cohomology, §27, Rationality and the functional equation</a></p>
+<div class="book-links">
+<a href="three-choices-are-one-omission.html">Review · 684 · Why are the triple products already known?</a>
+<a href="an-orbit-test-for-the-counts.html">Previous · 687 · Can the predicted points be grouped into orbits?</a>
+<a href="negate-the-odd-coefficients.html">Next · 689 · Which part of a quartic sees a quadratic twist?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b) {
+  const {label,line,point,green,rust,signed}=experiment;
+  const d=a*a-4*(b-6),limit=2*Math.sqrt(3),X=t=>200+30*t;
+  let svg=label(200,27,"Pair sums over three")+line(X(-limit),63,X(limit),63,green,6);
+  for(const sign of [-1,1])svg+=line(X(sign*limit),65,X(sign*limit),213,green,1)+label(X(sign*limit),237,sign===1?"2√3":"−2√3",green);
+  let result="nonreal";
+  if(d>=0){
+   result="inside";
+   for(let i=0;i<2;i++){
+    const z=(a+(i===0?-1:1)*Math.sqrt(d))/2,ok=Math.abs(z)<=limit;
+    if(!ok)result="outside";
+    const y=112+73*i;
+    svg+=line(43,y,357,y)+point(X(z),y,7,ok?green:rust)+label(X(z),y-15,signed(Number(z.toFixed(3))),ok?green:rust,16);
+   }
+  }else svg+=label(200,141,"No real pair sums",rust,17);
+  return {message:"Discriminant "+signed(d)+". Pair sums "+result+".",svg};
+});
+</script>
+</body>
+</html>

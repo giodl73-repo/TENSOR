@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>651 · Why introduce a second prime? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-66">Volume VII</a>
+<a href="curriculum.html#unit-66">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 651 · Keep the coefficient systems compatible</p>
+<h1>Why introduce a second prime?</h1>
+<p>The Gauss sum used characteristic-zero coefficients to remember roots of unity. Could we build those coefficients by taking larger and larger groups of roots in the geometry itself? At five the answer changes dramatically when we switch the exponent from powers of five to powers of three.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-cohomology.html#prime-to-p-roots">Roots of unity away from the characteristic</a></p>
+<p>Let p be the characteristic of the curve and ℓ a prime used for coefficients. The group μₘ on an étale test object consists of its invertible functions z with zᵐ=1. Distinguish the number of roots over an algebraic closure from the dimension of the <a href="concepts/book-scheme-fibers.html#scheme-fiber-ring">algebra</a> defined by the equation.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="All four rows give one rational root over five. Only the geometric column exposes how many labels become available after extension. Compare the two columns to the left of it." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Roots of unity in characteristic 5</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">distinct</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">rational</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">25</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>All four rows give one rational root over five. Only the geometric column exposes how many labels become available after extension. Compare the two columns to the left of it.</figcaption>
+</figure>
+<h2>Which groups give an étale tower?</h2>
+<p class="math" data-tex-display="(z^p-1)=(z-1)^p" style="--fit:11.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>z</mi><mi>p</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">(z^p-1)=(z-1)^p</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-etale-covers.html#etale-lift">unit derivative criterion</a> for m=ℓⁿ when ℓ differs from p. For m a power of p explain the discrepancy between cardinality and degree. Show why raising to the ℓth power carries the larger geometric group onto the preceding one.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At a root, z is a unit. The derivative mzᵐ⁻¹ is a unit when p does not divide m. The m roots over the algebraic closure are then distinct. In characteristic p the displayed identity iterates, leaving only 1 with the whole multiplicity. A monic equation still gives an algebra of dimension m in either case.</p>
+<p>If ℓ differs from p, each root at level n has ℓ distinct ℓth roots at level n+1 over an algebraic closure. At five a primitive ninth root maps under cubing to a primitive third root. Over the base itself, the nonzero group has order four, explaining the rational column. The coefficient tower will use the prime away from the characteristic.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The ninth-root group has three times as many labels as the third-root group. In the other tower all higher labels have collapsed to the same geometric root." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Geometric roots at five</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">μ₃</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="66" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">μ₅</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">μ₉</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="150" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="150" r="10" fill="#08614e"/>
+<circle cx="203.75" cy="150" r="10" fill="#08614e"/>
+<circle cx="231" cy="150" r="10" fill="#08614e"/>
+<circle cx="258.25" cy="150" r="10" fill="#08614e"/>
+<circle cx="285.5" cy="150" r="10" fill="#08614e"/>
+<circle cx="312.75" cy="150" r="10" fill="#08614e"/>
+<circle cx="340" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">μ₂₅</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The ninth-root group has three times as many labels as the third-root group. In the other tower all higher labels have collapsed to the same geometric root.</figcaption>
+</figure>
+</details>
+<p class="reason">To work with a tower we must specify how each level reduces to every earlier one. Start with constant residue groups, where the condition is a familiar congruence.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In characteristic seven compare μ₆, μ₇ and μ₁₄. Give the geometric and rational counts over seven, the multiplicity of each root, and the first extension degree in which a primitive ninth root appears.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use z¹⁴−1=(z²−1)⁷. For a ninth root of exact order nine, find the least positive r with 9 dividing 7ʳ−1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The geometric counts are 6,1,2 with multiplicities 1,7,7. All those distinct roots are rational over seven. The powers of seven modulo nine run 7,4,1, so a primitive ninth root first appears in degree three.</p>
+<p class="answer-note">The argument explains why this étale root tower uses ℓ≠p. Cohomology with characteristic-p information also exists. The previous calculations on the structure sheaf were an example with different behavior.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=119">J. S. Milne · Lectures on Étale Cohomology, §19, Finiteness and ℓ-adic coefficients</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=87">J. S. Milne · Lectures on Étale Cohomology, §14, The cohomology of curves</a></p>
+<div class="book-links">
+<a href="lifting-one-root-at-a-time.html">Review · 631 · Can a chosen root follow a moving input?</a>
+<a href="workshop-a-sum-of-stalk-traces.html">Previous · 650 · Workshop · Which sheaf gives the Gauss sum?</a>
+<a href="a-class-at-all-levels.html">Next · 652 · What makes a list into one integral class?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

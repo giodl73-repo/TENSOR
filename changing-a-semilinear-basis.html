@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>625 · Why does the scalar change when we rename the basis? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-3">Geometry path · 10 of 32</a>
+<a aria-label="Previous on the Geometry path · 623 · Why does the point count pick the same power?" href="the-same-coefficient-by-counting.html#geometry-track">Previous · 623</a>
+<a aria-label="Next on the Geometry path · 628 · Which index belongs to the pth power?" href="which-index-gets-multiplied.html#geometry-track">Next · 628</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 625 · Extract a trace modulo the characteristic</p>
+<h1>Why does the scalar change when we rename the basis?</h1>
+<p>A scalar endomorphism of a line should look the same in every basis. Yet one reader calculates 3 and another 2 for the same map. Decide why they can both be right and which iterate gives an ordinary linear map.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#semilinear-basis">A basis change for a semilinear map</a></p>
+<p>Extend the original cubic at five to K obtained by adjoining u with u²=2. Since 2 is a nonsquare, this <a href="concepts/fields-curves-and-geometry.html#field-extension">quadratic extension</a> has 25 elements. The <a href="concepts/book-hasse-invariant.html#frobenius-on-classes">fifth-power action</a> F has F(e)=3e for e=[y/x]. For c in K it satisfies F(ce)=c⁵F(e). This is called semilinearity.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first line comes from u⁴=4=−1. Read the last answer in the basis ue itself before comparing with 3 in the old basis." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Following the scalar</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−u</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">fifth power</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">fifth power</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ue</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−3ue</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">apply F</text>
+</svg>
+<figcaption>The first line comes from u⁴=4=−1. Read the last answer in the basis ue itself before comparing with 3 in the old basis.</figcaption>
+</figure>
+<h2>What changes on replacing e by ce?</h2>
+<p class="math" data-tex-display="F(ce)=c^{p-1}A\,(ce)" style="--fit:11.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>c</mi><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>c</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>A</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>c</mi><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(ce)=c^{p-1}A\,(ce)</annotation></semantics></math></span></p>
+<p>Derive this rule for nonzero c in characteristic p. Apply it first with c=u. Why can the ordinary similarity rule for a one-by-one matrix not explain this? Compute F² in both bases before trying another change.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the old basis F(ce)=cᵖA e. Writing e=c⁻¹(ce) removes just one factor c. With c=u we get u⁴·3=−3=2. Ordinary similarity would cancel the two scalar factors entirely. Here F is only linear over the prime field.</p>
+<p>The second iterate fixes the scalar action, since z²⁵=z for every z in K. The old coefficient becomes 3⁵·3=9≡4 and the new becomes 2⁵·2=4. Both first coefficients happen to be in the prime field. In general using an ordinary square in place of A⁵A gives the wrong result.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last row requires a coefficient outside the prime field. Test it by multiplying by the fifth-power conjugate. Which row would catch a mistaken ordinary square?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One line over 25 elements</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">basis</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ue</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1 + u)e</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1 + u</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>The last row requires a coefficient outside the prime field. Test it by multiplying by the fifth-power conjugate. Which row would catch a mistaken ordinary square?</figcaption>
+</figure>
+</details>
+<p class="reason">The second iterate can supply an intrinsic scalar over the larger field. We will compute that scalar directly on the overlap, then see which count it controls.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Verify the last row for c=1+u. Compute c⁵/c, the first coefficient, its ordinary square and the second iterate. Explain why an ordinary square did work in the first two rows.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply numerator and denominator of (1−u)/(1+u) by 1−u. Use u²=2 and reduce coefficients modulo five.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We obtain c⁵/c=(1−u)²/(1−2)=2+2u. Multiplying by 3 gives 1+u. Its ordinary square is 3+2u. The correct product (1−u)(1+u)=−1=4. In the other rows fifth powers leave each coefficient unchanged.</p>
+<p class="answer-note">Here F is an operation on classes in characteristic five. The one-dimensional coefficient is attached to a basis until the scalar action has been iterated back to the identity.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a>
+<a href="https://stacks.math.columbia.edu/tag/03SL">The Stacks Project · Frobenius conventions, §64.3</a></p>
+<div class="book-links">
+<a href="a-power-that-respects-repairs.html">Review · 621 · Which power can we take on a class?</a>
+<a href="two-lifts-in-the-hasse-interval.html">Previous · 624 · Can the Hasse bound choose the integer?</a>
+<a href="the-product-around-the-field.html">Next · 626 · Which product is independent of the basis?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

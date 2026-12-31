@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>678 · Why does a degree-two deletion supply a quadratic? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-68">Volume VII</a>
+<a href="curriculum.html#unit-68">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 678 · Recover the missing two dimensions</p>
+<h1>Why does a degree-two deletion supply a quadratic?</h1>
+<p>A new deletion changes none of the first-field signs. On a second return it increases the sign sum by two. Predict the corresponding determinant by following a basis vector through two different stalks.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-sign-cohomology.html#orbit-stalk-factor">The determinant from a closed orbit of stalks</a></p>
+<p>At five remove the two conjugate inputs ±u with u²=2 from the cubic unbranched open. Write W for the sum of their two geometric sign stalks. By the <a href="concepts/book-sign-cohomology.html#excision-of-a-stalk">excision argument</a> W contributes a factor to the new determinant. Frobenius exchanges these lines. Its square on either one is multiplication by the quadratic character of f(u) in the field of size 25.</p>
+<figure>
+<svg viewBox="0 0 400 254" role="img" aria-label="Take a nonzero frame e at u. The right diagram records which line is visited. Returning to its starting line need not return the vector itself. Compute the scalar after the second arrow." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two returns are needed</text>
+<text x="108.25" y="233" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">inputs</text>
+<line x1="115.25" y1="90.75" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="110.28" y1="158.57" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="120.22" y1="158.57" x2="115.25" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<circle cx="108.25" cy="66.75" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="108.25" y="72.75" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<line x1="101.25" y1="167.25" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<line x1="106.22" y1="99.43" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<line x1="96.28" y1="99.43" x2="101.25" y2="90.75" stroke="#08614e" stroke-width="2"/>
+<circle cx="108.25" cy="191.25" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="108.25" y="197.25" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<text x="292.75" y="233" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">frames</text>
+<line x1="299.75" y1="90.75" x2="299.75" y2="167.25" stroke="#a44320" stroke-width="2"/>
+<line x1="294.78" y1="158.57" x2="299.75" y2="167.25" stroke="#a44320" stroke-width="2"/>
+<line x1="304.72" y1="158.57" x2="299.75" y2="167.25" stroke="#a44320" stroke-width="2"/>
+<circle cx="292.75" cy="66.75" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="292.75" y="72.75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">e</text>
+<line x1="285.75" y1="167.25" x2="285.75" y2="90.75" stroke="#a44320" stroke-width="2"/>
+<line x1="290.72" y1="99.43" x2="285.75" y2="90.75" stroke="#a44320" stroke-width="2"/>
+<line x1="280.78" y1="99.43" x2="285.75" y2="90.75" stroke="#a44320" stroke-width="2"/>
+<circle cx="292.75" cy="191.25" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="292.75" y="197.25" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">Fe</text>
+</svg>
+<figcaption>Take a nonzero frame e at u. The right diagram records which line is visited. Returning to its starting line need not return the vector itself. Compute the scalar after the second arrow.</figcaption>
+</figure>
+<h2>Which sign is attached to a full turn?</h2>
+<p class="math" data-tex-display="\det(1-TF|W)=1-\varepsilon T^2" style="--fit:8.57cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>T</mi><mi>F</mi><mi mathvariant="normal">∣</mi><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>ε</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\det(1-TF|W)=1-\varepsilon T^2</annotation></semantics></math></span></p>
+<p>Find f(u) and use the <a href="concepts/book-trace-sheaves.html#mixed-character-line">norm rule</a> to compute ε. Give a matrix in the ordered frame e,Fe. Calculate its first and second traces and the first two sign sums on the smaller open. How would the same construction work for a longer orbit?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Here u³−u=u. Its norm is −2≡3, a nonsquare at five, so ε=−1. The columns of F are (0,1) and (−1,0). The traces are 0 and −2, and the determinant polynomial is 1+T². Subtracting these traces from the old sums 2,6 gives 2,8.</p>
+<p>In an orbit of length d use e,Fe,…,Fᵈ⁻¹e. The last vector maps to εe. Only the diagonal choice and the full cycle contribute to the determinant expansion, giving 1−εTᵈ. For a power, no summand returns to itself until d divides the exponent. At r=dj every line contributes εʲ. This also gives the <a href="concepts/book-global-spectra.html#signed-return-sum">weighted sign rule</a> for closed inputs.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="At the fourth return the sign reverses again in the lost contribution. Each stalk has made two full turns. A zero in an odd row records a permutation of lines." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Return on the omitted pair</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">moves lines?</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">lost sign</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>At the fourth return the sign reverses again in the lost contribution. Each stalk has made two full turns. A zero in an odd row records a permutation of lines.</figcaption>
+</figure>
+<div class="lab">
+<h3>Attach a sign to the last arrow</h3>
+<p>For a closed orbit of length d let the full turn multiply by ε. Predict the removed trace at return r. Which is the first extension that distinguishes the two possible signs?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Orbit length<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Full return<select>
+<option value="-1">−1</option><option value="1">+1</option>
+</select></label>
+<label>Steps r<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Fixed lines 2. Removed trace −2. Change 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Fixed lines 2. Removed trace −2. Change 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Orbit of length 2</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Fixed lines</text>
+<line x1="243.5" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Weighted</text>
+<line x1="243.5" y1="142" x2="165" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="148" fill="#a44320" font-size="17" text-anchor="end">−2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Change</text>
+<line x1="243.5" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The first bar counts the lines whose labels return. The next counts them with their full scalar weights. The change in the smaller sum is the negative of the second bar.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The extra factor encodes an orbit as well as a sign. Next we will keep every orbit unchanged and change the arithmetic sign on each return by a constant twist.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over seven take u²=−1, an irreducible quadratic, and delete the pair ±u from the same cubic open. Find the full-return sign, determinant factor and sign-sum correction at degrees one, two and four.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>We have f(u)=−2u. Compute the norm of the constant −2 and of u separately. Notice that a nonzero base-field constant becomes a square in the quadratic extension.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The norm is 4 times 1, hence a square. The sign is 1 and the factor is 1−T². The smaller open loses contributions 0,2,2 in those degrees. Its first two sums are 0 and 12 since the original sums were 0 and 14.</p>
+<p class="answer-note">A cyclic action on one-dimensional stalks need not be the bare permutation of basis vectors. Its final arrow can carry a scalar. Omitting that scalar would reverse the prediction over five.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a>
+<a href="https://stacks.math.columbia.edu/tag/03QW">The Stacks Project · Galois action on stalks, §59.56</a></p>
+<div class="book-links">
+<a href="weighted-return-times.html">Review · 453 · How many copies of a sign enter an extension count?</a>
+<a href="delete-a-perfectly-good-column.html">Previous · 677 · How much does one extra puncture cost?</a>
+<a href="the-same-geometry-with-another-return.html">Next · 679 · How can a constant twist change the middle action?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d, e, r) {
+  let trace=0,fixed=0;
+  for(let i=0;i<d;i++){
+   let j=i,value=1;
+   for(let k=0;k<r;k++){j++;if(j===d){j=0;value*=e;}}
+   if(j===i){fixed++;trace+=value;}
+  }
+  return {message:"Fixed lines "+fixed+". Removed trace "+experiment.signed(trace)+". Change "+experiment.signed(-trace)+".",
+   svg:experiment.bars("Orbit of length "+d,[["Fixed lines",fixed],["Weighted",trace],["Change",-trace]])};
+});
+</script>
+</body>
+</html>

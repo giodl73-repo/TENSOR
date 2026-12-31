@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [600 illustrated lessons](curriculum.html) and [600 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [700 illustrated lessons](curriculum.html) and [700 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-600.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-700.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -14,6 +14,17 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [IV · Proof book, 301–400](proof-book.html) | Prove why a pattern persists. Use prime ideals, universal properties, fibers and gluing to study geometry, then use series, characters and determinants to compare a curve with a modular form. |
 | [V · Correspondence book, 401–500](correspondence-book.html) | Prove the local match at every odd prime for the running curve. Follow the data through Hecke operators, tensor products and function fields, read the formal reciprocity claim and defend a family of quadratic twists. |
 | [VI · Local to global, 501–600](local-global-book.html) | Recover the missing factors, determine the conductor and reflection sign, and defend an exact central value for a twist. |
+| [VII · Geometry of arithmetic, 601–700](geometry-book.html) | Recover a curve from two charts, turn a cover into a trace function and calculate the determinant for a whole family. |
+
+## Returning from lesson 600
+
+[Begin at 601](where-x-stops-working.html). On y² = x³ − x, infinity supplied the eighth point over five. On y² = 2x⁴ + 1 the same shortcut fails. Write a second chart and decide how many points appear over five and over 25.
+
+- Take the [32-lesson route](geometry-path.html) or read [all ten units](geometry-book.html). Keep the equations of the curve, the line of inputs and the line of parameters on separate pages.
+- In [652–655](a-class-at-all-levels.html) compare the reduction maps and a product calculation with the pinned `gln` source. In [unit 66](geometry-book.html#unit-66) identify which theorem a proposed matrix still needs.
+- In [lesson 695](remove-the-determinant-line.html) change the field and the operation. Predict which sum will stay at −3 before using the controls. In [workshop 700](workshop-delete-a-setting.html) remove one smooth setting and find the extra factor.
+
+Use the [ten instructor prompts](instructor.html#geometry-workshops) and print [Defend the family](output/pdf/defend-the-family.pdf). Give students pages 1–4 and reserve pages 5–8 for the key. The [roadmap](roadmap.md#ten-volumes-and-the-question-that-joins-them) connects the geometry to the question of which two eigenvalues to compare.
 
 ## Returning from lesson 500
 

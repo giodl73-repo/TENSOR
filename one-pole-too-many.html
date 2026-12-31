@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>615 · Can a local simple pole be the only pole? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-2">Geometry path · 6 of 32</a>
+<a aria-label="Previous on the Geometry path · 612 · Why can no height term survive globally?" href="why-the-global-height-vanishes.html#geometry-track">Previous · 612</a>
+<a aria-label="Next on the Geometry path · 619 · Which differential hears the second gap?" href="pair-the-two-gaps.html#geometry-track">Next · 619</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-62">Volume VII</a>
+<a href="curriculum.html#unit-62">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 615 · Find the obstruction in a Laurent expansion</p>
+<h1>Can a local simple pole be the only pole?</h1>
+<p>At infinity the function y/x has just the simple pole we want. At the affine origin it has another one. Could a clever correction remove the second pole while leaving the first untouched? The coefficient test answers this for every possible correction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-coherent-classes.html#principal-part-obstruction">The obstruction to prescribing a principal part</a></p>
+<p>Write P=(0,0) on U and O for infinity. On V use v=y/x² with t=1/x. We know t=v²/(1−t²). The <a href="concepts/function-fields-and-shtukas.html#local-parameter">local parameter</a> v lets us separate negative powers, called the principal part, from a regular tail. Take h=y/x on the overlap W.</p>
+<figure>
+<svg viewBox="0 0 400 187" role="img" aria-label="The overlap excludes both poles. A correction on V may have a pole at P but must leave the principal part at O unchanged." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One expression on the overlap</text>
+<rect x="13" y="48" width="270" height="93" rx="19" fill="#d5e9dc"/>
+<rect x="117" y="74" width="270" height="93" rx="19" fill="#f9deca"/>
+<rect x="117" y="74" width="166" height="67" rx="17" fill="#e8e2f5"/>
+<text x="65" y="115" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">pole at P</text>
+<text x="334" y="115" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">pole at O</text>
+<text x="200" y="114" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">h = y/x</text>
+<text x="39" y="68" font-size="16" fill="#08614e" text-anchor="start">U omits O</text>
+<text x="360" y="160" font-size="16" fill="#a44320" text-anchor="end">V omits P</text>
+</svg>
+<figcaption>The overlap excludes both poles. A correction on V may have a pole at P but must leave the principal part at O unchanged.</figcaption>
+</figure>
+<h2>Which negative power are we prescribing?</h2>
+<p class="math" data-tex-display="\frac{y}{x}=\frac{v}{t}=\frac{1-t^2}{v}" style="--fit:14.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>y</mi><mi>x</mi></mfrac><mo>=</mo><mfrac><mi>v</mi><mi>t</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{y}{x}=\frac{v}{t}=\frac{1-t^2}{v}</annotation></semantics></math></span></p>
+<p>Show that the principal part is exactly 1/v. Suppose a function u regular on U has this part at O. Where would u−h be regular? Interpret your answer in the <a href="concepts/book-coherent-classes.html#cubic-cech-generator">one-dimensional quotient</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Because t has order two, t²/v has order three and contributes no negative power. If u has part 1/v then u−h is regular at O. It is already regular on W, so it is a function v₀ on all of V. This would give h=u−v₀, contradicting the nonzero class of y/x. Conversely any such difference realizes the requested part.</p>
+<p>Every simple pole at O has part c/v for some nonzero c. Its class is c[y/x], still nonzero. In contrast x=(1−t²)/v² has part 1/v² and is regular on U. A single double pole is possible.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Adding x supplies a higher power without repairing the forbidden coefficient. The last row still has the same obstruction as the first." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Principal parts at O</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">function</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">part</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">other pole</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">y/x</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1/v</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">P</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/v²</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x + y/x</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1/v² + 1/v</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">P</text>
+</svg>
+<figcaption>Adding x supplies a higher power without repairing the forbidden coefficient. The last row still has the same obstruction as the first.</figcaption>
+</figure>
+</details>
+<p class="reason">The obstruction is a single linear condition on the space of allowed principal parts. Counting what remains will give the genus-one Riemann–Roch formula by hand.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the parameter v to test 1/v³ and 1/v³+2/v over five. For each give a rational function with only that pole or prove none exists. Show why knowing the largest exponent alone is insufficient.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start from y=v/t². Express it as (1−t²)²/v³ and measure the order of the error. Compare an alleged second solution with y.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since t has order two, y−1/v³=(−2t²+t⁴)/v³ is regular at O. Thus y realizes the first part and is regular off O. Subtracting it from a realization of the second would give a single simple pole with part 2/v. Its class is nonzero at five, an impossibility.</p>
+<p class="answer-note">The test used a specific parameter. A change of parameter changes coefficients in a principal part. The existence of a global function realizing the prescribed germ is intrinsic.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=33">J. S. Milne · Elliptic Curves, Regular functions and Riemann–Roch</a>
+<a href="https://stacks.math.columbia.edu/tag/01X8">The Stacks Project · Čech cohomology of quasi-coherent sheaves, §30.2</a></p>
+<div class="book-links">
+<a href="why-the-poles-weigh-two-and-three.html">Review · 605 · Why does x have a double pole?</a>
+<a href="the-surviving-height.html">Previous · 614 · Which single term defeats both charts?</a>
+<a href="counting-poles-with-a-budget.html">Next · 616 · Which pole orders buy a new function?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

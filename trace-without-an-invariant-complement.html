@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>658 · Can trace split when the space does not? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-66">Volume VII</a>
+<a href="curriculum.html#unit-66">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 658 · Keep the coefficient systems compatible</p>
+<h1>Can trace split when the space does not?</h1>
+<p>A point removed from a curve will lead to an exact sequence. An easy way to predict the new trace would be to choose independent pieces preserved by Frobenius. What if no such choice exists? Work with a matrix whose two pieces refuse to separate.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-cohomology.html#trace-in-short-exact">Additivity of traces in an exact sequence</a></p>
+<p>Let V be a vector space over a characteristic-zero field with basis e₁,e₂. Let F send e₁ to 2e₁ and e₂ to e₁+2e₂. The <a href="concepts/book-exactness-lab.html#short-exact">short exact sequence</a> has invariant line U spanned by e₁, middle space V and quotient W=V/U. Use the induced map on W.</p>
+<figure>
+<svg viewBox="0 0 400 196" role="img" aria-label="The vertical maps are the restrictions, original action and induced quotient action of F. They commute with the horizontal arrows. Start with e₂ and compare its two images in W." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One map at three positions</text>
+<rect x="40" y="52" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="73.33" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<line x1="110.67" y1="77" x2="162.67" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="153.99" y1="81.97" x2="162.67" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="153.99" y1="72.03" x2="162.67" y2="77" stroke="#48695d" stroke-width="2"/>
+<text x="136.67" y="65" font-size="15" fill="#133830" text-anchor="middle">incl.</text>
+<rect x="166.67" y="52" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="200" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<line x1="237.33" y1="77" x2="289.33" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="280.66" y1="81.97" x2="289.33" y2="77" stroke="#48695d" stroke-width="2"/>
+<line x1="280.66" y1="72.03" x2="289.33" y2="77" stroke="#48695d" stroke-width="2"/>
+<text x="263.33" y="65" font-size="15" fill="#133830" text-anchor="middle">proj.</text>
+<rect x="293.33" y="52" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="326.67" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">W</text>
+<rect x="40" y="136" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="73.33" y="164" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<line x1="73.33" y1="99" x2="73.33" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="68.36" y1="122.32" x2="73.33" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="78.3" y1="122.32" x2="73.33" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="110.67" y1="161" x2="162.67" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="153.99" y1="165.97" x2="162.67" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="153.99" y1="156.03" x2="162.67" y2="161" stroke="#48695d" stroke-width="2"/>
+<text x="136.67" y="149" font-size="15" fill="#133830" text-anchor="middle">incl.</text>
+<rect x="166.67" y="136" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="200" y="164" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<line x1="200" y1="99" x2="200" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="195.03" y1="122.32" x2="200" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="204.97" y1="122.32" x2="200" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="237.33" y1="161" x2="289.33" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="280.66" y1="165.97" x2="289.33" y2="161" stroke="#48695d" stroke-width="2"/>
+<line x1="280.66" y1="156.03" x2="289.33" y2="161" stroke="#48695d" stroke-width="2"/>
+<text x="263.33" y="149" font-size="15" fill="#133830" text-anchor="middle">proj.</text>
+<rect x="293.33" y="136" width="66.67" height="44" rx="5" fill="#d5e9dc"/>
+<text x="326.67" y="164" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">W</text>
+<line x1="326.67" y1="99" x2="326.67" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="321.7" y1="122.32" x2="326.67" y2="131" stroke="#48695d" stroke-width="2"/>
+<line x1="331.64" y1="122.32" x2="326.67" y2="131" stroke="#48695d" stroke-width="2"/>
+</svg>
+<figcaption>The vertical maps are the restrictions, original action and induced quotient action of F. They commute with the horizontal arrows. Start with e₂ and compare its two images in W.</figcaption>
+</figure>
+<h2>What becomes of the upper entry?</h2>
+<p class="math" data-tex-display="\operatorname{tr}F_V=\operatorname{tr}F_U+\operatorname{tr}F_W" style="--fit:11.23cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><msub><mi>F</mi><mi>V</mi></msub><mo>=</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><msub><mi>F</mi><mi>U</mi></msub><mo>+</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><msub><mi>F</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{tr}F_V=\operatorname{tr}F_U+\operatorname{tr}F_W</annotation></semantics></math></span></p>
+<p>Check the equality and decide whether any line spanned by e₂+ce₁ is invariant. Then justify the trace formula and its determinant counterpart in arbitrary finite dimension. How do the arguments change for positive powers of F?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Projection erases e₁. Both outer actions are multiplication by 2, so 4=2+2. Any invariant complement would have generator e₂+ce₁ and eigenvalue 2 from the quotient. Its actual image differs from twice that vector by e₁. No such c works.</p>
+<p>Choose a basis for U and then arbitrary lifts of a basis for W. The matrix is block upper triangular, with the two induced maps on the diagonal. Its trace is the sum and det(1−TF) is the product of the two diagonal determinants. The same holds for powers since the diagonal blocks of a power are the corresponding powers. The <a href="concepts/book-exactness-lab.html#splitting-map">splitting</a> that failed was never needed.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The two diagonal numbers control all power traces. The upper entry changes the available invariant lines without changing those numbers." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Equal traces, different extensions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">map</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">trace F²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">eigenlines</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2I</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">all</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">block</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">one</text>
+</svg>
+<figcaption>The two diagonal numbers control all power traces. The upper entry changes the available invariant lines without changing those numbers.</figcaption>
+</figure>
+</details>
+<p class="reason">The same trace can occur twice in adjacent degrees of a complex. Additivity will explain why those copies cancel when we pass to cohomology.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On a three-dimensional space take the upper triangular matrix with rows (3,5,1),(0,−1,4),(0,0,2). Use the invariant plane spanned by the first two basis vectors. Find the traces of F² on the plane, on the quotient and on the whole space. Give det(1−TF).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Square the diagonal entries. The projected third vector remembers only its own coefficient. Each diagonal entry λ supplies a factor 1−λT.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The plane gives 9+1=10 and the quotient gives 4, so the full trace of F² is 14. The determinant is (1−3T)(1+T)(1−2T). The off-diagonal entries affect the images of the chosen lifts but do not contribute to these invariants.</p>
+<p class="answer-note">A quotient action exists because the subspace is invariant. An arbitrary choice of two coordinate blocks without that condition can give the wrong trace for powers.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03TK">The Stacks Project · Additivity of trace, Lemma 64.11.1</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=142">J. S. Milne · Lectures on Étale Cohomology, §25, Lefschetz fixed points</a></p>
+<div class="book-links">
+<a href="short-exact-sequence.html">Review · 262 · Count what a quotient removed</a>
+<a href="a-pairing-that-scales.html">Previous · 657 · What must the determinant of a curve return be?</a>
+<a href="the-cancellation-inside-a-complex.html">Next · 659 · What exactly cancels in an alternating trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>663 · Can a deleted point increase the predicted count? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-67">Volume VII</a>
+<a href="curriculum.html#unit-67">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 663 · Account for the points at the boundary</p>
+<h1>Can a deleted point increase the predicted count?</h1>
+<p>Remove the roots of x²−2 from the projective line over five. The affine line had five points and our new open has six. Which comparison is fair, and how does a negative eigenvalue account for the extra one?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-compact-support.html#boundary-permutation">Frobenius on the boundary quotient</a></p>
+<p>The two roots ±u with u²=2 form a single <a href="concepts/book-two-charts.html#geometric-fiber-orbit">degree-two closed point</a>. On the geometric boundary the two labels are exchanged. Use the same <a href="concepts/book-compact-support.html#two-puncture-cokernel">quotient of pairs by constants</a> as for two rational punctures. The algebraic closure supplies the labels, and the field of definition supplies the action.</p>
+<figure>
+<svg viewBox="0 0 400 254" role="img" aria-label="At the first return neither boundary label is fixed. At the second both are fixed. Compare the trace on the permutation plane with the trace on its constant line." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two labels, two possible returns</text>
+<text x="77.5" y="233" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">one step</text>
+<line x1="84.5" y1="121.5" x2="84.5" y2="136.5" stroke="#08614e" stroke-width="2"/>
+<line x1="79.53" y1="127.82" x2="84.5" y2="136.5" stroke="#08614e" stroke-width="2"/>
+<line x1="89.47" y1="127.82" x2="84.5" y2="136.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="77.5" cy="97.5" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="77.5" y="103.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<line x1="70.5" y1="136.5" x2="70.5" y2="121.5" stroke="#08614e" stroke-width="2"/>
+<line x1="75.47" y1="130.18" x2="70.5" y2="121.5" stroke="#08614e" stroke-width="2"/>
+<line x1="65.53" y1="130.18" x2="70.5" y2="121.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="77.5" cy="160.5" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="77.5" y="166.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+<text x="200.5" y="233" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">two steps</text>
+<circle cx="200.5" cy="92" r="34" fill="none" stroke="#a44320" stroke-width="1.6"/>
+<line x1="231.5" y1="78" x2="234.5" y2="96" stroke="#a44320" stroke-width="2"/>
+<line x1="228.17" y1="88.26" x2="234.5" y2="96" stroke="#a44320" stroke-width="2"/>
+<line x1="237.97" y1="86.62" x2="234.5" y2="96" stroke="#a44320" stroke-width="2"/>
+<circle cx="200.5" cy="129" r="21" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="200.5" y="135" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">u</text>
+<text x="323.5" y="233" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">two steps</text>
+<circle cx="323.5" cy="92" r="34" fill="none" stroke="#08614e" stroke-width="1.6"/>
+<line x1="354.5" y1="78" x2="357.5" y2="96" stroke="#08614e" stroke-width="2"/>
+<line x1="351.17" y1="88.26" x2="357.5" y2="96" stroke="#08614e" stroke-width="2"/>
+<line x1="360.97" y1="86.62" x2="357.5" y2="96" stroke="#08614e" stroke-width="2"/>
+<circle cx="323.5" cy="129" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="323.5" y="135" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−u</text>
+</svg>
+<figcaption>At the first return neither boundary label is fixed. At the second both are fixed. Compare the trace on the permutation plane with the trace on its constant line.</figcaption>
+</figure>
+<h2>How does the quotient see the swap?</h2>
+<p class="math" data-tex-display="(b-a)\longmapsto(a-b)" style="--fit:11.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>⟼</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b-a)\longmapsto(a-b)</annotation></semantics></math></span></p>
+<p>Calculate the compactly supported trace over five and twenty-five. Then generalize to a nonempty finite boundary D on the projective line. Write dᵣ for the number of geometric boundary labels fixed by Fʳ. Which term always has trace one before taking the quotient?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Swapping (a,b) changes the sign of the difference. Thus the H¹_c eigenvalue is −1. The top line gives 5, so the first count is 5−(−1)=6. Two steps give 25−1=24. The complete line has six and twenty-six points respectively. Removing the pair increased neither count.</p>
+<p>For D the permutation trace is dᵣ. The diagonal constants form a fixed line since D is nonempty. By additivity the quotient trace is dᵣ−1, giving qʳ−(dᵣ−1)=qʳ+1−dᵣ. The open never gains a point relative to its own completion. It can have more points than a different open with a rational puncture.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The middle trace oscillates, but the number lost is always nonnegative. A degree-two closed point first costs two rational entries in an even extension." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Relative to the complete line</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">degree</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="275.33" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">dᵣ</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="189.67" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<circle cx="275.33" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">H¹_c</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<circle cx="189.67" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="275.33" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="183" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">lost</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="189.67" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="275.33" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="237" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The middle trace oscillates, but the number lost is always nonnegative. A degree-two closed point first costs two rational entries in an even extension.</figcaption>
+</figure>
+<div class="lab">
+<h3>Remove one closed point</h3>
+<p>On the projective line over three remove one closed point of degree d. Predict the dimension of the boundary quotient and the trace of the rth return before changing the extension degree. Remember that a single closed point can represent many geometric labels.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Degree d<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Return r<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Dimension 1. Middle trace −1. Open count 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Dimension 1. Middle trace −1. Open count 4." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">A closed point of degree 2</text>
+<line x1="217.33333333333334" y1="47" x2="217.33333333333334" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Labels</text>
+<line x1="217.33333333333334" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Fixed</text>
+<circle cx="217.33333333333334" cy="142" r="4" fill="#a44320"/>
+<text x="224.33333333333334" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Quotient trace</text>
+<line x1="217.33333333333334" y1="205.33333333333334" x2="165" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>The bars give the number of removed geometric labels, the number fixed after the selected return and the resulting middle trace. The field size enters the count after this correction.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A positive-genus curve will retain its original H¹ in addition to this boundary quotient. We need a short exact sequence to see how they combine.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over three remove infinity and the orbit of a root of x³−x−1 from the projective line. Compute the quotient dimension and its traces over degrees one, two and three. Check the resulting counts by subtraction.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The cubic has no rational root, so its three labels form one orbit. Infinity is fixed at every degree. Subtract the constant line once from the combined boundary.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Four labels give a quotient of dimension three. The fixed counts are 1,1,4 and the quotient traces 0,0,3. The open counts are 3,9,24. Directly the complete counts 4,10,28 lose 1,1,4 respectively.</p>
+<p class="answer-note">One closed point can cost several labels or none in a given count. Treating every closed point as one fixed label would break both extension tests.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=115">J. S. Milne · Lectures on Étale Cohomology, §18, Cohomology with compact support</a>
+<a href="https://stacks.math.columbia.edu/tag/03QW">The Stacks Project · Galois action on stalks, §59.56</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+<a href="a-point-without-a-height.html">Review · 607 · Can one closed point have two heights?</a>
+<a href="a-second-puncture-moves-up-a-degree.html">Previous · 662 · Where does the second missing point go?</a>
+<a href="a-boundary-on-an-elliptic-curve.html">Next · 664 · What survives when a punctured curve already has H¹?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d, r) {
+  let fixed=0;
+  for(let j=0;j<d;j++)if((j+r)%d===j)fixed++;
+  const t=fixed-1;
+  return {message:"Dimension "+(d-1)+". Middle trace "+experiment.signed(t)+". Open count "+(3**r-t)+".",
+   svg:experiment.bars("A closed point of degree "+d,[["Labels",d],["Fixed",fixed],["Quotient trace",t]])};
+});
+</script>
+</body>
+</html>

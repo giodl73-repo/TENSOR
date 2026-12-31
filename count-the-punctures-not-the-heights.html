@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>674 · Can four punctures predict the dimension? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-68">Volume VII</a>
+<a href="curriculum.html#unit-68">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 674 · Recover the missing two dimensions</p>
+<h1>Can four punctures predict the dimension?</h1>
+<p>A skeptic asks for a check that does not start from the known cohomology of the elliptic curve. Keep only the open line, the rank-one local system and the behavior near the missing points. Can those data predict the number two?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-sign-cohomology.html#tame-euler-characteristic">Euler characteristic of a tame local system</a></p>
+<p>Let U omit s geometric points from the projective line with s positive. A lisse sheaf is an ℓ-adic local system, here one trivialized on a finite étale cover. In the <a href="concepts/book-sign-cohomology.html#branched-permutation-sheaf">cubic example</a> the sign line L changes by −1 around a branch value. The local group has order two, prime to the odd characteristic, so ramification is tame. Use geometric cohomology throughout.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Match these rows to the parameter computations of the first unit. Each removed geometric point counts once in s. The last column is an additional cost for wild ramification." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four places to inspect</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">value</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">index</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">wild cost</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">∞</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Match these rows to the parameter computations of the first unit. Each removed geometric point counts once in s. The last column is an additional cost for wild ramification.</figcaption>
+</figure>
+<h2>What else must vanish to recover a dimension?</h2>
+<p class="math" data-tex-display="\chi_c(U,L)=1\,(2-4)=-2" style="--fit:8.12cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>χ</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>U</mi><mo separator="true">,</mo><mi>L</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\chi_c(U,L)=1\,(2-4)=-2</annotation></semantics></math></span></p>
+<p>The supplied Grothendieck–Ogg–Shafarevich formula gives rank times 2−s minus the sum of Swan conductors, the local wild costs. Here all are zero. Use nonproperness and <a href="concepts/book-etale-covers.html#geometric-return">geometric monodromy</a> to eliminate H⁰_c. For H²_c use the supplied duality with H⁰ of the dual local system up to Tate twist.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A nonzero locally constant section on a connected curve is nonzero throughout, so it cannot have proper support here. Thus H⁰_c vanishes. A global section of the dual line would be invariant under the order-two exchange, which acts by −1 also on the dual. No nonzero vector survives. The geometric Tate twist does not change this invariant test, so H²_c vanishes by duality.</p>
+<p>The <a href="concepts/book-exactness-lab.html#euler-characteristic">alternating dimension</a> is therefore minus dim H¹_c. The formula gives dimension two, agreeing with the cover calculation. The argument used no count at any prime and no prior dimension of H¹ of the elliptic curve.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The compactly supported constant system has the same Euler characteristic and a surviving top line. Its middle dimension is larger by one. The sign system loses that top line." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four punctures, two systems</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">χ_c</text>
+<rect x="134" y="55" width="88" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="72" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">sign H¹</text>
+<rect x="222" y="97" width="88" height="22" rx="3" fill="#08614e"/>
+<text x="318" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">constant H¹</text>
+<rect x="222" y="139" width="132" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">constant H²</text>
+<rect x="222" y="181" width="44" height="22" rx="3" fill="#08614e"/>
+<text x="274" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="222" y1="45" x2="222" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The compactly supported constant system has the same Euler characteristic and a surviving top line. Its middle dimension is larger by one. The sign system loses that top line.</figcaption>
+</figure>
+<div class="lab">
+<h3>Change the return without changing the punctures</h3>
+<p>Remove s geometric points from the line. Compare a rank-one tame sign line with a constant line on that open. Assume that each puncture exchanges the sheets in the sign case. Predict the Euler characteristic first and the middle dimension second.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Punctures<select>
+<option value="4">4</option><option value="2">2</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
+</select></label>
+<label>System<select>
+<option value="1">Sign line</option><option value="0">Constant line</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Middle dimension 2. Top dimension 0. Euler characteristic −2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Middle dimension 2. Top dimension 0. Euler characteristic −2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Tame rank one</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Degree 0</text>
+<circle cx="243.5" cy="70.75" r="4" fill="#08614e"/>
+<text x="250.5" y="76.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Degree 1</text>
+<line x1="243.5" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Degree 2</text>
+<circle cx="243.5" cy="165.75" r="4" fill="#08614e"/>
+<text x="250.5" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Euler</text>
+<line x1="243.5" y1="213.25" x2="165" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="219.25" fill="#a44320" font-size="17" text-anchor="end">−2</text>
+</svg>
+<figcaption>The upper bars are dimensions. The last is their alternating sum. Only even numbers of punctures are offered, as for the branch set of a smooth double cover.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Dimensions have given the size of the matrix. To recover its trace we can now sum the actual returns of the sign line on the open.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Remove six geometric branch values of a smooth genus-two double cover in odd characteristic. Compare its sign line with a constant line on that open. Give the two Euler characteristics and all three compact dimensions for each system.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The sign has a local exchange, whereas the constant dual has a one-dimensional invariant space. Both have vanishing Swan conductors and rank one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two characteristics are both 2−6=−4. The sign dimensions are 0,4,0 and the constant dimensions are 0,5,1. Both systems are tame. Only the constant system has a nonzero geometric invariant on the dual.</p>
+<p class="answer-note">Tame means the wild correction vanishes. It still allows a nontrivial action of order two. Ignoring that distinction would leave the top group and the middle dimension undecided.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://swc-math.github.io/aws/2016/2016MichelNotes.pdf#page=10">Philippe Michel · Lectures on Applied ℓ-adic Cohomology, Theorem 4.2</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-19.html">Kiran Kedlaya · Weil cohomology, §17.3, Euler characteristics and wild ramification</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=139">J. S. Milne · Lectures on Étale Cohomology, §24, Poincaré duality</a></p>
+<div class="book-links">
+<a href="a-return-without-a-field-extension.html">Review · 639 · What exchanges roots over an algebraically closed field?</a>
+<a href="two-dimensions-on-the-open.html">Previous · 673 · Where do the two elliptic classes live on the line?</a>
+<a href="the-sign-of-the-sign-sum.html">Next · 675 · Why is the sign sum the negative of the trace?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (s, a) {
+  const h2=1-a,e=2-s,h1=h2-e;
+  return {message:"Middle dimension "+h1+". Top dimension "+h2+". Euler characteristic "+experiment.signed(e)+".",
+   svg:experiment.bars("Tame rank one",[["Degree 0",0],["Degree 1",h1],["Degree 2",h2],["Euler",e]])};
+});
+</script>
+</body>
+</html>

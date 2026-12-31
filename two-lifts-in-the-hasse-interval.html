@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>624 · Can the Hasse bound choose the integer? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 624 · Extract a trace modulo the characteristic</p>
+<h1>Can the Hasse bound choose the integer?</h1>
+<p>A colleague proposes to take the integer representative closest to zero. Try two cubics whose only difference is the constant term. The coefficient test is blind to this change at five. Find when the Hasse bound can take over.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#hasse-lift-interval">Lifting a trace from a residue</a></p>
+<p>For c=1 or 2 let f=x³+x+c over five. In f² the coefficient of x⁴ is always 2. Both curves are smooth because the discriminant test 4+27c²≠0 holds modulo five. The <a href="concepts/book-hasse-invariant.html#point-count-congruence">trace congruence</a> fixes a≡2. Use the supplied <a href="concepts/local-arithmetic-and-frobenius.html#hasse-bound">Hasse bound</a> on the integer a.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="N is 6−a. Compare each a with the interval of radius 2√5. A lift can pass that test even if another lift lies closer to zero." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Lifts spaced by five</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">a</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">−8</text>
+<circle cx="189.67" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−3</text>
+<circle cx="275.33" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">7</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">N</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">14</text>
+<circle cx="189.67" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<circle cx="275.33" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>N is 6−a. Compare each a with the interval of radius 2√5. A lift can pass that test even if another lift lies closer to zero.</figcaption>
+</figure>
+<h2>When is the interval too short for two lifts?</h2>
+<p class="math" data-tex-display="4\sqrt p&lt;p\iff p&gt;16" style="--fit:10.38cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msqrt><mi>p</mi></msqrt><mo>&lt;</mo><mi>p</mi><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>p</mi><mo>&gt;</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">4\sqrt p&lt;p\iff p&gt;16</annotation></semantics></math></span></p>
+<p>List the allowed lifts at five, then count both curves to decide which has which trace. For a general prime justify the strict inequality as a sufficient condition and explain why one candidate must exist for genuine data.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At five the interval includes exactly −3 and 2 from our list. For c=1 the columns contain 2,0,2,2,2, giving N=9 and a=−3. For c=2 they contain 0,2,0,0,1, giving N=4 and a=2. Choosing the smaller absolute value would fail on the first curve.</p>
+<p>Distinct integer lifts differ by at least p. The interval width is 4√p and is smaller than p exactly when p&gt;16. Hasse supplies existence for a genuine elliptic trace, giving uniqueness in this range. Some residues work at smaller primes too. For example at seven only zero itself lifts the residue zero inside the interval.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The counts differ by five and the corresponding signed traces differ by five in the other direction. Both traces leave residue two." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two counts with one residue</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">N, c = 1</text>
+<rect x="189" y="55" width="165" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">9</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">N, c = 2</text>
+<rect x="189" y="97" width="73.33" height="22" rx="3" fill="#08614e"/>
+<text x="270.33" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">a, c = 1</text>
+<rect x="134" y="139" width="55" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="156" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">a, c = 2</text>
+<rect x="189" y="181" width="36.67" height="22" rx="3" fill="#08614e"/>
+<text x="233.67" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<line x1="189" y1="45" x2="189" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The counts differ by five and the corresponding signed traces differ by five in the other direction. Both traces leave residue two.</figcaption>
+</figure>
+<div class="lab">
+<h3>Test a residue against the Hasse bound</h3>
+<p>Choose a prime and a residue. Predict which lifts are possible for the trace of an elliptic curve. A value larger than p first reduces in the field. Test six at thirteen, then change only the prime.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option><option value="17">17</option><option value="19">19</option>
+</select></label>
+<label>Residue<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Lifts modulo 5 inside the bound are −3, 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Lifts modulo 5 inside the bound are −3, 2." font-family="system-ui, sans-serif">
+<text x="200" y="38" fill="#133830" font-size="18" text-anchor="middle">Hasse interval at 5</text>
+<line x1="50" y1="130" x2="350" y2="130" stroke="#08614e" stroke-width="4"/>
+<line x1="50" y1="110" x2="50" y2="150" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="350" y1="110" x2="350" y2="150" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="99.37694101250946" cy="130" r="8" fill="#a44320"/>
+<text x="99.37694101250946" y="99" fill="#a44320" font-size="18" text-anchor="middle">−3</text>
+<circle cx="267.0820393249937" cy="130" r="8" fill="#a44320"/>
+<text x="267.0820393249937" y="99" fill="#a44320" font-size="18" text-anchor="middle">2</text>
+<text x="50" y="177" fill="#08614e" font-size="16" text-anchor="middle">−2√5</text>
+<text x="350" y="177" fill="#08614e" font-size="16" text-anchor="middle">2√5</text>
+<text x="200" y="228" fill="#133830" font-size="18" text-anchor="middle">Residue 2</text>
+</svg>
+<figcaption>The horizontal segment is the Hasse interval. The dots are lifts inside the interval, with exact integer labels. No dots means that the proposed residue is inconsistent with this bound.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">On a field with p² elements the bound grows, but our computation still takes values in characteristic p. To understand the information available there we first have to iterate a map that changes scalars.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen test residues 6 and 2. At seventeen test residue 10. Give each set of possible integer traces under the bound alone. For which cases would you ask for more evidence?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use 7&lt;2√13&lt;8 and 8&lt;2√17&lt;9. Translate each proposed residue by one prime in each direction and check the endpoints.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At thirteen the residue 6 admits −7 and 6. Residue 2 admits only 2. At seventeen 10 is out of range and −7 is the only possible lift. For genuine trace data only the first case requires an additional choice.</p>
+<p class="answer-note">An upper bound and a congruence can rule out spurious integers. For a hypothetical report, one survivor alone does not certify that the curve or the claimed computation exists.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/BristolLecture3.pdf#page=2">Andrew Sutherland · Computing zeta functions and L-functions, lecture 3, Hasse invariant</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=152">J. S. Milne · Elliptic Curves, Elliptic curves over finite fields</a></p>
+<div class="book-links">
+<a href="hasse-bound.html">Review · 37 · Hasse’s bound in examples</a>
+<a href="the-same-coefficient-by-counting.html">Previous · 623 · Why does the point count pick the same power?</a>
+<a href="changing-a-semilinear-basis.html">Next · 625 · Why does the scalar change when we rename the basis?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, r) {
+  const {label,line,point,rust,green,signed}=experiment;
+  let lifts=[],svg=label(200,38,"Hasse interval at "+p);
+  const bound=2*Math.sqrt(p),pos=x=>200+150*x/bound;
+  svg+=line(50,130,350,130,green,4)+line(50,110,50,150)+line(350,110,350,150);
+  for(let i=-Math.floor(bound);i<=bound;i++)if((i-r)%p===0){
+   lifts.push(signed(i));
+   svg+=point(pos(i),130,8,rust)+label(pos(i),99,signed(i),rust);
+  }
+  svg+=label(50,177,"−2√"+p,green,16)+label(350,177,"2√"+p,green,16)+label(200,228,"Residue "+r%p);
+  return {message:"Lifts modulo "+p+" inside the bound are "+(lifts.join(", ")||"none")+".",svg};
+});
+</script>
+</body>
+</html>

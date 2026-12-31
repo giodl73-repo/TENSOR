@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>639 · What exchanges roots over an algebraically closed field? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 639 · Read a sheaf on a covering</p>
+<h1>What exchanges roots over an algebraically closed field?</h1>
+<p>The constants are algebraically closed. There is no absolute Galois action of the constants left to exchange our two roots. Still the square cover has just one component. Find the return action that survives and measure it on a function that assigns opposite values to the two roots.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#geometric-return">Geometric monodromy of a finite cover</a></p>
+<p>Use the <a href="concepts/book-etale-covers.html#connected-square-cover">connected cover</a> Y over X=Gₘ. Fix a geometric point of X. The étale fundamental group acts compatibly on the fibers of all finite étale covers at that point. Take as supplied the classification theorem identifying finite étale covers with finite continuous permutation actions. Connected covers correspond to transitive actions.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The group in the last column is the image on the two labels. The classification reduces the calculation to the possible transitive subgroups of a group with two elements." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three possible tests</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">cover</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">orbits</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">two copies</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">identity</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">square map</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">order 2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">pullback to Y</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">identity</text>
+</svg>
+<figcaption>The group in the last column is the image on the two labels. The classification reduces the calculation to the possible transitive subgroups of a group with two elements.</figcaption>
+</figure>
+<h2>Which section can survive the exchange?</h2>
+<p class="math" data-tex-display="(a,-a)=(-a,a)" style="--fit:11.3cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi>a</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,-a)=(-a,a)</annotation></semantics></math></span></p>
+<p>Take the <a href="concepts/book-etale-covers.html#finite-local-system">local system</a> of functions on the fiber with coefficients Λ of size five. Compute its global sections, then those of the subspace of opposite pairs. Repeat the latter calculation by pulling back to Y and comparing on the two components of its overlap.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A transitive action on two elements contains their exchange. The invariant functions have pairs (b,b), giving a one-dimensional space. In the line of opposite pairs the exchange forces 2a=0. Over Λ only a=0 works.</p>
+<p>Alternatively, after pulling back to connected Y an opposite pair is given by one constant a relative to the selected label. On the self-overlap, the identity component identifies a with itself and the other component identifies a with −a. This gives exactly the same equation. We have measured geometric monodromy, the action that remains when the field of constants is algebraically closed.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first output agrees with its input (b,b). The second agrees with (a,−a) only at zero in this coefficient field. Both conditions came from the same geometric cover." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two descent conditions</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">diagonal</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(b,b)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">opposite</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(−a,a)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2a = 0</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a = 0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">over five</text>
+</svg>
+<figcaption>The first output agrees with its input (b,b). The second agrees with (a,−a) only at zero in this coefficient field. Both conditions came from the same geometric cover.</figcaption>
+</figure>
+</details>
+<p class="reason">A correction to the trace of an ordinary count will come from this changing line. First we will work with a longer permutation for which the direction of a return matters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the geometric base unchanged but take coefficients in the field of two elements. Describe the two lines spanned by (1,1) and (1,−1). Does their sum give the full permutation space? Compute the invariant dimension of the full space.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The permutation still exchanges coordinates. Recompute both spans and the fixed equation using the new characteristic. This change concerns the coefficient field only.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Now −1=1, so both proposed lines coincide. Their sum has dimension one inside a plane. The invariant equation is still a=b, hence the invariant dimension remains one. This time there is no direct sum of those two lines.</p>
+<p class="answer-note">Transitivity determined the permutation image in degree two. For a larger degree, distinct transitive groups can act on the same number of labels. Extra data may be necessary to identify the group.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=25">J. S. Milne · Lectures on Étale Cohomology, §3, The étale fundamental group</a>
+<a href="https://stacks.math.columbia.edu/tag/09Y8">The Stacks Project · Locally constant sheaves, §59.64</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=41">J. S. Milne · Lectures on Étale Cohomology, §6, Sheaves for the étale topology</a></p>
+<div class="book-links">
+<a href="the-rank-of-a-local-system.html">Review · 637 · Can a rank-two sheaf have just one independent section?</a>
+<a href="two-roots-on-every-column.html">Previous · 638 · Can every fiber split while the cover stays connected?</a>
+<a href="workshop-a-three-cycle.html">Next · 640 · Workshop · Which way does Frobenius turn?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

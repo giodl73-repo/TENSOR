@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>634 · What counts as local on the étale site? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-64">Volume VII</a>
+<a href="curriculum.html#unit-64">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 634 · Read a sheaf on a covering</p>
+<h1>What counts as local on the étale site?</h1>
+<p>On the ordinary open sets of a field there is little to glue. The space has just one point. How did we manage to get a nontrivial consistency check on it? Write the rule for the larger collection of local tests we actually used.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-etale-covers.html#small-etale-site">The small étale site</a></p>
+<p>The small étale site of X uses as objects maps U→X that are étale. Arrows commute with these maps to X. An <a href="concepts/book-etale-covers.html#etale-covering">étale covering family</a> may cover any such U. A presheaf S gives sets S(U) with restrictions running backward along arrows and respecting identities and composition. Think of S(U) as the possible reports on U.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first row selects the cover of U. The next forms all pairs with the same image. The last asks whether the two reports agree on those pairs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A test on one cover</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Y</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">cover</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Y</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Y ×ᵤ Y</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">overlap</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">section on Y</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two pullbacks</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">compare</text>
+</svg>
+<figcaption>The first row selects the cover of U. The next forms all pairs with the same image. The last asks whether the two reports agree on those pairs.</figcaption>
+</figure>
+<h2>Which reports can come from below?</h2>
+<p class="math" data-tex-display="S(U)\longrightarrow S(Y)\rightrightarrows S(Y\times_U Y)" style="--fit:8.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo><mo>⟶</mo><mi>S</mi><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>⇉</mo><mi>S</mi><mo stretchy="false">(</mo><mi>Y</mi><msub><mo>×</mo><mi>U</mi></msub><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(U)\longrightarrow S(Y)\rightrightarrows S(Y\times_U Y)</annotation></semantics></math></span></p>
+<p>The right arrows restrict along the two projections. The <a href="concepts/book-gluing-proofs.html#sheaf-axiom">sheaf axiom</a> says the first map identifies S(U) with the equalizer, the subset on which the right maps agree. Spell this out for a family Yᵢ→U. Then test the reports 4 and 4+u in the previous quadratic field example.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For a family, choose one sᵢ on each Yᵢ. Pull sᵢ and sⱼ back to Yᵢ times Yⱼ over U. If all pairs agree, including i=j, there must exist a unique s on U restricting to every sᵢ. Conversely any global section gives a matching family by composition.</p>
+<p>Take S to be regular functions, a sheaf for this topology by the supplied descent theorem. With u²=6 at seven, 4 gives (4,4) both ways. The report 4+u gives (4+u,4+u) and (4+u,4−u) on the <a href="concepts/book-etale-covers.html#etale-self-overlap">self-overlap</a>. It fails the equalizer. The extra test comes from the choice of covers even though the underlying base space has a single point.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The test accepts an expression involving u if its value belongs to the smaller field. The last entry descends as 6." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reports for the quadratic cover</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">report</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">same root</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">other root</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">agrees</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">agrees</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4 + u</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">agrees</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">fails</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">agrees</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">agrees</text>
+</svg>
+<figcaption>The test accepts an expression involving u if its value belongs to the smaller field. The last entry descends as 6.</figcaption>
+</figure>
+</details>
+<p class="reason">One can have local solutions everywhere without a matching family. The next example separates solving a square root equation locally from choosing a square root globally.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Cover a nonempty scheme U by two copies of the identity map. Describe all four pairwise overlaps. For the sheaf of regular functions can reports 0 and 1 be glued? What if both reports are 1?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each overlap is canonically U. Compare the two off-diagonal entries as well as the two self-overlaps.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The overlaps indexed 11,12,21,22 are copies of U. The self-comparisons pass automatically. The two mixed comparisons fail for 0 and 1 since U is nonempty. With two 1s all four comparisons pass and the unique glued function is 1.</p>
+<p class="answer-note">A calculation for one cover illustrates the axiom. Establishing that a given presheaf is a sheaf requires all the coverings in the chosen site.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PF">The Stacks Project · Étale coverings, §59.27</a>
+<a href="https://stacks.math.columbia.edu/tag/03N4">The Stacks Project · The étale topology, §59.4</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=41">J. S. Milne · Lectures on Étale Cohomology, §6, Sheaves for the étale topology</a></p>
+<div class="book-links">
+<a href="two-sheaf-tests.html">Review · 342 · Can every collection of local records be assembled?</a>
+<a href="the-overlap-of-a-field-with-itself.html">Previous · 633 · Why does a one-point cover meet itself twice?</a>
+<a href="local-roots-that-disagree.html">Next · 635 · Does local solvability choose a global root?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

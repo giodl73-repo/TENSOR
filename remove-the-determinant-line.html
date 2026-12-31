@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>695 · Which part of the tensor square contributes exactly q? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-8">Geometry path · 30 of 32</a>
+<a aria-label="Previous on the Geometry path · 692 · Which two terms survive summing over every parameter?" href="two-singular-parameters.html#geometry-track">Previous · 692</a>
+<a aria-label="Next on the Geometry path · 698 · Why is there no invariant symmetric functional?" href="two-shears-on-a-quadratic.html#geometry-track">Next · 698</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-70">Volume VII</a>
+<a href="curriculum.html#unit-70">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 695 · Vary the curve and explain the second moment</p>
+<h1>Which part of the tensor square contributes exactly q?</h1>
+<p>Three plausible squares give three different answers on the same fiber. Choose the operation that removes the large leading term in the family sum. Verify the answer on an individual curve before adding over the parameter.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-legendre-family.html#family-symmetric-trace">The symmetric-square trace across a family</a></p>
+<p>Let V be the degree-one cohomology of a good Legendre fiber with characteristic-zero coefficients. Its geometric Frobenius F has eigenvalues α,β with αβ=q and α+β=a. Use the <a href="concepts/book-tensor-powers.html#symmetric-square">symmetric square</a> and the <a href="concepts/book-adic-cohomology.html#cup-product-similitude">alternating pairing</a>. Upper triangular form suffices to compute traces.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each row also includes α² and β². The difference between consecutive rows is one determinant trace. At t=3 over seven compare 16,9 and 2." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three ways to square</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">middle terms</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">F on V ⊗ V</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">αβ twice</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">a²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">F on Sym²</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">αβ once</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">a² − q</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">F² on V</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">absent</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">a² − 2q</text>
+</svg>
+<figcaption>Each row also includes α² and β². The difference between consecutive rows is one determinant trace. At t=3 over seven compare 16,9 and 2.</figcaption>
+</figure>
+<h2>Which sum stays fixed in every odd field?</h2>
+<p class="math" data-tex-display="\sum_{t\ne0,1}\mathrm{Tr}(F_t\mid\mathrm{Sym}^2 V_t)=-3" style="--fit:7.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>t</mi><mo mathvariant="normal">≠</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn></mrow></munder><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><msub><mi>F</mi><mi>t</mi></msub><mo>∣</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sum_{t\ne0,1}\mathrm{Tr}(F_t\mid\mathrm{Sym}^2 V_t)=-3</annotation></semantics></math></span></p>
+<p>Explain why the lost line is alternating. Then subtract its contribution for every good t from the <a href="concepts/book-legendre-family.html#legendre-second-moment">second moment</a>. Do the same calculation with F² and identify the changed field on each fixed fiber.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The flip interchanging the tensor factors commutes with F. Its negative eigenspace is spanned by e⊗f−f⊗e for a basis e,f and transforms by the determinant. Its positive eigenspace has three dimensions with diagonal entries α²,αβ,β². Thus the trace left after removing the line is a²−q.</p>
+<p>Subtracting q(q−2) from the smooth square sum gives −3. For the second power of F subtract twice that quantity instead. The result is −q(q−2)−3 and sums second-extension traces over the original parameter list only.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="Three contributions of −7 outweigh two of 9 by three. The cancellation concerns the entire family. The symmetric square on a single fiber has no reason to give −3." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Symmetric traces over seven</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">t</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="168.25" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="232.5" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="296.75" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="75" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">a</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="168.25" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="232.5" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="296.75" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="129" font-size="16" fill="#133830" text-anchor="middle">−4</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">Sym²</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">−7</text>
+<circle cx="168.25" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="183" font-size="16" fill="#133830" text-anchor="middle">9</text>
+<circle cx="232.5" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="183" font-size="16" fill="#133830" text-anchor="middle">−7</text>
+<circle cx="296.75" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="183" font-size="16" fill="#133830" text-anchor="middle">9</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">−7</text>
+</svg>
+<figcaption>Three contributions of −7 outweigh two of 9 by three. The cancellation concerns the entire family. The symmetric square on a single fiber has no reason to give −3.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which operation cancels across the family?</h3>
+<p>Choose a field and a return operation. Predict the sum, then inspect the individual contributions. Switch the operation while keeping the parameter list fixed.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="7">7</option><option value="3">3</option><option value="5">5</option><option value="11">11</option><option value="13">13</option><option value="17">17</option><option value="19">19</option>
+</select></label>
+<label>Return<select>
+<option value="1">Symmetric square</option><option value="0">Tensor square</option><option value="2">Second power</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Settings 5. Sum −3. Range −7 to 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Settings 5. Sum −3. Range −7 to 9." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Contributions over 7</text>
+<line x1="25" y1="122" x2="375" y2="122" stroke="#08614e" stroke-width="1"/>
+<line x1="30" y1="122" x2="30" y2="181.88888888888889" stroke="#a44320" stroke-width="2"/>
+<circle cx="30" cy="181.88888888888889" r="5" fill="#a44320"/>
+<text x="30" y="226" fill="#08614e" font-size="14" text-anchor="middle">2</text>
+<line x1="115" y1="122" x2="115" y2="45" stroke="#08614e" stroke-width="2"/>
+<circle cx="115" cy="45" r="5" fill="#08614e"/>
+<text x="115" y="226" fill="#08614e" font-size="14" text-anchor="middle">3</text>
+<line x1="200" y1="122" x2="200" y2="181.88888888888889" stroke="#a44320" stroke-width="2"/>
+<circle cx="200" cy="181.88888888888889" r="5" fill="#a44320"/>
+<text x="200" y="226" fill="#08614e" font-size="14" text-anchor="middle">4</text>
+<line x1="285" y1="122" x2="285" y2="45" stroke="#08614e" stroke-width="2"/>
+<circle cx="285" cy="45" r="5" fill="#08614e"/>
+<text x="285" y="226" fill="#08614e" font-size="14" text-anchor="middle">5</text>
+<line x1="370" y1="122" x2="370" y2="181.88888888888889" stroke="#a44320" stroke-width="2"/>
+<circle cx="370" cy="181.88888888888889" r="5" fill="#a44320"/>
+<text x="370" y="226" fill="#08614e" font-size="14" text-anchor="middle">6</text>
+</svg>
+<figcaption>Each point represents one smooth parameter. Its position relative to the horizontal line gives the sign. Heights are rescaled at each setting. The sum below uses the integers before rescaling.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Next we will compare the original list with the much larger list of parameters in a quadratic extension. The total of −3 will persist through a very different balance.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over thirteen determine the three sums in the first table across good settings. If the normalized trace is a/√q, find the mean of its square and its limit as q grows through odd prime powers. Does the limit give a distribution theorem?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start with q(q−2)−3. There are q−2 rows. For normalization divide the complete good square sum by both q and the number of rows.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The three totals are 140, −3 and −146. The normalized mean square is 1−3/(q(q−2)), tending to 1. A single limiting moment does not specify a law. For instance a random sign and the constant 1 both have second moment 1.</p>
+<p class="answer-note">On a fiber the determinant is a full Frobenius line, with eigenvalue q. Treating its trace as 1 would destroy the exact cancellation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=79">Nicholas Katz · The symmetric square of the Legendre sheaf</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a></p>
+<div class="book-links">
+
+<a href="second-moment-on-the-open.html">Previous · 694 · How much variance is hiding behind a small trace sum?</a>
+<a href="new-settings-in-an-extension.html">Next · 696 · Can the old parameters alone account for the next sum?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, k) {
+  const {green,rust,label,line,point,signed}=experiment;
+  const vals=[];
+  for(let t=2;t<p;t++){
+   let a=0;
+   for(let x=0;x<p;x++){
+    const v=(x*(x-1)*(x-t)%p+p)%p;
+    if(v)a-=v**((p-1)/2)%p===1?1:-1;
+   }
+   vals.push(a*a-k*p);
+  }
+  const limit=Math.max(1,...vals.map(Math.abs)),sum=vals.reduce((a,b)=>a+b,0);
+  let svg=label(200,25,"Contributions over "+p)+line(25,122,375,122,green,1);
+  vals.forEach((v,i)=>{
+   const X=200+340*(i-(p-3)/2)/Math.max(1,p-3),Y=122-77*v/limit,col=v<0?rust:green;
+   svg+=line(X,122,X,Y,col,2)+point(X,Y,5,col)+label(X,226,i+2,green,14);
+  });
+  return {message:"Settings "+vals.length+". Sum "+signed(sum)+". Range "+signed(Math.min(...vals))+" to "+signed(Math.max(...vals))+".",svg};
+});
+</script>
+</body>
+</html>

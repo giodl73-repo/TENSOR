@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>628 · Which index belongs to the pth power? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-3">Geometry path · 11 of 32</a>
+<a aria-label="Previous on the Geometry path · 625 · Why does the scalar change when we rename the basis?" href="changing-a-semilinear-basis.html#geometry-track">Previous · 625</a>
+<a aria-label="Next on the Geometry path · 630 · Workshop · What can a zero trace hide?" href="workshop-a-zero-that-moves.html#geometry-track">Next · 630</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-63">Volume VII</a>
+<a href="curriculum.html#unit-63">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 628 · Extract a trace modulo the characteristic</p>
+<h1>Which index belongs to the pth power?</h1>
+<p>Two notes give transposed matrices. Their traces and determinants agree. To decide which one acts on your coordinate column, follow one particular class. Derive the indices from the exponents before consulting any formula.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hasse-invariant.html#hasse-witt-columns">Hasse–Witt matrix in a column convention</a></p>
+<p>At seven use the quintic f=x⁵−x+1. It has simple roots. Indeed a common root with 5x⁴−1 would satisfy x⁴=3 and then 2x+1=0, which forces x=3 and gives x⁴=4 instead. Use the <a href="concepts/book-coherent-classes.html#quintic-cech-basis">ordered basis</a> e₁=[y/x], e₂=[y/x²]. Write cₖ for the coefficient of xᵏ in f³.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The output labels are rows and the inputs are columns. The entry in the lower left will tell us where e₁ goes. A trace check alone never sees it." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four coefficients to locate</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">output</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from e₁</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from e₂</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">c₆</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">c₁₃</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">c₅</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">c₁₂</text>
+</svg>
+<figcaption>The output labels are rows and the inputs are columns. The entry in the lower left will tell us where e₁ goes. A trace check alone never sees it.</figcaption>
+</figure>
+<h2>How does a term reach the ith gap?</h2>
+<p class="math" data-tex-display="F(e_j)=\sum_{i=1}^2 c_{pj-i}\,e_i" style="--fit:10.76cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><msub><mi>c</mi><mrow><mi>p</mi><mi>j</mi><mo>−</mo><mi>i</mi></mrow></msub><mtext> </mtext><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F(e_j)=\sum_{i=1}^2 c_{pj-i}\,e_i</annotation></semantics></math></span></p>
+<p>Take the pth power of y/xʲ and use the <a href="concepts/book-hasse-invariant.html#frobenius-on-classes">power operation</a>. Match the resulting exponent to −i. For p=7 find the four numbers using f³=(x⁵+(1−x))³. Test the claimed matrix on e₂.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Write m=(p−1)/2. The image is represented by the product of y, x⁻ᵖʲ and fᵐ. A term with index k lands at exponent k−pj, so k=pj−i. In f³ the terms of degrees five and six come from 3x⁵(1−x)², giving c₅=3 and c₆=−6≡1. With two factors x⁵ we reach at most eleven and with three we reach fifteen. Thus c₁₂=c₁₃=0.</p>
+<p>The columns are (1,3) and (0,0). The map kills e₂ and sends e₁ to e₁+3e₂. Transposing the array while keeping the column convention would send e₂ to 3e₁, contradicting the calculation. This is our Hasse–Witt matrix for F on H¹ of O.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="A row-vector convention would place images in rows instead. The error in the last row is to change only the array and keep the same action on columns." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the image of a vector</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e₁ + 3e₂</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">F</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">F</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3e₁</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">transpose</text>
+</svg>
+<figcaption>A row-vector convention would place images in rows instead. The error in the last row is to change only the array and keep the same action on columns.</figcaption>
+</figure>
+</details>
+<p class="reason">Now that the action on individual classes is fixed, return to the trace. Two distinct exponents can survive the point-count sum on a quintic.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three keep f=x⁵−x+1. Use m=1, find both columns and square the matrix. Give its trace and compare with the trace after transposition. The model is smooth because a common root would have x⁴=2 and x=−1 simultaneously.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Read the degree-two and degree-one coefficients for the first column. For the second use degree five and degree four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The columns are (0,2) and (1,0). Applying F twice gives twice each original basis vector, so the square is 2I. Both the matrix and its transpose have trace zero. Nevertheless e₁ goes to 2e₂ for our convention and would go to e₂ under the incorrect transpose.</p>
+<p class="answer-note">Identities for powers of matrices over the prime field do not remove the scalar twist over an extension. With column coordinates v the semilinear action is M times the column of pth powers.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1710.10726#page=3">Jeffrey Achter and Everett Howe · Hasse–Witt and Cartier–Manin matrices, conventions and iteration</a>
+<a href="https://math.mit.edu/~drew/ICTPHyperellipticCurves.pdf#page=13">Andrew Sutherland · Computing L-functions of hyperelliptic curves, Hasse–Witt matrices</a></p>
+<div class="book-links">
+<a href="the-second-missing-power.html">Review · 617 · Why does a quintic leave two gaps?</a>
+<a href="twenty-five-columns-by-two-routes.html">Previous · 627 · What does the product predict over 25 elements?</a>
+<a href="two-diagonal-terms-and-infinity.html">Next · 629 · What cancels the extra coefficient for a sextic?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

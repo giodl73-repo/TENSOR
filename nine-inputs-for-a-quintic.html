@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>682 · Can nine inputs determine the next coefficient? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-7">Geometry path · 25 of 32</a>
+<a aria-label="Previous on the Geometry path · 680 · Workshop · From a sign sheaf to an Euler factor" href="workshop-defend-the-sign-polynomial.html#geometry-track">Previous · 680</a>
+<a aria-label="Next on the Geometry path · 685 · Can two counts recover all four eigenvalues?" href="rebuild-the-quartic.html#geometry-track">Next · 685</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-69">Volume VII</a>
+<a href="curriculum.html#unit-69">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 682 · Test a higher genus prediction</p>
+<h1>Can nine inputs determine the next coefficient?</h1>
+<p>Take the same degree-five equation used for the two overlap classes and reduce it at three. Every rational input gives two heights. At nine elements it takes only two empty columns to change the predicted polynomial. Find those columns without listing pairs of heights one at a time.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-curve-weights.html#quintic-norm-table">Counting a quintic over nine elements</a></p>
+<p>Let C have equation y²=f(x)=x⁵−x+1. The polynomial is squarefree at three by the common-root test of lesson 628. The completion has one point above infinity. In the <a href="concepts/fields-curves-and-geometry.html#field-extension">quadratic field</a> with i²=−1 write x=a+bi and use the <a href="concepts/book-trace-sheaves.html#mixed-character-line">norm square test</a>. Here N(x) denotes the field norm and Nᵣ denotes a point count.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each entry is a²+b² modulo three. Four inputs have norm two. They are the only ones where the value of the polynomial could differ from 1. Compute the four values before counting." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Inspect the norms of the inputs</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b / a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−1</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Each entry is a²+b² modulo three. Four inputs have norm two. They are the only ones where the value of the polynomial could differ from 1. Compute the four values before counting.</figcaption>
+</figure>
+<h2>Which two columns are empty?</h2>
+<p class="math" data-tex-display="f(x)=(N(x)-1)x+1" style="--fit:9.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x)=(N(x)-1)x+1</annotation></semantics></math></span></p>
+<p>Explain the formula using conjugation by cubing. Compare x=1±i with x=−1±i. Obtain N₁,N₂ and the first two power traces on the four-dimensional degree-one space. Check the sign of the second trace directly from the height table.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Cubing sends i to −i, so x⁴=x·x³=a²+b². At zero and the four inputs of norm one the value f(x) is 1. For 1±i it is 2±i, of norm 4+1=2 in the field and thus a nonsquare. At −1±i it is ±i, of norm one and hence a square.</p>
+<p>All three base inputs give f=1. Thus N₁=7. Over nine there are seven double columns, two empty ones and infinity, giving N₂=15. The power traces are s₁=4−7=−3 and s₂=10−15=−5. The height excess is seven minus two, so the negative sign agrees with the trace convention.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The highlighted cells share the first coordinate 1 and are exchanged by cubing. Summing the nine entries gives fourteen. Infinity gives the fifteenth point." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count the actual heights</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b / a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−1</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The highlighted cells share the first coordinate 1 and are exchanged by cubing. Summing the nine entries gives fourteen. Infinity gives the fifteenth point.</figcaption>
+</figure>
+<div class="lab">
+<h3>Locate an entire empty orbit</h3>
+<p>Over nine use f=x⁵+ax+b from the choices below and multiply by c. Predict which cells are empty, then compare a constant twist. All choices keep the degree-five polynomial squarefree.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient a<select>
+<option value="-1">−1</option><option value="0">0</option>
+</select></label>
+<label>Constant b<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<label>Multiplier c<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">First count 7. Second count 15.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="First count 7. Second count 15." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Heights in the field of nine</text>
+<text x="131" y="56" fill="#08614e" font-size="16" text-anchor="middle">r = 0</text>
+<text x="61" y="95" fill="#08614e" font-size="16" text-anchor="middle">s = 0</text>
+<text x="216" y="56" fill="#08614e" font-size="16" text-anchor="middle">r = 1</text>
+<text x="61" y="156" fill="#08614e" font-size="16" text-anchor="middle">s = 1</text>
+<text x="301" y="56" fill="#08614e" font-size="16" text-anchor="middle">r = 2</text>
+<text x="61" y="217" fill="#08614e" font-size="16" text-anchor="middle">s = 2</text>
+<circle cx="131" cy="90" r="22" fill="#08614e"/>
+<text x="131" y="96" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="216" cy="90" r="22" fill="#08614e"/>
+<text x="216" y="96" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="301" cy="90" r="22" fill="#08614e"/>
+<text x="301" y="96" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="131" cy="151" r="22" fill="#08614e"/>
+<text x="131" y="157" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="216" cy="151" r="22" fill="#a44320"/>
+<text x="216" y="157" fill="white" font-size="18" text-anchor="middle">0</text>
+<circle cx="301" cy="151" r="22" fill="#08614e"/>
+<text x="301" y="157" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="131" cy="212" r="22" fill="#08614e"/>
+<text x="131" y="218" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="216" cy="212" r="22" fill="#a44320"/>
+<text x="216" y="218" fill="white" font-size="18" text-anchor="middle">0</text>
+<circle cx="301" cy="212" r="22" fill="#08614e"/>
+<text x="301" y="218" fill="white" font-size="18" text-anchor="middle">2</text>
+</svg>
+<figcaption>Columns use x=r+si with r horizontal and s vertical, i²=−1. Each cell contains the number of heights above x. The origin and the two other base-field inputs lie in the row s=0. The total adds infinity.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">From these two signed traces we can read the coefficient on pairs of eigenvalues. The remaining coefficients will follow from the pairing on the four-dimensional space.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the same fields replace the equation by y²=2f(x). Predict both counts and both traces before checking whether 2 is a square in each field. Why does the norm test give a different result in the two fields?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Over three the nonzero square is 1. Over nine i²=2. For a square multiplier the heights can be rescaled bijectively, including on the completed curve.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>All three base columns become empty, giving N₁=1 and s₁=3. The factor 2 has norm 4≡1 in the extension, so it is a square there. Every column count over nine is unchanged, giving N₂=15 and s₂=−5. A constant can be nonsquare over the base yet square after extension.</p>
+<p class="answer-note">The norm simplification x⁵=xN(x) used the specific field size nine. Do not apply it unchanged to a degree-three extension.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0C1B">The Stacks Project · Riemann–Hurwitz, §53.12</a>
+<a href="https://math.mit.edu/~drew/ICTPHyperellipticCurves.pdf#page=13">Andrew Sutherland · Computing L-functions of hyperelliptic curves, Hasse–Witt matrices</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=145">J. S. Milne · Lectures on Étale Cohomology, §26, The Weil conjectures</a></p>
+<div class="book-links">
+<a href="twenty-five-columns-by-two-routes.html">Review · 627 · What does the product predict over 25 elements?</a>
+<a href="matching-the-first-count.html">Previous · 681 · Why does one trace stop being enough?</a>
+<a href="the-coefficient-on-pairs.html">Next · 683 · Where is the second count in the quartic?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b, c) {
+  const {label,point,green,rust}=experiment;
+  let svg=label(200,25,"Heights in the field of nine"),total=1,base=1;
+  for(let j=0;j<3;j++)svg+=label(131+j*85,56,"r = "+j,green,16)+label(61,95+j*61,"s = "+j,green,16);
+  for(let s=0;s<3;s++)for(let r=0;r<3;r++){
+   const n=(r*r+s*s)%3;
+   const A=c*((n+a)*r+b),B=c*(n+a)*s;
+   const norm=(A*A+B*B)%3;
+   const h=norm===0?1:norm===1?2:0;
+   if(!s)base+=1+((A%3+3)%3===0?0:(A%3+3)%3===1?1:-1);
+   total+=h;
+   const X=131+r*85,Y=90+s*61;
+   svg+=point(X,Y,22,h?green:rust)+label(X,Y+6,h,"white");
+  }
+  return {message:"First count "+base+". Second count "+total+".",svg};
+});
+</script>
+</body>
+</html>

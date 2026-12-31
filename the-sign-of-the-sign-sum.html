@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>675 · Why is the sign sum the negative of the trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-68">Volume VII</a>
+<a href="curriculum.html#unit-68">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 675 · Recover the missing two dimensions</p>
+<h1>Why is the sign sum the negative of the trace?</h1>
+<p>Two positive fibers over five produced a negative Fourier coefficient. See exactly which minus sign comes from the dimension index in the trace formula, then test it on an extension where many inputs are new.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-sign-cohomology.html#sign-sum-trace">The compact trace of a cubic sign system</a></p>
+<p>For the cubic y²=x³−x let U omit its four branch values and let L be the <a href="concepts/book-trace-sheaves.html#cubic-kummer-pullback">sign local system</a>. Write Sᵣ for the sum of all geometric return traces on its stalks at points over the field of size qʳ. Use the supplied Grothendieck–Lefschetz trace formula, with coefficients of characteristic zero and ℓ different from the base characteristic.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The open U has only the two inputs shown. The height counts add the constant line. Distinguish the two local traces from the trace on the global degree-one space." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two inputs at five</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">f(x)</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">on L</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">heights</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="361" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The open U has only the two inputs shown. The height counts add the constant line. Distinguish the two local traces from the trace on the global degree-one space.</figcaption>
+</figure>
+<h2>Where does the minus sign enter?</h2>
+<p class="math" data-tex-display="S_r=\sum_i(-1)^i\operatorname{tr}(F^r|H^i_c)" style="--fit:8.72cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>r</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>i</mi></msup><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>F</mi><mi>r</mi></msup><mi mathvariant="normal">∣</mi><msubsup><mi>H</mi><mi>c</mi><mi>i</mi></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_r=\sum_i(-1)^i\operatorname{tr}(F^r|H^i_c)</annotation></semantics></math></span></p>
+<p>The groups in this formula are those of U with coefficients L over the algebraic closure. Use their <a href="concepts/book-sign-cohomology.html#sign-cohomology">known dimensions</a>. Find the trace at five, then use the determinant and the two-dimensional power recurrence to predict S₂. Check the complete count independently by comparing each fiber with one point.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The only nonzero group has degree one. Thus Sᵣ is minus its power trace. At five S₁=2 gives tr F=−2. The space is identified with H¹ of the elliptic curve and the determinant is 5. The second trace is (−2)²−2·5=−6, so S₂=6.</p>
+<p>On each branch value one geometric height is fixed whenever the input is rational. Every other rational input contributes one plus its sign. Consequently Nᵣ=qʳ+1+Sᵣ. We obtain 8 and 32. For the latter count one can also enumerate the field of 25 elements. Over the five rows of fixed u-coefficient in x=a+bu with u²=2 there are 7,8,4,4,8 affine solutions, then infinity.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The final row is the extension sum over every input. Only two units of its value come from revisiting the old inputs. The rest comes from new orbits." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three traces at five</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">stalk sum</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">add</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H¹_c</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">degree sign</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">F² on H¹_c</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">recurrence</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">stalk sum 2</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">change sign</text>
+</svg>
+<figcaption>The final row is the extension sum over every input. Only two units of its value come from revisiting the old inputs. The rest comes from new orbits.</figcaption>
+</figure>
+</details>
+<p class="reason">The same sign rule at every extension will produce a polynomial rather than its reciprocal. We will compare it with the arithmetic factor at the original prime.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seven the sign list is −1,−1,1,1. Compute the first two sums and the contribution of the old inputs to S₂. What is the net contribution from new inputs alone?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use determinant seven and first trace zero. Each old sign squares to one. The branch values remain outside this sum.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We obtain S₁=0. The trace on H¹ after two returns is −14, so S₂=14. Four units come from the original four inputs, leaving 10 from new inputs. Thus the complete count over 49 elements is 50+14=64.</p>
+<p class="answer-note">The index r counts returns. The index i is a cohomological degree. The latter determines the alternating sign and stays equal to one in this calculation even when r is even.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=157">J. S. Milne · Lectures on Étale Cohomology, §29, Fixed points with nonconstant coefficients</a></p>
+<div class="book-links">
+<a href="which-degree-holds-the-wave.html">Review · 468 · Where does the minus sign in a point count live?</a>
+<a href="count-the-punctures-not-the-heights.html">Previous · 674 · Can four punctures predict the dimension?</a>
+<a href="the-same-polynomial-on-three-pages.html">Next · 676 · Which object uses the reciprocal?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

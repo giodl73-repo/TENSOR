@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>619 · Which differential hears the second gap? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="geometry-track" class="tensor-track" aria-label="Geometry path" data-standalone>
+<a href="geometry-path.html#stage-2">Geometry path · 7 of 32</a>
+<a aria-label="Previous on the Geometry path · 615 · Can a local simple pole be the only pole?" href="one-pole-too-many.html#geometry-track">Previous · 615</a>
+<a aria-label="Next on the Geometry path · 620 · Workshop · Does splitting infinity close a gap?" href="workshop-keep-the-gaps.html#geometry-track">Next · 620</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-62">Volume VII</a>
+<a href="curriculum.html#unit-62">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 619 · Find the obstruction in a Laurent expansion</p>
+<h1>Which differential hears the second gap?</h1>
+<p>A detector built for the cubic reports zero on y/x². The two-chart calculation says that class is nonzero on the quintic. Recover the missing information using a second detector and check that neither detector can be fooled by a repair.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-coherent-classes.html#explicit-dual-pairing">An explicit perfect pairing in genus two</a></p>
+<p>Take y²=x⁵−x+1 at five. The <a href="concepts/book-coherent-classes.html#quintic-cech-basis">classes</a> e₁=y/x and e₂=y/x² form a basis on the overlap modulo differences. By the genus-two calculation ω=dx/(2y) and xω form a basis of regular differentials. Use the <a href="concepts/book-coherent-classes.html#trace-residue-test">trace and residue</a> from the cubic with this new y.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each entry is the coefficient of dx after taking the trace. Select the powers that survive the residue at x=0. Columns are differentials and rows are overlap classes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers after tracing</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">class</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ω</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">xω</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">x⁻¹</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">x⁻²</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">x⁻¹</text>
+</svg>
+<figcaption>Each entry is the coefficient of dx after taking the trace. Select the powers that survive the residue at x=0. Columns are differentials and rows are overlap classes.</figcaption>
+</figure>
+<h2>Why do repairs still disappear?</h2>
+<p class="math" data-tex-display="\langle e_j,x^i\omega\rangle=[x^{-1}]x^{i-j}" style="--fit:10.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>e</mi><mi>j</mi></msub><mo separator="true">,</mo><msup><mi>x</mi><mi>i</mi></msup><mi>ω</mi><mo stretchy="false">⟩</mo><mo>=</mo><mo stretchy="false">[</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">]</mo><msup><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\langle e_j,x^i\omega\rangle=[x^{-1}]x^{i-j}</annotation></semantics></math></span></p>
+<p>Test i=0,1 and j=1,2. Trace a general height term with coefficient xᵐ. Explain why no legal correction at either end can reach the measured exponent after multiplication by xⁱ. What makes this pairing perfect?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The fixed part cancels as before. A height coefficient xᵐ gives xᵐ⁺ⁱ dx after trace. Corrections have m≥0 or m≤−3. Adding zero or one never produces −1. Thus the functional depends only on the class. For eⱼ the exponent is i−j, giving 1 exactly when j=i+1 and zero otherwise.</p>
+<p>The pairing matrix is the identity. Every pair of scalar measurements occurs for a unique class and the same holds with the roles reversed. This is a perfect pairing, an explicit example of the duality between H¹ of the structure sheaf and regular differentials on a smooth projective curve. We verified the pairing here directly.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="Each row gives the two measurements made with a chosen differential. Moving down changes the differential by a factor x. Neither row alone recovers both coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A second detector</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">class</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">e₁</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">e₂</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">ω</text>
+<circle cx="104" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">xω</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Each row gives the two measurements made with a chosen differential. Moving down changes the differential by a factor x. Neither row alone recovers both coordinates.</figcaption>
+</figure>
+<div class="lab">
+<h3>Lose a coordinate by changing fields</h3>
+<p>Use the two tests from the exercise on a times e₁ plus b times e₂. Find a nonzero input invisible to both at three. Keep the input fixed and change the field.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Characteristic p<select>
+<option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>First coordinate<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Second coordinate<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Measurements 0 and 0. Matrix rank 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Measurements 0 and 0. Matrix rank 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Change tests at 3</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">First input</text>
+<line x1="165" y1="70.75" x2="243.5" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Second input</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Sum</text>
+<circle cx="165" cy="165.75" r="4" fill="#08614e"/>
+<text x="172" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Twice a less b</text>
+<circle cx="165" cy="213.25" r="4" fill="#a44320"/>
+<text x="172" y="219.25" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The lower pair of bars gives the two measurements as residues from zero to p−1. The upper pair gives the original coordinates. Compare outputs at the same prime before deciding whether the tests distinguish inputs.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">When the curve changes we can reconstruct the two bases and test the pairing again. The workshop will change the behavior at infinity while keeping the transition exponent fixed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five a class h gives 4 against ω+xω and 1 against 2ω−xω. Recover its standard coordinates. Would the same pair of tests distinguish all classes over a field of characteristic three for a smooth squarefree quintic?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the unknowns a,b. Add the two measurements before dividing. Compute the determinant of the two new rows over the given field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have a+b=4 and 2a−b=1. Adding gives 3a=5=0 at five. Thus a=0 and b=4. The determinant of the two rows is −3. It vanishes at three, where the second row is the negative of the first and a nonzero class can escape both.</p>
+<p class="answer-note">A perfect pairing guarantees that a full basis of the second space detects every class. Two chosen tests can become dependent after a change of characteristic.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.dam.brown.edu/people/mumford/alg_geom/papers/AGII.pdf#page=289">David Mumford · Algebraic Geometry II, residue pairing and the appendix by John Tate</a>
+<a href="https://stacks.math.columbia.edu/tag/01X8">The Stacks Project · Čech cohomology of quasi-coherent sheaves, §30.2</a>
+<a href="https://stacks.math.columbia.edu/tag/0C1B">The Stacks Project · Riemann–Hurwitz, §53.12</a></p>
+<div class="book-links">
+<a href="the-second-missing-power.html">Review · 617 · Why does a quintic leave two gaps?</a>
+<a href="trace-a-differential-downstairs.html">Previous · 618 · Where does the factor of two go?</a>
+<a href="workshop-keep-the-gaps.html">Next · 620 · Workshop · Does splitting infinity close a gap?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, a, b) {
+  const m=(a+b)%p,n=(2*a-b+p)%p;
+  return {message:"Measurements "+m+" and "+n+". Matrix rank "+(p===3?1:2)+".",
+   svg:experiment.bars("Change tests at "+p,[["First input",a],["Second input",b],["Sum",m],["Twice a less b",n]])};
+});
+</script>
+</body>
+</html>

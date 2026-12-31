@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>602 · How much should we divide the height by? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-61">Volume VII</a>
+<a href="curriculum.html#unit-61">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 602 · Rebuild the curve from two charts</p>
+<h1>How much should we divide the height by?</h1>
+<p>We have extended x to the whole curve. Can we draw the curve above the second chart of the line just by turning the x-axis around? At the new origin one choice of height leaves a pole and another creates a cusp. Pick the exponent that avoids both.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-charts.html#infinity-height">The second height coordinate</a></p>
+<p>On the overlap of the two <a href="concepts/book-gluing-proofs.html#projective-charts">line charts</a>, x is invertible. For an integer r set w=y/xʳ. We want a polynomial equation above t=1/x, smooth at the new point. In this lesson work in odd characteristic with y²=x³−x.</p>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Each entry is the coefficient of the power at the top of its column. Find the first nonzero term of each row. A zero at t=0 is simple exactly when the first occupied column is 1." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Exponents after scaling the height</text>
+<text x="80" y="72" font-size="16" fill="#133830" text-anchor="end" font-weight="650">power</text>
+<rect x="92" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="111.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−1</text>
+<rect x="133" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="152.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="174" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="193.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="215" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="234.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="275.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="297" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="316.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="338" y="47" width="39" height="38" rx="3" fill="#fcfbf2"/>
+<text x="357.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<text x="80" y="116" font-size="16" fill="#133830" text-anchor="end" font-weight="650">r = 1</text>
+<rect x="92" y="91" width="39" height="38" rx="3" fill="#f9deca"/>
+<text x="111.5" y="116" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="149.5" y1="110" x2="155.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="174" y="91" width="39" height="38" rx="3" fill="#d5e9dc"/>
+<text x="193.5" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<line x1="231.5" y1="110" x2="237.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="272.5" y1="110" x2="278.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="313.5" y1="110" x2="319.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="354.5" y1="110" x2="360.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="160" font-size="16" fill="#133830" text-anchor="end" font-weight="650">r = 2</text>
+<line x1="108.5" y1="154" x2="114.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="149.5" y1="154" x2="155.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="174" y="135" width="39" height="38" rx="3" fill="#e8e2f5"/>
+<text x="193.5" y="160" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">1</text>
+<line x1="231.5" y1="154" x2="237.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="256" y="135" width="39" height="38" rx="3" fill="#d5e9dc"/>
+<text x="275.5" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<line x1="313.5" y1="154" x2="319.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="354.5" y1="154" x2="360.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="204" font-size="16" fill="#133830" text-anchor="end" font-weight="650">r = 3</text>
+<line x1="108.5" y1="198" x2="114.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="149.5" y1="198" x2="155.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="190.5" y1="198" x2="196.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="231.5" y1="198" x2="237.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="256" y="179" width="39" height="38" rx="3" fill="#f9deca"/>
+<text x="275.5" y="204" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="313.5" y1="198" x2="319.5" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="338" y="179" width="39" height="38" rx="3" fill="#d5e9dc"/>
+<text x="357.5" y="204" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>Each entry is the coefficient of the power at the top of its column. Find the first nonzero term of each row. A zero at t=0 is simple exactly when the first occupied column is 1.</figcaption>
+</figure>
+<h2>What does a simple zero buy us?</h2>
+<p class="math" data-tex-display="w^2=t^{2r-3}(1-t^2)" style="--fit:11.13cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup><mo>=</mo><msup><mi>t</mi><mrow><mn>2</mn><mi>r</mi><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w^2=t^{2r-3}(1-t^2)</annotation></semantics></math></span></p>
+<p>Test r=1,2,3. For the polynomial cases evaluate the two partial derivatives of the equation at (t,w)=(0,0). Explain why the same test on the original chart away from x=0 was unnecessary.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Substituting x=1/t gives the displayed equation. At r=1 the first power is −1, so the proposed equation for the square has a pole. At r=2 the equation is v²=t−t³. Its derivative with respect to t after moving everything left is −1 at the origin. In particular the new point is smooth.</p>
+<p>At r=3 both derivatives of w²−t³+t⁵ vanish there. We would add a <a href="concepts/book-fibers-lab.html#singular-point">singular point</a> to a smooth open curve. Every larger r also puts the first exponent above one. On t≠0 all the changes have polynomial inverses in the localized rings, so they preserve smoothness on that overlap.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Only the middle choice among 1, 2 and 3 makes the right side vanish to order one. Its derivative detects the new direction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A test at the new origin</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">first power</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">test</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">pole</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">smooth</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">singular</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">singular</text>
+</svg>
+<figcaption>Only the middle choice among 1, 2 and 3 makes the right side vanish to order one. Its derivative detects the new direction.</figcaption>
+</figure>
+</details>
+<p class="reason">The exponent two gives a smooth candidate. To identify it with the curve we started with we must still check the coordinate changes in both directions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the equation by y²=x⁵−x+1 over the field of size five. Pick r so the new right side has a simple zero. Write the equation and check the derivative at the origin and smoothness on the old chart.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply the substituted equation by t raised to 2r. On the old chart compute the derivative of the polynomial in x in characteristic five before searching for its roots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We need 2r−5=1, so r=3. The new square is t−t⁵+t⁶. The t derivative of the right side at zero is 1. The derivative of x⁵−x+1 is −1 in this field, so there is no repeated root on the old chart.</p>
+<p class="answer-note">The leading degree sets the exponent for this odd-degree model. For an even degree the new right side may be a nonzero constant at zero, and the number of points added can change.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/01JA">The Stacks Project · Gluing schemes, §26.14</a>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=46">J. S. Milne · Elliptic Curves, General algebraic curves</a></p>
+<div class="book-links">
+<a href="what-the-second-chart-sees.html">Review · 345 · Where does a polynomial go at infinity?</a>
+<a href="where-x-stops-working.html">Previous · 601 · Where does the x-coordinate stop working?</a>
+<a href="a-curve-in-two-rings.html">Next · 603 · When do two lists describe the same point?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

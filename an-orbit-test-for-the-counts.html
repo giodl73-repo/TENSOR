@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>687 · Can the predicted points be grouped into orbits? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="geometry-book.html#unit-69">Volume VII</a>
+<a href="curriculum.html#unit-69">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VII · Lesson 687 · Test a higher genus prediction</p>
+<h1>Can the predicted points be grouped into orbits?</h1>
+<p>A recurrence reports 83 points in the field of 81 elements. How many are genuinely new at this stage? Subtracting the previous row gives 64, a suspiciously plausible multiple of four. Find why that calculation loses a whole orbit.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-curve-weights.html#quartic-orbit-audit">Closed points from a reconstructed quartic</a></p>
+<p>Fix the smooth genus-two curve y²=x⁵−x+1 over three. Write B(d) for the number of <a href="concepts/function-fields-and-shtukas.html#closed-point">closed points</a> of degree d. Each is a geometric Frobenius orbit of length d, visible over the degree-r field exactly when d divides r. Use the counts from the <a href="concepts/book-curve-weights.html#quartic-newton-recurrence">quartic calculation</a>.</p>
+<figure>
+<svg viewBox="0 0 400 318" role="img" aria-label="An entry is the number of labels contributed by one orbit of the indicated degree. The missing 3 in the fourth row is the key. Extension fields are ordered by divisibility here." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which orbits contribute?</text>
+<text x="80" y="72" font-size="16" fill="#133830" text-anchor="end" font-weight="650">degree</text>
+<rect x="92" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="119.7" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="149.4" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="177.1" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="206.8" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="234.5" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="264.2" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="291.9" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="321.6" y="47" width="55.4" height="38" rx="3" fill="#fcfbf2"/>
+<text x="349.3" y="72" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<text x="80" y="116" font-size="16" fill="#133830" text-anchor="end" font-weight="650">N₁</text>
+<rect x="92" y="91" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="116" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="174.1" y1="110" x2="180.1" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="231.5" y1="110" x2="237.5" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="288.9" y1="110" x2="294.9" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="346.3" y1="110" x2="352.3" y2="110" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="160" font-size="16" fill="#133830" text-anchor="end" font-weight="650">N₂</text>
+<rect x="92" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="149.4" y="135" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="177.1" y="160" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="231.5" y1="154" x2="237.5" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="288.9" y1="154" x2="294.9" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="346.3" y1="154" x2="352.3" y2="154" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="204" font-size="16" fill="#133830" text-anchor="end" font-weight="650">N₃</text>
+<rect x="92" y="179" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="204" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="174.1" y1="198" x2="180.1" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="206.8" y="179" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="234.5" y="204" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<line x1="288.9" y1="198" x2="294.9" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="346.3" y1="198" x2="352.3" y2="198" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="248" font-size="16" fill="#133830" text-anchor="end" font-weight="650">N₄</text>
+<rect x="92" y="223" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="248" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="149.4" y="223" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="177.1" y="248" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="231.5" y1="242" x2="237.5" y2="242" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="264.2" y="223" width="55.4" height="38" rx="3" fill="#f9deca"/>
+<text x="291.9" y="248" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<line x1="346.3" y1="242" x2="352.3" y2="242" stroke="#bdcfc0" stroke-width="2"/>
+<text x="80" y="292" font-size="16" fill="#133830" text-anchor="end" font-weight="650">N₅</text>
+<rect x="92" y="267" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="119.7" y="292" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="174.1" y1="286" x2="180.1" y2="286" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="231.5" y1="286" x2="237.5" y2="286" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="288.9" y1="286" x2="294.9" y2="286" stroke="#bdcfc0" stroke-width="2"/>
+<rect x="321.6" y="267" width="55.4" height="38" rx="3" fill="#d5e9dc"/>
+<text x="349.3" y="292" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+</svg>
+<figcaption>An entry is the number of labels contributed by one orbit of the indicated degree. The missing 3 in the fourth row is the key. Extension fields are ordered by divisibility here.</figcaption>
+</figure>
+<h2>Which entries should we remove first?</h2>
+<p class="math" data-tex-display="N_r=\sum_{d\mid r} d\,B(d)" style="--fit:13.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>r</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>d</mi><mo>∣</mo><mi>r</mi></mrow></munder><mi>d</mi><mtext> </mtext><mi>B</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N_r=\sum_{d\mid r} d\,B(d)</annotation></semantics></math></span></p>
+<p>Solve for B(1) through B(4) using 7,15,19,83. Then explain why the fourth step subtracts N₂ rather than N₃. Check the result by reconstructing 83 and testing the contribution to the formal logarithm of the zeta function.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first row gives B(1)=7. Next B(2)=(15−7)/2=4 and B(3)=(19−7)/3=4. At r=4 the old labels have degrees one and two only. Thus B(4)=(83−15)/4=17. We recover 7+8+68=83. Subtracting the previous row would count 16 new orbits by subtracting twelve old degree-three labels that are absent and overlooking eight degree-two labels that are present.</p>
+<p>In the Euler product each degree-d orbit contributes the reciprocal of 1−Tᵈ. At power four its log coefficient is d/4 for each d dividing four. Summing gives 83/4 as required.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="Each dot stands for an entire orbit. The seventeen dots in the last row represent sixty-eight new labels over 81 elements. This is a different statistic from the running count." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Closed points by degree</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">one</text>
+<circle cx="122" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="135.62" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="149.25" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="162.88" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="176.5" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="190.12" cy="66" r="5.88" fill="#08614e"/>
+<circle cx="203.75" cy="66" r="5.88" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">two</text>
+<circle cx="122" cy="108" r="5.88" fill="#08614e"/>
+<circle cx="135.62" cy="108" r="5.88" fill="#08614e"/>
+<circle cx="149.25" cy="108" r="5.88" fill="#08614e"/>
+<circle cx="162.88" cy="108" r="5.88" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">three</text>
+<circle cx="122" cy="150" r="5.88" fill="#08614e"/>
+<circle cx="135.62" cy="150" r="5.88" fill="#08614e"/>
+<circle cx="149.25" cy="150" r="5.88" fill="#08614e"/>
+<circle cx="162.88" cy="150" r="5.88" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">four</text>
+<circle cx="122" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="135.62" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="149.25" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="162.88" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="176.5" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="190.12" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="203.75" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="217.38" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="231" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="244.62" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="258.25" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="271.88" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="285.5" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="299.12" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="312.75" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="326.38" cy="192" r="5.88" fill="#08614e"/>
+<circle cx="340" cy="192" r="5.88" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+</svg>
+<figcaption>Each dot stands for an entire orbit. The seventeen dots in the last row represent sixty-eight new labels over 81 elements. This is a different statistic from the running count.</figcaption>
+</figure>
+</details>
+<p class="reason">Nonnegative orbit counts are necessary. A second test will use the absolute values of four eigenvalues and can reject data that pass the first orbit checks.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use N₅=232 to find B(5). A report replaces N₄ by 81 while retaining N₁=7 and N₂=15. Show it fails even without knowing the quartic. Would checking only that N₄ is positive have helped?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At a prime extension degree the only earlier divisor is one. For the altered fourth count compare 81−15 with a multiple of four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fifth degree contributes B(5)=(232−7)/5=45 closed points. The altered fourth row leaves 66 new labels, not divisible by four. Positivity alone accepts 81, so it would overlook the orbit obstruction.</p>
+<p class="answer-note">A finite list of nonnegative integers B(d) supplies necessary consistency checks. It does not construct a smooth curve having those counts.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03UY">The Stacks Project · Cohomological interpretation of L-functions, §64.20</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=145">J. S. Milne · Lectures on Étale Cohomology, §26, The Weil conjectures</a></p>
+<div class="book-links">
+<a href="weighted-return-times.html">Review · 453 · How many copies of a sign enter an extension count?</a>
+<a href="counts-we-have-not-used.html">Previous · 686 · Can the quartic predict two fresh counts?</a>
+<a href="check-the-four-root-sizes.html">Next · 688 · How can a quadratic test four root sizes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
