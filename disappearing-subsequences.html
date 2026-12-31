@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>541 · Which entire subsequences vanish? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-4">Local to global path · 13 of 32</a>
+<a aria-label="Previous on the Local to global path · 540 · Workshop · Can one curve supply every conductor?" href="derive-the-twist-conductor.html#local-global-track">Previous · 540</a>
+<a aria-label="Next on the Local to global path · 545 · How large can a mixed coefficient get?" href="divisor-bound-from-roots.html#local-global-track">Next · 545</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-55">Volume VI</a>
+<a href="curriculum.html#unit-55">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 541 · Match the coefficients at every index</p>
+<h1>Which entire subsequences vanish?</h1>
+<p>A first coefficient of zero may conceal a long subsequence full of information. Extract every fifth coefficient of the twist by five. Then extract every seventh. At what point do these procedures start to disagree?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-every-prime.html#bad-up-operator">The U operator at a bad prime</a></p>
+<p>Use q=exp(2πiz), with positive imaginary part of z. Our starting <a href="concepts/book-prime-proof.html#eta-product-input">eta product</a> f has expansion q times the product of (1−q⁴ʲ)²(1−q⁸ʲ)² over j≥1. Write bₙ for its coefficients. For positive odd squarefree m let χₘ be the product of the quadratic signs modulo primes dividing m, extended by zero off the units. The empty character is one.</p>
+<p>By the <a href="concepts/book-twisted-family.html#prime-translation-twist">translation filter</a>, Fₘ has coefficients cₙ=χₘ(n)bₙ. We can ask about subsequences before knowing whether Fₘ is new.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="For m=5 only the third row changes at the square. The ordinary prime-coefficient test sees three identical zeros." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Look beyond the first term</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">cₚ</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c at p²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−7</text>
+</svg>
+<figcaption>For m=5 only the third row changes at the square. The ordinary prime-coefficient test sees three identical zeros.</figcaption>
+</figure>
+<h2>Which primes erase every multiple?</h2>
+<p class="math" data-tex-display="U_p F_m=\sum_{n\ge1}c_{pn}q^n" style="--fit:11.49cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>p</mi></msub><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mi>c</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub><msup><mi>q</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">U_p F_m=\sum_{n\ge1}c_{pn}q^n</annotation></semantics></math></span></p>
+<p>For p dividing 2m prove that the displayed series vanishes. Explain why just testing prime powers would leave a logical gap. Try the index 35 before reading on.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every exponent of f is 1 modulo four. This kills all even indices before filtering. If p divides m the filter itself vanishes on every multiple of p. Each argument covers pn with n completely arbitrary, including mixed indices such as 35 when m=5. Thus at each level prime the U operator has eigenvalue zero on our nonzero series.</p>
+<p>At seven with m=5, the good-prime recurrence gives c₄₉=c₇²−7c₁=−7. The series extracting every seventh coefficient has a nonzero q⁷ term. Away from the level the full Hecke operator includes a second term that cancels it.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The output index is seven throughout. The second term uses the input at one. Compare this cancellation with the absence of all multiples at five." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At index seven</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U₇ term</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−7</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">c₄₉</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">second term</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">7 c₁</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">full T₇</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">add</text>
+</svg>
+<figcaption>The output index is seven throughout. The second term uses the input at one. Compare this cancellation with the absence of all multiples at five.</figcaption>
+</figure>
+</details>
+<p class="reason">We now know the coefficient rule even at the primes omitted by the good-prime calculation. Next we must extract the entire sequence at powers of one good prime without confusing two ways of reading a pair of roots.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For m=21 compare extraction at 3 and 11. Find the first nonzero term of the series extracted at eleven. Explain what happens to the input index 33 and give the coefficient of q¹¹ in the full T₁₁ action.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For a good prime eleven the trace is zero. Use the equation for c₁₁ₙ when n is not divisible by eleven and then when n=11.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Every index divisible by three vanishes, including 33. For n=1 through 10 the equation c₁₁ₙ+11cₙ/₁₁=0 gives zero because the second index is nonintegral. For n=11 the coefficient is −11, giving first term −11q¹¹. The full operator adds 11c₁ and returns zero there.</p>
+<p class="answer-note">Here extraction is defined on formal series for any prime. The assertion about the bad-prime Hecke operator concerns the primes dividing the level.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a>
+<a href="https://diposit.ub.edu/server/api/core/bitstreams/badbf36e-667c-4874-8b9b-1d4b73f7c3c5/content#page=37">Miquel Guiot Cusidó · Twisting on modular forms, §3.3</a></p>
+<div class="book-links">
+<a href="workshop-repair-the-product.html">Review · 510 · Workshop · Replace the missing Euler factors</a>
+<a href="derive-the-twist-conductor.html">Previous · 540 · Workshop · Can one curve supply every conductor?</a>
+<a href="two-sequences-one-quadratic.html">Next · 542 · Which square coefficient belongs to the series?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

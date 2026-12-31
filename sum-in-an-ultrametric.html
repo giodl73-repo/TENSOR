@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>523 · When does a small term guarantee a small tail? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 523 · Build a number one digit at a time</p>
+<h1>When does a small term guarantee a small tail?</h1>
+<p>A real series with shrinking terms can still diverge. In a local field the strongest term bounds the entire tail. Use the new rule to compute an inverse by successive multiplication.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#local-series-test">Convergence in a complete nonarchimedean field</a></p>
+<p>For the <a href="concepts/book-local-fields.html#local-ball">p-adic size</a>, |a+b|ₚ≤max(|a|ₚ,|b|ₚ). Repeated application gives the same maximum bound for any finite sum. Test it on 5ᵏ for k=0,1,2,… . Imagine adding a million terms after the third.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last column measures the failure of the proposed inverse of −4. Convert that failure to a valuation and compare it with the next term." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First three truncations in Q₅</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1+4·value</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1+5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1+5+25</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">31</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">125</text>
+</svg>
+<figcaption>The last column measures the failure of the proposed inverse of −4. Convert that failure to a valuation and compare it with the next term.</figcaption>
+</figure>
+<h2>How much error can the tail contain?</h2>
+<p class="math" data-tex-display="\left|\sum_{j=m}^n a_j\right|_p\le\max_{m\le j\le n}|a_j|_p" style="--fit:8.12cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mo fence="true">∣</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>m</mi></mrow><mi>n</mi></munderover><msub><mi>a</mi><mi>j</mi></msub><mo fence="true">∣</mo></mrow><mi>p</mi></msub><mo>≤</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>m</mi><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>n</mi></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>a</mi><mi>j</mi></msub><msub><mi mathvariant="normal">∣</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\left|\sum_{j=m}^n a_j\right|_p\le\max_{m\le j\le n}|a_j|_p</annotation></semantics></math></span></p>
+<p>Assuming aⱼ tends to zero, prove that the partial sums converge. Prove the converse by subtracting consecutive partial sums. Then evaluate the series of powers of five and identify the first omitted digit.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Fix a positive tolerance. Beyond some index all terms are smaller. The largest term of each finite tail there is still smaller, so the partial sums form a Cauchy sequence. Completeness gives a limit. Conversely the differences of two consecutive convergent partial sums tend to zero.</p>
+<p>With Sₖ=1+5+⋯+5ᵏ⁻¹ we get −4Sₖ=1−5ᵏ. Thus Sₖ tends to −1/4. At k=3 the error is −125/4. When divided by 125 it is −1/4, congruent to 1 modulo five. The next digit is one.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Read from left to right in increasing powers of five. Each sum agrees with the limit one place farther. This is the reverse of the usual printed order for integers." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Digits from the units place</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">S₁</text>
+<circle cx="104" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="189.67" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="275.33" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">S₂</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="275.33" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">S₃</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="275.33" cy="177" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="183" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="104" y1="231" x2="361" y2="231" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="237" font-size="18" fill="#133830" text-anchor="end">S₄</text>
+<circle cx="104" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="275.33" cy="231" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="237" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="231" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="237" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Read from left to right in increasing powers of five. Each sum agrees with the limit one place farther. This is the reverse of the usual printed order for integers.</figcaption>
+</figure>
+</details>
+<p class="reason">A convergent sequence of approximate solutions can certify an exact local identity. We can often gain more than one digit in a single correction.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In Q₇ use the powers of −14 to invert 15. Give the first three terms and the smallest number of terms that guarantees agreement modulo 7⁵. Could the same series work in Q₂?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The error after k terms is (−14)ᵏ/15. Compare its valuation at both primes.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first three terms give 1−14+196=183. Multiplication by 15 gives 2745=1+2744. The 7-adic error valuation is k, so five terms are necessary and sufficient. At two the numerator also gains one factor of two at each step and 15 is a unit. The series works there as well.</p>
+<p class="answer-note">At a prime not dividing 14 the powers do not shrink. A rational limit identified in one completion does not automatically validate the same expansion elsewhere.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec8.pdf">Andrew Sutherland · Complete fields and valuation rings</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec9.pdf">Andrew Sutherland · Local fields and Hensel’s lemmas</a></p>
+<div class="book-links">
+<a href="one-budget-for-a-disk.html">Review · 352 · Can one cutoff work everywhere?</a>
+<a href="extract-compatible-digits.html">Previous · 522 · Can a wandering sequence be made to converge?</a>
+<a href="newton-doubles-the-digits.html">Next · 524 · Can one division buy twice the precision?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

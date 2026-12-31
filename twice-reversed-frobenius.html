@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>532 · How can two Frobenius conventions give one polynomial? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-54">Volume VI</a>
+<a href="curriculum.html#unit-54">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 532 · Recover a conductor from inertia</p>
+<h1>How can two Frobenius conventions give one polynomial?</h1>
+<p>At five the curve y²=x³−x has eight points, including infinity. A reader using dual coordinates gets the fraction −2/5 in place of the expected trace −2. Which arrow changed direction?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-inertia-action.html#dual-frobenius">Dual Frobenius convention</a></p>
+<p>Use the good-reduction Frobenius theorem for the <a href="concepts/book-inertia-action.html#rational-tate-space">rational Tate module</a> with ℓ different from five. Arithmetic Frobenius acts on residues by fifth powers, and on that space its matrix A has determinant 5 and trace 5+1−8=−2. For a matrix calculation use the companion model with columns (0,1) and (−5,−2).</p>
+<p>A covector λ pairs with v to give a scalar. A group element acting on both must preserve this pairing. Thus the new covector applied to Av must give λ(v), forcing the <a href="concepts/book-tensor-frames.html#dual-map">dual action</a> to use A⁻¹.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Travel one column to invert a group element. Travel one row to change the space. These operations commute." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two independent choices</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">space</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">arithmetic</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">geometric</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">points</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">A</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">A⁻¹</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">dual</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(A⁻¹)ᵀ</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">Aᵀ</text>
+</svg>
+<figcaption>Travel one column to invert a group element. Travel one row to change the space. These operations commute.</figcaption>
+</figure>
+<h2>Which determinant gives the local denominator?</h2>
+<p class="math" data-tex-display="\det(1-A^{\mathsf T}T)=1+2T+5T^2" style="--fit:7.41cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>A</mi><mi mathvariant="sans-serif">T</mi></msup><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>T</mi><mo>+</mo><mn>5</mn><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\det(1-A^{\mathsf T}T)=1+2T+5T^2</annotation></semantics></math></span></p>
+<p>Let V be the dual, identified by the cohomology theorem with the first étale cohomology of the curve over the algebraic closure with Qℓ coefficients. Geometric Frobenius is the inverse of arithmetic Frobenius. Compute both traces on V before opening the second picture.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Inverting a two by two matrix divides the trace by its determinant. So arithmetic on V has trace −2/5 and determinant 1/5. Inverting the group element too gives Aᵀ. Its trace is −2. To check the quadratic coefficient independently, write out both products in the determinant.</p>
+<p>The entries off the diagonal in 1−AᵀT are −T and +5T. Their product is −5T², so subtracting it adds 5T². This agrees with the point count.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The final row subtracts the product in the second row. Its sign also checks the leading coefficient against the prime." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the determinant</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1, 1+2T</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1+2T</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−T, 5T</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−5T²</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1+2T</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1+2T+5T²</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">subtract</text>
+</svg>
+<figcaption>The final row subtracts the product in the second row. Its sign also checks the leading coefficient against the prime.</figcaption>
+</figure>
+</details>
+<p class="reason">We will consistently use geometric Frobenius on V. At a bad prime we must first restrict to the inertia-fixed part of V. A determinant on the entire two-dimensional space can have the wrong degree.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen a good curve has eight points. Find both dual traces and the geometric denominator. If an author reports determinant 1/13, which conventions in the table could explain it?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The arithmetic trace on points is p+1 minus the count. Inversion reciprocates the determinant.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The trace on points is 14−8=6. On the dual the arithmetic trace is 6/13 and the geometric trace is 6. The desired polynomial is 1−6T+13T². The reciprocal determinant occurs for arithmetic on the dual or geometric on points, so the determinant alone cannot distinguish them.</p>
+<p class="answer-note">A transpose alone describes pulling back a functional along one map. A left group action on the dual must also reverse the map.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Berkeley · Local representations, Frobenius conventions and conductors</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="find-the-inverse-in-lean.html">Review · 486 · Where does the inverse enter the Frobenius test?</a>
+<a href="a-compatible-tower.html">Previous · 531 · How do infinitely many finite groups give two coordinates?</a>
+<a href="transport-the-sign.html">Next · 533 · Why does one square root change two coordinates?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

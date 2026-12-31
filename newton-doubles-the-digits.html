@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>524 · Can one division buy twice the precision? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 524 · Build a number one digit at a time</p>
+<h1>Can one division buy twice the precision?</h1>
+<p>At thirteen we used a square root of −1 to rotate the points of the curve. Can we keep rotating when the instrument sees thirteen squared, then thirteen to the fourth? Replace a search through digits by one division.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#newton-precision">Newton correction at a simple local root</a></p>
+<p>Set f(x)=x²+1. The input x=5 gives f(5)=26, divisible by thirteen. The derivative 2x is a <a href="concepts/book-prime-spectra.html#local-unit">unit</a> at this point. For a polynomial over the local integers the expansion of f(x+h) begins f(x)+hf′(x), followed by h² times an integral quantity.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The denominator five stays invertible. The step and the old residual have the same valuation. The new residual gains a second factor of thirteen." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One correction at thirteen</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">v₁₃</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">residual</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">26</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">step h</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−13/5</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">new residual</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">169/25</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The denominator five stays invertible. The step and the old residual have the same valuation. The new residual gains a second factor of thirteen.</figcaption>
+</figure>
+<h2>Why does the linear part disappear?</h2>
+<p class="math" data-tex-display="h=-\frac{f(x)}{f&#x27;(x)}" style="--fit:17.76cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">h=-\frac{f(x)}{f&#x27;(x)}</annotation></semantics></math></span></p>
+<p>Show that x+h still has unit derivative and that the process converges to a root. Find the first two corrected residues modulo 13² and 13⁴. Explain why a second correction can have fewer ordinary digits than its modulus.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The constant and linear terms cancel. If vₚ(f(x))≥k then vₚ(h)≥k and the remaining h² term has valuation at least 2k. The change is divisible by p, so the derivative stays a unit. The corrections shrink and their sum converges by the <a href="concepts/book-local-fields.html#local-series-test">local series test</a>. Polynomial continuity gives a root.</p>
+<p>The first step gives 12/5, congruent to 70 since 5·70−12=338. From 12/5 subtract (169/25)/(24/5)=169/120, leaving 119/120. Modulo 28561 this is 239, since 120·239−119=28561. Indeed 239²+1=57122=2·13⁴.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Each fraction is an exact rational approximation. The right side is its least nonnegative representative at the guaranteed precision. Reduce 239 modulo 169 to check the previous row." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Residues of one root</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">mod 13</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">12/5</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">70</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">mod 169</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">119/120</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">239</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">mod 13⁴</text>
+</svg>
+<figcaption>Each fraction is an exact rational approximation. The right side is its least nonnegative representative at the guaranteed precision. Reduce 239 modulo 169 to check the previous row.</figcaption>
+</figure>
+<div class="lab">
+<h3>Recover a root at a chosen depth</h3>
+<p>Choose a prime, predict whether the old representative needs a new digit and move the depth one step forward. The starting roots at 5, 13, 17 and 29 are 2, 5, 4 and 12.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="13">13</option><option value="5">5</option><option value="17">17</option><option value="29">29</option>
+</select></label>
+<label>Depth k<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Root 70 modulo 169. Residual valuation 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Root 70 modulo 169. Residual valuation 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">p = 13    root 70</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Requested</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Residual</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The bar for the residual shows the actual valuation of x²+1. It may be larger than the requested depth. The displayed representative is the lift on the chosen branch.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The proof used the derivative as a divisor of size one. At two the derivative of a square is never a unit. A different lifting argument can still succeed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five start the same polynomial at x=2. Give the next fraction, reduce it modulo 25, and use the next correction to find a root modulo 625. Does the other root modulo five approach the same limit?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The first step gives 3/4. Compute the second fraction before reducing. The two branches remain in distinct residue classes.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fraction 3/4 reduces to 7 modulo 25. The next correction subtracts (25/16)/(3/2)=25/24, giving −7/24. We have 24·182+7=4375=7·625, so 182 works. Indeed 182²+1=33125=53·625. The other branch starts at 3 and stays there modulo five.</p>
+<p class="answer-note">Doubling refers to a lower bound on the valuation. A short representative such as 239 can carry information about four residue digits.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf">Keith Conrad · Hensel’s lemma and square roots</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec9.pdf">Andrew Sutherland · Local fields and Hensel’s lemmas</a></p>
+<div class="book-links">
+<a href="hensel-simple-root.html">Review · 55 · Lift a simple root one digit</a>
+<a href="sum-in-an-ultrametric.html">Previous · 523 · When does a small term guarantee a small tail?</a>
+<a href="odd-squares-at-two.html">Next · 525 · Why look at three bits to recognize a square?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, k) {
+  let x=({5:2,13:5,17:4,29:12})[p];
+  let modulus=p;
+  while(modulus<p**k){
+   const next=modulus*p;
+   for(let a=0;a<p;a++){
+     const y=x+a*modulus;
+     if((y*y+1)%next===0){x=y;break;}
+   }
+   modulus=next;
+  }
+  let v=0,z=x*x+1;
+  while(z%p===0){v++;z/=p;}
+  return {message:"Root "+x+" modulo "+modulus+". Residual valuation "+v+".",
+   svg:experiment.bars("p = "+p+"    root "+x,[["Requested",k],["Residual",v]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>545 · How large can a mixed coefficient get? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-4">Local to global path · 14 of 32</a>
+<a aria-label="Previous on the Local to global path · 541 · Which entire subsequences vanish?" href="disappearing-subsequences.html#local-global-track">Previous · 541</a>
+<a aria-label="Next on the Local to global path · 548 · Can two different lists sum to the same function?" href="isolate-the-first-error.html#local-global-track">Next · 548</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-55">Volume VI</a>
+<a href="curriculum.html#unit-55">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 545 · Match the coefficients at every index</p>
+<h1>How large can a mixed coefficient get?</h1>
+<p>The coefficient at 325 for m=3 is only −6. A proof that a series converges cannot assume this much cancellation at every index. How far can we get by counting terms and ignoring their phases?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-every-prime.html#divisor-coefficient-bound">Divisor bound for the elliptic coefficients</a></p>
+<p>Use the <a href="concepts/local-arithmetic-and-frobenius.html#hasse-bound">Hasse bound</a> |a|≤2√p at a good prime for the polynomial X²−aX+p. Since p is prime, an integer a cannot attain the two irrational endpoints. Thus the two roots are complex conjugates. Their product is p, so each has magnitude √p.</p>
+<p>For m=3 at five the roots are 1±2i. The three summands at the square index each have magnitude five. Their actual sum is −1. We seek a bound that also works if the three arrows were aligned.</p>
+<figure>
+<svg viewBox="0 0 400 300" role="img" aria-label="Each long arrow ends on the circle of radius five. The two imaginary parts cancel and the short horizontal arrow shows the sum −1." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three terms of length five</text>
+<circle cx="192" cy="168" r="106" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<line x1="39" y1="168" x2="351" y2="168" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="192" y1="46" x2="192" y2="290" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="192" y1="168" x2="128.4" y2="83.2" stroke="#08614e" stroke-width="3"/>
+<line x1="137.58" y1="87.16" x2="128.4" y2="83.2" stroke="#08614e" stroke-width="3"/>
+<line x1="129.63" y1="93.12" x2="128.4" y2="83.2" stroke="#08614e" stroke-width="3"/>
+<text x="88" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">−3+4i</text>
+<line x1="192" y1="168" x2="298" y2="168" stroke="#08614e" stroke-width="3"/>
+<line x1="289.32" y1="172.97" x2="298" y2="168" stroke="#08614e" stroke-width="3"/>
+<line x1="289.32" y1="163.03" x2="298" y2="168" stroke="#08614e" stroke-width="3"/>
+<text x="320" y="157" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="192" y1="168" x2="128.4" y2="252.8" stroke="#08614e" stroke-width="3"/>
+<line x1="129.63" y1="242.88" x2="128.4" y2="252.8" stroke="#08614e" stroke-width="3"/>
+<line x1="137.58" y1="248.84" x2="128.4" y2="252.8" stroke="#08614e" stroke-width="3"/>
+<text x="88" y="277" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">−3−4i</text>
+<line x1="192" y1="168" x2="171" y2="168" stroke="#a44320" stroke-width="4"/>
+<line x1="179.68" y1="163.03" x2="171" y2="168" stroke="#a44320" stroke-width="4"/>
+<line x1="179.68" y1="172.97" x2="171" y2="168" stroke="#a44320" stroke-width="4"/>
+<text x="135" y="185" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>Each long arrow ends on the circle of radius five. The two imaginary parts cancel and the short horizontal arrow shows the sum −1.</figcaption>
+</figure>
+<h2>How many monomials are there?</h2>
+<p class="math" data-tex-display="|h_r(p)|\le(r+1)p^{r/2},\qquad |c_n|\le\tau(n)\sqrt n" style="--fit:5.39cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>h</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mo stretchy="false">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>p</mi><mrow><mi>r</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>n</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>τ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">|h_r(p)|\le(r+1)p^{r/2},\qquad |c_n|\le\tau(n)\sqrt n</annotation></semantics></math></span></p>
+<p>Use the two geometric series to count local summands. Multiply using <a href="concepts/book-every-prime.html#formal-local-assembly">the exact prime powers</a> of n. Why is the product of the local counts a familiar arithmetic function?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each monomial αʲβʳ⁻ʲ has magnitude p to the power r/2, and there are r+1 choices for j. The triangle inequality gives the first bound. For a bad prime every positive coefficient is zero and the same inequality holds. Multiplying gives √n times the product of the numbers r+1.</p>
+<p>A divisor of n chooses an exponent between 0 and r independently for every exact power pʳ. Thus the product counts its positive divisors, including one and n itself. At 325 these are 1,5,25,13,65,325. The estimate 6√325 is deliberately generous and needs no assumptions on cancellation.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Reading the rectangular array counts all six choices. Its shape is determined by the exponents, while the entries use the primes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Divisors of 325</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">factor</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5⁰</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5¹</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5²</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13⁰</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13¹</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">65</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">325</text>
+</svg>
+<figcaption>Reading the rectangular array counts all six choices. Its shape is determined by the exponents, while the entries use the primes.</figcaption>
+</figure>
+</details>
+<p class="reason">Divisors pair with their complementary factors n/d. At most √n lie at or below √n, so τ(n)≤2√n and |cₙ|≤2n. The stronger divisor form will give a larger half-plane of convergence. The simpler bound will suffice once exponential decay enters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For n=7²·13² and m=5 compute the exact coefficient, both bounds and the source of the gap. Explain how pairing improves the simpler bound by one divisor for a square.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The square root of n is 91. The central divisor is its own partner.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The exact value is −161. There are 3·3=9 divisors so the first bound is 819. The simpler bound is 2·8281=16562. Only 90 integers lie below 91, so pairing actually allows at most 2·90+1=181 divisors. The first gap comes from ignoring phase cancellation and the second from ignoring most of the factorization.</p>
+<p class="answer-note">The number of divisors counts multiplicative choices. Replacing it by the number of distinct primes would miss the growth along powers of one prime.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a></p>
+<div class="book-links">
+<a href="two-sequences-one-quadratic.html">Review · 542 · Which square coefficient belongs to the series?</a>
+<a href="a-coefficient-at-a-time.html">Previous · 544 · How much of an infinite product fixes one coefficient?</a>
+<a href="a-sum-over-factor-pairs.html">Next · 546 · Where can the whole Dirichlet series be trusted?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

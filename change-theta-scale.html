@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>567 · How can one term approximate a long sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-57">Volume VI</a>
+<a href="curriculum.html#unit-57">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 567 · Let a Fourier transform exchange scales</p>
+<h1>How can one term approximate a long sum?</h1>
+<p>At t=1/9 the Gaussian is broad enough that its first several sampled values matter. Yet one term on the other side of the transform estimates the entire sum to eleven decimal places. Can we prove the error bound?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tate-integral.html#theta-inversion">Theta inversion for the real Gaussian</a></p>
+<p>Define Θ(t) as the sum of gₜ(n)=exp(−πtn²) over every integer n. At t=1 the first contributions are 1, 2 exp(−π), 2 exp(−4π). At t=1/9 the first positive and negative pair alone adds about 1.41.</p>
+<p>Use <a href="concepts/book-tate-integral.html#gaussian-poisson">Poisson summation</a> at shift zero and step one. Each frequency j has weight t to the power −1/2 times exp(−πj²/t). Factor out the common height.</p>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="At integer inputs away from zero the narrow curve is tiny. The wide curve needs many samples. These profiles show only the exponential parts before multiplying by the transformed height." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Sampled profiles</text>
+<line x1="47" y1="80" x2="47" y2="235" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="47" y="257" font-size="16" fill="#133830" text-anchor="middle">−2</text>
+<line x1="127" y1="80" x2="127" y2="235" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="127" y="257" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<line x1="207" y1="80" x2="207" y2="235" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="207" y="257" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="287" y1="80" x2="287" y2="235" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="287" y="257" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="367" y1="80" x2="367" y2="235" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="367" y="257" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="47" y1="235" x2="367" y2="235" stroke="#48695d" stroke-width="1.4"/>
+<text x="36" y="241" font-size="16" fill="#133830" text-anchor="end">0</text>
+<line x1="47" y1="162" x2="367" y2="162" stroke="#bdcfc0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="36" y="167" font-size="15" fill="#133830" text-anchor="end">0.5</text>
+<line x1="47" y1="89" x2="367" y2="89" stroke="#bdcfc0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="36" y="94" font-size="15" fill="#133830" text-anchor="end">1</text>
+<polyline points="47,198.86 48.54,197.88 50.08,196.89 51.62,195.88 53.15,194.85 54.69,193.8 56.23,192.74 57.77,191.66 59.31,190.57 60.85,189.46 62.38,188.34 63.92,187.2 65.46,186.04 67,184.87 68.54,183.69 70.08,182.49 71.62,181.27 73.15,180.05 74.69,178.8 76.23,177.55 77.77,176.28 79.31,175 80.85,173.71 82.38,172.41 83.92,171.09 85.46,169.77 87,168.43 88.54,167.09 90.08,165.73 91.62,164.37 93.15,163 94.69,161.62 96.23,160.23 97.77,158.84 99.31,157.44 100.85,156.04 102.38,154.63 103.92,153.21 105.46,151.8 107,150.38 108.54,148.96 110.08,147.53 111.62,146.11 113.15,144.69 114.69,143.27 116.23,141.85 117.77,140.43 119.31,139.02 120.85,137.61 122.38,136.2 123.92,134.8 125.46,133.41 127,132.02 128.54,130.64 130.08,129.27 131.62,127.91 133.15,126.56 134.69,125.22 136.23,123.9 137.77,122.59 139.31,121.29 140.85,120 142.38,118.73 143.92,117.48 145.46,116.25 147,115.03 148.54,113.83 150.08,112.65 151.62,111.49 153.15,110.36 154.69,109.24 156.23,108.15 157.77,107.08 159.31,106.03 160.85,105.01 162.38,104.02 163.92,103.05 165.46,102.11 167,101.2 168.54,100.32 170.08,99.46 171.62,98.64 173.15,97.84 174.69,97.08 176.23,96.35 177.77,95.65 179.31,94.98 180.85,94.35 182.38,93.75 183.92,93.18 185.46,92.65 187,92.15 188.54,91.69 190.08,91.26 191.62,90.87 193.15,90.52 194.69,90.2 196.23,89.92 197.77,89.68 199.31,89.47 200.85,89.3 202.38,89.17 203.92,89.08 205.46,89.02 207,89 208.54,89.02 210.08,89.08 211.62,89.17 213.15,89.3 214.69,89.47 216.23,89.68 217.77,89.92 219.31,90.2 220.85,90.52 222.38,90.87 223.92,91.26 225.46,91.69 227,92.15 228.54,92.65 230.08,93.18 231.62,93.75 233.15,94.35 234.69,94.98 236.23,95.65 237.77,96.35 239.31,97.08 240.85,97.84 242.38,98.64 243.92,99.46 245.46,100.32 247,101.2 248.54,102.11 250.08,103.05 251.62,104.02 253.15,105.01 254.69,106.03 256.23,107.08 257.77,108.15 259.31,109.24 260.85,110.36 262.38,111.49 263.92,112.65 265.46,113.83 267,115.03 268.54,116.25 270.08,117.48 271.62,118.73 273.15,120 274.69,121.29 276.23,122.59 277.77,123.9 279.31,125.22 280.85,126.56 282.38,127.91 283.92,129.27 285.46,130.64 287,132.02 288.54,133.41 290.08,134.8 291.62,136.2 293.15,137.61 294.69,139.02 296.23,140.43 297.77,141.85 299.31,143.27 300.85,144.69 302.38,146.11 303.92,147.53 305.46,148.96 307,150.38 308.54,151.8 310.08,153.21 311.62,154.63 313.15,156.04 314.69,157.44 316.23,158.84 317.77,160.23 319.31,161.62 320.85,163 322.38,164.37 323.92,165.73 325.46,167.09 327,168.43 328.54,169.77 330.08,171.09 331.62,172.41 333.15,173.71 334.69,175 336.23,176.28 337.77,177.55 339.31,178.8 340.85,180.05 342.38,181.27 343.92,182.49 345.46,183.69 347,184.87 348.54,186.04 350.08,187.2 351.62,188.34 353.15,189.46 354.69,190.57 356.23,191.66 357.77,192.74 359.31,193.8 360.85,194.85 362.38,195.88 363.92,196.89 365.46,197.88 367,198.86" fill="none" stroke="#08614e" stroke-width="3.2"/>
+<text x="100" y="57" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">scale 1/9</text>
+<polyline points="47,235 48.54,235 50.08,235 51.62,235 53.15,235 54.69,235 56.23,235 57.77,235 59.31,235 60.85,235 62.38,235 63.92,235 65.46,235 67,235 68.54,235 70.08,235 71.62,235 73.15,235 74.69,235 76.23,235 77.77,235 79.31,235 80.85,235 82.38,235 83.92,235 85.46,235 87,235 88.54,235 90.08,235 91.62,235 93.15,235 94.69,235 96.23,235 97.77,235 99.31,235 100.85,235 102.38,235 103.92,235 105.46,235 107,235 108.54,235 110.08,235 111.62,235 113.15,235 114.69,235 116.23,235 117.77,235 119.31,235 120.85,235 122.38,235 123.92,235 125.46,235 127,235 128.54,235 130.08,235 131.62,235 133.15,235 134.69,235 136.23,235 137.77,235 139.31,235 140.85,235 142.38,235 143.92,235 145.46,235 147,235 148.54,235 150.08,235 151.62,235 153.15,235 154.69,235 156.23,235 157.77,235 159.31,234.99 160.85,234.99 162.38,234.98 163.92,234.96 165.46,234.93 167,234.88 168.54,234.79 170.08,234.65 171.62,234.42 173.15,234.07 174.69,233.55 176.23,232.77 177.77,231.65 179.31,230.07 180.85,227.89 182.38,224.96 183.92,221.11 185.46,216.19 187,210.06 188.54,202.61 190.08,193.8 191.62,183.69 193.15,172.41 194.69,160.23 196.23,147.53 197.77,134.8 199.31,122.59 200.85,111.49 202.38,102.11 203.92,94.98 205.46,90.52 207,89 208.54,90.52 210.08,94.98 211.62,102.11 213.15,111.49 214.69,122.59 216.23,134.8 217.77,147.53 219.31,160.23 220.85,172.41 222.38,183.69 223.92,193.8 225.46,202.61 227,210.06 228.54,216.19 230.08,221.11 231.62,224.96 233.15,227.89 234.69,230.07 236.23,231.65 237.77,232.77 239.31,233.55 240.85,234.07 242.38,234.42 243.92,234.65 245.46,234.79 247,234.88 248.54,234.93 250.08,234.96 251.62,234.98 253.15,234.99 254.69,234.99 256.23,235 257.77,235 259.31,235 260.85,235 262.38,235 263.92,235 265.46,235 267,235 268.54,235 270.08,235 271.62,235 273.15,235 274.69,235 276.23,235 277.77,235 279.31,235 280.85,235 282.38,235 283.92,235 285.46,235 287,235 288.54,235 290.08,235 291.62,235 293.15,235 294.69,235 296.23,235 297.77,235 299.31,235 300.85,235 302.38,235 303.92,235 305.46,235 307,235 308.54,235 310.08,235 311.62,235 313.15,235 314.69,235 316.23,235 317.77,235 319.31,235 320.85,235 322.38,235 323.92,235 325.46,235 327,235 328.54,235 330.08,235 331.62,235 333.15,235 334.69,235 336.23,235 337.77,235 339.31,235 340.85,235 342.38,235 343.92,235 345.46,235 347,235 348.54,235 350.08,235 351.62,235 353.15,235 354.69,235 356.23,235 357.77,235 359.31,235 360.85,235 362.38,235 363.92,235 365.46,235 367,235" fill="none" stroke="#a44320" stroke-width="3.2"/>
+<text x="300" y="57" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">scale 9</text>
+</svg>
+<figcaption>At integer inputs away from zero the narrow curve is tiny. The wide curve needs many samples. These profiles show only the exponential parts before multiplying by the transformed height.</figcaption>
+</figure>
+<h2>How much can the omitted pairs weigh?</h2>
+<p class="math" data-tex-display="\Theta(t)=t^{-1/2}\Theta(1/t)" style="--fit:11.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(t)=t^{-1/2}\Theta(1/t)</annotation></semantics></math></span></p>
+<p>For u&gt;0 put r=exp(−πu). Compare the squares of successive positive integers to bound Θ(u)−1 by 2r/(1−r³). Use it at u=9.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Starting with n=1 each next square is larger by 2n+1≥3. Thus the successive positive terms have ratios at most r³. The factor two counts the negative inputs. At u=9 one can use π&gt;3.14 and exp(3.14)&gt;23, the latter by summing the exponential series through degree ten. Hence r&lt;23⁻⁹ and the error in replacing Θ(1/9) by three is below 6·23⁻⁹/(1−23⁻²⁷), less than 4·10⁻¹².</p>
+<p>In contrast, omitting all nonzero terms at 1/9 itself would give just one. The zero after transformation measures area as well as the central input.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The leading estimate is 1/√t. Each estimate is too small because all remaining terms on the transformed side are positive." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Short side of the sum</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1/t</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">first estimate</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/4</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/16</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">16</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The leading estimate is 1/√t. Each estimate is too small because all remaining terms on the transformed side are positive.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which sum reaches the answer first?</h3>
+<p>Approximate Θ(1/k²) by summing over indices from −n to n. Compare the same cutoff on the reflected side. First try n=0. How many pairs does the broad sum need to agree to six decimal places?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>k<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option>
+</select></label>
+<label>Pairs n<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Direct 2.410693. Reflected 3.000000.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Direct 2.410693. Reflected 3.000000." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">t = 1/9     n = 1</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Direct</text>
+<line x1="165" y1="78.66666666666667" x2="291.17566666666664" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="298.17566666666664" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2.411</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Reflected</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Gap</text>
+<line x1="165" y1="205.33333333333334" x2="195.82433333333333" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="202.82433333333333" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0.589</text>
+</svg>
+<figcaption>The upper bar uses the broad input and the lower the short reflected sum. The third bar measures the absolute gap. A displayed zero can be the result of rounding.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For a Mellin integral the term one at large t is a potential divergence. Inversion also turns that constant into a singular term at small t. Keeping track of both effects will explain two poles.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Bound the error made by using 2 for Θ(1/4). Then improve the approximation by adding the first transformed pair and bound the new remainder. Use r=exp(−4π)&lt;1/250000.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The improved tail begins with the square four and the next square gap is five. The outside factor is two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first error is at most 4r/(1−r³), less than 0.000017. The improved estimate is 2+4r. Its error is at most 4r⁴/(1−r⁵), below 1.1·10⁻²¹ using the supplied bound. The change is large because a square exponent jumped from one to four.</p>
+<p class="answer-note">The reciprocal argument changes the height as well as the exponent. Omitting 1/√t would incorrectly make the two theta sums equal.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=4">Andrew Sutherland · Mellin transform, Gamma and the zeta functional equation</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=19">Bjorn Poonen · Tate’s thesis, local L-factors and zeta integrals</a></p>
+<div class="book-links">
+<a href="gaussian-trades-width.html">Review · 565 · Which real function trades width for height?</a>
+<a href="periodize-a-gaussian.html">Previous · 566 · Why is the phase of a progression positive?</a>
+<a href="integrate-the-real-place.html">Next · 568 · Why does the real place contribute half an argument?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (k, n) {
+  let a=1,b=k;
+  for(let i=1;i<=n;i++){
+    a+=2*Math.exp(-Math.PI*(i/k)**2);
+    b+=2*k*Math.exp(-Math.PI*(i*k)**2);
+  }
+  return {message:"Direct "+a.toFixed(6)+". Reflected "+b.toFixed(6)+".",
+   svg:experiment.bars("t = 1/"+k*k+"     n = "+n,[["Direct",+a.toFixed(3)],["Reflected",+b.toFixed(3)],["Gap",+Math.abs(a-b).toFixed(3)]])};
+});
+</script>
+</body>
+</html>

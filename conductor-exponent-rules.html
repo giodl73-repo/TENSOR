@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>512 · Can the local polynomial determine the conductor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-52">Volume VI</a>
+<a href="curriculum.html#unit-52">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 512 · Measure what the discriminant misses</p>
+<h1>Can the local polynomial determine the conductor?</h1>
+<p>A student guesses that the conductor exponent is always two minus the degree of the local denominator. The guess works at every prime above three for elliptic curves over the rationals. Find the missing term.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-conductor.html#conductor-exponent">Conductor exponent of an elliptic curve</a></p>
+<p>Use a minimal Weierstrass equation. Here is the supplied conductor rule in terms of <a href="concepts/book-exceptional-primes.html#degree-drop">reduction type</a>. At a prime of good reduction the full polynomial has degree two. A node has degree one and a cusp degree zero. Let dₚ denote this degree.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="Each output is 2−dₚ. At a cusp over a small residue field leave room for an extra nonnegative integer before reporting the conductor." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First contribution from degree</text>
+<rect x="19" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="77.33" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">good</text>
+<line x1="77.33" y1="92" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="72.36" y1="152.32" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="82.3" y1="152.32" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="141.67" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="200" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">node</text>
+<line x1="200" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="195.03" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="204.97" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="264.33" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="322.67" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">cusp</text>
+<line x1="322.67" y1="92" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="317.7" y1="152.32" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="327.64" y1="152.32" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="19" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="77.33" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="141.67" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="200" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="264.33" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="322.67" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Each output is 2−dₚ. At a cusp over a small residue field leave room for an extra nonnegative integer before reporting the conductor.</figcaption>
+</figure>
+<h2>Where must we leave an unknown?</h2>
+<p class="math" data-tex-display="f_p=2-d_p+\delta_p" style="--fit:12.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>p</mi></msub><mo>=</mo><mn>2</mn><mo>−</mo><msub><mi>d</mi><mi>p</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">f_p=2-d_p+\delta_p</annotation></semantics></math></span></p>
+<p>The nonnegative integer δₚ measures the extra ramification, called wild ramification. For this classification it can be positive only at an additive prime two or three. Use the conductor of E₅ from the previous problem to compute δ at both bad primes.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The denominator at two is the constant 1. Its degree is zero, so 2−d₂=2. The exponent of two in 800 is 5, giving δ₂=3. At five the exponent is 2 and the degree again zero, giving δ₅=0. A degree records the number of surviving directions but misses this extra cost.</p>
+<p>At three the elementary classification leaves a choice. For E₃ the family table gives N=288=2⁵·3². This particular curve has δ₃=0. The residue characteristic alone supplies no proof that the extra term vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Read across each row and add the two middle entries. The equality of the first contributions does not force equality of the totals." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two cusps on E₅</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2−d</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">extra</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Read across each row and add the two middle entries. The equality of the first contributions does not force equality of the totals.</figcaption>
+</figure>
+</details>
+<p class="reason">To understand what an exponent counts we need examples in which the discriminant changes while the conductor stays put. A node lets us do this without any wild term.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A minimal elliptic model has a split node at two, an additive fiber at three, a nonsplit node at eleven and good reduction elsewhere. List the known factors of the conductor and state exactly what would follow from the additional datum N=594.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both kinds of node count once. Divide the proposed N by 2·11.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Before the datum the conductor must have the form 2·3ᵇ·11 with b at least 2. The quotient 594/22=27 gives b=3 and δ₃=1. This decodes the proposed local data without proving that a curve with those data exists.</p>
+<p class="answer-note">The sign distinguishing the two nodes affects the Euler factors. It does not increase either conductor exponent.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=13">Andrew Sutherland · Conductors and modularity, §24</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/32/a/3">LMFDB · The curve 32.a3 and its local data</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/CongruentNumbers">LMFDB · Congruent number curves and their conductors</a></p>
+<div class="book-links">
+<a href="the-degree-of-a-missing-factor.html">Review · 505 · Where did the quadratic term go?</a>
+<a href="three-integers-one-curve.html">Previous · 511 · Which number remembers the bad primes?</a>
+<a href="a-deeper-node.html">Next · 513 · Can a node get thicker without changing its factor?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

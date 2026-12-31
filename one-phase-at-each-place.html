@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>556 · Why do the local phases cancel? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-56">Volume VI</a>
+<a href="curriculum.html#unit-56">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 556 · Coordinate all the places</p>
+<h1>Why do the local phases cancel?</h1>
+<p>A Fourier transform needs a way to turn addition into multiplication of phases. With infinitely many places to coordinate, we want a phase that forgets any common rational translation. One reversed sign makes that possible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adeles.html#global-additive-character">Standard character of the rational adeles</a></p>
+<p>Write e(t)=exp(2πit), with t in turns. At a finite place define ψₚ(x)=e(frₚ(x)). The <a href="concepts/book-adeles.html#local-fraction">carry computation</a> shows that adding arguments changes the sum of their fractions only by an integer, so ψₚ(x+y)=ψₚ(x)ψₚ(y). Its kernel is Zₚ because frₚ lies in [0,1).</p>
+<p>At the real place take ψ∞(x)=e(−x). For the diagonal q=−5/18 the real turn is 5/18, while two and three supply turns 1/2 and 2/9.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Adding the last column gives eighteen. The product of the phases is a single whole turn." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Add the turns</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">turn</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in 18ths</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">real</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5/18</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2/9</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">other</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Adding the last column gives eighteen. The product of the phases is a single whole turn.</figcaption>
+</figure>
+<h2>What keeps the product finite?</h2>
+<p class="math" data-tex-display="\psi(x)=e(-x_\infty)\prod_p e(\operatorname{fr}_p(x_p))" style="--fit:7.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>e</mi><mo stretchy="false">(</mo><mo>−</mo><msub><mi>x</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">)</mo><munder><mo>∏</mo><mi>p</mi></munder><mi>e</mi><mo stretchy="false">(</mo><msub><mrow><mi mathvariant="normal">fr</mi><mo>⁡</mo></mrow><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\psi(x)=e(-x_\infty)\prod_p e(\operatorname{fr}_p(x_p))</annotation></semantics></math></span></p>
+<p>Check that this gives a continuous character on A. Prove it takes value one at every diagonal rational. Then reverse only the real sign and test q=1/3.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>All but finitely many xₚ are integral, giving phase one. On a basic box only finitely many factors can vary. The local fractions are constant on cosets of the open subgroup Zₚ, and the real exponential is continuous. The product is therefore continuous.</p>
+<p>For diagonal q the number q minus the sum of its finite fractions is rational and integral everywhere finite by the <a href="concepts/book-adeles.html#adelic-domain">simultaneous repair</a>. It is an integer. Thus the combined turn is an integer and the product is one. Keeping both signs positive at q=1/3 would produce turn 2/3, which fails the test.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Reversing every sign at once gives the complex conjugate character and preserves diagonal cancellation. Changing just one side generally fails." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare conventions</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−1/3 + 1/3</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">turns</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/3 + 1/3</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2/3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">turns</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/3 − 1/3</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">turns</text>
+</svg>
+<figcaption>Reversing every sign at once gives the complex conjugate character and preserves diagonal cancellation. Changing just one side generally fails.</figcaption>
+</figure>
+</details>
+<p class="reason">For fixed y in A the function of x given by ψ(xy) is also an additive character. Which choices of y make it a function on the quotient by Q? That question identifies the frequencies in the global Fourier expansion.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For q=11/20 find the finite fractions, verify cancellation and then change only the entry at five to zero. Give the new product as e of a fraction in [0,1).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At two reduce 11/5 modulo four. At five reduce 11/4 modulo five. Removing a factor divides the original product by that phase.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fractions are 3/4 and 4/5. Their sum is 31/20 and subtracting 11/20 gives one. Removing the five-component leaves turn 3/4−11/20=1/5, so the product becomes e(1/5).</p>
+<p class="answer-note">The kernel of the global character is much larger than Q. Checking ψ(y)=1 is only the test at the single multiplier one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/676Page/handouts/character.pdf#page=3">Keith Conrad · The character group of Q, local fractions and adeles</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=27">Bjorn Poonen · Tate’s thesis, the global pairing and Poisson summation</a></p>
+<div class="book-links">
+<a href="the-negative-digits.html">Review · 554 · How much of a local number fits in a rational fraction?</a>
+<a href="one-representative-per-coset.html">Previous · 555 · Can a single rational repair every coordinate?</a>
+<a href="test-every-rational-frequency.html">Next · 557 · Which multipliers survive every rational test?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

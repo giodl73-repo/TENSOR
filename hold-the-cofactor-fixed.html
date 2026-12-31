@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>543 · Can a prime-power rule control a mixed index? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-55">Volume VI</a>
+<a href="curriculum.html#unit-55">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 543 · Match the coefficients at every index</p>
+<h1>Can a prime-power rule control a mixed index?</h1>
+<p>The prime powers tell us c₂₅=−1 and c₁₃=6 for the twist by three. Is multiplying these values legitimate for 325? Knowing the two lists separately imposes no condition on their product index.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-every-prime.html#cofactor-recurrence">Recurrence with a fixed cofactor</a></p>
+<p>Fix a good prime p away from 2m and write a=cₚ. Let u be a positive integer prime to p, possibly divisible by some other bad prime. The <a href="concepts/book-twisted-family.html#hecke-twist-rule">Hecke relation</a> cₚₙ=a cₙ−p cₙ/ₚ holds for every n with a zero convention for a noninteger subscript. Freeze u and set dᵣ=c at pʳu.</p>
+<p>Start at p=5, u=13, m=3. Then d₀=6. Since 13/5 is nonintegral the equation gives d₁=2·6=12.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Move one column right to multiply the index by five. The highlighted column is the first one needing a correction from two columns back." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two rows of coefficients</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">u = 1</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="189.67" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="275.33" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">−12</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">u = 13</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="189.67" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#133830" text-anchor="middle">12</text>
+<circle cx="275.33" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">−72</text>
+</svg>
+<figcaption>Move one column right to multiply the index by five. The highlighted column is the first one needing a correction from two columns back.</figcaption>
+</figure>
+<h2>Why does the ratio persist even through zeros?</h2>
+<p class="math" data-tex-display="c_{p^r u}=h_r(p)c_u\qquad(p\nmid u)" style="--fit:8.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mrow><msup><mi>p</mi><mi>r</mi></msup><mi>u</mi></mrow></msub><mo>=</mo><msub><mi>h</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>c</mi><mi>u</mi></msub><mspace width="2em"/><mo stretchy="false">(</mo><mi>p</mi><mo>∤</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_{p^r u}=h_r(p)c_u\qquad(p\nmid u)</annotation></semantics></math></span></p>
+<p>Prove this by recurrence without dividing by any coefficient. Use the <a href="concepts/book-every-prime.html#local-series-coefficient">local sequence</a> hᵣ(p) with initial values 1,a. Then check it for an initial zero and for a later zero.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At r=0 this is the definition and at r=1 it is the no-correction case. At every subsequent step both sequences dᵣ and cᵤhᵣ(p) satisfy the same second-order equation. Subtraction gives two initial zeros and therefore zero at every step. For the example d₂=2·12−5·6=−6 and d₃=−12−60=−72.</p>
+<p>With u=3 the filter kills the whole sequence. With u=13 and p=7 at m=3 the first value 6 is followed by 0 and then −42. Dividing successive terms would fail exactly where the second-order formula still works.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The zero in the lower middle cell carries a nonzero predecessor. That predecessor supplies the value two steps from the start." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A zero in two positions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">u</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">cᵤ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c₇ᵤ</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c₄₉ᵤ</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−42</text>
+</svg>
+<figcaption>The zero in the lower middle cell carries a nonzero predecessor. That predecessor supplies the value two steps from the start.</figcaption>
+</figure>
+</details>
+<p class="reason">At p dividing 2m all positive steps vanish by <a href="concepts/book-every-prime.html#bad-up-operator">subsequence extraction</a>. Using h₀=1 and hᵣ=0 there for r≥1 makes the same factorization valid for every prime.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use m=7 at p=13 with u=5. The traces at thirteen and five are −6 and 2. Find the coefficients at 65,845 and 10985. Why would starting with u=65 invalidate the first step of the proof?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep the initial factor two through the whole calculation. Compute the omitted correction explicitly when u=65.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The terms are −12, 72−26=46 and −276+156=−120. With u=65 the quotient 65/13 equals five, so the step from −12 to 46 must subtract 13·2. Ignoring the correction would give 72.</p>
+<p class="answer-note">Multiplicativity applies to coprime indices. Within a single prime the recurrence replaces ordinary multiplication.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="the-first-twisted-match.html">Review · 495 · Does the shifted series still pass the Hecke test?</a>
+<a href="two-sequences-one-quadratic.html">Previous · 542 · Which square coefficient belongs to the series?</a>
+<a href="a-coefficient-at-a-time.html">Next · 544 · How much of an infinite product fixes one coefficient?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

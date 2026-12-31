@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>513 · Can a node get thicker without changing its factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-52">Volume VI</a>
+<a href="curriculum.html#unit-52">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 513 · Measure what the discriminant misses</p>
+<h1>Can a node get thicker without changing its factor?</h1>
+<p>Put a small integer in the last slot of a singular equation and then multiply that integer by five again and again. Does each extra factor of five reach the Euler polynomial?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-conductor.html#node-depth">Nodal reduction and discriminant depth</a></p>
+<p>Work at five with y²=x³+x²+c and c=5ᵏ for k from 1 to 11. The reduction is y²=x²(x+1). In the usual discriminant formula for a monic cubic, the polynomial discriminant of x³+ax²+c is −4a³c−27c². The elliptic discriminant is sixteen times that number. We will check the polynomial formula by a shift.</p>
+<figure>
+<svg viewBox="0 0 400 314" role="img" aria-label="The special fiber is independent of k. Both slopes 1 and −1 occur over the ground field. The thickening is arithmetic information outside this plot." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">y² = x²(x + 1)   mod 5</text>
+<line x1="91" y1="55" x2="91" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="91" y1="275" x2="311" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="91" y="300" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<text x="73" y="280" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<line x1="146" y1="55" x2="146" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="91" y1="220" x2="311" y2="220" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="146" y="300" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<text x="73" y="225" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<line x1="201" y1="55" x2="201" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="91" y1="165" x2="311" y2="165" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="201" y="300" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<text x="73" y="170" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<line x1="256" y1="55" x2="256" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="91" y1="110" x2="311" y2="110" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="256" y="300" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<text x="73" y="115" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<line x1="311" y1="55" x2="311" y2="275" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="91" y1="55" x2="311" y2="55" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="311" y="300" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="73" y="60" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="341" y="280" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="47" y="62" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="91" cy="275" r="8" fill="#a44320"/>
+<circle cx="256" cy="220" r="8" fill="#08614e"/>
+<circle cx="256" cy="55" r="8" fill="#08614e"/>
+<circle cx="311" cy="275" r="8" fill="#08614e"/>
+</svg>
+<figcaption>The special fiber is independent of k. Both slopes 1 and −1 occur over the ground field. The thickening is arithmetic information outside this plot.</figcaption>
+</figure>
+<h2>Which part changes as k rises?</h2>
+<p class="math" data-tex-display="\Delta=-16c(4+27c)" style="--fit:10.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mo>−</mo><mn>16</mn><mi>c</mi><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mn>27</mn><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta=-16c(4+27c)</annotation></semantics></math></span></p>
+<p>Replace x by u−1/3 to remove the quadratic term. Use the short discriminant formula and then <a href="concepts/book-exceptional-primes.html#minimal-discriminant-test">test minimality</a>. Compare the local data at k=1 and k=4.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The shifted cubic is u³−u/3+c+2/27. In 4A³+27B² the constants −4/27 and 4/27 cancel, leaving 4c+27c². The factor 4+27c is always 4 modulo five. Thus v₅(Δ)=k. In the stated range the exponent is below twelve, proving minimality.</p>
+<p>Both k=1 and k=4 have a <a href="concepts/book-exceptional-primes.html#tangent-splitting">split node</a>, hence denominator 1−T and conductor exponent one. At the first value the discriminant contributes a single five. At the second it contributes 625. The point count five cannot distinguish them.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each row uses a different rational curve with the same visible singularity at five. The exponent bound is doing real work in this proof." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Change only c</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">v₅(Δ)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f₅</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">P₅</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1−T</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1−T</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1−T</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">11</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">1−T</text>
+</svg>
+<figcaption>Each row uses a different rational curve with the same visible singularity at five. The exponent bound is doing real work in this proof.</figcaption>
+</figure>
+<div class="lab">
+<h3>Change the depth of a split node</h3>
+<p>Hold the prime fixed and increase the exponent k in the constant term pᵏ. Which bars follow that change? Move to a new prime and predict the count before reading the result.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Depth k<select>
+<option value="4">4</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="6">6</option><option value="9">9</option><option value="11">11</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Discriminant exponent 4. Conductor exponent 1. Count 5.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Discriminant exponent 4. Conductor exponent 1. Count 5." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">At 5, depth 4</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Discriminant</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">4</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Conductor</text>
+<line x1="165" y1="142" x2="204.25" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="211.25" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Degree</text>
+<line x1="165" y1="205.33333333333334" x2="204.25" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="211.25" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The long bar measures the discriminant valuation. The other two record the conductor exponent and the degree of the local polynomial. Compare the units before interpreting the bars.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This example holds the tangent behavior fixed. We can try the opposite experiment by changing the two slopes while preserving the valuations.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seven repeat the proof for y²=x³+x²+7⁹. Predict the projective count and give the local denominator and both exponents. What step would be missing in the same proof for 7¹²?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce the second factor of Δ before expanding the large integer. Count the roots of t²=1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At seven the second factor is a unit and the discriminant exponent is 9. The minimal fiber has a split node, count 7, denominator 1−T and conductor exponent 1. At exponent 12 the below-twelve argument is inconclusive. Further evidence of minimality would be needed for that proof.</p>
+<p class="answer-note">No claim of nonminimality follows from reaching twelve. The certificate can fail even while the desired conclusion remains true.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=64">J. S. Milne · Elliptic Curves, minimal equations and reduction</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=13">Andrew Sutherland · Conductors and modularity, §24</a></p>
+<div class="book-links">
+<a href="twelve-at-a-time.html">Review · 507 · Why can the discriminant drop only by twelves?</a>
+<a href="conductor-exponent-rules.html">Previous · 512 · Can the local polynomial determine the conductor?</a>
+<a href="the-sign-the-conductor-forgets.html">Next · 514 · What did the conductor forget about a node?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, k) {
+  const points=Array.from({length:p},(_,x)=>Array.from({length:p},(_,y)=>
+    Number((y*y-x*x*(x+1))%p===0)).reduce((a,b)=>a+b,0)).reduce((a,b)=>a+b,1);
+  return {message:"Discriminant exponent "+k+". Conductor exponent 1. Count "+points+".",
+   svg:experiment.bars("At "+p+", depth "+k,[["Discriminant",k],["Conductor",1],["Degree",1]])};
+});
+</script>
+</body>
+</html>

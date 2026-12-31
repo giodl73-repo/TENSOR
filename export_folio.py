@@ -15,6 +15,8 @@ from bs4 import BeautifulSoup
 from markdownify import markdownify
 from PIL import Image, ImageDraw, ImageFont
 
+from check_lessons import UNITS
+
 
 ROOT = Path(__file__).resolve().parent
 PAGES = "https://github.com/giodl73-repo/RADIX/tree/main/projects/tensor"
@@ -325,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -338,8 +340,8 @@ def teaching_routes(curriculum, numbers):
         "precision": PRECISION_GUIDE, **ADVANCED_GUIDES,
     }
     units = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8"))
-    if [entry["unit"] for entry in units["units"]] != list(range(11, 51)):
-        raise ValueError("Expected a route for each unit from 11 through 50")
+    if [entry["unit"] for entry in units["units"]] != list(range(11, UNITS + 1)):
+        raise ValueError(f"Expected a route for each unit from 11 through {UNITS}")
     unit_ids = {entry["unit"]: entry["id"] for entry in units["units"]}
     art = {}
     route_examples = {}
@@ -362,8 +364,10 @@ def teaching_routes(curriculum, numbers):
             related.append("tensor-path")
         if unit in (31, 37, 40):
             related.append("proof-path")
-        if unit >= 41:
+        if 41 <= unit <= 50:
             related.append("langlands-path")
+        if 50 <= unit <= 60:
+            related.append("local-global-path")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -398,7 +402,10 @@ def teaching_routes(curriculum, numbers):
          ("proof-tools", "square-characters", "prime-proof", "determinant-proofs", "tensor-path", "langlands-path")),
         ("langlands_path", "curve", 401,
          ("proof-path", "jacobi-sums", "theta-products", "hecke-geometry", "adelic-loss",
-          "reciprocity-source", "twisted-family")),
+          "reciprocity-source", "twisted-family", "local-global-path")),
+        ("local_global_path", "curve", 501,
+         ("langlands-path", "exceptional-primes", "conductor", "local-fields",
+          "inertia-action", "tate-integral", "mellin", "reflection", "central-value")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = units[key]
@@ -532,11 +539,28 @@ def cover(root, name, title, fonts, *, route=False, number=None, example=None, a
     return rows
 
 
+def list_readings(soup, main):
+    """Keep adjacent source titles distinct when the reader removes external links."""
+    if "correspondence" not in main.get("class", []):
+        return
+    heading = main.select_one("footer > p")
+    sources = heading.find_all("a", href=True)
+    if not sources:
+        raise ValueError("Expected further reading in the lesson footer")
+    items = soup.new_tag("ul", attrs={"class": "lesson-sources"})
+    heading.insert_after(items)
+    for link in sources:
+        item = soup.new_tag("li")
+        item.append(link.extract())
+        items.append(item)
+
+
 def lesson_text(path, registered, figures, drive_folder, concepts):
     soup = BeautifulSoup(path.read_text(encoding="utf-8-sig"), "html.parser")
     title = soup.h1.get_text(" ", strip=True)
     lead = soup.h1.find_next_sibling("p").get_text(" ", strip=True)
     main = soup.main
+    list_readings(soup, main)
     inline_images = {}
     pictures = main.select("svg")
     if figures and pictures:
@@ -628,6 +652,7 @@ def portable_lesson(source, snapshot_directory, revision, registered, concepts):
         lesson.head.append(style.extract())
 
     def prepare(section, interactive=False):
+        list_readings(lesson, section)
         for link in section.select("a[href]:not([href^='#'])"):
             identity = lesson_reference(link["href"], registered, concepts)
             if interactive and identity:

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>522 · Can a wandering sequence be made to converge? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 522 · Build a number one digit at a time</p>
+<h1>Can a wandering sequence be made to converge?</h1>
+<p>Read all positive integers in order. The last digit never settles, yet you can select entries approaching a single local integer. Can you do this for every infinite list of local integers?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#compact-integers">Compactness of the local integers</a></p>
+<p>Each <a href="concepts/book-local-fields.html#local-ball">ball</a> Bₖ(c) for k≥0 splits into p disjoint balls at depth k+1, with centers c+jpᵏ for j=0 through p−1. Indeed each local integer has one residue modulo p. Dividing x−c by pᵏ reveals which next digit to use. Follow a particular selection in Z₃.</p>
+<figure>
+<svg viewBox="0 0 400 276" role="img" aria-label="The rows list children of the previously chosen residue. The highlighted digit choice is one at each step. Subtract a child from its parent to see the new power." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow a branch of residues</text>
+<rect x="19" y="52" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="78" y="79" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="141" y="52" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="79" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="263" y="52" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="322" y="79" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<rect x="19" y="107" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="78" y="134" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="141" y="107" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="134" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="263" y="107" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="322" y="134" font-size="17" fill="#133830" text-anchor="middle">7</text>
+<rect x="19" y="162" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="78" y="189" font-size="17" fill="#133830" text-anchor="middle">4</text>
+<rect x="141" y="162" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="189" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<rect x="263" y="162" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="322" y="189" font-size="17" fill="#133830" text-anchor="middle">22</text>
+<rect x="19" y="217" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="78" y="244" font-size="17" fill="#133830" text-anchor="middle">13</text>
+<rect x="141" y="217" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="244" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">40</text>
+<rect x="263" y="217" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="322" y="244" font-size="17" fill="#133830" text-anchor="middle">67</text>
+</svg>
+<figcaption>The rows list children of the previously chosen residue. The highlighted digit choice is one at each step. Subtract a child from its parent to see the new power.</figcaption>
+</figure>
+<h2>How can we choose the indices?</h2>
+<p class="math" data-tex-display="x_{n_j}\equiv x_{n_k}\pmod{p^k}\quad(j\ge k)" style="--fit:7.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><msub><mi>n</mi><mi>j</mi></msub></msub><mo>≡</mo><msub><mi>x</mi><msub><mi>n</mi><mi>k</mi></msub></msub><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">)</mo><mspace width="1em"/><mo stretchy="false">(</mo><mi>j</mi><mo>≥</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_{n_j}\equiv x_{n_k}\pmod{p^k}\quad(j\ge k)</annotation></semantics></math></span></p>
+<p>Retain an infinite set of indices I₁ with the same residue modulo p. Choose nested infinite sets I₂,I₃,… that agree to greater depth. Explain why you can choose nₖ from Iₖ with increasing indices and why the display proves convergence.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>There are only p children, so at least one child contains infinitely many of the retained indices. An infinite subset of the positive integers has entries beyond any previous choice. Take such an nₖ. For j≥k both indices lie in Iₖ. The distance is at most p raised to −k. The selected sequence is Cauchy and converges in Qₚ by completeness. Its limit belongs to Zₚ, a closed ball.</p>
+<p>In the example nₖ=(3ᵏ−1)/2 is increasing and nₖ₊₁−nₖ=3ᵏ. These terms approach −1/2 in Q₃. Their real sizes tend to infinity.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The denominator two is a unit. The last column is exactly the valuation of the displacement. Nothing in the selection requires a real bound on nₖ." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distance from −1/2</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">nₖ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2nₖ+1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">v₃</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">27</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">40</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">81</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The denominator two is a unit. The last column is exactly the valuation of the displacement. Nothing in the selection requires a real bound on nₖ.</figcaption>
+</figure>
+</details>
+<p class="reason">Compactness supplies a finite choice at each depth. To convert an infinite digit string into an actual number, we also need to know when the sum converges.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In Z₅ take the list of all positive integers. Pick the branch with every digit equal to 2. Give the first four indices, its limit and a proof that the whole original list cannot converge.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Double the partial sums of 1+5+25+⋯. What is the distance between two consecutive positive integers?</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The indices are 2,12,62,312. The kth is (5ᵏ−1)/2 and has distance 5 raised to −k from −1/2. Consecutive integers have distance one, so the full list is not Cauchy.</p>
+<p class="answer-note">The nested sets concern indices, not just distinct values. The same proof works if one member of a finite set is repeated infinitely often.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec8.pdf">Andrew Sutherland · Complete fields and valuation rings</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec9.pdf">Andrew Sutherland · Local fields and Hensel’s lemmas</a></p>
+<div class="book-links">
+<a href="integer-jets.html">Review · 53 · Jet filtrations for integers</a>
+<a href="a-fraction-in-a-ball.html">Previous · 521 · Which fractions fit in the same local ball?</a>
+<a href="sum-in-an-ultrametric.html">Next · 523 · When does a small term guarantee a small tail?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

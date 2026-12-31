@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>530 · Workshop · Where does the sign act? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-2">Local to global path · 8 of 32</a>
+<a aria-label="Previous on the Local to global path · 525 · Why look at three bits to recognize a square?" href="odd-squares-at-two.html#local-global-track">Previous · 525</a>
+<a aria-label="Next on the Local to global path · 533 · Why does one square root change two coordinates?" href="transport-the-sign.html#local-global-track">Next · 533</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Workshop 530 · Build a number one digit at a time</p>
+<h1>Workshop · Where does the sign act?</h1>
+<p>Two observers disagree about conjugation. One can detect it by reducing an integer of the field. The other can see it only before reduction. Show how both reports arise from √21 and predict the conductor contribution of its character.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#quadratic-inertia-test">Inertia in a quadratic extension</a></p>
+<p>Use the quadratic character that records the sign of the action on a chosen square root of d. In a split case the root already belongs to Qₚ, so the character is trivial locally. Otherwise the only possible nonidentity field automorphism is conjugation. Follow its action on the <a href="concepts/book-local-fields.html#residue-degree">residue field</a>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At two the extra residues remember conjugation. At seven the sign has to be detected before reducing. The middle row gives a control with no extension." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three views of √21</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">e</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">root added</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>At two the extra residues remember conjugation. At seven the sign has to be detected before reducing. The middle row gives a control with no extension.</figcaption>
+</figure>
+<h2>Which conjugations are in inertia?</h2>
+<p class="math" data-tex-display="I=\ker(G\longrightarrow\operatorname{Aut}(k))" style="--fit:10.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mi>ker</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>G</mi><mo>⟶</mo><mi mathvariant="normal">Aut</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I=\ker(G\longrightarrow\operatorname{Aut}(k))</annotation></semantics></math></span></p>
+<p>Here G is the local Galois group, k the residue field and the arrow reduces the action on integral elements. For positive odd squarefree m, prove that the quadratic sign with the <a href="concepts/book-local-fields.html#signed-radicand-at-two">chosen radicand</a> is ramified exactly at the odd divisors of m that are prime. Include m=1.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At two the extension is split or unramified. In the latter case conjugation changes the residue of (1+√d)/2, so it does not belong to inertia. At an odd prime away from m the <a href="concepts/book-local-fields.html#quadratic-local-types">three-way test</a> gives a split or an unramified case. In the latter, reduction distinguishes the two nonzero roots by their opposite signs.</p>
+<p>At an odd divisor of m the extension is totally ramified, so k is unchanged. Both field automorphisms fix it pointwise. Conjugation acts by −1 on the root, giving a nontrivial sign on inertia. When m=1 every place splits and there is no ramification.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The two branches refer only to quadratic field extensions. Include the trivial case separately when reporting the complete local list." font-family="system-ui, sans-serif">
+<rect x="68" y="16" width="264" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Nontrivial conjugation</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">residues move</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">outside inertia</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">unramified</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">residues fixed</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">inside inertia</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">ramified</text>
+</svg>
+<figcaption>The two branches refer only to quadratic field extensions. Include the trivial case separately when reporting the complete local list.</figcaption>
+</figure>
+</details>
+<p class="reason">We have identified the ramified places of a one-dimensional character. To calculate the conductor of the twisted curve we need its action on a two-dimensional space and a check for wild ramification.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>For m=35 classify the chosen root at 2,3,5,7,19. Locate the nontrivial inertia actions, exhibit a residue generator at two and give the residue permutation at nineteen. Compare with the sign conductor 35.</p>
+<p><strong>Scoring.</strong> Give 2 points for the signed value and calculation at two, 2 for the odd-prime classification, 2 for the residue actions, and 2 for the conclusion about inertia and its limits.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use d=−35. At nineteen the residue of d is 3. The nonzero squares there are 1,4,5,6,7,9,11,16,17.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At two the chosen value is 5 modulo eight. The element θ=(1+√d)/2 has polynomial X²−X+9 and residue u with u²=u+1. Three splits since d is 1 modulo three. Five and seven are totally ramified and give the two nontrivial inertia actions. Nineteen gives an unramified quadratic with the two residue roots of X²−3 exchanged by Frobenius. The ramified primes have product 35, agreeing with the primitive sign conductor.</p>
+<p class="answer-note">A list of matching prime supports does not yet compute the conductor exponents of a tensor product. The next step needs the size of a fixed space.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec10.pdf">Andrew Sutherland · Extensions of complete discrete valuation rings</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec11.pdf">Andrew Sutherland · Totally ramified extensions</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf">Keith Conrad · Hensel’s lemma and square roots</a></p>
+<div class="book-links">
+<a href="workshop-three-conductors.html">Review · 520 · Workshop · Audit three levels of evidence</a>
+<a href="local-behavior-of-the-root.html">Previous · 529 · Which odd primes introduce ramification?</a>
+<a href="a-compatible-tower.html">Next · 531 · How do infinitely many finite groups give two coordinates?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

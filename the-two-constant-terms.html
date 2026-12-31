@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>569 · Where do the two poles come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-57">Volume VI</a>
+<a href="curriculum.html#unit-57">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 569 · Let a Fourier transform exchange scales</p>
+<h1>Where do the two poles come from?</h1>
+<p>There is a one in the theta series that we removed before integrating. Inversion brings it back with a different power. If we overlook either copy, the two sides of the functional equation stop agreeing.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tate-integral.html#zeta-polar-pair">Polar terms of the completed zeta function</a></p>
+<p>Write H(t)=(Θ(t)−1)/2. We know that the <a href="concepts/book-tate-integral.html#real-zeta-integral">completed zeta function</a> is the integral of H(t)t to the power s/2 against dt/t for Re(s)&gt;1. Split at t=1. The integral above one is entire as a function of s because H decays exponentially there.</p>
+<p>On the lower interval use <a href="concepts/book-tate-integral.html#theta-inversion">theta inversion</a>. Expanding the subtracted one gives H(t)=t⁻¹ᐟ²H(1/t)+(t⁻¹ᐟ²−1)/2. Keep the last two terms separate from the rapidly decreasing function.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The measure is dt/t. The signs and factor one half are already included in the last column. Evaluate first with real part above one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Integrate from zero to one</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">piece</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">power of t</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">integral</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">positive</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(s−1)/2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/(s−1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">negative</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">s/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1/s</text>
+</svg>
+<figcaption>The measure is dt/t. The signs and factor one half are already included in the last column. Evaluate first with real part above one.</figcaption>
+</figure>
+<h2>What remains after the change of variable?</h2>
+<p class="math" data-tex-display="\Lambda_\zeta(s)=J(s)+J(1-s)+\frac1{s-1}-\frac1s" style="--fit:6.18cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Λ</mi><mi>ζ</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>J</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mi>J</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>s</mi></mfrac></mrow><annotation encoding="application/x-tex">\Lambda_\zeta(s)=J(s)+J(1-s)+\frac1{s-1}-\frac1s</annotation></semantics></math></span></p>
+<p>Here J(s) denotes the upper integral from one to infinity of H(t)t to the power s/2 against dt/t. Derive the reflected argument, including the sign of the measure. Prove that the displayed expression gives a meromorphic continuation.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the first lower term the power is (s−1)/2. Substituting u=1/t changes it to (1−s)/2 and gives dt/t=−du/u. Reversing the endpoints removes the minus sign. The result is J(1−s). The two remaining power integrals give the last column above.</p>
+<p>For s in any compact set the upper integrands and their derivatives in s are bounded by an exponentially decaying function times fixed powers of t and log t. The bound on H follows from the theta tail. Thus J is entire. The expression agrees with the original in its half-plane and defines the continuation elsewhere. Reflection interchanges the two J terms and preserves the rational sum.</p>
+<figure>
+<svg viewBox="0 0 400 201" role="img" aria-label="The point two is paired with minus one. At each argument the rational correction is 1/2. The two integrals exchange positions." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reflection at one half</text>
+<line x1="21" y1="141" x2="380" y2="141" stroke="#48695d" stroke-width="1.4"/>
+<line x1="200" y1="50" x2="200" y2="192" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M60 119 Q200 5 340 119" fill="none" stroke="#08614e" stroke-width="2.5"/>
+<line x1="323" y1="106" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<line x1="330.09" y1="117.68" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<line x1="336.12" y1="109.78" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="60" cy="141" r="6" fill="#08614e"/>
+<text x="60" y="171" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="340" cy="141" r="6" fill="#a44320"/>
+<text x="340" y="171" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<circle cx="200" cy="141" r="6" fill="#133830"/>
+<text x="200" y="171" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">1/2</text>
+</svg>
+<figcaption>The point two is paired with minus one. At each argument the rational correction is 1/2. The two integrals exchange positions.</figcaption>
+</figure>
+</details>
+<p class="reason">The residues are +1 at one and −1 at zero. A rapidly decreasing cusp form has no such constant terms. Its own inversion will instead produce an entire completion and a possible minus sign.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Evaluate the rational correction at s=3 and at its reflection. Then multiply the completed function by s(s−1). What values does this entire product take at zero and one? Does it still satisfy reflection?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The rational part simplifies to the reciprocal of s(s−1). Keep the zeros of the multiplying polynomial when evaluating the entire terms.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The partner of three is −2. Both corrections are 1/6. Multiplication turns the polar part into one and the two entire terms into multiples of a polynomial vanishing at both points. Thus the values at zero and one are each one. Reflection is unchanged since (1−s)(−s)=s(s−1).</p>
+<p class="answer-note">The pole at zero here belongs to the completed expression. One cannot assign the same poles to ζ alone without examining the gamma factor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=4">Andrew Sutherland · Mellin transform, Gamma and the zeta functional equation</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=27">Bjorn Poonen · Tate’s thesis, the global pairing and Poisson summation</a></p>
+<div class="book-links">
+<a href="change-theta-scale.html">Review · 567 · How can one term approximate a long sum?</a>
+<a href="integrate-the-real-place.html">Previous · 568 · Why does the real place contribute half an argument?</a>
+<a href="change-the-local-test.html">Next · 570 · Workshop · Does changing the test break the symmetry?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>593 · How can a decimal become a proved interval? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-60">Volume VI</a>
+<a href="curriculum.html#unit-60">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 593 · Defend a central value</p>
+<h1>How can a decimal become a proved interval?</h1>
+<p>A screen reports 0.690568405. We want to prove that 0.70 is an upper bound without relying on how a calculator rounds. Five decimal places of certified input will suffice for a useful enclosure.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-value.html#rational-exponential">Rational enclosure of the decay parameter</a></p>
+<p>For our levels α=π/(2√2 m) and r=exp(−α). Use 1.41421&lt;√2&lt;1.41422, checked by squaring, and 3.14159&lt;π&lt;3.14160. To verify the latter use π=16 arctan(1/5)−4 arctan(1/239). The double-angle formula twice gives tan(4 arctan(1/5))=120/119. Subtracting arctan(1/239) gives tangent one with angle in (0,π/2).</p>
+<p>For arctan(x) sum (−1)ʲx²ʲ⁺¹/(2j+1) starting at j=0. The partial sums ending at j=5 and 4 bracket arctan(1/5) from below and above. Use j=1 and 2 for 1/239. Reverse the endpoints of the subtracted term. Rational comparison yields the π interval above.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The larger square-root endpoint belongs in the lower quotient. All six-digit numbers in this table are integers." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Endpoints for α</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">side</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">numerator</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">denominator</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">lower</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">314159</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">282844m</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">upper</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">314160</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">282842m</text>
+</svg>
+<figcaption>The larger square-root endpoint belongs in the lower quotient. All six-digit numbers in this table are integers.</figcaption>
+</figure>
+<h2>Which endpoint goes into each sum?</h2>
+<p class="math" data-tex-display="P_{11}(b)&lt;e^{-\alpha}&lt;P_{12}(a)" style="--fit:9.5cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mn>11</mn></msub><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>&lt;</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup><mo>&lt;</mo><msub><mi>P</mi><mn>12</mn></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{11}(b)&lt;e^{-\alpha}&lt;P_{12}(a)</annotation></semantics></math></span></p>
+<p>Here a&lt;α&lt;b are the two fractions in the table and Pⱼ(x) adds (−x)ᵏ/k! for k=0 through j. Use the sign of the next Taylor remainder or the alternating-series bound in the tail. Justify the reversal of the endpoints.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The exponential decreases as its positive input x increases in exp(−x). For x≤1.12 the terms beyond the linear term decrease in magnitude since each ratio is x/(k+1). The odd truncation is below and the even truncation above. Thus the display uses the larger x on the left.</p>
+<p>To reproduce the calculation start a term and total at one. At step k multiply the term by −x/k and add it. For m=1 these rational totals give P₁₁(b)&gt;32931/100000 and P₁₂(a)&lt;32933/100000. Hence the <a href="concepts/book-central-value.html#central-tail">upper bound</a> 1/3 used earlier is safe.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Keep separate the order of the exponent argument and the sign of its Taylor remainder. Either reversal can spoil an enclosure." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Order reverses twice</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">larger √2</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">smaller α</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">smaller α</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">larger r</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">exp(−α)</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">larger r</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">larger error</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">tail</text>
+</svg>
+<figcaption>Keep separate the order of the exponent argument and the sign of its Taylor remainder. Either reversal can spoil an enclosure.</figcaption>
+</figure>
+</details>
+<p class="reason">The enclosure for r is only the first step. A negative Fourier coefficient reverses endpoints once more when we bound the retained polynomial. This matters even in the first two terms.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the rational calculation at m=3. To reduce arithmetic, show that P₅(b)&gt;0.69056 and P₆(a)&lt;0.69057 or use the longer sums. Show that the earlier estimate R=0.70 is valid.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use a=314159/848532 and b=314160/848526. Compare the final rational totals with 69056/100000 and 69057/100000 by clearing positive denominators.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At m=3 the longer sums give P₁₁(b) between 0.6905671 and 0.6905672 and P₁₂(a) between 0.6905697 and 0.6905698. Thus 0.69056&lt;r&lt;0.69057&lt;0.70. The shorter sums also work, giving 0.6905637&lt;P₅(b) and P₆(a)&lt;0.69056997. In particular the cutoff argument at this parameter needed much less precision than the displayed calculation provides.</p>
+<p class="answer-note">The finite rational comparisons are the proof. Rounding a floating-point evaluation to these same endpoints without an error estimate would leave a gap.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://dlmf.nist.gov/4.2#E19">NIST Digital Library of Mathematical Functions · Exponential series</a>
+<a href="https://dlmf.nist.gov/4.24#i">NIST Digital Library of Mathematical Functions · Inverse trigonometric series</a></p>
+<div class="book-links">
+
+<a href="buy-a-tail-bound.html">Previous · 592 · How many coefficients bound the tail?</a>
+<a href="certify-with-intervals.html">Next · 594 · Can thirteen indices prove a nonzero value?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

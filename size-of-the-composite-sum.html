@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>582 · Can the normalizing sum be zero? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-7">Local to global path · 25 of 32</a>
+<a aria-label="Previous on the Local to global path · 580 · Workshop · Defend the completed function" href="the-weight-two-reflection.html#local-global-track">Previous · 580</a>
+<a aria-label="Next on the Local to global path · 585 · Can a matrix identity carry the full weight?" href="commute-the-fricke-matrix.html#local-global-track">Next · 585</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-59">Volume VI</a>
+<a href="curriculum.html#unit-59">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 582 · Determine the sign of the twist</p>
+<h1>Can the normalizing sum be zero?</h1>
+<p>Our simultaneous filter at fifteen needs a division by a complex sum of eight phases. A drawing of the phases suggests it is nonzero. Can we prove that without first finding its angle?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reflection.html#composite-gauss-norm">Norm and square of the composite Gauss sum</a></p>
+<p>Let Gₘ=Sₘ(1), with Sₘ(n) the finite Fourier sum of χₘ(a)e(an/m). The <a href="concepts/book-reflection.html#nonunit-frequency">permutation argument</a> gives Sₘ(n)=χₘ(n)Gₘ for all residues n. Let φ(m) be the number of units modulo m. Only φ(m) output frequencies can contribute to the sum of squared magnitudes.</p>
+<p>On the input side χₘ has squared magnitude one at each unit and zero elsewhere. At fifteen its total squared magnitude is eight.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The third line is the squared magnitude at a unit frequency. No phase choice has been made." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At modulus fifteen</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">input mass</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">8</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">8 units</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Fourier sum</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">120</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">times 15</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one output</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">15</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide by 8</text>
+</svg>
+<figcaption>The third line is the squared magnitude at a unit frequency. No phase choice has been made.</figcaption>
+</figure>
+<h2>Where is the missing factor m?</h2>
+<p class="math" data-tex-display="\sum_{n\bmod m}|S_m(n)|^2=m\sum_{a\bmod m}|\chi_m(a)|^2" style="--fit:5.9cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>n</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>m</mi></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mi>m</mi><munder><mo>∑</mo><mrow><mi>a</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>m</mi></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>χ</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{n\bmod m}|S_m(n)|^2=m\sum_{a\bmod m}|\chi_m(a)|^2</annotation></semantics></math></span></p>
+<p>Expand the left side before using the permutation formula. Evaluate the sum over n with the two input indices held fixed. Finally compute the ordinary complex square by conjugation.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For inputs a,b the inner phase is e(n(a−b)/m). Summing over n gives m for equal residues and zero otherwise by the finite geometric series. Thus the display equals mφ(m). The permutation formula gives the same quantity as φ(m) times the squared magnitude of Gₘ. Since φ(m)&gt;0, division proves the norm formula.</p>
+<p>Conjugation reverses the phase. Replacing a by −a gives the conjugate of Gₘ as χₘ(−1)Gₘ. Hence Gₘ²=χₘ(−1)m. At fifteen the signs of −1 at three and five multiply to −1, so G₁₅²=−15. These calculations also work with the trivial one-term convention G₁=1.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The conjugation factor distinguishes the last two columns. The norm is always positive. The ordinary square can be negative." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Norm versus square</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">φ(m)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G²</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">15</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−15</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">21</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">21</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">21</text>
+</svg>
+<figcaption>The conjugation factor distinguishes the last two columns. The norm is always positive. The ordinary square can be negative.</figcaption>
+</figure>
+</details>
+<p class="reason">The exact choice between the two complex square roots is unnecessary because the same finite sum will occur in numerator and denominator. Its nonvanishing is the essential step.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For m=35 compute the total squared magnitude of the input and output, the norm of G₃₅ and its square. Is the direction of the imaginary axis determined by this calculation?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Count units modulo five and seven independently. Of these primes only seven is 3 modulo four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are 4·6=24 units. The output total is 35·24=840. The norm is √35 and the square is −35. Thus G₃₅ is imaginary and nonzero. This calculation does not distinguish +i√35 from −i√35.</p>
+<p class="answer-note">Dividing the output energy by all m frequencies would average in the zeros. Divide by the number of unit frequencies when solving for the common squared magnitude.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://math.stanford.edu/~conrad/DarmonCM/2011Notes/Modular%20Symbols.pdf#page=29">Modular symbols notes · The finite Fourier identity, Lemma 7.3</a>
+<a href="https://people.math.harvard.edu/archive/math124_2012/Seventeenth.lecture.Finite%20fields.%20Proof%20of%20QR.via.Quad.Gauss.Sums.%20Finite%20fields.proof.QR.pdf#page=2">Harvard Math 124 · Proof of quadratic reciprocity via Gauss sums, §7</a></p>
+<div class="book-links">
+<a href="square-a-sum-without-lengths.html">Review · 496 · Can we square a Gauss sum in a finite field?</a>
+<a href="cancel-a-composite-frequency.html">Previous · 581 · How does a composite filter erase a partial multiple?</a>
+<a href="one-sum-for-all-translations.html">Next · 583 · Why replace successive filters with a single sum?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

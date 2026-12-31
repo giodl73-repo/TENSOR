@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>587 · Why can doubling detect a square by counting crossings? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-59">Volume VI</a>
+<a href="curriculum.html#unit-59">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 587 · Determine the sign of the twist</p>
+<h1>Why can doubling detect a square by counting crossings?</h1>
+<p>The reflection formula needs the sign of a power of two at every odd prime. An elementary picture answers the question. Multiply the lower half of the residues by two, and count how many cross the midpoint.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reflection.html#gauss-crossings">Gauss’s lemma</a></p>
+<p>Let p be odd prime and h=(p−1)/2. For a unit a take the least positive residues of aj for 1≤j≤h. Replace any value above p/2 by its difference from p. These centered representatives lie between −h and h, avoiding zero.</p>
+<p>At thirteen with a=2 the centered list is 2,4,6,−5,−3,−1. Ignoring signs gives the numbers one to six in a new order. We will show why this always happens for every unit a.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="A crossing changes a sign but cannot create a repeated magnitude. Compare the first and last rows before multiplying them." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Center the doubles</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">raw</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="155.4" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="206.8" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="75" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="258.2" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="258.2" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">8</text>
+<circle cx="309.6" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="309.6" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">10</text>
+<circle cx="361" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">12</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">signed</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="155.4" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="206.8" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="129" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="258.2" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="258.2" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−5</text>
+<circle cx="309.6" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="309.6" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−3</text>
+<circle cx="361" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">size</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="155.4" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="183" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="206.8" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="183" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<circle cx="258.2" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="183" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<circle cx="309.6" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="183" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>A crossing changes a sign but cannot create a repeated magnitude. Compare the first and last rows before multiplying them.</figcaption>
+</figure>
+<h2>Can the count determine the character?</h2>
+<p class="math" data-tex-display="a^h h!\equiv(-1)^r h!\pmod p" style="--fit:8.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mi>h</mi></msup><mi>h</mi><mo stretchy="false">!</mo><mo>≡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>r</mi></msup><mi>h</mi><mo stretchy="false">!</mo><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a^h h!\equiv(-1)^r h!\pmod p</annotation></semantics></math></span></p>
+<p>Here r counts the crossings and h! is the product of the integers one through h. Prove that the magnitudes are all distinct. Use the display and the <a href="concepts/book-square-characters.html#quadratic-character">square criterion</a> to read the sign.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Equal magnitudes would imply ai≡aj or ai≡−aj. Cancelling a gives i=j in the first case. The second is impossible because 2≤i+j≤p−1. Thus the h magnitudes permute 1 through h. Their product with signs gives the display.</p>
+<p>Since p does not divide h!, cancel it. Euler’s criterion identifies aʰ modulo p with the quadratic sign. Indeed the h distinct nonzero squares all solve Xʰ=1 by Fermat’s theorem and exhaust its possible roots. The remaining units have hth power −1 because their squares raised to h give one. Hence the sign equals (−1)ʳ. At thirteen three crossings give a nonsquare.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At thirteen and a=3 the residues are 3,6,9,12,2,5. Reduction before centering removes a full wrap and leaves two crossings." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A second multiplier</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">crossings</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">+1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">+1</text>
+</svg>
+<figcaption>At thirteen and a=3 the residues are 3,6,9,12,2,5. Reduction before centering removes a full wrap and leaves two crossings.</figcaption>
+</figure>
+<div class="lab">
+<h3>Fold the residues into the lower half</h3>
+<p>Change the multiplier from two to three. Which inputs now wrap around the modulus before meeting the midpoint? Count crossings only after reducing.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="13">13</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="17">17</option><option value="19">19</option><option value="23">23</option>
+</select></label>
+<label>Multiplier<select>
+<option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Crossings 3. Sign −1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Crossings 3. Sign −1." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">Multiply by 2 modulo 13</text>
+<text x="12" y="71" fill="#08614e" font-size="16" text-anchor="start">Input</text>
+<text x="12" y="139" fill="#08614e" font-size="16" text-anchor="start">Mod p</text>
+<text x="12" y="208" fill="#08614e" font-size="16" text-anchor="start">Size</text>
+<line x1="96.5" y1="81" x2="96.5" y2="116" stroke="#08614e" stroke-width="1.5"/>
+<line x1="96.5" y1="149" x2="96.5" y2="184" stroke="#08614e" stroke-width="1.5"/>
+<text x="96.5" y="71" fill="#08614e" font-size="18" text-anchor="middle">1</text>
+<text x="96.5" y="139" fill="#08614e" font-size="18" text-anchor="middle">2</text>
+<text x="96.5" y="208" fill="#08614e" font-size="18" text-anchor="middle">2</text>
+<line x1="149.5" y1="81" x2="149.5" y2="116" stroke="#08614e" stroke-width="1.5"/>
+<line x1="149.5" y1="149" x2="149.5" y2="184" stroke="#08614e" stroke-width="1.5"/>
+<text x="149.5" y="71" fill="#08614e" font-size="18" text-anchor="middle">2</text>
+<text x="149.5" y="139" fill="#08614e" font-size="18" text-anchor="middle">4</text>
+<text x="149.5" y="208" fill="#08614e" font-size="18" text-anchor="middle">4</text>
+<line x1="202.5" y1="81" x2="202.5" y2="116" stroke="#08614e" stroke-width="1.5"/>
+<line x1="202.5" y1="149" x2="202.5" y2="184" stroke="#08614e" stroke-width="1.5"/>
+<text x="202.5" y="71" fill="#08614e" font-size="18" text-anchor="middle">3</text>
+<text x="202.5" y="139" fill="#08614e" font-size="18" text-anchor="middle">6</text>
+<text x="202.5" y="208" fill="#08614e" font-size="18" text-anchor="middle">6</text>
+<line x1="255.5" y1="81" x2="255.5" y2="116" stroke="#a44320" stroke-width="1.5"/>
+<line x1="255.5" y1="149" x2="255.5" y2="184" stroke="#a44320" stroke-width="1.5"/>
+<text x="255.5" y="71" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+<text x="255.5" y="139" fill="#a44320" font-size="18" text-anchor="middle">8</text>
+<text x="255.5" y="208" fill="#a44320" font-size="18" text-anchor="middle">5</text>
+<line x1="308.5" y1="81" x2="308.5" y2="116" stroke="#a44320" stroke-width="1.5"/>
+<line x1="308.5" y1="149" x2="308.5" y2="184" stroke="#a44320" stroke-width="1.5"/>
+<text x="308.5" y="71" fill="#a44320" font-size="18" text-anchor="middle">5</text>
+<text x="308.5" y="139" fill="#a44320" font-size="18" text-anchor="middle">10</text>
+<text x="308.5" y="208" fill="#a44320" font-size="18" text-anchor="middle">3</text>
+<line x1="361.5" y1="81" x2="361.5" y2="116" stroke="#a44320" stroke-width="1.5"/>
+<line x1="361.5" y1="149" x2="361.5" y2="184" stroke="#a44320" stroke-width="1.5"/>
+<text x="361.5" y="71" fill="#a44320" font-size="18" text-anchor="middle">6</text>
+<text x="361.5" y="139" fill="#a44320" font-size="18" text-anchor="middle">12</text>
+<text x="361.5" y="208" fill="#a44320" font-size="18" text-anchor="middle">1</text>
+</svg>
+<figcaption>Read each column from input to its positive residue and then to the magnitude after centering. The orange columns needed a sign change at the midpoint.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For a=2 the doubles up to p−1 never wrap before centering. Thus we can count crossings by a floor function. This will give the exact dependence of the root number on m modulo eight.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At eleven use a=2 and a=3. List the centered residues, infer the signs and check them against the list of nonzero squares. Which sign does −2 have?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce 12 and 15 before deciding whether they cross the midpoint. For the last question you can test nine directly.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For two the centered values are 2,4,−5,−3,−1 with three crossings. For three they are 3,−5,−2,1,4 with two. The squares are 1,3,4,5,9, so the signs are negative and positive respectively. The residue −2 equals 9, a square, with positive sign.</p>
+<p class="answer-note">Counting raw integers above p/2 works for doubling only because the selected doubles are below p. For a general multiplier take least positive residues first.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://sites.millersville.edu/bikenaga/number-theory/quadratic-reciprocity/quadratic-reciprocity.html">Millersville University · Gauss’s lemma and the supplementary laws</a>
+<a href="https://web.mit.edu/allenees/www/documents/notes/QuadraticReciprocityLawinFiniteFields.pdf#page=3">Allen Lin · Quadratic reciprocity law, finite-field Gauss sum proof</a>
+<a href="https://math.vanderbilt.edu/rolenl/ModularFormsLecture26.pdf">Larry Rolen · Modular forms and congruent number curves, lecture 26</a></p>
+<div class="book-links">
+<a href="frobenius-interchanges-the-primes.html">Review · 497 · Why can the two primes trade places?</a>
+<a href="a-sign-for-the-whole-sum.html">Previous · 586 · Can one sign leave the entire translation sum?</a>
+<a href="three-bits-for-the-sign.html">Next · 588 · Can the last three bits predict the root number?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, a) {
+  const {line,point,label,green,rust}=experiment;
+  const h=(p-1)/2;
+  let svg=label(200,26,"Multiply by "+experiment.signed(a)+" modulo "+p);
+  svg+=label(12,71,"Input",green,16,"start")+label(12,139,"Mod p",green,16,"start")+label(12,208,"Size",green,16,"start");
+  let n=0;
+  for(let j=1;j<=h;j++){
+    const r=(j*a%p+p)%p,fold=r>h,v=fold?p-r:r;
+    const x=70+(j-.5)*318/h,c=fold?rust:green;
+    n+=Number(fold);
+    svg+=line(x,81,x,116,c)+line(x,149,x,184,c)+label(x,71,j,c)+label(x,139,r,c)+label(x,208,v,c);
+  }
+  return {message:"Crossings "+n+". Sign "+(n%2?"−1":"1")+".",svg};
+});
+</script>
+</body>
+</html>

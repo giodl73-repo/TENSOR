@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>589 · Can a short sum report the wrong sign? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-59">Volume VI</a>
+<a href="curriculum.html#unit-59">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 589 · Determine the sign of the twist</p>
+<h1>Can a short sum report the wrong sign?</h1>
+<p>The twist by five has negative root number. Sum just the first five Fourier indices at the heights two and one half, and both answers are positive. Can those numbers overturn the exact matrix argument?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reflection.html#reciprocal-residual">Reciprocal height residual</a></p>
+<p>Put c=2π/√(32m²) and G_K(t) equal to the sum of cₙ exp(−cnt) for 1≤n≤K, where the subscript distinguishes a coefficient from the decay constant c. For m=5 the first term is the only nonzero one through five. At heights 1/2 and 2 it gives about 0.894874 and 0.641281.</p>
+<p>The omitted ninth and thirteenth terms have coefficients −3 and −6. They matter far more at the smaller height. Use the <a href="concepts/book-every-prime.html#divisor-coefficient-bound">estimate</a> |cₙ|≤2n to control all omitted terms together.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Values are rounded samples. A cutoff here counts Fourier indices, including zero coefficients. The left column of values settles more slowly." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Truncations for m = 5</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">K</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G at 1/2</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G at 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0.894874</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0.641281</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1.625133</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0.567645</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">100</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2.266370</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0.566571</text>
+</svg>
+<figcaption>Values are rounded samples. A cutoff here counts Fourier indices, including zero coefficients. The left column of values settles more slowly.</figcaption>
+</figure>
+<h2>When is disagreement too large to blame on the tail?</h2>
+<p class="math" data-tex-display="E_K(r)=\frac{2r^{K+1}(K+1-Kr)}{(1-r)^2}" style="--fit:7.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>K</mi></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>r</mi><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>K</mi><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">E_K(r)=\frac{2r^{K+1}(K+1-Kr)}{(1-r)^2}</annotation></semantics></math></span></p>
+<p>Here r=exp(−ct). Obtain this bound by differentiating the geometric tail and multiplying by 2r. For t=2 compare both residuals at K=100. Treat printed values as approximate and allow for rounding as well.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The omitted absolute sum is at most the sum of 2nrⁿ for n&gt;K. Differentiation of r to the power K+1 divided by 1−r gives the display after multiplication by 2r. At the smaller height this bound is below 0.028 and at the larger below 10⁻¹⁵. The <a href="concepts/book-mellin.html#fricke-sign">height identity</a> makes the correct residual at most the first error plus four times the second.</p>
+<p>Allow an additional 0.000003 for the two rounded inputs. The negative sign gives a residual magnitude about 0.000086 while the positive one gives about 4.533. With the indicated rounding accuracy the latter cannot be explained by the tails. The algebraic proof remains independent of these floating-point diagnostics.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Each gap subtracts the proposed value of w times the top row from the same sample at one half. The small discrepancy includes the omitted tail." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the two predictions</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 G(2)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2.266284</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">rounded</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w = −1</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0.000086</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">gap</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w = +1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4.532654</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">gap</text>
+</svg>
+<figcaption>Each gap subtracts the proposed value of w times the top row from the same sample at one half. The small discrepancy includes the omitted tail.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare both residuals</h3>
+<p>Use the eta product through q to the power K. Fix m=5 and follow the smaller gap from K=5 to K=100. Does the smaller residual always predict the proved sign at short cutoffs?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Twist m<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option><option value="11">11</option><option value="15">15</option>
+</select></label>
+<label>Index K<select>
+<option value="100">100</option><option value="5">5</option><option value="9">9</option><option value="13">13</option><option value="50">50</option><option value="200">200</option><option value="500">500</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Gap for +1 is 4.532653. Gap for −1 is 0.000087.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Gap for +1 is 4.532653. Gap for −1 is 0.000087." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">m = 5     K = 100</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Plus</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">4.533</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Minus</text>
+<circle cx="165" cy="189.5" r="4" fill="#a44320"/>
+<text x="172" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The bars show absolute gaps at the two candidate signs. They measure agreement of finite sums only. Text rounds to six places. Use the tail estimate before treating either gap as decisive.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Near a zero, both predictions may pass a loose tolerance. An error bound can reject an inconsistent computation, but a tiny residual does not establish an identity for every height.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At m=7 take K=200. Suppose the samples at 1/2 and 2 are −3.429487 and 0.857372, each rounded within 0.000001. The respective tail bounds are 0.00067 and 0.000001. Which sign survives? What would sampling only t=1 lose?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the two gaps with the sum of both tail and rounding contributions, weighting the second height by four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The combined tolerance is 0.00067+0.000001+4·0.000002=0.000679. The negative sign gives a gap of 0.000001 and the positive sign 6.858975. Only the negative sign survives. At height one, an exact zero satisfies both sign tests and cannot by itself decide between them.</p>
+<p class="answer-note">A small truncation bound controls the missing terms. It does not by itself control arithmetic or rounding errors inside the retained sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://diposit.ub.edu/server/api/core/bitstreams/badbf36e-667c-4874-8b9b-1d4b73f7c3c5/content#page=37">Miquel Guiot Cusidó · Twisting on modular forms, §3.3</a>
+<a href="https://math.vanderbilt.edu/rolenl/ModularFormsLecture26.pdf">Larry Rolen · Modular forms and congruent number curves, lecture 26</a></p>
+<div class="book-links">
+<a href="control-both-ends.html">Review · 576 · How can a cusp dominate every power?</a>
+<a href="three-bits-for-the-sign.html">Previous · 588 · Can the last three bits predict the root number?</a>
+<a href="certify-the-reflection.html">Next · 590 · Workshop · Can you predict a forced zero?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m, k) {
+  const b=Array(k+1).fill(0);
+  b[1]=1;
+  for(const d of [4,8])for(let i=d;i<=k;i+=d)
+    for(let twice=0;twice<2;twice++)for(let j=k;j>=i;j--)b[j]-=b[j-i];
+  let left=0,right=0;
+  for(let n=1;n<=k;n++){
+    let s=1;
+    for(const p of [3,5,7,11])if(m%p===0){
+      if(n%p===0){s=0;break;}
+      let ok=false;
+      for(let a=1;a<p;a++)if(a*a%p===n%p)ok=true;
+      if(!ok)s=-s;
+    }
+    const rate=Math.PI*n/(m*Math.sqrt(8));
+    left+=b[n]*s*Math.exp(-rate/2);
+    right+=4*b[n]*s*Math.exp(-2*rate);
+  }
+  const a=Math.abs(left-right),z=Math.abs(left+right);
+  return {message:"Gap for +1 is "+a.toFixed(6)+". Gap for −1 is "+z.toFixed(6)+".",
+   svg:experiment.bars("m = "+m+"     K = "+k,[["Plus",+a.toFixed(3)],["Minus",+z.toFixed(3)]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>526 · Where does a half step come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 526 · Build a number one digit at a time</p>
+<h1>Where does a half step come from?</h1>
+<p>The number five has valuation one. Suppose we invite a square root of five into the field. Should its valuation be half an integer, or should we change the unit on the scale? Translate between the two conventions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#ramification-index">Ramification index and a uniformizer</a></p>
+<p>Adjoin π with π²=5 to Q₅. No element of Q₅ squares to 5 since twice an integer cannot be 1. Each element in the resulting <a href="concepts/fields-curves-and-geometry.html#field-extension">quadratic field</a> has the form a+bπ. Use the standard extension theorem for valuations. First keep v(5)=1. Then 2v(π)=1. Now write w=2v.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Only the labels on the vertical scale have changed. Decide whether another element could have a positive w smaller than one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same field, two scales</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">v</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">π</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5π</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Only the labels on the vertical scale have changed. Decide whether another element could have a positive w smaller than one.</figcaption>
+</figure>
+<h2>Can two terms cancel at the same depth?</h2>
+<p class="math" data-tex-display="w(a+b\pi)=\min(2v_5(a),1+2v_5(b))" style="--fit:5.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><msub><mi>v</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mn>1</mn><mo>+</mo><mn>2</mn><msub><mi>v</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w(a+b\pi)=\min(2v_5(a),1+2v_5(b))</annotation></semantics></math></span></p>
+<p>Assume a and b are nonzero first. Use the parity of the two values and the <a href="concepts/book-local-fields.html#local-ball">strong triangle inequality</a>. In particular compute w(25+5π). Interpret w on the whole field.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Whenever two values differ, the valuation of the sum equals the smaller one. Otherwise subtracting the term of higher valuation would give the original smaller term a larger valuation. Our two values are even and odd, so they never tie. For zero terms take value +∞.</p>
+<p>Thus every finite w is integral, π gives one and w(25+5π)=min(4,3)=3. The integers of K, those of nonnegative w, are exactly a+bπ with a and b in Z₅. Reducing modulo π leaves the residue of a modulo five. The residue field has not grown. The entire degree went into the two steps between 1 and 5.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="The upper row lists depths available for nonzero 5-adic integers from the base field. The lower row fills the gaps. The dots in the top row mark unavailable depths." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Normalized depth w</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">Q₅</text>
+<circle cx="104" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="146.83" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="146.83" y="75" font-size="16" fill="#133830" text-anchor="middle">·</text>
+<circle cx="189.67" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="232.5" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">·</text>
+<circle cx="275.33" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="318.17" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="318.17" y="75" font-size="16" fill="#133830" text-anchor="middle">·</text>
+<circle cx="361" cy="69" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">6</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">π powers</text>
+<circle cx="104" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="146.83" cy="123" r="19.7" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="146.83" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="189.67" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="232.5" cy="123" r="19.7" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="275.33" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="318.17" cy="123" r="19.7" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="318.17" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<circle cx="361" cy="123" r="19.7" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">6</text>
+</svg>
+<figcaption>The upper row lists depths available for nonzero 5-adic integers from the base field. The lower row fills the gaps. The dots in the top row mark unavailable depths.</figcaption>
+</figure>
+</details>
+<p class="reason">An extension with e equal to its degree is totally ramified. The opposite possibility in degree two keeps e=1 and enlarges the residue field instead.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take π²=3·7 in an extension of Q₇. Determine w(49+14π), w(1/π) and the residue of 3+7π modulo π. Does the factor 3 change the ramification index?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The factor 3 is a unit at seven. Use the minimum formula with seven replacing five.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have 2w(π)=w(7), with w(π)=1 on the integer scale. The two depths in the first expression are 4 and 3, giving 3. The inverse has value −1. The residue of 3+7π is 3. The unit factor has not affected e=2.</p>
+<p class="answer-note">The parity argument depends on the radicand having odd valuation. For a unit radicand two equal-depth terms can cancel, so this proof cannot be reused unchanged.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec10.pdf">Andrew Sutherland · Extensions of complete discrete valuation rings</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec11.pdf">Andrew Sutherland · Totally ramified extensions</a></p>
+<div class="book-links">
+<a href="a-fraction-in-a-ball.html">Review · 521 · Which fractions fit in the same local ball?</a>
+<a href="odd-squares-at-two.html">Previous · 525 · Why look at three bits to recognize a square?</a>
+<a href="four-residues-above-two.html">Next · 527 · How can a quadratic extension leave two unchanged?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

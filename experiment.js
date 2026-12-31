@@ -1,4 +1,4 @@
-// Volume V. Every experiment starts with a printable result in the page.
+// Every experiment starts with a printable result in the page.
 const experiment = (() => {
   const green = "#08614e";
   const rust = "#a44320";

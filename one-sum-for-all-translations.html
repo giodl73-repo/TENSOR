@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>583 · Why replace successive filters with a single sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-59">Volume VI</a>
+<a href="curriculum.html#unit-59">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 583 · Determine the sign of the twist</p>
+<h1>Why replace successive filters with a single sum?</h1>
+<p>At level 7200 the twist by fifteen can be built by applying two prime filters. Passing a reflection through two nested sums would require tracking two intermediate levels. Can one expression expose the final denominator immediately?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reflection.html#combined-translation">One translation sum for a squarefree twist</a></p>
+<p>Use the base form f with coefficients bₙ and q=exp(2πiz). Translation by a/m multiplies qⁿ by e(an/m). Average these translates with weights χₘ(a) and divide by the <a href="concepts/book-reflection.html#composite-gauss-norm">nonzero sum Gₘ</a>. For m=15 there are eight translates. The denominator m is now visible in each one.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At five only one of the two prime signs is zero. At seventeen both local signs are negative. The product preserves that coefficient." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three input tests</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bₙ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ₁₅(n)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">output</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>At five only one of the two prime signs is zero. At seventeen both local signs are negative. The product preserves that coefficient.</figcaption>
+</figure>
+<h2>Does this change the form?</h2>
+<p class="math" data-tex-display="F_m(z)=G_m^{-1}\sum_{a\bmod m}\chi_m(a)f(z+a/m)" style="--fit:5.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mi>G</mi><mi>m</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><munder><mo>∑</mo><mrow><mi>a</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>m</mi></mrow></munder><msub><mi>χ</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mi>a</mi><mi mathvariant="normal">/</mi><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F_m(z)=G_m^{-1}\sum_{a\bmod m}\chi_m(a)f(z+a/m)</annotation></semantics></math></span></p>
+<p>Compute the multiplier of a general Fourier term. Compare with the composition of the <a href="concepts/book-twisted-family.html#prime-translation-twist">filters</a> over the primes dividing m and check the normalization at n=1. What happens when a residue representative is changed?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The finite linear combination gives coefficient bₙSₘ(n)/Gₘ. By the unit and nonunit calculation this is χₘ(n)bₙ for every positive n. Each successive prime filter inserts one Legendre symbol at the same index, so its result after all primes is identical. At n=1 the multiplier is one.</p>
+<p>Changing a by a multiple of m adds an integer to the input of f. The Fourier expansion is periodic of period one, so no summand changes. The equality of expansions identifies exactly the <a href="concepts/book-every-prime.html#modular-identification">form already attached to the curve</a>. At m=1 the single shift is zero and we recover f itself.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The equality holds at the level of each coefficient. It avoids choosing a factorization or a complex phase for the composite Gauss sum." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two constructions</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">one sum at 15</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">S₁₅(n)/G₁₅</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="17" fill="#08614e" text-anchor="middle">same coefficient</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="15" fill="#a44320" text-anchor="middle" font-weight="650">filters at 3 and 5</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">χ₃(n)χ₅(n)</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="17" fill="#a44320" text-anchor="middle">same coefficient</text>
+</svg>
+<figcaption>The equality holds at the level of each coefficient. It avoids choosing a factorization or a complex phase for the composite Gauss sum.</figcaption>
+</figure>
+</details>
+<p class="reason">For the reflection we will reindex a finite sum at the same modulus m. Equal Fourier series established here let us use whichever expression is better adapted to the operation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take m=21 and compute the coefficients at 5,25,49,65 from the base values −2,−1,−7,−12. Then replace the representatives by a+42. How many nonzero summands and which new coefficients result?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute the sign at five using three and seven. At thirteen the residues are one and six. Multiplicativity handles 65.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At five both signs are negative and the product is positive. At 25 the sign is also positive, at 49 it is zero and at 65 it is negative. The coefficients are −2,−1,0,12. The twelve unit translates remain, and a+42 adds two to every argument so the coefficients stay unchanged.</p>
+<p class="answer-note">Writing a single sum does not assert that the individual translated functions are modular forms at the desired level. The weighted combination is the form we have identified.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://diposit.ub.edu/server/api/core/bitstreams/badbf36e-667c-4874-8b9b-1d4b73f7c3c5/content#page=37">Miquel Guiot Cusidó · Twisting on modular forms, §3.3</a>
+<a href="https://math.stanford.edu/~conrad/DarmonCM/2011Notes/Modular%20Symbols.pdf#page=29">Modular symbols notes · The finite Fourier identity, Lemma 7.3</a>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a></p>
+<div class="book-links">
+<a href="translate-by-every-residue.html">Review · 498 · Can a finite sum twist the entire Fourier series?</a>
+<a href="size-of-the-composite-sum.html">Previous · 582 · Can the normalizing sum be zero?</a>
+<a href="pair-the-translates.html">Next · 584 · Which translate should reflection choose?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

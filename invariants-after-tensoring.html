@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>539 · What can a second twist recover? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-3">Local to global path · 11 of 32</a>
+<a aria-label="Previous on the Local to global path · 536 · Why is three safe in this family?" href="no-wild-sign-at-three.html#local-global-track">Previous · 536</a>
+<a aria-label="Next on the Local to global path · 540 · Workshop · Can one curve supply every conductor?" href="derive-the-twist-conductor.html#local-global-track">Next · 540</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-54">Volume VI</a>
+<a href="curriculum.html#unit-54">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 539 · Recover a conductor from inertia</p>
+<h1>What can a second twist recover?</h1>
+<p>Take E₅ at five. Its local polynomial is the constant 1. Twist by five again and the missing quadratic returns. Can an operation on the constant polynomial alone recover the lost trace?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-inertia-action.html#fixed-space-recovery">Recovery of a character space</a></p>
+<p>Let a group of order two act on V by −I and on a line by −1. The <a href="concepts/book-tensor-transfer.html#inertia-tensor-order">order of operations</a> matters. Choosing the basis of the line lets us compare v with v tensored with that basis. The latter is fixed precisely when the two minus signs cancel.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The entries are dimensions. In the last row the dimension stays one, but its direction switches from the first axis to the second." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fixed after a sign</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">old action</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">before</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">after</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">I</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−I</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">diag(1,−1)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The entries are dimensions. In the last row the dimension stays one, but its direction switches from the first axis to the second.</figcaption>
+</figure>
+<h2>Which subspace supplies the new invariants?</h2>
+<p class="math" data-tex-display="(V\otimes\chi)^I\simeq\{v:\ gv=\chi(g)^{-1}v\ \forall g\in I\}" style="--fit:5.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>V</mi><mo>⊗</mo><mi>χ</mi><msup><mo stretchy="false">)</mo><mi>I</mi></msup><mo>≃</mo><mo stretchy="false">{</mo><mi>v</mi><mo>:</mo><mtext> </mtext><mi>g</mi><mi>v</mi><mo>=</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>g</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>v</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>g</mi><mo>∈</mo><mi>I</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">(V\otimes\chi)^I\simeq\{v:\ gv=\chi(g)^{-1}v\ \forall g\in I\}</annotation></semantics></math></span></p>
+<p>Use this description for the second twist. Then compare with a local model where the old inertia acts by a nontrivial shear. Can that shear supply a vector with eigenvalue −1?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At five the base curve has trace −2 and trivial inertia. The first twist makes inertia scalar with image ±I. A second copy of the same sign squares to one on the whole Galois group. This restores both the full fixed plane and the original Frobenius, giving 1+2T+5T². Geometrically E₂₅ becomes E₁ by dividing x by 25 and y by 125.</p>
+<p>In a split node model take S(x,y)=(x+y,y), the action of a generator in a model with procyclic inertia image. It fixes one line. If χ takes value −1 on that element then Sv=−v forces 2y=0 and 2x+y=0, hence v=0. The twisted fixed space is zero. The matrix test on that element alone suffices to rule out any fixed vector.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last arrow uses the original representation. A constant polynomial cannot specify the restored trace." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Twist twice at five</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2 fixed</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 fixed</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">first sign</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0 fixed</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 fixed</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">same sign</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">P = 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1+2T+5T²</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">recover</text>
+</svg>
+<figcaption>The last arrow uses the original representation. A constant polynomial cannot specify the restored trace.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find the fixed directions</h3>
+<p>Apply the indicated generator to each point of the integer grid. Choose a sign for that generator and test which points return after multiplying by the sign. Can you make a line switch axes?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Generator<select>
+<option value="1">Negative identity</option><option value="0">Identity</option><option value="2">Reflection in x</option><option value="3">Shear</option>
+</select></label>
+<label>Sign<select>
+<option value="-1">−1</option><option value="1">+1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Grid points fixed 81 of 81. Fixed dimension 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Grid points fixed 81 of 81. Fixed dimension 2." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">Fixed vectors on the grid</text>
+<line x1="78" y1="140" x2="322" y2="140" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="42" x2="200" y2="239" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="108" cy="232" r="7" fill="#08614e"/>
+<circle cx="108" cy="209" r="7" fill="#08614e"/>
+<circle cx="108" cy="186" r="7" fill="#08614e"/>
+<circle cx="108" cy="163" r="7" fill="#08614e"/>
+<circle cx="108" cy="140" r="7" fill="#08614e"/>
+<circle cx="108" cy="117" r="7" fill="#08614e"/>
+<circle cx="108" cy="94" r="7" fill="#08614e"/>
+<circle cx="108" cy="71" r="7" fill="#08614e"/>
+<circle cx="108" cy="48" r="7" fill="#08614e"/>
+<circle cx="131" cy="232" r="7" fill="#08614e"/>
+<circle cx="131" cy="209" r="7" fill="#08614e"/>
+<circle cx="131" cy="186" r="7" fill="#08614e"/>
+<circle cx="131" cy="163" r="7" fill="#08614e"/>
+<circle cx="131" cy="140" r="7" fill="#08614e"/>
+<circle cx="131" cy="117" r="7" fill="#08614e"/>
+<circle cx="131" cy="94" r="7" fill="#08614e"/>
+<circle cx="131" cy="71" r="7" fill="#08614e"/>
+<circle cx="131" cy="48" r="7" fill="#08614e"/>
+<circle cx="154" cy="232" r="7" fill="#08614e"/>
+<circle cx="154" cy="209" r="7" fill="#08614e"/>
+<circle cx="154" cy="186" r="7" fill="#08614e"/>
+<circle cx="154" cy="163" r="7" fill="#08614e"/>
+<circle cx="154" cy="140" r="7" fill="#08614e"/>
+<circle cx="154" cy="117" r="7" fill="#08614e"/>
+<circle cx="154" cy="94" r="7" fill="#08614e"/>
+<circle cx="154" cy="71" r="7" fill="#08614e"/>
+<circle cx="154" cy="48" r="7" fill="#08614e"/>
+<circle cx="177" cy="232" r="7" fill="#08614e"/>
+<circle cx="177" cy="209" r="7" fill="#08614e"/>
+<circle cx="177" cy="186" r="7" fill="#08614e"/>
+<circle cx="177" cy="163" r="7" fill="#08614e"/>
+<circle cx="177" cy="140" r="7" fill="#08614e"/>
+<circle cx="177" cy="117" r="7" fill="#08614e"/>
+<circle cx="177" cy="94" r="7" fill="#08614e"/>
+<circle cx="177" cy="71" r="7" fill="#08614e"/>
+<circle cx="177" cy="48" r="7" fill="#08614e"/>
+<circle cx="200" cy="232" r="7" fill="#08614e"/>
+<circle cx="200" cy="209" r="7" fill="#08614e"/>
+<circle cx="200" cy="186" r="7" fill="#08614e"/>
+<circle cx="200" cy="163" r="7" fill="#08614e"/>
+<circle cx="200" cy="140" r="7" fill="#08614e"/>
+<circle cx="200" cy="117" r="7" fill="#08614e"/>
+<circle cx="200" cy="94" r="7" fill="#08614e"/>
+<circle cx="200" cy="71" r="7" fill="#08614e"/>
+<circle cx="200" cy="48" r="7" fill="#08614e"/>
+<circle cx="223" cy="232" r="7" fill="#08614e"/>
+<circle cx="223" cy="209" r="7" fill="#08614e"/>
+<circle cx="223" cy="186" r="7" fill="#08614e"/>
+<circle cx="223" cy="163" r="7" fill="#08614e"/>
+<circle cx="223" cy="140" r="7" fill="#08614e"/>
+<circle cx="223" cy="117" r="7" fill="#08614e"/>
+<circle cx="223" cy="94" r="7" fill="#08614e"/>
+<circle cx="223" cy="71" r="7" fill="#08614e"/>
+<circle cx="223" cy="48" r="7" fill="#08614e"/>
+<circle cx="246" cy="232" r="7" fill="#08614e"/>
+<circle cx="246" cy="209" r="7" fill="#08614e"/>
+<circle cx="246" cy="186" r="7" fill="#08614e"/>
+<circle cx="246" cy="163" r="7" fill="#08614e"/>
+<circle cx="246" cy="140" r="7" fill="#08614e"/>
+<circle cx="246" cy="117" r="7" fill="#08614e"/>
+<circle cx="246" cy="94" r="7" fill="#08614e"/>
+<circle cx="246" cy="71" r="7" fill="#08614e"/>
+<circle cx="246" cy="48" r="7" fill="#08614e"/>
+<circle cx="269" cy="232" r="7" fill="#08614e"/>
+<circle cx="269" cy="209" r="7" fill="#08614e"/>
+<circle cx="269" cy="186" r="7" fill="#08614e"/>
+<circle cx="269" cy="163" r="7" fill="#08614e"/>
+<circle cx="269" cy="140" r="7" fill="#08614e"/>
+<circle cx="269" cy="117" r="7" fill="#08614e"/>
+<circle cx="269" cy="94" r="7" fill="#08614e"/>
+<circle cx="269" cy="71" r="7" fill="#08614e"/>
+<circle cx="269" cy="48" r="7" fill="#08614e"/>
+<circle cx="292" cy="232" r="7" fill="#08614e"/>
+<circle cx="292" cy="209" r="7" fill="#08614e"/>
+<circle cx="292" cy="186" r="7" fill="#08614e"/>
+<circle cx="292" cy="163" r="7" fill="#08614e"/>
+<circle cx="292" cy="140" r="7" fill="#08614e"/>
+<circle cx="292" cy="117" r="7" fill="#08614e"/>
+<circle cx="292" cy="94" r="7" fill="#08614e"/>
+<circle cx="292" cy="71" r="7" fill="#08614e"/>
+<circle cx="292" cy="48" r="7" fill="#08614e"/>
+</svg>
+<figcaption>The large green dots are fixed. A lone green dot at the origin records dimension zero. Every map in this experiment is linear, so one nonzero fixed direction supplies a whole line.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This is a small example of why a tensor product rule asks for local parameters. In a Weil–Deligne description one must also take the <a href="concepts/book-tensor-transfer.html#monodromy-kernel">kernel of monodromy</a> before reading the polynomial.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose C has good reduction at thirteen with trace 6. Twist by thirteen and then by 65. Find the final inertia action, trace and denominator. What answer would taking fixed spaces after the first twist and discarding the rest give?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The product character is the one for 13·65=13²·5. Five is a nonsquare at thirteen.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square drops out and the remaining sign is unramified at thirteen. Inertia is trivial again. The trace is −6 and the denominator 1+6T+13T². Discarding the plane after the first twist would leave the zero space, erroneously predicting the constant 1.</p>
+<p class="answer-note">An equality of fixed dimensions is weaker than an equality of representations. Recovering the original trace in the double-five example required cancellation on Frobenius as well as inertia.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Berkeley · Local representations, Frobenius conventions and conductors</a>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a></p>
+<div class="book-links">
+<a href="the-cost-of-moving-vectors.html">Review · 534 · What does ramification cost in dimension two?</a>
+<a href="signs-without-cost.html">Previous · 538 · Can the trace change for free?</a>
+<a href="derive-the-twist-conductor.html">Next · 540 · Workshop · Can one curve supply every conductor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (k, c) {
+  const {line,point,label,green}=experiment;
+  let svg=label(200,26,"Fixed vectors on the grid")+line(78,140,322,140)+line(200,42,200,239);
+  let n=0;
+  for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){
+    const [u,v]=[[x,y],[-x,-y],[x,-y],[x+y,y]][k];
+    const same=x===c*u&&y===c*v;
+    n+=Number(same);
+    svg+=point(200+23*x,140-23*y,same?7:3,same?green:"#a8bdb8");
+  }
+  return {message:"Grid points fixed "+n+" of 81. Fixed dimension "+(n===81?2:n===9?1:0)+".",svg};
+});
+</script>
+</body>
+</html>

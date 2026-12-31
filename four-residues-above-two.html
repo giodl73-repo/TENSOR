@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>527 · How can a quadratic extension leave two unchanged? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 527 · Build a number one digit at a time</p>
+<h1>How can a quadratic extension leave two unchanged?</h1>
+<p>Look at the equation s²=5 in the field Q₂. The three-bit test rules out a solution. But adjoining s does not create a half step in the valuation. Find where the extra degree went.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#residue-degree">Residue degree of a local field extension</a></p>
+<p>Let θ=(1+s)/2 in the new field. Although the expression contains a division by two, θ satisfies a monic polynomial with integral coefficients, so is integral. Direct expansion gives θ²−θ=1. Its conjugate is 1−θ. The old generator s reduces to 1 because s=2θ−1.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The residue of the square root alone hides the extension. The element θ gives a root u of an irreducible quadratic over the two-element field." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two generators at two</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">s</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">θ</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">u</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 − θ</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + u</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+</svg>
+<figcaption>The residue of the square root alone hides the extension. The element θ gives a root u of an irreducible quadratic over the two-element field.</figcaption>
+</figure>
+<h2>How many residues are forced?</h2>
+<p class="math" data-tex-display="\bar\theta^2+\bar\theta+1=0" style="--fit:14.74cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mover accent="true"><mi>θ</mi><mo>ˉ</mo></mover><mn>2</mn></msup><mo>+</mo><mover accent="true"><mi>θ</mi><mo>ˉ</mo></mover><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar\theta^2+\bar\theta+1=0</annotation></semantics></math></span></p>
+<p>Check both ground-field residues. Name the four elements of the field they generate together with u. Use the local degree formula ef=[K:Q₂] and the <a href="concepts/book-local-fields.html#ramification-index">definition of e</a> to finish.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Substituting either 0 or 1 gives 1, so the quadratic residue equation has no root in the ground field. We must have at least four residues, namely 0,1,u,1+u. Thus f≥2. Since the original polynomial for s has degree two and <a href="concepts/book-local-fields.html#two-adic-square">five is not a square</a>, ef=2 and the only possibility is f=2,e=1. The original prime two is still a uniformizer.</p>
+<p>The residue Frobenius sends u to u²=u+1, exactly the reduction of 1−θ. Conjugation acts nontrivially on residues. This distinguishes the extension from the one with π²=5 over Q₅.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="The two extra residues form a single orbit. Reducing s alone would have shown only one fixed element and missed the orbit entirely." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Squaring on four residues</text>
+<rect x="19" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="62" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="62" y1="92" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="57.03" y1="152.32" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="66.97" y1="152.32" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="111" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="154" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="154" y1="92" x2="154" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="149.03" y1="152.32" x2="154" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="158.97" y1="152.32" x2="154" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="203" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="246" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">u</text>
+<line x1="246" y1="92" x2="246" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="241.03" y1="152.32" x2="246" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="250.97" y1="152.32" x2="246" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="295" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="338" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1 + u</text>
+<line x1="338" y1="92" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="333.03" y1="152.32" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="342.97" y1="152.32" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="19" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="62" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="111" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="154" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="203" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="246" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1 + u</text>
+<rect x="295" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="338" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">u</text>
+</svg>
+<figcaption>The two extra residues form a single orbit. Reducing s alone would have shown only one fixed element and missed the orbit entirely.</figcaption>
+</figure>
+</details>
+<p class="reason">We have found a nonsquare unit at two whose quadratic extension is unramified. The construction works for every signed twisting parameter congruent to five modulo eight.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace 5 by 13. For θ=(1+√13)/2 find the integral quadratic, identify the residue field, and show that the nontrivial field automorphism changes the residue of θ.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute θ(θ−1)=(13−1)/4. Reduce the result modulo two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get θ²−θ−3=0, again reducing to X²+X+1. Thus f=2 and e=1. The involution sends θ to 1−θ, which reduces to 1+u rather than u. Its residue action is squaring.</p>
+<p class="answer-note">An equation with a repeated residue root can generate a perfectly unramified field if its chosen generator has lost information. Look for an integral generator with a separable residue equation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec10.pdf">Andrew Sutherland · Extensions of complete discrete valuation rings</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf">Keith Conrad · Hensel’s lemma and square roots</a></p>
+<div class="book-links">
+<a href="move-the-singularity-at-two.html">Review · 509 · Where is the cusp at two?</a>
+<a href="a-half-step-in-the-valuation.html">Previous · 526 · Where does a half step come from?</a>
+<a href="sign-the-radicand.html">Next · 528 · Why does the sign matter when the curve uses a square?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

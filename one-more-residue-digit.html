@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>517 · Can the second digit change the phase? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-52">Volume VI</a>
+<a href="curriculum.html#unit-52">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 517 · Measure what the discriminant misses</p>
+<h1>Can the second digit change the phase?</h1>
+<p>Two characters share the same twenty unit inputs at twenty-five. One sees only the first base-five digit. The other can detect a hidden change in the second digit. Find a test that avoids checking every pair.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-conductor.html#kernel-visibility">Testing a character on a reduction kernel</a></p>
+<p>Modulo 25, two has order 20. Indeed 2¹⁰=−1 and 2⁴=16≠1, which exclude all proper divisors of 20 as orders. So write each unit as 2ʲ. Let ζ be a complex fifth root of unity of order five. Define A(2ʲ)=(−1)ʲ and B(2ʲ)=ζʲ.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="These are all five lifts of 1. The exponent steps by four. Test which of A and B returns to its starting value after that step." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers in one reduction fiber</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">j</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2ʲ mod 25</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 5</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">16</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">21</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">16</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>These are all five lifts of 1. The exponent steps by four. Test which of A and B returns to its starting value after that step.</figcaption>
+</figure>
+<h2>What has to happen on the kernel K?</h2>
+<p class="math" data-tex-display="\chi(uk)=\chi(u)\chi(k)" style="--fit:12.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>χ</mi><mo stretchy="false">(</mo><mi>u</mi><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\chi(uk)=\chi(u)\chi(k)</annotation></semantics></math></span></p>
+<p>Explain why this identity reduces a test on all pairs to a test on units k in K. Determine both <a href="concepts/book-conductor.html#character-conductor">conductors</a>. Verify that the definitions survive replacing j by j+20.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both −1 and ζ have twentieth power one, so the two rules are well defined. Any pair of units with the same reduction has ratio k in K. Their values therefore agree exactly when χ(k)=1. All smaller units lift, so constant values on these fibers define a character downstairs.</p>
+<p>The kernel is generated by 2⁴. Here A(16)=1 and B(16)=ζ⁴≠1. The first is nonconstant and factors through five, hence has conductor five. The second fails the only possible nontrivial reduction, so its conductor is 25.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="The fifth power in the last column shows the order of the detected phase. It does not erase the obstruction in the middle column." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the generator 16</text>
+<rect x="19" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="77.33" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">A(16)</text>
+<line x1="77.33" y1="92" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="72.36" y1="152.32" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="82.3" y1="152.32" x2="77.33" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="141.67" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="200" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">B(16)</text>
+<line x1="200" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="195.03" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="204.97" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="264.33" y="45" width="116.67" height="41" rx="5" fill="#d5e9dc"/>
+<text x="322.67" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">B(16)⁵</text>
+<line x1="322.67" y1="92" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="317.7" y1="152.32" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="327.64" y1="152.32" x2="322.67" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="19" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="77.33" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="141.67" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="200" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">ζ⁴</text>
+<rect x="264.33" y="167" width="116.67" height="42" rx="5" fill="#fcfbf2"/>
+<text x="322.67" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The fifth power in the last column shows the order of the detected phase. It does not erase the obstruction in the middle column.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare two lifts of one unit</h3>
+<p>Choose the exponent of two and then add a multiple of four. The two units still have the same first digit. Predict which character sees a difference and find a step that restores both phases.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Starting exponent<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Added exponent<select>
+<option value="4">4</option><option value="8">8</option><option value="12">12</option><option value="16">16</option><option value="20">20</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Units 1 and 16. A agrees. B changes.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Units 1 and 16. A agrees. B changes." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Compare the two phases</text>
+<circle cx="103" cy="128" r="69" fill="none" stroke="#8ba79a" stroke-width="2"/>
+<circle cx="172" cy="128" r="5" fill="#08614e"/>
+<circle cx="34" cy="127.99999999999999" r="5" fill="#08614e"/>
+<line x1="103" y1="128" x2="170" y2="128" stroke="#08614e" stroke-width="4"/>
+<circle cx="170" cy="128" r="5" fill="#08614e"/>
+<line x1="103" y1="128" x2="151" y2="128.00000000000003" stroke="#a44320" stroke-width="4"/>
+<circle cx="151" cy="128.00000000000003" r="5" fill="#a44320"/>
+<text x="103" y="232" fill="#133830" font-size="18" text-anchor="middle">A mod 2</text>
+<circle cx="297" cy="128" r="69" fill="none" stroke="#8ba79a" stroke-width="2"/>
+<circle cx="366" cy="128" r="5" fill="#08614e"/>
+<circle cx="318.3221726118714" cy="62.37710037563441" r="5" fill="#08614e"/>
+<circle cx="241.17782738812863" cy="87.44281759181935" r="5" fill="#08614e"/>
+<circle cx="241.17782738812863" cy="168.55718240818064" r="5" fill="#08614e"/>
+<circle cx="318.32217261187134" cy="193.6228996243656" r="5" fill="#08614e"/>
+<line x1="297" y1="128" x2="364" y2="128" stroke="#08614e" stroke-width="4"/>
+<circle cx="364" cy="128" r="5" fill="#08614e"/>
+<line x1="297" y1="128" x2="311.8328157299975" y2="173.65071278216737" stroke="#a44320" stroke-width="4"/>
+<circle cx="311.8328157299975" cy="173.65071278216737" r="5" fill="#a44320"/>
+<text x="297" y="232" fill="#133830" font-size="18" text-anchor="middle">B mod 5</text>
+</svg>
+<figcaption>The two circles represent character A on the left and B on the right. A long green radius is the starting phase. A shorter orange radius pointing in the same direction means the character agrees on both inputs.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A prime-power modulus can retain a higher digit. At a squarefree modulus there is a different question. Can we remove an entire prime without changing the values?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Modulo nine the powers of two are 1,2,4,8,7,5 before returning to 1. Let ω have order three. Find the conductors of j ↦ ωʲ and j ↦ (−1)ʲ on those powers.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduction modulo three sends 2² to 1. Which powers generate the kernel?</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The kernel is {1,4,7}, generated by 4=2². The first value on 4 is ω²≠1 and the second is 1. Thus the conductors are 9 and 3, since the second character is nonconstant.</p>
+<p class="answer-note">Checking only the order of a complex root of unity does not specify the modulus of the input. You need to see which inputs map to that root.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+<div class="book-links">
+
+<a href="a-smaller-modulus.html">Previous · 516 · How many digits of the address does a character use?</a>
+<a href="keep-every-odd-prime.html">Next · 518 · Can a product of signs forget a prime?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (j, h) {
+  const {line,label,point,green,rust}=experiment;
+  let svg=label(200,25,"Compare the two phases");
+  for(const [x,d,name] of [[103,2,"A"],[297,5,"B"]]){
+    const pos=(n,r)=>[x+r*Math.cos(2*Math.PI*n/d),128-r*Math.sin(2*Math.PI*n/d)];
+    svg+='<circle cx="'+x+'" cy="128" r="69" fill="none" stroke="#8ba79a" stroke-width="2"/>';
+    for(let i=0;i<d;i++)svg+=point(...pos(i,69),5,green);
+    for(const [n,len,c] of [[j,67,green],[j+h,48,rust]]){
+      const [u,v]=pos(n,len);svg+=line(x,128,u,v,c,4)+point(u,v,5,c);
+    }
+    svg+=label(x,232,name+" mod "+d);
+  }
+  return {message:"Units "+(2**j%25)+" and "+(2**(j+h)%25)+". A agrees. B "+(h%5?"changes.":"agrees."),svg};
+});
+</script>
+</body>
+</html>

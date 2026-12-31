@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>577 · Where can the new integral be continued? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-58">Volume VI</a>
+<a href="curriculum.html#unit-58">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 577 · Complete the L-function</p>
+<h1>Where can the new integral be continued?</h1>
+<p>Every Fourier term had a Mellin integral only to the right of zero. The sum of all terms will produce a function defined even at −1. The change comes from using the transformation law before bounding the sum near zero.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin.html#weight-two-completion">Completed weight-two L-function</a></p>
+<p>Let f be a form in our family with the Fricke relation established, and set g(t)=f(it/√N). Use bₙ for its Fourier coefficients. The <a href="concepts/book-mellin.html#reciprocal-decay">two endpoint bounds</a> imply absolute convergence of the integral of g(t)tˢ against dt/t for every complex s. On compact sets of s they also control all fixed powers of log t, so differentiation under the integral makes the result entire.</p>
+<p>We first identify this function with the familiar completed series in a domain where a term-by-term calculation is legal.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last row uses a symmetry of the entire function of height before integrating. It is stronger than the estimate from separate absolute values." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two convergence questions</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one term</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Re(s) &gt; 0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">at zero</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">sum of norms</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Re(s) &gt; 3/2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">guarantee</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">whole g</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">all s</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">reflect</text>
+</svg>
+<figcaption>The last row uses a symmetry of the entire function of height before integrating. It is stronger than the estimate from separate absolute values.</figcaption>
+</figure>
+<h2>How does the reflection appear?</h2>
+<p class="math" data-tex-display="\Lambda(f,s)=A(s)+wA(2-s)" style="--fit:8.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false">(</mo><mi>f</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mi>w</mi><mi>A</mi><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(f,s)=A(s)+wA(2-s)</annotation></semantics></math></span></p>
+<p>Define A(s) as the integral from one to infinity of g(t)tˢ against dt/t. Prove the display by changing variables. Also show that for σ=Re(s)&gt;3/2, Λ(f,s)=(√N/(2π))ˢΓ(s)L(f,s).</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The absolute integrals of the individual Fourier terms sum to (√N/(2π)) raised to σ times Γ(σ) times the sum of |bₙ| divided by n to the power σ. This is finite by the <a href="concepts/book-every-prime.html#divisor-majorant">divisor comparison</a>. Thus termwise integration gives the claimed product there.</p>
+<p>On (0,1) set u=1/t. The input g(1/u) becomes w u²g(u), tˢ contributes u⁻ˢ and reversing the endpoints accounts for the minus in dt/t. Hence the lower integral equals wA(2−s). Both terms are entire. Replacing s by 2−s and multiplying by w restores the original since w²=1.</p>
+<figure>
+<svg viewBox="0 0 400 201" role="img" aria-label="For the base form the sign is positive. The completed value at −1 equals the completed value at three, although the Dirichlet series argument only applied on the right." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reflection at one</text>
+<line x1="21" y1="141" x2="380" y2="141" stroke="#48695d" stroke-width="1.4"/>
+<line x1="200" y1="50" x2="200" y2="192" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M60 119 Q200 5 340 119" fill="none" stroke="#08614e" stroke-width="2.5"/>
+<line x1="323" y1="106" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<line x1="330.09" y1="117.68" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<line x1="336.12" y1="109.78" x2="340" y2="119" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="60" cy="141" r="6" fill="#08614e"/>
+<text x="60" y="171" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="340" cy="141" r="6" fill="#a44320"/>
+<text x="340" y="171" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="200" cy="141" r="6" fill="#133830"/>
+<text x="200" y="171" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>For the base form the sign is positive. The completed value at −1 equals the completed value at three, although the Dirichlet series argument only applied on the right.</figcaption>
+</figure>
+</details>
+<p class="reason">The absence of polar correction terms is a consequence of the two decay estimates. At s=−1 the gamma factor itself has a pole. The entire product forces cancellation in the continued L-function obtained by multiplying by the reciprocal gamma factor.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose the sign is negative. Write Λ(f,0) and Λ(f,2) using A(0) and A(2). What happens at one? What can be said about the continued uncompleted function at zero?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use that 1/Γ(s) is entire with a zero at zero. The level factor is never zero.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two values are A(0)−A(2) and A(2)−A(0). The value at one is A(1)−A(1)=0. Multiplying the entire completion by (2π/√N)ˢ/Γ(s) gives an entire L-function vanishing at zero, independently of whether the completion vanishes there.</p>
+<p class="answer-note">The integral is the analytic continuation of a product. Direct multiplication of a divergent series and a gamma value at a pole has no role in the proof.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=4">Andrew Sutherland · Mellin transform, Gamma and the zeta functional equation</a></p>
+<div class="book-links">
+<a href="the-two-constant-terms.html">Review · 569 · Where do the two poles come from?</a>
+<a href="control-both-ends.html">Previous · 576 · How can a cusp dominate every power?</a>
+<a href="move-the-center-carefully.html">Next · 578 · Why do the same zeros have two center lines?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

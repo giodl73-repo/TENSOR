@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>542 · Which square coefficient belongs to the series? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-55">Volume VI</a>
+<a href="curriculum.html#unit-55">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 542 · Match the coefficients at every index</p>
+<h1>Which square coefficient belongs to the series?</h1>
+<p>Two calculations agree that the trace at five is 2. At the next power one gives −6 and the other −1. Both answer useful questions. Which one enters the coefficient of 25 in the Dirichlet series?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-every-prime.html#local-series-coefficient">Coefficient of a reciprocal quadratic</a></p>
+<p>For the curve with m=3 at five, write the <a href="concepts/modular-forms-and-l-functions.html#local-euler-factor">denominator</a> as P(T)=1−2T+5T². Factor it using α=1+2i and β=1−2i, so P=(1−αT)(1−βT). The geometric <a href="concepts/book-determinant-proofs.html#power-trace-recurrence">power trace</a> αʳ+βʳ predicts the extension-field count at degree r. The reciprocal product instead multiplies two geometric series.</p>
+<figure>
+<svg viewBox="0 0 400 166" role="img" aria-label="The two outer terms add to −6. Taking one linear term from each factor contributes a real 5 between them." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">How T² is assembled</text>
+<rect x="19" y="52" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="78" y="79" font-size="17" fill="#133830" text-anchor="middle">α²</text>
+<rect x="141" y="52" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="79" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">αβ</text>
+<rect x="263" y="52" width="118" height="43" rx="5" fill="#d5e9dc"/>
+<text x="322" y="79" font-size="17" fill="#133830" text-anchor="middle">β²</text>
+<rect x="19" y="107" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="78" y="134" font-size="17" fill="#133830" text-anchor="middle">−3+4i</text>
+<rect x="141" y="107" width="118" height="43" rx="5" fill="#f9deca"/>
+<text x="200" y="134" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="263" y="107" width="118" height="43" rx="5" fill="#fcfbf2"/>
+<text x="322" y="134" font-size="17" fill="#133830" text-anchor="middle">−3−4i</text>
+</svg>
+<figcaption>The two outer terms add to −6. Taking one linear term from each factor contributes a real 5 between them.</figcaption>
+</figure>
+<h2>What determines the higher coefficients?</h2>
+<p class="math" data-tex-display="h_0=1,\quad h_1=a,\quad h_r=a h_{r-1}-p h_{r-2}" style="--fit:5.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mspace width="1em"/><msub><mi>h</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mi>h</mi><mi>r</mi></msub><mo>=</mo><mi>a</mi><msub><mi>h</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>p</mi><msub><mi>h</mi><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_0=1,\quad h_1=a,\quad h_r=a h_{r-1}-p h_{r-2}</annotation></semantics></math></span></p>
+<p>Here hᵣ is the coefficient of Tʳ in 1/P, a=α+β and p=αβ. Derive the recurrence by equating coefficients in P times its reciprocal. At r=3 compare with the power trace again.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Above degree one each coefficient of the product must vanish, so hᵣ−a hᵣ₋₁+p hᵣ₋₂=0. At five we get h₂=4−5=−1 and h₃=2·(−1)−5·2=−12. The trace sequence starts at 2,2 and follows the same recurrence by the root equation. Its next values are −6 and −22.</p>
+<p>The gap at degree three is 10, exactly αβ(α+β). More generally, for r≥2 deleting the two endpoint terms from hᵣ leaves αβ hᵣ₋₂. This explains why the same recurrence and different starting values are both necessary.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The first discrepancy reflects two eigenvalues versus one constant coefficient. The difference propagates from degree two onward." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same rule, different seed</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">h</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">−22</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−12</text>
+</svg>
+<figcaption>The first discrepancy reflects two eigenvalues versus one constant coefficient. The difference propagates from degree two onward.</figcaption>
+</figure>
+<div class="lab">
+<h3>Separate power traces from coefficients</h3>
+<p>Use m=3 and start at exponent one. Predict the gap at the next step. Compare with seven, where a zero at the prime makes both sequences vanish at every odd exponent.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="7">7</option><option value="13">13</option><option value="17">17</option>
+</select></label>
+<label>Exponent<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Trace −6. Series −1. Gap 5.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Trace −6. Series −1. Gap 5." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">m = 3    n = 25</text>
+<line x1="250.63636363636363" y1="47" x2="250.63636363636363" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Trace</text>
+<line x1="250.63636363636363" y1="78.66666666666667" x2="165" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="end">−6</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Series</text>
+<line x1="250.63636363636363" y1="142" x2="236.36363636363635" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="229.36363636363635" y="148" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Gap</text>
+<line x1="250.63636363636363" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">5</text>
+</svg>
+<figcaption>The bars share a scale. Trace uses the two eigenvalues. Series counts every monomial. The last bar subtracts trace from series.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For the translated series the <a href="concepts/book-twisted-family.html#hecke-twist-rule">good Hecke equation</a> gives exactly the h sequence. Thus c₂₅ is −1 even though counting over the field of 25 elements uses −6 and gives 32 points.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use m=5 at thirteen, where a=−6. Compute c₁₆₉, the number of points over the field of 169 elements, and the two sequences at degree three. Check the degree-three gap.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start the trace recurrence with 2 and the reciprocal recurrence with 1. The common degree-one value is negative.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We obtain h₂=36−13=23 and trace 36−26=10. The field count is 170−10=160. At degree three h₃=−138+78=−60 and the trace is −60+78=18. Their difference −78 is 13·(−6).</p>
+<p class="answer-note">The roots α and β in the display for P are the Frobenius eigenvalues. The zeros of P in the variable T are their reciprocals.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="read-a-logarithmic-derivative.html">Review · 386 · How can differentiation pick out the power traces?</a>
+<a href="disappearing-subsequences.html">Previous · 541 · Which entire subsequences vanish?</a>
+<a href="hold-the-cofactor-fixed.html">Next · 543 · Can a prime-power rule control a mixed index?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, k) {
+  let a=p;
+  for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y-x*x*x+9*x)%p===0)a--;
+  function at(first){
+    let u=first,v=a;
+    for(let i=2;i<=k;i++) [u,v]=[v,a*v-p*u];
+    return v;
+  }
+  const t=at(2),h=at(1);
+  return {message:"Trace "+experiment.signed(t)+". Series "+experiment.signed(h)+". Gap "+experiment.signed(h-t)+".",
+   svg:experiment.bars("m = 3    n = "+p**k,[["Trace",t],["Series",h],["Gap",h-t]])};
+});
+</script>
+</body>
+</html>

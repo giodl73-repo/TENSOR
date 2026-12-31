@@ -6,7 +6,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from check_lessons import Curriculum, ROOT
+from check_lessons import Curriculum, LESSONS, ROOT, UNITS
+
+
+BOOKS = ("problem-book.html", "tensor-methods.html", "proof-book.html",
+         "correspondence-book.html", "local-global-book.html")
+PATHS = (
+    ("path", "tensor", 7),
+    ("proof_path", "proof", 4),
+    ("langlands_path", "langlands", 8),
+    ("local_global_path", "local-global", 8),
+)
 
 
 class Page(HTMLParser):
@@ -84,17 +94,22 @@ def check():
     curriculum = Curriculum()
     curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     names = curriculum.lessons
-    for volume, offset in (("problem-book.html", 100), ("tensor-methods.html", 200),
-                           ("proof-book.html", 300), ("correspondence-book.html", 400)):
+    if len(names) != LESSONS or 100 * (len(BOOKS) + 1) != LESSONS:
+        problems.append("Expected one book per hundred after the foundations")
+    for index, volume in enumerate(BOOKS, 1):
+        offset = 100 * index
         if pages[volume].items != names[offset:offset+100]:
             problems.append(f"{volume} does not have the curriculum order")
     metadata = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8"))
-    if [row["unit"] for row in metadata["units"]] != list(range(11, 51)):
+    if [row["unit"] for row in metadata["units"]] != list(range(11, UNITS + 1)):
         problems.append("The unit guide needs one route per new unit")
-    if len({row["id"] for row in metadata["units"]}) != 40:
+    if len({row["id"] for row in metadata["units"]}) != UNITS - 10:
         problems.append("Repeated study route")
-    for key, path, lengths in (("path", "tensor", 7), ("proof_path", "proof", 4),
-                               ("langlands_path", "langlands", 8)):
+    if set(metadata) != {"units", *(key for key, _, _ in PATHS)}:
+        problems.append("Study metadata and the published paths disagree")
+    for key, path, lengths in PATHS:
+        if metadata[key]["id"] != path + "-path":
+            problems.append(f"Incorrect path identity for {key}")
         stops = metadata[key]["stops"]
         numbers = [n for stop in stops for n in stop["lessons"]]
         if (len(stops) != lengths or len(set(numbers)) != 4 * lengths or
@@ -129,8 +144,11 @@ def check():
                         if link.startswith("concepts/") and "#" in link)
     cards = {f"{name}#{anchor}": links for name, page in pages.items()
              if name.startswith("concepts/") for anchor, links in page.articles.items()}
-    if len(cards) != 500 or len({key.split("#")[1] for key in cards}) != len(cards):
-        problems.append("Expected 500 unique portable concept identities")
+    if len(cards) != LESSONS or len({key.split("#")[1] for key in cards}) != len(cards):
+        problems.append(f"Expected {LESSONS} unique portable concept identities")
+    for name in ("index.html", "curriculum.html"):
+        if f"{len(cards)} concept refreshers" not in (ROOT / name).read_text(encoding="utf-8"):
+            problems.append(f"Update the displayed concept total in {name}")
     if directory != Counter(cards.keys()):
         problems.append("Every concept needs exactly one entry in the home directory")
 
@@ -149,7 +167,7 @@ def check():
             problems.append(f"{name} should lead with its own concept before the proof")
         if n > 400:
             if "correspondence.css" not in page.links or page.tags["math"] != 1:
-                problems.append(f"{name} needs the Volume V styles and one equation")
+                problems.append(f"{name} needs the correspondence styles and one equation")
             if ("experiment.js" in page.links) != (page.tags["fieldset"] == 1):
                 problems.append(f"{name} has inconsistent experiment controls")
             if page.tags["fieldset"] and not page.tags["output"]:
@@ -167,11 +185,12 @@ def check():
             problems.append(f"{name} skips its successor")
         if n > 101 and names[n-2] not in page.links:
             problems.append(f"{name} skips its predecessor")
-    if len(all_used) != 400:
+    if len(all_used) != LESSONS - 100:
         problems.append("The lesson-to-concept relationships are incomplete")
+    steps = ", ".join(f"{4 * length} {path}" for _, path, length in PATHS)
     print(f"Checked {len(pages)} pages, {references} local links, {len(cards)} concepts, "
           f"{len(expanded)} expanded foundation lessons, {chart_count} illustrations "
-          f"in Volumes II–V, 28 tensor, 16 proof and 32 Langlands path steps.")
+          f"after the foundations. Path steps — {steps}.")
     return problems
 
 

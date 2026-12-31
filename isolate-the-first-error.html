@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>548 · Can two different lists sum to the same function? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-4">Local to global path · 15 of 32</a>
+<a aria-label="Previous on the Local to global path · 545 · How large can a mixed coefficient get?" href="divisor-bound-from-roots.html#local-global-track">Previous · 545</a>
+<a aria-label="Next on the Local to global path · 550 · Workshop · Can you certify every index?" href="a-complete-series-match.html#local-global-track">Next · 550</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-55">Volume VI</a>
+<a href="curriculum.html#unit-55">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 548 · Match the coefficients at every index</p>
+<h1>Can two different lists sum to the same function?</h1>
+<p>Suppose a theorem gives equality of two L-functions in a right half-plane. We want the coefficient at 79625, not just a value of the function. How could equality of sums determine that single integer?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-every-prime.html#dirichlet-uniqueness">Uniqueness by the first differing index</a></p>
+<p>First look at D(x)=3·5⁻ˣ−2·7⁻ˣ for positive real x. Both terms disappear as x grows. Multiply by 5ˣ and the first term becomes a constant. The second is now −2 times a shrinking power of 5/7.</p>
+<p>For two general <a href="concepts/primes-zeta-and-oscillation.html#dirichlet-series">Dirichlet series</a> subtract coefficients and call the result dₙ. Suppose a first nonzero difference occurs at k. The same trick leaves infinitely many later terms. A proof must control them together.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Only the remainder is shrinking in this scaled table. The original unscaled sum approaches zero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Magnify the first term</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">remainder</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−10/7</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−50/49</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−250/343</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">limit</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Only the remainder is shrinking in this scaled table. The original unscaled sum approaches zero.</figcaption>
+</figure>
+<h2>What justifies passing a limit through the sum?</h2>
+<p class="math" data-tex-display="k^xD(x)=d_k+\sum_{n&gt;k}d_n(k/n)^x" style="--fit:7.42cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>k</mi><mi>x</mi></msup><mi>D</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>&gt;</mo><mi>k</mi></mrow></munder><msub><mi>d</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mi mathvariant="normal">/</mi><mi>n</mi><msup><mo stretchy="false">)</mo><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">k^xD(x)=d_k+\sum_{n&gt;k}d_n(k/n)^x</annotation></semantics></math></span></p>
+<p>Fix a real x₀ where the difference series converges absolutely. For x≥x₀ bound the entire remainder by a constant times a single geometric factor. What happens if D vanishes for every large x?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Split x into x₀ plus x−x₀. The sum over n&gt;k of |dₙ| times (k/n) to the power x₀ is a finite constant C by absolute convergence. The remaining factors are all at most (k/(k+1)) to the power x−x₀. This tends to zero.</p>
+<p>Hence the scaled difference tends to dₖ. If D vanishes for every sufficiently large x the limit must be zero, contradicting how k was chosen. Even equality along an unbounded sequence of real x suffices.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Here y=x−x₀. The gap between k and k+1 gives a single ratio that controls the entire tail after an absolutely convergent starting point." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First possible discrepancy</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">index k</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dₖ</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">scale</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all n &gt; k</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">C rʸ</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">bound</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ratio r</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">k/(k+1)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">equals</text>
+</svg>
+<figcaption>Here y=x−x₀. The gap between k and k+1 gives a single ratio that controls the entire tail after an absolutely convergent starting point.</figcaption>
+</figure>
+<div class="lab">
+<h3>How fast does the first discrepancy emerge?</h3>
+<p>Take the scaled difference 3−2(k/j)ˣ. First choose nearby indices, then separate them. Predict how many doublings of x are needed before the scaled value is within 0.1 of three.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First k<select>
+<option value="5">5</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Second j<select>
+<option value="7">7</option><option value="6">6</option><option value="9">9</option><option value="12">12</option>
+</select></label>
+<label>Largest x<select>
+<option value="16">16</option><option value="4">4</option><option value="8">8</option><option value="32">32</option><option value="64">64</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">At x = 16 the scaled value is 2.991. Error 0.009.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="At x = 16 the scaled value is 2.991. Error 0.009." font-family="system-ui, sans-serif">
+<text x="200" y="24" fill="#133830" font-size="18" text-anchor="middle">Scaled difference up to x = 16</text>
+<text x="34" y="224" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<line x1="57" y1="219" x2="61" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="65" y1="219" x2="69" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="73" y1="219" x2="77" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="81" y1="219" x2="85" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="89" y1="219" x2="93" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="97" y1="219" x2="101" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="105" y1="219" x2="109" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="113" y1="219" x2="117" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="121" y1="219" x2="125" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="129" y1="219" x2="133" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="137" y1="219" x2="141" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="145" y1="219" x2="149" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="153" y1="219" x2="157" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="161" y1="219" x2="165" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="169" y1="219" x2="173" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="177" y1="219" x2="181" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="185" y1="219" x2="189" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="193" y1="219" x2="197" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="201" y1="219" x2="205" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="209" y1="219" x2="213" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="217" y1="219" x2="221" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="225" y1="219" x2="229" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="233" y1="219" x2="237" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="241" y1="219" x2="245" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="249" y1="219" x2="253" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="257" y1="219" x2="261" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="265" y1="219" x2="269" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="273" y1="219" x2="277" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="281" y1="219" x2="285" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="289" y1="219" x2="293" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="297" y1="219" x2="301" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="305" y1="219" x2="309" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="313" y1="219" x2="317" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="321" y1="219" x2="325" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="329" y1="219" x2="333" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="337" y1="219" x2="341" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="345" y1="219" x2="349" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="353" y1="219" x2="357" y2="219" stroke="#b0c4b4" stroke-width="2"/>
+<text x="34" y="138" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<line x1="57" y1="133" x2="61" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="65" y1="133" x2="69" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="73" y1="133" x2="77" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="81" y1="133" x2="85" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="89" y1="133" x2="93" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="97" y1="133" x2="101" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="105" y1="133" x2="109" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="113" y1="133" x2="117" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="121" y1="133" x2="125" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="129" y1="133" x2="133" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="137" y1="133" x2="141" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="145" y1="133" x2="149" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="153" y1="133" x2="157" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="161" y1="133" x2="165" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="169" y1="133" x2="173" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="177" y1="133" x2="181" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="185" y1="133" x2="189" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="193" y1="133" x2="197" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="201" y1="133" x2="205" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="209" y1="133" x2="213" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="217" y1="133" x2="221" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="225" y1="133" x2="229" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="233" y1="133" x2="237" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="241" y1="133" x2="245" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="249" y1="133" x2="253" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="257" y1="133" x2="261" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="265" y1="133" x2="269" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="273" y1="133" x2="277" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="281" y1="133" x2="285" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="289" y1="133" x2="293" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="297" y1="133" x2="301" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="305" y1="133" x2="309" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="313" y1="133" x2="317" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="321" y1="133" x2="325" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="329" y1="133" x2="333" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="337" y1="133" x2="341" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="345" y1="133" x2="349" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<line x1="353" y1="133" x2="357" y2="133" stroke="#b0c4b4" stroke-width="2"/>
+<text x="34" y="52" fill="#133830" font-size="18" text-anchor="middle">3</text>
+<line x1="57" y1="47" x2="61" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="65" y1="47" x2="69" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="73" y1="47" x2="77" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="81" y1="47" x2="85" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="89" y1="47" x2="93" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="97" y1="47" x2="101" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="105" y1="47" x2="109" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="113" y1="47" x2="117" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="121" y1="47" x2="125" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="129" y1="47" x2="133" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="137" y1="47" x2="141" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="145" y1="47" x2="149" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="153" y1="47" x2="157" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="161" y1="47" x2="165" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="169" y1="47" x2="173" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="177" y1="47" x2="181" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="185" y1="47" x2="189" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="193" y1="47" x2="197" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="201" y1="47" x2="205" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="209" y1="47" x2="213" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="217" y1="47" x2="221" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="225" y1="47" x2="229" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="233" y1="47" x2="237" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="241" y1="47" x2="245" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="249" y1="47" x2="253" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="257" y1="47" x2="261" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="265" y1="47" x2="269" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="273" y1="47" x2="277" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="281" y1="47" x2="285" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="289" y1="47" x2="293" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="297" y1="47" x2="301" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="305" y1="47" x2="309" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="313" y1="47" x2="317" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="321" y1="47" x2="325" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="329" y1="47" x2="333" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="337" y1="47" x2="341" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="345" y1="47" x2="349" y2="47" stroke="#a44320" stroke-width="2"/>
+<line x1="353" y1="47" x2="357" y2="47" stroke="#a44320" stroke-width="2"/>
+<circle cx="57" cy="219" r="4" fill="#08614e"/>
+<circle cx="76.125" cy="169.85714285714286" r="4" fill="#08614e"/>
+<circle cx="95.25" cy="134.75510204081633" r="4" fill="#08614e"/>
+<circle cx="114.375" cy="109.68221574344025" r="4" fill="#08614e"/>
+<circle cx="133.5" cy="91.77301124531442" r="4" fill="#08614e"/>
+<circle cx="152.625" cy="78.98072231808177" r="4" fill="#08614e"/>
+<circle cx="171.75" cy="69.84337308434408" r="4" fill="#08614e"/>
+<circle cx="190.875" cy="63.31669506024579" r="4" fill="#08614e"/>
+<circle cx="210" cy="58.65478218588987" r="4" fill="#08614e"/>
+<circle cx="229.125" cy="55.324844418492745" r="4" fill="#08614e"/>
+<circle cx="248.25" cy="52.946317441780536" r="4" fill="#08614e"/>
+<circle cx="267.375" cy="51.24736960127183" r="4" fill="#08614e"/>
+<circle cx="286.5" cy="50.033835429479836" r="4" fill="#08614e"/>
+<circle cx="305.625" cy="49.167025306771336" r="4" fill="#08614e"/>
+<circle cx="324.75" cy="48.547875219122375" r="4" fill="#08614e"/>
+<circle cx="343.875" cy="48.105625156516" r="4" fill="#08614e"/>
+<circle cx="363" cy="47.78973225465427" r="4" fill="#08614e"/>
+<text x="57" y="244" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="363" y="244" fill="#133830" font-size="18" text-anchor="middle">16</text>
+</svg>
+<figcaption>The dotted level is the limit 3. Each point is one integer argument. Read the last point against the scale on the left. Values in the text are rounded to three decimal places.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Once the <a href="concepts/book-every-prime.html#divisor-majorant">convergence region</a> is established we can use a modularity statement phrased as equality of L-functions or one phrased directly as equality of coefficients. The little argument above connects the two.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take D(x)=2⁻ˣ−4·4⁻ˣ. Find a positive real x where it vanishes. Scale to reveal the first difference, then find the first positive integer x where the scaled error from the limit is at most 1/16.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The scaled expression contains only one power of 1/2.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At x=2 both terms have size 1/4. Multiplying by 2ˣ gives 1−4·2⁻ˣ, which tends to one. The error is at most 1/16 when 2ˣ≥64, first attained at x=6 among positive integers.</p>
+<p class="answer-note">Equality at one value can come from cancellation. The uniqueness argument needs values escaping to the right or another reason the two analytic functions agree there.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a></p>
+<div class="book-links">
+<a href="a-sum-over-factor-pairs.html">Review · 546 · Where can the whole Dirichlet series be trusted?</a>
+<a href="pass-the-prime-cutoff.html">Previous · 547 · When may we remove a prime cutoff?</a>
+<a href="identify-the-newform.html">Next · 549 · What makes the translated form new?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (k, j, r) {
+  const {label,point,line,green,rust}=experiment;
+  let svg=label(200,24,"Scaled difference up to x = "+r);
+  for(const v of [1,2,3]){
+    const y=305-86*v;
+    svg+=label(34,y+5,v);
+    for(let i=57;i<=360;i+=8)svg+=line(i,y,i+4,y,v===3?rust:"#b0c4b4",2);
+  }
+  let value=1;
+  for(let x=0;x<=r;x++){
+    value=3-2*(k/j)**x;
+    svg+=point(57+306*x/r,305-86*value,r>32?2.3:4,green);
+  }
+  svg+=label(57,244,"0")+label(363,244,r);
+  return {message:"At x = "+r+" the scaled value is "+value.toFixed(3)+". Error "+(3-value).toFixed(3)+".",svg};
+});
+</script>
+</body>
+</html>

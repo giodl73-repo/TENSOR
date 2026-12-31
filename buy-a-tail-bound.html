@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>592 · How many coefficients bound the tail? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-60">Volume VI</a>
+<a href="curriculum.html#unit-60">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 592 · Defend a central value</p>
+<h1>How many coefficients bound the tail?</h1>
+<p>The twist by three seems to have a central value just over 1.5. Before calculating more coefficients decide how many will guarantee a tail below one hundredth. A rough upper bound on the exponential is enough to plan the work.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-value.html#central-tail">Geometric error bound at the center</a></p>
+<p>For a positive sign let S_K be the <a href="concepts/book-central-value.html#central-exponential">central sum</a> restricted to 1≤n≤K, including the factor two. The term has magnitude at most 2·(2n)rⁿ/n=4rⁿ by our coefficient estimate. At a negative sign take S_K=0 throughout.</p>
+<p>Work first with r≤0.70, verified for m=3 in the next lesson. A sum ending at index K leaves the geometric series starting at K+1. Compare two consecutive cutoffs before choosing one.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each number is rounded upward. These are allowances for the tail alone. They cover all missing coefficients whether or not most vanish." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Using seven tenths</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">K</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">first missed</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bound</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0.263644</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">19</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">20</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0.010639</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">20</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">21</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0.007448</text>
+</svg>
+<figcaption>Each number is rounded upward. These are allowances for the tail alone. They cover all missing coefficients whether or not most vanish.</figcaption>
+</figure>
+<h2>What if the true r is unknown?</h2>
+<p class="math" data-tex-display="|L(f,1)-S_K|\le\frac{4R^{K+1}}{1-R},\quad r\le R&lt;1" style="--fit:5.94cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>L</mi><mo stretchy="false">(</mo><mi>f</mi><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><msub><mi>S</mi><mi>K</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mfrac><mrow><mn>4</mn><msup><mi>R</mi><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>R</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>r</mi><mo>≤</mo><mi>R</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|L(f,1)-S_K|\le\frac{4R^{K+1}}{1-R},\quad r\le R&lt;1</annotation></semantics></math></span></p>
+<p>Justify replacing r by a rational R. Then verify the cutoff by comparing integer powers. What is the extra benefit of a small conductor?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every geometric term increases with its base on [0,1), so replacing by R before summing preserves an upper bound. At R=7/10 the bound is 40/3 times (7/10) to the power K+1. At K=19 this exceeds 1/100 because 4000·7²⁰&gt;3·10²⁰. At K=20 the corresponding inequality reverses. All larger cutoffs work.</p>
+<p>For the base conductor use R=1/3. Already K=5 gives 6/3⁶=2/243&lt;0.01. Smaller N increases the decay rate α and decreases r. The two examples need quite different numbers of terms under the same estimate.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="A smaller first omitted term helps twice. The next terms also shrink faster, reducing the geometric multiplier." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A target of one hundredth</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">R = 1/3</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2/243</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">K = 5</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">R = 7/10</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">too large</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">K = 19</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">R = 7/10</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">small enough</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">K = 20</text>
+</svg>
+<figcaption>A smaller first omitted term helps twice. The next terms also shrink faster, reducing the geometric multiplier.</figcaption>
+</figure>
+</details>
+<p class="reason">If an enclosure for S_K stays farther from zero than this tail allowance, the sign of the exact value is settled. If the interval contains zero, a different calculation may be needed to establish equality with zero.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use R=3/4 and require a tail below 1/10. Find the first K meeting the target. An independent computation encloses S_K in [0.19,0.22]. What conclusion follows? Repeat with [−0.01,0.02].</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The bound becomes 16·(3/4) to the power K+1. Test exponents 17 and 18.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two bounds are approximately 0.12027 and 0.09020. Thus K=17 is the first passing cutoff. The first interval enlarged by 0.1 gives [0.09,0.32], proving positivity. The second enlargement gives [−0.11,0.12] and is inconclusive.</p>
+<p class="answer-note">Counting nonzero terms instead of the final index changes which tail you are bounding. Record both when skipping zeros in an implementation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a></p>
+<div class="book-links">
+<a href="two-heights-as-a-check.html">Review · 589 · Can a short sum report the wrong sign?</a>
+<a href="the-central-exponential-sum.html">Previous · 591 · How can we reach the center by a convergent series?</a>
+<a href="bracket-the-exponential.html">Next · 593 · How can a decimal become a proved interval?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

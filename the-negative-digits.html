@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>554 · How much of a local number fits in a rational fraction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-56">Volume VI</a>
+<a href="curriculum.html#unit-56">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 554 · Coordinate all the places</p>
+<h1>How much of a local number fits in a rational fraction?</h1>
+<p>The ordinary fraction 7/12 is already between zero and one. At two, only a quarter of it is needed to remove the denominator. At three, a third suffices. How can one fraction split into instructions that act at just one prime each?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adeles.html#local-fraction">Local fractional part</a></p>
+<p>For x in Qₚ write <a href="concepts/book-local-fields.html#local-ball">x modulo Zₚ</a> by keeping only the negative-power digits in its local expansion. Denote their rational sum by frₚ(x). If pᵏx is integral, reduce that integral number modulo pᵏ and call the representative a, with 0≤a&lt;pᵏ.</p>
+<p>At two take k=2. Then 4x=7/3. Since 3·3≡1 modulo four, the residue of 7/3 is 21≡1. At three take k=1. The residue of 3x=7/4 is also one.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At five choose k=0 and reduce modulo one. The denominator needs no repair there." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two different reductions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pᵏx</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fr</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">7/3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/4</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">7/4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">7/12</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>At five choose k=0 and reduce modulo one. The denominator needs no repair there.</figcaption>
+</figure>
+<h2>Why is the answer independent of k?</h2>
+<p class="math" data-tex-display="\operatorname{fr}_p(x)=a/p^k,\qquad x-a/p^k\in\mathbb Z_p" style="--fit:6.58cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi mathvariant="normal">fr</mi><mo>⁡</mo></mrow><mi>p</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mi mathvariant="normal">/</mi><msup><mi>p</mi><mi>k</mi></msup><mo separator="true">,</mo><mspace width="2em"/><mi>x</mi><mo>−</mo><mi>a</mi><mi mathvariant="normal">/</mi><msup><mi>p</mi><mi>k</mi></msup><mo>∈</mo><msub><mi mathvariant="double-struck">Z</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{fr}_p(x)=a/p^k,\qquad x-a/p^k\in\mathbb Z_p</annotation></semantics></math></span></p>
+<p>Prove uniqueness from the range [0,1) and the denominator restriction. Then test whether the fractional part respects addition exactly or only up to an integer.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>If two candidates work their difference is p-integral and has power-of-p denominator. After cancellation the difference is an integer. It also lies strictly between −1 and 1, hence is zero. The construction gives existence, so choosing a larger k merely rewrites the same rational.</p>
+<p>The sum of two fractional parts still has a power-of-p denominator and differs from the original sum by a p-integral element. Subtract its ordinary integer part to reach [0,1). At three, adding 2/3 and 2/3 gives fractional part 1/3 after removing one. The discrepancy is always an integer.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The carry lies in Z₃. Its exponential with period one is trivial, which is the property needed for an additive character." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A carry at three</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2/3 + 2/3</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4/3</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">add</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4/3</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">remove 1</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/3</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">times 3</text>
+</svg>
+<figcaption>The carry lies in Z₃. Its exponential with period one is trivial, which is the property needed for an additive character.</figcaption>
+</figure>
+<div class="lab">
+<h3>Pull one prime out of a denominator</h3>
+<p>Use the same rational at several primes. Find a case with a carry of one after adding the local fractions. Which fractions change if you negate the numerator?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Numerator<select>
+<option value="7">7</option><option value="-5">−5</option><option value="5">5</option><option value="11">11</option><option value="-11">−11</option><option value="17">17</option>
+</select></label>
+<label>Denominator<select>
+<option value="12">12</option><option value="18">18</option><option value="20">20</option><option value="45">45</option><option value="63">63</option>
+</select></label>
+<label>Prime<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">At 2 the fraction is 1/4. Remaining integral part (1)/3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="At 2 the fraction is 1/4. Remaining integral part (1)/3." font-family="system-ui, sans-serif">
+<text x="200" y="37" fill="#133830" font-size="18" text-anchor="middle">Residues modulo 4</text>
+<line x1="42" y1="132" x2="358" y2="132" stroke="#08614e" stroke-width="2"/>
+<circle cx="42" cy="132" r="4" fill="#08614e"/>
+<circle cx="121" cy="132" r="9" fill="#a44320"/>
+<circle cx="200" cy="132" r="4" fill="#08614e"/>
+<circle cx="279" cy="132" r="4" fill="#08614e"/>
+<circle cx="358" cy="132" r="6" stroke="#08614e" fill="white" stroke-width="2"/>
+<text x="42" y="169" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="358" y="169" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<text x="121" y="103" fill="#a44320" font-size="18" text-anchor="middle">1/4</text>
+</svg>
+<figcaption>The axis is the half-open real interval from zero to one used to select a representative. The highlighted tick is the local fraction. The right endpoint is excluded.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Each correction is integral at all other primes. For an adele only finitely many corrections are nonzero, so we can add them to repair all its finite coordinates at once.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For q=−5/18 compute the local fractions at two and three. Check the remaining differences in the respective rings and compare the sum of the fractions with q.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At two reduce −5/9 modulo two. At three reduce −5/2 modulo nine by using the inverse of two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At two the residue is one, giving 1/2. At three the residue is −25≡2 modulo nine, giving 2/9. Subtracting separately gives −7/9 at two and −1/2 at three, both integral at the indicated prime. The sum 13/18 exceeds q by exactly one.</p>
+<p class="answer-note">Taking the numerator modulo a power of p before removing the other denominator factors generally gives a wrong digit. Those factors must be inverted in the residue ring.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/676Page/handouts/character.pdf#page=3">Keith Conrad · The character group of Q, local fractions and adeles</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=27">Bjorn Poonen · Tate’s thesis, the global pairing and Poisson summation</a></p>
+<div class="book-links">
+<a href="a-fraction-in-a-ball.html">Review · 521 · Which fractions fit in the same local ball?</a>
+<a href="a-product-equal-to-one.html">Previous · 553 · What makes a global change of scale invisible?</a>
+<a href="one-representative-per-coset.html">Next · 555 · Can a single rational repair every coordinate?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b, p) {
+  const {label,point,line,green,rust}=experiment;
+  let d=1,t=b;
+  while(t%p===0){d*=p;t/=p;}
+  let x=0;
+  while((a-t*x)%d!==0)x++;
+  let svg=label(200,37,"Residues modulo "+d)+line(42,132,358,132,green,2);
+  for(let j=0;j<d;j++){
+    svg+=point(42+316*j/d,132,x===j?9:4,x===j?rust:green);
+  }
+  svg+='<circle cx="358" cy="132" r="6" stroke="#08614e" fill="white" stroke-width="2"/>';
+  svg+=label(42,169,"0")+label(358,169,"1")+label(42+316*x/d,103,x+"/"+d,rust);
+  return {message:"At "+p+" the fraction is "+x+"/"+d+". Remaining integral part ("+experiment.signed((a-t*x)/d)+")/"+t+".",svg};
+});
+</script>
+</body>
+</html>

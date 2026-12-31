@@ -1,4 +1,4 @@
-"""Check the pinned source reading in lessons 481–490 against local Git objects.
+"""Check the pinned gln readings throughout the course against local Git objects.
 
 Read-only and optional. This checks addresses, hashes and text, not Lean
 elaboration, proof terms, transitive axioms or the mathematical interpretation.
@@ -11,7 +11,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from check_lessons import ROOT
+from check_lessons import Curriculum, ROOT
 
 
 PIN = "9924a353b78b2920c20fdf585ae0e302d6206451"
@@ -25,6 +25,18 @@ HASHES = {
 MODEL = "Results/Clauses/NumberFields/ReciprocityModels/"
 # Anchor the reading to the actual declarations at the stated lines.
 LANDMARKS = {
+    "AbcConjecture/Preliminaries/WittJets/LocalFiltration.lean": {
+        30: "def poleOrderFiltration", 50: "def locFil",
+    },
+    "AbcConjecture/Preliminaries/WittJets/WeightFiltration.lean": {
+        36: "theorem WeightedDegreeLe.mono",
+    },
+    "AbcConjecture/Foundations/WittJets/ExactJets/Lifts/LevelFiltration.lean": {
+        15: "theorem exists_window",
+    },
+    "ForMathlib/Combinatorics/IdentityTensorDecomposition.lean": {
+        9: "structure CrossingDecomposition", 29: "def levelTerm", 33: "theorem sum_levelTerm",
+    },
     "Challenge.lean": {
         8273: "def IsLocalLanglandsData", 8289: "def LLC",
         8796: "structure Fam", 8818: ".Cuspidal", 8833: "def Automorphic",
@@ -102,20 +114,21 @@ def check(checkout):
         signature = " ".join(declarations[0].split())
         require(sum(body.count(signature) for body in solutions) == 1, f"Check source text for {qualified}")
 
-    # Inspect only the ten lesson pages. Earlier books also cite other revisions.
+    # Earlier books also cite other revisions. Require every lesson on this pin.
+    expected = {53, 98, 299, *range(481, 491), 500, 599, 600}
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")
     prefix = "https://github.com/constantterm/gln/blob/" + PIN + "/"
     seen = set()
     checked = 0
-    for path in ROOT.glob("*.html"):
-        with path.open(encoding="utf-8") as stream:
-            head = stream.read(512)
-            match = re.search(r"<title>(48[1-9]|490) ·", head)
-            if not match:
-                continue
-            seen.add(int(match[1]))
-            html = head + stream.read()
+    curriculum = Curriculum()
+    curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
+    for number, name in enumerate(curriculum.lessons, 1):
+        path = ROOT / name
+        html = path.read_text(encoding="utf-8-sig")
+        if number not in expected and prefix not in html:
+            continue
+        seen.add(number)
         pointers = re.findall(r'href="(https://github\.com/constantterm/gln/[^"]+)"', html)
         require(pointers, f"No source links in {path.name}")
         for link in pointers:
@@ -126,10 +139,10 @@ def check(checkout):
                 require(lines and 1 <= int(lines[1]) <= int(lines[2] or lines[1]) <= len(files[file].splitlines()),
                         f"Out-of-range link in {path.name}: {fragment}")
             checked += 1
-    require(seen == set(range(481, 491)), "Expected ten source lessons")
+    require(seen == expected, f"Review source lessons {sorted(seen ^ expected)}")
     print(f"Read Git objects at {PIN} (independent of working-tree edits).")
     print(f"Report parent {REPORT_COMMIT}, README addition only, two report hashes agree.")
-    print(f"{len(names)} names, {len(targets)} Results signatures agree as text, {checked} source links in 10 lessons.")
+    print(f"{len(names)} names, {len(targets)} Results signatures agree as text, {checked} source links in {len(seen)} lessons.")
     print("Source checks only. No Lean build, axiom audit or proof verification was run.")
 
 

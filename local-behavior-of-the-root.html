@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>529 · Which odd primes introduce ramification? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-53">Volume VI</a>
+<a href="curriculum.html#unit-53">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 529 · Build a number one digit at a time</p>
+<h1>Which odd primes introduce ramification?</h1>
+<p>Sort every odd prime into three groups using a single integer d. We want to know whether adjoining √d leaves the field alone, enlarges the residues or changes the valuation steps.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-fields.html#quadratic-local-types">Three local types at odd primes</a></p>
+<p>At an odd prime p first test whether p divides the squarefree radicand. For a unit use the <a href="concepts/book-square-characters.html#quadratic-character">square sign</a> of d modulo p. At d=21 test 3,5,7 and 13. The distinction between the two zeros of this sign and the nonzero signs will matter when inertia acts.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The two zero entries correspond to a valuation of one. The negative sign calls for an extension but does not yet say how it is ramified." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The square root of 21</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">21 mod p</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>The two zero entries correspond to a valuation of one. The negative sign calls for an extension but does not yet say how it is ramified.</figcaption>
+</figure>
+<h2>How much of the degree goes into residues?</h2>
+<p class="math" data-tex-display="[K:\mathbf Q_p]=ef" style="--fit:17.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>K</mi><mo>:</mo><msub><mi mathvariant="bold">Q</mi><mi>p</mi></msub><mo stretchy="false">]</mo><mo>=</mo><mi>e</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">[K:\mathbf Q_p]=ef</annotation></semantics></math></span></p>
+<p>Here K is the field obtained by adjoining a single square root. For a nonzero square residue, apply the <a href="concepts/book-local-fields.html#newton-precision">simple-root lift</a>. For the nonsquare case use reduction of the monic polynomial. For a prime divisor use the <a href="concepts/book-local-fields.html#ramification-index">half-step argument</a>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At five a root 1 modulo five has derivative 2, a unit. It lifts, so K=Q₅. At thirteen the squares among units are 1,3,4,9,10,12. A root of X²−8 forces a residue extension of degree two. Since [K:Q₁₃]≤2, the prime is unramified with f=2.</p>
+<p>At three and seven write d=p·u with u a unit. The valuation of a square root on the original scale is 1/2. This forces degree two and e=2, leaving f=1. The three arguments use only oddness of the prime, the residue and the valuation of d. They exhaust all odd primes.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="In the middle row nonsquare means a nonsquare unit residue. In the first row a single chosen root generates the base field. The full split algebra would have two copies of it." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Field generated by one root</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">square</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e=1, f=1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">lifts</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">nonsquare</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e=1, f=2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">unit</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">vₚ(d)=1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e=2, f=1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">half step</text>
+</svg>
+<figcaption>In the middle row nonsquare means a nonsquare unit residue. In the first row a single chosen root generates the base field. The full split algebra would have two copies of it.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find the half step</h3>
+<p>Work only with odd primes. First mark where a square root would require an odd valuation to become even. For the other primes predict whether the residue field changes.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Parameter m<select>
+<option value="21">21</option><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="15">15</option><option value="33">33</option><option value="35">35</option>
+</select></label>
+<label>Odd prime p<select>
+<option value="13">13</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="17">17</option><option value="19">19</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">d = 21. Index 1. Residue degree 2. Field degree 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="d = 21. Index 1. Residue degree 2. Field degree 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">At 13 with d = 21</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Index</text>
+<line x1="165" y1="78.66666666666667" x2="243.5" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Residue</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Field</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>Each bar is a degree or index. The product of the ramification index and the residue degree equals the degree of the field generated by a single chosen root.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Only the last row will produce a nontrivial action that is invisible on the residue field. This is exactly the action we will need for the odd conductor exponents.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For d=−15 classify 3,5,7,17. Give a simple root at seventeen and lift it to precision 17².</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At seven the residue is −1. At seventeen try 6. Put x=6+17t and reduce (x²+15)/17 modulo seventeen.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Three and five are ramified. Seven gives an unramified quadratic since −1 is a nonsquare. At seventeen we have 6²=2=−15 modulo seventeen. The correction satisfies 3+12t=0 modulo seventeen, so t=4 and x=74. Indeed 74²+15=5491=19·289.</p>
+<p class="answer-note">An unramified extension can still be a field of degree two. Knowing e alone cannot distinguish the split and nonsplit unit cases.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec10.pdf">Andrew Sutherland · Extensions of complete discrete valuation rings</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec11.pdf">Andrew Sutherland · Totally ramified extensions</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf">Keith Conrad · Hensel’s lemma and square roots</a></p>
+<div class="book-links">
+<a href="a-half-step-in-the-valuation.html">Review · 526 · Where does a half step come from?</a>
+<a href="sign-the-radicand.html">Previous · 528 · Why does the sign matter when the curve uses a square?</a>
+<a href="workshop-place-by-place.html">Next · 530 · Workshop · Where does the sign act?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m, p) {
+  const d=m%4===1?m:-m;
+  let square=false;
+  for(let x=1;x<p;x++)if((x*x-d)%p===0)square=true;
+  const e=d%p===0?2:1, f=e===1&&!square?2:1;
+  return {message:"d = "+experiment.signed(d)+". Index "+e+". Residue degree "+f+". Field degree "+e*f+".",
+   svg:experiment.bars("At "+p+" with d = "+experiment.signed(d),[["Index",e],["Residue",f],["Field",e*f]])};
+});
+</script>
+</body>
+</html>

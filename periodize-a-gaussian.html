@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>566 · Why is the phase of a progression positive? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-57">Volume VI</a>
+<a href="curriculum.html#unit-57">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 566 · Let a Fourier transform exchange scales</p>
+<h1>Why is the phase of a progression positive?</h1>
+<p>The finite places predicted a positive phase e(aj/M) when sampling a real function on a+MZ. But the real Fourier transform uses a negative sign. We can test both signs by computing a Fourier coefficient first and evaluating the series second.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tate-integral.html#gaussian-poisson">Poisson summation on a progression</a></p>
+<p>For t&gt;0 write gₜ(x)=exp(−πt x²) and let M be a positive integer. Add the translates gₜ(x+kM) over all integers k to get a function P(x). A shift by M simply renumbers them. On [0,M] the tails and their first two derivatives are bounded by summable Gaussian tails times polynomials in k. Thus P is twice continuously differentiable.</p>
+<p>Compute its <a href="concepts/modular-forms-and-l-functions.html#fourier-coefficient">jth coefficient</a> by integrating P(x)e(−jx/M) over [0,M] and dividing by M. Shift each term by kM.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The intervals tile the line up to endpoints. The factor e(jk) is one, so all shifted integrals use the same phase." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">From one period to the line</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">k = −1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">[−M,0]</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">shift</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">k = 0</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">[0,M]</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">shift</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">k = 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">[M,2M]</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">shift</text>
+</svg>
+<figcaption>The intervals tile the line up to endpoints. The factor e(jk) is one, so all shifted integrals use the same phase.</figcaption>
+</figure>
+<h2>What happens when we evaluate at a?</h2>
+<p class="math" data-tex-display="\sum_k g_t(a+kM)=\frac1M\sum_j e(aj/M)\widehat g_t(j/M)" style="--fit:5.36cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>g</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>k</mi><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><mi>e</mi><mo stretchy="false">(</mo><mi>a</mi><mi>j</mi><mi mathvariant="normal">/</mi><mi>M</mi><mo stretchy="false">)</mo><msub><mover accent="true"><mi>g</mi><mo stretchy="true">^</mo></mover><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mi mathvariant="normal">/</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_k g_t(a+kM)=\frac1M\sum_j e(aj/M)\widehat g_t(j/M)</annotation></semantics></math></span></p>
+<p>Both sums are over all integers. Use the Fourier series theorem for a twice continuously differentiable periodic function, whose Fourier expansion converges absolutely and gives the function. Identify the coefficient and evaluate the first terms for a=2, M=6, t=1/36.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The substitution u=x+kM changes the phase to e(−ju/M)e(jk). Summing the intervals gives the whole real transform divided by M. Fourier reconstruction multiplies this coefficient by e(jx/M). Putting x=a gives the positive phase from the <a href="concepts/book-adeles.html#adelic-progression">finite-place calculation</a>.</p>
+<p>The <a href="concepts/book-tate-integral.html#real-gaussian-transform">Gaussian formula</a> at j/6 gives 6 exp(−πj²). The central term after division by six is one. Opposite frequencies pair to 2 cos(2πj/3)exp(−πj²). The first two pairs contribute −exp(−π) and −exp(−4π), giving about 0.9567825944 together with the central term.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Write r=exp(−π). For a centered real Gaussian the opposite phases combine into a cosine. The sign choice becomes visible in the individual complex coefficients before pairing." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Opposite frequencies</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">j</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2 cos</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pair</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−r</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−r⁴</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2r⁹</text>
+</svg>
+<figcaption>Write r=exp(−π). For a centered real Gaussian the opposite phases combine into a cosine. The sign choice becomes visible in the individual complex coefficients before pairing.</figcaption>
+</figure>
+</details>
+<p class="reason">At a=0 and M=1 the phases disappear. The same identity then exchanges t and its reciprocal. This is the symmetry we will integrate.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Choose a=1, M=4 and t=1/16. Find the individual phase at j=1, the total contribution from odd frequencies and the first nonconstant pair that survives. Estimate the sum using only that pair and the central term.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The phases repeat as powers of i. Pair j with −j before taking real parts.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The phase is i at j=1. Every odd pair cancels. At j=±2 both phases are −1, and the scaling cancels the factor 1/4. The first correction is −2 exp(−4π), giving approximately 0.9999930253. The next surviving pair has magnitude 2 exp(−16π).</p>
+<p class="answer-note">Even when the sum is real, dropping the imaginary parts separately would lose the individual phase information required for a general translated test.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=2">Andrew Sutherland · Fourier transform, Poisson summation and the Gaussian</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=27">Bjorn Poonen · Tate’s thesis, the global pairing and Poisson summation</a></p>
+<div class="book-links">
+<a href="a-rational-comb.html">Review · 560 · Workshop · Which rational frequencies get through?</a>
+<a href="gaussian-trades-width.html">Previous · 565 · Which real function trades width for height?</a>
+<a href="change-theta-scale.html">Next · 567 · How can one term approximate a long sum?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [500 illustrated lessons](curriculum.html) and [500 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [600 illustrated lessons](curriculum.html) and [600 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-500.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-600.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -13,6 +13,17 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [III · Tensor methods, 201–300](tensor-methods.html) | Use bases and duals, tensor over rings, compute symmetry types, compare contractions and study approximation and rank geometry. Apply these tools to homology, gluing, arithmetic and the local Langlands dictionary. |
 | [IV · Proof book, 301–400](proof-book.html) | Prove why a pattern persists. Use prime ideals, universal properties, fibers and gluing to study geometry, then use series, characters and determinants to compare a curve with a modular form. |
 | [V · Correspondence book, 401–500](correspondence-book.html) | Prove the local match at every odd prime for the running curve. Follow the data through Hecke operators, tensor products and function fields, read the formal reciprocity claim and defend a family of quadratic twists. |
+| [VI · Local to global, 501–600](local-global-book.html) | Recover the missing factors, determine the conductor and reflection sign, and defend an exact central value for a twist. |
+
+## Returning from lesson 500
+
+[Start at 501](two-zeros-two-fibers.html). On y² = x³ − 25x the count gives the same subtraction at five and seven. Try writing the two local denominators before you check the derivatives. Which one has a quadratic term?
+
+- Follow the [32-lesson path](local-global-path.html) or work through [all ten units](local-global-book.html). Compare the reduction, the action on inertia and the Euler factor. Track the minus sign from the Fricke eigenvalue to the reflection of the Mellin integral.
+- In [lesson 597](an-even-zero-at-forty-one.html), vary the cutoff for a count of triples. Try changing 41 to 17. Explain how the two curves can have the same reflection sign when only one central value vanishes.
+- In [lesson 599](a-local-claim-in-the-source.html), compare the exact local calculation with the quantifier in the pinned `gln` definition. Decide what a change at one omitted prime could affect.
+
+The [instructor guide](instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](roadmap.md#ten-volumes-and-the-question-that-joins-them) distinguishes the completed course from the later volumes planned.
 
 ## Returning from lesson 400
 
@@ -59,6 +70,6 @@ Open [Frobenius counts by fixing points](frobenius.html) to compare orbit diagra
 
 For the next step, read the introductions to OpenAI’s [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) and [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Trace how each paper defines a placed tensor, its geometric cost, and the comparison across completions of a number field. Tokuhiro Eto’s [survey](https://arxiv.org/abs/2612.39031) gives a second exposition.
 
-[Lessons 191–200](place-the-label.html) lead from one placed label to [an oral defense of a tensor bound](research-oral-exam.html). For the Lean dossier, start with the [pinned gln comparator](https://github.com/constantterm/gln/blob/9924a353b/comparator.json) and [read a declaration closely](a-declaration-is-a-claim.html). [Lessons 481–490](one-name-two-files.html) follow the declarations into the existence, matching and uniqueness fields. [Lesson 489](a-verdict-has-an-address.html) distinguishes the [dated MIT verification report](https://math.mit.edu/~drew/gln/) from a local build and the separate question of mathematical interpretation. The [optional source check](check_gln_sources.py) compares pinned Git objects, declarations and links. Record compiler and axiom checks separately from reading the source.
+[Lessons 191–200](place-the-label.html) lead from one placed label to [an oral defense of a tensor bound](research-oral-exam.html). For the Lean dossier, start with the [pinned gln comparator](https://github.com/constantterm/gln/blob/9924a353b/comparator.json) and [read a declaration closely](a-declaration-is-a-claim.html). [Lessons 481–490](one-name-two-files.html) follow the declarations into the existence, matching and uniqueness fields. [Lessons 599–600](a-local-claim-in-the-source.html) test what a cofinite comparison says about missing factors. [Lesson 489](a-verdict-has-an-address.html) distinguishes the [dated MIT verification report](https://math.mit.edu/~drew/gln/) from a local build and the separate question of mathematical interpretation. The [optional source check](check_gln_sources.py) compares pinned Git objects, declarations and links. Record compiler and axiom checks separately from reading the source.
 
 [License](../../LICENSE.md) · [Acceptance](../acceptance/tensor.md) · [Lesson production and score gate](lesson-production.md) · [Lesson rubric](lesson-rubric.md) · [TENSOR review roles](.roles/ROLE.md) · [Current material review](review.md) · [Curriculum role review](curriculum-review.md) · [Instructor guide](instructor.html)

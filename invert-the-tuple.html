@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>552 · Why can an everywhere nonzero tuple fail to have an inverse? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-5">Local to global path · 17 of 32</a>
+<a aria-label="Previous on the Local to global path · 550 · Workshop · Can you certify every index?" href="a-complete-series-match.html#local-global-track">Previous · 550</a>
+<a aria-label="Next on the Local to global path · 555 · Can a single rational repair every coordinate?" href="one-representative-per-coset.html#local-global-track">Next · 555</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-56">Volume VI</a>
+<a href="curriculum.html#unit-56">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 552 · Coordinate all the places</p>
+<h1>Why can an everywhere nonzero tuple fail to have an inverse?</h1>
+<p>An adele has real coordinate one and component p at each prime p. No coordinate vanishes. A calculator working one prime at a time would happily return an inverse. Where does that inverse live?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adeles.html#idele-condition">Idele condition</a></p>
+<p>In a field a nonzero element is invertible. In the ring A the inverse would have to satisfy a second global membership condition. At a finite place define the local unit group Zₚˣ by <a href="concepts/number-fields-and-representations.html#p-adic-valuation">valuation</a> zero. Both xₚ and its reciprocal are integral exactly when xₚ belongs to that group.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Only the middle finite valuation passes both tests. The first and third rows are allowed at a finite number of places." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What inversion does</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">entry</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">vₚ</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inverse vₚ</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/p</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">unit</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">zero</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">∞</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">absent</text>
+</svg>
+<figcaption>Only the middle finite valuation passes both tests. The first and third rows are allowed at a finite number of places.</figcaption>
+</figure>
+<h2>What are the units of the whole ring?</h2>
+<p class="math" data-tex-display="\mathbb A^\times=\mathbb R^\times\times\prod_p&#x27;(\mathbb Q_p^\times,\mathbb Z_p^\times)" style="--fit:9.16cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="double-struck">A</mi><mo>×</mo></msup><mo>=</mo><msup><mi mathvariant="double-struck">R</mi><mo>×</mo></msup><mo>×</mo><munderover><mo>∏</mo><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></munderover><mo stretchy="false">(</mo><msubsup><mi mathvariant="double-struck">Q</mi><mi>p</mi><mo>×</mo></msubsup><mo separator="true">,</mo><msubsup><mi mathvariant="double-struck">Z</mi><mi>p</mi><mo>×</mo></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb A^\times=\mathbb R^\times\times\prod_p&#x27;(\mathbb Q_p^\times,\mathbb Z_p^\times)</annotation></semantics></math></span></p>
+<p>The prime on the product means use local units outside a finite set. Prove necessity and sufficiency. Apply both tests to the opening tuple and to the diagonal number 14/9.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If xy=1 then every coordinate is nonzero. Outside the union of the exception sets for the two adeles, both valuations are nonnegative and sum to zero. Each must be zero. Conversely the reciprocal tuple of a tuple satisfying the displayed conditions is nonzero everywhere and integral outside the same finite set. It gives an inverse in A.</p>
+<p>The tuple with entries p fails at every prime since its reciprocal is never integral there. The rational 14/9 has valuations 1,−2,1 at 2,3,7 and zero elsewhere. Its reciprocal 9/14 has the opposite valuations. Both belong to A.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Both tuples have only three exceptional unit tests. A nonunit is allowed at a specified prime when it is nonzero." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A diagonal rational</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2 and 7</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 to −1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">invert</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2 to 2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">invert</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">other p</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 to 0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">invert</text>
+</svg>
+<figcaption>Both tuples have only three exceptional unit tests. A nonunit is allowed at a specified prime when it is nonzero.</figcaption>
+</figure>
+</details>
+<p class="reason">The topology on the ideles uses Zₚˣ at all but finitely many primes. This extra condition makes inversion continuous. A sequence of ideles can converge in the additive <a href="concepts/book-adeles.html#restricted-topology">adelic topology</a> while the inverses fail to converge there.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let xⱼ have every component equal to one except for the entry pⱼ at the jth prime. Does it converge to one additively? As ideles? What happens to the inverses in A?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Subtract one and look for a moving denominator. For the multiplicative test require a unit at every prime.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Each tuple is an idele. The differences have moving entry pⱼ−1, an integer, so they tend to zero in A. An idele neighborhood of one requiring units everywhere finite misses every xⱼ. For the inverses the difference 1/pⱼ−1 has valuation −1, so there is no additive convergence to one either.</p>
+<p class="answer-note">The condition applies to each tuple separately. A finite exception set for each term need not be a single finite set that works for the whole sequence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2018fa/LectureNotes26.pdf">Andrew Sutherland · The idele group, §26.1</a>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes25.pdf">Andrew Sutherland · Restricted products and adeles, §25.2</a></p>
+<div class="book-links">
+
+<a href="denominators-on-the-move.html">Previous · 551 · Can a sequence converge at every place and still escape?</a>
+<a href="a-product-equal-to-one.html">Next · 553 · What makes a global change of scale invisible?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

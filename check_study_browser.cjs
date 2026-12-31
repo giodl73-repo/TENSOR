@@ -1,9 +1,10 @@
-/** Exercise the study guides and both advanced books with Playwright, using only local files. */
+/** Exercise the study guides and the advanced books with Playwright, using only local files. */
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {join, resolve, relative, isAbsolute, sep} = require("node:path");
 
-const origin = "http://tensor.invalid/";
+// A numeric address avoids repeated host lookups. The test intercepts every request.
+const origin = "http://127.0.0.1:18858/";
 const metadata = JSON.parse(readFileSync(join(__dirname, "study-routes.json"), "utf8"));
 
 async function freshPage(browser, width, javaScriptEnabled, errors) {
@@ -119,29 +120,37 @@ async function main() {
   const {chromium} = require(resolve(folio, "node_modules/playwright"));
   const browser = await chromium.launch({executablePath});
   const errors = [];
+  const paths = Object.values(metadata).filter(entry => entry.stops);
+  const books = ["proof-book.html", "correspondence-book.html", "local-global-book.html"];
+  const size = 100 + metadata.units.length * 10;
+  assert.equal(books.length * 100, size - 300);
   try {
     for (const js of [true,false]) {
       const page = await freshPage(browser, 375, js, errors);
-      for (const path of [metadata.path, metadata.proof_path, metadata.langlands_path]) await followPath(page, path, js);
+      for (const path of paths) await followPath(page, path, js);
       await page.goto(origin + "teach-the-dictionary.html");
       await page.locator('main a[href="seven-columns.html"]').click();
       assert.equal(page.url(), origin + "seven-columns.html");
       await page.goto(origin + "workshop-prove-the-prime-match.html");
       await page.locator('main a[href="five-breaks-the-pair.html"]').click();
       assert.equal(page.url(), origin + "five-breaks-the-pair.html");
+      await page.goto(origin + "workshop-a-family-of-matches.html");
+      await page.locator('main a[href="two-zeros-two-fibers.html"]').click();
+      assert.equal(page.url(), origin + "two-zeros-two-fibers.html");
       await page.goto(origin + "index.html#concepts");
-      assert.equal(await page.locator("[data-concept]").count(), 500);
+      assert.equal(await page.locator("[data-concept]").count(), size);
       if (js) {
         await page.locator('input[type="search"]').fill("cofinite");
         assert(await page.locator('a[href$="#cofinite-matching"]').isVisible());
       }
-      console.log("All three paths, concepts and Volumes III to V with JavaScript " + (js ? "on" : "off"));
+      console.log(paths.length + " paths and " + size + " concepts with JavaScript " + (js ? "on" : "off"));
       await page.close();
     }
     for (const width of [360,1250]) {
       const page = await freshPage(browser, width, true, errors);
-      await checkBook(page, width, errors, "proof-book.html", 301);
-      await checkBook(page, width, errors, "correspondence-book.html", 401);
+      for (const [i, file] of books.entries()) {
+        await checkBook(page, width, errors, file, 301 + 100*i);
+      }
       await page.close();
     }
   } finally {

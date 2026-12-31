@@ -1,4 +1,4 @@
-"""Reproduce numerical examples from all five volumes with the standard library.
+"""Reproduce numerical examples from all six volumes with the standard library.
 
 Each check names a lesson, computes a witness independently and looks for a
 corresponding result on the page. These are examples, not proofs of the cited
@@ -1481,6 +1481,576 @@ def twisted_family_examples(check):
           "32761+1+38=32800")
 
 
+def twist_fiber(m, p):
+    """Count on this integral equation, including infinity. Inspect the affine singular locus."""
+    points = [(x, y) for x, y in product(range(p), repeat=2)
+              if (y*y-x**3+m*m*x) % p == 0]
+    singular = [(x, y) for x, y in points if (3*x*x-m*m) % p == (2*y) % p == 0]
+    return len(points)+1, singular
+
+
+def vp_integer(n, p):
+    if not n:
+        raise ValueError("Expected a nonzero integer")
+    e = 0
+    while n % p == 0:
+        n //= p
+        e += 1
+    return e
+
+
+def exceptional_examples(check):
+    check(501, twist_fiber(5, 5) == (6, [(0, 0)]) and twist_fiber(5, 7) == (8, [])
+          and twist_fiber(7, 11) == (12, []), "quadratic is 1+11T²")
+    p = 13
+    cusp = {(x, y) for x, y in product(range(p), repeat=2) if (y*y-x**3) % p == 0}
+    check(502, cusp == {(t*t % p, t**3 % p) for t in range(p)}
+          and 8*pow(12, -1, p) % p == 5 and analyze_pairs(13, 2, 0)[2] == 170,
+          "169+1=170")
+    check(503, [x for x in range(11) if x*x % 11 == 3] == [5, 6] and pow(7, 5, 11) == 10
+          and square_signs(5)[2] == -1 and square_signs(7)[2] == 1, "7⁵=10")
+    for p in prime_list(31):
+        for a in range(1, p):
+            pts = {(x, y) for x, y in product(range(p), repeat=2) if (y*y-x*x*(x+a)) % p == 0}
+            parametrized = {((t*t-a) % p, t*(t*t-a) % p) for t in range(p)}
+            if pts != parametrized | {(0, 0)} or len(pts) != p - square_signs(p)[a]:
+                raise ValueError(f"Check slopes at p={p}, a={a}")
+    check(504, [11**r+1-(-1)**r for r in (1, 2, 3)] == [13, 121, 1333], "13,121,1333")
+    check(505, analyze_pairs(7, 3, 5)[2] == 64 and counts(11, 4) == 14400
+          and series(11, 4)[4] == 121 and 11**4 == 14641, "14642−242=14400")
+    check(506, twist_fiber(3, 5) == (4, []) and twist_fiber(75, 5) == (6, [(0, 0)])
+          and twist_fiber(75, 7) == twist_fiber(3, 7), "−9·625=−5625")
+    check(507, [vp_integer(64*m**6, 7) for m in (7, 7**3)] == [6, 18]
+          and 7**6 // 7**4 == 49, "exponents are 6 and 18")
+    check(508, vp_integer(64*45**6, 3) == 12 and twist_fiber(45, 3) == (4, [(0, 0)])
+          and twist_fiber(5, 3) == (4, []), "the nonminimal cusp also has four points")
+    # F4 in the basis 1,u, with u² = u+1. The two bits are the two coefficients.
+    def mul4(x, y):
+        a, b, c, d = x & 1, x >> 1, y & 1, y >> 1
+        return (a*c ^ b*d) + 2*(a*d ^ b*c ^ b*d)
+
+    f4 = {(x, y) for x, y in product(range(4), repeat=2)
+          if mul4(y, y) == mul4(mul4(x, x), x) ^ x}
+    check(509, f4 == {(0, 0), (1, 0), (2, 2), (3, 3)} and mul4(2, 2) == 3
+          and twist_fiber(5, 2) == (3, [(1, 0)]), "Squaring gives (u+1,u+1)")
+    check(510, [twist_fiber(15, p)[0] for p in (2, 3, 5, 7, 13)] == [3, 4, 6, 8, 20]
+          and 6**2-13 == 23 and analyze_pairs(5, 2, 15)[2] == 26, "36−13=23")
+
+
+def unit_conductor(m, chi):
+    """Find the smallest divisor that retains the values on units."""
+    units = [a for a in range(m) if math.gcd(a, m) == 1]
+    for d in range(1, m+1):
+        if m % d == 0 and len({(a % d, chi(a)) for a in units}) == len({a % d for a in units}):
+            return d
+
+
+def character_product(modulus, a):
+    return math.prod(square_signs(p)[a % p] for p in prime_list(modulus) if modulus % p == 0)
+
+
+def conductor_examples(check):
+    check(511, 42**6 == 14112*388962 and 32*21**2 == 14112, "2·21⁴=388962")
+    check(512, [vp_integer(594, p) for p in (2, 3, 11)] == [1, 3, 1]
+          and vp_integer(800, 2)-2 == 3, "594/22=27")
+    check(513, all(vp_integer(-16*p**k*(4+27*p**k),p) == k
+                   for p in [5,7] for k in range(1,12)), "discriminant exponent is 9")
+    check(514, [11**3+1-square_signs(11)[a]**3 for a in (3, 7)] == [1331, 1333]
+          and all(vp_integer(-16*5*(4*a**3+135),5)==1 for a in [1,2]), "N₃=1333")
+
+    def record(c, d):
+        # y²+y=x³−x²+cx+d
+        b2, b4, b6, b8 = -4, 2*c, 1+4*d, -4*d-1-c*c
+        disc = -b2**2*b8-8*b4**3-27*b6**2+9*b2*b4*b6
+        pts = [(x,y) for x,y in product(range(11),repeat=2)
+               if (y*y+y-x**3+x*x-c*x-d)%11 == 0]
+        return disc, len(pts)+1, [(x,y) for x,y in pts if (3*x*x-2*x+c)%11 == (2*y+1)%11 == 0]
+
+    check(515, record(-10,-20) == (-161051,11,[(5,5)]) and record(0,0) == (-11,11,[(8,5)]),
+          "minimal exponents 1 and 5")
+    check(516, unit_conductor(21, lambda x:square_signs(7)[x%7]) == 7
+          and unit_conductor(15, lambda x:square_signs(5)[x%5]) == 5,
+          "The conductor is seven")
+    def cyclic_test(m, order):
+        values = {pow(2,j,m):j%order for j in range(20 if m == 25 else 6)}
+        return unit_conductor(m, values.__getitem__)
+    check(517, [cyclic_test(m,n) for m,n in [(25,2),(25,5),(9,3),(9,2)]] == [5,25,9,3],
+          "conductors are 9 and 3")
+    check(518, [character_product(35,x) for x in (31,22)] == [-1,-1]
+          and all(unit_conductor(m,lambda x:character_product(m,x)) == m
+                  for m in range(1,100,2) if all(m%(p*p) for p in prime_list(m))),
+          "Both signs equal −1")
+    check(519, math.lcm(96,160) == 480 and 288%32 == 0 and 96%160 and 160%96, "Γ₀(480)")
+    check(520, [character_product(33,x) for x in [13,23]] == [-1,-1]
+          and [vp_integer(34848,p) for p in (2,3,11)] == [5,2,2]
+          and 32*35**2 == 39200, "32·1089=34848")
+
+
+def local_field_examples(check):
+    def v(x,p):
+        return vp_integer(x.numerator,p)-vp_integer(x.denominator,p)
+
+    points = [Q(i,9) for i in (2,29,5)]
+    check(521, [v(x,3) for x in points] == [-2]*3
+          and [v(points[j]-points[i],3) for i,j in ((0,1),(0,2),(1,2))] == [1,-1,-1],
+          "common depth is −1")
+    branch = [2*sum(5**i for i in range(k)) for k in range(1,9)]
+    check(522, branch[:4] == [2,12,62,312] and all(v(Q(x)+Q(1,2),5)==k
+          for k,x in enumerate(branch,1)), "2,12,62,312")
+    sums = [sum((-14)**i for i in range(k)) for k in range(1,9)]
+    check(523, sums[2] == 183 and all(v(x-Q(1,15),p)==k
+          for k,x in enumerate(sums,1) for p in (2,7)), "2745=1+2744")
+    def newton(x):
+        return x-(x*x+1)/(2*x)
+
+    check(524, newton(newton(Q(5))) == Q(119,120) and 239**2+1==2*13**4
+          and newton(newton(Q(2))) == Q(-7,24) and 182**2+1==53*5**4, "33125=53·625")
+    for n in range(3,12):
+        if {r*r % (2**n) for r in range(1,2**n,2)} != set(range(1,2**n,8)):
+            raise ValueError(f"Odd squares at depth {n}")
+    check(525, all((x*x+7)%2**n==0 for n,x in enumerate([1,5,5,21],3))
+          and 41**2-17 == 13*128, "441+7=448=7·64")
+    # The norm of a+bπ is a²−π²b². Check its valuation by direct cancellation.
+    check(526, all(vp_integer(a*a-d*b*b,p) == min(2*vp_integer(a,p),1+2*vp_integer(b,p))
+          for p,d in ((5,5),(7,21)) for a,b in product(range(1,51),repeat=2))
+          and vp_integer(49**2-21*14**2,7) == 3, "giving 3. The inverse has value −1")
+    check(527, all((u*u-u-3)%2 for u in (0,1)) and 1+4*3 == 13, "θ²−θ−3=0")
+    check(528, [((1-d)//4)%2 for d in [-15,21,33,-35]] == [0,1,0,1]
+          and (1-21)//4 == -5 and (1+35)//4 == 9, "−5 and 9")
+    check(529, [square_signs(p)[-15%p] for p in (3,5,7,17)] == [0,0,-1,1]
+          and 74**2+15 == 19*289, "5491=19·289")
+    check(530, (-35)%8 == 5 and [square_signs(p)[-35%p] for p in (3,5,7,19)] == [1,0,0,-1],
+          "X²−X+9")
+
+
+def inertia_examples(check):
+    lifts = [(i,j) for i,j in product(range(125),repeat=2) if (i%25,j%25)==(13,9)]
+    check(531, (88,84) in lifts and len(lifts)==25 and (41%27,75%27)==(14,21),
+          "5·5=25 continuations")
+    def frob_data(p):
+        n, singular = twist_fiber(1,p)
+        if singular:
+            raise ValueError(f"Expected good reduction at {p}")
+        a = p+1-n
+        return a, Q(a,p)
+
+    check(532, [frob_data(p) for p in (5,13)]==[(-2,Q(-2,5)),(6,Q(6,13))],
+          "arithmetic trace is 6/13")
+    # The second coordinate is y/(d sqrt(d)). Compare squares over Q.
+    check(533, all(Q(y*y,d**3)==Q(x,d)**3-Q(x,d)
+                   for d,x,y in [(5,-4,6),(-7,25,120)]), "25³−49·25=14400=120²")
+    box = list(product(range(-2,3), repeat=2))
+    fixed = [{v for v in box if action(*v)==v}
+             for action in (lambda x,y:(x+3*y,y), lambda x,y:(x,2*x+y))]
+    check(534, [len(a) for a in fixed]==[5,5] and fixed[0]&fixed[1]=={(0,0)},
+          "first equation forces y=0")
+    perms = list(permutations(range(3)))
+    rotations = [t for t in perms if t[1]==(t[0]+1)%3]
+    def cost(groups, dim):
+        # Average the character of the permutation module, removing its
+        # constant summand when dim is two.
+        total = 0
+        for group in groups:
+            trace_sum = sum(sum(i==j for i,j in enumerate(t))-(3-dim) for t in group)
+            total += Q(len(group)*dim-trace_sum,len(groups[0]))
+        return total
+
+    check(535, cost([perms,rotations],2)==3 and cost([rotations]*3,3)==6,
+          "Swan sum is 2+2=4")
+    check(536, all(math.gcd(p**r,2)==1 for p in (3,11) for r in range(1,10))
+          and [twist_fiber(33,p)[0] for p in [3,5,11]]==[4,4,12],
+          "Both exponents are two")
+    check(537, [(-m)%8 for m in (11,15)]==[5,1]
+          and all(vp_integer(32*m*m,2)==5 for m in range(1,101,2)),
+          "−11≡5, giving value −1")
+    residues = [(x**3-25*x)%13 for x in range(13)]
+    check(538, [residues[x] for x in (2,3,4,6,7,9,10,11)]==[10,4,3,1,12,10,9,3]
+          and twist_fiber(5,13)==(20,[]) and twist_fiber(3,17)==(20,[]),
+          "10,4,3,1,12,10,9,3")
+    check(539, 13*65==13**2*5 and twist_fiber(5,13)==(20,[])
+          and all((5*5)%p==0 or twist_fiber(25,p)==twist_fiber(1,p)
+                  for p in prime_list(59)), "13·65=13²·5")
+    check(540, 1485==9*3*5*11 and 32*1485**2==81*871200
+          and 2**5*3**2*5**2*7**2==352800, "32·27225=871200")
+
+
+def filtered_theta(m, n):
+    if n%2==0 or math.gcd(n,m)>1:
+        return 0
+    return character_product(m,n)*sum(theta_terms(n))
+
+
+def series_examples(check):
+    def coeffs(m, indices):
+        return [filtered_theta(m,n) for n in indices]
+
+    check(541, coeffs(21,[11*i for i in range(1,12)])==[0]*10+[-11]
+          and coeffs(5,[2,4,5,25,7,49])==[0,0,0,0,0,-7], "first term −11q¹¹")
+    check(542, coeffs(5,[13**i for i in range(4)])==[1,-6,23,-60]
+          and analyze_pairs(13,2,5)[2]==160
+          and ((-3+2j)**3).real*2==18, "difference −78")
+    check(543, coeffs(7,[5*13**i for i in range(4)])==[2,-12,46,-120]
+          and coeffs(3,[13*5**i for i in range(4)])==[6,12,-6,-72],
+          "72−26=46")
+    check(544, coeffs(3,[15925,17])==[42,-2]
+          and coeffs(5,[8281,5*8281,7*8281])==[-161,0,0],"15925=25·49·13")
+    def divisor_count(n):
+        return sum(n%i==0 for i in range(1,n+1))
+
+    check(545, divisor_count(8281)*math.isqrt(8281)==819 and 2*8281==16562
+          and all(filtered_theta(7,n)**2<=n*divisor_count(n)**2 for n in range(1,401)),
+          "first bound is 819")
+    def integral_bound(sigma):
+        return (1+1/(sigma-Q(3,2)))**2
+
+    check(546, [integral_bound(x) for x in (Q(5,2),2,Q(7,4),Q(8,5))]==[4,9,25,121]
+          and sum(Q(divisor_count(n),n*n) for n in range(1,13))==
+          sum(Q(1,(a*b)**2) for a,b in product(range(1,13),repeat=2) if a*b<=12),
+          "1+10)²=121")
+    check(547, Q(4,400)==Q(1,100)<Q(4,399) and 400**2<2**18==262144
+          and math.gcd(math.factorial(100), math.factorial(100)+1)==1,
+          "Y=160000")
+    check(548, 3-2*Q(5,7)**2==Q(97,49) and Q(1,2)**2==4*Q(1,4)**2
+          and next(i for i in range(1,10) if Q(4,2**i)<=Q(1,16))==6,
+          "first attained at x=6")
+    eta = eta_coefficients(32)
+    check(549, [eta[n]+(2*eta[n//3] if n%3==0 else 0) for n in [1,3,5,15]]==[1,2,-2,-4]
+          and eta[10]+3*eta[5]==-6, "second 1,2,−2,−4")
+    check(550, 32*33**2==34848 and divisor_count(79625)==24
+          and coeffs(33,[79625,11*79625])==[-504,0]
+          and coeffs(15,[91,8281,24843])==[0,-161,0], "(−12)(−7)(−6)=−504")
+
+
+def local_fraction(q, p):
+    d = p**vp_integer(q.denominator, p)
+    if d==1:
+        return Q(0)
+    return Q((q.numerator*pow(q.denominator//d,-1,d))%d,d)
+
+
+def adelic_measure_examples(check):
+    def v(q,p):
+        return vp_integer(q.numerator,p)-vp_integer(q.denominator,p)
+
+    primes = [2]+prime_list(43)
+    check(551, all(v(Q(1,p),p)==-1 and v(Q(p),p)==1
+                   and v(Q(p-1,p),p)==-1 for p in primes),
+          "valuation at the moving prime is −1")
+    check(552, [v(Q(14,9),p) for p in (2,3,7)]==[1,-2,1]
+          and all(v(Q(p-1),p)==0 for p in primes), "valuations 1,−2,1")
+    check(553, Q(-7,25)*(-10)==Q(14,5) and
+          all(abs(q)*math.prod(Q(p)**-v(q,p) for p in primes)==1
+              for q in [Q(14,9),Q(-7,25),Q(-4,3),Q(77,169)]),
+          "rational unit at every prime")
+    for n,d in product(range(-19,20),range(1,22)):
+        q = Q(n,d)
+        if (sum(local_fraction(q,p) for p in primes)-q).denominator!=1:
+            raise ValueError(f"Global phase mismatch at {q}")
+    check(554, [local_fraction(Q(-5,18),p) for p in (2,3)]==[Q(1,2),Q(2,9)]
+          and Q(1,2)+Q(2,9)+Q(5,18)==1,"sum 13/18")
+    def reduce_tuple(real, finite):
+        r = sum(local_fraction(x,p) for p,x in finite.items())
+        q = r+math.floor(real-r)
+        if not all(local_fraction(finite.get(p,0)-q,p)==0 for p in primes):
+            raise ValueError(f"Missing local correction for {q}")
+        return q,real-q
+
+    check(555, reduce_tuple(Q(13,6), {2:Q(3,4),5:Q(2,5)})==(Q(43,20),Q(1,60))
+          and reduce_tuple(Q(-7,10), {3:Q(4,9),7:Q(3,7)})==(Q(-71,63),Q(269,630)),
+          "final real coordinate is 269/630")
+    check(556, [local_fraction(Q(11,20),p) for p in (2,5)]==[Q(3,4),Q(4,5)]
+          and (Q(3,4)-Q(11,20))%1==Q(1,5), "turn 3/4−11/20=1/5")
+    check(557, [local_fraction(Q(45,3**k),3) for k in range(4)]==[0,0,0,Q(2,3)]
+          and [local_fraction(Q(4,k),2) for k in (1,2,4,3,9,8)]==[0]*5+[Q(1,2)],
+          "test at 1/8 produces 1/2")
+    check(558, Q(5)**-v(Q(2,125),5)/25==5
+          and all(v(Q(2*(3+25*j),125),5)==-3 for j in range(125)),
+          "mass starts at 1/25 and becomes 125/25=5")
+    def phase(t):
+        return cmath.exp(2j*math.pi*float(t))
+
+    def ball_proxy(p,a,k,y):
+        # Average over enough residues of the translated ball for this y.
+        length = p**max(0,-v(y,p)-k)
+        return sum(phase(local_fraction((a+p**k*j)*y,p)) for j in range(length))/(length*p**k)
+
+    check(559, all(abs(ball_proxy(5,a,1,y)-result)<1e-12 for a in [3,8]
+                   for y,result in [(Q(2,5),phase(Q(1,5))/5),(Q(1,25),0),(Q(10),0.2)]),
+          "e(6/5)/5=e(1/5)/5")
+    check(560, [n for n in range(-19,20) if (n+1)%12==0]==[-13,-1,11]
+          and all(abs(math.prod(ball_proxy(p,-1,v(12,p),y) for p in (2,3))-expected)<1e-12
+                  for y,expected in [(Q(5,12),phase(Q(7,12))/12),(Q(1,8),0)]),
+          "e(−5/12)/12=e(7/12)/12")
+
+
+def zeta_integral_examples(check):
+    def measure(p,k):
+        return Q(p)**-k * (1-Q(1,p))
+
+    check(561, sum(measure(3,k) for k in range(-2,2))==Q(80,9)
+          and all(measure(5,k)*Q(5)**k/(1-Q(1,5))==1 for k in range(-9,10)),
+          "9−1/9=80/9")
+    def geometric(p,h,s):
+        return Q(p)**(-h*s)/(1-Q(p)**-s)
+
+    check(562, geometric(3,2,2)==Q(1,72)
+          and [geometric(5,h,1) for h in (-1,0,1)]==[Q(25,4),Q(5,4),Q(1,4)],
+          "25/4−5/4=5")
+    def shell(p,k,inverse):
+        signs = [(-1)**k*x for x in square_signs(p)[1:]]
+        return sum(Q(c**(1-int(inverse)),p-1) for c in signs)*Q(p)**(-2*k)
+
+    check(563, [shell(3,k,inv) for k,inv in [(0,False),(0,True),(1,True)]]==[0,1,Q(1,9)]
+          and shell(5,0,False)==0 and shell(5,0,True)==1, "answers are 0,1,1/9")
+    check(564, [n for n in range(1,100) if vp_integer(n,2)==1 and vp_integer(n,3)>=2]
+          ==[18,54,90] and (1-Q(1,4))*Q(1,18)**2==Q(1,432), "(1/324)(3/4)=1/432")
+    # Direct quadrature is a numerical consistency check of the normalization.
+    step = 1/400
+    ft = sum(3*cmath.exp(-9*math.pi*(j*step-2)**2-2j*math.pi*j*step/4)
+             for j in range(1601))*step
+    check(565, abs(ft+math.exp(-math.pi/144))<1e-12,"−exp(−π/144)")
+
+    def progression(a,m,t):
+        return math.fsum(math.exp(-math.pi*t*(a+j*m)**2) for j in range(-80,81))
+
+    check(566, abs(progression(2,6,1/36)-0.9567825944)<1e-11
+          and abs(progression(1,4,1/16)-0.9999930253)<2e-11,
+          "0.9999930253")
+    r = Q(1,23**9)
+    h = Q(1,250000)
+    check(567, sum(Q(314,100)**j/math.factorial(j) for j in range(11))>23
+          and 6*r/(1-r**3)<Q(4,10**12) and 4*h**4/(1-h**5)<Q(11,10**22)
+          and abs(progression(0,1,1/9)-3)<4e-12,
+          "below 1.1·10⁻²¹")
+    integral = 2*step*math.fsum((j*step)**3*math.exp(-4*math.pi*(j*step)**2)
+                               for j in range(2001))
+    check(568, abs(integral-1/(16*math.pi**2))<1e-11, "1/(16π²)")
+    correction = lambda s: Q(1,s-1)-Q(1,s)
+    check(569, correction(3)==correction(-2)==Q(1,6)
+          and all(correction(s)*s*(s-1)==1 for s in range(-50,51) if s not in (0,1)),
+          "Both corrections are 1/6")
+    def dual_ratio(p,k,w):
+        return Q(p)**-k*geometric(p,-k,w)/geometric(p,0,w)
+
+    check(570, dual_ratio(2,2,-2)*dual_ratio(3,1,-2)==Q(1,1728)
+          and dual_ratio(2,1,-1)*dual_ratio(3,1,-1)==Q(1,36), "12⁻³=1/1728")
+
+
+def axis_base(t, terms=110):
+    """Truncated product for the example on the positive imaginary axis."""
+    q = math.exp(-2*math.pi*t/math.sqrt(32))
+    return q*math.prod((1-q**(4*j))**2*(1-q**(8*j))**2
+                       for j in range(1,terms+1))
+
+
+def completion_examples(check):
+    coeffs = eta_coefficients(17)
+    check(571, Q(coeffs[5],(2*5)**2)==Q(-1,50) and Q(coeffs[13],13**3)==Q(6,2197)
+          and coeffs[13]*math.factorial(3)==36, "6/13³=6/2197")
+    check(572, 288*Q(1,12)*Q(1,24)==1 and 288**2==82944==81*32**2
+          and 800*Q(1,20)*Q(1,40)==1,"288²=82944")
+    w = [[0,-1],[32,0]]
+    u = [[1,1],[0,1]]
+    check(573, mm(w,w)==[[-32,0],[0,-32]] and mm(w,u)==[[0,-1],[32,32]]
+          and 32/(32j+32)**2==-1j/64, "1/(32·2i)=−i/64")
+    check(574, Q(6,5)/(4*Q(-3,10))==-1
+          and math.isclose(axis_base(1/3)/axis_base(3),9,abs_tol=1e-10),
+          "4g(2)=−6/5")
+    check(575, Q(3+12,12)==Q(5,4) and (-12j)*(-3j)==-36
+          and all(math.isclose(axis_base(1/t),t*t*axis_base(t),rel_tol=1e-11)
+                  for t in (1,2,3,4,5,7,9)), "leading exponent is (3+12)/12=5/4")
+    check(576, sum(Q(2*n,4**n) for n in range(1,16))<Q(8,9)==2*Q(1,4)/Q(3,4)**2
+          and all(axis_base(t)<=2*math.exp(-2*math.pi*t/math.sqrt(32))/
+                  (1-math.exp(-2*math.pi/math.sqrt(32)))**2 for t in range(1,20)),
+          "150 exp(−10)")
+    # Integrate directly in the log coordinate on a symmetric finite mesh.
+    mesh = [(j/100,axis_base(math.exp(j/100))) for j in range(-240,241)]
+    def sample(s):
+        return math.fsum(g*math.exp(s*x) for x,g in mesh)/100
+
+    check(577, abs(sample(-1)-sample(3))<1e-11 and sample(3)>0,
+          "completed value at −1 equals the completed value at three")
+    s = 7/4+3j
+    check(578, 1-(s-.5)==2-s-.5==-.25-3j
+          and abs(abs((-3+2j)/math.sqrt(13))-1)<1e-14,
+          "−1/4−3i")
+    moment = math.fsum(x*g*math.exp(x) for x,g in mesh)
+    check(579, abs(moment)<1e-10 and sample(1)>0 and
+          max(abs(t*axis_base(t)-.21684530223565662) for t in [.5,2])<1e-12,
+          "first derivative integrates u h(u)")
+    # The odd axis model has g(1/t) = -t²g(t) regardless of modularity.
+    def odd_moment(s):
+        return math.fsum(x*math.exp((s-1)*x-x*x) for x,_ in mesh)
+
+    check(580, odd_moment(1)==0 and abs(odd_moment(3)+odd_moment(-1))<1e-10
+          and abs(odd_moment(3))>1 and abs(sample(1)*math.pi*2/math.sqrt(32)-.6555)<.0001,
+          "at shifted u=1/2")
+
+
+def scaled_curve_sum(m, t, k):
+    rate = 2*math.pi*t/math.sqrt(32*m*m)
+    return math.fsum(filtered_theta(m,n)*math.exp(-rate*n) for n in range(1,k+1))
+
+
+def reflection_examples(check):
+    def sign(m,n):
+        return character_product(m,n)
+
+    def fourier(m,n):
+        return sum(sign(m,a)*cmath.exp(2j*math.pi*a*n/m) for a in range(m))
+
+    for m in [3,5,7,11,15,21,33,35]:
+        g = fourier(m,1)
+        if any(abs(fourier(m,n)-sign(m,n)*g)>1e-10 for n in range(m)):
+            raise ValueError(f"Unexpected character transform at {m}")
+    check(581, abs(fourier(21,6))<1e-12 and sign(21,8)==sign(21,11)==-1
+          and [a for a in range(1,15) if sign(15,a)==1]==[1,2,4,8], "8·6−6=42")
+    check(582, abs(fourier(35,1)**2+35)<1e-10
+          and abs(sum(abs(fourier(35,k))**2 for k in range(35))-840)<1e-9,
+          "35·24=840")
+    eta = eta_coefficients(65)
+    check(583, [round((eta[k]*fourier(21,k)/fourier(21,1)).real) for k in (5,25,49,65)]
+          ==[-2,-1,0,12], "−2,−1,0,12")
+
+    def partner_map(m):
+        return {a:-pow(32*a,-1,m)%m for a in range(1,m) if math.gcd(a,m)==1}
+
+    check(584, [partner_map(15)[k] for k in (1,2,4,8)]==[7,11,13,14]
+          and partner_map(5)=={1:2,2:1,3:4,4:3}, "2↔11")
+    def shift(x):
+        return [[1,x],[0,1]]
+
+    for m in range(3,60,2):
+        partners = partner_map(m)
+        for a,b in partners.items():
+            gamma = [[(1+32*a*b)//m,a],[32*b,m]]
+            left = mm(shift(Q(a,m)),[[0,-1],[32*m*m,0]])
+            right = mm(mm(gamma,[[0,-1],[32,0]]),shift(Q(b,m)))
+            if partners[b]!=a or left!=[[v*m for v in row] for row in right]:
+                raise ValueError(f"Translation mismatch at {m} on {a}")
+    check(585, mm(shift(Q(2,15)),[[0,-1],[7200,0]])==[[960,-1],[7200,0]]
+          and 47*15-352*2==1, "705−704=1")
+    check(586, all(sign(m,b)==sign(m,-32)*sign(m,a)
+                   for m in [3,5,15,21,35] for a,b in partner_map(m).items())
+          and partner_map(21)[1]==19 and sign(21,19)==-1,
+          "The level is 14112")
+    def centered(p,a):
+        return [(i*a+p//2)%p-p//2 for i in range(1,p//2+1)]
+
+    check(587, centered(11,3)==[3,-5,-2,1,4]
+          and all((-1)**sum(x<0 for x in centered(p,a))==square_signs(p)[a]
+                  for p in prime_list(97) for a in range(1,p)),
+          "3,−5,−2,1,4")
+    check(588, [sign(m,-32) for m in [33,41,55,77,105]]==[1,1,-1,-1,1]
+          and all(sign(m,-32)==(-1)**(m//4) for m in range(1,300,2)
+                  if not any(m%(p*p)==0 for p in prime_list(math.isqrt(m)))),
+          "residues are 1,1,7,5,1")
+    def error_bound(m,t,k):
+        r = math.exp(-math.pi*t/(m*math.sqrt(8)))
+        return 2*r**(k+1)*(k+1-k*r)/(1-r)**2
+
+    check(589, round(scaled_curve_sum(5,.5,100),6)==-2.266370
+          and round(scaled_curve_sum(7,.5,200),6)==-3.429487
+          and error_bound(5,.5,100)<.028 and error_bound(5,2,100)<1e-15
+          and error_bound(7,.5,200)<.00067 and error_bound(7,2,200)<.000001,
+          "positive sign 6.858975")
+    check(590, sign(35,-32)==1 and sign(77,-32)==-1 and 32*77**2==189728
+          and partner_map(35)[1]==partner_map(77)[1]==12, "32·5929=189728")
+
+
+def ternary_slices(m,h):
+    """Count both signs in x,y, returning one slice for each nonnegative z."""
+    def binary(r):
+        total = 0
+        for a in range(-math.isqrt(r//2),math.isqrt(r//2)+1):
+            t = r-2*a*a
+            if math.isqrt(t)**2==t:
+                total += 1 if t==0 else 2
+        return total
+
+    return [binary(m-h*z*z) for z in range(math.isqrt(m//h)+1)]
+
+
+def tunnell_data(m):
+    def count(h):
+        v = ternary_slices(m,h)
+        return 2*sum(v)-v[0]
+
+    a,b = count(8),count(32)
+    return a,b,b-Q(a,2)
+
+
+def central_examples(check):
+    def truncated(m,k):
+        r = math.exp(-math.pi/(2*math.sqrt(2)*m))
+        return (1+character_product(m,-2))*math.fsum(
+            filtered_theta(m,n)*r**n/n for n in range(1,k+1))
+
+    check(591, round(truncated(1,5),7)==.6555443 and round(truncated(3,13),7)==1.5142732
+          and truncated(5,13)==0, "12r¹³/13")
+    def tail(x,k):
+        return 4*x**(k+1)/(1-x)
+
+    check(592, tail(Q(7,10),19)>Q(1,100)>tail(Q(7,10),20)
+          and tail(Q(3,4),16)>Q(1,10)>tail(Q(3,4),17), "K=17 is the first passing cutoff")
+    def arc(x,k):
+        return sum(Q((-1)**j,(2*j+1)*x**(2*j+1)) for j in range(k+1))
+
+    def alt(q,k):
+        return sum((-q)**j/math.factorial(j) for j in range(k+1))
+
+    def edges(m):
+        return Q(314159,282844*m),Q(314160,282842*m)
+
+    def bounds(m,l,u):
+        a,b = edges(m)
+        return l<alt(b,11)<alt(a,12)<u
+
+    a,b = edges(3)
+    check(593, Q(314159,100000)<16*arc(5,5)-4*arc(239,2)<16*arc(5,4)-4*arc(239,1)
+          <Q(314160,100000) and Q(141421,100000)**2<2<Q(141422,100000)**2
+          and bounds(1,Q(32931,100000),Q(32933,100000))
+          and bounds(3,Q(69056,100000),Q(69057,100000))
+          and Q(6905637,10**7)<alt(b,5)<alt(a,6)<Q(69056997,10**8),
+          "P₆(a)<0.69056997")
+
+    def enclose(m,l,u,k):
+        low = high = Q(0)
+        for n in range(1,k+1):
+            a = Q(2*filtered_theta(m,n),n)
+            low += min(a*l**n,a*u**n)
+            high += max(a*l**n,a*u**n)
+        return low,high,tail(u,k)
+
+    x,y,h = enclose(1,Q(32931,100000),Q(32933,100000),13)
+    z,w,g = enclose(3,Q(69056,100000),Q(69057,100000),13)
+    check(594, Q('0.655490')<x<y<Q('0.655532') and h<Q('0.000002')
+          and Q('1.514247')<z<w<Q('1.514279') and g<Q('0.073')
+          and tail(Q('0.69057'),20)<Q('0.00544'), "0.655488<L(E₁,1)<0.655534")
+    check(595, ternary_slices(17,8)==[4,6] and tunnell_data(17)==(16,4,-4)
+          and tunnell_data(11)==(12,4,-2), "D(17)=−4")
+    check(596, tunnell_data(33)==(16,12,4) and tunnell_data(3)==(4,4,2)
+          and Q('2.53')<16*Q('0.655488')/Q('4.13')
+          <16*Q('0.655534')/Q('4.12')<Q('2.55'), "16/√33")
+    # Independent enumeration of all ordered, signed triples, including zeros.
+    for m in range(1,106,2):
+        for h,r in zip([8,32],tunnell_data(m)[:2],strict=True):
+            if r!=sum(2*x*x+y*y+h*z*z==m for x,y,z in
+                      product(range(-8,9),range(-11,12),range(-4,5))):
+                raise ValueError(f"Signed count mismatch for {m}, {h}")
+    check(597, tunnell_data(41)==(32,16,0) and tunnell_data(35)==(24,8,-4)
+          and -1.2e-8<truncated(41,500)<-1.1e-8, "16−16=0")
+    check(598, (-9)**3+9*41**2==120**2 and 9**2+40**2==41**2 and Q(9*40,72)==5
+          and all(twist_fiber(m,p)==(p+1,[]) for m in (5,41) for p in (3,7)),
+          "−729+15129=14400")
+    check(599, twist_fiber(3,17)==(20,[]) and twist_fiber(5,13)==(20,[])
+          and (-1+4j)*(-1-4j)==17 and filtered_theta(3,9)==0, "−1±4i")
+    check(600, 32*65**2==135200 and tunnell_data(65)==(32,16,0)
+          and twist_fiber(35,13)==(8,[]) and filtered_theta(35,169)==23
+          and twist_fiber(65,17)==(20,[]) and filtered_theta(65,289)==-13,
+          "4−17=−13")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -1528,7 +2098,17 @@ def verify():
     adelic_examples(check)
     source_reading_examples(check)
     twisted_family_examples(check)
-    missing = set(range(1, 501)) - findings.keys()
+    exceptional_examples(check)
+    conductor_examples(check)
+    local_field_examples(check)
+    inertia_examples(check)
+    series_examples(check)
+    adelic_measure_examples(check)
+    zeta_integral_examples(check)
+    completion_examples(check)
+    reflection_examples(check)
+    central_examples(check)
+    missing = set(range(1, 601)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

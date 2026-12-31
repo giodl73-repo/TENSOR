@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>572 · Why put the square root of the level in the argument? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-58">Volume VI</a>
+<a href="curriculum.html#unit-58">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 572 · Complete the L-function</p>
+<h1>Why put the square root of the level in the argument?</h1>
+<p>The curve conductor 800 once told us which primes required extra work. It now determines a real height. At what point on the imaginary axis does the map z↦−1/(800z) turn around?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin.html#balanced-height">Height normalized by the level</a></p>
+<p>For a weight-two form at level N consider the map z↦−1/(Nz). It takes iy to i/(Ny). A fixed positive height must satisfy Ny²=1. Thus its value is 1/√N. Measure height in units of this fixed one by putting t=√N y.</p>
+<p>For the curve E₅ the <a href="concepts/book-inertia-action.html#squarefree-twist-conductor">level is 800</a>. If y=1/20 the paired height is 20/800=1/40. The product of the two heights is 1/800.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle height is the geometric mean of its neighbors. The normalized entries at the two ends multiply to one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Normalize the pair</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">level</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">height y</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">t</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">800</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1/20</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">√2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">800</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/√800</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">800</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1/40</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1/√2</text>
+</svg>
+<figcaption>The middle height is the geometric mean of its neighbors. The normalized entries at the two ends multiply to one.</figcaption>
+</figure>
+<h2>How does the level enter the completion?</h2>
+<p class="math" data-tex-display="g(t)=f(it/\sqrt N),\quad g(1/t)=f(i/(\sqrt N t))" style="--fit:5.31cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>i</mi><mi>t</mi><mi mathvariant="normal">/</mi><msqrt><mi>N</mi></msqrt><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>g</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>i</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msqrt><mi>N</mi></msqrt><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(t)=f(it/\sqrt N),\quad g(1/t)=f(i/(\sqrt N t))</annotation></semantics></math></span></p>
+<p>Use <a href="concepts/book-mellin.html#exponential-mellin">one exponential at a time</a>. Compare the integral of g(t)tˢ against dt/t with the corresponding integral of f(iy)yˢ against dy/y. Which factor appears at s=2?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The substitution t=√N y gives dt/t=dy/y and tˢ=N to the power s/2 times yˢ. At s=2 the factor is N, equal to 800 in this example. Thus a term cₙ exp(−2πnt/√N) contributes cₙΓ(s)(√N/(2πn))ˢ.</p>
+<p>As a check the first term at s=2 gives 800/(4π²). The change of variable sets up the symmetry, but no conclusion about the values of g at reciprocal arguments follows from changing coordinates alone.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The map of arguments requires only a level. Relating the function values requires a transformation law." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Normalize two quantities</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">height y</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">t</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">times √N</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">paired y</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/t</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">times √N</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Mellin term</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">scaled term</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">times Nˢᐟ²</text>
+</svg>
+<figcaption>The map of arguments requires only a level. Relating the function values requires a transformation law.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare the first exponential</h3>
+<p>Choose the curve and a half-integer normalized height t=j/2. Hold t fixed while increasing m. Then find a change in t that undoes the change in m.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Parameter m<select>
+<option value="5">5</option><option value="1">1</option><option value="3">3</option><option value="7">7</option><option value="11">11</option><option value="15">15</option>
+</select></label>
+<label>Half steps j<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Level 800. First term 0.800800. At the partner 0.800800.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Level 800. First term 0.800800. At the partner 0.800800." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">m = 5    t = 1</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">At t</text>
+<line x1="165" y1="94.5" x2="290.757" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="297.757" y="100.5" fill="#08614e" font-size="17" text-anchor="start">0.801</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">At 1/t</text>
+<line x1="165" y1="189.5" x2="290.757" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="297.757" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0.801</text>
+</svg>
+<figcaption>The bars show the first exponential at t and at the reciprocal height. Heights are in normalized units. A larger value means slower decay as the Fourier index grows.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">When m increases, the factor exp(−2π/√N) at t=1 gets closer to one. A larger conductor can therefore require more Fourier terms for the same accuracy. The normalization predicts a real computational cost.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take m=3 and height 1/12. Compute N, the paired height, both normalized parameters and the Mellin scaling at s=4. Compare with m=1 at the same s.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use √288=12√2. The ratio of the two levels is nine.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The level is 288 and the paired height is 1/24. The normalized pair is √2 and 1/√2. At s=4 the multiplier is 288²=82944. The base level gives 32²=1024, so the multiplier grew by 81.</p>
+<p class="answer-note">The fixed height is the reciprocal of a square root. Using 1/N instead would send that height to one and would miss the symmetric split.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec24.pdf#page=13">Andrew Sutherland · The modularity theorem, Theorem 24.33</a></p>
+<div class="book-links">
+<a href="derive-the-twist-conductor.html">Review · 540 · Workshop · Can one curve supply every conductor?</a>
+<a href="one-fourier-term-at-a-time.html">Previous · 571 · How does a Fourier index become a denominator?</a>
+<a href="compose-the-slash-actions.html">Next · 573 · Which matrix factor makes composition work?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m, j) {
+  const n=32*m*m, t=j/2;
+  const x=2*Math.PI/Math.sqrt(n);
+  const a=Math.exp(-x*t),b=Math.exp(-x/t);
+  return {message:"Level "+n+". First term "+a.toFixed(6)+". At the partner "+b.toFixed(6)+".",
+   svg:experiment.bars("m = "+m+"    t = "+t,[["At t",+a.toFixed(3)],["At 1/t",+b.toFixed(3)]])};
+});
+</script>
+</body>
+</html>

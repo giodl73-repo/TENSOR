@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>591 · How can we reach the center by a convergent series? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-8">Local to global path · 29 of 32</a>
+<a aria-label="Previous on the Local to global path · 590 · Workshop · Can you predict a forced zero?" href="certify-the-reflection.html#local-global-track">Previous · 590</a>
+<a aria-label="Next on the Local to global path · 594 · Can thirteen indices prove a nonzero value?" href="certify-with-intervals.html#local-global-track">Next · 594</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-60">Volume VI</a>
+<a href="curriculum.html#unit-60">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 591 · Defend a central value</p>
+<h1>How can we reach the center by a convergent series?</h1>
+<p>The absolute convergence argument stopped at real part 3/2. We need a value at one. Can we calculate it by a rapidly convergent sum without asserting anything about convergence of the original Dirichlet series there?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-value.html#central-exponential">Central exponential series</a></p>
+<p>Use the <a href="concepts/book-mellin.html#weight-two-completion">split completion</a> Λ(s)=A(s)+wA(2−s) where A integrates g(t)tˢ against dt/t from one to infinity. Here g(t)=f(it/√N). At s=1 the two arguments coincide, giving Λ(1)=(1+w)A(1).</p>
+<p>Put α=2π/√N and r=exp(−α). The integral of exp(−αnt) from one to infinity is exp(−αn)/(αn). Notice the lower endpoint. Starting at zero would remove the exponential factor that makes this calculation safe.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The example uses the base form. The last column is the integral of that signed Fourier term multiplied by α. The factor 1+w still has to be included." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Each retained integral</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">coefficient</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">times α</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">r</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2r⁵/5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−r⁹/3</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">6r¹³/13</text>
+</svg>
+<figcaption>The example uses the base form. The last column is the integral of that signed Fourier term multiplied by α. The factor 1+w still has to be included.</figcaption>
+</figure>
+<h2>Which constants disappear?</h2>
+<p class="math" data-tex-display="L(f,1)=(1+w)\sum_{n\ge1}\frac{c_n r^n}{n}" style="--fit:8.16cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>f</mi><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mfrac><mrow><msub><mi>c</mi><mi>n</mi></msub><msup><mi>r</mi><mi>n</mi></msup></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">L(f,1)=(1+w)\sum_{n\ge1}\frac{c_n r^n}{n}</annotation></semantics></math></span></p>
+<p>Justify integration one term at a time using the <a href="concepts/book-every-prime.html#divisor-coefficient-bound">linear coefficient bound</a>. Then convert the completed value back to the original L-value. Evaluate the contribution through five for the base form.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The absolute integrals sum to at most (2/α) times the sum of rⁿ because |cₙ|≤2n. Since 0&lt;r&lt;1 this is finite. The completed value is L(f,1)/α because Γ(1)=1. Multiplication by α cancels the identical denominator in the integral.</p>
+<p>At m=1 the sign is positive. With r about 0.329321522 the terms through five give 2r−4r⁵/5, about 0.6555443. At m=5 the sign is negative and the entire right side vanishes exactly, independently of the numerical value of its sum.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="On the right the convergence proof still matters. It has supplied a finite number that can legitimately be multiplied by zero." font-family="system-ui, sans-serif">
+<rect x="68" y="16" width="264" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Evaluate at the center</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">w = 1</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">double the sum</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">tail needed</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">w = −1</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="17" fill="#a44320" text-anchor="middle">multiply by zero</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">exact zero</text>
+</svg>
+<figcaption>On the right the convergence proof still matters. It has supplied a finite number that can legitimately be multiplied by zero.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare the two halves of the integral</h3>
+<p>Set the sign aside first and approximate the upper integral after removing the completion factor. Then let the partner contribution act. For which parameters do the two bars cancel regardless of cutoff?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Twist m<select>
+<option value="3">3</option><option value="1">1</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="17">17</option><option value="41">41</option>
+</select></label>
+<label>Index K<select>
+<option value="13">13</option><option value="1">1</option><option value="5">5</option><option value="9">9</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Root sign 1. Partial value 1.51427318.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Root sign 1. Partial value 1.51427318." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">m = 3   K = 13</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Upper</text>
+<line x1="165" y1="78.66666666666667" x2="243.5" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0.757</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Partner</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">0.757</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Total</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1.514</text>
+</svg>
+<figcaption>The first bar includes the exponential factor and the denominator n. The second applies the root sign. The total is a rounded partial sum. No tail estimate is included here.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Each term is cheap to compute. To turn a positive-looking partial sum into a proof, account for the omitted tail and the errors in the retained terms separately.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For m=3 let r≈0.690568405. The first possible indices are 1,5,9,13 with coefficients 1,2,0,6. Find the sign and the sums through five and thirteen. Would either decimal alone certify positivity?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The parameter is three modulo eight. The ninth term vanishes at the bad prime. Use both signs of the correction at five in the base and twisted cases for comparison.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The sign is positive. Through five the result is 2r+4r⁵/5≈1.5067755. Through thirteen the extra term is 12r¹³/13, giving approximately 1.5142732. Both are partial sums and neither reported decimal alone bounds the missing terms.</p>
+<p class="answer-note">The formula evaluates the analytically continued L-function. It does not amount to substituting one into a Dirichlet series outside the region where we proved its absolute convergence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://math.mit.edu/classes/18.783/2022/LectureNotes24.pdf#page=8">Andrew Sutherland · Hecke operators and Euler products, lecture 24</a></p>
+<div class="book-links">
+<a href="the-weight-two-reflection.html">Review · 580 · Workshop · Defend the completed function</a>
+<a href="certify-the-reflection.html">Previous · 590 · Workshop · Can you predict a forced zero?</a>
+<a href="buy-a-tail-bound.html">Next · 592 · How many coefficients bound the tail?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m, k) {
+  const b=Array(k+1).fill(0);
+  b[1]=1;
+  for(const d of [4,8])for(let i=d;i<=k;i+=d)
+    for(let times=0;times<2;times++)for(let j=k;j>=i;j--)b[j]-=b[j-i];
+  const c=Math.PI/(Math.sqrt(8)*m);
+  let s=0;
+  for(let n=1;n<=k;n++){
+    let value=b[n];
+    if(m>1){
+      let square=false;
+      for(let j=1;j<m;j++)if(j*j%m===n%m)square=true;
+      value*=n%m===0?0:square?1:-1;
+    }
+    s+=value*Math.exp(-n*c)/n;
+  }
+  const w=m%8<4?1:-1;
+  return {message:"Root sign "+experiment.signed(w)+". Partial value "+experiment.signed(((1+w)*s).toFixed(8))+".",
+   svg:experiment.bars("m = "+m+"   K = "+k,[["Upper",+s.toFixed(3)],["Partner",+(w*s).toFixed(3)],["Total",+((1+w)*s).toFixed(3)]])};
+});
+</script>
+</body>
+</html>

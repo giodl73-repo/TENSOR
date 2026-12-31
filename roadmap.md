@@ -61,6 +61,33 @@ Our running example makes this concrete. At the prime 5 the curve gives eight po
 
 The course’s recurring question is **what data can travel between two descriptions, and what theorem justifies the trip?** The modularity example answers it through agreement of local factors. The explicit formula answers it through an identity linking zeros and prime powers. Keeping those mechanisms visible makes the unity something students can demonstrate.
 
+## Ten volumes and the question that joins them
+
+Aim for 1,000 lessons. Judge each step by what a reader can now do with unfamiliar data. The [curriculum](curriculum.html) lists the lessons that are ready. This table includes future work. A lesson number in the plan is a destination, and each new page still needs its own [review](lesson-rubric.md).
+
+| Volume | Starting question | Cumulative task |
+| --- | --- | --- |
+| I · Foundations, 1–100 | Why do a point count and a coefficient give the same polynomial? | Build both sides at a small prime and predict the count over a larger field. |
+| II · Problems, 101–200 | Which hypotheses matter when an example changes? | Choose a counterexample and repair the failed claim. |
+| III · Tensor methods, 201–300 | What does a tensor remember when its coordinates change? | Defend a rank or approximation claim and explain its dependence on the allowed operations. |
+| IV · Proofs, 301–400 | Why do two independent calculations vanish infinitely often? | Give the two arguments at a fresh prime and locate the step that fails at five. |
+| V · Correspondence, 401–500 | Can we account for every good prime in a family? | Supply the sign, twist both objects, and compare a good-prime identity with the formal matching condition. |
+| VI · Local to global, 501–600 | What happens at the places that the last proof set aside? | Analyze a twist at good and bad primes, build its completed L-function, derive the reflection sign and audit a central value. |
+| VII · Geometry of arithmetic, 601–700 | Why does a point count contain an alternating trace? | Reconstruct a curve from affine charts, follow a sheaf and recover a count from the Frobenius action in each degree. |
+| VIII · Symmetry and spectra, 701–800 | Where can the two sets of eigenvalues live? | Work through a local representation and a global automorphic example. Check the normalization and identify the theorem needed for a proposed transfer. |
+| IX · Tensors and geometry, 801–900 | Which features survive changes of basis, position or place? | Defend a rank obstruction, test a comparison of local losses and follow a geometric Hecke operation. State the separate hypotheses of each argument. |
+| X · Research, 901–1000 | How would you verify a claim that joins several languages? | Present a source-based comparison, an independent worked case and a failed generalization. Locate the corresponding formal statement when one exists and account for its assumptions. |
+
+Take two routes through the later volumes. Follow the original curve from the count at five to a representation and its L-function. Follow a shared index from a rank test to a placed tensor and a comparison across completions. At each meeting point give the actual operation, its input and the precise conclusion it supports. In particular, distinguish tensoring representations from placing tensor legs in a metric space.
+
+### How to decide that a volume is ready
+
+- Start at an unresolved question from the previous hundred. Keep a short route for a returning reader and a full sequence for someone working through the proofs.
+- Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
+- Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
+- Grow toward 1,000 worked concepts in response to real questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
+- Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](../acceptance/tensor.md) and make a local checkpoint before starting the next hundred.
+
 ## The core sequence
 
 | Lesson | What students do | Graphic to build | What they can explain afterward |
@@ -101,9 +128,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the five volumes
+## How to teach the six volumes
 
-The [complete curriculum](curriculum.html) contains 50 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 60 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -152,7 +179,26 @@ Use the [teaching notes](instructor.html#proof-workshops) for each unit. Have a 
 | [481–490 · Reading gln](one-name-two-files.html) | What is quantified once, and what is required at almost every place? | Find the local-data premise, the single common family of multisets and the lift inverse. Keep formal checking and mathematical interpretation separate. |
 | [491–500 · Quadratic twists](change-x-before-counting.html) | Why do the curve and the form change by the same sign for every admissible prime? | Use a substitution, Gauss sum reciprocity, a Fourier translation and a cusp calculation. Explain exactly which local factors the proof determines. |
 
-Use the [instructor notes](instructor.html#correspondence-workshops) to choose a fresh case. On the [last worksheet](output/pdf/defend-the-twist.pdf), each student computes one row independently. Ask the pair to exchange sheets, predict the count over the quadratic extension and identify a claim that still needs a theorem.
+Use the [instructor notes](instructor.html#correspondence-workshops) to choose a fresh case. On the [Volume V worksheet](output/pdf/defend-the-twist.pdf), each student computes one row independently. Ask the pair to exchange sheets, predict the count over the quadratic extension and identify a claim that still needs a theorem.
+
+## From a missing factor to a central value
+
+In [Volume VI](local-global-book.html) return to the factors omitted in the family at 500. Keep two ledgers. One records point counts, dimensions fixed by inertia and conductor costs. The other records coefficients, translations and integrals of the modular form. Mark every step that uses a theorem to pass between them. Use the [short path](local-global-path.html) for a seminar and the [instructor guide](instructor.html#local-global-workshops) for a second example in each unit.
+
+| Start | Question to carry forward | Evidence to ask for |
+| --- | --- | --- |
+| [501–510 · Reduction](two-zeros-two-fibers.html) | When does a zero trace retain a quadratic term? | Detect a cusp, a split node and a nonsplit node. Compare counts after passing to a quadratic field. |
+| [511–520 · Conductor](three-integers-one-curve.html) | How much bad reduction is there? | Distinguish an equation discriminant, a minimal discriminant and a conductor. Explain why an oldform can live at a larger level. |
+| [521–530 · Local fields](a-fraction-in-a-ball.html) | Where does a sign change ramification? | Build a lift, identify a unit square class, and check the dyadic case separately. |
+| [531–540 · Inertia](a-compatible-tower.html) | What is lost at the bad primes? | Compute fixed dimensions and the wild contribution. Use the supplied base data explicitly. |
+| [541–550 · All coefficients](disappearing-subsequences.html) | When can one multiply the local comparisons? | Invert a factor, remove forbidden indices, and justify the passage to a convergent product. |
+| [551–560 · Adeles](denominators-on-the-move.html) | How are the places coordinated? | Distinguish componentwise convergence from the restricted product topology. Track a rational scale across places. |
+| [561–570 · Fourier transform](all-shells-the-same-size.html) | Which measures turn a shell into a factor? | Check volumes, a local Fourier transform and the effect of exchanging scales. |
+| [571–580 · Mellin transform](one-fourier-term-at-a-time.html) | Why is the center at one? | Supply the gamma factor, prove decay after reflection and split the integral. |
+| [581–590 · Reflection](cancel-a-composite-frequency.html) | Where does the sign come from? | Pair translates by a matrix identity. Distinguish the two signs in weight two and bound a truncation error. |
+| [591–600 · Central value](the-central-exponential-sum.html) | What would prove an exact zero? | Use a certified interval and Tunnell’s finite count on different cases. Identify what the cofinite comparison leaves open. |
+
+For the [cumulative exam](output/pdf/defend-the-center.pdf), record a prediction before computing a single Euler polynomial. Require a calculation that could have overturned it. Leave the question of why point counts are alternating traces for the next volume.
 
 ## Where more study would help
 

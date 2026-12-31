@@ -65,9 +65,9 @@ async function readBatch(context, mode, rows, drive, structuredIds, failures) {
   let work = "";
   page.setDefaultTimeout(7000);
   page.on("pageerror", error => failures.push([work, error.message]));
-  // Use a disposable web origin for both the host and the sandboxed frame.
-  // Every request is fulfilled from disk. No preview server is required.
-  const origin = "http://tensor.invalid/";
+  // Intercept a numeric loopback address so sandboxed frames avoid host lookups.
+  // All responses still come from disk. Nothing listens on this port.
+  const origin = "http://127.0.0.1:18858/";
   await page.route(origin, route => route.fulfill({
     contentType:"text/html",
     body:'<!doctype html><iframe title="Test edition" style="border:0;height:900px"></iframe>'

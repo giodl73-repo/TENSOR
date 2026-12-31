@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>531 · How do infinitely many finite groups give two coordinates? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-54">Volume VI</a>
+<a href="curriculum.html#unit-54">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 531 · Recover a conductor from inertia</p>
+<h1>How do infinitely many finite groups give two coordinates?</h1>
+<p>A list of points killed by larger and larger powers of three can still be useless. Change one digit at an early floor and the entire tail can fail to describe a single vector. What ties the floors together?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-inertia-action.html#rational-tate-space">Rational Tate module</a></p>
+<p>Over an algebraic closure write E[ℓⁿ] for points P with ℓⁿP=O, the identity. Take the torsion structure theorem as input. For our curves over Q this group has two cyclic factors of order ℓⁿ. Choose generators Aₙ,Bₙ lifting the preceding pair under multiplication by ℓ. In this lesson ℓ is an auxiliary prime distinct from the local prime p.</p>
+<p>The coordinates behave like the <a href="concepts/book-local-fields.html#compact-integers">successive residue classes</a> of two local integers. At ℓ=3, multiplication by three sends 14A₃+21B₃ to 14A₂+21B₂. Reduce those coefficients modulo nine.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Read the top row as a change of floor. The lower two rows compute the coordinates of the image in the lower basis." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Forget the last digit</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(14,21)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(5,3)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">14</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">21</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+</svg>
+<figcaption>Read the top row as a change of floor. The lower two rows compute the coordinates of the image in the lower basis.</figcaption>
+</figure>
+<h2>Which condition must every floor pass?</h2>
+<p class="math" data-tex-display="T_\ell E=\{(P_n)_{n\ge1}:\ell P_{n+1}=P_n,\ P_n\in E[\ell^n]\}" style="--fit:5.14cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi mathvariant="normal">ℓ</mi></msub><mi>E</mi><mo>=</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>n</mi></msub><msub><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></msub><mo>:</mo><mi mathvariant="normal">ℓ</mi><msub><mi>P</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>P</mi><mi>n</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>P</mi><mi>n</mi></msub><mo>∈</mo><mi>E</mi><mo stretchy="false">[</mo><msup><mi mathvariant="normal">ℓ</mi><mi>n</mi></msup><mo stretchy="false">]</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">T_\ell E=\{(P_n)_{n\ge1}:\ell P_{n+1}=P_n,\ P_n\in E[\ell^n]\}</annotation></semantics></math></span></p>
+<p>Predict whether (14,12) could replace (14,21). Which pair at the very first floor must both choices give?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both reduce to (5,3) and then (2,0). Every next lift has three choices per coordinate. For instance (14,21) can continue with (41,75) modulo 81. Successive choices of digits specify exactly two elements of Z₃. Conversely reducing any such pair at each floor gives compatible points.</p>
+<p>Compatible bases exist by lifting each generator. A relation between the lifts projects to a relation below, forcing both coefficients divisible by ℓⁿ at the step from n to n+1. Their last possible digits vanish because the two ℓⁿ multiples form the original basis at floor one.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="The three lifts on the left agree one floor down. The fourth changes the first coordinate even after projection." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Lifts of one pair</text>
+<rect x="19" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="62" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">14,12</text>
+<line x1="62" y1="92" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="99.05" y1="156.54" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="107.32" y1="151.02" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="111" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="154" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">14,21</text>
+<line x1="154" y1="92" x2="108" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="108.68" y1="151.02" x2="108" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="116.95" y1="156.54" x2="108" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="203" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="246" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">23,3</text>
+<line x1="246" y1="92" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="113.54" y1="152.67" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="117.98" y1="161.56" x2="108" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="295" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="338" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">15,21</text>
+<line x1="338" y1="92" x2="292" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="292.68" y1="151.02" x2="292" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="300.95" y1="156.54" x2="292" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="19" y="167" width="178" height="42" rx="5" fill="#fcfbf2"/>
+<text x="108" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">5,3</text>
+<rect x="203" y="167" width="178" height="42" rx="5" fill="#fcfbf2"/>
+<text x="292" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">6,3</text>
+</svg>
+<figcaption>The three lifts on the left agree one floor down. The fourth changes the first coordinate even after projection.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which path survives projection?</h3>
+<p>Start at (5,3) modulo nine. Choose the two coordinates upstairs and see which pair appears after reducing. Can you arrange that the very first floor agrees but the second does not?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First coordinate<select>
+<option value="14">14</option><option value="5">5</option><option value="15">15</option><option value="17">17</option><option value="23">23</option>
+</select></label>
+<label>Second coordinate<select>
+<option value="21">21</option><option value="3">3</option><option value="12">12</option><option value="13">13</option><option value="18">18</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Mod 9 gives (5, 3). Mod 3 gives (2, 0). Matching floors 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Mod 9 gives (5, 3). Mod 3 gives (2, 0). Matching floors 2." font-family="system-ui, sans-serif">
+<text x="114" y="30" fill="#133830" font-size="18" text-anchor="middle">Your pair</text>
+<text x="275" y="30" fill="#133830" font-size="18" text-anchor="middle">Required</text>
+<text x="38" y="76" fill="#133830" font-size="18" text-anchor="middle">/27</text>
+<text x="114" y="76" fill="#133830" font-size="18" text-anchor="middle">(14, 21)</text>
+<text x="38" y="148" fill="#133830" font-size="18" text-anchor="middle">/9</text>
+<text x="114" y="148" fill="#133830" font-size="18" text-anchor="middle">(5, 3)</text>
+<line x1="114" y1="88" x2="114" y2="124" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="275" y="148" fill="#133830" font-size="18" text-anchor="middle">(5, 3)</text>
+<circle cx="355" cy="142" r="10" fill="#08614e"/>
+<text x="38" y="220" fill="#133830" font-size="18" text-anchor="middle">/3</text>
+<text x="114" y="220" fill="#133830" font-size="18" text-anchor="middle">(2, 0)</text>
+<line x1="114" y1="160" x2="114" y2="196" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="275" y="220" fill="#133830" font-size="18" text-anchor="middle">(2, 0)</text>
+<circle cx="355" cy="214" r="10" fill="#08614e"/>
+</svg>
+<figcaption>Read from top to bottom. The first column tracks your chosen projection, the second tracks the requested lower floors. A dot at the right records equality on a floor.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Field automorphisms commute with multiplication by ℓ on a curve defined over the base. They therefore act on this whole tower and on the two-dimensional vector space obtained by allowing Qℓ coefficients. We can now ask which vectors inertia fixes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At ℓ=5 start at (3,4). Among (8,19), (13,9) and (8,18) modulo 25 find all lifts. How many continuations to floor three has each valid second floor? Give one lift of (13,9) whose coordinates are both above 75.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write each coordinate as its old representative plus a multiple of the old modulus.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first two pairs reduce to (3,4), the last to (3,3). Each valid pair has 5·5=25 continuations modulo 125. Taking three extra units of 25 gives (88,84), with 88≡13 and 84≡9 modulo 25.</p>
+<p class="answer-note">Multiplying both coordinates by five in the old basis counts the transition twice. The multiplication was already used to choose the compatible generators.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=76">J. S. Milne · Elliptic Curves, the Tate module</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="extract-compatible-digits.html">Review · 522 · Can a wandering sequence be made to converge?</a>
+<a href="workshop-place-by-place.html">Previous · 530 · Workshop · Where does the sign act?</a>
+<a href="twice-reversed-frobenius.html">Next · 532 · How can two Frobenius conventions give one polynomial?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b) {
+  const {label,line,point,green,rust}=experiment;
+  let svg=label(114,30,"Your pair")+label(275,30,"Required");
+  let agree=[];
+  for(let j=3;j>=1;j--){
+    const m=3**j, u=a%m, v=b%m, y=76+72*(3-j);
+    svg+=label(38,y,"/"+m)+label(114,y,"("+u+", "+v+")");
+    if(j<3){
+      const same=u===5%m&&v===3%m;
+      agree.push(same);
+      svg+=line(114,y-60,114,y-24)+label(275,y,"("+5%m+", "+3%m+")")+point(355,y-6,same?10:4,same?green:rust);
+    }
+  }
+  return {message:"Mod 9 gives ("+(a%9)+", "+(b%9)+"). Mod 3 gives ("+(a%3)+", "+(b%3)+"). Matching floors "+agree.filter(Boolean).length+".",svg};
+});
+</script>
+</body>
+</html>

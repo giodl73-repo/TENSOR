@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>581 · How does a composite filter erase a partial multiple? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-59">Volume VI</a>
+<a href="curriculum.html#unit-59">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 581 · Determine the sign of the twist</p>
+<h1>How does a composite filter erase a partial multiple?</h1>
+<p>At a prime modulus every excluded frequency is a multiple of the modulus. At fifteen, frequency five produces three phases on all residues and two on the units. The claim that all phases are one no longer explains the cancellation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reflection.html#nonunit-frequency">Cancellation at a nonunit frequency</a></p>
+<p>For positive odd squarefree m&gt;1 use the <a href="concepts/book-conductor.html#primitive-squarefree-sign">quadratic sign</a> χₘ, the product of the Legendre symbols at its prime factors. Let e(t)=exp(2πit) and write Sₘ(n) for the sum of χₘ(a)e(an/m) over all residues a. Only units contribute.</p>
+<p>At m=15 and n=5 the phase is e(a/3). Separate the eight units by their residues modulo three. A permutation that stays in one row and reverses the signs would cancel that row.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The phase is constant along each row. Check the two local signs of eight before comparing it with eleven." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Units modulo fifteen</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a mod 3</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ = +1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ = −1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1, 4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">7, 13</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2, 8</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">11, 14</text>
+</svg>
+<figcaption>The phase is constant along each row. Check the two local signs of eight before comparing it with eleven.</figcaption>
+</figure>
+<h2>Can one multiplier reverse an entire row?</h2>
+<p class="math" data-tex-display="bn\equiv n\pmod m,\qquad \chi_m(b)=-1" style="--fit:5.89cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mi>n</mi><mo>≡</mo><mi>n</mi><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mi>m</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>χ</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">bn\equiv n\pmod m,\qquad \chi_m(b)=-1</annotation></semantics></math></span></p>
+<p>Check b=7 for the example. Then choose a prime ℓ dividing both n and m. Use the Chinese remainder theorem to construct b with the displayed properties for any such pair.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At three, seven is 1. At five it is 2, a nonsquare. Multiplication by seven permutes the units and 35−5=30 is divisible by fifteen. Thus the reindexed sum equals its negative. In general choose b nonsquare at ℓ and 1 at each other prime dividing m. The coprime congruences give a unit with χₘ(b)=−1.</p>
+<p>For each prime dividing m either it is ℓ and divides n or it divides b−1. Squarefreeness gives m dividing (b−1)n. Replacing a by ba therefore preserves the phase and reverses the weight. This argument includes n=0 as well as the partial multiples.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="Follow this cycle within the first row of the table. The phase stays fixed even though no single term has to be its own negative." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Multiply by seven</text>
+<rect x="19" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="62" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="62" y1="92" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="57.03" y1="152.32" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="66.97" y1="152.32" x2="62" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="111" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="154" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<line x1="154" y1="92" x2="154" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="149.03" y1="152.32" x2="154" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="158.97" y1="152.32" x2="154" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="203" y="45" width="86" height="41" rx="5" fill="#d5e9dc"/>
+<text x="246" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="246" y1="92" x2="246" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="241.03" y1="152.32" x2="246" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="250.97" y1="152.32" x2="246" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="295" y="45" width="86" height="41" rx="5" fill="#f9deca"/>
+<text x="338" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<line x1="338" y1="92" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="333.03" y1="152.32" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<line x1="342.97" y1="152.32" x2="338" y2="161" stroke="#a44320" stroke-width="2"/>
+<rect x="19" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="62" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">7</text>
+<rect x="111" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="154" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="203" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="246" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">13</text>
+<rect x="295" y="167" width="86" height="42" rx="5" fill="#fcfbf2"/>
+<text x="338" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Follow this cycle within the first row of the table. The phase stays fixed even though no single term has to be its own negative.</figcaption>
+</figure>
+</details>
+<p class="reason">If n is a unit instead, multiplication by n permutes the residues. Reindexing gives Sₘ(n)=χₘ(n)Sₘ(1), since the character equals its inverse. The two cases give a single formula with the character extended by zero.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take m=21. Find a multiplier for n=6 and determine S₂₁(11) relative to S₂₁(1). Explain why the first permutation proof would be impossible at 11.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the first test prescribe 1 modulo seven and 2 modulo three. For the second compute both signs of eleven.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Use b=8. The difference 8·6−6=42 is divisible by 21 and the character is negative. Thus S₂₁(6)=0. Eleven is 2 at three and 4 at seven, giving χ₂₁(11)=−1 and S₂₁(11)=−S₂₁(1). A unit frequency would force b≡1, which cannot reverse the sign.</p>
+<p class="answer-note">The reindexing permutation need not have order two. It suffices that it preserves all phases and negates the entire sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://math.stanford.edu/~conrad/DarmonCM/2011Notes/Modular%20Symbols.pdf#page=29">Modular symbols notes · The finite Fourier identity, Lemma 7.3</a>
+<a href="https://people.math.harvard.edu/archive/math124_2012/Seventeenth.lecture.Finite%20fields.%20Proof%20of%20QR.via.Quad.Gauss.Sums.%20Finite%20fields.proof.QR.pdf#page=2">Harvard Math 124 · Proof of quadratic reciprocity via Gauss sums, §7</a></p>
+<div class="book-links">
+<a href="keep-every-odd-prime.html">Review · 518 · Can a product of signs forget a prime?</a>
+<a href="the-weight-two-reflection.html">Previous · 580 · Workshop · Defend the completed function</a>
+<a href="size-of-the-composite-sum.html">Next · 582 · Can the normalizing sum be zero?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

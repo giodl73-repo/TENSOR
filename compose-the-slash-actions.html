@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>573 · Which matrix factor makes composition work? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-58">Volume VI</a>
+<a href="curriculum.html#unit-58">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 573 · Complete the L-function</p>
+<h1>Which matrix factor makes composition work?</h1>
+<p>Two matrices can give the same change of argument but apparently different weight factors. This happens as soon as we use a matrix of determinant N. What makes the action insensitive to a common scalar?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin.html#weight-two-slash">Weight-two slash action</a></p>
+<p>For a real matrix A with rows (a,b),(c,d) and positive <a href="concepts/linear-algebra-and-tensors.html#determinant">determinant</a>, put Az=(az+b)/(cz+d). Its imaginary part is det(A) times Im(z) divided by the squared magnitude of cz+d, so the upper half-plane is preserved. Write j(A,z)=cz+d.</p>
+<p>A translation Uᵣ has rows (1,r),(0,1). Let W have rows (0,−1),(N,0). Both W and 3W send z to −1/(Nz). The bottom linear factors are Nz and 3Nz. Their squares differ by nine.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Taking the middle column divided by the last makes every row agree. This is the derivative of the fractional linear change of variable." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A common scalar</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">matrix</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">det</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">j²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">W</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">N</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">N²z²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3W</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9N</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9N²z²</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−W</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">N</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">N²z²</text>
+</svg>
+<figcaption>Taking the middle column divided by the last makes every row agree. This is the derivative of the fractional linear change of variable.</figcaption>
+</figure>
+<h2>In which order do the matrices multiply?</h2>
+<p class="math" data-tex-display="(f|_2 A)(z)=\frac{\det A}{j(A,z)^2}f(Az)" style="--fit:8.47cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><msub><mi mathvariant="normal">∣</mi><mn>2</mn></msub><mi>A</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>det</mi><mo>⁡</mo><mi>A</mi></mrow><mrow><mi>j</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mi>f</mi><mo stretchy="false">(</mo><mi>A</mi><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(f|_2 A)(z)=\frac{\det A}{j(A,z)^2}f(Az)</annotation></semantics></math></span></p>
+<p>Show (f|₂A)|₂B=f|₂(AB) by computing j(A,Bz)j(B,z). Check the statement using A=Uᵣ, B=W and r=1/3. Then reverse the order.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The bottom row of AB is the linear combination of the rows of B with coefficients c,d. Multiplying c(Bz)+d by j(B,z) gives exactly j(AB,z). The determinants multiply and the argument is A(Bz), proving the rule. Multiplying A by any nonzero scalar multiplies both numerator and denominator of the prefactor by its square.</p>
+<p>The product UᵣW has rows (rN,−1),(N,0), so it sends z to −1/(Nz)+r and contributes 1/(Nz²). At r=1/3 the first entry is N/3. Reversal WUᵣ sends z to −1/(N(z+r)) and contributes 1/(N(z+r)²). The two translations occur at different points of the calculation.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="Read the product as a transformation of the input from right to left. The right action on functions lists the operations in their written order." font-family="system-ui, sans-serif">
+<rect x="46" y="16" width="308" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Put the translation first?</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">UᵣW</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">apply W to z</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">then add r</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">WUᵣ</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">add r to z</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">then apply W</text>
+</svg>
+<figcaption>Read the product as a transformation of the input from right to left. The right action on functions lists the operations in their written order.</figcaption>
+</figure>
+</details>
+<p class="reason">The <a href="concepts/book-twisted-family.html#twist-level-bound">translation proof</a> used matrices of determinant one. The same composition rule now lets us bring a determinant-N matrix through a sum of translations without losing its normalization.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let N=32. Compute W² and the slash action of W². At z=i evaluate the prefactor of W and of 2W. Also find the prefactor for WU₁ at i.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The square of i is −1 while (1+i)²=2i. A scalar matrix acts trivially.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product W² is −32I and its action is the identity. At i both W and 2W give multiplier −1/32. For WU₁ the multiplier is 1/(32·2i)=−i/64. This difference already distinguishes the order.</p>
+<p class="answer-note">The denominator is a complex square. Replacing it by a positive magnitude loses exactly the sign needed on the imaginary axis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec24.pdf#page=13">Andrew Sutherland · The modularity theorem, Theorem 24.33</a></p>
+<div class="book-links">
+<a href="prove-the-translates-are-modular.html">Review · 499 · Why is the translated sum a cusp form?</a>
+<a href="why-the-square-root-of-level.html">Previous · 572 · Why put the square root of the level in the argument?</a>
+<a href="a-minus-from-the-axis.html">Next · 574 · Why does the Fricke sign reverse on the axis?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

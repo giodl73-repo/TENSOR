@@ -9,7 +9,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from check_lessons import Curriculum, ROOT
+from check_lessons import Curriculum, LESSONS, ROOT, UNITS
+from check_study import PATHS
 
 
 def check_markdown(work, section, md, rendition, applied):
@@ -35,6 +36,16 @@ def check_lesson(work, doc, rendition, md, figures, is_new):
     live, still = doc.select_one("main[data-folio-live]"), doc.select_one("noscript main")
     if not live or not still:
         raise ValueError(f"Missing interactive or script-free edition in {work}")
+    if "correspondence" in live.get("class", []):
+        source_doc = BeautifulSoup(source.read_text(encoding="utf-8-sig"), "html.parser")
+        sources = source_doc.select("main footer > p a[href]")
+        titles = [a.get_text(" ", strip=True) for a in sources]
+        if not titles or any(a["href"] not in md for a in sources):
+            raise ValueError(f"Missing reading links in the text edition of {work}")
+        for main in (live, still):
+            items = [li.get_text(" ", strip=True) for li in main.select("footer .lesson-sources li")]
+            if items != titles:
+                raise ValueError(f"Check the source list for {work}")
     inline = {a["data-folio-link"] for a in live.select("a[data-folio-link]")}
     if inline != set(rendition["links"]):
         raise ValueError(f"HTML and catalog links disagree in {work}")
@@ -59,21 +70,49 @@ def check_lesson(work, doc, rendition, md, figures, is_new):
         raise ValueError(f"Text edition incomplete for {work}")
 
 
+def compare_edition(path, rows):
+    """Keep saved work and route identities meaningful across volume additions."""
+    previous = json.loads(path.read_text(encoding="utf-8-sig"))
+    old_rows = previous["rows"]
+    if previous["schema"] != "folio.drive-markdown.v1" or not old_rows:
+        raise ValueError("Expected a previous TENSOR catalog")
+    current = {row["work_id"]: row for row in rows}
+    if len({row["work_id"] for row in old_rows}) != len(old_rows):
+        raise ValueError("The previous catalog repeats a work identity")
+    old_lessons = [r["work_id"] for r in old_rows if r["section"] == "Lessons"]
+    lessons = [r["work_id"] for r in rows if r["section"] == "Lessons"]
+    if not old_lessons or lessons[:len(old_lessons)] != old_lessons:
+        raise ValueError("The previous lesson order changed")
+    count = 0
+    for row in old_rows:
+        key = row["work_id"]
+        if key not in current or current[key]["section"] != row["section"]:
+            raise ValueError(f"Removed or reclassified work: {key}")
+        if row["section"] == "Routes":
+            if row["portable_html"]["links"] != current[key]["portable_html"]["links"]:
+                raise ValueError(f"Previous route order changed: {key}")
+            count += 1
+    print(f"Preserved {len(old_rows)} earlier IDs and {count} route sequences.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--drive-folder", type=Path, required=True)
     parser.add_argument("--catalog", type=Path, required=True)
+    parser.add_argument("--previous-catalog", type=Path, help="Check earlier identities and route order")
     args = parser.parse_args()
     root = args.drive_folder.resolve()
     catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
     rows = catalog["rows"]
     counts = Counter(row["section"] for row in rows)
     if catalog["schema"] != "folio.drive-markdown.v1" or counts != {
-            "Lessons": 500, "Concepts": 500, "Routes": 54}:
+            "Lessons": LESSONS, "Concepts": LESSONS, "Routes": UNITS + 1 + len(PATHS)}:
         raise ValueError(f"Unexpected schema or counts: {counts}")
     known = {row["work_id"] for row in rows}
     if len(known) != len(rows):
         raise ValueError("Duplicate work identity")
+    if args.previous_catalog:
+        compare_edition(args.previous_catalog, rows)
     curriculum = Curriculum()
     curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     lesson_ids = ["tensor.lesson." + Path(name).stem for name in curriculum.lessons]
@@ -85,7 +124,7 @@ def main():
     route_data = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8"))
     sequences = {"tensor.route." + unit["id"]: lesson_ids[10*unit["unit"]-10:10*unit["unit"]]
                  for unit in route_data["units"]}
-    for key in ("path", "proof_path", "langlands_path"):
+    for key, _, _ in PATHS:
         path = route_data[key]
         sequences["tensor.route." + path["id"]] = [
             lesson_ids[n-1] for stop in path["stops"] for n in stop["lessons"]]
@@ -148,8 +187,8 @@ def main():
         raise ValueError("Missing route or lesson outside the route network")
     linked = {key for key, links in refs.items()
               if key.startswith("tensor.concept.") and links & applications}
-    if len(linked) != 400:
-        raise ValueError("Expected 400 concepts with application links")
+    if len(linked) != LESSONS - 100:
+        raise ValueError(f"Expected {LESSONS - 100} concepts with application links")
     for concept in linked:
         if len(refs[concept]) != 1 or any(concept not in refs[lesson] for lesson in refs[concept]):
             raise ValueError(f"New concept lacks a reciprocal lesson link: {concept}")

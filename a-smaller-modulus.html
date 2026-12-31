@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>516 · How many digits of the address does a character use? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-52">Volume VI</a>
+<a href="curriculum.html#unit-52">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 516 · Measure what the discriminant misses</p>
+<h1>How many digits of the address does a character use?</h1>
+<p>A table is printed with fifteen positions. The designer insists that only five residue classes were used to create its nonzero entries. Can you verify the claim without being fooled by the zeros?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-conductor.html#character-conductor">Conductor of a Dirichlet character</a></p>
+<p>A <a href="concepts/book-reciprocity-lab.html#dirichlet-character">Dirichlet character</a> is first read on the invertible classes, called units. At the remaining integers we conventionally write zero. For M=15 take the value on each unit n to be the <a href="concepts/book-square-characters.html#quadratic-character">square sign</a> modulo five. The nonzero squares modulo five are 1 and 4.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Each input is coprime to fifteen. Match equal residues modulo five and check their signs. Then try grouping by residue modulo three." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unit classes modulo fifteen</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">n</text>
+<circle cx="104" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="140.71" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="140.71" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="177.43" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="177.43" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="214.14" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="214.14" y="75" font-size="16" fill="#133830" text-anchor="middle">7</text>
+<circle cx="250.86" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="250.86" y="75" font-size="16" fill="#133830" text-anchor="middle">8</text>
+<circle cx="287.57" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="287.57" y="75" font-size="16" fill="#133830" text-anchor="middle">11</text>
+<circle cx="324.29" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="324.29" y="75" font-size="16" fill="#133830" text-anchor="middle">13</text>
+<circle cx="361" cy="69" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">14</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">sign</text>
+<circle cx="104" cy="123" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="140.71" cy="123" r="16.89" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="140.71" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="177.43" cy="123" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="177.43" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="214.14" cy="123" r="16.89" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="214.14" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="250.86" cy="123" r="16.89" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="250.86" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="287.57" cy="123" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="287.57" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="324.29" cy="123" r="16.89" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="324.29" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="361" cy="123" r="16.89" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Each input is coprime to fifteen. Match equal residues modulo five and check their signs. Then try grouping by residue modulo three.</figcaption>
+</figure>
+<h2>Which reduction preserves every unit value?</h2>
+<p class="math" data-tex-display="\chi(n)=\chi_5(n)\quad ((n,15)=1)" style="--fit:7.64cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>χ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>χ</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mspace width="1em"/><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>15</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\chi(n)=\chi_5(n)\quad ((n,15)=1)</annotation></semantics></math></span></p>
+<p>The parentheses (n,15) denote the greatest common divisor. Prove that 5 is the conductor by ruling out the other proper divisors. Compare the two functions extended to all integers at n=3.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The table factors through reduction modulo five by construction. At 1 and 7 the signs are opposite although both are 1 modulo three. Hence modulus three fails, and the character is also nonconstant, ruling out one. The least divisor that works is five.</p>
+<p>At 3 the enlarged character gives zero since 3 is not a unit modulo fifteen. The primitive character modulo five gives −1. Factoring on units does not promise that the two zero extensions agree everywhere.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The discrepancy on the first two rows explains why changing a modulus can change an Euler product even when the inducing character is known." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the same integer twice</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3 mod 15</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">nonunit</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3 mod 5</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">unit</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">8 mod 15</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">unit</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">8 mod 5</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">unit</text>
+</svg>
+<figcaption>The discrepancy on the first two rows explains why changing a modulus can change an Euler product even when the inducing character is known.</figcaption>
+</figure>
+</details>
+<p class="reason">To disprove a proposed smaller modulus we need only two units with the same residue and different values. The next example will produce such a pair inside a single prime power.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On units modulo 21 use the square sign modulo seven. Find the conductor, give a pair ruling out three and compare the two zero extensions at 3.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The squares modulo seven are 1,2,4 among units. Try 1 and 10.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two inputs are both 1 modulo three. They have residues 1 and 3 modulo seven, giving signs 1 and −1. Thus neither three nor one works. The conductor is seven. At 3 the character modulo 21 is zero and the inducing one is −1.</p>
+<p class="answer-note">The missing values at nonunits belong to the chosen modulus. A test that treats those entries as values of the group homomorphism can force an unnecessarily large answer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+<div class="book-links">
+<a href="a-cube-root-chooses-the-sign.html">Review · 493 · Can the prime itself predict the sign of −3?</a>
+<a href="inspect-eleven.html">Previous · 515 · Why do two catalog entries have conductor eleven?</a>
+<a href="one-more-residue-digit.html">Next · 517 · Can the second digit change the phase?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

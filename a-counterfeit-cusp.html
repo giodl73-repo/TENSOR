@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>506 · Can a change of units destroy good reduction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-51">Volume VI</a>
+<a href="curriculum.html#unit-51">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 506 · Two zeros and the missing factor</p>
+<h1>Can a change of units destroy good reduction?</h1>
+<p>Two calculators claim to use the same elliptic curve at five. One prints eight points and the other six. Repeat the coordinate change between them and find the very first division that becomes impossible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-exceptional-primes.html#counterfeit-cusp">A singularity introduced by scaling</a></p>
+<p>Start with y²=x³−x. Put X=25x and Y=125y. Both equations have integer coefficients, so each is an <a href="concepts/book-tensor-rings.html#integral-model">integral model</a>. The first has eight projective points modulo five. Predict what will happen to the seven affine dots under this substitution.</p>
+<figure>
+<svg viewBox="0 0 400 305" role="img" aria-label="Before scaling, the three roots 0,1,4 give three distinct singletons. The other two columns are full. Infinity supplies the eighth point." font-family="system-ui, sans-serif">
+<rect x="59.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<rect x="118.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<rect x="295.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<line x1="82" y1="24" x2="82" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="262" x2="320" y2="262" stroke="#bdcfc0" stroke-width="1"/>
+<text x="82" y="290" font-size="15" fill="#a44320" text-anchor="middle">0</text>
+<text x="62" y="267" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<line x1="141" y1="24" x2="141" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="203" x2="320" y2="203" stroke="#bdcfc0" stroke-width="1"/>
+<text x="141" y="290" font-size="15" fill="#a44320" text-anchor="middle">1</text>
+<text x="62" y="208" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<line x1="200" y1="24" x2="200" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="144" x2="320" y2="144" stroke="#bdcfc0" stroke-width="1"/>
+<text x="200" y="290" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<text x="62" y="149" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<line x1="259" y1="24" x2="259" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="85" x2="320" y2="85" stroke="#bdcfc0" stroke-width="1"/>
+<text x="259" y="290" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<text x="62" y="90" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<line x1="318" y1="24" x2="318" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="26" x2="320" y2="26" stroke="#bdcfc0" stroke-width="1"/>
+<text x="318" y="290" font-size="15" fill="#a44320" text-anchor="middle">4</text>
+<text x="62" y="31" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="350" y="268" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="43" y="24" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="82" cy="262" r="8" fill="#a44320"/>
+<circle cx="141" cy="262" r="8" fill="#a44320"/>
+<circle cx="200" cy="203" r="8" fill="#08614e"/>
+<circle cx="200" cy="26" r="8" fill="#08614e"/>
+<circle cx="259" cy="144" r="8" fill="#08614e"/>
+<circle cx="259" cy="85" r="8" fill="#08614e"/>
+<circle cx="318" cy="262" r="8" fill="#a44320"/>
+</svg>
+<figcaption>Before scaling, the three roots 0,1,4 give three distinct singletons. The other two columns are full. Infinity supplies the eighth point.</figcaption>
+</figure>
+<h2>Does the new equation describe the same curve?</h2>
+<p class="math" data-tex-display="Y^2=X^3-5^4X" style="--fit:14.89cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>X</mi><mn>3</mn></msup><mo>−</mo><msup><mn>5</mn><mn>4</mn></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">Y^2=X^3-5^4X</annotation></semantics></math></span></p>
+<p>Multiply the original equation by 5⁶ and substitute X and Y. Write the inverse map over the rationals. Reduce both equations and both maps as far as you can.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have 5⁶x³=X³ and 5⁶x=5⁴X. The inverse divides X by 25 and Y by 125. Over the rationals that recovers every affine point. Modulo five neither denominator is a unit. The forward affine formulas send all seven dots to (0,0).</p>
+<p>In the second model every other affine dot is missing from this image. The <a href="concepts/book-exceptional-primes.html#cusp-parameter">slope formula</a> gives five affine points on Y²=X³. Adding infinity yields six. The original equation has smooth reduction, so its 1+2T+5T² is the denominator to retain.</p>
+<figure>
+<svg viewBox="0 0 400 225" role="img" aria-label="The labels number the original affine points. They all reduce to the origin in the rescaled coordinates. The drawing makes no assertion about extending the affine map at infinity." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Seven affine dots at five</text>
+<rect x="19" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="42.29" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="42.29" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="190.06" y1="162.07" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="194.04" y1="152.97" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="71.57" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="94.86" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="94.86" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="190.02" y1="160.39" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="195.47" y1="152.08" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="124.14" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="147.43" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<line x1="147.43" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="190.79" y1="157.11" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="198.69" y1="151.09" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="176.71" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="200" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="200" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="195.03" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="204.97" y1="152.32" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="229.29" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="252.57" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="252.57" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="201.31" y1="151.09" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="209.21" y1="157.11" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="281.86" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="305.14" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<line x1="305.14" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="204.53" y1="152.08" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="209.98" y1="160.39" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="334.43" y="45" width="46.57" height="41" rx="5" fill="#d5e9dc"/>
+<text x="357.71" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<line x1="357.71" y1="92" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="205.96" y1="152.97" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<line x1="209.94" y1="162.07" x2="200" y2="161" stroke="#08614e" stroke-width="2"/>
+<rect x="19" y="167" width="362" height="42" rx="5" fill="#fcfbf2"/>
+<text x="200" y="195" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">origin</text>
+</svg>
+<figcaption>The labels number the original affine points. They all reduce to the origin in the rescaled coordinates. The drawing makes no assertion about extending the affine map at infinity.</figcaption>
+</figure>
+</details>
+<p class="reason">A correct calculation on the wrong model can invent a bad prime. We need a test that can rule out every further improvement of an equation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For y²=x³−9x perform the scaling with p=5. Give the new coefficient, compare the two counts at five and decide which local denominator survives. Check whether this scaling also collapses the fiber at seven.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For x=0,1,2,3,4 reduce x³−9x modulo five. Compare with the set {0,1,4}. Test 25 and 125 for invertibility at seven.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The coefficient becomes −9·625=−5625. Before scaling the cubic values are 0,2,0,0,3. Three singletons and infinity give 4, with three distinct roots. The good denominator is 1−2T+5T². After scaling the cusp has six points. At seven both scaling constants are units and the affine change has an inverse.</p>
+<p class="answer-note">Two integral equations need not give interchangeable counts at primes dividing the coordinate scale. A rational inverse is only the beginning of the test.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=64">J. S. Milne · Elliptic Curves, minimal equations and reduction</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/32/a/3">LMFDB · The curve 32.a3 and its local data</a></p>
+<div class="book-links">
+<a href="reduce-the-model.html">Review · 215 · Why reduction needs an integral model</a>
+<a href="the-degree-of-a-missing-factor.html">Previous · 505 · Where did the quadratic term go?</a>
+<a href="twelve-at-a-time.html">Next · 507 · Why can the discriminant drop only by twelves?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

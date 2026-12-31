@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>560 · Workshop · Which rational frequencies get through? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="local-global-track" class="tensor-track" aria-label="Local to global path" data-standalone>
+<a href="local-global-path.html#stage-5">Local to global path · 20 of 32</a>
+<a aria-label="Previous on the Local to global path · 558 · What should a local ball weigh?" href="equal-mass-for-every-digit.html#local-global-track">Previous · 558</a>
+<a aria-label="Next on the Local to global path · 565 · Which real function trades width for height?" href="gaussian-trades-width.html#local-global-track">Next · 565</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-56">Volume VI</a>
+<a href="curriculum.html#unit-56">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Workshop 560 · Coordinate all the places</p>
+<h1>Workshop · Which rational frequencies get through?</h1>
+<p>We want to sum a real function just at integers congruent to two modulo six. Can the finite places implement that instruction, and can they tell us the frequencies that will occur after a Fourier transform?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adeles.html#adelic-progression">A progression and its reciprocal lattice</a></p>
+<p>At each finite place take the indicator of 2+6Zₚ. At two this means even, at three it means 2 modulo three, and at every other prime it requires integrality. Evaluate the product on a diagonal rational q. By the <a href="concepts/book-adeles.html#restricted-topology">restricted product</a> convention all but finitely many factors are one.</p>
+<p>Since (q−2)/6 must be integral at every prime, it is an integer. The real inputs left by these tests are exactly 2+6k. Now transform each finite indicator separately.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Multiply the heights and intersect all frequency conditions on a common rational. The translation by two still contributes a phase." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Finite conditions for M=6</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">input</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">allowed y</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">height</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">even</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">(1/2)Z₂</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2 mod 3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">(1/3)Z₃</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">other</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="18" fill="#133830" text-anchor="middle">integral</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">Zₚ</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Multiply the heights and intersect all frequency conditions on a common rational. The translation by two still contributes a phase.</figcaption>
+</figure>
+<h2>What survives on the frequency side?</h2>
+<p class="math" data-tex-display="\prod_p\widehat{1_{a+M\mathbb Z_p}}(y)=\frac{e(ay)}M\,1_{\mathbb Z}(My)" style="--fit:6.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∏</mo><mi>p</mi></munder><mover accent="true"><msub><mn>1</mn><mrow><mi>a</mi><mo>+</mo><mi>M</mi><msub><mi mathvariant="double-struck">Z</mi><mi>p</mi></msub></mrow></msub><mo stretchy="true">^</mo></mover><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>e</mi><mo stretchy="false">(</mo><mi>a</mi><mi>y</mi><mo stretchy="false">)</mo></mrow><mi>M</mi></mfrac><mtext> </mtext><msub><mn>1</mn><mi mathvariant="double-struck">Z</mi></msub><mo stretchy="false">(</mo><mi>M</mi><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\prod_p\widehat{1_{a+M\mathbb Z_p}}(y)=\frac{e(ay)}M\,1_{\mathbb Z}(My)</annotation></semantics></math></span></p>
+<p>Prove the formula for rational y using the <a href="concepts/book-adeles.html#ball-transform">reciprocal ball</a> and global cancellation. Take a=2, M=6 and test 1/6, 1/4 and 1/2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At p write M as a unit times pᵏ. The transformed factor has height p⁻ᵏ, phase ψₚ(ay) and support requiring My integral at p. Across the primes those heights multiply to 1/M. At a rational y the support conditions give My in Z. The product of finite phases is e(ay) because the real phase e(−ay) cancels it on the rational ay.</p>
+<p>Thus y=1/6 gives e(1/3)/6, while 1/4 fails at two. At 1/2 the value is 1/6. More generally y=j/M contributes e(aj/M)/M. The integer frequencies repeat the phase one.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="A step on the input line has size six. The lower line labels integer numerators of frequencies spaced one sixth apart. The scales are different." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two lattices</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">x</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">−10</text>
+<circle cx="168.25" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="75" font-size="16" fill="#133830" text-anchor="middle">−4</text>
+<circle cx="232.5" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<circle cx="296.75" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="75" font-size="16" fill="#133830" text-anchor="middle">8</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">14</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">6y</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">−2</text>
+<circle cx="168.25" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="129" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<circle cx="232.5" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<circle cx="296.75" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>A step on the input line has size six. The lower line labels integer numerators of frequencies spaced one sixth apart. The scales are different.</figcaption>
+</figure>
+</details>
+<p class="reason">This is the finite part of a Poisson summation calculation. We have identified the two lists and weights without yet proving equality of the corresponding real sums. The next unit supplies a proof for the Gaussian and traces what its change of scale does to an L-function.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Use a=−1 and M=12. Find the allowed inputs strictly between −20 and 20. Describe the local support depths at two and three, evaluate the transformed product at 5/12 and 1/8, and check the sign when a is replaced by 11.</p>
+<p><strong>Scoring.</strong> Give 2 points for the progression, 2 for both local depths, 2 for the frequency values with sign, and 2 for invariance under changing the center.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The centers differ by a whole progression step. On the allowed frequencies My is an integer.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The inputs are −13,−1,11. At two the original depth is two and the transformed depth −2. At three they are one and −1. The value at 5/12 is e(−5/12)/12=e(7/12)/12. At 1/8 the number 12/8 is not integral at two, giving zero. Replacing −1 by 11 adds 12y to the turn, an integer on the support. Neither value changes.</p>
+<p class="answer-note">The real Fourier transform here uses a negative sign. Using that sign also at every finite place would conjugate the progression weight and break the chosen global convention.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=27">Bjorn Poonen · Tate’s thesis, the global pairing and Poisson summation</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=16">Bjorn Poonen · Tate’s thesis, local Fourier transforms, §4</a></p>
+<div class="book-links">
+<a href="test-every-rational-frequency.html">Review · 557 · Which multipliers survive every rational test?</a>
+<a href="the-reciprocal-ball.html">Previous · 559 · Why does a smaller ball admit more frequencies?</a>
+<a href="all-shells-the-same-size.html">Next · 561 · Can every valuation shell have mass one?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

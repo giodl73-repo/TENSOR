@@ -1,5 +1,22 @@
 # TENSOR curriculum review
 
+## Volume VI and the local to global path
+
+A working test of [lessons 501–600](local-global-book.html) is whether a reader can say which part of the calculation at 19 in the [new exam](output/pdf/defend-the-center.pdf) requires information outside a good-prime comparison. The [32-step path](local-global-path.html) rehearses that distinction with eight checkpoints. The full book includes the estimates and local calculations behind them.
+
+| Lens | What to check with a learner |
+| --- | --- |
+| Visual Linear Algebra | In [501](two-zeros-two-fibers.html) cover the denominators. Ask why the two identical differences lead to polynomials of different degrees. Look for the singular point and a surviving plane at the other prime. |
+| Algebra and Symmetry | In [531](a-compatible-tower.html) ask which transition map makes the torsion coordinates compatible. Change a basis and check which dimensions remain defined. |
+| Problem Solving | In [597](an-even-zero-at-forty-one.html) truncate the z range early. Ask when the remaining slices are provably empty and which nonzero coordinates need two signs. |
+| Abstraction and Connections | In [561](all-shells-the-same-size.html) exchange the additive and multiplicative measures. Recompute the shell mass before interpreting the geometric sum. |
+| Mathematics and Evidence | In [599](a-local-claim-in-the-source.html) change a single omitted factor. Have the reader point to the cofinite quantifier, name the Frobenius convention, then calculate a coefficient affected by the change. The pin was checked as source text. |
+| Browser and Classroom | Have the reader use the path, open a concept, return, and attempt a fresh [workshop](instructor.html#local-global-workshops) using only the printed comparisons. Record time and the first place help was needed. |
+
+The [scorecards](lesson-scores.json) give a mean of 29.47/32. The nine lessons at 28 are 507, 519, 521, 522, 523, 526, 534, 535 and 576. Start observation with the run at 521–523. Give a sequence whose real and local tails behave differently and ask for the actual inequality. Then have the reader reconstruct the codimension and Swan terms at 534–535 with the tame and wild inputs interchanged. The individual cards give the remaining follow-ups.
+
+For a second session use the contrast between 19 and 137 on the exam. Collect predictions before distributing the teacher key. Record whether a correct answer came from the sign alone, the supplied theorem or an error bound. The [local review](../acceptance/tensor.md#volume-vi-and-the-local-to-global-path) records technical evidence. Classroom transfer and specialist review remain open.
+
 ## Volume V and the Langlands path
 
 [Lesson 400](workshop-prove-the-prime-match.html) proves two zeros for primes congruent to three modulo four. At [five](five-breaks-the-pair.html) both measurements are −2. What carries the sign from the curve to the form? The [correspondence book](correspondence-book.html) follows that question to a proof for the running curve at every odd prime. A second test changes both the curve and the form. The [32-lesson path](langlands-path.html) selects eight stages. Use the ten full units for the intervening arguments.

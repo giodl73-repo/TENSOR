@@ -262,7 +262,213 @@ const correspondenceChecks = {
   },
 };
 
+// Volume VI uses independent expectations for each control setting.
+function measuredDifference(m, p) {
+  let total = 0;
+  const squares = new Set(Array.from({length:p-1}, (_,i) => (i+1)**2%p));
+  for (let x = 0; x < p; x++) {
+    const t = ((x**3-m*m*x)%p+p)%p;
+    if (t && p>2) total += squares.has(t) ? -1 : 1;
+  }
+  return total;
+}
+
+const localGlobalChecks = {
+  "two-zeros-two-fibers": ([m,p]) => {
+    const delta = measuredDifference(m,p);
+    return "Count "+(p+1-delta)+". Difference "+signs(delta)+". Singular points "+Number(m%p===0)+".";
+  },
+  "a-count-from-two-branches": ([p,a,r]) => {
+    const q = p**r;
+    const split = a**((p-1)/2)%p === 1 || r%2 === 0;
+    return "Fixed slopes "+(split?2:0)+". Field size "+q+". Count "+(q+(split?0:2))+".";
+  },
+  "workshop-repair-the-product": ([m,p]) => {
+    const d = measuredDifference(m,p);
+    const total = p*p + 1 + 2*p - d*d;
+    const good = p !== 2 && m%p !== 0;
+    return "Degree "+(good?2:0)+". Extension count "+(good?total:p*p+1)+". Quadratic prediction "+total+".";
+  },
+  "a-deeper-node": ([p,k]) => {
+    const c = BigInt(p)**BigInt(k);
+    let n = 16n*c*(4n+27n*c), v=0;
+    while (n%BigInt(p)===0n) {v++; n/=BigInt(p);}
+    return "Discriminant exponent "+v+". Conductor exponent 1. Count "+p+".";
+  },
+  "one-more-residue-digit": ([j,h]) => {
+    const values=[1];
+    for (let i=0;i<j+h;i++) values.push(2*values.at(-1)%25);
+    return "Units "+values[j]+" and "+values[j+h]+". A agrees. B "+(values[j]===values[j+h]?"agrees.":"changes.");
+  },
+  "workshop-three-conductors": ([m,p]) => {
+    const e=p===2?5:m%p===0?2:0;
+    return "Character "+Number(e===2)+". Curve "+e+". Level "+e+". Full conductor "+(32*m*m)+".";
+  },
+  "newton-doubles-the-digits": ([p,k]) => {
+    let x=({5:2,13:5,17:4,29:12})[p];
+    const m=p**k;
+    let inverse=1;
+    for(let i=0;i<2;i++){
+      while((2*x*inverse)%m!==1)inverse++;
+      x=((x-((x*x+1)%m)*inverse)%m+m)%m;
+      inverse=1;
+    }
+    let n=0;
+    while((x*x+1)%(p**(n+1))===0)n++;
+    return "Root "+x+" modulo "+m+". Residual valuation "+n+".";
+  },
+  "odd-squares-at-two": ([d,n]) => {
+    const m=2**n;
+    const root=Array.from({length:m/8},(_,i)=>4*i+1).find(r=>(r*r-d)%m===0);
+    if(root===undefined)return "No odd square. Remainder "+(d%8+8)%8+" modulo 8.";
+    return "Root "+root+" modulo "+m+". Residual "+signs(root*root-d)+".";
+  },
+  "local-behavior-of-the-root": ([m,p]) => {
+    const d=m%4===1?m:-m;
+    let sign=1;
+    for(let i=0;i<(p-1)/2;i++)sign=sign*((d%p+p)%p)%p;
+    return "d = "+signs(d)+". Index "+(sign===0?2:1)+". Residue degree "+(sign>1?2:1)+". Field degree "+(sign===1?1:2)+".";
+  },
+  "a-compatible-tower": ([a,b]) => {
+    const z=[9,3].filter(m=>(a-5)%m===0&&(b-3)%m===0);
+    return "Mod 9 gives ("+(a%9)+", "+(b%9)+"). Mod 3 gives ("+(a%3)+", "+(b%3)+"). Matching floors "+z.length+".";
+  },
+  "signs-without-cost": ([m,p]) => {
+    const d=m%4===1?m:-m;
+    const c=Array.from({length:p},(_,i)=>i).some(x=>(x*x-d)%p===0)?1:-1;
+    const b=measuredDifference(m,p);
+    return "Sign "+signs(c)+". New trace "+signs(b)+". New count "+(p+1-b)+".";
+  },
+  "invariants-after-tensoring": ([k,c]) => {
+    const dim=(c===1?[2,0,1,1]:[0,2,1,0])[k];
+    return "Grid points fixed "+(9**dim)+" of 81. Fixed dimension "+dim+".";
+  },
+  "two-sequences-one-quadratic": ([p,k]) => {
+    const a=measuredDifference(3,p);
+    const h=thetaCoefficient(p**k)*(p**k%3===1?1:-1);
+    const t=Math.round(2*p**(k/2)*Math.cos(k*Math.acos(a/(2*Math.sqrt(p)))));
+    return "Trace "+signs(t)+". Series "+signs(h)+". Gap "+signs(h-t)+".";
+  },
+  "a-coefficient-at-a-time": ([n,y]) => {
+    const largest=[17,13,7,5].find(p=>n%p===0);
+    const b=thetaCoefficient(n)*(n%3===1?1:-1);
+    return "Largest prime "+largest+". "+(largest>y?"Omitted":"Included")+". Product "+signs(largest>y?0:b)+". Full "+signs(b)+".";
+  },
+  "isolate-the-first-error": ([k,j,r]) => {
+    let error=2;
+    for(let i=0;i<r;i++)error*=k/j;
+    return "At x = "+r+" the scaled value is "+(3-error).toFixed(3)+". Error "+error.toFixed(3)+".";
+  },
+  "the-negative-digits": ([a,b,p]) => {
+    let d=1;
+    while(b%(d*p)===0)d*=p;
+    const t=b/d,u=a+(d*t)*20;
+    let inv=0;
+    if(d>1)while((t*inv)%d!==1)inv++;
+    const x=(u*inv)%d;
+    return "At "+p+" the fraction is "+x+"/"+d+". Remaining integral part ("+signs((a-t*x)/d)+")/"+t+".";
+  },
+  "the-reciprocal-ball": ([p,k,j]) => {
+    let count=0,x=0;
+    do {count++;x=(x+p**k)%p**j;}while(x);
+    let real=0;
+    for(let i=0;i<count;i++)real+=Math.cos(2*Math.PI*i/count);
+    return "Phase count "+count+". Volume 1/"+p**k+". Transform "+(Math.abs(real)<1e-7?"0":"1/"+p**k)+".";
+  },
+  "a-character-inside-the-integral": ([p,h,b]) => {
+    let s=0;
+    for(let a=1;a<p;a++)s+=a**((p-1)/2)%p===1||b?1:-1;
+    return "Sum of signs "+s+". Integral "+(s?"1/"+p**(2*h):"0")+".";
+  },
+  "gaussian-trades-width": ([k,j]) => {
+    const g=x=>Math.exp(-Math.PI*x*x);
+    return "At "+(j/2)+" input "+g(k*j/2).toFixed(6)+". Transform "+(g(j/(2*k))/k).toFixed(6)+".";
+  },
+  "change-theta-scale": ([k,n]) => {
+    function total(t){
+      let a=0;
+      for(let i=-n;i<=n;i++)a+=Math.exp(-Math.PI*i*i*t);
+      return a;
+    }
+    return "Direct "+total(1/(k*k)).toFixed(6)+". Reflected "+(k*total(k*k)).toFixed(6)+".";
+  },
+  "why-the-square-root-of-level": ([m,j]) => {
+    const decay=x=>Math.exp(-Math.PI*x/(m*Math.sqrt(8))).toFixed(6);
+    return "Level "+32*m*m+". First term "+decay(j/2)+". At the partner "+decay(2/j)+".";
+  },
+  "reflection-on-a-log-axis": ([k,b]) => {
+    const series=t=>{
+      let g=0;
+      for(let j=1;j<=257;j+=4)g+=thetaCoefficient(j)*Math.exp(-2*Math.PI*j*t/Math.sqrt(32));
+      return ((b?t:1)*g).toFixed(9);
+    };
+    return "At 1/"+k+" the value is "+series(1/k)+". At "+k+" the value is "+series(k)+".";
+  },
+  "pair-the-translates": ([m,h]) => {
+    const units=Array.from({length:m},(_,a)=>a).filter(a=>[3,5,7,11].every(p=>m%p!==0||a%p!==0));
+    const a=units[h-1],b=units.find(b=>(32*a*b+1)%m===0);
+    return "Partner "+b+". Top left "+(1+32*a*b)/m+". Sign ratio "+(m%8<4?"1":"−1")+".";
+  },
+  "count-the-crossings": ([p,a]) => {
+    const n=Array.from({length:(p-1)/2},(_,k)=>(a+p)*(k+1)).filter(i=>Math.round(i/p)>Math.floor(i/p)).length;
+    const s=Array.from({length:p},(_,i)=>i).some(i=>(i*i-a)%p===0)?1:-1;
+    return "Crossings "+n+". Sign "+signs(s)+".";
+  },
+  "two-heights-as-a-check": ([m,k]) => {
+    let pos=0,neg=0;
+    for(let n=1;n<=k;n+=4){
+      let v=thetaCoefficient(n);
+      for(const p of [3,5,7,11])if(m%p===0){
+        const q=(n%p)**((p-1)/2)%p;
+        v*=q===p-1?-1:q;
+      }
+      const r=Math.exp(-Math.PI*n/Math.sqrt(32*m*m));
+      pos+=v*(r-4*r**4);
+      neg+=v*(r+4*r**4);
+    }
+    return "Gap for +1 is "+Math.abs(pos).toFixed(6)+". Gap for −1 is "+Math.abs(neg).toFixed(6)+".";
+  },
+  "the-central-exponential-sum": ([m,k]) => {
+    let value=0;
+    const w=m%8<4?1:-1;
+    for(let i=1;i<=k;i+=4){
+      let c=thetaCoefficient(i);
+      if(m>1){
+        let a=1;
+        for(let j=1;j<=(m-1)/2;j++)a=a*i%m;
+        c*=a===m-1?-1:a;
+      }
+      value+=(1+w)*c/i*Math.exp(-2*Math.PI*i/Math.sqrt(32*m*m));
+    }
+    return "Root sign "+signs(w)+". Partial value "+signs(value.toFixed(8))+".";
+  },
+  "certify-with-intervals": ([m,k]) => {
+    const [l,u]=m===1?[.32931,.32933]:[.69056,.69057];
+    let a=0,b=0;
+    for(let n=1;n<=k;n++){
+      const c=2*thetaCoefficient(n)*(m===1?1:[0,1,-1][n%3])/n;
+      a+=Math.floor(Math.min(c*l**n,c*u**n)*1e9+1e-6);
+      b+=Math.ceil(Math.max(c*l**n,c*u**n)*1e9-1e-6);
+    }
+    const e=Math.ceil(4*u**(k+1)/(1-u)*1e9);
+    const x=Math.floor((a-e)/1000)/1e6,y=Math.ceil((b+e)/1000)/1e6;
+    return "Bounds "+signs(x.toFixed(6))+" to "+signs(y.toFixed(6))+". "+(x>0?"Positive.":"Inconclusive.");
+  },
+  "an-even-zero-at-forty-one": ([m,z]) => {
+    function solve(h){
+      let result=0;
+      for(let i=-7;i<=7;i++)for(let j=-10;j<=10;j++)for(let k=-z;k<=z;k++){
+        if(2*i*i+j*j+h*k*k===m)result++;
+      }
+      return result;
+    }
+    const a=solve(8),b=solve(32);
+    return "R8 = "+a+". R32 = "+b+". D = "+signs(b-a/2)+". "+(z>=Math.floor(Math.sqrt(m/8))?"Complete.":"More slices possible.");
+  },
+};
+
 const checks = {
+  ...localGlobalChecks,
   ...proofChecks,
   ...correspondenceChecks,
   "expand-two-inputs": ([a, b]) => "= " + 26*a*b + ".",
@@ -331,7 +537,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in proofChecks || id in correspondenceChecks) {
+        if (id in localGlobalChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

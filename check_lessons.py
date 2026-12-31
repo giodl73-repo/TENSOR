@@ -14,7 +14,8 @@ DIMENSIONS = (
 MINIMUM_TOTAL = 24
 MINIMUM_REQUIRED_DIMENSION = 3
 LESSONS_PER_UNIT = 10
-UNITS = 50
+UNITS = 60
+LESSONS = UNITS * LESSONS_PER_UNIT
 
 
 class Curriculum(HTMLParser):
@@ -97,7 +98,7 @@ def main():
     curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     registry = json.loads((ROOT / "lesson-scores.json").read_text(encoding="utf-8-sig"))
     failures = []
-    expected = UNITS * LESSONS_PER_UNIT
+    expected = LESSONS
     if curriculum.slots != expected or len(curriculum.lessons) != expected:
         failures.append(f"expected {expected} lessons, found {curriculum.slots} slots "
                         f"with {len(curriculum.lessons)} links")

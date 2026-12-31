@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>571 · How does a Fourier index become a denominator? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-58">Volume VI</a>
+<a href="curriculum.html#unit-58">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 571 · Complete the L-function</p>
+<h1>How does a Fourier index become a denominator?</h1>
+<p>The Dirichlet series puts the index five in a denominator. The Fourier series puts it in an exponent. We can convert one into the other by a single integral and see precisely which constant accompanies every index.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin.html#exponential-mellin">Mellin transform of a decaying exponential</a></p>
+<p>Take the base <a href="concepts/book-every-prime.html#modular-identification">newform</a> f(z)=q−2q⁵−3q⁹+6q¹³+⋯, with q=exp(2πiz). Put z=iy for y positive. Its first terms become exp(−2πy), −2exp(−10πy), −3exp(−18πy). Compare these decays after multiplying by yˢ and integrating with the scale-invariant measure dy/y.</p>
+<p>In the <a href="concepts/book-tate-integral.html#real-zeta-integral">Gaussian example</a> we squared the integration variable. Here the exponent is linear in y. This changes the argument of Γ.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last column divides by the first term’s integral. This normalization lets the arithmetic coefficients remain visible." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At s = 2</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">coefficient</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ratio</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2/25</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1/27</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">6/169</text>
+</svg>
+<figcaption>The last column divides by the first term’s integral. This normalization lets the arithmetic coefficients remain visible.</figcaption>
+</figure>
+<h2>What substitution removes the index?</h2>
+<p class="math" data-tex-display="\int_0^\infty e^{-2\pi ny}y^s\,\frac{dy}{y}=\frac{\Gamma(s)}{(2\pi n)^s}" style="--fit:8.37cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>y</mi></mrow></msup><msup><mi>y</mi><mi>s</mi></msup><mtext> </mtext><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mi>y</mi></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>n</mi><msup><mo stretchy="false">)</mo><mi>s</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\int_0^\infty e^{-2\pi ny}y^s\,\frac{dy}{y}=\frac{\Gamma(s)}{(2\pi n)^s}</annotation></semantics></math></span></p>
+<p>Use u=2πny. Trace the change in the differential as well as the power. Explain the restriction Re(s)&gt;0 for this single term and compute the absolute contribution of the fifth term at s=2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The logarithmic measure is unchanged and yˢ becomes uˢ divided by (2πn)ˢ. The remaining integral is Γ(s). Near zero its magnitude behaves like u to the power Re(s)−1 against du. At infinity the exponential controls every fixed power.</p>
+<p>Since Γ(2)=1 the signed fifth contribution is −2/(10π)²=−1/(50π²). Its magnitude is 1/(50π²). Relative to 1/(4π²) this is a signed ratio of −2/25. For the ninth term the same ratio is −3/81=−1/27.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Only the last row contributes the factor involving n. The coefficient of the original term comes through unchanged." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One change of variables</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">u = 2πny</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">dy/y</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">du/u</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">replace</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">yˢ</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">uˢ/(2πn)ˢ</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide</text>
+</svg>
+<figcaption>Only the last row contributes the factor involving n. The coefficient of the original term comes through unchanged.</figcaption>
+</figure>
+</details>
+<p class="reason">A finite linear combination presents no exchange-of-limit issue. For the full series we will need an absolute sum estimate. We first choose a scale adapted to the level.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At s=3 compare the first and thirteenth terms. Compute the signed integral of the thirteenth term and the ratio to the first. What change would result from using dy in place of dy/y without changing yˢ?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use Γ(3)=2. Ordinary dy introduces one extra power of y relative to the logarithmic measure.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The integral is 12/(26π)³ and the ratio is 6/13³=6/2197. Replacing dy/y by dy changes the argument to four. The integral would be 36/(26π)⁴ and the ratio 6/13⁴.</p>
+<p class="answer-note">The Mellin variable here is the arithmetic s of the degree-two series. A shifted variable used for unit-size eigenvalues will require a corresponding shift of the center.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=4">Andrew Sutherland · Mellin transform, Gamma and the zeta functional equation</a>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a></p>
+<div class="book-links">
+<a href="integrate-the-real-place.html">Review · 568 · Why does the real place contribute half an argument?</a>
+<a href="change-the-local-test.html">Previous · 570 · Workshop · Does changing the test break the symmetry?</a>
+<a href="why-the-square-root-of-level.html">Next · 572 · Why put the square root of the level in the argument?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

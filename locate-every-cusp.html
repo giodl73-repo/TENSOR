@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>508 · Which primes see a triple root? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="local-global-book.html#unit-51">Volume VI</a>
+<a href="curriculum.html#unit-51">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VI · Lesson 508 · Two zeros and the missing factor</p>
+<h1>Which primes see a triple root?</h1>
+<p>An equation can be tested one prime at a time. Try instead to certify the entire list of bad primes on a single line, including the stubborn prime three.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-exceptional-primes.html#twist-discriminant">Discriminant of the odd squarefree family</a></p>
+<p>Return to <a href="concepts/book-twisted-family.html#scaled-cubic-twist">the twist</a> Eₘ with positive odd squarefree m. A prime is good when the reduced minimal equation is smooth. The discriminant detects failure of smoothness. For m=15 start by following the three roots of x(x−15)(x+15).</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The first two rows have a triple root. In the last two rows all three roots stay separate. The point at infinity is unchanged." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The roots for m = 15</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">15</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−15</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">11</text>
+</svg>
+<figcaption>The first two rows have a triple root. In the last two rows all three roots stay separate. The point at infinity is unchanged.</figcaption>
+</figure>
+<h2>Can another model remove the collision?</h2>
+<p class="math" data-tex-display="\Delta(E_m)=64m^6" style="--fit:14.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false">(</mo><msub><mi>E</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>64</mn><msup><mi>m</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">\Delta(E_m)=64m^6</annotation></semantics></math></span></p>
+<p>Substitute A=−m² and B=0 in the discriminant. Explain why the exponents imply <a href="concepts/book-exceptional-primes.html#minimal-discriminant-test">minimality</a> at every prime. At odd primes use the roots to decide what shape remains when a collision occurs.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The formula gives −64(−m²)³=64m⁶. At two the exponent is 6 since m is odd. At an odd divisor of m the exponent is 6 because m has that prime exactly once. All other exponents vanish. Every exponent is below twelve.</p>
+<p>For an odd divisor the reduction is exactly y²=x³. The cusp parametrization still works at three even though the derivative of x³ there is identically zero. Away from the origin on the affine curve, y≠0, so the y derivative suffices. At every odd prime away from m the three roots are distinct since m and 2m are nonzero.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The equal bars report divisibility of Δ. We still have to identify the geometry at two, where the ordinary odd-prime tangent test has lost a derivative." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Discriminant exponents for 15</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">2</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">3</text>
+<rect x="108" y="97" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">5</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">7</text>
+<circle cx="108" cy="192" r="4" fill="#48695d"/>
+<text x="116" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">13</text>
+<circle cx="108" cy="234" r="4" fill="#48695d"/>
+<text x="116" y="240" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<line x1="108" y1="45" x2="108" y2="254" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The equal bars report divisibility of Δ. We still have to identify the geometry at two, where the ordinary odd-prime tangent test has lost a derivative.</figcaption>
+</figure>
+</details>
+<p class="reason">All odd bad primes give the same degree-zero denominator. At two the three displayed roots do not merge into one, so a different coordinate calculation is due.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare m=45 with m=5 at the prime three. Both are odd. Can you apply the same minimality certificate to both? Find an integral change and give the correct count at three for the underlying curve.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write 45 as 3²·5. Try x=3²u, y=3³v in the equation with m=45.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For 45 the exponent at three is 12. The scaling produces v²=u³−25u, with exponent zero. Thus the original triple root is an artifact. Modulo three the minimal equation has one height above each of 0,1,2 and one point at infinity, giving 4. Its denominator is 1+3T².</p>
+<p class="answer-note">Here the nonminimal cusp also has four points. Even agreement of the counts on the original and corrected models is insufficient to justify a local factor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://jmilne.org/math/Books/EC2.pdf#page=64">J. S. Milne · Elliptic Curves, minimal equations and reduction</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/32/a/3">LMFDB · The curve 32.a3 and its local data</a></p>
+<div class="book-links">
+<a href="change-x-before-counting.html">Review · 491 · How does one substitution twist the whole curve?</a>
+<a href="twelve-at-a-time.html">Previous · 507 · Why can the discriminant drop only by twelves?</a>
+<a href="move-the-singularity-at-two.html">Next · 509 · Where is the cusp at two?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
