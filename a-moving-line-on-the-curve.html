@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>465 · How can Frobenius close a path with different endpoints? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-6">Langlands path · 22 of 32</a>
+<a aria-label="Previous on the Langlands path · 461 · How can four changes give one bundle?" href="how-many-lines-become-one.html#langlands-track">Previous · 461</a>
+<a aria-label="Next on the Langlands path · 467 · Which arrows appear on the diagonal?" href="close-an-arrow-by-a-permutation.html#langlands-track">Next · 467</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 465 · Put the Hecke operation on a curve</p>
+<h1>How can Frobenius close a path with different endpoints?</h1>
+<p>A diagram begins with a pole at i and ends with a pole at −i. It can still satisfy the closing condition of a shtuka. Find the map that makes the endpoints agree.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#conjugate-legs">A two-leg modification with conjugate endpoints</a></p>
+<p>Take the projective line defined over three elements and extend its parameters to the field of nine elements, where i²=−1. Write [a] for the point x=a. The line O([a]) allows one simple pole there. A <a href="concepts/function-fields-and-shtukas.html#shtuka">shtuka</a> needs a chain of <a href="concepts/function-fields-and-shtukas.html#hecke-modification">modifications</a> followed by an isomorphism from its final bundle to the pullback of its initial bundle by <a href="concepts/book-legs-lab.html#base-frobenius">parameter Frobenius</a>.</p>
+<figure>
+<svg viewBox="0 0 400 244" role="img" aria-label="Each step changes the degree by one. The return comparison uses the parameter field, so the locations of the two poles need not coincide." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Move the allowed pole</text>
+<rect x="23" y="60" width="106" height="59" rx="5" fill="#d5e9dc"/>
+<text x="76" y="96" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">O([i])</text>
+<text x="76" y="158" font-size="17" fill="#133830" text-anchor="middle">degree 1</text>
+<line x1="145" y1="89" x2="130" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<line x1="138.68" y1="84.03" x2="130" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<line x1="138.68" y1="93.97" x2="130" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<rect x="147" y="60" width="106" height="59" rx="5" fill="#d5e9dc"/>
+<text x="200" y="96" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">O</text>
+<text x="200" y="158" font-size="17" fill="#133830" text-anchor="middle">degree 0</text>
+<line x1="254" y1="89" x2="269" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<line x1="260.32" y1="93.97" x2="269" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<line x1="260.32" y1="84.03" x2="269" y2="89" stroke="#08614e" stroke-width="2.4"/>
+<rect x="271" y="60" width="106" height="59" rx="5" fill="#f9deca"/>
+<text x="324" y="96" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">O([−i])</text>
+<text x="324" y="158" font-size="17" fill="#133830" text-anchor="middle">degree 1</text>
+<line x1="324" y1="176" x2="324" y2="195" stroke="#a44320" stroke-width="2"/>
+<line x1="324" y1="195" x2="76" y2="195" stroke="#a44320" stroke-width="2"/>
+<line x1="76" y1="195" x2="76" y2="176" stroke="#a44320" stroke-width="2"/>
+<line x1="80.97" y1="184.68" x2="76" y2="176" stroke="#a44320" stroke-width="2"/>
+<line x1="71.03" y1="184.68" x2="76" y2="176" stroke="#a44320" stroke-width="2"/>
+<text x="200" y="225" font-size="17" fill="#a44320" text-anchor="middle">Compare with the pullback</text>
+</svg>
+<figcaption>Each step changes the degree by one. The return comparison uses the parameter field, so the locations of the two poles need not coincide.</figcaption>
+</figure>
+<h2>Which factor of the product changes?</h2>
+<p class="math" data-tex-display="\sigma^*(x-i)=x-i^3=x+i" style="--fit:8.53cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mo>∗</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo>−</mo><msup><mi>i</mi><mn>3</mn></msup><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">\sigma^*(x-i)=x-i^3=x+i</annotation></semantics></math></span></p>
+<p>Let σ act on the parameters by cubing and leave the curve coordinate x fixed. Identify the two inclusions and describe the closing isomorphism. Compare with cubing the coordinate as well.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Both inclusion arrows start at the middle bundle. To remove the allowed pole, traverse the first inclusion O into O([i]) backwards. The second is O into O([−i]), read as adding one. Each quotient has length one at the indicated point. Pulling back the equation for [i] by σ gives x+i, so the final line equals σ*O([i]) in this model. Use the identity on that line to close the chain.</p>
+<p>Cubing the whole polynomial gives (x−i)³ and a triple zero at i. That would change the degree and describe a different map.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The multiplicity detects a mistaken Frobenius even before checking the coordinates of the zeros." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">What moves?</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">parameters only</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">x + i</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">one zero</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">whole polynomial</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">(x − i)³</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">triple zero</text>
+</svg>
+<figcaption>The multiplicity detects a mistaken Frobenius even before checking the coordinates of the zeros.</figcaption>
+</figure>
+</details>
+<p class="reason">The legs describe changes supported on the curve. The closing isomorphism is additional data. We can vary it even if both legs remain fixed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five elements let u²=2 in the quadratic extension. Start with O([1+u]). Write the two inclusions for the corresponding construction and name the endpoint of the closing map.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute u⁴ and u⁵. The parameter 1 is fixed. Write the intermediate bundle first.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The intermediate O includes into both O([1+u]) and O([1−u]). Indeed u⁴=−1, so (1+u)⁵=1−u. The final O([1−u]) identifies with σ*O([1+u]), permitting the identity as the closing map.</p>
+<p class="answer-note">Equal degrees alone only pass a necessary test. The marked points and the actual pullback isomorphism supply the rest of the diagram.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a></p>
+<div class="book-links">
+<a href="frobenius-on-the-base.html">Review · 178 · Which variable does Frobenius move?</a>
+<a href="solve-the-quotient-recurrence.html">Previous · 464 · Why does the same eigenvalue predict two different walks?</a>
+<a href="eight-ways-to-close.html">Next · 466 · Do eight closing maps give eight different shtukas?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

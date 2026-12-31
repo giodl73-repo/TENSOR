@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>448 · What can an arrow remove from an Euler factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-4">Langlands path · 15 of 32</a>
+<a aria-label="Previous on the Langlands path · 444 · Where do the two fixed directions come from?" href="ratios-on-a-space-of-maps.html#langlands-track">Previous · 444</a>
+<a aria-label="Next on the Langlands path · 450 · Workshop · Keep the parameter until the end" href="workshop-before-the-factor.html#langlands-track">Next · 450</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 448 · Follow the parameter through a tensor</p>
+<h1>What can an arrow remove from an Euler factor?</h1>
+<p>Keep the two Frobenius weights and trivial inertia. Draw one arrow between the weight lines. The degree of the local denominator drops from two to one.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#monodromy-kernel">The monodromy kernel in a local factor</a></p>
+<p>Work over the complex numbers at p=5. The finite <a href="concepts/book-tensor-transfer.html#inertia-invariants">inertia action</a> of this model is trivial. Let F have weights 1,5 and let N send e₂ to e₁ and e₁ to zero. Such a map is <a href="concepts/book-spectral-lab.html#nilpotent-action">nilpotent</a> because N²=0. We use geometric Frobenius in the local determinant, the inverse of the arithmetic lift acting on residues by fifth powers.</p>
+<figure>
+<svg viewBox="0 0 400 201" role="img" aria-label="Labels on the bottom give the Frobenius weights. An arrow is an application of N. Only the middle basis vector is killed at the next step." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A monodromy chain</text>
+<circle cx="64" cy="98" r="30" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="64" y="105" font-size="21" fill="#133830" text-anchor="middle" font-weight="650">e₂</text>
+<text x="64" y="176" font-size="19" fill="#08614e" text-anchor="middle">5</text>
+<line x1="98" y1="98" x2="164" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="155.32" y1="102.97" x2="164" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="155.32" y1="93.03" x2="164" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<text x="131" y="82" font-size="17" fill="#08614e" text-anchor="middle">N</text>
+<circle cx="200" cy="98" r="30" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="200" y="105" font-size="21" fill="#133830" text-anchor="middle" font-weight="650">e₁</text>
+<text x="200" y="176" font-size="19" fill="#a44320" text-anchor="middle">1</text>
+<line x1="234" y1="98" x2="300" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="291.32" y1="102.97" x2="300" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="291.32" y1="93.03" x2="300" y2="98" stroke="#08614e" stroke-width="2.4"/>
+<text x="267" y="82" font-size="17" fill="#08614e" text-anchor="middle">N</text>
+<circle cx="336" cy="98" r="30" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="336" y="105" font-size="21" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<text x="336" y="176" font-size="19" fill="#08614e" text-anchor="middle">—</text>
+<line x1="34" y1="145" x2="366" y2="145" stroke="#bdcfc0" stroke-width="1.4"/>
+</svg>
+<figcaption>Labels on the bottom give the Frobenius weights. An arrow is an application of N. Only the middle basis vector is killed at the next step.</figcaption>
+</figure>
+<h2>Does Frobenius preserve the kernel?</h2>
+<p class="math" data-tex-display="FN=\tfrac15 NF" style="--fit:20.94cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mi>N</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>5</mn></mfrac></mstyle><mi>N</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">FN=\tfrac15 NF</annotation></semantics></math></span></p>
+<p>Test the relation on both basis vectors. Use it to explain why it is legal to restrict F to the kernel. Then compute the determinant on the <a href="concepts/book-tensor-transfer.html#inertia-invariants">invariant part</a> of that kernel.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On e₂, FN gives e₁ and NF gives 5e₁. On e₁ both give zero. For any x in ker N, the relation gives NFx=5FNx=0, so Fx stays in the kernel. Here the kernel is the first line, fixed by inertia. Its denominator is 1−T.</p>
+<p>Replace N by zero while keeping F. The relation still holds but the kernel is now all of V. We obtain (1−T)(1−5T). A list of Frobenius eigenvalues alone misses this change.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The second weight vanishes from the first local polynomial because its vector is carried to another vector by N." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same Frobenius</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">N</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">kernel dim</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">arrow</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">zero</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The second weight vanishes from the first local polynomial because its vector is carried to another vector by N.</figcaption>
+</figure>
+</details>
+<p class="reason">In this model the operator pairs weights differing by a factor p. The tensor product has its own monodromy operator, obtained by acting in one slot at a time.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 keep the arrow and use F=diag(2,6). Verify the scaling relation, compute the local denominator and decide whether reversing the arrow preserves the same convention.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>On the source of an arrow compare the weight at the destination with one third of the weight at the source.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>With e₂ sent to e₁ we have 2=6/3. Only e₁ survives, giving 1−2T. The reverse would require 6=2/3, which fails.</p>
+<p class="answer-note">Specifying a nilpotent matrix and an invertible matrix separately is insufficient. Their compatibility determines which arrow is legal.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Alexander Paulin · Number theory notes, §11, L-factors and conductors</a></p>
+<div class="book-links">
+<a href="which-weights-survive-inertia.html">Review · 446 · Which directions survive at a ramified place?</a>
+<a href="a-line-returns-after-tensoring.html">Previous · 447 · How can two invisible lines produce a factor?</a>
+<a href="two-ways-to-move-a-slot.html">Next · 449 · Which mixed vector does monodromy kill?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

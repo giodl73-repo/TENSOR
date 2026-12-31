@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>481 · Which file states the challenge and which supplies the term? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-7">Langlands path · 27 of 32</a>
+<a aria-label="Previous on the Langlands path · 476 · Which copy of five sees the loss?" href="choose-a-place-above-five.html#langlands-track">Previous · 476</a>
+<a aria-label="Next on the Langlands path · 485 · What does almost every place mean in the source?" href="all-but-finitely-many.html#langlands-track">Next · 485</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 481 · Read the reciprocity claim in Lean</p>
+<h1>Which file states the challenge and which supplies the term?</h1>
+<p>A search finds the same theorem twice. One copy ends with a placeholder and another has a proof term. Follow a specific name from the comparison file to both copies before deciding what the search established.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#pinned-comparison">A pinned theorem comparison</a></p>
+<p>Use the constantterm/gln repository at revision 9924a353b78b2920c20fdf585ae0e302d6206451 throughout this unit. The reading below includes the needed data for offline use. The links at the end let you inspect the originals. A Lean module groups declarations, and an import makes declarations from another module available. A <a href="concepts/tensor-methods-and-reading-research.html#formal-claim-and-proof-dependencies">theorem declaration</a> has a name, a type expressing its claim and a term offered as proof.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The comparison file names two entry modules. On the right follow an import to find the declaration, rather than expecting every term in the entry file." font-family="system-ui, sans-serif">
+<rect x="46" y="16" width="308" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Start with comparator.json</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">challenge</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">Challenge</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">target types</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">solution</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">Results.All</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">imports Main</text>
+</svg>
+<figcaption>The comparison file names two entry modules. On the right follow an import to find the declaration, rather than expecting every term in the entry file.</figcaption>
+</figure>
+<h2>How many named targets belong to Results?</h2>
+<p class="math" data-tex-display="3858=29+3829" style="--fit:11.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3858</mn><mo>=</mo><mn>29</mn><mo>+</mo><mn>3829</mn></mrow><annotation encoding="application/x-tex">3858=29+3829</annotation></semantics></math></span></p>
+<p>The list <code>theorem_names</code> has 3,858 distinct entries. Exactly 29 start with <code>Results.</code>. Entry ten, counting from one, is <code>Results.galois_to_automorphic</code>. Locate its two declarations and say what the remaining count represents.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The target is at Challenge.lean lines 37661–37662. It ends in <code>sorry</code>, a placeholder. On the solution side Results/All.lean imports Results.Main, whose lines 174–176 give the declaration with a term beginning <code>fun</code>. The difference 3858−29=3829 counts other comparison targets, including auxiliary proofs used in definitions.</p>
+<p>This establishes where to look. Identical spelling alone says nothing about whether the two types elaborate to the same statement, whether the term checks, or whether that statement captures a familiar mathematical claim.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The namespace supplies Results in both names. The different bodies have different jobs. The next step is to compare the claim before the body." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Record both addresses</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">file</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">line</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">body</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Challenge</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">37661</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">sorry</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">Results/Main</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">174</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">fun …</text>
+</svg>
+<figcaption>The namespace supplies Results in both names. The different bodies have different jobs. The next step is to compare the claim before the body.</figcaption>
+</figure>
+</details>
+<p class="reason">The comparison uses a specific revision. A line number copied from a moving branch may point at a different declaration even when the name remains unchanged.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the twelfth entry, Results.automorphic_to_galois. The target starts at 37672 and the solution at 190 in the same two files. Write its comparison record. Does finding a placeholder only in the first file settle the result?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Include the pin, entry modules and import step. Keep source observations separate from an executed check.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 9924a353b use Challenge at line 37672 for the target and Results.All through Results.Main at line 190 for the proposed solution. The fully qualified name is Results.automorphic_to_galois. The target’s placeholder supplies neither a pass nor a failure of the offered solution.</p>
+<p class="answer-note">Counting search hits is a poor substitute for following the declared module. The comparison file determines which names matter.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json">gln · comparator.json at 9924a353b</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/All.lean">gln · Results.All imports</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37658-L37675">gln · Challenge.lean, lines 37658–37675</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L170-L196">gln · Results.Main, lines 170–196</a></p>
+<div class="book-links">
+<a href="a-declaration-is-a-claim.html">Review · 299 · What exactly did the Lean file say?</a>
+<a href="workshop-two-local-questions.html">Previous · 480 · Workshop · Audit two uses of the word local</a>
+<a href="read-the-and-tree.html">Next · 482 · How many claims hide behind the forward arrow?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

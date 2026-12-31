@@ -20,4 +20,4 @@ Use the [lesson production workflow](../lesson-production.md) to record scores a
 3. Record each finding with a page or section, a proposed edit, and a way to tell whether it worked.
 4. Resolve mathematical errors and broken lesson paths before using the lesson. Record classroom timing and advanced proof review as pending until observed.
 
-See the [original material review](../review.md), [four-volume curriculum review](../curriculum-review.md), [instructor guide](../instructor.html), [teaching roadmap](../roadmap.md), and [RADIX review panel](../../../.roles/ROLE.md).
+See the [original material review](../review.md), [five-volume curriculum review](../curriculum-review.md), [instructor guide](../instructor.html), [teaching roadmap](../roadmap.md), and [RADIX review panel](../../../.roles/ROLE.md).

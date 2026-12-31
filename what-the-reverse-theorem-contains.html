@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>484 · Does the reverse theorem simply reverse an arrow? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 484 · Read the reciprocity claim in Lean</p>
+<h1>Does the reverse theorem simply reverse an arrow?</h1>
+<p>Hide the name of the reverse theorem and read the inputs to its first component. You will find a record containing both directions and four further obligations.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#reciprocity-record">The AdicReciprocity record</a></p>
+<p>At Results/Main.lean lines 190–196 take the first conjunct of <code>Results.automorphic_to_galois</code>. Supply a local triple with its <a href="concepts/book-reciprocity-source.html#local-data-premise">evidence</a>, a <a href="concepts/number-fields-and-representations.html#number-field">number field</a> F, a prime ℓ with proof of primality, a natural number r for rank and a field isomorphism ι from the algebraic closure of the ℓ-adic field to the complex numbers. The resulting type ends in <code>Model.AdicReciprocity</code>.</p>
+<p>Here ψ packages local data at finite places and at embeddings into the complex numbers. The source calls this a <code>Fam</code>. Its isobaric condition includes assembling the data from cuspidal pieces, with extra order and quotient requirements. The algebraic condition separately tests the weights at infinity. For an occurring weight indexed by l and u, the source requires u+l/2 to be an integer. With l=1, u=1/2 passes this numerical test and u=0 fails.</p>
+<figure>
+<svg viewBox="0 0 400 347" role="img" aria-label="The six field names are in lines 27–35. The arrows in the first two fields point toward the objects being supplied." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Inside AdicStatement.lean</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">main question</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">galois</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">which ρ?</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">automorphic</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">which ψ?</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">form_unique</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="17" fill="#133830" text-anchor="middle">which class of ψ?</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">representation_unique</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="17" fill="#133830" text-anchor="middle">which class of ρ?</text>
+<rect x="17" y="252" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cuspidal</text>
+<rect x="201" y="252" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="278" font-size="19" fill="#133830" text-anchor="middle">irreducible?</text>
+<rect x="17" y="293" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="319" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">models</text>
+<rect x="201" y="293" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="319" font-size="18" fill="#133830" text-anchor="middle">how transported?</text>
+</svg>
+<figcaption>The six field names are in lines 27–35. The arrows in the first two fields point toward the objects being supplied.</figcaption>
+</figure>
+<h2>What inputs buy a Galois witness?</h2>
+<p class="math" data-tex-display="I(\psi)\land A(\psi)\ \Longrightarrow\ \exists\rho,\ G(\rho)\land S(\rho)\land M" style="--fit:5.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>ψ</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>A</mi><mo stretchy="false">(</mo><mi>ψ</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>ρ</mi><mo separator="true">,</mo><mtext> </mtext><mi>G</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>S</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">I(\psi)\land A(\psi)\ \Longrightarrow\ \exists\rho,\ G(\rho)\land S(\rho)\land M</annotation></semantics></math></span></p>
+<p>Use I for the source’s isobaric condition on an automorphic family ψ and A for its algebraic weight condition. Let G mean <a href="concepts/book-reciprocity-source.html#geometric-adic-input">geometric</a>, S mean semisimple (a sum of irreducible pieces) and M mean <a href="concepts/book-reciprocity-source.html#cofinite-matching">matching</a> for ι, ρ and ψ. Translate both existence fields, checking where each condition appears.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The <code>galois</code> field takes ψ satisfying I and A and asks for a geometric semisimple ρ matching it. In the other direction <code>automorphic</code> assumes G and S for ρ and asks for some isobaric ψ matching it. The algebraicity of ψ is not written in that second conclusion.</p>
+<p>With G, S, I and M available, the separate <code>cuspidal</code> field supplies algebraicity of ψ and relates irreducibility of ρ to the existence of an appropriate cuspidal representative. A reader can recover a stronger statement by combining fields.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The two existence fields use different hypotheses. The matching relation connects their outputs. Uniqueness requires another field." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Start with the input</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">ψ with I and A</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">use galois</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">obtain ρ</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">ρ with G and S</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">use automorphic</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">obtain ψ</text>
+</svg>
+<figcaption>The two existence fields use different hypotheses. The matching relation connects their outputs. Uniqueness requires another field.</figcaption>
+</figure>
+</details>
+<p class="reason">The structure is only one conjunct of the full theorem. To understand its most visible common requirement, we next open M and count its exceptions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Given G and S for ρ, specify how to obtain a ψ satisfying I, A and M. What can you conclude about a cuspidal representative if you also know ρ is irreducible?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First obtain the family and the missing inputs. Then read both parts of the conclusion of the cuspidal field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Apply automorphic to obtain ψ with I and M. The cuspidal field now has all four required inputs, so it supplies A. With irreducibility the forward direction of its equivalence supplies a cuspidal representation realizing the family in the specified local convention.</p>
+<p class="answer-note">A field label may name the output. Start with its quantified variables and follow the implications before deciding which direction you have read.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L170-L196">gln · Results.Main, lines 170–196</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L16-L35">gln · Matching and AdicReciprocity, lines 16–35</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8796-L8834">gln · Fam, sums and Automorphic, lines 8796–8834</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23577">gln · Isobaric, line 23577</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23711">gln · Algebraic, line 23711</a></p>
+<div class="book-links">
+
+<a href="discharge-the-local-assumption.html">Previous · 483 · Where would the local inputs come from?</a>
+<a href="all-but-finitely-many.html">Next · 485 · What does almost every place mean in the source?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

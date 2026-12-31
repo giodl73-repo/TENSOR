@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [400 illustrated lessons](curriculum.html) and [400 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [500 illustrated lessons](curriculum.html) and [500 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-400.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-500.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -12,12 +12,24 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [II · Problem book, 101–200](problem-book.html) | Change a hypothesis or an input. Test a trace, certify a rank, lift a solution, build a shtuka on a line and defend a claim from a paper. |
 | [III · Tensor methods, 201–300](tensor-methods.html) | Use bases and duals, tensor over rings, compute symmetry types, compare contractions and study approximation and rank geometry. Apply these tools to homology, gluing, arithmetic and the local Langlands dictionary. |
 | [IV · Proof book, 301–400](proof-book.html) | Prove why a pattern persists. Use prime ideals, universal properties, fibers and gluing to study geometry, then use series, characters and determinants to compare a curve with a modular form. |
+| [V · Correspondence book, 401–500](correspondence-book.html) | Prove the local match at every odd prime for the running curve. Follow the data through Hecke operators, tensor products and function fields, read the formal reciprocity claim and defend a family of quadratic twists. |
+
+## Returning from lesson 400
+
+Start at [lesson 401](five-breaks-the-pair.html). At five the columns above 2 and −2 contain **four** points together. Find the symmetry that explains why, then use it to choose the sign of a nonzero trace. The [32-lesson Langlands path](langlands-path.html) selects eight stages from the book. Work through all ten units for the intermediate proofs.
+
+- [Workshop 430](workshop-all-odd-primes.html) combines the two prime classes. On the curve side a Jacobi sum supplies a lattice point of norm p. On the form side two theta identities expand the supplied eta product. The signs agree.
+- [Workshop 440](workshop-the-hecke-operator.html) asks why a Hecke coefficient, a sphere sum and a trace of a power can all come from the same local data yet have different values.
+- [Workshop 480](workshop-two-local-questions.html) compares the prime losses of a matrix and the geometric cost of sharing an index. [Workshop 490](workshop-read-a-formal-match.html) asks what matching means in the pinned Lean statements.
+- [Workshop 500](workshop-a-family-of-matches.html) changes the curve and the form. For positive odd squarefree m it compares the local factors outside the primes dividing 2m. The transformation argument gives a level that works. Minimal level and excluded local factors require more information.
+
+Use the [ten Volume V workshops](instructor.html#correspondence-workshops) for assessment. Print [Defend the twist](output/pdf/defend-the-twist.pdf) and keep the key on page two separate. Students work at 61 with twisting parameter 21.
 
 ## Prove a local match
 
 [Lesson 301](seven-columns.html) starts with a puzzle. Keep the column at zero aside. At seven, each pair of opposite inputs has two dots in total. What happens at five? The [16-lesson proof path](proof-path.html) turns that puzzle into an argument for infinitely many primes. On one sheet, pair the inputs to the curve. On another, find the exponents that can occur in a modular form. Put the two answers together in [workshop 400](workshop-prove-the-prime-match.html).
 
-For a class, try [ten workshops](instructor.html#proof-workshops) or print [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf). Give the learner the first page, with the fresh prime 47. The second page has the worked key. The argument uses a supplied product identity and proves equality of the two local factors for primes congruent to 3 modulo 4. It leaves open how to prove agreement at all good primes.
+For a class, try [ten workshops](instructor.html#proof-workshops) or print [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf). Give the learner the first page, with the fresh prime 47. The second page has the worked key. The argument uses a supplied product identity and proves equality of the two local factors for primes congruent to 3 modulo 4. The [two-branch argument in lesson 428](every-good-prime.html) takes up the other odd primes.
 
 ## Study tensors first
 
@@ -47,6 +59,6 @@ Open [Frobenius counts by fixing points](frobenius.html) to compare orbit diagra
 
 For the next step, read the introductions to OpenAI’s [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) and [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Trace how each paper defines a placed tensor, its geometric cost, and the comparison across completions of a number field. Tokuhiro Eto’s [survey](https://arxiv.org/abs/2612.39031) gives a second exposition.
 
-[Lessons 191–200](place-the-label.html) lead from one placed label to [an oral defense of a tensor bound](research-oral-exam.html). For the Lean dossier, start with the [pinned gln comparator](https://github.com/constantterm/gln/blob/9924a353b/comparator.json) and [read a declaration closely](a-declaration-is-a-claim.html). Record compiler and axiom checks separately from reading the source.
+[Lessons 191–200](place-the-label.html) lead from one placed label to [an oral defense of a tensor bound](research-oral-exam.html). For the Lean dossier, start with the [pinned gln comparator](https://github.com/constantterm/gln/blob/9924a353b/comparator.json) and [read a declaration closely](a-declaration-is-a-claim.html). [Lessons 481–490](one-name-two-files.html) follow the declarations into the existence, matching and uniqueness fields. [Lesson 489](a-verdict-has-an-address.html) distinguishes the [dated MIT verification report](https://math.mit.edu/~drew/gln/) from a local build and the separate question of mathematical interpretation. The [optional source check](check_gln_sources.py) compares pinned Git objects, declarations and links. Record compiler and axiom checks separately from reading the source.
 
 [License](../../LICENSE.md) · [Acceptance](../acceptance/tensor.md) · [Lesson production and score gate](lesson-production.md) · [Lesson rubric](lesson-rubric.md) · [TENSOR review roles](.roles/ROLE.md) · [Current material review](review.md) · [Curriculum role review](curriculum-review.md) · [Instructor guide](instructor.html)

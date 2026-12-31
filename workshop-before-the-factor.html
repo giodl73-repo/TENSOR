@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>450 · Workshop · Keep the parameter until the end · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-4">Langlands path · 16 of 32</a>
+<a aria-label="Previous on the Langlands path · 448 · What can an arrow remove from an Euler factor?" href="the-monodromy-arrow.html#langlands-track">Previous · 448</a>
+<a aria-label="Next on the Langlands path · 451 · Which field gets to decide the sign?" href="signs-on-closed-points.html#langlands-track">Next · 451</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Workshop 450 · Follow the parameter through a tensor</p>
+<h1>Workshop · Keep the parameter until the end</h1>
+<p>A student saves storage by keeping just one polynomial per prime. Devise a test that tells us whether this record can predict a tensor-square factor at a bad place.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#local-transfer-audit">An audit of a tensor local factor</a></p>
+<p>Consider two complex local models at p=3. Both have inertia generator −I and F=diag(2,6). In model A take N=0. In model B take Ne₂=e₁ and Ne₁=0. In our convention FN=NF/3. The <a href="concepts/book-tensor-transfer.html#inertia-invariants">inertia equation</a> removes all fixed vectors in either input, hence both denominators are 1.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The middle column remembers the arrow. The two final columns lose that information. Both inertia and kernel conditions must hold." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Before tensoring</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">model</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ker N</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fixed</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The middle column remembers the arrow. The two final columns lose that information. Both inertia and kernel conditions must hold.</figcaption>
+</figure>
+<h2>Where can the two models first disagree?</h2>
+<p class="math" data-tex-display="D=N\otimes I+I\otimes N" style="--fit:11.65cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>⊗</mo><mi>I</mi><mo>+</mo><mi>I</mi><mo>⊗</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">D=N\otimes I+I\otimes N</annotation></semantics></math></span></p>
+<p>Check the scaling and inertia conditions. Apply the tensor-square operation before solving either restriction. Compare the dimensions and weights in both cases.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>In B the weight ratio is 2/6=1/3, and scalar inertia commutes with the arrow. In both tensor squares the inertia signs multiply to +1. For A, D=0 so all four weights 4,12,12,36 remain. For B, the <a href="concepts/book-tensor-transfer.html#tensor-monodromy">kernel calculation</a> leaves 11 and 12−21, of weights 4 and 12. Thus the polynomials have degrees four and two.</p>
+<p>With trivial inertia and N=0 the original two-dimensional denominator determines the unordered pair. Invert its two zeros to obtain the eigenvalues, then take all four ordered products to get the tensor weights.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The same first polynomial 1 led to two different outcomes. The difference is measurable even by degree." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Tensor squares</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">A · no arrow</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">4, 12, 12, 36</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">degree 4</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">B · arrow</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">4, 12</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">degree 2</text>
+</svg>
+<figcaption>The same first polynomial 1 led to two different outcomes. The difference is measurable even by degree.</figcaption>
+</figure>
+<div class="lab">
+<h3>Restore the missing information</h3>
+<p>Use weights 2 and 2p. Keep negative scalar inertia and switch the arrow on and off. Then change the sign. Predict which changes the input polynomial can detect.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Inertia<select>
+<option value="-1">Negative scalar</option><option value="1">Trivial</option>
+</select></label>
+<label>Monodromy<select>
+<option value="1">One arrow</option><option value="0">Zero</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Input degree 0. Tensor degree 2 with trace 16.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Input degree 0. Tensor degree 2 with trace 16." font-family="system-ui, sans-serif">
+<text x="200" y="35" fill="#08614e" font-size="18" text-anchor="middle">Input  ·  degree 0</text>
+<text x="200" y="154" fill="#a44320" font-size="18" text-anchor="middle">Tensor square  ·  degree 2</text>
+<circle cx="160" cy="200" r="27" fill="#a44320"/>
+<text x="160" y="206" fill="#fffdf6" font-size="18" text-anchor="middle">4</text>
+<circle cx="240" cy="200" r="27" fill="#a44320"/>
+<text x="240" y="206" fill="#fffdf6" font-size="18" text-anchor="middle">12</text>
+</svg>
+<figcaption>A numbered disk represents a surviving Frobenius weight. The upper row is the original factor. The lower row comes after the tensor square. Blank space means degree zero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An unramified match at many places can carry a great deal of information. The local computation at an exceptional place still needs its own hypotheses. We will next see how places fit together on a whole curve.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At p=5 take the B model with weights 3,15 and the same negative scalar inertia. Compute the original denominator, the tensor-square denominator and the trace on the surviving space. Remove the arrow and give the new trace. Explain why the input factor cannot distinguish the models.</p>
+<p><strong>Scoring.</strong> Award 2 points for the scaling relation and inertia, 2 for the tensor kernel, 2 for the denominator and both traces, and 2 for explaining what information the original factor discards.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Check 3=15/5. The alternating line survives in the tensor kernel. Include both copies of the mixed weight when the arrow is absent.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The original denominator is 1. After tensoring, inertia becomes trivial. The kernel weights are 9 and 45, giving 1−54T+405T² and trace 54. With no arrow the four weights 9,45,45,225 sum to 324. The original sign action had already discarded the whole space in both cases.</p>
+<p class="answer-note">The example is a model of the local rule. Computing a specific curve’s bad-place data would require deriving its inertia and monodromy from that curve.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Alexander Paulin · Number theory notes, §11, L-factors and conductors</a></p>
+<div class="book-links">
+<a href="the-monodromy-arrow.html">Review · 448 · What can an arrow remove from an Euler factor?</a>
+<a href="two-ways-to-move-a-slot.html">Previous · 449 · Which mixed vector does monodromy kill?</a>
+<a href="signs-on-closed-points.html">Next · 451 · Which field gets to decide the sign?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, sign, arrow) {
+  const {label, green, rust, point} = experiment;
+  const input = sign < 0 ? [] : arrow ? [2] : [2, 2*p];
+  const square = arrow ? [4, 4*p] : [4, 4*p, 4*p, 4*p*p];
+  let svg = "";
+  for (const [row, weights] of [input, square].entries()) {
+    const y = 35 + 119*row;
+    const color = row ? rust : green;
+    const title = row ? "Tensor square" : "Input";
+    svg += label(200, y, title + "  ·  degree " + weights.length, color, 18);
+    weights.forEach((value,i) => {
+      const x = 200 + 80*(i-(weights.length-1)/2);
+      svg += point(x, y+46, 27, color) + label(x, y+52, value, "#fffdf6");
+    });
+  }
+  const trace = square.reduce((sum,w) => sum+w,0);
+  const message = "Input degree " + input.length + ". Tensor degree " + square.length +
+    " with trace " + trace + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>414 · Can a walk on squared paper count a curve? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-1">Langlands path · 3 of 32</a>
+<a aria-label="Previous on the Langlands path · 404 · Why does eight divide the completed count?" href="groups-of-eight.html#langlands-track">Previous · 404</a>
+<a aria-label="Next on the Langlands path · 420 · Workshop · Put the curve on the circle" href="workshop-the-jacobi-walk.html#langlands-track">Next · 420</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 414 · Turn a count into a Jacobi sum</p>
+<h1>Can a walk on squared paper count a curve?</h1>
+<p>Start at the origin. Read one residue at a time and move by a quarter-turn weight with a sign. The horizontal displacement knows the point count. The squared length suggests a theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#jacobi-sum">A Jacobi sum</a></p>
+<p>Take p=5, <a href="concepts/book-jacobi-sums.html#quartic-character">ψ(2)=i</a> and the quadratic character χ. A Jacobi sum J adds ψ(t)χ(1−t) for all t. At t=0 and t=1 a factor vanishes. At 2 the term is i·1=i. At 3 it is (−i)(−1)=i. At 4 it is (−1)(−1)=1.</p>
+<figure>
+<svg viewBox="0 0 400 328" role="img" aria-label="The arrows use t=2,3,4 in order. A horizontal step contributes to the real part, a vertical step to the imaginary part. The two zero steps stay at the origin." font-family="system-ui, sans-serif">
+<line x1="155" y1="47" x2="155" y2="243" stroke="#48695d" stroke-width="1.4"/>
+<text x="155" y="268" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="235" y1="47" x2="235" y2="243" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="235" y="268" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="137" y1="225" x2="253" y2="225" stroke="#48695d" stroke-width="1.4"/>
+<text x="117" y="231" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="137" y1="145" x2="253" y2="145" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="117" y="151" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="137" y1="65" x2="253" y2="65" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="117" y="71" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<text x="200" y="23" font-size="16" fill="#48695d" text-anchor="middle">Imaginary ↑     Real →</text>
+<line x1="155" y1="225" x2="155" y2="145" stroke="#08614e" stroke-width="2.8"/>
+<line x1="159.97" y1="153.68" x2="155" y2="145" stroke="#08614e" stroke-width="2.8"/>
+<line x1="150.03" y1="153.68" x2="155" y2="145" stroke="#08614e" stroke-width="2.8"/>
+<line x1="155" y1="145" x2="155" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<line x1="159.97" y1="73.68" x2="155" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<line x1="150.03" y1="73.68" x2="155" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<line x1="155" y1="65" x2="235" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<line x1="226.32" y1="69.97" x2="235" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<line x1="226.32" y1="60.03" x2="235" y2="65" stroke="#08614e" stroke-width="2.8"/>
+<circle cx="155" cy="225" r="6" fill="#133830"/>
+<circle cx="235" cy="65" r="7" fill="#a44320"/>
+<text x="200" y="311" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">J = 1 + 2i</text>
+</svg>
+<figcaption>The arrows use t=2,3,4 in order. A horizontal step contributes to the real part, a vertical step to the imaginary part. The two zero steps stay at the origin.</figcaption>
+</figure>
+<h2>Why keep a coordinate that the trace discards?</h2>
+<p class="math" data-tex-display="a_p=-2\Re J(\psi,\chi)" style="--fit:12.22cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn><mi mathvariant="normal">ℜ</mi><mi>J</mi><mo stretchy="false">(</mo><mi>ψ</mi><mo separator="true">,</mo><mi>χ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_p=-2\Re J(\psi,\chi)</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-jacobi-sums.html#curve-excess">excess formula</a> to find the trace. Next square the two coordinates and add. Predict what changes if the value of ψ at 2 is replaced by −i.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>We obtain J=1+2i. Thus a₅=−2 and the squared length is 1+4=5. Changing the character to its conjugate reflects the walk across the real axis. The new sum 1−2i has the same real part and norm.</p>
+<p>At thirteen with ψ(2)=i the terms for t=1 through 12 give one right step, four left, four up and two down, plus one zero. Thus J=−3+2i. Its norm is 9+4=13 and its trace prediction is 6.</p>
+<figure>
+<svg viewBox="0 0 400 328" role="img" aria-label="For thirteen, add the steps in increasing order of t, omitting the two zeros. A repeated segment counts each time it is traversed. The net move is three left and two up." font-family="system-ui, sans-serif">
+<line x1="68.33" y1="32" x2="68.33" y2="258" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="68.33" y="283" font-size="16" fill="#133830" text-anchor="middle">−4</text>
+<line x1="131.67" y1="32" x2="131.67" y2="258" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="131.67" y="283" font-size="16" fill="#133830" text-anchor="middle">−3</text>
+<line x1="195" y1="32" x2="195" y2="258" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="195" y="283" font-size="16" fill="#133830" text-anchor="middle">−2</text>
+<line x1="258.33" y1="32" x2="258.33" y2="258" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="258.33" y="283" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<line x1="321.67" y1="32" x2="321.67" y2="258" stroke="#48695d" stroke-width="1.4"/>
+<text x="321.67" y="283" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="50.33" y1="240" x2="339.67" y2="240" stroke="#48695d" stroke-width="1.4"/>
+<text x="30.33" y="246" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="50.33" y1="176.67" x2="339.67" y2="176.67" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="30.33" y="182.67" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="50.33" y1="113.33" x2="339.67" y2="113.33" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="30.33" y="119.33" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="50.33" y1="50" x2="339.67" y2="50" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="30.33" y="56" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<text x="200" y="23" font-size="16" fill="#48695d" text-anchor="middle">Imaginary ↑     Real →</text>
+<line x1="321.67" y1="240" x2="321.67" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="326.64" y1="185.34" x2="321.67" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="316.7" y1="185.34" x2="321.67" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="321.67" y1="176.67" x2="258.33" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="267.01" y1="171.7" x2="258.33" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="267.01" y1="181.64" x2="258.33" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="258.33" y1="176.67" x2="195" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="203.68" y1="171.7" x2="195" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="203.68" y1="181.64" x2="195" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="195" y1="176.67" x2="195" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="199.97" y1="122.01" x2="195" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="190.03" y1="122.01" x2="195" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="202" y1="113.33" x2="202" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="197.03" y1="167.99" x2="202" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="206.97" y1="167.99" x2="202" y2="176.67" stroke="#08614e" stroke-width="2.8"/>
+<line x1="188" y1="176.67" x2="188" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="192.97" y1="122.01" x2="188" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="183.03" y1="122.01" x2="188" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="195" y1="113.33" x2="195" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="199.97" y1="58.68" x2="195" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="190.03" y1="58.68" x2="195" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="195" y1="50" x2="131.67" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="140.34" y1="45.03" x2="131.67" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="140.34" y1="54.97" x2="131.67" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="131.67" y1="50" x2="68.33" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="77.01" y1="45.03" x2="68.33" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="77.01" y1="54.97" x2="68.33" y2="50" stroke="#08614e" stroke-width="2.8"/>
+<line x1="68.33" y1="50" x2="68.33" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="63.36" y1="104.66" x2="68.33" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="73.3" y1="104.66" x2="68.33" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="68.33" y1="113.33" x2="131.67" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="122.99" y1="118.3" x2="131.67" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<line x1="122.99" y1="108.36" x2="131.67" y2="113.33" stroke="#08614e" stroke-width="2.8"/>
+<circle cx="321.67" cy="240" r="6" fill="#133830"/>
+<circle cx="131.67" cy="113.33" r="7" fill="#a44320"/>
+<text x="200" y="311" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">J = −3 + 2i</text>
+</svg>
+<figcaption>For thirteen, add the steps in increasing order of t, omitting the two zeros. A repeated segment counts each time it is traversed. The net move is three left and two up.</figcaption>
+</figure>
+<div class="lab">
+<h3>Reverse the dial</h3>
+<p>Change ψ to its conjugate. Predict which half of the walk changes, and see whether the predicted count survives. Repeat at another prime.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="13">13</option><option value="17">17</option><option value="29">29</option><option value="37">37</option><option value="41">41</option>
+</select></label>
+<label>Value on the generator<select>
+<option value="1">i</option><option value="-1">−i</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Generator 2. Real part 1, imaginary part 2. N = 8.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Generator 2. Real part 1, imaginary part 2. N = 8." font-family="system-ui, sans-serif">
+<line x1="75" y1="130" x2="325" y2="130" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="28" x2="200" y2="232" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="350" y="136" fill="#133830" font-size="18" text-anchor="middle">Re</text>
+<text x="177" y="25" fill="#133830" font-size="18" text-anchor="middle">Im</text>
+<line x1="200" y1="130" x2="200" y2="86.5" stroke="#08614e" stroke-width="3"/>
+<circle cx="200" cy="86.5" r="3" fill="#08614e"/>
+<line x1="200" y1="86.5" x2="200" y2="43" stroke="#08614e" stroke-width="3"/>
+<circle cx="200" cy="43" r="3" fill="#08614e"/>
+<line x1="200" y1="43" x2="243.5" y2="43" stroke="#08614e" stroke-width="3"/>
+<circle cx="243.5" cy="43" r="3" fill="#08614e"/>
+<circle cx="200" cy="130" r="5" fill="#133830"/>
+<circle cx="243.5" cy="43" r="7" fill="#a44320"/>
+<text x="200" y="250" fill="#a44320" font-size="18" text-anchor="middle">J = (1, 2)</text>
+</svg>
+<figcaption>The first dot is at zero and the last dot marks J. Steps visit t in increasing order. The horizontal projection controls the trace.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The two examples put the walk on exactly the circle we wanted. To prove this length for every split prime we will measure a related sum in two different ways.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seventeen with ψ(3)=i the counts of steps in directions 1, −1, i, −i are 3,4,6,2. Recover J, its norm and the completed point count. Account for all seventeen terms.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>There is no contribution when t or 1−t vanishes. Use N=p+1+2 Re J.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The horizontal total is 3−4=−1, the vertical total 6−2=4. Thus J=−1+4i, its norm is 1+16=17 and N=18−2=16. The fifteen moves plus two zero terms account for the field.</p>
+<p class="answer-note">The squared length and the completed count measure different things. Only the horizontal displacement enters this point-count formula.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="a-character-with-four-values.html">Review · 411 · What can a fourth root see that a sign misses?</a>
+<a href="the-excess-in-one-sum.html">Previous · 413 · How does the curve enter a complex sum?</a>
+<a href="a-sum-that-turns.html">Next · 415 · Why does rotating a sum make it vanish?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, direction) {
+  const {green, rust, line, label, point, signed} = experiment;
+  const generator = {5:2, 13:2, 17:3, 29:2, 37:2, 41:6}[p];
+  const phases = [[1,0], [0,direction], [-1,0], [0,-direction]];
+  const weights = [];
+  const squares = new Set();
+  let value = 1;
+  for (let j = 0; j < p - 1; j++) {
+    weights[value] = phases[j % 4];
+    squares.add(value * value % p);
+    value = value * generator % p;
+  }
+  const walk = [[0,0]];
+  let real = 0;
+  let imag = 0;
+  for (let t = 2; t < p; t++) {
+    const sign = squares.has(1 - t + p) ? 1 : -1;
+    real += sign * weights[t][0];
+    imag += sign * weights[t][1];
+    walk.push([real, imag]);
+  }
+  const radius = Math.max(...walk.flat().map(Math.abs));
+  const scale = 87 / radius;
+  let svg = line(75, 130, 325, 130) + line(200, 28, 200, 232);
+  svg += label(350, 136, "Re") + label(177, 25, "Im");
+  for (let i = 1; i < walk.length; i++) {
+    const [x,y] = walk[i-1];
+    const [u,v] = walk[i];
+    svg += line(200+x*scale, 130-y*scale, 200+u*scale, 130-v*scale, green, 3);
+    svg += point(200+u*scale, 130-v*scale, 3);
+  }
+  svg += point(200, 130, 5, "#133830");
+  svg += point(200+real*scale, 130-imag*scale, 7, rust);
+  svg += label(200, 250, "J = (" + signed(real) + ", " + signed(imag) + ")", rust);
+  const message = "Generator " + generator + ". Real part " + signed(real) +
+    ", imaginary part " + signed(imag) + ". N = " + (p+1+2*real) + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

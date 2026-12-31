@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>418 · Where does the Jacobi sum hide in a product? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 418 · Turn a count into a Jacobi sum</p>
+<h1>Where does the Jacobi sum hide in a product?</h1>
+<p>We know the lengths of three Gauss sums. To get a length for J, find the same small walk repeated inside their product. One diagonal must be handled separately because division there is impossible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#gauss-jacobi-product">The Gauss and Jacobi product identity</a></p>
+<p>Expand <a href="concepts/book-jacobi-sums.html#gauss-sum-norm">G(A)G(B)</a>. Every pair x,y contributes A(x)B(y) times the phase ζ raised to x+y. Put s=x+y. For s≠0 set t=x/s, so x=st and y=s(1−t). The weights factor into A(s)B(s) times A(t)B(1−t).</p>
+<figure>
+<svg viewBox="0 0 400 314.0" role="img" aria-label="Each cell gives x+y modulo 5. The group labeled 2 contains (0,2),(1,1),(2,0),(3,4),(4,3). Its two axis terms vanish." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">s = x + y</text>
+<text x="51" y="61" font-size="16" fill="#08614e" text-anchor="middle">x ↓</text>
+<text x="355" y="62" font-size="16" fill="#08614e" text-anchor="middle">y →</text>
+<text x="117" y="61" font-size="18" fill="#48695d" text-anchor="middle">0</text>
+<text x="64" y="96" font-size="18" fill="#48695d" text-anchor="middle">0</text>
+<rect x="95" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="96" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="141" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="96" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="187" y="68" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="209" y="96" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="233" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="96" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="279" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="96" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<text x="163" y="61" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<text x="64" y="142" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<rect x="95" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="142" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="141" y="114" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="163" y="142" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="187" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="142" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="233" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="142" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="279" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="142" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<text x="209" y="61" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<text x="64" y="188" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<rect x="95" y="160" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="117" y="188" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="141" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="188" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="187" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="188" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="233" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="188" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="279" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="188" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<text x="255" y="61" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<text x="64" y="234" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<rect x="95" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="234" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="141" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="234" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="187" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="234" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="233" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="234" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="279" y="206" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="301" y="234" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="301" y="61" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<text x="64" y="280" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<rect x="95" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="280" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="141" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="280" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="187" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="280" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="233" y="252" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="255" y="280" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="279" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="280" font-size="18" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Each cell gives x+y modulo 5. The group labeled 2 contains (0,2),(1,1),(2,0),(3,4),(4,3). Its two axis terms vanish.</figcaption>
+</figure>
+<h2>What pays for the group where s=0?</h2>
+<p class="math" data-tex-display="G(A)G(B)=J(A,B)G(AB)" style="--fit:8.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>G</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mi>G</mi><mo stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(A)G(B)=J(A,B)G(AB)</annotation></semantics></math></span></p>
+<p>Factor the sum over y=−x. Under which hypothesis does it vanish? For s=2 at five, take A=ψ with ψ(2)=i and B=χ. Predict the character contribution before adding the phase.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At s=0 the weight sum is B(−1)Σₓ(AB)(x), zero by <a href="concepts/book-jacobi-sums.html#multiplicative-orthogonality">cancellation</a> when AB is nontrivial. At each nonzero s the variable t visits the whole field. The inner sum is J times (AB)(s). Restoring ζˢ and summing gives the identity.</p>
+<p>At five the three surviving pairs for s=2 give 1, −i and 1. This totals 2−i, the same as (−i)(1+2i). The phase ζ² multiplies the entire group once.</p>
+<figure>
+<svg viewBox="0 0 400 314.0" role="img" aria-label="The highlighted zero group is different. Its four off-axis terms cancel because ψχ is nontrivial. No division by s was used there." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">s = x + y</text>
+<text x="51" y="61" font-size="16" fill="#08614e" text-anchor="middle">x ↓</text>
+<text x="355" y="62" font-size="16" fill="#08614e" text-anchor="middle">y →</text>
+<text x="117" y="61" font-size="18" fill="#48695d" text-anchor="middle">0</text>
+<text x="64" y="96" font-size="18" fill="#48695d" text-anchor="middle">0</text>
+<rect x="95" y="68" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="117" y="96" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="141" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="96" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="187" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="96" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="233" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="96" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="279" y="68" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="96" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<text x="163" y="61" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<text x="64" y="142" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<rect x="95" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="142" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="141" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="142" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="187" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="142" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="233" y="114" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="142" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="279" y="114" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="301" y="142" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="209" y="61" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<text x="64" y="188" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<rect x="95" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="188" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="141" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="188" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="187" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="188" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="233" y="160" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="255" y="188" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="279" y="160" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="188" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<text x="255" y="61" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<text x="64" y="234" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<rect x="95" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="234" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="141" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="163" y="234" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="187" y="206" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="209" y="234" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="233" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="234" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="279" y="206" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="234" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<text x="301" y="61" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<text x="64" y="280" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<rect x="95" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="117" y="280" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="141" y="252" width="44" height="44" rx="5" fill="#f9deca"/>
+<text x="163" y="280" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="187" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="209" y="280" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="233" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="255" y="280" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="279" y="252" width="44" height="44" rx="5" fill="#d5e9dc"/>
+<text x="301" y="280" font-size="18" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>The highlighted zero group is different. Its four off-axis terms cancel because ψχ is nontrivial. No division by s was used there.</figcaption>
+</figure>
+</details>
+<p class="reason">For A=ψ and B=χ, the product character is ψ³ and has order four. We may now take ordinary lengths on both sides.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five replace A and B by χ. Evaluate the group s=0. Show why omitting it would make the product identity fail.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use χ(−1)=1. Compute J(χ,χ) from t=2,3,4 and G(χ²) from the four nonzero phases.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pairs with s=0 contribute 4, since all four nonzero products χ(x)χ(−x) equal 1. The terms of J are −1,+1,−1, so J=−1. Also G(χ²)=−1. All other pairs together contribute 1, giving 4+1=5 in all.</p>
+<p class="answer-note">Knowing that each character is nontrivial separately is insufficient. Here their product is the trivial character.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="trace-a-jacobi-sum.html">Review · 414 · Can a walk on squared paper count a curve?</a>
+<a href="measuring-a-gauss-sum.html">Previous · 417 · How long is a Gauss sum?</a>
+<a href="the-curve-finds-the-circle.html">Next · 419 · Why must the walk end on the circle?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

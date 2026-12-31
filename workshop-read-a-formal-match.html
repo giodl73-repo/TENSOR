@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>490 · Workshop · Defend one line of reciprocity · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-8">Langlands path · 29 of 32</a>
+<a aria-label="Previous on the Langlands path · 485 · What does almost every place mean in the source?" href="all-but-finitely-many.html#langlands-track">Previous · 485</a>
+<a aria-label="Next on the Langlands path · 491 · How does one substitution twist the whole curve?" href="change-x-before-counting.html#langlands-track">Next · 491</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Workshop 490 · Read the reciprocity claim in Lean</p>
+<h1>Workshop · Defend one line of reciprocity</h1>
+<p>A draft says that the reverse theorem takes any list of numbers, finds a unique matrix and matches it at every prime. Replace that sentence with a source-based account another reader can check.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#formal-reading-record">A reading record for a formal correspondence</a></p>
+<p>Use gln revision 9924a353b. At Results/Main.lean line 190 specialize the first conjunct of <code>Results.automorphic_to_galois</code>. The inputs include the <a href="concepts/book-reciprocity-source.html#local-data-premise">local-data premise</a>, number field, coefficient prime, rank and coefficient identification. Open the galois field of the resulting adic record. It starts with an isobaric algebraic family ψ.</p>
+<figure>
+<svg viewBox="0 0 400 208" role="img" aria-label="The first step selects a conjunct, the second selects a named field. The last two steps unpack a common eigenvalue family. Each step has its own inputs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow one component</text>
+<rect x="15" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="59.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">theorem</text>
+<line x1="59.75" y1="94" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="54.78" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="64.72" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="59.75" cy="158" r="28" fill="#fcfbf2"/>
+<text x="59.75" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">.1</text>
+<line x1="88.75" y1="158" x2="124.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="108.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="153.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">record</text>
+<line x1="153.25" y1="94" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="148.28" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="158.22" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="153.25" cy="158" r="28" fill="#fcfbf2"/>
+<text x="153.25" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">field</text>
+<line x1="182.25" y1="158" x2="217.75" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="202" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="246.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">match</text>
+<line x1="246.75" y1="94" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="241.78" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="251.72" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="246.75" cy="158" r="28" fill="#f9deca"/>
+<text x="246.75" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">b</text>
+<line x1="275.75" y1="158" x2="311.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="295.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="340.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">place</text>
+<line x1="340.25" y1="94" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="335.28" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="345.22" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="340.25" cy="158" r="28" fill="#f9deca"/>
+<text x="340.25" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">bᵥ</text>
+</svg>
+<figcaption>The first step selects a conjunct, the second selects a named field. The last two steps unpack a common eigenvalue family. Each step has its own inputs.</figcaption>
+</figure>
+<h2>What is the strongest conclusion this field supplies?</h2>
+<p class="math" data-tex-display="\exists\rho,\ G(\rho)\land S(\rho)\land M(\iota,\rho,\psi)" style="--fit:8.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>ρ</mi><mo separator="true">,</mo><mtext> </mtext><mi>G</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>S</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>M</mi><mo stretchy="false">(</mo><mi>ι</mi><mo separator="true">,</mo><mi>ρ</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\exists\rho,\ G(\rho)\land S(\rho)\land M(\iota,\rho,\psi)</annotation></semantics></math></span></p>
+<p>Interpret G, S and M. Use the exception sets {2,5} and {3,5}. For a toy arithmetic lift with eigenvalues 2 and 5, give the requested roots at an included place. Find where a uniqueness statement would come from.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>It asks for a geometric semisimple representation matching ψ. The <a href="concepts/book-reciprocity-source.html#cofinite-matching">common family</a> has the required roots on both sides outside {2,3,5} in this example. For the stated lift <code>ρ g⁻¹</code> contributes {1/2,1/5}. These toy eigenvalues demonstrate the convention only.</p>
+<p>The separate <code>representation_unique</code> field uses continuity and semisimplicity and compares by <a href="concepts/book-reciprocity-source.html#simultaneous-conjugacy">one change of basis</a> for the whole action. The existence field itself does not produce a distinguished array of entries. Likewise the dated MIT check concerns the formal target, leaving the intended interpretation to mathematical review.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="A witness and its isomorphism class answer different questions. Neither replaces the condition on the given family." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two questions</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">existence</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">galois field</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">some ρ</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">uniqueness</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">another field</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">one class</text>
+</svg>
+<figcaption>A witness and its isomorphism class answer different questions. Neither replaces the condition on the given family.</figcaption>
+</figure>
+</details>
+<p class="reason">The last unit will construct a new family of polynomial identities by elementary transformations. This reading record will help us state what such a construction would still need to become a formal reciprocity application.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Start instead with a geometric semisimple ρ. Name the adic field giving ψ and explain how to recover its algebraicity. Combine exceptions {3,7} and {2,7}. For lift roots 2,2,3 give the requested multiset. State one verification result with its revision and one remaining interpretive task.</p>
+<p><strong>Scoring.</strong> Give 2 points for the source and the two named fields, 2 for the input conditions and exception union, 2 for the inverse roots with multiplicity, and 2 for a dated verification statement and a distinct interpretation question.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use automorphic before cuspidal. Repeated entries count separately. The independent report concerns the parent of the course pin.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The automorphic field gives an isobaric ψ with matching. The cuspidal field, applied to these inputs with G and S, gives algebraicity. Both root tests are required outside {2,3,7}. The roots are {1/2,1/2,1/3}. The December 30 MIT report on 2e2c0bfdd88e records six passes, including the comparator with an allocator adjustment, and two checks without verdicts. Matching the formal de Rham predicate to the intended mathematical condition remains a separate interpretive task.</p>
+<p class="answer-note">The finite exceptions can depend on the witnesses. A computed table, even a very long one, cannot stand in for the cofinite statement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37658-L37675">gln · Challenge.lean, lines 37658–37675</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L170-L196">gln · Results.Main, lines 170–196</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L16-L35">gln · Matching and AdicReciprocity, lines 16–35</a>
+<a href="https://math.mit.edu/~drew/gln/">MIT · Independent verification report for 2e2c0bfdd88e</a>
+<a href="https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview.pdf">GLN overview · Waterloo reading guide</a></p>
+<div class="book-links">
+<a href="all-but-finitely-many.html">Review · 485 · What does almost every place mean in the source?</a>
+<a href="a-verdict-has-an-address.html">Previous · 489 · Which checks actually ran?</a>
+<a href="change-x-before-counting.html">Next · 491 · How does one substitution twist the whole curve?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

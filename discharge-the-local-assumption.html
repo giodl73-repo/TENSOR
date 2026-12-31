@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>483 · Where would the local inputs come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 483 · Read the reciprocity claim in Lean</p>
+<h1>Where would the local inputs come from?</h1>
+<p>A conditional theorem can be true even when its premise is never satisfied. Find the additional statement in the repository that would supply a witness for the forward reciprocity theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#local-data-premise">The local-data premise in gln</a></p>
+<p>The forward claim in Results/Main.lean line 174 begins by quantifying over a, ε and rec. Think of these as an Artin map family for local reciprocity, epsilon factor data for local functional equations and a rule assigning <a href="concepts/the-langlands-landscape.html#local-langlands">local parameters</a>. The arrow requires <code>IsLocalLanglandsData</code> for that same triple before reaching the <a href="concepts/number-fields-and-representations.html#number-field">number-field</a> conclusions.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The arguments are shared. Choosing three separately successful examples with conflicting values of a would fail to supply the premise." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unpack the premise at line 8273</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">condition</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">depends on</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">IsArt</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">IsEps</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">a and ε</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">local correspondence</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">a, ε and rec</text>
+</svg>
+<figcaption>The arguments are shared. Choosing three separately successful examples with conflicting values of a would fail to supply the premise.</figcaption>
+</figure>
+<h2>How do we rule out a vacuous implication?</h2>
+<p class="math" data-tex-display="(\forall d,\ D(d)\to C(d))\land\exists d,\ D(d)" style="--fit:7.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>d</mi><mo separator="true">,</mo><mtext> </mtext><mi>D</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>→</mo><mi>C</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∧</mo><mi mathvariant="normal">∃</mi><mi>d</mi><mo separator="true">,</mo><mtext> </mtext><mi>D</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\forall d,\ D(d)\to C(d))\land\exists d,\ D(d)</annotation></semantics></math></span></p>
+<p>Read d as the triple, D as its local condition and C as the remaining conclusions for every number field. Inspect the role of <code>Results.words</code> at line 111 of Results/Main.lean and the definition <code>LLC</code> at line 8289 of the challenge.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The type of <code>Results.words</code> has <code>LocalCorrespondence.LLC</code> as its second conjunct. With the <a href="concepts/book-reciprocity-source.html#conjunction-path">projection convention</a> it is reached by .2.1. Inside LLC the first two entries are All and LocalDataNonempty. The next entry, reached by .2.2.1 within LLC, explicitly asserts the existence of a, ε and r satisfying the required predicate.</p>
+<p>Unpack this existential to get d and its evidence. Apply the forward implication to that very d and the evidence. This gives C(d), hence an example satisfying both D and C. This is a logical route through the stated types, independent of running the kernel.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="The witness on the right must be used on the left. A universal conditional alone can never certify that the required data exist." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two different statements</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">forward type</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">D implies C</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">words and LLC</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">some d has D</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">some d has D and C</text>
+</svg>
+<figcaption>The witness on the right must be used on the left. A universal conditional alone can never certify that the required data exist.</figcaption>
+</figure>
+<div class="lab">
+<h3>Try to make the premise empty</h3>
+<p>Choose which candidates satisfy D and C. Can the universal implication hold when C has no witnesses? Then require a witness for D and see whether that changes your answer.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>D holds at<select>
+<option value="2">y only</option><option value="0">Neither</option><option value="1">x only</option><option value="3">Both</option>
+</select></label>
+<label>C holds at<select>
+<option value="2">y only</option><option value="0">Neither</option><option value="1">x only</option><option value="3">Both</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Universal implication true. Witness for D yes. Witness for C yes.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Universal implication true. Witness for D yes. Witness for C yes." font-family="system-ui, sans-serif">
+<text x="100" y="33" fill="#08614e" font-size="17" text-anchor="middle">D</text>
+<text x="203" y="33" fill="#08614e" font-size="17" text-anchor="middle">C</text>
+<text x="306" y="33" fill="#08614e" font-size="17" text-anchor="middle">D implies C</text>
+<text x="30" y="91" fill="#08614e" font-size="20" text-anchor="middle">x</text>
+<circle cx="100" cy="85" r="24" fill="#a44320"/>
+<text x="100" y="91" fill="#fcfbf2" font-size="16" text-anchor="middle">no</text>
+<circle cx="203" cy="85" r="24" fill="#a44320"/>
+<text x="203" y="91" fill="#fcfbf2" font-size="16" text-anchor="middle">no</text>
+<circle cx="306" cy="85" r="24" fill="#08614e"/>
+<text x="306" y="91" fill="#fcfbf2" font-size="16" text-anchor="middle">yes</text>
+<text x="30" y="159" fill="#08614e" font-size="20" text-anchor="middle">y</text>
+<circle cx="100" cy="153" r="24" fill="#08614e"/>
+<text x="100" y="159" fill="#fcfbf2" font-size="16" text-anchor="middle">yes</text>
+<circle cx="203" cy="153" r="24" fill="#08614e"/>
+<text x="203" y="159" fill="#fcfbf2" font-size="16" text-anchor="middle">yes</text>
+<circle cx="306" cy="153" r="24" fill="#08614e"/>
+<text x="306" y="159" fill="#fcfbf2" font-size="16" text-anchor="middle">yes</text>
+<text x="200" y="230" fill="#08614e" font-size="18" text-anchor="middle">D has a witness</text>
+</svg>
+<figcaption>Each row tests one candidate. The implication fails precisely when D holds and C fails. The bottom line checks whether the premise has any witness.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This resolves one dependency in the statement. Whether these local predicates have the intended mathematical meaning still requires reading their definitions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A test has two candidates x and y. D holds only at y. C also holds only at y. Which of the universal conditional, existence of D, existence of C and universal C hold? What changes if neither predicate holds anywhere?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In an implication only an input where D holds and C fails can refute the conditional.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The conditional and both existence claims hold in the first test. Universal C fails at x. When both predicates are empty the conditional remains true, both existence claims fail and universal C still fails.</p>
+<p class="answer-note">A proof of existence somewhere must concern the same predicate, parameters and conventions as the premise you intend to use.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8273-L8292">gln · local data and LLC, lines 8273–8292</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111">gln · Results.words, line 111</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L170-L196">gln · Results.Main, lines 170–196</a></p>
+<div class="book-links">
+
+<a href="read-the-and-tree.html">Previous · 482 · How many claims hide behind the forward arrow?</a>
+<a href="what-the-reverse-theorem-contains.html">Next · 484 · Does the reverse theorem simply reverse an arrow?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (D, C) {
+  const {green,rust,label,point} = experiment;
+  let svg = "";
+  const names = ["D","C","D implies C"];
+  names.forEach((name,i) => { svg += label(100+103*i,33,name,green,17); });
+  let holds = true;
+  for (let j = 0; j < 2; j++) {
+    const d = Boolean(D & (1<<j));
+    const c = Boolean(C & (1<<j));
+    const y = 85+68*j;
+    svg += label(30,y+6,["x","y"][j],green,20);
+    [d,c,!d || c].forEach((ok,i) => {
+      const x = 100+103*i;
+      svg += point(x,y,24,ok ? green : rust) + label(x,y+6,ok ? "yes" : "no","#fcfbf2",16);
+    });
+    if (d && !c) holds = false;
+  }
+  svg += label(200,230,D ? "D has a witness" : "D has no witness",D ? green : rust);
+  const message = "Universal implication " + (holds ? "true" : "false") + ". Witness for D " +
+    (D ? "yes" : "no") + ". Witness for C " + (C ? "yes" : "no") + ".";
+  return {message,svg};
+});
+</script>
+</body>
+</html>

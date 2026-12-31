@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>457 · Which pair lies inside the unit circle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 457 · Build a global spectrum from places</p>
+<h1>Which pair lies inside the unit circle?</h1>
+<p>A graph puts both roots near the origin, yet their powers are supposed to explain growing fluctuations. Work out which numbers should be powered and how to detect a reversed convention.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#inverse-location">Zeros and inverse zeros</a></p>
+<p>At p=5 the <a href="concepts/book-global-spectra.html#two-roles-of-p">finite-field ratio</a> is P(T)=1+2T+5T². Its inverse zeros α and β, the reciprocals of its <a href="concepts/book-trace-lab.html#reciprocal-polynomial">zeros in T</a>, solve X²+2X+5=0. They are −1+2i and −1−2i. Their product 5 is a quick check on the scale.</p>
+<figure>
+<svg viewBox="0 0 400 321" role="img" aria-label="Add the two conjugate vectors. The vertical components cancel, leaving the trace −2 on the real axis. Their lengths are both √5." font-family="system-ui, sans-serif">
+<line x1="105" y1="24" x2="105" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="50" x2="321" y2="50" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="152.5" y1="24" x2="152.5" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="97.5" x2="321" y2="97.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="247.5" y1="24" x2="247.5" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="192.5" x2="321" y2="192.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="295" y1="24" x2="295" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="240" x2="321" y2="240" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 152.5,50 105,145 152.5,240" fill="#d5e9dc"/>
+<line x1="152.5" y1="50" x2="105" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="152.5" y1="240" x2="105" y2="145" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="152.5" y2="50" stroke="#08614e" stroke-width="3"/>
+<line x1="160.83" y1="55.54" x2="152.5" y2="50" stroke="#08614e" stroke-width="3"/>
+<line x1="151.94" y1="59.98" x2="152.5" y2="50" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="152.5" y2="240" stroke="#a44320" stroke-width="3"/>
+<line x1="151.94" y1="230.02" x2="152.5" y2="240" stroke="#a44320" stroke-width="3"/>
+<line x1="160.83" y1="234.46" x2="152.5" y2="240" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(−1, 2)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(−1, −2)</text>
+</svg>
+<figcaption>Add the two conjugate vectors. The vertical components cancel, leaving the trace −2 on the real axis. Their lengths are both √5.</figcaption>
+</figure>
+<h2>What changes under inversion?</h2>
+<p class="math" data-tex-display="\frac1\alpha=\frac{\bar\alpha}{5}" style="--fit:35.23cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mi>α</mi></mfrac><mo>=</mo><mfrac><mover accent="true"><mi>α</mi><mo>ˉ</mo></mover><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac1\alpha=\frac{\bar\alpha}{5}</annotation></semantics></math></span></p>
+<p>Compute the sum and product of the actual T-zeros. Decide which pair can predict the projective count in degree two.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The zeros are (−1∓2i)/5, with sum −2/5 and product 1/5. The sum of their squares is 4/25−2/5=−6/25. That would give a fractional excess.</p>
+<p>The inverse zeros instead give α²+β²=4−10=−6. Thus N₂=25+1+6=32. Directly, α²=−3−4i and β²=−3+4i. The trace is twice the common real part.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The product identifies the convention even if a first trace happens to vanish. A point count needs the second row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which numbers were squared?</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">square sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">zeros</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−2/5</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1/5</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−6/25</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">inverses</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+</svg>
+<figcaption>The product identifies the convention even if a first trace happens to vanish. A point count needs the second row.</figcaption>
+</figure>
+</details>
+<p class="reason">Inversion reverses angle and rescales length. With a conjugate pair we can strip off the common growth and study just the rotation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For P=1+7T² give the zeros, inverse zeros, second power sum of the inverse zeros and the projective count in degree two. Why is the first sum a poor diagnostic?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve T²=−1/7 and take reciprocals. Both pairs have zero real part.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The zeros are ±i/√7 and the inverse zeros are ±i√7, up to order. Each inverse zero squares to −7, so their second power sum is −14. Thus N₂=49+1+14=64. Both first sums vanish, while the products are 1/7 and 7.</p>
+<p class="answer-note">A pair of opposite numbers always has sum zero. A zero trace alone does not settle their size or the coefficient convention.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="read-a-count-from-a-power.html">Review · 387 · What turns a matrix trace into a point count?</a>
+<a href="one-polynomial-two-addresses.html">Previous · 456 · How can a global product be one local denominator?</a>
+<a href="an-exact-wave.html">Next · 458 · Can a single angle predict every extension?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

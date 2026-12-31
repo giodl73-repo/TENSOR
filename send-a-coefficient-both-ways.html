@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>432 · Why does the fifth slot need a correction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 432 · Hear a Hecke eigenvalue</p>
+<h1>Why does the fifth slot need a correction?</h1>
+<p>Our filter gives −1 at the fifth output position. A copy of the original form scaled by −2 would give 4 there. A term of size five is missing. Where can it come from?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#hecke-coefficient-rule">The weight-two Hecke coefficient rule</a></p>
+<p>The series for 32.2.a.a starts q−2q⁵−3q⁹+6q¹³ and has b₂₅=−1. At an odd prime p we use the standard weight-two <a href="concepts/modular-forms-and-l-functions.html#hecke-operator">Hecke operator</a> for level 32 with trivial character. Its first part is the <a href="concepts/book-hecke-eigenvalues.html#translation-filter">filter</a> Uₚ. Its second is p times f(pz), replacing each q by qᵖ and multiplying each amplitude by p.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="The two arrows follow different inputs into the same output position. The term from degree one moves up to degree five." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Output at n=5</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">b₂₅ = −1</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">filter</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5b₁ = 5</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">dilation</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">−1 + 5 = 4</text>
+</svg>
+<figcaption>The two arrows follow different inputs into the same output position. The term from degree one moves up to degree five.</figcaption>
+</figure>
+<h2>Which positions receive both inputs?</h2>
+<p class="math" data-tex-display="[T_pf]_n=b_{pn}+p\,b_{n/p}" style="--fit:10.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><msub><mi>T</mi><mi>p</mi></msub><mi>f</mi><msub><mo stretchy="false">]</mo><mi>n</mi></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub><mo>+</mo><mi>p</mi><mtext> </mtext><msub><mi>b</mi><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">[T_pf]_n=b_{pn}+p\,b_{n/p}</annotation></semantics></math></span></p>
+<p>Here brackets denote the coefficient at qⁿ. Declare b at a noninteger index to be zero. Predict the outputs at 1, 5 and 13 for p=5. Use b₆₅=−12.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At n=1 only b₅=−2 enters. At n=5 the answer is b₂₅+5b₁=−1+5=4. At n=13 the next term would require an original index 13/5. It therefore contributes zero, leaving −12.</p>
+<p>The three outputs match −2 times the old values 1,−2,6. This tests the eigenvalue equation in three places. The Hecke eigenform property itself will supply the statement for every index.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The dilation column is supported on multiples of five. It is precisely the column we would lose by using the filter alone." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">T₅ acting on f</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">filter</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">dilation</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−12</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−12</text>
+</svg>
+<figcaption>The dilation column is supported on multiples of five. It is precisely the column we would lose by using the filter alone.</figcaption>
+</figure>
+<div class="lab">
+<h3>Inspect one output slot</h3>
+<p>Try p=5 and n=5, then hold p fixed and change n to 13. Which incoming arrow disappears? The coefficients here are computed from the product itself.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option><option value="13">13</option><option value="17">17</option>
+</select></label>
+<label>Output index n<select>
+<option value="5">5</option><option value="1">1</option><option value="3">3</option><option value="7">7</option><option value="9">9</option><option value="13">13</option><option value="17">17</option><option value="25">25</option><option value="49">49</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">At 5 the filter gives −1 and dilation gives 5. Total 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="At 5 the filter gives −1 and dilation gives 5. Total 4." font-family="system-ui, sans-serif">
+<text x="100" y="32" fill="#08614e" font-size="18" text-anchor="middle">From index 25</text>
+<text x="300" y="32" fill="#a44320" font-size="18" text-anchor="middle">From index 1</text>
+<text x="100" y="68" fill="#08614e" font-size="23" text-anchor="middle">−1</text>
+<text x="300" y="68" fill="#a44320" font-size="23" text-anchor="middle">5</text>
+<line x1="100" y1="83" x2="183" y2="135" stroke="#08614e" stroke-width="3"/>
+<line x1="300" y1="83" x2="217" y2="135" stroke="#a44320" stroke-width="3"/>
+<text x="200" y="164" fill="#08614e" font-size="22" text-anchor="middle">Output 5 = 4</text>
+<text x="200" y="219" fill="#133830" font-size="18" text-anchor="middle">Eigenvalue × input = 4</text>
+</svg>
+<figcaption>The two upper values feed the chosen coefficient of Tₚf. The bottom comparison uses the product of the prime eigenvalue and the original coefficient.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An eigenvalue is a scalar that works for the entire form. The first slot will identify that scalar as soon as we normalize the input.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compute the output at 25 given b₁₂₅=12. At p=7 use b₄₉=−7 to find the seventh output. Check each against bₚbₙ.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the correction divide the output index by the chosen prime, then multiply the coefficient by that prime.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 25 we get 12+5(−2)=2, equal to (−2)(−1). At seven the seventh output is −7+7=0, agreeing with b₇²=0.</p>
+<p class="answer-note">The multiplier p is the weight-two normalization with trivial character. Changing the weight, character or prime condition calls for a new operator formula.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a></p>
+<div class="book-links">
+<a href="price-a-power-of-q.html">Review · 421 · What does the product pay for q¹³?</a>
+<a href="average-the-translates.html">Previous · 431 · Can an average pick out every fifth note?</a>
+<a href="one-scalar-for-the-form.html">Next · 433 · Why is the eigenvalue a Fourier coefficient?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, n) {
+  const {label, line, green, rust, signed} = experiment;
+  const top = n*p;
+  const values = Array(top+1).fill(0);
+  values[1] = 1;
+  for (const step of [4,4,8,8]) {
+    for (let j = step; j < top; j += step) {
+      for (let i = top; i >= j; i--) values[i] -= values[i-j];
+    }
+  }
+  const filtered = values[top];
+  const correction = n % p === 0 ? p*values[n/p] : 0;
+  const total = filtered + correction;
+  const expected = values[p] * values[n];
+  let svg = label(100, 32, "From index " + top, green);
+  svg += label(300, 32, n%p ? "No input" : "From index " + n/p, rust);
+  svg += label(100, 68, signed(filtered), green, 23);
+  svg += label(300, 68, signed(correction), rust, 23);
+  svg += line(100, 83, 183, 135, green, 3);
+  if (n%p === 0) svg += line(300, 83, 217, 135, rust, 3);
+  svg += label(200, 164, "Output " + n + " = " + signed(total), green, 22);
+  svg += label(200, 219, "Eigenvalue × input = " + signed(expected));
+  const message = "At " + n + " the filter gives " + signed(filtered) +
+    " and dilation gives " + signed(correction) + ". Total " + signed(total) + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>419 · Why must the walk end on the circle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 419 · Turn a count into a Jacobi sum</p>
+<h1>Why must the walk end on the circle?</h1>
+<p>We were missing a point on the circle that came from the curve. The Jacobi walk supplies it. Now we can prove a trace formula for every prime that escaped the cancellation in Volume IV.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#jacobi-trace-formula">The signed Jacobi trace formula</a></p>
+<p>Assume p≡1 modulo four. The characters ψ, χ and ψχ=ψ³ have orders 4,2,4. The <a href="concepts/book-jacobi-sums.html#gauss-jacobi-product">product formula</a> and the <a href="concepts/book-jacobi-sums.html#gauss-sum-norm">Gauss length</a> therefore give √p·√p=|J|√p. Divide by the positive length √p. Every term of J is 0, ±1 or ±i, so its two coordinates are integers.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Use squared absolute values. The squared length of the product is 169. The third sum takes away one factor of 13." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Lengths at p=13</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">squared length</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">G(ψ)</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">G(χ)</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">G(ψχ)</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">J</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">169/13</text>
+</svg>
+<figcaption>Use squared absolute values. The squared length of the product is 169. The third sum takes away one factor of 13.</figcaption>
+</figure>
+<h2>Which point on the circle has the correct real part?</h2>
+<p class="math" data-tex-display="-J=h+ki,\quad h^2+k^2=p" style="--fit:8.18cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi>J</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>k</mi><mi>i</mi><mo separator="true">,</mo><mspace width="1em"/><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">-J=h+ki,\quad h^2+k^2=p</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-jacobi-sums.html#curve-excess">trace calculation</a> to identify h. Then use divisibility of the count by eight and uniqueness of the odd length to recover h without choosing a generator.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We proved aₚ=−2 Re J, so h=aₚ/2. The <a href="concepts/book-split-signs.html#half-trace-sign">sign test</a> makes h odd. Thus k is even and nonzero, since p is an odd prime. Set u=|h|, v=|k|/2. This proves existence of p=u²+4v², and the <a href="concepts/book-split-signs.html#norm-uniqueness">area argument</a> gives uniqueness for positive u,v with u odd. Select h from ±u by h≡(p+1)/2 modulo four.</p>
+<p>At 29 we have J=5+2i for ψ(2)=i. Negating puts us at (−5,−2). Its conjugate gives (−5,2). The resulting trace −10 now follows from the curve argument.</p>
+<figure>
+<svg viewBox="0 0 400 322" role="img" aria-label="Both possible choices of quartic character give the same horizontal coordinate after negation. The imaginary sign vanishes in the trace." font-family="system-ui, sans-serif">
+<line x1="94.15" y1="24" x2="94.15" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="39.15" x2="321" y2="39.15" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="115.32" y1="24" x2="115.32" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="60.32" x2="321" y2="60.32" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="136.49" y1="24" x2="136.49" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="81.49" x2="321" y2="81.49" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="157.66" y1="24" x2="157.66" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="102.66" x2="321" y2="102.66" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="178.83" y1="24" x2="178.83" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="123.83" x2="321" y2="123.83" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="221.17" y1="24" x2="221.17" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="166.17" x2="321" y2="166.17" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="242.34" y1="24" x2="242.34" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="187.34" x2="321" y2="187.34" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="263.51" y1="24" x2="263.51" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="208.51" x2="321" y2="208.51" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="284.68" y1="24" x2="284.68" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="229.68" x2="321" y2="229.68" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="305.85" y1="24" x2="305.85" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="250.85" x2="321" y2="250.85" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<circle cx="200" cy="145" r="114" fill="none" stroke="#48695d" stroke-width="1.6"/>
+<text x="368" y="151" font-size="17" fill="#133830" text-anchor="middle">Re</text>
+<text x="226" y="19" font-size="17" fill="#133830" text-anchor="middle">Im</text>
+<line x1="94.15" y1="187.34" x2="94.15" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="94.15" cy="187.34" r="6" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<line x1="94.15" y1="102.66" x2="94.15" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="94.15" cy="102.66" r="6" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="157.66" cy="250.85" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="157.66" cy="39.15" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="242.34" cy="250.85" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="242.34" cy="39.15" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="305.85" cy="187.34" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="305.85" cy="102.66" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="200" y="304" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">a² + b² = 29</text>
+</svg>
+<figcaption>Both possible choices of quartic character give the same horizontal coordinate after negation. The imaginary sign vanishes in the trace.</figcaption>
+</figure>
+</details>
+<p class="reason">The conjugate pair has the required sum and product, hence solves X²−aₚX+p=0. The form must now supply the same signed odd length by its own method.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Obtain the trace and completed count at 97 from 97=9²+4². Explain why swapping the two lengths or negating J incorrectly would change the conclusion.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The target half-trace is congruent to 49 modulo four. Identify the odd length first.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Only 9 is odd, and 9≡49≡1 modulo four. Therefore a₉₇=18 and N₉₇=98−18=80. Swapping would give an even half-trace. Using J instead of −J would give −18 and a count of 116, incompatible with the eight-point blocks.</p>
+<p class="answer-note">The role of the circle is now justified by a calculation involving the curve. Numerical agreement at several primes was only the clue.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/ugradnumthy/Zinotes.pdf">Keith Conrad · The Gaussian integers</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="one-odd-length.html">Review · 408 · Can a prime have two different odd lengths?</a>
+<a href="group-by-the-total.html">Previous · 418 · Where does the Jacobi sum hide in a product?</a>
+<a href="workshop-the-jacobi-walk.html">Next · 420 · Workshop · Put the curve on the circle</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

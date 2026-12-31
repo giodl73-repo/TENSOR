@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>499 · Why is the translated sum a cusp form? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-50">Volume V</a>
+<a href="curriculum.html#unit-50">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 499 · Defend a family of twisted matches</p>
+<h1>Why is the translated sum a cusp form?</h1>
+<p>We have shifted an infinite series and identified every coefficient. Two checks remain before calling the result a cusp form. Check what happens under a modular substitution and when the variable approaches any cusp.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twisted-family.html#twist-level-bound">A level that works for a quadratic twist</a></p>
+<p>Let f be a <a href="concepts/modular-forms-and-l-functions.html#cusp-form">weight-two cusp form</a> of trivial character on Γ₀(N). This <a href="concepts/modular-forms-and-l-functions.html#weight-and-level">level group</a> consists of integer matrices of determinant one whose lower-left entry is divisible by N. Write Uᵣ for translation by r/ℓ, represented by the matrix with diagonal ones and upper entry r/ℓ. Take γ with rows (A,B),(C,D) in Γ₀(Nℓ²). We want to move γ past each translation.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Only the term (rD−sA)/ℓ still needs attention. The level already clears both denominators attached to C." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Entries of Uᵣ γ Uₛ⁻¹</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">position</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">entry</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">top left</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">A + rC/ℓ</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">top right</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="14" fill="#133830" text-anchor="middle">B + (rD−sA)/ℓ − rsC/ℓ²</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">bottom left</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">C</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">bottom right</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="19" fill="#133830" text-anchor="middle">D − sC/ℓ</text>
+</svg>
+<figcaption>Only the term (rD−sA)/ℓ still needs attention. The level already clears both denominators attached to C.</figcaption>
+</figure>
+<h2>Which permutation preserves the weights?</h2>
+<p class="math" data-tex-display="s\equiv rDA^{-1}\pmod\ell" style="--fit:10.26cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>≡</mo><mi>r</mi><mi>D</mi><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mi mathvariant="normal">ℓ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s\equiv rDA^{-1}\pmod\ell</annotation></semantics></math></span></p>
+<p>Use AD−BC=1 to show that this rule permutes the nonzero residues and preserves the quadratic sign. Explain why each summand gets the same weight-two factor. Then check the cusp condition.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since AD≡1 modulo ℓ, the multiplier DA⁻¹ is D² modulo ℓ. It is a nonzero square. Choose s in the prescribed class. The displayed table now gives an integer matrix δ of determinant one with C divisible by N. Thus Uᵣγ=δUₛ. The bottom row of δ evaluated at z+s/ℓ gives C(z+s/ℓ)+D−sC/ℓ=Cz+D. Every summand therefore acquires (Cz+D)². Reindexing by s preserves the weights, proving the required transformation. For example, with N=32, ℓ=3 and γ with rows (1,0),(288,1), the shift r=1 stays at s=1. The rows of δ are (97,−32),(288,−95).</p>
+<p>Fix any determinant-one integer matrix M taking infinity to the cusp under study. Then UᵣM sends infinity to a rational cusp or infinity. Choose a determinant-one integer matrix V with the same image of infinity by extending a primitive column using Bézout’s identity. Then V⁻¹UᵣM is upper triangular with rational entries and determinant one. Write its rows as (u,v),(0,1/u). Its action sends z to w=u²z+uv. Write h(w)=f(Vw)/(cw+e)² for the function in this cusp coordinate, where (c,e) is the bottom row of V. The bottom factor of M equals that of UᵣM, namely (cw+e)/u. Dividing f(UᵣMz) by its square therefore gives u²h(w). As the imaginary part of z grows, so does that of w. The cusp expansion of h decays uniformly there. The finite sum therefore decays too.</p>
+<p>Translation by Nℓ² gives a period in this coordinate. Conjugating the translation matrix by M gives an integer matrix congruent to the identity modulo Nℓ², hence in our group. The periodic sum in the cusp coordinate is holomorphic and tends uniformly to zero. In the parameter exp(2πiz/(Nℓ²)) its puncture is removable with value zero, as required.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="Preserving weights proves the transformation law. Holomorphy at infinity and every other cusp uses the second argument. Both are required." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two obligations</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">substitutions</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">permute shifts</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">same weight</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">cusps</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">rescale height</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">decay remains</text>
+</svg>
+<figcaption>Preserving weights proves the transformation law. Holomorphy at infinity and every other cusp uses the second argument. Both are required.</figcaption>
+</figure>
+</details>
+<p class="reason">For N=32 and ℓ=3 the level 288 works. The <a href="concepts/book-twisted-family.html#hecke-twist-rule">coefficient argument</a> applies at every prime away from the new level. No minimal-level or newness assertion is needed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At N=32, ℓ=5 take γ with rows (3,1),(800,267). For r=1 compute s in {1,2,3,4}, the rows of δ and its determinant. Compare the two character weights.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Check 3·267−800=1. Modulo five the inverse of 3 is 2. Substitute the least positive s into all four entries.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get s≡267·2≡4. The rows are (163,−76) and (800,−373). The determinant is −60799+60800=1. Taking s=r here would leave (267−3)/5 nonintegral. The shift weights agree because 1 and 4 are both squares. The lower-left entry is divisible by 32.</p>
+<p class="answer-note">Checking only z ↦ z+1 would certify a Fourier period. It cannot replace the other modular substitutions or the cusp calculation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://diposit.ub.edu/server/api/core/bitstreams/badbf36e-667c-4874-8b9b-1d4b73f7c3c5/content#page=37">Miquel Guiot Cusidó · Twisting on modular forms, §3.3</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a></p>
+<div class="book-links">
+
+<a href="translate-by-every-residue.html">Previous · 498 · Can a finite sum twist the entire Fourier series?</a>
+<a href="workshop-a-family-of-matches.html">Next · 500 · Workshop · Defend a family of twisted matches</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>443 · Can the local polynomial see the alternating line? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 443 · Follow the parameter through a tensor</p>
+<h1>Can the local polynomial see the alternating line?</h1>
+<p>The square of a degree-two polynomial has degree four. So does the determinant on a tensor square. Decide whether the two polynomials agree before computing all five coefficients.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#tensor-square-denominator">A tensor-square denominator</a></p>
+<p>For a direct sum of two copies of F the weights are α,β,α,β. For the <a href="concepts/book-tensor-transfer.html#tensor-square-weights">tensor square</a> they are α²,αβ,βα,β². At five their traces are −4 and 4 respectively. The coefficient of T in det(I−TA) is minus the trace of A.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The traces already distinguish the determinants. The number four alone only fixes the largest possible degree." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same dimension at five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weights</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">direct sum</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">two pairs</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">tensor</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">products</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The traces already distinguish the determinants. The number four alone only fixes the largest possible degree.</figcaption>
+</figure>
+<h2>How much of the quartic can we predict?</h2>
+<p class="math" data-tex-display="(1-pT)^2(1-(a^2-2p)T+p^2T^2)" style="--fit:6.36cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mi>T</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>p</mi><mo stretchy="false">)</mo><mi>T</mi><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1-pT)^2(1-(a^2-2p)T+p^2T^2)</annotation></semantics></math></span></p>
+<p>Group the equal mixed products and the two squares separately. At p=5 predict the T² coefficient and the leading coefficient. Which factor disappears when we restrict to symmetric tensors?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The mixed terms give (1−pT)². The sum of the squares is a²−2p and their product is p². At five multiply 1−10T+25T² by 1+6T+25T². The result has coefficients 1,−4,−10,−100,625 in ascending degree. In particular the T² coefficient is 25−60+25.</p>
+<p>Removing one factor 1−5T removes the alternating line, leaving the <a href="concepts/book-langlands-capstone.html#symmetric-square-factor">symmetric-square denominator</a>. At seven the full expression simplifies to (1−7T)²(1+7T)², or (1−49T²)².</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The bar for the product of the two linear coefficients outweighs both quadratic terms. The leading coefficient still has positive sign." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Coefficients of T²</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">first</text>
+<rect x="289.29" y="55" width="64.71" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">25</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">cross</text>
+<rect x="134" y="97" width="155.29" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="114" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−60</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">last</text>
+<rect x="289.29" y="139" width="64.71" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">25</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">total</text>
+<rect x="263.41" y="181" width="25.88" height="22" rx="3" fill="#a44320"/>
+<text x="255.41" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−10</text>
+<line x1="289.29" y1="45" x2="289.29" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The bar for the product of the two linear coefficients outweighs both quadratic terms. The leading coefficient still has positive sign.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep or remove a mixed line</h3>
+<p>At five predict the trace of each space. Then try seven, where the two squares are equal and both negative. Which choice has zero trace?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="7">7</option><option value="13">13</option><option value="17">17</option><option value="29">29</option>
+</select></label>
+<label>Space<select>
+<option value="0">Tensor square</option><option value="1">Symmetric square</option><option value="2">Exterior square</option><option value="3">Two copies</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Dimension 4. Linear coefficient −4. Trace 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Dimension 4. Linear coefficient −4. Trace 4." font-family="system-ui, sans-serif">
+<text x="200" y="40" fill="#133830" font-size="18" text-anchor="middle">a = −2     p = 5</text>
+<text x="65" y="99" fill="#08614e" font-size="23" text-anchor="middle">α²</text>
+<circle cx="65" cy="132" r="9" fill="#08614e"/>
+<text x="155" y="99" fill="#a44320" font-size="23" text-anchor="middle">p</text>
+<circle cx="155" cy="132" r="9" fill="#a44320"/>
+<text x="245" y="99" fill="#a44320" font-size="23" text-anchor="middle">p</text>
+<circle cx="245" cy="132" r="9" fill="#a44320"/>
+<text x="335" y="99" fill="#08614e" font-size="23" text-anchor="middle">β²</text>
+<circle cx="335" cy="132" r="9" fill="#08614e"/>
+<text x="200" y="208" fill="#08614e" font-size="22" text-anchor="middle">Trace 4</text>
+</svg>
+<figcaption>Every entry in the row contributes once. A dot counts a direction and the formula above it gives that direction’s weight. The two mixed directions are taken in the flip eigenbasis.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Two descriptions with the same local pair give identical results after this operation. Producing a global form with the transformed parameters is a separate functoriality question.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen give the factored tensor denominator, its linear coefficient and its leading coefficient. Check the trace of the symmetric part after removing the alternating line.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use a=6 and α²+β²=10. The product of all four weights is p⁴.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The expression is (1−13T)²(1−10T+169T²). Its linear coefficient is −26−10=−36 and its leading coefficient is 13⁴=28561. The symmetric trace is 36−13=23.</p>
+<p class="answer-note">Squaring the original denominator would give leading coefficient 13² and linear coefficient −12. It describes the repeated direct sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+
+<a href="four-products-three-values.html">Previous · 442 · Why does the middle product occur twice?</a>
+<a href="ratios-on-a-space-of-maps.html">Next · 444 · Where do the two fixed directions come from?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, mode) {
+  const {label, point, green, rust, signed} = experiment;
+  const squares = new Set();
+  for (let y = 1; y < p; y++) squares.add(y*y % p);
+  let a = 0;
+  for (let x = 0; x < p; x++) {
+    const value = (x*x*x-x) % p;
+    if (value) a += squares.has(value) ? -1 : 1;
+  }
+  const weights = [["α²", "p", "p", "β²"], ["α²", "p", "β²"], ["p"], ["α","β","α","β"]][mode];
+  const trace = [a*a, a*a-p, p, 2*a][mode];
+  let svg = label(200,40,"a = " + signed(a) + "     p = " + p);
+  weights.forEach((w,j) => {
+    const x = 200 + (j-(weights.length-1)/2)*90;
+    const color = w === "p" ? rust : green;
+    svg += label(x,99,w,color,23) + point(x,132,9,color);
+  });
+  svg += label(200,208,"Trace " + signed(trace),green,22);
+  const message = "Dimension " + weights.length + ". Linear coefficient " + signed(-trace) +
+    ". Trace " + signed(trace) + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

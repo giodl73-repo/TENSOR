@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>435 · How do two prime ladders meet? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 435 · Hear a Hecke eigenvalue</p>
+<h1>How do two prime ladders meet?</h1>
+<p>Arrange coefficients in a grid. Each move right multiplies the index by five, each move down by thirteen. The entire rectangle can be reconstructed from its top edge and first column.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#coprime-grid">Multiplicativity on coprime indices</a></p>
+<p>Let p be an odd prime and m a positive integer with p not dividing m. The <a href="concepts/book-hecke-eigenvalues.html#hecke-coefficient-rule">correction term</a> at index m vanishes. Hence b at pm is bₚbₘ. At the next index pm the correction returns as pbₘ. We want a rule that still works after it returns.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every column is labeled by a power of five and every row by a power of thirteen. Read the coefficient at the product of the labels." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Coefficient grid</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle" font-weight="650">13 ↓  5 →</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">25</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">?</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">?</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">169</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">23</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">?</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">?</text>
+</svg>
+<figcaption>Every column is labeled by a power of five and every row by a power of thirteen. Read the coefficient at the product of the labels.</figcaption>
+</figure>
+<h2>Can a zero row be handled without division?</h2>
+<p class="math" data-tex-display="b_{p^r m}=b_{p^r}b_m" style="--fit:16.33cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mrow><msup><mi>p</mi><mi>r</mi></msup><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>b</mi><msup><mi>p</mi><mi>r</mi></msup></msub><msub><mi>b</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">b_{p^r m}=b_{p^r}b_m</annotation></semantics></math></span></p>
+<p>Compare the <a href="concepts/book-hecke-eigenvalues.html#prime-power-ladder">two-term recurrence</a> along the row starting at m with the recurrence along the first row. Check the initial two entries and then reason by induction.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The row starts bₘ,bₚbₘ. Each next term is bₚ times the last term minus p times its predecessor. If both preceding terms are scaled by bₘ, so is the next one. This works even for bₘ=0.</p>
+<p>For the row 13 the values are 6,−12,−6. For 169 they are 23,−46,−23. The grid is an outer product of the two edges. In particular every two-by-two minor vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Compare the second and third rows with the first. All columns rescale together. The off-axis entries are now predictions." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reconstructed grid</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle" font-weight="650">13 ↓  5 →</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">25</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−12</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">169</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">23</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−46</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−23</text>
+</svg>
+<figcaption>Compare the second and third rows with the first. All columns rescale together. The off-axis entries are now predictions.</figcaption>
+</figure>
+</details>
+<p class="reason">This is the algebra behind assembling good local series into an Euler product. The <a href="concepts/book-proof-tools.html#rank-one-minors">rank-one test</a> on a finite grid gives a useful check on transcription.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Find b₈₅, b₄₂₅ and b₇₅ using b₁₇=2 and b₃=0. Then test the formula with m=5 and p=5. What fails?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Factor each index into a power of five times a number prime to five. For m=5 look again at the very first correction term.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We obtain b₈₅=(−2)·2=−4, b₄₂₅=(−1)·2=−2 and b₇₅=(−1)·0=0. If m=5, the first step includes 5b₁. Thus b₂₅=−1 instead of b₅²=4.</p>
+<p class="answer-note">Multiplying two indices from the same prime ladder reuses one prime. The independence argument applies across distinct primes.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a></p>
+<div class="book-links">
+
+<a href="climb-the-prime-powers.html">Previous · 434 · How far can one eigenvalue reach?</a>
+<a href="one-step-in-the-tree.html">Next · 436 · Why are there p+1 neighbors?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

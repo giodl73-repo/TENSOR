@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>468 · Where does the minus sign in a point count live? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 468 · Put the Hecke operation on a curve</p>
+<h1>Where does the minus sign in a point count live?</h1>
+<p>In a finite permutation model a count is just a trace. On a smooth projective curve the count is an alternating sum. Locate the rotating pair from the extension wave inside that sum.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#cohomology-trace">The alternating trace for a smooth projective curve</a></p>
+<p>Use the <a href="concepts/function-fields-and-shtukas.html#cohomology">cohomology</a> of the curve after extending the base field to an algebraic closure. For a prime ℓ different from the characteristic, the étale theory supplies finite-dimensional vector spaces Hⁱ with ℓ-adic coefficients. Take the Lefschetz trace formula and the standard outer-degree calculations as theorem inputs. Use geometric Frobenius F, the inverse of the power generator in the field Galois group.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The outer terms contribute +1 from H⁰ and +qʳ from H². The alternating sign is negative on H¹. Only that middle space changes here." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Smooth projective curves over five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">space</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">line</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">elliptic curve</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">H⁰ dimension</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">H¹ dimension</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">H² dimension</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The outer terms contribute +1 from H⁰ and +qʳ from H². The alternating sign is negative on H¹. Only that middle space changes here.</figcaption>
+</figure>
+<h2>Which trace does subtraction isolate?</h2>
+<p class="math" data-tex-display="N_r=1-\operatorname{tr}(F^r\mid H^1)+q^r" style="--fit:8.56cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>F</mi><mi>r</mi></msup><mo>∣</mo><msup><mi>H</mi><mn>1</mn></msup><mo stretchy="false">)</mo><mo>+</mo><msup><mi>q</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">N_r=1-\operatorname{tr}(F^r\mid H^1)+q^r</annotation></semantics></math></span></p>
+<p>Here q is the field size. Predict the middle traces for the elliptic curve with N₁=8 and N₂=32 at five. Recover the determinant from the two traces.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Write tᵣ for the trace on H¹ of the rth power. In degree one of the field extension, 8=1−t₁+5 gives t₁=−2. In the quadratic extension, 32=1−t₂+25 gives t₂=−6. The two-dimensional identity t₂=t₁²−2 det F gives det F=(4+6)/2=5. Thus the determinant polynomial is 1+2T+5T².</p>
+<p>For the projective line the middle space is zero, so its count is 1+5ʳ. Subtracting it gives exactly the negative of the middle trace, as in the <a href="concepts/book-global-spectra.html#extension-wave">normalized wave</a>.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The middle bar plots the contribution after the alternating sign. The trace before the sign is −6." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Signed contributions in degree two</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">H⁰</text>
+<rect x="108" y="55" width="7.25" height="22" rx="3" fill="#08614e"/>
+<text x="123.25" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">−H¹</text>
+<rect x="108" y="97" width="43.5" height="22" rx="3" fill="#08614e"/>
+<text x="159.5" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">6</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">H²</text>
+<rect x="108" y="139" width="181.25" height="22" rx="3" fill="#08614e"/>
+<text x="297.25" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">25</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">count</text>
+<rect x="108" y="181" width="232" height="22" rx="3" fill="#a44320"/>
+<text x="348" y="198" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">32</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The middle bar plots the contribution after the alternating sign. The trace before the sign is −6.</figcaption>
+</figure>
+</details>
+<p class="reason">The formula is used here on projective curves. Passing to moduli of shtukas requires care with noncompact spaces, symmetries and which cohomology carries the desired part of the action.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At q=13 use counts 8 and 160. Find the first two middle traces and check the determinant. Which trace would a mistaken plus sign give in the first extension?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Subtract the actual count from the projective baseline. In degree two the baseline is 170.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first trace is 14−8=6 and the second is 170−160=10. Their determinant test gives (36−10)/2=13. A plus sign would give 8−14=−6 at the first step. It would also give −10 in the second, implying a determinant of (36+10)/2=23 instead of 13.</p>
+<p class="answer-note">An extension degree r changes the power of Frobenius on each space. It does not change the cohomological degree or the sign attached to that space.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Étale cohomology, Lefschetz trace formula, §9.1</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+<div class="book-links">
+<a href="read-a-count-from-a-power.html">Review · 387 · What turns a matrix trace into a point count?</a>
+<a href="close-an-arrow-by-a-permutation.html">Previous · 467 · Which arrows appear on the diagonal?</a>
+<a href="which-correspondence-applies.html">Next · 469 · When is the function-field theorem available?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

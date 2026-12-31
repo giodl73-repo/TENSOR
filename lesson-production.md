@@ -1,8 +1,8 @@
 # TENSOR lesson production
 
-The [400-lesson curriculum](curriculum.html) sets the reading order. Each of the 40 units ends with a workshop or capstone. Two shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps and the [proof path](proof-path.html) has 16. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
+The [500-lesson curriculum](curriculum.html) sets the reading order. Each of the 50 units ends with a workshop or capstone. Three shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps, the [proof path](proof-path.html) has 16 and the [Langlands path](langlands-path.html) has 32. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
 
-[Study routes](study-routes.json) records the order and teaching notes for units 11–40, the seven stages of the tensor path and the four stages of the proof path. Keep the three book guides, the curriculum, both path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
+[Study routes](study-routes.json) records the order and teaching notes for units 11–50, the seven stages of the tensor path, the four stages of the proof path and the eight stages of the Langlands path. Keep the four book guides, the curriculum, all three path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
 
 ## Completed primes batch
 
@@ -22,7 +22,7 @@ Slots 14 and 19 already use the results of this batch. The follow-up batch cover
 2. **Draft the page.** Use the pattern in [One Curve](one-curve.html). Include a prediction, an example with intermediate steps, a graphic or activity that helps answer the question, and a different case with worked feedback.
 3. **Review the actual page.** Use the [six roles](.roles/ROLE.md) and [rubric](lesson-rubric.md). Record evidence for each of the eight scores. Check the calculation, links, and the interaction or its printable alternative. Record classroom and research verification only when observed.
 4. **Clear the gate.** The total must be at least 24/32, with at least 3/4 for purpose and correctness. Resolve any mathematical error or inaccessible core task flagged as a blocker.
-5. **Link the lesson from its curriculum slot.** Add a scorecard to [lesson-scores.json](lesson-scores.json), including the reviewed page hash, evidence by dimension, any open blockers, and the next review check. Scores describe the reviewed page. When the page changes, review it again before refreshing its hash.
+5. **Link the lesson from its curriculum slot.** Add a scorecard to [lesson-scores.json](lesson-scores.json), including the reviewed page hash, evidence by dimension, the most important edit, any open blockers and the next review check. Scores describe the reviewed page. When the page changes, review it again before refreshing its hash.
 
 Run the following checks from the RADIX root with Python 3.12. The browser checks use the installed FOLIO Playwright package and a local browser executable.
 
@@ -32,13 +32,20 @@ Run the following checks from the RADIX root with Python 3.12. The browser check
     node projects/tensor/check_tensor_labs.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
     node projects/tensor/check_study_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 
-The score check looks for all 400 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 400 lessons. The first browser check exercises 21 experiments, including their initial script-free state. The second walks both paths with and without scripts, checks marks against the curriculum and inspects all 100 proof lessons at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
+The score check looks for all 500 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 500 lessons. The first browser check exercises 46 experiments, including their initial script-free state. The second walks all three paths with and without scripts, checks marks against the curriculum and inspects the 200 lessons of Volumes IV and V at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
 
-The two-page [workshop handout](output/pdf/two-ways-to-get-zero.pdf) ships with the source. To rebuild it on Windows with ReportLab and the specified local fonts, run the following command. Print the learner sheet and answer key separately.
+The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf) and [Defend the twist](output/pdf/defend-the-twist.pdf) ship with the source. Rebuild them on Windows using ReportLab and the specified local fonts. Print each learner sheet separately from its key.
 
     python projects/tensor/proof_handout.py --fonts C:/Windows/Fonts
+    python projects/tensor/twist_handout.py --fonts C:/Windows/Fonts
 
-Run `python projects/tensor/package_course.py` to make the standalone browser edition. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
+The ordinary checks run offline. For the separate source review in [Unit 49](correspondence-book.html#unit-49), use a local clone of [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) containing the pinned commit and its parent.
+
+    python projects/tensor/check_gln_sources.py --checkout C:/src/gln
+
+This reads Git objects without switching branches. It checks the two hashes in the [MIT report](https://math.mit.edu/~drew/gln/), the revision difference, configured names and axioms, the 29 Results signatures as text and the lesson links. It does not compile Lean, inspect actual axiom dependencies or establish the mathematical meaning of the predicates.
+
+Run `python projects/tensor/package_course.py` to make the standalone browser edition in `projects/tensor/TENSOR-500.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
 
 ## Record the reviewed revision
 
@@ -63,6 +70,6 @@ Install the FOLIO web dependencies and install beautifulsoup4, markdownify and P
 
 The final browser command opens the staged HTML files in isolated frames without a server. It tests each item at phone width with scripts on and off, then in two columns at 80% text size. Use the FOLIO app itself to check reading controls, saved route progress and the text edition.
 
-The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 400 lessons, 400 concepts and 43 routes open and that previous and next follow the selected route.
+The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 500 lessons, 500 concepts and 54 routes open and that previous and next follow the selected route.
 
 The staging folder mirrors the eventual Google Drive TENSOR folder. Verify the staged files at the same relative paths under the mounted Drive folder before publishing OCTAVO metadata. Keep earlier digest-qualified files around while their editions are retained. PDF can be a separate print edition.

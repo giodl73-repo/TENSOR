@@ -1,4 +1,4 @@
-/** Exercise the study guides and the proof book with Playwright, using only local files. */
+/** Exercise the study guides and both advanced books with Playwright, using only local files. */
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {join, resolve, relative, isAbsolute, sep} = require("node:path");
@@ -81,13 +81,13 @@ function layoutProblems() {
   return problems;
 }
 
-async function checkProofBook(page, width, errors) {
-  await page.goto(origin + "proof-book.html");
+async function checkBook(page, width, errors, file, first) {
+  await page.goto(origin + file);
   const list = page.locator("[data-lessons] li a");
   const hrefs = await list.evaluateAll(items => items.map(a => a.href));
   assert.equal(hrefs.length, 100);
   assert.equal(new Set(hrefs).size, 100);
-  await page.locator("#lesson-find").fill("400");
+  await page.locator("#lesson-find").fill(String(first+99));
   assert.equal(await page.locator("[data-lessons] li:visible").count(), 1);
   await page.locator("[data-next]").click();
   assert.equal(page.url(), hrefs.at(-1));
@@ -99,7 +99,7 @@ async function checkProofBook(page, width, errors) {
     await concept.click();
     const card = page.locator("article:target");
     assert(await card.locator(".illustration").isVisible(), url);
-    assert((await card.locator("a").innerText()).includes("· " + (i+301) + " ·"), url);
+    assert((await card.locator("a").innerText()).includes("· " + (i+first) + " ·"), url);
     await card.locator("a").click();
     await page.waitForURL(url);
     assert.equal(await page.locator(".tensor-track:visible").count(), 0, url);
@@ -108,9 +108,9 @@ async function checkProofBook(page, width, errors) {
       await page.keyboard.press("Enter");
     }
     assert.equal(await page.locator("main details[open]").count(), 3, url);
-    for (const problem of await page.evaluate(layoutProblems)) errors.push([width, i+301, problem]);
+    for (const problem of await page.evaluate(layoutProblems)) errors.push([width, i+first, problem]);
   }
-  console.log(width + " px · " + hrefs.length + " proofs, visible concept links and keyboard reveals");
+  console.log(width + " px · " + hrefs.length + " lessons from " + first + ", visible concept links and keyboard reveals");
 }
 
 async function main() {
@@ -122,16 +122,26 @@ async function main() {
   try {
     for (const js of [true,false]) {
       const page = await freshPage(browser, 375, js, errors);
-      for (const path of [metadata.path, metadata.proof_path]) await followPath(page, path, js);
+      for (const path of [metadata.path, metadata.proof_path, metadata.langlands_path]) await followPath(page, path, js);
       await page.goto(origin + "teach-the-dictionary.html");
       await page.locator('main a[href="seven-columns.html"]').click();
       assert.equal(page.url(), origin + "seven-columns.html");
-      console.log("Both paths and Volume III to IV with JavaScript " + (js ? "on" : "off"));
+      await page.goto(origin + "workshop-prove-the-prime-match.html");
+      await page.locator('main a[href="five-breaks-the-pair.html"]').click();
+      assert.equal(page.url(), origin + "five-breaks-the-pair.html");
+      await page.goto(origin + "index.html#concepts");
+      assert.equal(await page.locator("[data-concept]").count(), 500);
+      if (js) {
+        await page.locator('input[type="search"]').fill("cofinite");
+        assert(await page.locator('a[href$="#cofinite-matching"]').isVisible());
+      }
+      console.log("All three paths, concepts and Volumes III to V with JavaScript " + (js ? "on" : "off"));
       await page.close();
     }
     for (const width of [360,1250]) {
       const page = await freshPage(browser, width, true, errors);
-      await checkProofBook(page, width, errors);
+      await checkBook(page, width, errors, "proof-book.html", 301);
+      await checkBook(page, width, errors, "correspondence-book.html", 401);
       await page.close();
     }
   } finally {

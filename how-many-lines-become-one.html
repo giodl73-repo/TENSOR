@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>461 · How can four changes give one bundle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-6">Langlands path · 21 of 32</a>
+<a aria-label="Previous on the Langlands path · 460 · Workshop · Recover the hidden degree-two signs" href="workshop-recover-the-places.html#langlands-track">Previous · 460</a>
+<a aria-label="Next on the Langlands path · 465 · How can Frobenius close a path with different endpoints?" href="a-moving-line-on-the-curve.html#langlands-track">Next · 465</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 461 · Put the Hecke operation on a curve</p>
+<h1>How can four changes give one bundle?</h1>
+<p>The lattice tree gave four neighbors over the field of three. On a curve all four can lead to the same bundle up to isomorphism. Work out how large a contribution that single target should make to a Hecke sum.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#modification-weight">Multiplicity in a Hecke correspondence</a></p>
+<p>On the projective line over three elements take two copies of the trivial <a href="concepts/function-fields-and-shtukas.html#vector-bundle">line bundle</a> O. At the point x=0 retain only sections whose value lies on a chosen line in the two-dimensional fiber. This is a downward <a href="concepts/function-fields-and-shtukas.html#hecke-modification">Hecke modification</a>. In a coordinate t at that point, retaining the first axis requires the second component to be divisible by t.</p>
+<figure>
+<svg viewBox="0 0 400 293" role="img" aria-label="The three marked residues lie on the retained axis. The other six fail the condition on the constant terms. Higher powers of t are unrestricted." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Residue plane at 3</text>
+<line x1="105" y1="55" x2="295" y2="55" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="105" y1="55" x2="105" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="251" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="105" y="273" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<line x1="105" y1="150" x2="295" y2="150" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="200" y1="55" x2="200" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="156" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<text x="200" y="273" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<line x1="105" y1="245" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="295" y1="55" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="61" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<text x="295" y="273" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="105" cy="245" r="10" fill="#a44320"/>
+<circle cx="105" cy="150" r="6" fill="#08614e"/>
+<circle cx="105" cy="55" r="6" fill="#08614e"/>
+<circle cx="200" cy="245" r="10" fill="#a44320"/>
+<circle cx="200" cy="150" r="6" fill="#08614e"/>
+<circle cx="200" cy="55" r="6" fill="#08614e"/>
+<circle cx="295" cy="245" r="10" fill="#a44320"/>
+<circle cx="295" cy="150" r="6" fill="#08614e"/>
+<circle cx="295" cy="55" r="6" fill="#08614e"/>
+<text x="335" y="251" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="51" y="61" font-size="17" fill="#133830" text-anchor="middle">y</text>
+</svg>
+<figcaption>The three marked residues lie on the retained axis. The other six fail the condition on the constant terms. Higher powers of t are unrestricted.</figcaption>
+</figure>
+<h2>Does the choice of axis survive a change of frame?</h2>
+<p class="math" data-tex-display="E&#x27;=\mathcal O\oplus\mathcal O(-1)" style="--fit:12.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>E</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi mathvariant="script">O</mi><mo>⊕</mo><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E&#x27;=\mathcal O\oplus\mathcal O(-1)</annotation></semantics></math></span></p>
+<p>Here O(−1) is the line bundle obtained by imposing one zero at our point. Count the choices of a line, then compare their abstract targets with the one displayed. Use a constant invertible matrix.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The eight nonzero vectors fall into pairs of scalar multiples, giving four lines. For any line choose a nonzero vector on it and extend to a basis. The resulting matrix sends the first axis to that line, and its entries are constant on the whole curve. Thus it carries the entire modified bundle to the new one.</p>
+<p>The four modified bundles with their given inclusions remain distinct. The quotient at our point is a one-dimensional residue space, so the inclusion loses rank on the fiber. A function taking value 5 on their common target contributes 5+5+5+5=20 to the unnormalized Hecke sum.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="Multiplicity counts the ways to arrive. Identifying targets before counting choices would lose a factor of four." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What the operator remembers</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">fiber lines</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">4 choices</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">target type</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">one class</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">4 × 5 = 20</text>
+</svg>
+<figcaption>Multiplicity counts the ways to arrive. Identifying targets before counting choices would lose a factor of four.</figcaption>
+</figure>
+</details>
+<p class="reason">The constant matrix worked because both summands were the same. Give one component a different degree and the choices separate into two groups.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change the field to size five and the target value to −2. Give the number of lines, the degree of each resulting bundle and the weighted contribution.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each line has four nonzero vectors. The two line-bundle degrees add, and imposing a single zero costs one degree.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are (25−1)/4=6 lines. All targets have degrees 0 and −1 in the two summands, hence total degree −1. The contribution is 6·(−2)=−12.</p>
+<p class="answer-note">The negative sign in the sum comes from the function. The multiplicity itself is a count and stays positive.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/abs/1012.3513">Oliver Lorscheid · Graphs of Hecke operators, examples for the rational function field</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+<div class="book-links">
+<a href="one-step-in-the-tree.html">Review · 436 · Why are there p+1 neighbors?</a>
+<a href="workshop-recover-the-places.html">Previous · 460 · Workshop · Recover the hidden degree-two signs</a>
+<a href="shear-the-fiber.html">Next · 462 · Which change of frame extends over the curve?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

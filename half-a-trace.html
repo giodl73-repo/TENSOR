@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>405 · How can a remainder choose a sign? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-41">Volume V</a>
+<a href="curriculum.html#unit-41">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 405 · Where does the sign come from?</p>
+<h1>How can a remainder choose a sign?</h1>
+<p>A calculation has lost the sign of a trace. At 29 the candidates are 10 and −10. A count modulo eight can restore the sign without finding any of the forty points.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-split-signs.html#half-trace-sign">The sign of the half-trace</a></p>
+<p>For a prime p≡1 modulo four the <a href="concepts/book-split-signs.html#eight-point-blocks">blocks of eight</a> give Nₚ=8k for an integer k. Define h to be half of the <a href="concepts/local-arithmetic-and-frobenius.html#frobenius-trace">trace</a> aₚ=p+1−Nₚ. Divide the integer equality by two. This also divides the modulus by two.</p>
+<figure>
+<svg viewBox="0 0 400 284" role="img" aria-label="The two possible traces land at 2 and 6 around the residue circle. The last marker, p+1=30, lands at 6." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">mod 8</text>
+<circle cx="141" cy="151" r="87" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<circle cx="141" cy="64" r="5" fill="#08614e"/>
+<text x="141" y="48" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<circle cx="202.52" cy="89.48" r="5" fill="#08614e"/>
+<text x="218.07" y="79.93" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<circle cx="228" cy="151" r="5" fill="#08614e"/>
+<text x="250" y="157" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<circle cx="228" cy="151" r="8" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="202.52" cy="212.52" r="5" fill="#08614e"/>
+<text x="218.07" y="234.07" font-size="17" fill="#133830" text-anchor="middle">3</text>
+<circle cx="141" cy="238" r="5" fill="#08614e"/>
+<text x="141" y="266" font-size="17" fill="#133830" text-anchor="middle">4</text>
+<circle cx="79.48" cy="212.52" r="5" fill="#08614e"/>
+<text x="63.93" y="234.07" font-size="17" fill="#133830" text-anchor="middle">5</text>
+<circle cx="54" cy="151" r="5" fill="#08614e"/>
+<text x="32" y="157" font-size="17" fill="#133830" text-anchor="middle">6</text>
+<circle cx="54" cy="151" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="71" cy="151" r="8" fill="#58497e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="79.48" cy="89.48" r="5" fill="#08614e"/>
+<text x="63.93" y="79.93" font-size="17" fill="#133830" text-anchor="middle">7</text>
+<circle cx="288" cy="110" r="7" fill="#08614e"/>
+<text x="306" y="116" font-size="17" fill="#08614e" text-anchor="start" font-weight="650">10 → 2</text>
+<circle cx="288" cy="156" r="7" fill="#a44320"/>
+<text x="306" y="162" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">−10 → 6</text>
+<circle cx="288" cy="202" r="7" fill="#58497e"/>
+<text x="306" y="208" font-size="17" fill="#58497e" text-anchor="start" font-weight="650">30 → 6</text>
+</svg>
+<figcaption>The two possible traces land at 2 and 6 around the residue circle. The last marker, p+1=30, lands at 6.</figcaption>
+</figure>
+<h2>What remains after halving?</h2>
+<p class="math" data-tex-display="h=(p+1)/2-4k" style="--fit:11.28cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">h=(p+1)/2-4k</annotation></semantics></math></span></p>
+<p>For p=29 compare +5 and −5 modulo four with 15. Then change the prime to 41 and keep the same two candidates. Will the sign change?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At 29 we need h≡15≡3. The positive choice 5 leaves 1 and −5 leaves 3. Thus h=−5 and a₂₉=−10, conditional on |h|=5. At 41 we need h≡21≡1, selecting +5. The predicted completed count there is 42−10=32.</p>
+<p>In general p=4j+1 makes (p+1)/2=2j+1 odd. An odd integer and its negative have distinct residues 1 and 3 modulo four, so this test always picks one of the two.</p>
+<figure>
+<svg viewBox="0 0 400 284" role="img" aria-label="The positive candidate now coincides with the required residue. Both signs would coincide if the candidates were even." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">mod 4</text>
+<circle cx="141" cy="151" r="87" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<circle cx="141" cy="64" r="5" fill="#08614e"/>
+<text x="141" y="48" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<circle cx="228" cy="151" r="5" fill="#08614e"/>
+<text x="250" y="157" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<circle cx="228" cy="151" r="8" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="211" cy="151" r="8" fill="#58497e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="141" cy="238" r="5" fill="#08614e"/>
+<text x="141" y="266" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<circle cx="54" cy="151" r="5" fill="#08614e"/>
+<text x="32" y="157" font-size="17" fill="#133830" text-anchor="middle">3</text>
+<circle cx="54" cy="151" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="288" cy="110" r="7" fill="#08614e"/>
+<text x="306" y="116" font-size="17" fill="#08614e" text-anchor="start" font-weight="650">5 → 1</text>
+<circle cx="288" cy="156" r="7" fill="#a44320"/>
+<text x="306" y="162" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">−5 → 3</text>
+<circle cx="288" cy="202" r="7" fill="#58497e"/>
+<text x="306" y="208" font-size="17" fill="#58497e" text-anchor="start" font-weight="650">21 → 1</text>
+</svg>
+<figcaption>The positive candidate now coincides with the required residue. Both signs would coincide if the candidates were even.</figcaption>
+</figure>
+</details>
+<p class="reason">We have proved the sign rule. To get the magnitude we will look for a Gaussian integer of norm p whose real part is h.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=53 suppose the half-trace has absolute value 7. Recover the signed trace and the completed count. Could either candidate in the pair ±6 pass the same test?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The integer (53+1)/2 is 27. Compare its remainder with the remainders of both candidates before doubling.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since 27≡3 and 7≡3 modulo four, h=7. Thus a₅₃=14 and N₅₃=54−14=40. The two numbers 6 and −6 both reduce to 2, which also violates the required oddness.</p>
+<p class="answer-note">Using a congruence modulo eight for the half-trace would ask for information about the original count modulo sixteen. Our blocks only give divisibility by eight.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="the-first-zero.html">Review · 394 · Why does the curve trace vanish?</a>
+<a href="groups-of-eight.html">Previous · 404 · Why does eight divide the completed count?</a>
+<a href="a-prime-on-a-circle.html">Next · 406 · Which coordinate could be half a trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

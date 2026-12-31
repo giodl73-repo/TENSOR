@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>485 · What does almost every place mean in the source? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-7">Langlands path · 28 of 32</a>
+<a aria-label="Previous on the Langlands path · 481 · Which file states the challenge and which supplies the term?" href="one-name-two-files.html#langlands-track">Previous · 481</a>
+<a aria-label="Next on the Langlands path · 490 · Workshop · Defend one line of reciprocity" href="workshop-read-a-formal-match.html#langlands-track">Next · 490</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 485 · Read the reciprocity claim in Lean</p>
+<h1>What does almost every place mean in the source?</h1>
+<p>A database contains a million agreements. One line of Lean asks for something these agreements alone cannot provide. Translate the cofinite quantifier and explain how two possible exception lists interact.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#cofinite-matching">Matching on a cofinite set</a></p>
+<p>In AdicStatement.lean lines 18–19, <code>Matching</code> asks for a family b assigning a multiset of complex numbers to each finite place. A multiset remembers repeats and ignores order. Write A for the automorphic test here and B for the Galois test. The same b must satisfy <code>HasFrobeniusEigenvalues</code> for ψ and, for all but finitely many v, <code>Eigenvalues</code> for ρ at the ideal of v using ι. This is the M in the <a href="concepts/book-reciprocity-source.html#reciprocity-record">reciprocity record</a>.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Each cross means a condition was set aside there. It does not assert disagreement. Outside the displayed sample assume the two conditions both hold." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two example exception sets</text>
+<text x="83" y="63" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<text x="130.33" y="63" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<text x="177.67" y="63" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<text x="225" y="63" font-size="16" fill="#133830" text-anchor="middle">7</text>
+<text x="272.33" y="63" font-size="16" fill="#133830" text-anchor="middle">11</text>
+<text x="319.67" y="63" font-size="16" fill="#133830" text-anchor="middle">13</text>
+<text x="367" y="63" font-size="16" fill="#133830" text-anchor="middle">17</text>
+<text x="11" y="107" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">ψ</text>
+<circle cx="83" cy="101" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="83" y="107" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="130.33" cy="101" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="130.33" y="107" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="177.67" cy="101" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="177.67" y="107" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="225" cy="101" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="225" y="107" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="272.33" cy="101" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="272.33" y="107" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="319.67" cy="101" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="319.67" y="107" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="367" cy="101" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="367" y="107" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<text x="11" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">ρ</text>
+<circle cx="83" cy="150" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="83" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="130.33" cy="150" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="130.33" y="156" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="177.67" cy="150" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="177.67" y="156" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="225" cy="150" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="225" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="272.33" cy="150" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="272.33" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="319.67" cy="150" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="319.67" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="367" cy="150" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="367" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<text x="11" y="205" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">both</text>
+<circle cx="83" cy="199" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="83" y="205" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="130.33" cy="199" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="130.33" y="205" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="177.67" cy="199" r="14" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="177.67" y="205" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">×</text>
+<circle cx="225" cy="199" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="225" y="205" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="272.33" cy="199" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="272.33" y="205" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="319.67" cy="199" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="319.67" y="205" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="367" cy="199" r="14" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="367" y="205" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<text x="200" y="251" font-size="17" fill="#48695d" text-anchor="middle">+ required      × set aside</text>
+</svg>
+<figcaption>Each cross means a condition was set aside there. It does not assert disagreement. Outside the displayed sample assume the two conditions both hold.</figcaption>
+</figure>
+<h2>Why does the same b matter?</h2>
+<p class="math" data-tex-display="\exists b,\ A(\psi,b)\land(\forall^{\mathrm{cof}}v,\ B(\rho,v,b_v))" style="--fit:6.83cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>b</mi><mo separator="true">,</mo><mtext> </mtext><mi>A</mi><mo stretchy="false">(</mo><mi>ψ</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><msup><mi mathvariant="normal">∀</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi></mrow></msup><mi>v</mi><mo separator="true">,</mo><mtext> </mtext><mi>B</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><msub><mi>b</mi><mi>v</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\exists b,\ A(\psi,b)\land(\forall^{\mathrm{cof}}v,\ B(\rho,v,b_v))</annotation></semantics></math></span></p>
+<p>Read the superscript as “except at finitely many places.” In Challenge.lean lines 9400–9401, A itself requires unramified data and the specified Frobenius roots outside finitely many places. Determine where both readings of b are required.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>If the first exceptional set is {2,5} and the second is {3,5}, a place outside their union is in both good sets. Thus outside {2,3,5} both sides must give the same bᵥ. The same argument works for two arbitrary finite exceptional sets.</p>
+<p>Allowing a different family on each side would lose the equality. For instance, constantly assigning {1,1} to one side and {1,2} to the other would separately describe two lists, yet no common multiset would work at any place.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="At a place where both tests are required, compare multiplicities as well as values. The order of roots is irrelevant." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One family outside the union</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">from ψ</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">roots at v</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">from ρ</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">roots via ι</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">one multiset bᵥ</text>
+</svg>
+<figcaption>At a place where both tests are required, compare multiplicities as well as values. The order of roots is irrelevant.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep both exceptional sets</h3>
+<p>Move the exception shared by the two rows. Count how many places remain under both tests in the seven displayed columns. Assume both tests hold outside this sample.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Automorphic exceptions<select>
+<option value="5">2 and 5</option><option value="7">2 and 7</option><option value="11">2 and 11</option><option value="13">2 and 13</option>
+</select></label>
+<label>Galois exceptions<select>
+<option value="5">3 and 5</option><option value="7">3 and 7</option><option value="11">3 and 11</option><option value="17">3 and 17</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Both tests at 7, 11, 13, 17 in this sample.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Both tests at 7, 11, 13, 17 in this sample." font-family="system-ui, sans-serif">
+<text x="32" y="92" fill="#08614e" font-size="18" text-anchor="middle">ψ</text>
+<text x="32" y="148" fill="#08614e" font-size="18" text-anchor="middle">ρ</text>
+<text x="32" y="204" fill="#08614e" font-size="18" text-anchor="middle">Both</text>
+<text x="84" y="35" fill="#08614e" font-size="18" text-anchor="middle">2</text>
+<circle cx="84" cy="85" r="16" fill="#a44320"/>
+<text x="84" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<circle cx="84" cy="141" r="16" fill="#08614e"/>
+<text x="84" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="84" cy="197" r="16" fill="#a44320"/>
+<text x="84" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<text x="131" y="35" fill="#08614e" font-size="18" text-anchor="middle">3</text>
+<circle cx="131" cy="85" r="16" fill="#08614e"/>
+<text x="131" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="131" cy="141" r="16" fill="#a44320"/>
+<text x="131" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<circle cx="131" cy="197" r="16" fill="#a44320"/>
+<text x="131" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<text x="178" y="35" fill="#08614e" font-size="18" text-anchor="middle">5</text>
+<circle cx="178" cy="85" r="16" fill="#a44320"/>
+<text x="178" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<circle cx="178" cy="141" r="16" fill="#a44320"/>
+<text x="178" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<circle cx="178" cy="197" r="16" fill="#a44320"/>
+<text x="178" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">×</text>
+<text x="225" y="35" fill="#08614e" font-size="18" text-anchor="middle">7</text>
+<circle cx="225" cy="85" r="16" fill="#08614e"/>
+<text x="225" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="225" cy="141" r="16" fill="#08614e"/>
+<text x="225" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="225" cy="197" r="16" fill="#08614e"/>
+<text x="225" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<text x="272" y="35" fill="#08614e" font-size="18" text-anchor="middle">11</text>
+<circle cx="272" cy="85" r="16" fill="#08614e"/>
+<text x="272" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="272" cy="141" r="16" fill="#08614e"/>
+<text x="272" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="272" cy="197" r="16" fill="#08614e"/>
+<text x="272" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<text x="319" y="35" fill="#08614e" font-size="18" text-anchor="middle">13</text>
+<circle cx="319" cy="85" r="16" fill="#08614e"/>
+<text x="319" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="319" cy="141" r="16" fill="#08614e"/>
+<text x="319" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="319" cy="197" r="16" fill="#08614e"/>
+<text x="319" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<text x="366" y="35" fill="#08614e" font-size="18" text-anchor="middle">17</text>
+<circle cx="366" cy="85" r="16" fill="#08614e"/>
+<text x="366" y="91" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="366" cy="141" r="16" fill="#08614e"/>
+<text x="366" y="147" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+<circle cx="366" cy="197" r="16" fill="#08614e"/>
+<text x="366" y="203" fill="#fcfbf2" font-size="19" text-anchor="middle">+</text>
+</svg>
+<figcaption>Each cross sets aside a place. The last row shows where both tests apply. This display illustrates the union rule on a finite list.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The match proved in this course for the curve and form at every odd prime supplies a concrete pattern of finite exceptions. Fitting that pattern into the formal predicate still requires building the objects of its stated types.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose a claim is checked at the first million primes only. Give one continuation that would satisfy a cofinite equality and one that would fail it. Then combine exception sets {2,7} and {7,11,13}.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Make the continuations identical on all inspected entries. For failure arrange disagreements at infinitely many later primes.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Let all later pairs agree for the first continuation. For the second let every later prime have different multisets. Infinitely many primes remain, so only the first is cofinite agreement. The combined exception list is {2,7,11,13}.</p>
+<p class="answer-note">Infinite agreement alone is also insufficient. Alternating agreement and disagreement along the ordered primes leaves infinitely many exceptions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L16-L35">gln · Matching and AdicReciprocity, lines 16–35</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9400-L9401">gln · HasFrobeniusEigenvalues, lines 9400–9401</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicDefs.lean#L10-L18">gln · Geometric and Eigenvalues, lines 10–18</a></p>
+<div class="book-links">
+<a href="one-polynomial-two-addresses.html">Review · 456 · How can a global product be one local denominator?</a>
+<a href="what-the-reverse-theorem-contains.html">Previous · 484 · Does the reverse theorem simply reverse an arrow?</a>
+<a href="find-the-inverse-in-lean.html">Next · 486 · Where does the inverse enter the Frobenius test?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (first, second) {
+  const {label,point,green,rust} = experiment;
+  const places = [2,3,5,7,11,13,17];
+  const required = [];
+  let svg = "";
+  ["ψ","ρ","Both"].forEach((name,i) => { svg += label(32,92+56*i,name,green); });
+  places.forEach((v,i) => {
+    const x = 84+i*47;
+    const a = v !== 2 && v !== first;
+    const b = v !== 3 && v !== second;
+    if (a && b) required.push(v);
+    svg += label(x,35,v,green);
+    [a,b,a&&b].forEach((ok,j) => {
+      const y = 85+56*j;
+      svg += point(x,y,16,ok ? green : rust) + label(x,y+6,ok ? "+" : "×","#fcfbf2",19);
+    });
+  });
+  const message = "Both tests at " + required.join(", ") + " in this sample.";
+  return {message,svg};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>452 · What does one return do to the two sheets? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 452 · Build a global spectrum from places</p>
+<h1>What does one return do to the two sheets?</h1>
+<p>A missing pair of rational points can still leave a trace. Use the permutation of two unseen roots to build the factor that measures the difference between a cover and its base.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#fiber-sign-line">The sign line of a double cover</a></p>
+<p>At an unbranched place v of <a href="concepts/book-zeta-lab.html#degree-of-place">degree d</a> for y²=x, choose a root u of the nonzero residue x. A return means applying qᵈ-th powers, where q is the size of the base field. Since u²=x, the ratio of the returned root to u is x raised to (qᵈ−1)/2. That is the <a href="concepts/book-global-spectra.html#place-sign">sign of the place</a>.</p>
+<figure>
+<svg viewBox="0 0 400 262" role="img" aria-label="Follow each top dot to a bottom dot. A crossing exchanges the sheets. The two dots exist over an algebraic closure in both pictures." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two roots above one input</text>
+<line x1="71" y1="74" x2="71" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<line x1="66.03" y1="156.32" x2="71" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<line x1="75.97" y1="156.32" x2="71" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<circle cx="71" cy="64" r="7" fill="#08614e"/>
+<circle cx="71" cy="176" r="7" fill="#08614e"/>
+<line x1="147" y1="74" x2="147" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<line x1="142.03" y1="156.32" x2="147" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<line x1="151.97" y1="156.32" x2="147" y2="165" stroke="#08614e" stroke-width="2.6"/>
+<circle cx="147" cy="64" r="7" fill="#08614e"/>
+<circle cx="147" cy="176" r="7" fill="#08614e"/>
+<text x="109" y="211" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">fixed · +1</text>
+<line x1="253" y1="74" x2="329" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<line x1="319.62" y1="161.52" x2="329" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<line x1="327.25" y1="155.15" x2="329" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<circle cx="253" cy="64" r="7" fill="#a44320"/>
+<circle cx="329" cy="176" r="7" fill="#a44320"/>
+<line x1="329" y1="74" x2="253" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<line x1="254.75" y1="155.15" x2="253" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<line x1="262.38" y1="161.52" x2="253" y2="165" stroke="#a44320" stroke-width="2.6"/>
+<circle cx="329" cy="64" r="7" fill="#a44320"/>
+<circle cx="253" cy="176" r="7" fill="#a44320"/>
+<text x="291" y="211" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">exchanged · −1</text>
+<text x="200" y="247" font-size="16" fill="#48695d" text-anchor="middle">One return to the base point</text>
+</svg>
+<figcaption>Follow each top dot to a bottom dot. A crossing exchanges the sheets. The two dots exist over an algebraic closure in both pictures.</figcaption>
+</figure>
+<h2>Which line belongs to the base?</h2>
+<p class="math" data-tex-display="F(e_1-e_2)=s_v(e_1-e_2)" style="--fit:8.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>−</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>s</mi><mi>v</mi></msub><mo stretchy="false">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>−</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(e_1-e_2)=s_v(e_1-e_2)</annotation></semantics></math></span></p>
+<p>Work with complex basis vectors e₁ and e₂ for the roots and let F permute them by one return. Find both eigenvalues, then cancel the base factor from the product. Write U=Tᵈ.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For the identity, the sum and difference are both fixed. For an exchange, F sends the difference to its negative and fixes the sum. The determinant of I−UF is (1−U)(1−sᵥU). The <a href="concepts/modular-forms-and-l-functions.html#local-euler-factor">Euler factor</a> is its reciprocal. Divide by the factor 1/(1−U) of the base point and obtain 1/(1−sᵥU).</p>
+<p>For an exchange we can also count places. One place of doubled degree gives 1/(1−U²) upstairs. Division by the base gives the same 1/(1+U).</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Cancel one copy of the base contribution in each row. The inverse factor in the last column remembers the difference line." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Divide upstairs by downstairs</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">return</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">upstairs</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ratio</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">fixed</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1/(1−U)²</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/(1−U)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/(1−U²)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/(1+U)</text>
+</svg>
+<figcaption>Cancel one copy of the base contribution in each row. The inverse factor in the last column remembers the difference line.</figcaption>
+</figure>
+</details>
+<p class="reason">Now a single sign predicts the excess number of fixed sheets over one base point at every return. It will become one term in a global sum.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A degree-three place has a nonsquare value. Give the degree of the place above it, the ratio in T and the excess per geometric base point after one and two full returns.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>An exchange has order two. Trace the permutation on both basis vectors before subtracting one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two roots join into one orbit of length six. The ratio is (1−T³)/(1−T⁶)=1/(1+T³). The first return fixes zero roots, an excess of −1. The second fixes two, an excess of +1.</p>
+<p class="answer-note">At a branch point there is only one geometric root. The two-dimensional calculation no longer applies. Count that fiber separately.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="which-weights-survive-inertia.html">Review · 446 · Which directions survive at a ramified place?</a>
+<a href="signs-on-closed-points.html">Previous · 451 · Which field gets to decide the sign?</a>
+<a href="weighted-return-times.html">Next · 453 · How many copies of a sign enter an extension count?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>488 · Does matching force equal matrices? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 488 · Read the reciprocity claim in Lean</p>
+<h1>Does matching force equal matrices?</h1>
+<p>A uniqueness claim ends in an existential matrix followed by a universal group element. See why that order matters and test what can fail if semisimplicity is removed.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#simultaneous-conjugacy">One conjugacy for a whole representation</a></p>
+<p>Read <code>representation_unique</code> in AdicStatement.lean lines 30–31. Fix the isobaric family ψ and two continuous semisimple <a href="concepts/number-fields-and-representations.html#galois-representation">Galois representations</a> ρ and ρ′. With matching for ρ given, the field relates matching for ρ′ to the existence of an invertible matrix T. Semisimple means the representation splits as a sum of irreducible pieces.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The same exchange of coordinates works in all three rows. The input group for this example is the additive group of integers." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A cyclic group example</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ρ diagonal</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">ρ′ diagonal</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2, 3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3, 2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4, 9</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">9, 4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1/2, 1/3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1/3, 1/2</text>
+</svg>
+<figcaption>The same exchange of coordinates works in all three rows. The input group for this example is the additive group of integers.</figcaption>
+</figure>
+<h2>Which choice must be made first?</h2>
+<p class="math" data-tex-display="\exists T,\ \forall g,\ \rho&#x27;(g)=T\rho(g)T^{-1}" style="--fit:8.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>T</mi><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>g</mi><mo separator="true">,</mo><mtext> </mtext><msup><mi>ρ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi><mi>ρ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><msup><mi>T</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\exists T,\ \forall g,\ \rho&#x27;(g)=T\rho(g)T^{-1}</annotation></semantics></math></span></p>
+<p>Take T to exchange the two coordinates. Prove the identity for all powers of the generator. Then compare the two actions of the integers generated by the identity and a nontrivial two-by-two unipotent matrix.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For any integer n, conjugating diag(2ⁿ,3ⁿ) by the swap gives diag(3ⁿ,2ⁿ). This supplies one T. In the second example take the <a href="concepts/book-determinant-proofs.html#jordan-power">unipotent generator</a> with diagonal 1,1 and upper entry 1. Its nth power has upper entry n, so both actions have characteristic polynomial (X−1)² for every n.</p>
+<p>Every conjugate of the identity is still the identity. Thus no conjugacy works even at n=1. The unipotent action has only one eigenline and no invariant complement, so is not semisimple. This example explains why one should check that hypothesis.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="At n=1 compare the dimensions of the fixed spaces. The characteristic data have forgotten the extra arrow." font-family="system-ui, sans-serif">
+<rect x="46" y="16" width="308" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Same polynomials for all n</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">upper entry 0</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">two fixed axes</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">unipotent</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">upper entry n</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">one fixed line</text>
+</svg>
+<figcaption>At n=1 compare the dimensions of the fixed spaces. The characteristic data have forgotten the extra arrow.</figcaption>
+</figure>
+</details>
+<p class="reason">This is a linear algebra illustration using the integers. It supplies no substitute proof of the Galois uniqueness theorem. The record’s continuity, field and matching assumptions still belong in its interpretation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare the two actions generated by unipotent matrices with upper entries 2 and 6. Find a single diagonal change of basis for every power. Does this force either action to be semisimple?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Conjugation by diag(t,1) multiplies an upper-right entry by t. Powers multiply the original upper entry by n.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Choose T=diag(3,1). It sends 2n to 6n for every n, so the actions are isomorphic. Each has just one invariant line and neither is semisimple.</p>
+<p class="answer-note">The examples distinguish an implication that needs hypotheses from an individual pair that happens to be conjugate. Failure of a hypothesis does not predict the outcome of every example.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L16-L35">gln · Matching and AdicReciprocity, lines 16–35</a>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a></p>
+<div class="book-links">
+<a href="what-a-repeated-root-hides.html">Review · 382 · Does a repeated eigenvalue mean a repeated action?</a>
+<a href="unpack-geometric.html">Previous · 487 · Which hypotheses does geometric hide?</a>
+<a href="a-verdict-has-an-address.html">Next · 489 · Which checks actually ran?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

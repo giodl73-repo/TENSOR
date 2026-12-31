@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>436 · Why are there p+1 neighbors? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-3">Langlands path · 11 of 32</a>
+<a aria-label="Previous on the Langlands path · 433 · Why is the eigenvalue a Fourier coefficient?" href="one-scalar-for-the-form.html#langlands-track">Previous · 433</a>
+<a aria-label="Next on the Langlands path · 440 · Workshop · Recover an eigenvalue three ways" href="workshop-the-hecke-operator.html#langlands-track">Next · 440</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 436 · Hear a Hecke eigenvalue</p>
+<h1>Why are there p+1 neighbors?</h1>
+<p>The formula for Tₚ used p translates and a single dilation. A picture of the underlying correspondence has the same number of choices. Recover them from a square with p² dots.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#lattice-lines">Index-p sublattices and lines</a></p>
+<p>Take L with basis e₁,e₂ over the <a href="concepts/number-fields-and-representations.html#completion">p-adic integers</a> ℤₚ. Reduce its coordinates modulo p. The space L/pL is a plane over the field of p elements. If M⊂L has index p, the quotient L/M has order p. Multiplying any class by p gives zero. So pL⊂M, and M/pL contains p²/p=p elements.</p>
+<figure>
+<svg viewBox="0 0 400 293" role="img" aria-label="At three, the selected line passes through (0,0),(1,1),(2,2). Each point represents an entire residue class of lattice vectors." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Residue plane at 3</text>
+<line x1="105" y1="55" x2="295" y2="55" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="105" y1="55" x2="105" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="251" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="105" y="273" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<line x1="105" y1="150" x2="295" y2="150" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="200" y1="55" x2="200" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="156" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<text x="200" y="273" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<line x1="105" y1="245" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="295" y1="55" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="61" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<text x="295" y="273" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="105" cy="245" r="10" fill="#a44320"/>
+<circle cx="105" cy="150" r="6" fill="#08614e"/>
+<circle cx="105" cy="55" r="6" fill="#08614e"/>
+<circle cx="200" cy="245" r="6" fill="#08614e"/>
+<circle cx="200" cy="150" r="10" fill="#a44320"/>
+<circle cx="200" cy="55" r="6" fill="#08614e"/>
+<circle cx="295" cy="245" r="6" fill="#08614e"/>
+<circle cx="295" cy="150" r="6" fill="#08614e"/>
+<circle cx="295" cy="55" r="10" fill="#a44320"/>
+<text x="335" y="251" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="51" y="61" font-size="17" fill="#133830" text-anchor="middle">y</text>
+</svg>
+<figcaption>At three, the selected line passes through (0,0),(1,1),(2,2). Each point represents an entire residue class of lattice vectors.</figcaption>
+</figure>
+<h2>Which line cannot be drawn with a finite slope?</h2>
+<p class="math" data-tex-display="\#\mathbf P^1(\mathbb F_p)=p+1" style="--fit:13.05cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">#</mi><msup><mi mathvariant="bold">P</mi><mn>1</mn></msup><mo stretchy="false">(</mo><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\#\mathbf P^1(\mathbb F_p)=p+1</annotation></semantics></math></span></p>
+<p>A line has p−1 nonzero vectors. Count them all without overlap. Then give representatives by normalizing the first nonzero coordinate, just as for a <a href="concepts/fields-curves-and-geometry.html#projective-point">projective point</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each nonzero vector belongs to one line, giving (p²−1)/(p−1)=p+1. With nonzero first coordinate rescale to (1,m), giving p choices. When that coordinate vanishes use (0,1). Conversely the inverse image of any line has quotient of size p.</p>
+<p>For m=1 at three take vectors (a,b) with b≡a. They are generated over ℤ₃ by (1,1) and (0,3). For the vertical line the condition changes to a≡0 and generators become (3,0) and (0,1).</p>
+<figure>
+<svg viewBox="0 0 400 293" role="img" aria-label="The vertical line uses all residues of the second coordinate while the first stays zero. Omitting it would leave one neighbor missing." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Residue plane at 3</text>
+<line x1="105" y1="55" x2="295" y2="55" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="105" y1="55" x2="105" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="251" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="105" y="273" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<line x1="105" y1="150" x2="295" y2="150" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="200" y1="55" x2="200" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="156" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<text x="200" y="273" font-size="17" fill="#48695d" text-anchor="middle">1</text>
+<line x1="105" y1="245" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="295" y1="55" x2="295" y2="245" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="83" y="61" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<text x="295" y="273" font-size="17" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="105" cy="245" r="10" fill="#a44320"/>
+<circle cx="105" cy="150" r="10" fill="#a44320"/>
+<circle cx="105" cy="55" r="10" fill="#a44320"/>
+<circle cx="200" cy="245" r="6" fill="#08614e"/>
+<circle cx="200" cy="150" r="6" fill="#08614e"/>
+<circle cx="200" cy="55" r="6" fill="#08614e"/>
+<circle cx="295" cy="245" r="6" fill="#08614e"/>
+<circle cx="295" cy="150" r="6" fill="#08614e"/>
+<circle cx="295" cy="55" r="6" fill="#08614e"/>
+<text x="335" y="251" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="51" y="61" font-size="17" fill="#133830" text-anchor="middle">y</text>
+</svg>
+<figcaption>The vertical line uses all residues of the second coordinate while the first stays zero. Omitting it would leave one neighbor missing.</figcaption>
+</figure>
+</details>
+<p class="reason">A Hecke operation sums over such modifications. The classical correspondence uses index-p sublattices of a complex lattice, and the local tree uses their p-adic counterpart. The count suggests the two terms of the formula. Their weights also depend on normalization.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five give a basis for the inverse image of the line spanned by (2,1). Count all index-five choices. Which line is missed if you allow only vectors of the form (1,m)?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The inverse of 2 modulo 5 is 3. Write the congruence for the second coordinate and solve it over ℤ₅.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The same line is spanned by (1,3). Its inverse image consists of (a,3a+5b), with basis (1,3),(0,5). There are six choices including the vertical line generated by (0,1).</p>
+<p class="answer-note">The p²−1 nonzero vectors label lines with repetitions. Scaling a generator by a nonzero residue does not create a new sublattice.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://adebray.github.io/lecture_notes/m390c_GL_2021_notes.pdf#page=55">Arun Debray · Notes on the Langlands program, lattice tree, p. 55</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a></p>
+<div class="book-links">
+<a href="choose-a-fiber-line.html">Review · 177 · Three choices for a one-step change</a>
+<a href="fill-a-coprime-grid.html">Previous · 435 · How do two prime ladders meet?</a>
+<a href="back-edges.html">Next · 437 · Which steps take you straight back?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

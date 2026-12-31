@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>434 · How far can one eigenvalue reach? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 434 · Hear a Hecke eigenvalue</p>
+<h1>How far can one eigenvalue reach?</h1>
+<p>The coefficient at 125 hides far down the product. Find it using only two earlier entries. The derivation will also explain which term prevents us from just cubing the eigenvalue.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#prime-power-ladder">Prime powers on an eigenline</a></p>
+<p>Take the <a href="concepts/book-hecke-eigenvalues.html#normalized-eigenform">normalized eigenform</a> f and write cᵣ=b at index pʳ. In Tₚf=bₚf, compare the coefficients at q raised to pʳ for r≥1. Filtering reaches one step higher and dilation reaches one step lower. At five the first two entries are 1,−2.</p>
+<figure>
+<svg viewBox="0 0 400 208" role="img" aria-label="The upper labels are indices. The lower row holds coefficients. Each move multiplies the index by five." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers of five</text>
+<rect x="15" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="59.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="59.75" y1="94" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="54.78" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="64.72" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="59.75" cy="158" r="28" fill="#fcfbf2"/>
+<text x="59.75" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<line x1="88.75" y1="158" x2="124.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="108.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="153.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="153.25" y1="94" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="148.28" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="158.22" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="153.25" cy="158" r="28" fill="#fcfbf2"/>
+<text x="153.25" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">−2</text>
+<line x1="182.25" y1="158" x2="217.75" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="202" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="246.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">25</text>
+<line x1="246.75" y1="94" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="241.78" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="251.72" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="246.75" cy="158" r="28" fill="#f9deca"/>
+<text x="246.75" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">?</text>
+<line x1="275.75" y1="158" x2="311.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="295.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="340.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">125</text>
+<line x1="340.25" y1="94" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="335.28" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="345.22" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="340.25" cy="158" r="28" fill="#f9deca"/>
+<text x="340.25" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">?</text>
+</svg>
+<figcaption>The upper labels are indices. The lower row holds coefficients. Each move multiplies the index by five.</figcaption>
+</figure>
+<h2>Can you recover the next two entries?</h2>
+<p class="math" data-tex-display="c_{r+1}=b_pc_r-pc_{r-1}" style="--fit:10.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mi>p</mi></msub><msub><mi>c</mi><mi>r</mi></msub><mo>−</mo><mi>p</mi><msub><mi>c</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">c_{r+1}=b_pc_r-pc_{r-1}</annotation></semantics></math></span></p>
+<p>Put cᵣ₊₁ on the left of the coefficient equation. At five compute the entries at 25 and 125, then predict the next value at 625.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The <a href="concepts/book-hecke-eigenvalues.html#hecke-coefficient-rule">two contributions</a> give cᵣ₊₁+pcᵣ₋₁=bₚcᵣ. At five, c₂=4−5=−1. Next c₃=(−2)(−1)−5(−2)=12 and c₄=−24+5=−19.</p>
+<p>At seven c₁ vanishes. The same recurrence then alternates zero entries with powers of −7, giving 1,0,−7,0,49. The correction term alone can generate a nonzero coefficient.</p>
+<figure>
+<svg viewBox="0 0 400 208" role="img" aria-label="A vanishing prime coefficient leaves every odd rung after the start at zero. The even rungs remember the determinant." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers of seven</text>
+<rect x="15" y="50" width="70.8" height="38" rx="5" fill="#d5e9dc"/>
+<text x="50.4" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="50.4" y1="94" x2="50.4" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="45.43" y1="115.32" x2="50.4" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="55.37" y1="115.32" x2="50.4" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="50.4" cy="158" r="28" fill="#fcfbf2"/>
+<text x="50.4" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<line x1="79.4" y1="158" x2="96.2" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="89.8" y="50" width="70.8" height="38" rx="5" fill="#d5e9dc"/>
+<text x="125.2" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<line x1="125.2" y1="94" x2="125.2" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="120.23" y1="115.32" x2="125.2" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="130.17" y1="115.32" x2="125.2" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="125.2" cy="158" r="28" fill="#fcfbf2"/>
+<text x="125.2" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<line x1="154.2" y1="158" x2="171" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="164.6" y="50" width="70.8" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">49</text>
+<line x1="200" y1="94" x2="200" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="195.03" y1="115.32" x2="200" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="204.97" y1="115.32" x2="200" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="200" cy="158" r="28" fill="#f9deca"/>
+<text x="200" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−7</text>
+<line x1="229" y1="158" x2="245.8" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="239.4" y="50" width="70.8" height="38" rx="5" fill="#d5e9dc"/>
+<text x="274.8" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">343</text>
+<line x1="274.8" y1="94" x2="274.8" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="269.83" y1="115.32" x2="274.8" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="279.77" y1="115.32" x2="274.8" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="274.8" cy="158" r="28" fill="#f9deca"/>
+<text x="274.8" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="303.8" y1="158" x2="320.6" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="314.2" y="50" width="70.8" height="38" rx="5" fill="#d5e9dc"/>
+<text x="349.6" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2401</text>
+<line x1="349.6" y1="94" x2="349.6" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="344.63" y1="115.32" x2="349.6" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="354.57" y1="115.32" x2="349.6" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="349.6" cy="158" r="28" fill="#f9deca"/>
+<text x="349.6" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">49</text>
+</svg>
+<figcaption>A vanishing prime coefficient leaves every odd rung after the start at zero. The even rungs remember the determinant.</figcaption>
+</figure>
+</details>
+<p class="reason">Multiply the <a href="concepts/book-determinant-proofs.html#reciprocal-recurrence">generating series</a> of the cᵣ by 1−bₚT+pT². Every positive degree vanishes by the recurrence and the initial values. This recovers the local Euler factor.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seventeen b₁₇=2. Compute the entries at 17² and 17³. Compare the first with the power trace of the squared Frobenius action.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the initial pair 1,2. The power trace starts instead with the dimension two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The entries are 4−17=−13 and 2(−13)−17·2=−60. The power trace is 4−34=−30, smaller by 17.</p>
+<p class="answer-note">Cubing the eigenvalue would give 8 at the third rung. The lower neighbor contributes at each step, even when it has a negative coefficient.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a></p>
+<div class="book-links">
+<a href="a-square-is-not-a-prime.html">Review · 429 · Why does the recipe misfire at twenty-five?</a>
+<a href="one-scalar-for-the-form.html">Previous · 433 · Why is the eigenvalue a Fourier coefficient?</a>
+<a href="fill-a-coprime-grid.html">Next · 435 · How do two prime ladders meet?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

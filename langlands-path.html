@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Langlands path · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="index.html">Course home</a><a href="curriculum.html">All 500 lessons</a><a href="problem-book.html">Problem book</a><a href="tensor-methods.html">Tensor methods</a><a href="proof-book.html">Proof book</a><a href="correspondence-book.html">Correspondence book</a><a href="tensor-path.html">Tensor path</a><a href="proof-path.html">Proof path</a><a href="langlands-path.html">Langlands path</a><a href="index.html#concepts">Concepts</a><a href="instructor.html">Teach</a></nav>
+<p class="kicker">Eight stops · 32 lessons</p>
+<h1>The Langlands path</h1>
+<p>Follow one quadratic polynomial from a curve and a modular form to an operator, a tensor and a Frobenius trace. Read the meaning of a match in Lean, then defend a new family. Eight stops select 32 lessons from Volume V.</p>
+</div></header>
+<main class="shell">
+<section class="intro-grid" id="placement">
+<div class="starter">
+<h2>Can you recognize one prime three ways?</h2>
+<p>The projective curve has eight points over the field of thirteen elements. A modular form has thirteenth coefficient 6. Two complex numbers have sum 6 and product 13. Write the common quadratic polynomial.</p>
+<details><summary>Check the starting point</summary><p>The trace is 13+1−8=6. The eigenvalues give (1−(3+2i)T)(1−(3−2i)T)=1−6T+13T². The coefficient on the modular sheet supplies the same middle term. The path asks what it takes to explain such agreements.</p></details>
+<p><a href="five-breaks-the-pair.html#langlands-track">Start the path at 401</a> · <a href="correspondence-book.html">Read all 100 lessons</a></p>
+</div>
+<figure class="study-example">
+<svg viewBox="0 0 400 321" role="img" aria-label="The pair 3+2i and 3−2i has sum 6 and product 13. The two horizontal components add. The vertical components cancel." font-family="system-ui, sans-serif">
+<line x1="93.12" y1="24" x2="93.12" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="38.12" x2="321" y2="38.12" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="110.94" y1="24" x2="110.94" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="55.94" x2="321" y2="55.94" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="128.75" y1="24" x2="128.75" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="73.75" x2="321" y2="73.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="146.56" y1="24" x2="146.56" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="91.56" x2="321" y2="91.56" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="164.38" y1="24" x2="164.38" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="109.38" x2="321" y2="109.38" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="182.19" y1="24" x2="182.19" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="127.19" x2="321" y2="127.19" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="217.81" y1="24" x2="217.81" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="162.81" x2="321" y2="162.81" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="235.62" y1="24" x2="235.62" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="180.62" x2="321" y2="180.62" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="253.44" y1="24" x2="253.44" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="198.44" x2="321" y2="198.44" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="271.25" y1="24" x2="271.25" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="216.25" x2="321" y2="216.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="289.06" y1="24" x2="289.06" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="234.06" x2="321" y2="234.06" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="306.88" y1="24" x2="306.88" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="251.88" x2="321" y2="251.88" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 253.44,109.38 306.88,145 253.44,180.62" fill="#d5e9dc"/>
+<line x1="253.44" y1="109.38" x2="306.88" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="253.44" y1="180.62" x2="306.88" y2="145" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="253.44" y2="109.38" stroke="#08614e" stroke-width="3"/>
+<line x1="248.97" y1="118.32" x2="253.44" y2="109.38" stroke="#08614e" stroke-width="3"/>
+<line x1="243.46" y1="110.05" x2="253.44" y2="109.38" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="253.44" y2="180.62" stroke="#a44320" stroke-width="3"/>
+<line x1="243.46" y1="179.95" x2="253.44" y2="180.62" stroke="#a44320" stroke-width="3"/>
+<line x1="248.97" y1="171.68" x2="253.44" y2="180.62" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, 2)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(3, −2)</text>
+</svg>
+<figcaption>The pair 3+2i and 3−2i has sum 6 and product 13. The two horizontal components add. The vertical components cancel.</figcaption>
+</figure>
+</section>
+<aside class="study-aside">
+<p><strong>Why these fields meet.</strong> The Langlands program connects Galois representations with automorphic forms. This route follows local polynomials, the operations that transport them and the extra conditions a global claim needs. Arithmetic tensor geometry gives a separate comparison across places.</p>
+<p>This is a guided overview. Read each stop’s guide before the four selections. If the starting terms are new, take the <a href="proof-path.html">proof path</a> first. Open a full unit below for the proofs behind a skipped step. The source lessons can be completed offline.</p>
+</aside>
+<ul class="jump-list">
+<li><a href="#stage-1">1 · Choose a trace from the curve</a></li>
+<li><a href="#stage-2">2 · Find the same number in a series</a></li>
+<li><a href="#stage-3">3 · Change coefficients into eigenvalues</a></li>
+<li><a href="#stage-4">4 · Transport the action</a></li>
+<li><a href="#stage-5">5 · Read the wave over one finite field</a></li>
+<li><a href="#stage-6">6 · Put the operators on a curve</a></li>
+<li><a href="#stage-7">7 · Keep the quantifiers in view</a></li>
+<li><a href="#stage-8">8 · Defend a new family</a></li>
+</ul>
+<div class="study-rail controls" id="study" data-study hidden>
+<label for="lesson-find">Find a lesson by number, topic or title</label>
+<input id="lesson-find" type="search" placeholder="Try 485, Frobenius or twist" autocomplete="off">
+<p><output for="lesson-find" aria-live="polite"></output><button data-reset type="button" hidden>Clear search</button></p>
+<progress aria-label="Lessons completed" max="1" value="0"></progress>
+<p><a class="study-link" href="#study" data-next></a><span data-finished hidden>Every listed lesson is checked.</span>
+<span data-no-match hidden>No lessons match here. Try a shorter term or browse <a href="curriculum.html">all five volumes</a>.</span></p>
+<small></small></div>
+<section class="card stage" data-lessons id="stage-1">
+<p class="kicker">Stop 1 of 8</p>
+<h2>Choose a trace from the curve</h2>
+<div class="study-grid"><div>
+<p>Start with the eight points at five. At a split prime the completed count breaks into blocks of eight. A quartic character, taking the values 1, i, −1 and −i, packages the excess in a Jacobi sum of norm p. Follow that argument to the signed odd coordinate.</p>
+<p class="destination"><strong>After reading.</strong> Why can a length on a circle and a count modulo eight determine the trace? Which assertion connects them?</p>
+<details><summary>Check your explanation</summary><p>The trace is twice an odd coordinate with a prescribed remainder modulo four. The Gaussian norm gives the magnitude. The Jacobi sum supplies the point on the circle and identifies the trace with minus twice its real part. The two opposite odd signs have different remainders.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="401" data-terms="Columns at a split prime At seven we could cover two opposite columns with a card and write “two points” on the back. Try the same trick at five. The failure tells us which symmetry to look for next. What takes a dot to the opposite column? For an odd prime p with a square root of −1, the polynomial X²+1 splits into two linear factors. On y²=x³−x, opposite inputs then give equal numbers of heights. Their two columns can be empty together or full together. Take the curve E given by y²=x³−x. A column contains one dot for each possible y at a fixed x. Modulo 5 the squares of 0,1,2,3,4 are 0,1,4,4,1. At x=2 the cubic gives 6, hence 1. The heights are 1 and 4. Before looking at x=−2, recall how the sign of −1 drove the proof at seven."><a href="five-breaks-the-pair.html#langlands-track">Why are there four dots where we expected two?</a></li>
+<li value="404" data-terms="The count modulo eight Suppose a friend reports 20 points on our curve at seventeen. You can reject the report without recounting the dots. Group the points so every possible total has the same remainder. What can the remaining orbits add? For E given by y²=x³−x at p≡1 modulo 4, the exceptional points including infinity form a block of eight. Each remaining orbit of inputs contributes either zero or eight points. The curve is smooth at every odd prime. Assume p≡1 modulo 4 so some r satisfies r²=−1. On the short orbits, ±1 give two points in all, and ±r give four. Add the point (0,0) and the one point at infinity. These make the first eight."><a href="groups-of-eight.html#langlands-track">Why does eight divide the completed count?</a></li>
+<li value="414" data-terms="A Jacobi sum Start at the origin. Read one residue at a time and move by a quarter-turn weight with a sign. The horizontal displacement knows the point count. The squared length suggests a theorem. Why keep a coordinate that the trace discards? For multiplicative characters A and B extended by zero, the Jacobi sum J(A,B) adds A(t)B(1−t) over the field. Equivalently the two inputs range over pairs adding to one. Take p=5, ψ(2)=i and the quadratic character χ. A Jacobi sum J adds ψ(t)χ(1−t) for all t. At t=0 and t=1 a factor vanishes. At 2 the term is i·1=i. At 3 it is (−i)(−1)=i. At 4 it is (−1)(−1)=1."><a href="trace-a-jacobi-sum.html#langlands-track">Can a walk on squared paper count a curve?</a></li>
+<li value="420" data-terms="Checking a Jacobi-sum proof One student gives the endpoint of a walk. Another presents a pair of squares. Decide what each has established, then reconstruct an unseen point count without drawing all the points. How can another reader verify the endpoint? A trace proof has three separate obligations. Group the signed excess by squares, justify the norm of the resulting sum and fix the odd coordinate by congruence. Each uses a different feature of the prime. Use p=37 with ψ(2)=i. The generator check is quick because 2¹⁸≡−1 and 2¹²≡26, excluding orders dividing 18 or 12. A tally of ψ(t)χ(1−t) gives nine steps right, eight left, six up and twelve down. The entries at 0 and 1 vanish."><a href="workshop-the-jacobi-walk.html#langlands-track">Workshop · Put the curve on the circle</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-41">Full unit 41</a> · <a href="correspondence-book.html#unit-42">Full unit 42</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-2">Next · Find the same number in a series</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-2">
+<p class="kicker">Stop 2 of 8</p>
+<h2>Find the same number in a series</h2>
+<div class="study-grid"><div>
+<p>On a clean sheet use the level-32 eta product. Its two theta expansions lead to an odd positive u and an integer v with p=u²+4v². The weights of these terms determine the Fourier coefficient.</p>
+<p class="destination"><strong>After reading.</strong> Why do the two choices of v reinforce each other, and what happens at a prime congruent to three modulo four?</p>
+<details><summary>Check your explanation</summary><p>Changing v to its negative preserves parity, so the signed weights agree. The parity rule selects the same sign as the count. At a prime congruent to three modulo four the product has no such exponent and the curve’s character sum cancels in opposite pairs.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="423" data-terms="The fourth theta series at zero A factor occurs at every positive degree in B, yet after expansion most coefficients vanish. A classical theta identity explains the holes and gives us the even square in our representation of a prime. Which coefficient escapes doubling? The fourth theta function at zero is the sum of (−1)ᵏQ to the power k² over all integers k, with the sign multiplying the power. Its product has one copy of every even factor and two copies of every odd factor. Take B from the split product. We use Jacobi’s product for the fourth theta function at angle zero as an input. For 0&lt;Q&lt;1 it identifies the product of (1−Q²ᵐ)(1−Q²ᵐ⁻¹)² over m≥1 with the sum below. Equivalently, set z=0 in the two cited formulas for θ₄. Equality near zero gives equality of series coefficients."><a href="even-squares-have-two-signs.html#langlands-track">Why does a square carry two votes?</a></li>
+<li value="424" data-terms="The first theta derivative at zero Why does q⁹ carry −3 when a sine at angle zero contributes nothing? Hold q fixed. Change the angle before evaluating and use the result to predict the coefficient at q²⁵. What happens if we set z=0 too early? The first theta function has odd sine frequencies. Differentiating in the angle at zero multiplies the jth term by 2j+1. At nome Q=q⁴, half that derivative equals q times the product of (1−q⁸ᵐ)³ over m≥1. Use 0&lt;q&lt;1 and put Q=q⁴. The Fourier series for θ₁(z,Q) has one term for each j≥0. With u=2j+1 the term is 2(−1)ʲ Q raised to u²/4 times sin(uz). Thus its q power is q raised to u². The rapidly decaying q powers keep the series of angle derivatives uniformly convergent for real z, since the extra factor u still leaves a summable bound."><a href="differentiate-an-odd-frequency.html#langlands-track">Where does the odd multiplier come from?</a></li>
+<li value="427" data-terms="The parity bridge for a split prime The curve asks for a remainder modulo four. The form asks if a sum of two integers is odd. These tests look unrelated until you remove the odd coordinate’s own sign. Can the prime tell us the parity of v? For p=u²+4v² with u odd, the signed odd length (−1) raised to (u−1)/2+v times u is congruent to (p+1)/2 modulo four. This identifies the sign picked by the theta series with the sign required by the point count. Write p=u²+4v² with u,v positive and u odd. The theta coefficient divided by two is u times (−1) raised to (u−1)/2+v. First omit the v part. If u≡1 modulo four the remaining sign is positive. If u≡3 it is negative. In both cases the resulting number leaves remainder 1."><a href="one-residue-two-sign-rules.html#langlands-track">Do the two sign rules agree?</a></li>
+<li value="430" data-terms="A proof record for a local identity Two readers disagree about the proof. One says the theta expansion already assumed the match. The other thinks the successful test at five settles every prime. Give them an argument they can audit. Can both sheets justify their own middle coefficient? A complete record names the curve, form, good places, two computations and hypotheses supplied by outside results. A global family claim needs an argument covering every member, beyond the list of numerical tests. Start at 61. The curve calculation gives an odd coordinate h from −J of norm 61. The representation 61=5²+6² forces |h|=5. Since 31≡3 modulo four, h=−5. Keep that answer covered. On the other sheet start from the product split and list the indices on the theta circle."><a href="workshop-all-odd-primes.html#langlands-track">Workshop · Defend the match at every odd prime</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-43">Full unit 43</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-3">Next · Change coefficients into eigenvalues</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-3">
+<p class="kicker">Stop 3 of 8</p>
+<h2>Change coefficients into eigenvalues</h2>
+<div class="study-grid"><div>
+<p>The weight-two Hecke rule collects the pn coefficient and adds p times the coefficient at n/p when available. Compare its first slot with a sum over neighboring lattices. Track the extra walk back to the starting point.</p>
+<p class="destination"><strong>After reading.</strong> If the trace at thirteen is 6, what are the prime-square coefficient, the second power sum and the value of the sphere operator at the root of a normalized eigenfunction with adjacency eigenvalue 6?</p>
+<details><summary>Check your explanation</summary><p>They are 36−13=23, 36−26=10 and 36−14=22. The recurrence correction, the two mixed eigenvalue products and the fourteen immediate returns explain the different subtractions.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="431" data-terms="A filter by translations The coefficient at five has been a number in a table. To see why it can be an eigenvalue, build a linear operation that moves it into the first position and erases the competing notes. What happens to the frequency ten? Average a periodic function at (z+j)/p for j from 0 to p−1. A Fourier term with index n survives exactly when p divides n. Its new index is n/p. For convergent q-series the finite average can be taken term by term. Write q=exp(2πiz) for z in the upper half-plane. A Fourier term qⁿ is exp(2πinz). Replace z by (z+j)/5 and average over j=0,1,2,3,4. The common factor is exp(2πinz/5). What remains is the average of five rotations by successive multiples of 2πn/5."><a href="average-the-translates.html#langlands-track">Can an average pick out every fifth note?</a></li>
+<li value="433" data-terms="Normalization of a Hecke eigenform Multiply the entire form by three. Its coefficient at five changes. Does the eigenvalue change too? The answer explains why an apparently harmless normalization is part of our correspondence. What ratio does the operator measure? A nonzero simultaneous eigenform is scaled so its coefficient of q is one. At each good prime the first coefficient of Tₚf then equals both the eigenvalue and the original coefficient at p. A newform here comes with the Hecke eigenform theorem. For each odd prime p the given form f satisfies Tₚf=λₚf for some scalar λₚ. Write bₙ for its Fourier coefficients. The coefficient rule shows that the first coefficient on the left is bₚ. The first on the right is λₚb₁."><a href="one-scalar-for-the-form.html#langlands-track">Why is the eigenvalue a Fourier coefficient?</a></li>
+<li value="436" data-terms="Index-p sublattices and lines The formula for Tₚ used p translates and a single dilation. A picture of the underlying correspondence has the same number of choices. Recover them from a square with p² dots. Which line cannot be drawn with a finite slope? For a free rank-two lattice L over the p-adic integers, each index-p sublattice M contains pL. The image M/pL is a line in L/pL. Every such line gives one M by taking its full inverse image. Take L with basis e₁,e₂ over the p-adic integers ℤₚ. Reduce its coordinates modulo p. The space L/pL is a plane over the field of p elements. If M⊂L has index p, the quotient L/M has order p. Multiplying any class by p gives zero. So pL⊂M, and M/pL contains p²/p=p elements."><a href="one-step-in-the-tree.html#langlands-track">Why are there p+1 neighbors?</a></li>
+<li value="440" data-terms="Reading one scalar in three models Three people report second-step answers of 23, 22 and 10. All three used the same prime and the same trace. Decide whether any of them needs to redo the calculation. Which measurement predicts the extension count? At a good prime of the level-32 example, a point count gives a trace, a normalized eigenform gives a Hecke eigenvalue, and the same scalar can be inserted into a radial tree equation. The tree model has a separate condition at the root. Use p=13. Eight points give a₁₃=6. The prime identity gives b₁₃=6 and normalization makes this the T₁₃ eigenvalue. For the tree take this scalar as input and put f₀=1. List separately the corrections that transform the square of 6 into the second coefficient, a sphere sum and a power trace."><a href="workshop-the-hecke-operator.html#langlands-track">Workshop · Recover an eigenvalue three ways</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-44">Full unit 44</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-4">Next · Transport the action</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-4">
+<p class="kicker">Stop 4 of 8</p>
+<h2>Transport the action</h2>
+<div class="study-grid"><div>
+<p>Apply the common pair to a tensor construction. At a bad place the denominator uses the kernel of a monodromy map and the vectors fixed by inertia. Carry the action through the operation before extracting those vectors.</p>
+<p class="destination"><strong>After reading.</strong> Can the polynomial one distinguish scalar negative inertia with a nonzero arrow from the same inertia with zero arrow?</p>
+<details><summary>Check your explanation</summary><p>No. Both lose every fixed vector. In a tensor square the negative signs multiply to positive. A nonzero rank-one arrow leaves two kernel directions in this model, while no arrow leaves four.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="441" data-terms="A two-dimensional parameter at a good place A curve hands us a polynomial. The form hands us a scalar and the weight-two normalization. What exactly must we carry across before we can tensor either answer with another representation? Can two orderings give different local data? In an unramified comparison the semisimple operator can be represented by an unordered pair of nonzero complex numbers. Its trace and determinant specify the pair with multiplicities, through a quadratic equation. At a good prime p use the common scalar a and determinant p. For an operator F on a two-dimensional complex vector space, the characteristic polynomial is X²−aX+p. The polynomial in the Euler factor is P(T)=det(I−TF)=1−aT+pT². At thirteen a=6. Complete the square in the first polynomial."><a href="read-the-two-roots.html#langlands-track">What can travel through a two-dimensional parameter?</a></li>
+<li value="444" data-terms="Weights of conjugation A tensor square multiplies eigenvalues. What operation compares them by division? Let the operator act on a space of maps and watch what happens to a single matrix entry. How does the trace of this action depend on F? Conjugation sends a matrix B to FBF⁻¹. In an eigenbasis of F the basic matrix Eᵢⱼ, sending vector j to vector i, has weight αᵢ/αⱼ. This is the tensor action on V⊗V dual. In a two-dimensional complex space let F be diagonal with entries 2,3. Conjugation sends B to FBF⁻¹. Take E₁₂, the map sending e₂ to e₁ and e₁ to zero. The first operation applied to an input is F⁻¹. It shrinks e₂ by a factor of three. After E₁₂ acts, F multiplies e₁ by two."><a href="ratios-on-a-space-of-maps.html#langlands-track">Where do the two fixed directions come from?</a></li>
+<li value="448" data-terms="The monodromy kernel in a local factor Keep the two Frobenius weights and trivial inertia. Draw one arrow between the weight lines. The degree of the local denominator drops from two to one. Does Frobenius preserve the kernel? A Weil–Deligne model includes a nilpotent map N and an invertible Frobenius F. We use the convention FNF⁻¹=p⁻¹N for geometric Frobenius at a rational prime p. The local determinant uses the inertia-fixed part of ker N. Work over the complex numbers at p=5. The finite inertia action of this model is trivial. Let F have weights 1,5 and let N send e₂ to e₁ and e₁ to zero. Such a map is nilpotent because N²=0. We use geometric Frobenius in the local determinant, the inverse of the arithmetic lift acting on residues by fifth powers."><a href="the-monodromy-arrow.html#langlands-track">What can an arrow remove from an Euler factor?</a></li>
+<li value="450" data-terms="An audit of a tensor local factor A student saves storage by keeping just one polynomial per prime. Devise a test that tells us whether this record can predict a tensor-square factor at a bad place. Where can the two models first disagree? Specify Frobenius, inertia and monodromy with a convention. Transform the full parameter, solve the monodromy kernel and inertia equations, then take the determinant on the surviving space. Equality of the original factors need not determine a transformed factor. Consider two complex local models at p=3. Both have inertia generator −I and F=diag(2,6). In model A take N=0. In model B take Ne₂=e₁ and Ne₁=0. In our convention FN=NF/3. The inertia equation removes all fixed vectors in either input, hence both denominators are 1."><a href="workshop-before-the-factor.html#langlands-track">Workshop · Keep the parameter until the end</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-45">Full unit 45</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-5">Next · Read the wave over one finite field</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-5">
+<p class="kicker">Stop 5 of 8</p>
+<h2>Read the wave over one finite field</h2>
+<div class="study-grid"><div>
+<p>Group the geometric inputs into Frobenius orbits. A degree-d place contributes d times its sign raised to r/d when d divides r. Compare the cubic cover with the projective line and recover the oscillation in its extension counts.</p>
+<p class="destination"><strong>After reading.</strong> How can one polynomial be global in one calculation and local in another? Which data does the wave forget?</p>
+<details><summary>Check your explanation</summary><p>At fixed p the product over places of the line gives the ratio of two zeta functions. The same polynomial supplies the denominator at p in the arithmetic Euler product. Its inverse zeros recover total counts, which need not label the signs at particular places.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="451" data-terms="A sign at a closed point An input can fail the square test today and pass it after a field extension. Decide when to record its sign so that a single Euler factor will predict both tests. Does the choice of representative matter? At a place of degree d on the line over a field of odd size q, test the nonzero value in its residue field of size qᵈ. Its quadratic sign is constant on the Frobenius orbit. Passing to a larger field can change the sign. Study y²=x away from zero on the line over the three-element field. Write the nine-element field as a+bi with i²=−1. The Frobenius orbit of 1+i is the pair 1+i, 1−i, since cubing negates i. A closed point bundles that orbit into one place. The length d of this orbit is its degree. Its residue field has 3ᵈ elements and contains both representatives."><a href="signs-on-closed-points.html#langlands-track">Which field gets to decide the sign?</a></li>
+<li value="455" data-terms="The sign product of a cubic cover Keep the two-sheet idea but replace x by x³−x. A calculation with just two ordinary fibers will detect a nonconstant global product and bring the original TENSOR curve back into view. What remains after the base factors cancel? For the smooth projective curve y²=x³−x in odd characteristic, divide its zeta function by the one for the projective line. Over each unbranched place the quotient has the quadratic sign factor for x³−x. The four ramified fibers contribute ratio one. Take the smooth projective curve E over a field of odd size q and the map to the projective line given by x. At 0, 1 and −1 the cubic vanishes and the only root is y=0. There is also one point at infinity above infinity. Each contributes equally to both counts over every extension."><a href="a-cubic-changes-the-product.html#langlands-track">What survives when the double cover is a cubic?</a></li>
+<li value="458" data-terms="A normalized extension wave A table of point counts grows too fast to see a pattern. Remove the growth and express every residual as one rotating projection. Then identify what this says about places. Which side of the baseline will degree three hit? For conjugate inverse zeros of modulus √p, divide the power sum in degree r by twice p to the power r/2. The result is the cosine of r times the argument of either inverse zero. The point-count excess has the opposite sign. At five choose α=−1+2i and let θ be its angle. The other inverse zero is its conjugate. Both have length √5, so dividing by that length puts each on the unit circle. In extension degree r write tᵣ for the trace αʳ plus its conjugate and cᵣ for the normalized trace."><a href="an-exact-wave.html#langlands-track">Can a single angle predict every extension?</a></li>
+<li value="460" data-terms="Recovering two populations of places An observer knows a trace at 13 but has lost the table of signs in the field of 169 elements. Recover the numbers of positive and negative degree-two places, then explain what is still missing. How does one trace constrain 78 pairs? For the cubic cover in odd characteristic, the second excess consists of one positive contribution per unbranched rational point of the base and twice the signed difference of the numbers of degree-two places. Their total and difference determine both populations. Use the map x from the projective curve y²=x³−x. There are 14 rational base points, of which four are branch points. All other rational inputs contribute +1 on a second return. The new inputs form pairs of conjugates. Write A for the number of positive pairs and B for the negative pairs."><a href="workshop-recover-the-places.html#langlands-track">Workshop · Recover the hidden degree-two signs</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-46">Full unit 46</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-6">Next · Put the operators on a curve</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-6">
+<p class="kicker">Stop 6 of 8</p>
+<h2>Put the operators on a curve</h2>
+<div class="study-grid"><div>
+<p>Count modifications of a bundle before identifying the targets. A shtuka also needs a Frobenius pullback and an isomorphism to it. A finite incidence matrix illustrates how a return can single out arrows.</p>
+<p class="destination"><strong>After reading.</strong> Where does Frobenius enter, and what has to change before one can cite the GLₙ theorem for function fields?</p>
+<details><summary>Check your explanation</summary><p>The modification by itself uses a point and a choice in its fiber. The closure compares the endpoint with the pullback of the initial bundle by parameter Frobenius. The theorem concerns representations over a global function field with the specified hypotheses. Its proof needs the geometry and cohomology of shtukas.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="461" data-terms="Multiplicity in a Hecke correspondence The lattice tree gave four neighbors over the field of three. On a curve all four can lead to the same bundle up to isomorphism. Work out how large a contribution that single target should make to a Hecke sum. Does the choice of axis survive a change of frame? For a fixed source bundle and place, count how many admissible modifications lead to a given target class. Several distinct choices in the fiber can produce isomorphic bundles. The multiplicity weights the target value in the Hecke sum. On the projective line over three elements take two copies of the trivial line bundle O. At the point x=0 retain only sections whose value lies on a chosen line in the two-dimensional fiber. This is a downward Hecke modification. In a coordinate t at that point, retaining the first axis requires the second component to be divisible by t."><a href="how-many-lines-become-one.html#langlands-track">How can four changes give one bundle?</a></li>
+<li value="465" data-terms="A two-leg modification with conjugate endpoints A diagram begins with a pole at i and ends with a pole at −i. It can still satisfy the closing condition of a shtuka. Find the map that makes the endpoints agree. Which factor of the product changes? On the projective line over a parameter field containing a, start with O([a]). Remove the allowed pole at a, then allow one at its qth power. The resulting line is the pullback of the starting line by Frobenius on the parameter field. Take the projective line defined over three elements and extend its parameters to the field of nine elements, where i²=−1. Write [a] for the point x=a. The line O([a]) allows one simple pole there. A shtuka needs a chain of modifications followed by an isomorphism from its final bundle to the pullback of its initial bundle by parameter Frobenius."><a href="a-moving-line-on-the-curve.html#langlands-track">How can Frobenius close a path with different endpoints?</a></li>
+<li value="467" data-terms="A trace with a return condition A correspondence can have no loops and still contribute to a trace after a return map. Use a three-vertex graph to isolate the mechanism that makes a Frobenius condition useful. What does the inverse permutation do? Let A record arrows with sources in columns and targets in rows. If P moves each basis vector by a permutation σ, the trace of the inverse of P times A sums the arrows from x to σ(x), with multiplicity. Let the vertices be 0, i and −i in the field of nine elements. Cubing gives a permutation σ fixing 0 and exchanging the other two. Let A send each basis vector to the sum of the other two. This is the adjacency action for the three edges. Let P take eₓ to the basis vector labeled by σ(x). Columns are sources. A row tells you where an arrow ends."><a href="close-an-arrow-by-a-permutation.html#langlands-track">Which arrows appear on the diagonal?</a></li>
+<li value="470" data-terms="Three checks on a proposed geometric explanation A seminar slide says that a Hecke neighbor, a Frobenius return and an automorphic match are the same thing. Replace it with a worked explanation showing exactly how the three ideas are related. Which step introduces Frobenius? Count modifications with their multiplicities, exhibit an isomorphism from the final bundle to the Frobenius pullback of the initial one, and state which theorem would promote the construction to a correspondence. A finite trace model can explain the mechanism of the return condition. Use the projective line over three elements. In rank two begin with O(1) ⊕ O. In rank one work over the parameter field of nine elements and write i²=−1. Keep the ranks separate. The Hecke sum counts choices, while a shtuka also specifies an isomorphism at the end."><a href="workshop-a-return-is-extra-data.html#langlands-track">Workshop · Connect a Hecke step to a return</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-47">Full unit 47</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-7">Next · Keep the quantifiers in view</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-7">
+<p class="kicker">Stop 7 of 8</p>
+<h2>Keep the quantifiers in view</h2>
+<div class="study-grid"><div>
+<p>At thirteen the same integral matrix also has a rank drop. Follow a different comparison across all primes, then ask what “almost all places” means in the pinned gln definition. These are different mathematical claims.</p>
+<p class="destination"><strong>After reading.</strong> What choices are shared in the two readings? Could a long table of successful examples finish either one?</p>
+<details><summary>Check your explanation</summary><p>The adelic comparison uses a common geometric functional and a law at each prime for all the tensors and scales in its scope. Matching asks for one eigenvalue family with the two tests satisfied outside finite sets. A finite sample cannot supply either universal claim.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="471" data-terms="The matrix of Gaussian multiplication At thirteen the curve gave the polynomial 1−6T+13T². Build it again from a map of the integer lattice. The same matrix can now take us into a different local question about integral tensors. What breaks at the prime in the determinant? Multiplication by h+ki on the basis 1,i of the Gaussian integers has columns (h,k) and (−k,h). Its trace is 2h and its determinant is h²+k². Reduction modulo a prime dividing the determinant detects a loss of rank. Use the Gaussian integer 3+2i from the signed norm calculation. Multiplying 1 gives 3+2i and multiplying i gives −2+3i. Write their coordinates as columns of M. Both have length √13 and they are perpendicular, so the area of their parallelogram is 13."><a href="the-prime-inside-a-matrix.html#langlands-track">What else does the matrix at thirteen measure?</a></li>
+<li value="476" data-terms="The distribution of places above a prime Two students measure the same scalar at five. One reports a loss of ln 5 and the other zero. Decide how both can be correct and recover a real size from their average. What should their weighted mean be? In the simultaneous comparison, a rational prime p selects a place over p. Restricted to a number field K, the probability of a place v is its local degree over the p-adic field divided by the degree of K over the rationals. Split primes can give different losses at different places. In the number field K of Gaussian rationals take c=2+i. The factorization 5=(2+i)(2−i) gives two different places above five. Call them v and w in that order. At v reduce i to −2 and at w reduce it to 2. These are the two simple roots of X²+1 modulo five."><a href="choose-a-place-above-five.html#langlands-track">Which copy of five sees the loss?</a></li>
+<li value="481" data-terms="A pinned theorem comparison A search finds the same theorem twice. One copy ends with a placeholder and another has a proof term. Follow a specific name from the comparison file to both copies before deciding what the search established. How many named targets belong to Results? Fix the repository revision, declared challenge and solution modules, fully qualified theorem name and import path. Compare the types before investigating how the solution term is checked. A placeholder in a challenge belongs to the target specification. Use the constantterm/gln repository at revision 9924a353b78b2920c20fdf585ae0e302d6206451 throughout this unit. The reading below includes the needed data for offline use. The links at the end let you inspect the originals. A Lean module groups declarations, and an import makes declarations from another module available. A theorem declaration has a name, a type expressing its claim and a term offered as proof."><a href="one-name-two-files.html#langlands-track">Which file states the challenge and which supplies the term?</a></li>
+<li value="485" data-terms="Matching on a cofinite set A database contains a million agreements. One line of Lean asks for something these agreements alone cannot provide. Translate the cofinite quantifier and explain how two possible exception lists interact. Why does the same b matter? A predicate holds on a cofinite set when its exceptions form a finite set. In gln the Matching predicate asks for one family of complex eigenvalue multisets meeting an automorphic condition and a Galois condition outside finite exceptional sets. Their union is still finite. In AdicStatement.lean lines 18–19, Matching asks for a family b assigning a multiset of complex numbers to each finite place. A multiset remembers repeats and ignores order. Write A for the automorphic test here and B for the Galois test. The same b must satisfy HasFrobeniusEigenvalues for ψ and, for all but finitely many v, Eigenvalues for ρ at the ideal of v using ι. This is the M in the reciprocity record."><a href="all-but-finitely-many.html#langlands-track">What does almost every place mean in the source?</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-48">Full unit 48</a> · <a href="correspondence-book.html#unit-49">Full unit 49</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="#stage-8">Next · Defend a new family</a></p>
+</section>
+<section class="card stage" data-lessons id="stage-8">
+<p class="kicker">Stop 8 of 8</p>
+<h2>Defend a new family</h2>
+<div class="study-grid"><div>
+<p>Audit the formal matching predicate. Then change the curve by d and shift the form by characters. Use the signed reciprocity identity χₚ(ℓ*)=χℓ(p) for distinct odd primes. The full proofs of reciprocity, modular transformation and cusp behavior are in 496–499.</p>
+<p class="destination"><strong>After reading.</strong> What does the family calculation establish, and what remains to turn that calculation into an application of a formal reciprocity result?</p>
+<details><summary>Check your explanation</summary><p>The substitution and character twists give the same prime coefficient and determinant for every prime away from 2m. An application still needs the typed objects, their hypotheses and a check of the normalization, including the inverse and the coefficient identification. The excluded primes need their own local analysis.</p></details>
+</div>
+<div><h3>Read in order</h3>
+<ol>
+<li value="490" data-terms="A reading record for a formal correspondence A draft says that the reverse theorem takes any list of numbers, finds a unique matrix and matches it at every prime. Replace that sentence with a source-based account another reader can check. What is the strongest conclusion this field supplies? Record the source pin, declaration and projection, the types of its inputs, the predicate giving the match, the conventions and the status of each verification claim. A faithful explanation preserves the exceptional sets and the distinction between isomorphism and equality. Use gln revision 9924a353b. At Results/Main.lean line 190 specialize the first conjunct of Results.automorphic_to_galois. The inputs include the local-data premise, number field, coefficient prime, rank and coefficient identification. Open the galois field of the resulting adic record. It starts with an isobaric algebraic family ψ."><a href="workshop-read-a-formal-match.html#langlands-track">Workshop · Defend one line of reciprocity</a></li>
+<li value="491" data-terms="A family of quadratic twists The original curve and form agree at every odd prime. Can we change both objects and keep the agreement? Begin on the curve side with a twist whose equation seems to have lost the sign of d. Where can a square coefficient hide a nonsquare? For nonzero d the curve E_d has equation y²=x³−d²x. At an odd prime p not dividing d, replacing x by du multiplies the original right side by d³. The projective trace becomes the quadratic sign of d times the original trace. Fix a nonzero integer d and an odd prime p not dividing d. Write E_d for y²=x³−d²x. The roots 0,d,−d are distinct, so the smoothness test applies. Let χₚ be the quadratic character with value zero at zero and let aₚ(d) be p+1 minus the projective count. Write aₚ for the original trace at d=1."><a href="change-x-before-counting.html#langlands-track">How does one substitution twist the whole curve?</a></li>
+<li value="495" data-terms="The twisted Hecke equation away from the modulus Agreement at the prime index could be a lucky choice of sign. Test the shifted series at every output index of the Hecke operator and recover a second curve–form match. Can one sign be taken out of both terms? Suppose a normalized weight-two series satisfies the good-prime Hecke coefficient equation at p. Multiplying coefficients by a quadratic Dirichlet character ε of modulus prime to p changes the eigenvalue to ε(p)bₚ. The correction at indices divisible by p uses ε(p)²=1. Let cₙ=ε(n)bₙ be the translated difference, using ε modulo three. At p&gt;3 take the known coefficient equation b(pn)+p b(n/p)=b(p)b(n) for the original normalized eigenform. Here b(k) means the coefficient at k and is zero when k is not an integer."><a href="the-first-twisted-match.html#langlands-track">Does the shifted series still pass the Hecke test?</a></li>
+<li value="500" data-terms="A family of good-prime comparisons Put the two original sheets back on the desk. This time a skeptic chooses any positive odd squarefree m and any prime p not dividing 2m. Give a proof that works before you know either choice. Then say what a formal reciprocity claim would still require. Where do the two prime coefficients meet? Let m be a positive odd squarefree integer and d the product of the signed primes ℓ* for ℓ dividing m. Successive quadratic translation twists of the original form give a normalized weight-two cusp form at level 32m². At p outside 2m its prime coefficient equals the trace of y²=x³−d²x. The two good-prime denominators agree. Take d to be the product of the signed primes ℓ* for ℓ dividing m. Use the curve E_d given by y²=x³−d²x. On the other sheet start with the supplied normalized newform of level 32 given by the eta product. Apply the translation filter once for each prime dividing m and call the coefficients cₙ. An empty product is one, so m=1 includes the original match."><a href="workshop-a-family-of-matches.html#langlands-track">Workshop · Defend a family of twisted matches</a></li>
+</ol>
+<p><a href="correspondence-book.html#unit-49">Full unit 49</a> · <a href="correspondence-book.html#unit-50">Full unit 50</a></p>
+</div></div>
+<p class="route-step-links"><a href="#study">Check progress</a><a href="instructor.html#correspondence-workshops">Teach the comparison</a></p>
+</section>
+</main>
+<script src="study.js"></script>
+</body>
+</html>

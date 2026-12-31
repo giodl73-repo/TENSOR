@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>462 · Which change of frame extends over the curve? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 462 · Put the Hecke operation on a curve</p>
+<h1>Which change of frame extends over the curve?</h1>
+<p>On a single fiber you can interchange either axis. Decide whether the same matrix is available everywhere on the projective line, and use the answer to sort four possible modifications.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#bundle-shear">A shear between two line bundles</a></p>
+<p>Take E=<a href="concepts/book-gluing-proofs.html#twisting-line-bundle">O(2)</a> ⊕ O over the field of three elements. The first line allows a pole of order at most two at infinity. Its <a href="concepts/book-gluing-proofs.html#section-dimension">global sections</a> are polynomials of degree at most two. At x=0 the fiber lines are the first axis and the spans of (a,1) for a=0,1,2.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A map from one summand to another is a section of the target tensored with the inverse of the source. The lower-left entry would have degree −2." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Allowed matrix entries</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from O(2)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from O</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">to O(2)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">constant</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">degree ≤ 2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">to O</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">zero</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">constant</text>
+</svg>
+<figcaption>A map from one summand to another is a section of the target tensored with the inverse of the source. The lower-left entry would have degree −2.</figcaption>
+</figure>
+<h2>How many orbits do these lines form?</h2>
+<p class="math" data-tex-display="\begin{pmatrix}1&amp;-a\\0&amp;1\end{pmatrix}\binom a1=\binom01" style="--fit:8.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mi>a</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>a</mi><mn>1</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>0</mn><mn>1</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1&amp;-a\\0&amp;1\end{pmatrix}\binom a1=\binom01</annotation></semantics></math></span></p>
+<p>Explain how to treat −a as a section on the finite chart. Apply the shear to the three sloping lines and then try to send the first axis to the second.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A constant polynomial is allowed because its degree is at most two. The inverse shear uses +a and is allowed for the same reason. At zero the displayed matrix carries (a,1) to (0,1). All three such lines belong to one orbit.</p>
+<p>A lower-left entry would have to be a polynomial with a zero at infinity of order at least two. Only the zero polynomial works. Every global automorphism therefore preserves the first axis. This gives one orbit of size one and another of size three.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The second coordinate separates the orbits by whether it vanishes. Each orbit has one representative that is a coordinate axis." font-family="system-ui, sans-serif">
+<rect x="16" y="16" width="368" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Fiber lines under global changes</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">first axis</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">must stay put</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">one choice</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">span of (a, 1)</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">shear to (0, 1)</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">three choices</text>
+</svg>
+<figcaption>The second coordinate separates the orbits by whether it vanishes. Each orbit has one representative that is a coordinate axis.</figcaption>
+</figure>
+</details>
+<p class="reason">The same proof works for every positive m. We can now compute the two targets using the axis representatives and restore their multiplicities.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take O(1) ⊕ O over five elements. Give a shear carrying (3,1) to (0,1). Find the two orbit sizes. How does the answer change when the first degree is zero?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the negative of 3 modulo five. At equal degrees both directions of change are allowed.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Use upper-right entry 2 since 3+2=0. There is a singleton first axis and an orbit of five other lines. At equal degrees every constant invertible matrix is available, giving one orbit of six.</p>
+<p class="answer-note">An invertible matrix evaluated at a point is a local change of coordinates. Extending each entry to an allowed map of line bundles is an extra condition.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/abs/1012.3513">Oliver Lorscheid · Graphs of Hecke operators, examples for the rational function field</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+<div class="book-links">
+<a href="all-the-sections-at-once.html">Review · 347 · How many polynomial choices survive the overlap?</a>
+<a href="how-many-lines-become-one.html">Previous · 461 · How can four changes give one bundle?</a>
+<a href="weigh-the-bundle-graph.html">Next · 463 · Which direction gets the larger weight?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

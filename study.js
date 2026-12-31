@@ -6,12 +6,12 @@
   if (!panel) {
     // Each short path follows its own lesson order.
     // The fragment also selects the path navigation with scripts disabled.
-    const path = document.querySelector("#tensor-track, #proof-track");
+    const path = document.querySelector("header .tensor-track");
     if (!path) return;
     const name = location.pathname.split("/").pop();
     const bottom = path.cloneNode(true);
     bottom.removeAttribute("id");
-    bottom.setAttribute("aria-label", "Continue the " + (path.id === "proof-track" ? "proof" : "tensor") + " path");
+    bottom.setAttribute("aria-label", "Continue the " + path.getAttribute("aria-label"));
     const label = document.createElement("label");
     const done = document.createElement("input");
     done.type = "checkbox";

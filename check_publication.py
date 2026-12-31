@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
@@ -9,6 +10,21 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from check_lessons import Curriculum, ROOT
+
+
+def check_markdown(work, section, md, rendition, applied):
+    """Keep in-reader links usable when a learner switches to the text edition."""
+    ids = list(dict.fromkeys(re.findall(r"\]\(/#collection=tensor&kind=markdown&id=([^)]+)\)", md)))
+    links = rendition["links"]
+    if section == "Routes":
+        # Related reading and lesson order have different meanings in a route.
+        steps = [i for i in ids if i.startswith("tensor.lesson.")]
+        related = [i for i in ids if i.startswith("tensor.route.")]
+        if steps != links or related != rendition.get("related", []) or len(ids) != len(steps)+len(related):
+            raise ValueError(f"Markdown route disagrees with the checklist or related reading in {work}")
+    elif section == "Lessons" or applied:
+        if ids != links:
+            raise ValueError(f"Markdown and portable reading links disagree in {work}")
 
 
 def check_lesson(work, doc, rendition, md, figures, is_new):
@@ -53,7 +69,7 @@ def main():
     rows = catalog["rows"]
     counts = Counter(row["section"] for row in rows)
     if catalog["schema"] != "folio.drive-markdown.v1" or counts != {
-            "Lessons": 400, "Concepts": 400, "Routes": 43}:
+            "Lessons": 500, "Concepts": 500, "Routes": 54}:
         raise ValueError(f"Unexpected schema or counts: {counts}")
     known = {row["work_id"] for row in rows}
     if len(known) != len(rows):
@@ -63,10 +79,13 @@ def main():
     lesson_ids = ["tensor.lesson." + Path(name).stem for name in curriculum.lessons]
     if [r["work_id"] for r in rows if r["section"] == "Lessons"] != lesson_ids:
         raise ValueError("Lesson order in catalog differs from the curriculum")
+    # Volume II introduced Apply links. Volume IV added worked examples on the cards.
+    applications = set(lesson_ids[100:])
+    illustrated = set(lesson_ids[300:])
     route_data = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8"))
     sequences = {"tensor.route." + unit["id"]: lesson_ids[10*unit["unit"]-10:10*unit["unit"]]
                  for unit in route_data["units"]}
-    for key in ("path", "proof_path"):
+    for key in ("path", "proof_path", "langlands_path"):
         path = route_data[key]
         sequences["tensor.route." + path["id"]] = [
             lesson_ids[n-1] for stop in path["stops"] for n in stop["lessons"]]
@@ -102,6 +121,8 @@ def main():
                 raise ValueError(f"Invalid {field} list in {work}")
         links = rendition["links"]
         refs[work] = set(links)
+        applied = row["section"] == "Concepts" and not refs[work].isdisjoint(applications)
+        check_markdown(work, row["section"], md, rendition, applied)
         covers = row.get("cover_images", {})
         if row["section"] in ("Lessons", "Routes") and set(covers) != {"full", "thumbnail"}:
             raise ValueError(f"Missing cover pair in {work}")
@@ -114,7 +135,7 @@ def main():
                 raise ValueError(f"Unused figure {relative} in {work}")
         if row["section"] == "Lessons":
             check_lesson(work, doc, rendition, md, figures, work in lesson_ids[100:])
-        elif row["section"] == "Concepts" and set(links).intersection(lesson_ids[300:]):
+        elif applied and not refs[work].isdisjoint(illustrated):
             if not doc.select_one("main section h2") or "## Example" not in md:
                 raise ValueError(f"Missing worked example in {work}")
         elif row["section"] == "Routes":
@@ -126,9 +147,9 @@ def main():
     if set(sequences) - known or actual != set(lesson_ids):
         raise ValueError("Missing route or lesson outside the route network")
     linked = {key for key, links in refs.items()
-              if key.startswith("tensor.concept.") and links & set(lesson_ids[100:])}
-    if len(linked) != 300:
-        raise ValueError("Expected 300 new concepts with worked applications")
+              if key.startswith("tensor.concept.") and links & applications}
+    if len(linked) != 400:
+        raise ValueError("Expected 400 concepts with application links")
     for concept in linked:
         if len(refs[concept]) != 1 or any(concept not in refs[lesson] for lesson in refs[concept]):
             raise ValueError(f"New concept lacks a reciprocal lesson link: {concept}")

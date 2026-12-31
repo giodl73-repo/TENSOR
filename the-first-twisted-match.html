@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>495 · Does the shifted series still pass the Hecke test? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-8">Langlands path · 31 of 32</a>
+<a aria-label="Previous on the Langlands path · 491 · How does one substitution twist the whole curve?" href="change-x-before-counting.html#langlands-track">Previous · 491</a>
+<a aria-label="Next on the Langlands path · 500 · Workshop · Defend a family of twisted matches" href="workshop-a-family-of-matches.html#langlands-track">Next · 500</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-50">Volume V</a>
+<a href="curriculum.html#unit-50">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 495 · Defend a family of twisted matches</p>
+<h1>Does the shifted series still pass the Hecke test?</h1>
+<p>Agreement at the prime index could be a lucky choice of sign. Test the shifted series at every output index of the Hecke operator and recover a second curve–form match.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twisted-family.html#hecke-twist-rule">The twisted Hecke equation away from the modulus</a></p>
+<p>Let cₙ=ε(n)bₙ be the <a href="concepts/book-twisted-family.html#third-translation-filter">translated difference</a>, using ε modulo three. At p&gt;3 take the known <a href="concepts/book-hecke-eigenvalues.html#hecke-coefficient-rule">coefficient equation</a> b(pn)+p b(n/p)=b(p)b(n) for the original normalized eigenform. Here b(k) means the coefficient at k and is zero when k is not an integer.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle row needs a correction even after twisting. The predicted outputs are twice the entries c₁, c₅ and c₁₃." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At the fifth output of T₅</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c₅ₙ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">5 c at n/5</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+</svg>
+<figcaption>The middle row needs a correction even after twisting. The predicted outputs are twice the entries c₁, c₅ and c₁₃.</figcaption>
+</figure>
+<h2>Can one sign be taken out of both terms?</h2>
+<p class="math" data-tex-display="c_{pn}+p c_{n/p}=\varepsilon(p)b_p c_n" style="--fit:9.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub><mo>+</mo><mi>p</mi><msub><mi>c</mi><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>ε</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>b</mi><mi>p</mi></msub><msub><mi>c</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">c_{pn}+p c_{n/p}=\varepsilon(p)b_p c_n</annotation></semantics></math></span></p>
+<p>First assume p divides n and write n=pm. Show that the two transformed terms carry the same multiplier. Then handle p not dividing n and identify the local polynomial for the changed curve.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Multiplicativity gives ε(pn)=ε(p)ε(n). When n=pm, ε(p)ε(n)=ε(p)²ε(m)=ε(m). This is exactly the correction term’s multiplier. The equalities remain true when m is divisible by three. Without the correction only the first identity is needed. Apply the untwisted equation to obtain the display. The argument uses only multiplicativity and ε(p)²=1, so it works with any quadratic character at primes away from its modulus.</p>
+<p>For every p&gt;3 the <a href="concepts/book-theta-products.html#odd-prime-match">original match</a> gives bₚ=aₚ, and ε(p)=χₚ(−3). Thus cₚ=aₚ(−3) and the denominator is 1−cₚT+pT². At five it is 1−2T+5T² and at thirteen it is 1−6T+13T².</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="One equality comes from the original match. The other comes from the cube-root test. The shared determinant p completes the polynomial." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At each prime p &gt; 3</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">on the curve</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">χₚ(−3) aₚ</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">on the series</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">ε(p) bₚ</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">equal linear terms</text>
+</svg>
+<figcaption>One equality comes from the original match. The other comes from the cube-root test. The shared determinant p completes the polynomial.</figcaption>
+</figure>
+</details>
+<p class="reason">This proves the coefficient identity and the prime comparison. The modular transformation of the new series is still owed. To build more twists we first generalize the cube-root test.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=17 take b₁₇=2. Find c₁₇ and the polynomial for the twist. Predict c₂₈₉ by using the correction term. Explain why the argument cannot be applied at p=3.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The residue of 17 modulo three is two. At n=p the correction is p times c₁. The equality of multipliers required a square equal to one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get c₁₇=−2 and 1+2T+17T². The equation gives c₂₈₉+17=4, so c₂₈₉=−13. At three the character vanishes and the correction identity for n=3 would require 0=1.</p>
+<p class="answer-note">At an excluded prime the series still has coefficients. Their presence alone does not justify assigning the good-prime Euler factor there.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec07.pdf#page=5">Andrew Sutherland · Point counting and quadratic twists, lecture 7</a></p>
+<div class="book-links">
+<a href="one-scalar-for-the-form.html">Review · 433 · Why is the eigenvalue a Fourier coefficient?</a>
+<a href="two-translates-make-a-character.html">Previous · 494 · How can two shifts reverse selected notes?</a>
+<a href="square-a-sum-without-lengths.html">Next · 496 · Can we square a Gauss sum in a finite field?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>467 · Which arrows appear on the diagonal? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-6">Langlands path · 23 of 32</a>
+<a aria-label="Previous on the Langlands path · 465 · How can Frobenius close a path with different endpoints?" href="a-moving-line-on-the-curve.html#langlands-track">Previous · 465</a>
+<a aria-label="Next on the Langlands path · 470 · Workshop · Connect a Hecke step to a return" href="workshop-a-return-is-extra-data.html#langlands-track">Next · 470</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 467 · Put the Hecke operation on a curve</p>
+<h1>Which arrows appear on the diagonal?</h1>
+<p>A correspondence can have no loops and still contribute to a trace after a return map. Use a three-vertex graph to isolate the mechanism that makes a Frobenius condition useful.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#twisted-incidence-trace">A trace with a return condition</a></p>
+<p>Let the vertices be 0, i and −i in the field of nine elements. Cubing gives a <a href="concepts/book-proof-tools.html#finite-permutation">permutation</a> σ fixing 0 and exchanging the other two. Let A send each basis vector to the sum of the other two. This is the <a href="concepts/book-symmetry-lab.html#adjacency-walks">adjacency action</a> for the three edges. Let P take eₓ to the basis vector labeled by σ(x). Columns are sources. A row tells you where an arrow ends.</p>
+<figure>
+<svg viewBox="0 0 400 264.0" role="img" aria-label="The highlighted off-diagonal entries send an input to its conjugate. The fixed input 0 has no loop." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Every move to a different vertex</text>
+<text x="152" y="64" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="104" y="108" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<rect x="129" y="79" width="46" height="46" rx="3" fill="#fcfbf2"/>
+<text x="152" y="108" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<rect x="177" y="79" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="200" y="108" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="225" y="79" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="248" y="108" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<text x="200" y="64" font-size="17" fill="#48695d" text-anchor="middle">i</text>
+<text x="104" y="156" font-size="17" fill="#48695d" text-anchor="middle">i</text>
+<rect x="129" y="127" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="152" y="156" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="177" y="127" width="46" height="46" rx="3" fill="#fcfbf2"/>
+<text x="200" y="156" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<rect x="225" y="127" width="46" height="46" rx="3" fill="#f9deca"/>
+<text x="248" y="156" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="248" y="64" font-size="17" fill="#48695d" text-anchor="middle">−i</text>
+<text x="104" y="204" font-size="17" fill="#48695d" text-anchor="middle">−i</text>
+<rect x="129" y="175" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="152" y="204" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="177" y="175" width="46" height="46" rx="3" fill="#f9deca"/>
+<text x="200" y="204" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="225" y="175" width="46" height="46" rx="3" fill="#fcfbf2"/>
+<text x="248" y="204" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="200" y="248" font-size="16" fill="#48695d" text-anchor="middle">Columns are inputs</text>
+</svg>
+<figcaption>The highlighted off-diagonal entries send an input to its conjugate. The fixed input 0 has no loop.</figcaption>
+</figure>
+<h2>What does the inverse permutation do?</h2>
+<p class="math" data-tex-display="\operatorname{tr}(P^{-1}A)=\sum_x A_{\sigma(x),x}" style="--fit:9.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><msub><mi>A</mi><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\operatorname{tr}(P^{-1}A)=\sum_x A_{\sigma(x),x}</annotation></semantics></math></span></p>
+<p>Start with one basis vector. After A, determine which output can return to the start under P⁻¹. Then count those arrows and compare with the ordinary trace.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Only the component at σ(x) is carried back to x by the inverse. Thus each diagonal entry after the return is the indicated matrix entry before it. For 0 the contribution is zero. The arrows i to −i and −i to i each contribute one, giving trace two. The original diagonal was all zero.</p>
+<p>With A equal to the identity, the same rule counts fixed vertices instead. Only 0 contributes, so the trace is one. This finite model separates the correspondence from the return condition.</p>
+<figure>
+<svg viewBox="0 0 400 264.0" role="img" aria-label="Swap the last two rows of the previous matrix. The selected arrows now sit on the diagonal. Their weights can be read by addition." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">After returning the rows</text>
+<text x="152" y="64" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="104" y="108" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<rect x="129" y="79" width="46" height="46" rx="3" fill="#f9deca"/>
+<text x="152" y="108" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="177" y="79" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="200" y="108" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="225" y="79" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="248" y="108" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<text x="200" y="64" font-size="17" fill="#48695d" text-anchor="middle">i</text>
+<text x="104" y="156" font-size="17" fill="#48695d" text-anchor="middle">i</text>
+<rect x="129" y="127" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="152" y="156" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="177" y="127" width="46" height="46" rx="3" fill="#f9deca"/>
+<text x="200" y="156" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="225" y="127" width="46" height="46" rx="3" fill="#fcfbf2"/>
+<text x="248" y="156" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<text x="248" y="64" font-size="17" fill="#48695d" text-anchor="middle">−i</text>
+<text x="104" y="204" font-size="17" fill="#48695d" text-anchor="middle">−i</text>
+<rect x="129" y="175" width="46" height="46" rx="3" fill="#d5e9dc"/>
+<text x="152" y="204" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="177" y="175" width="46" height="46" rx="3" fill="#fcfbf2"/>
+<text x="200" y="204" font-size="17" fill="#48695d" text-anchor="middle">0</text>
+<rect x="225" y="175" width="46" height="46" rx="3" fill="#f9deca"/>
+<text x="248" y="204" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="200" y="248" font-size="16" fill="#48695d" text-anchor="middle">Columns are inputs</text>
+</svg>
+<figcaption>Swap the last two rows of the previous matrix. The selected arrows now sit on the diagonal. Their weights can be read by addition.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which arrows meet the return?</h3>
+<p>Use a cycle of three vertices. Give each forward arrow weight two and each backward arrow weight five. Switch the return between the two directions. Then try a shift by two on four vertices.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Vertices<select>
+<option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Shift of target<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Return<select>
+<option value="1">Inverse permutation</option><option value="-1">Direct permutation</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Selected weight per source 2. Trace 6.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Selected weight per source 2. Trace 6." font-family="system-ui, sans-serif">
+<text x="200" y="29" fill="#08614e" font-size="18" text-anchor="middle">Required target for each input</text>
+<text x="129" y="72" fill="#08614e" font-size="17" text-anchor="middle">0 → 1</text>
+<line x1="129" y1="86" x2="129" y2="121" stroke="#08614e" stroke-width="2"/>
+<circle cx="129" cy="149" r="24" fill="#08614e"/>
+<text x="129" y="155" fill="#fcfbf2" font-size="20" text-anchor="middle">2</text>
+<text x="200" y="72" fill="#08614e" font-size="17" text-anchor="middle">1 → 2</text>
+<line x1="200" y1="86" x2="200" y2="121" stroke="#08614e" stroke-width="2"/>
+<circle cx="200" cy="149" r="24" fill="#08614e"/>
+<text x="200" y="155" fill="#fcfbf2" font-size="20" text-anchor="middle">2</text>
+<text x="271" y="72" fill="#08614e" font-size="17" text-anchor="middle">2 → 0</text>
+<line x1="271" y1="86" x2="271" y2="121" stroke="#08614e" stroke-width="2"/>
+<circle cx="271" cy="149" r="24" fill="#08614e"/>
+<text x="271" y="155" fill="#fcfbf2" font-size="20" text-anchor="middle">2</text>
+<text x="200" y="225" fill="#08614e" font-size="21" text-anchor="middle">Trace 6</text>
+</svg>
+<figcaption>Each column shows a source and target above the weight of the selected arrow. A missing arrow contributes zero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">On a curve, cohomology provides finite-dimensional spaces for a more powerful trace formula. Shtuka moduli also impose a return by Frobenius, with substantial extra geometry beyond this finite graph.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let σ cycle three vertices in the order a, b, c, a. Give weight two to each forward arrow and weight five to each backward arrow. Find the traces of P⁻¹A and PA.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Follow one vertex both ways. A three-cycle lets you distinguish the two directions, unlike the swap.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>P⁻¹A counts the three forward arrows, giving 6. PA counts the three backward arrows, giving 15. The ordinary trace is still zero.</p>
+<p class="answer-note">For an involution P and P⁻¹ agree. A three-cycle is a better test of a row and column convention.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Étale cohomology, Lefschetz trace formula, §9.1</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+<div class="book-links">
+<a href="trace-the-space-of-maps.html">Review · 377 · How can two small traces replace a large matrix?</a>
+<a href="eight-ways-to-close.html">Previous · 466 · Do eight closing maps give eight different shtukas?</a>
+<a href="which-degree-holds-the-wave.html">Next · 468 · Where does the minus sign in a point count live?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n, shift, direction) {
+  const {label,point,line,green,rust} = experiment;
+  let trace = 0;
+  let svg = label(200,29,"Required target for each input",green);
+  for (let i = 0; i < n; i++) {
+    const x = 200+(i-(n-1)/2)*71;
+    const target = (i+direction*shift+n)%n;
+    const next = (i+1)%n;
+    const previous = (i+n-1)%n;
+    const weight = target === next ? 2 : target === previous ? 5 : 0;
+    trace += weight;
+    const color = weight === 5 ? rust : green;
+    svg += label(x,72,i+" → "+target,color,17) + line(x,86,x,121,color,2);
+    svg += point(x,149,24,color) + label(x,155,weight,"#fcfbf2",20);
+  }
+  svg += label(200,225,"Trace " + trace,green,21);
+  const message = "Selected weight per source " + trace/n + ". Trace " + trace + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

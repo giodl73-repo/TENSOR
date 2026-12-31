@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>475 · How can one rule serve every positive scale? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 475 · Measure tensor loss at every prime</p>
+<h1>How can one rule serve every positive scale?</h1>
+<p>The last calculation ruled out a simple doubling rule at fixed scale. Change the scale as well as the distance and find an exact relation that can be checked without new measurements.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#scaled-local-value">Rescaling from a scale-one functional</a></p>
+<p>Use x for the list of index positions of an integral <a href="concepts/tensor-methods-and-reading-research.html#placed-tensor">placed tensor</a> T. The December 14 preprint starts with a local functional P₁. A functional here assigns a number to each tensor under specified product, restriction and <a href="concepts/book-adelic-loss.html#soft-direct-sum">direct-sum rules</a>. Theorem 1.3 specifies how to reuse it at any scale λ&gt;0.</p>
+<figure>
+<svg viewBox="0 0 400 208" role="img" aria-label="The input to the scale-one rule has shorter distances. The final factor acts on the numerical result. These are separate operations." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Evaluating at scale two</text>
+<rect x="15" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="59.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">distance</text>
+<line x1="59.75" y1="94" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="54.78" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="64.72" y1="115.32" x2="59.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="59.75" cy="158" r="28" fill="#fcfbf2"/>
+<text x="59.75" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">6</text>
+<line x1="88.75" y1="158" x2="124.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="108.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="153.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">halve</text>
+<line x1="153.25" y1="94" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="148.28" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="158.22" y1="115.32" x2="153.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="153.25" cy="158" r="28" fill="#fcfbf2"/>
+<text x="153.25" y="165" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<line x1="182.25" y1="158" x2="217.75" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="202" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="246.75" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">scale used</text>
+<line x1="246.75" y1="94" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="241.78" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="251.72" y1="115.32" x2="246.75" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="246.75" cy="158" r="28" fill="#f9deca"/>
+<text x="246.75" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="275.75" y1="158" x2="311.25" y2="158" stroke="#48695d" stroke-width="2"/>
+<rect x="295.5" y="50" width="89.5" height="38" rx="5" fill="#d5e9dc"/>
+<text x="340.25" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">output ×</text>
+<line x1="340.25" y1="94" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="335.28" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<line x1="345.22" y1="115.32" x2="340.25" y2="124" stroke="#48695d" stroke-width="2"/>
+<circle cx="340.25" cy="158" r="28" fill="#f9deca"/>
+<text x="340.25" y="165" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The input to the scale-one rule has shorter distances. The final factor acts on the numerical result. These are separate operations.</figcaption>
+</figure>
+<h2>What gets divided before we multiply?</h2>
+<p class="math" data-tex-display="P_\lambda(T;x)=\lambda P_1(T;x/\lambda)" style="--fit:9.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>λ</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo separator="true">;</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>T</mi><mo separator="true">;</mo><mi>x</mi><mi mathvariant="normal">/</mi><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_\lambda(T;x)=\lambda P_1(T;x/\lambda)</annotation></semantics></math></span></p>
+<p>For entries 1 and 25 at prime five, apply the formula to distance w. Compute the local value and loss when w=λ=2. Compare with scale two at distance one.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At distance w the scale-one value is w ln(1+25 raised to −1/w). Replacing w by w/λ and multiplying the answer by λ gives w ln(1+25 raised to −λ/w). Hence when w=λ=2 the local value is 2 ln(26/25) and H=2 ln 2. The loss is 2 ln(25/13).</p>
+<p>At w=1 and λ=2 the second weight is 1/625. The loss becomes ln(625/313). Despite identical scales, the losses differ because their positions differ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Look down the ratio column. Equal ratios produce equal weights, while the outer multiplier still follows the distance." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where the exponent comes from</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">w</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">λ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">λ/w</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1/25</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1/25</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1/625</text>
+</svg>
+<figcaption>Look down the ratio column. Equal ratios produce equal weights, while the outer multiplier still follows the distance.</figcaption>
+</figure>
+<div class="lab">
+<h3>Rescale the same diagonal</h3>
+<p>Use the two entries 1 and p². Double the scale while holding distance fixed. Then double the distance too. Predict when the loss per unit distance returns to its original value.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="2">2</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<label>Distance<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option>
+</select></label>
+<label>Scale<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Loss 1.3079. Per unit 0.6539.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Loss 1.3079. Per unit 0.6539." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Natural log units</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">H</text>
+<line x1="165" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1.3863</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">P</text>
+<line x1="165" y1="118.25" x2="173.87888624395873" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="180.87888624395873" y="124.25" fill="#a44320" font-size="17" text-anchor="start">0.0784</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Loss</text>
+<line x1="165" y1="165.75" x2="313.12111375604127" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="320.12111375604127" y="171.75" fill="#08614e" font-size="17" text-anchor="start">1.3079</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Per unit</text>
+<line x1="165" y1="213.25" x2="239.05489432301812" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="246.05489432301812" y="219.25" fill="#a44320" font-size="17" text-anchor="start">0.6539</text>
+</svg>
+<figcaption>The top two bars are the geometric and local values, followed by their difference. The last bar gives the loss per unit distance. Display values use four decimal places.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The geometric value is homogeneous in the positions. Scaling the positions and λ by the same positive factor scales both local value and loss by that factor. One scale-one choice can therefore govern many experiments.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At prime three use diagonal 1,9 with distance six and scale three. Recover the loss from a scale-one experiment. Now double both parameters.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The shorter experiment has distance two. Its second weight is 1/3. Multiply its answer by the chosen scale.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At scale one and distance two the loss is 2 ln(3/2). The requested loss is 6 ln(3/2). At distance twelve and scale six the same shorter experiment gives 12 ln(3/2).</p>
+<p class="answer-note">The transformation moves positions while keeping tensor entries fixed. Dividing the coefficients by λ would generally change both integrality and the prime valuations.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, pp. 1–3</a></p>
+<div class="book-links">
+<a href="all-places-one-scalar.html">Review · 198 · Why all places matter at once</a>
+<a href="move-the-two-legs.html">Previous · 474 · What if the same matrix occupies a longer segment?</a>
+<a href="choose-a-place-above-five.html">Next · 476 · Which copy of five sees the loss?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, w, scale) {
+  const {bars} = experiment;
+  const H = w*Math.log(2);
+  const P = w*Math.log1p(p**(-2*scale/w));
+  const loss = H-P;
+  const message = "Loss " + loss.toFixed(4) + ". Per unit " + (loss/w).toFixed(4) + ".";
+  const round = x => Number(x.toFixed(4));
+  const svg = bars("Natural log units",[["H",round(H)],["P",round(P)],["Loss",round(loss)],["Per unit",round(loss/w)]]);
+  return {message,svg};
+});
+</script>
+</body>
+</html>

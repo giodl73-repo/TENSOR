@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>478 · Can a triangle of three bits copy four labels? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 478 · Measure tensor loss at every prime</p>
+<h1>Can a triangle of three bits copy four labels?</h1>
+<p>Every cut says that a triangle of three binary wires has enough capacity to copy one of four labels to all three vertices. Decide whether a single product of those wires can actually do it by linear maps at the vertices.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#slice-rank-obstruction">A minimum rank among nonzero matrix slices</a></p>
+<p>Work over the complex numbers. Each <a href="concepts/tensor-methods-and-reading-research.html#wire">wire</a> carries an independent bit. Put i on AB, j on BC and k on CA. The three local basis labels are (i,k), (i,j), (j,k). Sum their <a href="concepts/linear-algebra-and-tensors.html#pure-tensor">pure tensors</a> over all eight assignments to form W. The target D is the sum of four equal-label triples. Both have <a href="concepts/book-tensor-rank-lab.html#tensor-flattening">flattening rank</a> four at each vertex. For W each local label occurs and the other two labels determine it, so the four rows have disjoint nonempty support.</p>
+<figure>
+<svg viewBox="0 0 400 295" role="img" aria-label="The two letters incident to a vertex determine its four basis labels. The target instead has one common four-valued label used everywhere." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Independent bits</text>
+<line x1="93" y1="241" x2="307" y2="241" stroke="#a44320" stroke-width="3"/>
+<text x="200" y="272" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">i</text>
+<line x1="307" y1="241" x2="200" y2="67" stroke="#08614e" stroke-width="3"/>
+<text x="291.5" y="154" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">j</text>
+<line x1="200" y1="67" x2="93" y2="241" stroke="#08614e" stroke-width="3"/>
+<text x="108.5" y="154" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">k</text>
+<circle cx="93" cy="241" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="93" y="247" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<circle cx="307" cy="241" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="307" y="247" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<circle cx="200" cy="67" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="200" y="73" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="195" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">8 terms</text>
+</svg>
+<figcaption>The two letters incident to a vertex determine its four basis labels. The target instead has one common four-valued label used everywhere.</figcaption>
+</figure>
+<h2>What happens if we measure just A?</h2>
+<p class="math" data-tex-display="W(X)\simeq X\oplus X" style="--fit:14.56cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>≃</mo><mi>X</mi><mo>⊕</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">W(X)\simeq X\oplus X</annotation></semantics></math></span></p>
+<p>Let a measuring row at A have values Xᵢₖ, arranged in a two-by-two matrix X. Group the remaining B and C labels by j. Predict the smallest nonzero rank. Compare with selecting one label on D.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The entry between (i,j) and (j′,k) is Xᵢₖ when j=j′ and zero otherwise. Reordering gives two identical diagonal blocks, so every nonzero matrix slice has rank at least two. Selecting just one label of D gives a single nonzero entry, rank one.</p>
+<p>Any three local maps sending W to D would each have rank four, since the output flattenings do. All are square, hence invertible. Invertible maps preserve the collection of slice ranks by changing the measuring row bijectively and multiplying the remaining matrix on both sides by invertible matrices. The discrepancy rules out the proposed maps.</p>
+<figure>
+<svg viewBox="0 0 400 248" role="img" aria-label="A single selected entry of X reappears in two blocks. In the target a selected label appears only once. Their matrix ranks are two and one." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Selecting one pair or one label</text>
+<rect x="44" y="62" width="28" height="28" rx="3" fill="#a44320"/>
+<text x="58" y="83" font-size="17" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="75" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="106" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="137" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="44" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="75" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="106" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="137" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="44" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="75" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="106" y="124" width="28" height="28" rx="3" fill="#a44320"/>
+<text x="120" y="145" font-size="17" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="137" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="44" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="75" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="106" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="137" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<text x="104" y="225" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">wire product</text>
+<rect x="234" y="62" width="28" height="28" rx="3" fill="#a44320"/>
+<text x="248" y="83" font-size="17" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="265" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="296" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="327" y="62" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="234" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="265" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="296" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="327" y="93" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="234" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="265" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="296" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="327" y="124" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="234" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="265" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="296" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<rect x="327" y="155" width="28" height="28" rx="3" fill="#d5e9dc"/>
+<text x="294" y="225" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">diagonal</text>
+</svg>
+<figcaption>A single selected entry of X reappears in two blocks. In the target a selected label appears only once. Their matrix ranks are two and one.</figcaption>
+</figure>
+<div class="lab">
+<h3>Try to produce a rank-one slice</h3>
+<p>Choose a measuring row with zero or one in each of its four slots. View it as a two-by-two matrix X on the wire side and in the same order as four diagonal weights on the target. Can you reach rank one on both sides?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Top left<select>
+<option value="1">1</option><option value="0">0</option>
+</select></label>
+<label>Top right<select>
+<option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Bottom left<select>
+<option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Bottom right<select>
+<option value="0">0</option><option value="1">1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Wire rank 2. Target rank 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Wire rank 2. Target rank 1." font-family="system-ui, sans-serif">
+<text x="100" y="31" fill="#08614e" font-size="18" text-anchor="middle">Wire product</text>
+<circle cx="44.5" cy="69.5" r="12" fill="#08614e"/>
+<circle cx="81.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="118.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="155.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="44.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="81.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="118.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="155.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="44.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="81.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="118.5" cy="143.5" r="12" fill="#08614e"/>
+<circle cx="155.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="44.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="81.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="118.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="155.5" cy="180.5" r="3" fill="#789187"/>
+<text x="100" y="232" fill="#08614e" font-size="19" text-anchor="middle">Rank 2</text>
+<text x="300" y="31" fill="#a44320" font-size="18" text-anchor="middle">Target</text>
+<circle cx="244.5" cy="69.5" r="12" fill="#a44320"/>
+<circle cx="281.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="318.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="355.5" cy="69.5" r="3" fill="#789187"/>
+<circle cx="244.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="281.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="318.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="355.5" cy="106.5" r="3" fill="#789187"/>
+<circle cx="244.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="281.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="318.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="355.5" cy="143.5" r="3" fill="#789187"/>
+<circle cx="244.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="281.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="318.5" cy="180.5" r="3" fill="#789187"/>
+<circle cx="355.5" cy="180.5" r="3" fill="#789187"/>
+<text x="300" y="232" fill="#a44320" font-size="19" text-anchor="middle">Rank 1</text>
+</svg>
+<figcaption>Large disks mark nonzero matrix entries. Small dots mark zeros. One nonzero slot makes one dot on the target and two on the wire product. The ranks are over the complex numbers.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">On a unit equilateral triangle each binary wire costs one bit, totaling three. For the shared four-label target, half the perimeter times log₂ 4 is (3/2)·2=3 as well. Equality in this numerical bound does not itself construct a restriction.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace each binary wire by one with three labels. Ask for the diagonal with nine shared labels. Compute both cut ranks, the smallest nonzero slice ranks and the consequence for a single restriction.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The untouched wire has three possible values. Arrange rows and columns by that label. A functional with just one nonzero entry realizes the minimum on W.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>All three cut ranks are nine on each side. The contraction of W consists of three equal blocks and has minimum nonzero rank three. The diagonal still has minimum one. The necessary nine-by-nine maps would be invertible, so the proposed single restriction is impossible.</p>
+<p class="answer-note">This argument uses square local maps forced to be invertible. It makes no claim about sums of restrictions, approximate constructions or larger intermediate spaces.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">OpenAI · Arithmetic tensor geometry, §1.1 and Corollary 1.2, pp. 1–3</a></p>
+<div class="book-links">
+<a href="three-equal-ranks.html">Review · 193 · A cut test that misses the difference</a>
+<a href="which-choice-comes-first.html">Previous · 477 · Can the law depend on the tensor?</a>
+<a href="audit-the-two-errors.html">Next · 479 · Which approximation sequences qualify?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, b, c, d) {
+  const {label,point,green,rust} = experiment;
+  const X = [a,b,c,d];
+  const diagonal = a+b+c+d;
+  const wire = 2*(a*d-b*c ? 2 : diagonal ? 1 : 0);
+  let svg = "";
+  for (let j = 0; j < 2; j++) {
+    const center = 100+200*j;
+    const color = j ? rust : green;
+    svg += label(center,31,j ? "Target" : "Wire product",color);
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
+      const sameBlock = Math.floor(row/2) === Math.floor(col/2);
+      const visible = j ? row === col && X[row] : sameBlock && X[2*(row%2)+col%2];
+      svg += point(center+(col-1.5)*37,125+(row-1.5)*37,visible ? 12 : 3,visible ? color : "#789187");
+    }
+    svg += label(center,232,"Rank " + (j ? diagonal : wire),color,19);
+  }
+  const message = "Wire rank " + wire + ". Target rank " + diagonal + ".";
+  return {message,svg};
+});
+</script>
+</body>
+</html>

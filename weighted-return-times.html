@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>453 · How many copies of a sign enter an extension count? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 453 · Build a global spectrum from places</p>
+<h1>How many copies of a sign enter an extension count?</h1>
+<p>A minus sign recorded at one place can contribute +2 to a later count. Reconstruct the coefficient at each extension degree without listing the roots of the cover again.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#signed-return-sum">A weighted return sum</a></p>
+<p>Use the five places of degrees one or two on the nonzero line over three elements. At degree one the signs are + at 1 and − at 2. At degree two the <a href="concepts/book-global-spectra.html#place-sign">residue-field calculation</a> gives + at the pair ±i and − at each pair 1±i and −1±i. A place first appears when the extension degree reaches its orbit length.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Compare the last two columns. The two negative pairs have twice as many inputs as places." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Five places, eight inputs</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">places</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inputs</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Compare the last two columns. The two negative pairs have twice as many inputs as places.</figcaption>
+</figure>
+<h2>Why is the power r/d?</h2>
+<p class="math" data-tex-display="S_r=\sum_{d_v\mid r} d_v s_v^{r/d_v}" style="--fit:12.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>r</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>d</mi><mi>v</mi></msub><mo>∣</mo><mi>r</mi></mrow></munder><msub><mi>d</mi><mi>v</mi></msub><msubsup><mi>s</mi><mi>v</mi><mrow><mi>r</mi><mi mathvariant="normal">/</mi><msub><mi>d</mi><mi>v</mi></msub></mrow></msubsup></mrow><annotation encoding="application/x-tex">S_r=\sum_{d_v\mid r} d_v s_v^{r/d_v}</annotation></semantics></math></span></p>
+<p>Here Sᵣ is the number upstairs minus the number downstairs and dᵥ is the length of an orbit. Predict S₁ and S₂. Match the rule to a formal logarithm.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>In degree one the contributions sum to 1−1=0. In degree two the old signs square, giving 1+1. Each pair has made one return, adding 2−2−2. Thus S₂=0.</p>
+<p>For one factor 1/(1−sTᵈ), its <a href="concepts/book-zeta-lab.html#logarithmic-derivative">logarithmic derivative</a> multiplied by T is d·sTᵈ/(1−sTᵈ). Expanding gives d·sᵏ at T raised to dk. Set dk=r. This gives precisely d times the kth power, including the divisibility condition.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Both old inputs contribute positively. The negative pairs cancel the four positive contributions." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Contributions in degree two</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1</text>
+<rect x="244" y="55" width="55" height="22" rx="3" fill="#08614e"/>
+<text x="307" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">2</text>
+<rect x="244" y="97" width="55" height="22" rx="3" fill="#08614e"/>
+<text x="307" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">±i</text>
+<rect x="244" y="139" width="110" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">1±i</text>
+<rect x="134" y="181" width="110" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−2</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">−1±i</text>
+<rect x="134" y="223" width="110" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="240" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−2</text>
+<line x1="244" y1="45" x2="244" y2="254" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Both old inputs contribute positively. The negative pairs cancel the four positive contributions.</figcaption>
+</figure>
+<div class="lab">
+<h3>Follow one orbit</h3>
+<p>Set the sign to −1. With two dots in the orbit, predict the contributions in degrees two, three and four. Change the orbit length and try to get a positive contribution in degree six.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Orbit length<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>One return<select>
+<option value="-1">Negative</option><option value="1">Positive</option>
+</select></label>
+<label>Extension degree<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Position 0. 1 full return. Contribution −2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Position 0. 1 full return. Contribution −2." font-family="system-ui, sans-serif">
+<line x1="200" y1="35" x2="200" y2="195" stroke="#08614e" stroke-width="1.5"/>
+<line x1="200" y1="195" x2="200" y2="35" stroke="#08614e" stroke-width="1.5"/>
+<circle cx="200" cy="35" r="24" fill="#a44320"/>
+<circle cx="200" cy="35" r="20" fill="#fcfbf2"/>
+<circle cx="200" cy="35" r="17" fill="#08614e"/>
+<text x="200" y="41" fill="#fcfbf2" font-size="17" text-anchor="middle">0</text>
+<circle cx="200" cy="195" r="17" fill="#08614e"/>
+<text x="200" y="201" fill="#fcfbf2" font-size="17" text-anchor="middle">1</text>
+<text x="200" y="245" fill="#08614e" font-size="19" text-anchor="middle">Contribution −2</text>
+</svg>
+<figcaption>The numbered dots give the positions of one input. The rust ring marks its position after r steps. The sign contributes only on a return to position zero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Multiplying all the local factors and then taking this derivative yields the extension counts. The next problem asks how much of that product can disappear through cancellation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A small test uses exactly three places of degrees 1, 2 and 3, all with negative sign. Compute their combined contributions in degrees four and six. State whether you have computed the complete counts for a curve.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the list of divisors before writing the exponents. A degree-three orbit cannot contribute in degree four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At four we get 1·(−1)⁴+2·(−1)²=3. At six we get 1·(−1)⁶+2·(−1)³+3·(−1)²=1−2+3=2. These are the selected contributions. All other places with degree dividing the requested degree would also be needed for a complete count.</p>
+<p class="answer-note">Using r as the exponent at every place would turn every contribution at degree six positive. Only whole trips around a particular orbit count.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="hear-the-closed-points.html">Review · 165 · Turn products back into point counts</a>
+<a href="a-swap-in-the-fiber.html">Previous · 452 · What does one return do to the two sheets?</a>
+<a href="disappearing-euler-product.html">Next · 454 · How can infinitely many factors multiply to one?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d, sign, r) {
+  const {label, line, green, rust, point, signed} = experiment;
+  const home = r % d === 0;
+  const value = home ? d * sign**(r/d) : 0;
+  const message = "Position " + r%d + ". " + (home ? r/d + (r === d ? " full return." : " full returns.") : "Incomplete orbit.") +
+    " Contribution " + signed(value) + ".";
+  const positions = Array.from({length:d}, (_,i) => d === 1 ?
+    [200,115] : [200 + 80*Math.sin(2*Math.PI*i/d), 115 - 80*Math.cos(2*Math.PI*i/d)]);
+  let svg = "";
+  positions.forEach(([x,y], i) => {
+    const [u,v] = positions[(i+1)%d];
+    svg += line(x,y,u,v,green);
+  });
+  positions.forEach(([x,y], i) => {
+    if (i === r%d) svg += point(x,y,24,rust) + point(x,y,20,"#fcfbf2");
+    svg += point(x,y,17,green) + label(x,y+6,i,"#fcfbf2",17);
+  });
+  svg += label(200,245,"Contribution " + signed(value),home ? green : rust,19);
+  return {message, svg};
+});
+</script>
+</body>
+</html>

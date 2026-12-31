@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>477 · Can the law depend on the tensor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 477 · Measure tensor loss at every prime</p>
+<h1>Can the law depend on the tensor?</h1>
+<p>A table makes each test look easy if you may pick the friendliest outcome after seeing the question. Try to choose a probability law once, before finding out which tensor and scale will be tested.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#simultaneous-law">One comparison law for many tests</a></p>
+<p>Use a toy model with one prime and outcomes A and B. Put probability t on A and 1−t on B. In the actual <a href="concepts/tensor-methods-and-reading-research.html#adelic-comparison">comparison</a> the law also has a prescribed distribution on places. Think of these two outcomes as alternatives above the same place. Each table entry is a loss H−P for a particular test, comparing a geometric value H with a local value P.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Read each row horizontally to take an expectation. The same column weights must work in both rows, even if the tests use different scales." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One law, two tests</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">budget</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Read each row horizontally to take an expectation. The same column weights must work in both rows, even if the tests use different scales.</figcaption>
+</figure>
+<h2>Which probabilities survive both rows?</h2>
+<p class="math" data-tex-display="\sum_p\mathbb E_p[H(T)-P_\lambda(T)]\le\lambda h_\infty(T)" style="--fit:6.85cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>p</mi></munder><msub><mi mathvariant="double-struck">E</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>H</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>P</mi><mi>λ</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>≤</mo><mi>λ</mi><msub><mi>h</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_p\mathbb E_p[H(T)-P_\lambda(T)]\le\lambda h_\infty(T)</annotation></semantics></math></span></p>
+<p>Here h∞ is the average log Frobenius norm over all embeddings of a number field containing the entries. For this toy problem use the last column as the whole right side. Find all t. Then lower both budgets to 3/4.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The first row requires 2(1−t)≤1, hence t≥1/2. The second requires 2t≤1, hence t≤1/2. The fair coin works. With budgets 3/4 the bounds become t≥5/8 and t≤3/8. No law works, even though each row separately has a zero.</p>
+<p>Over the algebraic closure of the rationals the preprint asserts the existence of one geometric functional H and a law at each prime. They must work for every nonzero placed tensor with algebraic integer entries and every positive scale. On the support of each law Pλ≤H for all those inputs. The sum bound is on expectations. The <a href="concepts/book-adelic-loss.html#scaled-local-value">scale-one rescaling</a> is used throughout.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The two constraints are disjoint. This artificial table illustrates the order of choices. It is not presented as tensor data from the theorem." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Smaller allowances</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">first row</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">t ≥ 5/8</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">favor A</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">second row</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">t ≤ 3/8</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">favor B</text>
+</svg>
+<figcaption>The two constraints are disjoint. This artificial table illustrates the order of choices. It is not presented as tensor data from the theorem.</figcaption>
+</figure>
+<div class="lab">
+<h3>Choose the probability before the test</h3>
+<p>Use the first table of losses. Move the probability away from one half and predict which test will fail. Lower both budgets to three quarters and see if any choice works.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Probability of A<select>
+<option value="4">1/2</option><option value="0">0</option><option value="1">1/8</option><option value="2">1/4</option><option value="3">3/8</option><option value="5">5/8</option><option value="6">3/4</option><option value="7">7/8</option><option value="8">1</option>
+</select></label>
+<label>Budget per test<select>
+<option value="4">1</option><option value="3">3/4</option><option value="5">5/4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Expected losses 1 and 1. Passed 2 of 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Expected losses 1 and 1. Passed 2 of 2." font-family="system-ui, sans-serif">
+<text x="200" y="29" fill="#08614e" font-size="18" text-anchor="middle">Budget 1</text>
+<line x1="200" y1="48" x2="200" y2="212" stroke="#133830" stroke-width="2"/>
+<text x="43" y="94" fill="#08614e" font-size="17" text-anchor="middle">Test 1</text>
+<line x1="92" y1="88" x2="200" y2="88" stroke="#08614e" stroke-width="10"/>
+<text x="349" y="94" fill="#08614e" font-size="18" text-anchor="middle">1</text>
+<text x="349" y="119" fill="#08614e" font-size="16" text-anchor="middle">pass</text>
+<text x="43" y="184" fill="#08614e" font-size="17" text-anchor="middle">Test 2</text>
+<line x1="92" y1="178" x2="200" y2="178" stroke="#08614e" stroke-width="10"/>
+<text x="349" y="184" fill="#08614e" font-size="18" text-anchor="middle">1</text>
+<text x="349" y="209" fill="#08614e" font-size="16" text-anchor="middle">pass</text>
+</svg>
+<figcaption>The vertical line marks the common allowance. Each row reports the expected loss and whether the test passes. Both rows use the same probability.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A separate law for each input would be a weaker assertion. Nor does an expectation bound require every draw to stay within the full budget. The first table gives a loss of two in one outcome.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose the losses are (1,4) and (3,0), with both budgets equal to 2. Find a common law. Could a single deterministic outcome meet both tests?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the two expectations as 4−3t and 3t. A deterministic choice would use t equal to zero or one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first row needs t≥2/3 and the second t≤2/3, so t=2/3 is forced. Neither endpoint works. The common law succeeds although each outcome violates one of the budgets.</p>
+<p class="answer-note">The theorem supplies probability laws. Selecting a different place for each tensor or replacing expectation by a maximum changes the assertion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, pp. 1–3</a></p>
+<div class="book-links">
+
+<a href="choose-a-place-above-five.html">Previous · 476 · Which copy of five sees the loss?</a>
+<a href="a-slice-that-cuts-miss.html">Next · 478 · Can a triangle of three bits copy four labels?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a, cap) {
+  const {line,label,green,rust} = experiment;
+  const losses = [2*(1-a/8),2*a/8];
+  let svg = label(200,29,"Budget " + cap/4,green);
+  svg += line(92+cap*27,48,92+cap*27,212,"#133830",2);
+  losses.forEach((value,i) => {
+    const y = 88+i*90;
+    const ok = value <= cap/4;
+    const color = ok ? green : rust;
+    svg += label(43,y+6,"Test "+(i+1),color,17);
+    svg += line(92,y,92+value*108,y,color,10);
+    svg += label(349,y+6,value,color,18) + label(349,y+31,ok ? "pass" : "fail",color,16);
+  });
+  const passed = losses.filter(x => x <= cap/4).length;
+  const message = "Expected losses " + losses.join(" and ") + ". Passed " + passed + " of 2.";
+  return {message,svg};
+});
+</script>
+</body>
+</html>

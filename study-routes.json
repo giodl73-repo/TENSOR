@@ -389,6 +389,136 @@
       "middle": "Start again from the modular product. Prove its coefficients stabilize and show why the target powers are absent. Assemble the two sides without using the desired match as an input.",
       "last": "Push the common polynomial through a symmetric square and a quadratic extension. Audit an attempted generalization at 5. Present the whole proof with all hypotheses visible.",
       "checkpoint": "Explain why the two zeros were obtained independently, what the local factor implies and where a general modularity theorem would still be needed."
+    },
+    {
+      "unit": 41,
+      "id": "split-signs",
+      "title": "Where does the sign come from?",
+      "base": "prime-proof",
+      "art": "curve",
+      "intro": "Five breaks the pairing used at seven. Group the new columns four at a time. Turn divisibility of the completed count into a rule for choosing a sign.",
+      "field": "A determinant of p and an integer trace suggest a lattice point on a circle. The curve chooses more than a length. Its point count will distinguish two opposite real parts.",
+      "first": "Pair x with its negative and inverse. Account for the exceptional columns and the point at infinity before claiming divisibility by eight.",
+      "middle": "Turn the trace remainder into a rule for an odd coordinate. Use directions modulo p to show how few choices a Gaussian norm can leave.",
+      "last": "Given a norm representation, compare the two candidate traces. State precisely which connection with the curve has yet to be proved.",
+      "checkpoint": "Given 41 as a sum of two squares, can you select the candidate signed half-trace and explain why a point count modulo eight is relevant?"
+    },
+    {
+      "unit": 42,
+      "id": "jacobi-sums",
+      "title": "Turn a count into a Jacobi sum",
+      "base": "split-signs",
+      "art": "roots",
+      "intro": "Construct the missing number on the circle from the curve itself. Replace a sum over inputs by a walk in the Gaussian integers and prove its length.",
+      "field": "A character of order four separates square inputs more finely than a sign. A second character records the excess number of points above each input. Their Jacobi sum connects a finite field to a complex coordinate.",
+      "first": "Build a quartic character and measure what it records above each square. Rewrite the cubic excess as a sum of two conjugates.",
+      "middle": "Use cancellation in the multiplicative and additive groups to compute the squared length of a Gauss sum. Factor a product by sorting the pairs according to their sum.",
+      "last": "Use the product identity to obtain a norm of p. Return to the congruence that chose a unique odd coordinate.",
+      "checkpoint": "Recover a trace without counting every point. Explain why changing the quartic character to its conjugate leaves the answer alone."
+    },
+    {
+      "unit": 43,
+      "id": "theta-products",
+      "title": "Match the form at every odd prime",
+      "base": "jacobi-sums",
+      "art": "convergence",
+      "intro": "Recover the same trace from a Fourier coefficient, using only the modular sheet. Locate the two theta identities that turn a product into a sum over a circle.",
+      "field": "The level-32 newform and its eta product are inputs. Two Jacobi identities connect its coefficients with a weighted sum of representations by a quadratic form. A parity calculation then connects those weights to the curve.",
+      "first": "Extract a coefficient by finite multiplication. Separate the two products whose expansions will explain the recurring pattern.",
+      "middle": "Expand a theta function and a theta derivative. Keep the signed multiplicity of each lattice pair, including the two vertical choices.",
+      "last": "Use uniqueness at primes and identify the parity that agrees with the curve. Diagnose why the two-term shortcut fails at a prime square.",
+      "checkpoint": "Can you defend the match at both kinds of odd primes and distinguish the supplied product identities from the equality just proved?"
+    },
+    {
+      "unit": 44,
+      "id": "hecke-eigenvalues",
+      "title": "Hear a Hecke eigenvalue",
+      "base": "theta-products",
+      "art": "orbits",
+      "intro": "Change the coefficient problem into an operator problem. Read a prime coefficient from a normalized eigenfunction and compare an average on a tree.",
+      "field": "Hecke operations act on series by collecting and moving coefficients. At a local place, lattice neighbors give a geometric way to study a related recurrence. Keeping the normalizations visible explains the boundary term.",
+      "first": "Filter by translation and restore the missing term at a multiple of p. Read the eigenvalue at the first Fourier slot.",
+      "middle": "Propagate the prime coefficient to powers and coprime products. Count the projective lines that determine the local neighbors.",
+      "last": "Separate walks from distinct endpoints. Recover the two roots from the radial recurrence and identify the correction at the root.",
+      "checkpoint": "Compare a Hecke eigenvalue, a power trace and a prime-square coefficient. Where can a difference of one enter the tree calculation?"
+    },
+    {
+      "unit": 45,
+      "id": "tensor-transfer",
+      "title": "Follow the parameter through a tensor",
+      "base": "hecke-eigenvalues",
+      "art": "tensor",
+      "intro": "Apply a tensor operation to an unramified pair, then find a bad-place example in which the original denominator forgets essential data.",
+      "field": "A parameter tells us how a group or operator acts. Tensoring, taking the alternating part and passing to endomorphisms transport that action. Taking fixed vectors or a kernel can erase information needed by a later operation.",
+      "first": "Build the four tensor weights and split off the alternating line. Compute the corresponding determinant polynomials.",
+      "middle": "Compare the endomorphisms commuting with two actions. At an exceptional place first test which vectors survive inertia.",
+      "last": "Add the monodromy arrow. Compute the kernel after a tensor square and build two inputs with identical original polynomials and different answers.",
+      "checkpoint": "Can you explain why a factor equal to one might lead to a tensor-square factor of degree two or four?"
+    },
+    {
+      "unit": 46,
+      "id": "global-spectra",
+      "title": "Build a global spectrum from places",
+      "base": "tensor-transfer",
+      "art": "wave",
+      "intro": "Fix a finite field and collect the signs on a whole curve. Recover the extension counts as a wave and find two covers whose total counts cannot distinguish their marked fibers.",
+      "field": "Frobenius acts on closed points and on the sheets above them. An Euler product separates these places, whereas the zeros of its global ratio can encode their combined counts in just one pair.",
+      "first": "Choose the correct residue field. Follow two sheets around one orbit and derive the degree and repetition weights.",
+      "middle": "Cancel the sign factors on the nonzero line. Replace the cover with the cubic and divide its zeta function by the projective baseline.",
+      "last": "Separate inverse zeros from ordinary zeros. Recover the angle, test a twist and count how many degree-two signs of each kind must occur.",
+      "checkpoint": "Given one trace, can you recover the number of positive degree-two places and explain why a named fiber still needs its own sign?"
+    },
+    {
+      "unit": 47,
+      "id": "hecke-geometry",
+      "title": "Put the Hecke operation on a curve",
+      "base": "global-spectra",
+      "art": "orbits",
+      "intro": "Put a Hecke modification on the projective line. Count distinct choices before identifying their targets and find out what a Frobenius closure adds.",
+      "field": "Geometry supplies a space of modifications. Closing a chain by a pullback gives the sort of data used in a shtuka. Cohomology provides spaces on which operators and Frobenius can be studied together.",
+      "first": "Modify a split bundle at a rational point. Use the globally available changes of frame to identify the possible targets.",
+      "middle": "Derive the weighted graph of degree gaps and compare it with the lattice tree. Move a permitted pole to its conjugate and choose an actual closing map.",
+      "last": "Count arrows selected by a return. Read the cohomological trace formula and check the hypotheses of the function-field correspondence.",
+      "checkpoint": "Can you show which part of a shtuka is a modification, which part is the return, and why a finite graph cannot by itself prove the correspondence?"
+    },
+    {
+      "unit": 48,
+      "id": "adelic-loss",
+      "title": "Measure tensor loss at every prime",
+      "base": "hecke-geometry",
+      "art": "precision",
+      "intro": "Read the same Gaussian matrix at every prime. Prove an elementary comparison in rank two and distinguish it from the asymptotic cost of sharing an index.",
+      "field": "Arithmetic tensor geometry also asks how data at many places fit together. The quantity now measures divisibility and placement. Compare the two preprints by tracing their distinct operations, error terms and quantifiers.",
+      "first": "Compute the integral diagonal of the matrix at thirteen. Bound the sum of its local losses by combining the arithmetic and geometric means with an area bound.",
+      "middle": "Change distance and scale. Average over the two places above five in the Gaussian field. Decide whether a single probability law can pass two tests.",
+      "last": "Find a restriction that cut ranks fail to rule out but slices exclude. Check the two-error hypotheses before using a bound on wire length.",
+      "checkpoint": "Which choices must work simultaneously in the adelic comparison? What additional hypotheses enter the separate wire bound?"
+    },
+    {
+      "unit": 49,
+      "id": "reciprocity-source",
+      "title": "Read the reciprocity claim in Lean",
+      "base": "adelic-loss",
+      "art": "precision",
+      "intro": "Trace both directions of reciprocity into the pinned gln source. Unpack a common family of roots, its exceptions and its conventions, then read the verification report.",
+      "field": "A theorem name is an entry point. Its type gives the dependencies and quantifiers. Definitions determine which properties are required of the proposed objects. An external check and a mathematical interpretation answer different questions.",
+      "first": "Follow the comparison file into the challenge and solution modules. Read a nested conjunction and locate the separate existence assertion for the local data.",
+      "middle": "Open the six fields of AdicReciprocity. Combine the two cofinite tests and track the inverse in the Galois-side root calculation.",
+      "last": "Inspect geometricity, semisimplicity and the order of the conjugacy quantifiers. Compare the source revision with the dated independent check.",
+      "checkpoint": "Can you give another reader an exact declaration, its assumptions, a faithful description of matching and a defensible account of the verification status?"
+    },
+    {
+      "unit": 50,
+      "id": "twisted-family",
+      "title": "Defend a family of twisted matches",
+      "base": "reciprocity-source",
+      "art": "curve",
+      "intro": "Change the curve and the form separately. Prove the prime signs agree by quadratic reciprocity, justify the modular transformation and defend the whole family.",
+      "field": "A one-dimensional character acts on a rank-two parameter, a curve count and a Fourier series. The same operation appears in three languages. The proof has to identify the character and exclude the correct primes in each one.",
+      "first": "Substitute x=du on the curve and multiply the two eigenvalues by the sign. Recognize the sign of −3 by testing for a cube root of unity.",
+      "middle": "Construct a translated difference of the modular form. Check the Hecke rule at all indices and generalize the prime swap by squaring a Gauss sum.",
+      "last": "Twist by every prime factor of an odd squarefree modulus. Verify the transformation and cusp conditions, then defend the result at 181 and 43.",
+      "checkpoint": "Can you prove the equality for an arbitrary allowed prime, name the guaranteed level, and separate this result from a full formal reciprocity assertion?"
     }
   ],
   "path": {
@@ -535,6 +665,110 @@
           396,
           397,
           400
+        ]
+      }
+    ]
+  },
+  "langlands_path": {
+    "id": "langlands-path",
+    "title": "The Langlands path",
+    "intro": "Follow one quadratic polynomial from a curve and a modular form to an operator, a tensor and a Frobenius trace. Read the meaning of a match in Lean, then defend a new family. Eight stops select 32 lessons from Volume V.",
+    "field": "The Langlands program connects Galois representations with automorphic forms. This route follows local polynomials, the operations that transport them and the extra conditions a global claim needs. Arithmetic tensor geometry gives a separate comparison across places.",
+    "stops": [
+      {
+        "title": "Choose a trace from the curve",
+        "guide": "Start with the eight points at five. At a split prime the completed count breaks into blocks of eight. A quartic character, taking the values 1, i, −1 and −i, packages the excess in a Jacobi sum of norm p. Follow that argument to the signed odd coordinate.",
+        "prompt": "Why can a length on a circle and a count modulo eight determine the trace? Which assertion connects them?",
+        "answer": "The trace is twice an odd coordinate with a prescribed remainder modulo four. The Gaussian norm gives the magnitude. The Jacobi sum supplies the point on the circle and identifies the trace with minus twice its real part. The two opposite odd signs have different remainders.",
+        "lessons": [
+          401,
+          404,
+          414,
+          420
+        ]
+      },
+      {
+        "title": "Find the same number in a series",
+        "guide": "On a clean sheet use the level-32 eta product. Its two theta expansions lead to an odd positive u and an integer v with p=u²+4v². The weights of these terms determine the Fourier coefficient.",
+        "prompt": "Why do the two choices of v reinforce each other, and what happens at a prime congruent to three modulo four?",
+        "answer": "Changing v to its negative preserves parity, so the signed weights agree. The parity rule selects the same sign as the count. At a prime congruent to three modulo four the product has no such exponent and the curve’s character sum cancels in opposite pairs.",
+        "lessons": [
+          423,
+          424,
+          427,
+          430
+        ]
+      },
+      {
+        "title": "Change coefficients into eigenvalues",
+        "guide": "The weight-two Hecke rule collects the pn coefficient and adds p times the coefficient at n/p when available. Compare its first slot with a sum over neighboring lattices. Track the extra walk back to the starting point.",
+        "prompt": "If the trace at thirteen is 6, what are the prime-square coefficient, the second power sum and the value of the sphere operator at the root of a normalized eigenfunction with adjacency eigenvalue 6?",
+        "answer": "They are 36−13=23, 36−26=10 and 36−14=22. The recurrence correction, the two mixed eigenvalue products and the fourteen immediate returns explain the different subtractions.",
+        "lessons": [
+          431,
+          433,
+          436,
+          440
+        ]
+      },
+      {
+        "title": "Transport the action",
+        "guide": "Apply the common pair to a tensor construction. At a bad place the denominator uses the kernel of a monodromy map and the vectors fixed by inertia. Carry the action through the operation before extracting those vectors.",
+        "prompt": "Can the polynomial one distinguish scalar negative inertia with a nonzero arrow from the same inertia with zero arrow?",
+        "answer": "No. Both lose every fixed vector. In a tensor square the negative signs multiply to positive. A nonzero rank-one arrow leaves two kernel directions in this model, while no arrow leaves four.",
+        "lessons": [
+          441,
+          444,
+          448,
+          450
+        ]
+      },
+      {
+        "title": "Read the wave over one finite field",
+        "guide": "Group the geometric inputs into Frobenius orbits. A degree-d place contributes d times its sign raised to r/d when d divides r. Compare the cubic cover with the projective line and recover the oscillation in its extension counts.",
+        "prompt": "How can one polynomial be global in one calculation and local in another? Which data does the wave forget?",
+        "answer": "At fixed p the product over places of the line gives the ratio of two zeta functions. The same polynomial supplies the denominator at p in the arithmetic Euler product. Its inverse zeros recover total counts, which need not label the signs at particular places.",
+        "lessons": [
+          451,
+          455,
+          458,
+          460
+        ]
+      },
+      {
+        "title": "Put the operators on a curve",
+        "guide": "Count modifications of a bundle before identifying the targets. A shtuka also needs a Frobenius pullback and an isomorphism to it. A finite incidence matrix illustrates how a return can single out arrows.",
+        "prompt": "Where does Frobenius enter, and what has to change before one can cite the GLₙ theorem for function fields?",
+        "answer": "The modification by itself uses a point and a choice in its fiber. The closure compares the endpoint with the pullback of the initial bundle by parameter Frobenius. The theorem concerns representations over a global function field with the specified hypotheses. Its proof needs the geometry and cohomology of shtukas.",
+        "lessons": [
+          461,
+          465,
+          467,
+          470
+        ]
+      },
+      {
+        "title": "Keep the quantifiers in view",
+        "guide": "At thirteen the same integral matrix also has a rank drop. Follow a different comparison across all primes, then ask what “almost all places” means in the pinned gln definition. These are different mathematical claims.",
+        "prompt": "What choices are shared in the two readings? Could a long table of successful examples finish either one?",
+        "answer": "The adelic comparison uses a common geometric functional and a law at each prime for all the tensors and scales in its scope. Matching asks for one eigenvalue family with the two tests satisfied outside finite sets. A finite sample cannot supply either universal claim.",
+        "lessons": [
+          471,
+          476,
+          481,
+          485
+        ]
+      },
+      {
+        "title": "Defend a new family",
+        "guide": "Audit the formal matching predicate. Then change the curve by d and shift the form by characters. Use the signed reciprocity identity χₚ(ℓ*)=χℓ(p) for distinct odd primes. The full proofs of reciprocity, modular transformation and cusp behavior are in 496–499.",
+        "prompt": "What does the family calculation establish, and what remains to turn that calculation into an application of a formal reciprocity result?",
+        "answer": "The substitution and character twists give the same prime coefficient and determinant for every prime away from 2m. An application still needs the typed objects, their hypotheses and a check of the normalization, including the inverse and the coefficient identification. The excluded primes need their own local analysis.",
+        "lessons": [
+          490,
+          491,
+          495,
+          500
         ]
       }
     ]

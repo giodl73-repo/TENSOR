@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>439 · How does the tree recover the two roots? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 439 · Hear a Hecke eigenvalue</p>
+<h1>How does the tree recover the two roots?</h1>
+<p>A coefficient recurrence grows outward. A wave on the tree can get smaller as it spreads. See how reversing a quadratic connects their two descriptions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#radial-eigenfunction">A radial eigenfunction on a tree</a></p>
+<p>Give each vertex at distance r the value fᵣ. The <a href="concepts/book-hecke-eigenvalues.html#tree-distance">neighbor count</a> at r≥1 has one inward value and p outward values. The adjacency eigenvalue equation is λfᵣ=fᵣ₋₁+pfᵣ₊₁. At the root all p+1 neighbors are outward. Normalize f₀=1. Take p=5 and λ=−2.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The root is the only exception. The numbers tell you how often to include the value from each adjacent layer." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Neighbors of one vertex</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">distance</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inward</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">outward</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+</svg>
+<figcaption>The root is the only exception. The numbers tell you how often to include the value from each adjacent layer.</figcaption>
+</figure>
+<h2>What equation does a geometric mode satisfy?</h2>
+<p class="math" data-tex-display="1-\lambda z+pz^2=0" style="--fit:12.89cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mi>λ</mi><mi>z</mi><mo>+</mo><mi>p</mi><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1-\lambda z+pz^2=0</annotation></semantics></math></span></p>
+<p>First compute f₁ and f₂ using the root and interior equations. Then try fᵣ=zʳ in the interior equation only. Compare the mode z with an eigenvalue α satisfying α²−λα+p=0.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The root gives f₁=−2/6=−1/3. Then 5f₂=2/3−1, so f₂=−1/15. In the interior, dividing by z raised to r−1 yields λz=1+pz². The solutions are 1/α and 1/β for the two roots of the Frobenius quadratic.</p>
+<p>For the curve at five, α,β=−1±2i, so the modes are (−1∓2i)/5. Each has modulus 1/√5. Multiplying a mode by √5 puts it on the unit circle of <a href="concepts/book-langlands-capstone.html#unitary-normalization">unitary normalization</a>. An individual mode need not meet the root condition. A combination can.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A value of small magnitude can have a substantial sphere sum. The last row agrees with the distance-two operator, including the extra subtraction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Values and totals</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">vertices</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">total</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1/3</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">30</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−1/15</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>A value of small magnitude can have a substantial sphere sum. The last row agrees with the distance-two operator, including the extra subtraction.</figcaption>
+</figure>
+</details>
+<p class="reason">We have built a radial model for a supplied eigenvalue. The representation-theoretic identification of a local Hecke action requires its own theorem. The reciprocal polynomial explains exactly which numbers the model recovers.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use p=7 and λ=0. Find f₁,f₂ and the two modes. Can either mode by itself satisfy the root condition for f₀=1?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At the root solve 8f₁=0. In the interior the polynomial becomes 1+7z².</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have f₁=0 and f₂=−1/7. The two modes are ±i/√7, both nonzero. A half-sum of their powers gives f₀=1, f₁=0 and f₂=−1/7.</p>
+<p class="answer-note">Solving a recurrence away from the root gives possibilities. The boundary equation specifies which combination describes this particular wave.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://adebray.github.io/lecture_notes/m390c_GL_2021_notes.pdf#page=55">Arun Debray · Notes on the Langlands program, lattice tree, p. 55</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a></p>
+<div class="book-links">
+<a href="normalize-the-pair.html">Review · 292 · Why the same pair may have product one</a>
+<a href="count-walks-or-neighbors.html">Previous · 438 · Where did the extra copy of the root go?</a>
+<a href="workshop-the-hecke-operator.html">Next · 440 · Workshop · Recover an eigenvalue three ways</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

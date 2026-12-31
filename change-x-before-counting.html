@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>491 · How does one substitution twist the whole curve? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-8">Langlands path · 30 of 32</a>
+<a aria-label="Previous on the Langlands path · 490 · Workshop · Defend one line of reciprocity" href="workshop-read-a-formal-match.html#langlands-track">Previous · 490</a>
+<a aria-label="Next on the Langlands path · 495 · Does the shifted series still pass the Hecke test?" href="the-first-twisted-match.html#langlands-track">Next · 495</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-50">Volume V</a>
+<a href="curriculum.html#unit-50">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 491 · Defend a family of twisted matches</p>
+<h1>How does one substitution twist the whole curve?</h1>
+<p>The original curve and form agree at every odd prime. Can we change both objects and keep the agreement? Begin on the curve side with a twist whose equation seems to have lost the sign of d.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twisted-family.html#scaled-cubic-twist">A family of quadratic twists</a></p>
+<p>Fix a nonzero integer d and an odd prime p not dividing d. Write E_d for y²=x³−d²x. The roots 0,d,−d are distinct, so the <a href="concepts/book-prime-proof.html#smooth-cubic-test">smoothness test</a> applies. Let χₚ be the quadratic character with value zero at zero and let aₚ(d) be p+1 minus the projective count. Write aₚ for the original trace at d=1.</p>
+<figure>
+<svg viewBox="0 0 400 305" role="img" aria-label="At five with d=2 there are only three affine dots. The highlighted columns 1 and 4 are empty. Include the point at infinity before computing the trace." font-family="system-ui, sans-serif">
+<rect x="118.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<rect x="295.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<line x1="82" y1="24" x2="82" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="262" x2="320" y2="262" stroke="#bdcfc0" stroke-width="1"/>
+<text x="82" y="290" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<text x="62" y="267" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<line x1="141" y1="24" x2="141" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="203" x2="320" y2="203" stroke="#bdcfc0" stroke-width="1"/>
+<text x="141" y="290" font-size="15" fill="#a44320" text-anchor="middle">1</text>
+<text x="62" y="208" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<line x1="200" y1="24" x2="200" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="144" x2="320" y2="144" stroke="#bdcfc0" stroke-width="1"/>
+<text x="200" y="290" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<text x="62" y="149" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<line x1="259" y1="24" x2="259" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="85" x2="320" y2="85" stroke="#bdcfc0" stroke-width="1"/>
+<text x="259" y="290" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<text x="62" y="90" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<line x1="318" y1="24" x2="318" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="26" x2="320" y2="26" stroke="#bdcfc0" stroke-width="1"/>
+<text x="318" y="290" font-size="15" fill="#a44320" text-anchor="middle">4</text>
+<text x="62" y="31" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="350" y="268" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="43" y="24" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="82" cy="262" r="8" fill="#08614e"/>
+<circle cx="200" cy="262" r="8" fill="#08614e"/>
+<circle cx="259" cy="262" r="8" fill="#08614e"/>
+</svg>
+<figcaption>At five with d=2 there are only three affine dots. The highlighted columns 1 and 4 are empty. Include the point at infinity before computing the trace.</figcaption>
+</figure>
+<h2>Where can a square coefficient hide a nonsquare?</h2>
+<p class="math" data-tex-display="(du)^3-d^2(du)=d^3(u^3-u)" style="--fit:7.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>d</mi><mi>u</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>d</mi><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>d</mi><mn>3</mn></msup><mo stretchy="false">(</mo><msup><mi>u</mi><mn>3</mn></msup><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(du)^3-d^2(du)=d^3(u^3-u)</annotation></semantics></math></span></p>
+<p>As u runs over the field, explain why x=du hits each input once. Compare the character sums for the two curves and check the prediction at five.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Since d is invertible, multiplication by d permutes the inputs. The character of d³ is χₚ(d), because the extra factor d² is a square. Each character term acquires that same multiplier, including the zeros. The <a href="concepts/book-jacobi-sums.html#curve-excess">trace is the negative character sum</a>, so aₚ(d)=χₚ(d)aₚ.</p>
+<p>At five the original count 8 gives trace −2. The value 2 is a nonsquare, so the twist has trace 2 and count 4. This agrees with the three affine dots and one point at infinity.</p>
+<figure>
+<svg viewBox="0 0 400 305" role="img" aria-label="The original columns 2 and 3 each have two points. Multiplication by 2 moves them to 4 and 1 and the nonsquare switches both full columns to empty." font-family="system-ui, sans-serif">
+<rect x="177.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<rect x="236.58" y="17" width="44.84" height="255" rx="5" fill="#f9deca"/>
+<line x1="82" y1="24" x2="82" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="262" x2="320" y2="262" stroke="#bdcfc0" stroke-width="1"/>
+<text x="82" y="290" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<text x="62" y="267" font-size="15" fill="#133830" text-anchor="middle">0</text>
+<line x1="141" y1="24" x2="141" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="203" x2="320" y2="203" stroke="#bdcfc0" stroke-width="1"/>
+<text x="141" y="290" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<text x="62" y="208" font-size="15" fill="#133830" text-anchor="middle">1</text>
+<line x1="200" y1="24" x2="200" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="144" x2="320" y2="144" stroke="#bdcfc0" stroke-width="1"/>
+<text x="200" y="290" font-size="15" fill="#a44320" text-anchor="middle">2</text>
+<text x="62" y="149" font-size="15" fill="#133830" text-anchor="middle">2</text>
+<line x1="259" y1="24" x2="259" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="85" x2="320" y2="85" stroke="#bdcfc0" stroke-width="1"/>
+<text x="259" y="290" font-size="15" fill="#a44320" text-anchor="middle">3</text>
+<text x="62" y="90" font-size="15" fill="#133830" text-anchor="middle">3</text>
+<line x1="318" y1="24" x2="318" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="26" x2="320" y2="26" stroke="#bdcfc0" stroke-width="1"/>
+<text x="318" y="290" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="62" y="31" font-size="15" fill="#133830" text-anchor="middle">4</text>
+<text x="350" y="268" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="43" y="24" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="82" cy="262" r="8" fill="#08614e"/>
+<circle cx="141" cy="262" r="8" fill="#08614e"/>
+<circle cx="200" cy="203" r="8" fill="#a44320"/>
+<circle cx="200" cy="26" r="8" fill="#a44320"/>
+<circle cx="259" cy="144" r="8" fill="#a44320"/>
+<circle cx="259" cy="85" r="8" fill="#a44320"/>
+<circle cx="318" cy="262" r="8" fill="#08614e"/>
+</svg>
+<figcaption>The original columns 2 and 3 each have two points. Multiplication by 2 moves them to 4 and 1 and the nonsquare switches both full columns to empty.</figcaption>
+</figure>
+<div class="lab">
+<h3>Slide the columns into their new positions</h3>
+<p>Fix p=5 and switch from d=2 to a square. Predict whether the two rows will agree. Then find a prime where the rows disagree and the counts still agree.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option><option value="17">17</option>
+</select></label>
+<label>Twist d<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="-3">−3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Original count 8. Twisted count 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Original count 8. Twisted count 4." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#08614e" font-size="18" text-anchor="middle">Original input u</text>
+<text x="56.80000000000001" y="56" fill="#08614e" font-size="14" text-anchor="middle">0</text>
+<text x="56.80000000000001" y="208" fill="#a44320" font-size="14" text-anchor="middle">0</text>
+<circle cx="56.80000000000001" cy="103" r="6" fill="#08614e"/>
+<circle cx="56.80000000000001" cy="146" r="6" fill="#a44320"/>
+<text x="128.4" y="56" fill="#08614e" font-size="14" text-anchor="middle">1</text>
+<text x="128.4" y="208" fill="#a44320" font-size="14" text-anchor="middle">2</text>
+<circle cx="128.4" cy="103" r="6" fill="#08614e"/>
+<circle cx="128.4" cy="146" r="6" fill="#a44320"/>
+<text x="200" y="56" fill="#08614e" font-size="14" text-anchor="middle">2</text>
+<text x="200" y="208" fill="#a44320" font-size="14" text-anchor="middle">4</text>
+<circle cx="200" cy="103" r="6" fill="#08614e"/>
+<circle cx="200" cy="84" r="6" fill="#08614e"/>
+<text x="271.6" y="56" fill="#08614e" font-size="14" text-anchor="middle">3</text>
+<text x="271.6" y="208" fill="#a44320" font-size="14" text-anchor="middle">1</text>
+<circle cx="271.6" cy="103" r="6" fill="#08614e"/>
+<circle cx="271.6" cy="84" r="6" fill="#08614e"/>
+<text x="343.2" y="56" fill="#08614e" font-size="14" text-anchor="middle">4</text>
+<text x="343.2" y="208" fill="#a44320" font-size="14" text-anchor="middle">3</text>
+<circle cx="343.2" cy="103" r="6" fill="#08614e"/>
+<circle cx="343.2" cy="146" r="6" fill="#a44320"/>
+<line x1="12" y1="125" x2="388" y2="125" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="200" y="242" fill="#a44320" font-size="18" text-anchor="middle">Twisted input x</text>
+</svg>
+<figcaption>Each column compares u on the original curve with x=du on the twist. The disks are affine points counted by column. Totals include infinity.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">At p dividing d, multiplication by d collapses every input. We will leave primes dividing 2d outside this argument. At the other primes the sign also predicts the entire local polynomial.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen the original trace is 6. Predict the twisted counts for d=2 and d=3. Explain why d and −d always give the same answer even though the character of −1 can be negative.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Modulo thirteen the nonzero squares are 1,3,4,9,10,12. Recall the zero-trace branch for primes congruent to three modulo four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The value 2 gives trace −6 and count 20. The value 3 gives trace 6 and count 8. If −1 is a square then the two signs agree. Otherwise the original trace is zero, so either sign yields zero. This matches the identical equations for d and −d.</p>
+<p class="answer-note">The twist acts on the signed difference from p+1. Multiplying the entire count by a nonsquare sign would give an impossible negative answer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec07.pdf#page=5">Andrew Sutherland · Point counting and quadratic twists, lecture 7</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="two-covers-one-spectrum.html">Review · 459 · Could two different assignments give the same wave?</a>
+<a href="workshop-read-a-formal-match.html">Previous · 490 · Workshop · Defend one line of reciprocity</a>
+<a href="multiply-both-roots.html">Next · 492 · Which coefficients can detect a quadratic twist?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, d) {
+  const {label,point,line,green,rust} = experiment;
+  const heights = (x,t) => {
+    let count = 0;
+    for (let y = 0; y < p; y++) if ((y*y-x**3+t*t*x)%p === 0) count++;
+    return count;
+  };
+  let oldCount = 1, newCount = 1;
+  let svg = label(200,26,"Original input u",green);
+  for (let u = 0; u < p; u++) {
+    const x = (u*d%p+p)%p;
+    const top = heights(u,1), bottom = heights(x,d);
+    oldCount += top;
+    newCount += bottom;
+    const a = 200+(u-(p-1)/2)*(358/p);
+    svg += label(a,56,u,green,14) + label(a,208,x,rust,14);
+    for (let r = 0; r < top; r++) svg += point(a,103-r*19,6,green);
+    for (let r = 0; r < bottom; r++) svg += point(a,146+r*19,6,rust);
+  }
+  svg += line(12,125,388,125) + label(200,242,"Twisted input x",rust);
+  const message = "Original count " + oldCount + ". Twisted count " + newCount + ".";
+  return {message,svg};
+});
+</script>
+</body>
+</html>

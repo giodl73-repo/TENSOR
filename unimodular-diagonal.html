@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>472 · How do you expose divisibility without changing it? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 472 · Measure tensor loss at every prime</p>
+<h1>How do you expose divisibility without changing it?</h1>
+<p>Division by 3 is legal over the rationals but loses track of what happens at three. Diagonalize the matrix from thirteen using operations that survive reduction at every prime.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#smith-data">Integral Smith factors</a></p>
+<p>A <a href="concepts/book-tensor-rings.html#integral-model">matrix over the integers</a> admits swaps, changes of sign and adding integer multiples of one row to another. Each operation has an integer inverse. The same holds for columns. These operations are called unimodular since their determinants are ±1.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Read each line using the updated row above it. The first subtraction exposes 1 without dividing any entry." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Make the first pivot a unit</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">row 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">row 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">start</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(3, −2)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(2, 3)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R₁ − R₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(1, −5)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(2, 3)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R₂ − 2R₁</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(1, −5)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(0, 13)</text>
+</svg>
+<figcaption>Read each line using the updated row above it. The first subtraction exposes 1 without dividing any entry.</figcaption>
+</figure>
+<h2>Which operation clears the remaining −5?</h2>
+<p class="math" data-tex-display="UMV=\operatorname{diag}(1,13)" style="--fit:11.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mi>M</mi><mi>V</mi><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>13</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">UMV=\operatorname{diag}(1,13)</annotation></semantics></math></span></p>
+<p>Here U and V stand for products of the allowed row and column maps. Finish the calculation. Use the diagonal to compare the <a href="concepts/book-exactness-lab.html#presentation-matrix">integer quotient by the image</a> with the rank at each prime.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Add five times column one to column two. The resulting rows are (1,0) and (0,13). The first coordinate is completely covered by the image. The second is covered only in multiples of thirteen. Thus the quotient is cyclic of order thirteen. Reducing the diagonal shows one surviving coordinate at thirteen and two everywhere else.</p>
+<p>If we started with twice the original matrix, exactly the same operations would give 2,26. Modulo two both coordinates would vanish. Knowing only that the determinant is divisible by two would not have settled that.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The order of the quotient is the product of its nonzero diagonal entries here. Its separate cyclic factors show how many coordinates disappear." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Same operations</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">M</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">1 and 13</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">rank 2 at 2</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2M</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">2 and 26</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">rank 0 at 2</text>
+</svg>
+<figcaption>The order of the quotient is the product of its nonzero diagonal entries here. Its separate cyclic factors show how many coordinates disappear.</figcaption>
+</figure>
+</details>
+<p class="reason">These operations preserve divisibility at every prime. Their real lengths can change substantially. We must measure the original array when a comparison asks for its usual size.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Start with rows (2,4) and (4,14). Give integral operations leading to Smith factors. Determine the ranks modulo two, three and five.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Subtract twice the first row from the second. Then clear the upper-right entry using the first column. Check the divisibility order.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Subtract twice row one from row two to get (0,6). Subtracting two copies of column one from column two gives diagonal entries 2 and 6. The ranks are zero at two, one at three and two at five.</p>
+<p class="answer-note">An arbitrary diagonal is only a starting point. For example 2 and 3 fail the divisibility order even though they have product six.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, pp. 1–3</a></p>
+<div class="book-links">
+<a href="reduce-the-model.html">Review · 215 · Why reduction needs an integral model</a>
+<a href="the-prime-inside-a-matrix.html">Previous · 471 · What else does the matrix at thirteen measure?</a>
+<a href="a-bound-by-averaging.html">Next · 473 · How can one inequality control every prime?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

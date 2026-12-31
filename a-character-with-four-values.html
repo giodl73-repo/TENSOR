@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>411 · What can a fourth root see that a sign misses? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 411 · Turn a count into a Jacobi sum</p>
+<h1>What can a fourth root see that a sign misses?</h1>
+<p>At five the ordinary square test calls both 1 and 4 squares. We need to give them opposite weights to remember which square roots they came from. A four-position dial does that.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#quartic-character">A quartic character</a></p>
+<p>Let p be a prime congruent to one modulo four. We use the cyclicity theorem for the multiplicative group of a <a href="concepts/fields-curves-and-geometry.html#finite-field">finite field</a>. Choose a generator g, meaning every nonzero element occurs once in g⁰ through g to the power p−2. Let i be the complex number with i²=−1 and positive imaginary part. Send g to i. At p=5 take g=2.</p>
+<figure>
+<svg viewBox="0 0 400 313" role="img" aria-label="Each quarter turn multiplies the input by 2 modulo 5 and the weight by i. Read the outside labels as field elements and the inside labels as complex weights." font-family="system-ui, sans-serif">
+<circle cx="200" cy="157" r="85" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<line x1="200" y1="157" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="272.32" y1="161.97" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="272.32" y1="152.03" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="285" cy="157" r="7" fill="#08614e"/>
+<text x="255" y="147" font-size="20" fill="#08614e" text-anchor="middle">1</text>
+<text x="321" y="164" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<line x1="200" y1="157" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<line x1="204.97" y1="84.68" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<line x1="195.03" y1="84.68" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="200" cy="72" r="7" fill="#a44320"/>
+<text x="186" y="108" font-size="20" fill="#a44320" text-anchor="middle">i</text>
+<text x="200" y="43" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<line x1="200" y1="157" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="127.68" y1="152.03" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="127.68" y1="161.97" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="115" cy="157" r="7" fill="#08614e"/>
+<text x="145" y="147" font-size="20" fill="#08614e" text-anchor="middle">−1</text>
+<text x="79" y="164" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<line x1="200" y1="157" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<line x1="195.03" y1="229.32" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<line x1="204.97" y1="229.32" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="200" cy="242" r="7" fill="#a44320"/>
+<text x="186" y="218" font-size="20" fill="#a44320" text-anchor="middle">−i</text>
+<text x="200" y="285" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<circle cx="200" cy="157" r="4" fill="#08614e"/>
+</svg>
+<figcaption>Each quarter turn multiplies the input by 2 modulo 5 and the weight by i. Read the outside labels as field elements and the inside labels as complex weights.</figcaption>
+</figure>
+<h2>Will two exponents for the same input disagree?</h2>
+<p class="math" data-tex-display="\psi(g^k)=i^k" style="--fit:20.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ψ</mi><mo stretchy="false">(</mo><msup><mi>g</mi><mi>k</mi></msup><mo stretchy="false">)</mo><mo>=</mo><msup><mi>i</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">\psi(g^k)=i^k</annotation></semantics></math></span></p>
+<p>Try powers 1 and 5 of 2. Predict the square of the weight for a general power gᵏ. What role does four dividing p−1 play?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Two exponents for one input differ by a multiple of p−1. That difference is a multiple of four, so the value is well defined. Multiplying inputs adds exponents and hence multiplies weights. For instance 2⁵≡2 and i⁵=i. Define ψ(0)=0 separately.</p>
+<p>A nonzero input is a square exactly when its exponent is even. So ψ(gᵏ)²=(−1)ᵏ equals the <a href="concepts/book-square-characters.html#quadratic-character">quadratic character</a> χ(gᵏ). At thirteen the generator 2 runs for twelve steps, passing through each dial position three times.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Read down each column before moving right. Four steps bring the same weight to a new input. Squaring a weight merges the first and third rows." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers of 2 modulo 13</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">weight</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">third</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−i</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">7</text>
+</svg>
+<figcaption>Read down each column before moving right. Four steps bring the same weight to a new input. Squaring a weight merges the first and third rows.</figcaption>
+</figure>
+</details>
+<p class="reason">The dial records which kind of square we see. In the next calculation its real part will sum the signs of all roots above a given value.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen compute ψ(6), ψ(10) and ψ(6·10) using the table. Then explain why assigning i to a generator modulo seven is inconsistent.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce 60 modulo 13. At seven raise the proposed value to the size of the multiplicative group.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The values are i, −1 and −i because 60≡8. Their product rule is i·(−1)=−i. At seven a generator has sixth power 1, but i⁶=−1, so a character with that assignment cannot exist.</p>
+<p class="answer-note">The symbol i lives in the complex numbers. A square root of −1 inside the field is a different object, used earlier to move dots.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="mod-four-character.html">Review · 284 · One sign predicts every odd prime</a>
+<a href="workshop-the-sign-of-a-trace.html">Previous · 410 · Workshop · Rescue a missing sign</a>
+<a href="the-signs-over-a-square.html">Next · 412 · What do the roots remember?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

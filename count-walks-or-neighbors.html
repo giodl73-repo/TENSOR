@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>438 · Where did the extra copy of the root go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 438 · Hear a Hecke eigenvalue</p>
+<h1>Where did the extra copy of the root go?</h1>
+<p>Two natural ways to draw a Hecke calculation disagree by one copy of the starting value. Reconcile the operator on a tree with the recurrence for coefficients.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#sphere-operator">Sphere and walk operators</a></p>
+<p>Fix a vertex o in the <a href="concepts/book-hecke-eigenvalues.html#tree-distance">lattice tree</a>. For any function F, write AF(o) for the sum of F over the neighbors of o. Applying A twice adds the endpoint value of every two-step walk. Write S₂ for the sum over vertices exactly two steps away and I for the identity. At p=3 let F(o)=3 and let F be 1 on the distance-two sphere. No other values are needed.</p>
+<figure>
+<svg viewBox="0 0 400 327" role="img" aria-label="Read each outer vertex once and the center once for each inner branch. The middle vertices contribute no endpoint values to this two-step sum." font-family="system-ui, sans-serif">
+<line x1="200" y1="155" x2="200" y2="92" stroke="#a44320" stroke-width="2.5"/>
+<line x1="200" y1="92" x2="139.5" y2="50.21" stroke="#a44320" stroke-width="2"/>
+<circle cx="139.5" cy="50.21" r="6" fill="#a44320"/>
+<line x1="200" y1="92" x2="200" y2="34" stroke="#a44320" stroke-width="2"/>
+<circle cx="200" cy="34" r="6" fill="#a44320"/>
+<line x1="200" y1="92" x2="260.5" y2="50.21" stroke="#a44320" stroke-width="2"/>
+<circle cx="260.5" cy="50.21" r="6" fill="#a44320"/>
+<circle cx="200" cy="92" r="9" fill="#a44320"/>
+<line x1="200" y1="155" x2="263" y2="155" stroke="#08614e" stroke-width="2.5"/>
+<line x1="263" y1="155" x2="304.79" y2="94.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="304.79" cy="94.5" r="6" fill="#08614e"/>
+<line x1="263" y1="155" x2="321" y2="155" stroke="#08614e" stroke-width="2"/>
+<circle cx="321" cy="155" r="6" fill="#08614e"/>
+<line x1="263" y1="155" x2="304.79" y2="215.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="304.79" cy="215.5" r="6" fill="#08614e"/>
+<circle cx="263" cy="155" r="9" fill="#08614e"/>
+<line x1="200" y1="155" x2="200" y2="218" stroke="#08614e" stroke-width="2.5"/>
+<line x1="200" y1="218" x2="260.5" y2="259.79" stroke="#08614e" stroke-width="2"/>
+<circle cx="260.5" cy="259.79" r="6" fill="#08614e"/>
+<line x1="200" y1="218" x2="200" y2="276" stroke="#08614e" stroke-width="2"/>
+<circle cx="200" cy="276" r="6" fill="#08614e"/>
+<line x1="200" y1="218" x2="139.5" y2="259.79" stroke="#08614e" stroke-width="2"/>
+<circle cx="139.5" cy="259.79" r="6" fill="#08614e"/>
+<circle cx="200" cy="218" r="9" fill="#08614e"/>
+<line x1="200" y1="155" x2="137" y2="155" stroke="#08614e" stroke-width="2.5"/>
+<line x1="137" y1="155" x2="95.21" y2="215.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="95.21" cy="215.5" r="6" fill="#08614e"/>
+<line x1="137" y1="155" x2="79" y2="155" stroke="#08614e" stroke-width="2"/>
+<circle cx="79" cy="155" r="6" fill="#08614e"/>
+<line x1="137" y1="155" x2="95.21" y2="94.5" stroke="#08614e" stroke-width="2"/>
+<circle cx="95.21" cy="94.5" r="6" fill="#08614e"/>
+<circle cx="137" cy="155" r="9" fill="#08614e"/>
+<circle cx="200" cy="155" r="10" fill="#133830"/>
+<text x="223" y="136" font-size="18" fill="#133830" text-anchor="middle">o</text>
+<text x="200" y="310" font-size="17" fill="#48695d" text-anchor="middle">p = 3   ·   distance 2</text>
+</svg>
+<figcaption>Read each outer vertex once and the center once for each inner branch. The middle vertices contribute no endpoint values to this two-step sum.</figcaption>
+</figure>
+<h2>Why subtract p in one formula and p+1 in another?</h2>
+<p class="math" data-tex-display="A^2-pI=S_2+I" style="--fit:13.28cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mi>I</mi><mo>=</mo><msub><mi>S</mi><mn>2</mn></msub><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2-pI=S_2+I</annotation></semantics></math></span></p>
+<p>Recover A² from the walk count and then compare the displayed polynomial with the <a href="concepts/book-hecke-eigenvalues.html#prime-power-ladder">second Hecke coefficient</a>. Test the formulas on F.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>There are p+1 returns and one path to each distance-two vertex. Thus A²=S₂+(p+1)I, which gives the displayed identity. At three the walk sum is 24, the distance-two sum 12 and the adjusted value 24−3·3=15. The difference 15−12 is exactly F(o).</p>
+<p>In the underlying rank-two lattice, an index-p² sublattice either gives cyclic quotient of order p² or equals pL. Indeed the noncyclic quotient is killed by p. The sublattice then contains pL and has the same index as pL, forcing equality. That single scalar sublattice explains the extra root term.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="Subtracting p times the value 3 removes nine units. Removing all four returns would remove twelve. The difference is one copy of the root value." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Values for the test function</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">walks</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">24</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">sphere</text>
+<rect x="108" y="97" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">12</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">adjusted</text>
+<rect x="108" y="139" width="145" height="22" rx="3" fill="#a44320"/>
+<text x="261" y="156" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">15</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Subtracting p times the value 3 removes nine units. Removing all four returns would remove twelve. The difference is one copy of the root value.</figcaption>
+</figure>
+<div class="lab">
+<h3>Count the returns</h3>
+<p>Hold the value on the outer sphere fixed. Change the center value first, then the degree. Predict how the gap between the two adjusted sums depends on the root.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Root value<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<label>Outer value<select>
+<option value="1">1</option><option value="0">0</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Walk sum 24, sphere sum 12, adjusted sum 15.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Walk sum 24, sphere sum 12, adjusted sum 15." font-family="system-ui, sans-serif">
+<line x1="200" y1="113" x2="263" y2="113" stroke="#08614e" stroke-width="2.4"/>
+<line x1="263" y1="113" x2="284.870489570875" y2="64" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="284.870489570875" cy="64" r="3" fill="#a44320"/>
+<line x1="263" y1="113" x2="298" y2="113" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="298" cy="113" r="3" fill="#a44320"/>
+<line x1="263" y1="113" x2="284.870489570875" y2="162" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="284.870489570875" cy="162" r="3" fill="#a44320"/>
+<circle cx="263" cy="113" r="7" fill="#08614e"/>
+<line x1="200" y1="113" x2="200" y2="176" stroke="#08614e" stroke-width="2.4"/>
+<line x1="200" y1="176" x2="249" y2="197.870489570875" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="249" cy="197.870489570875" r="3" fill="#a44320"/>
+<line x1="200" y1="176" x2="200" y2="211" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="200" cy="211" r="3" fill="#a44320"/>
+<line x1="200" y1="176" x2="151.00000000000003" y2="197.870489570875" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="151.00000000000003" cy="197.870489570875" r="3" fill="#a44320"/>
+<circle cx="200" cy="176" r="7" fill="#08614e"/>
+<line x1="200" y1="113" x2="137" y2="113.00000000000001" stroke="#08614e" stroke-width="2.4"/>
+<line x1="137" y1="113.00000000000001" x2="115.129510429125" y2="162" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="115.129510429125" cy="162" r="3" fill="#a44320"/>
+<line x1="137" y1="113.00000000000001" x2="102" y2="113.00000000000001" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="102" cy="113.00000000000001" r="3" fill="#a44320"/>
+<line x1="137" y1="113.00000000000001" x2="115.12951042912499" y2="64.00000000000003" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="115.12951042912499" cy="64.00000000000003" r="3" fill="#a44320"/>
+<circle cx="137" cy="113.00000000000001" r="7" fill="#08614e"/>
+<line x1="200" y1="113" x2="200" y2="50" stroke="#08614e" stroke-width="2.4"/>
+<line x1="200" y1="50" x2="150.99999999999994" y2="28.129510429125034" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="150.99999999999994" cy="28.129510429125034" r="3" fill="#a44320"/>
+<line x1="200" y1="50" x2="199.99999999999997" y2="15" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="199.99999999999997" cy="15" r="3" fill="#a44320"/>
+<line x1="200" y1="50" x2="249" y2="28.12951042912502" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="249" cy="28.12951042912502" r="3" fill="#a44320"/>
+<circle cx="200" cy="50" r="7" fill="#08614e"/>
+<circle cx="200" cy="113" r="15" fill="#eff3e9"/>
+<text x="200" y="119" fill="#08614e" font-size="17" text-anchor="middle">3</text>
+<text x="200" y="244" fill="#133830" font-size="18" text-anchor="middle">Outer value 1  ·  12 endpoints</text>
+</svg>
+<figcaption>A circle represents one neighbor. The short spokes indicate outward paths and each long link allows a return. The adjusted sum retains just one copy of the center.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">If AF=λF then S₂ acts on F by λ²−p−1. The eigenvalue λ²−p belongs to the sphere plus one scalar term. Matching recurrences requires naming the operator.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five suppose AF=−2F and F(o)=1. Find A²F(o), S₂F(o) and (A²−5I)F(o). Reconcile a negative sum with thirty vertices.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The operator sums signed function values. Substitute λ before evaluating at the root.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The walk sum is 4. The sphere sum is 4−6=−2. The adjusted sum is 4−5=−1, the coefficient at 25 for our form. Thirty values may perfectly well sum to −2.</p>
+<p class="answer-note">Counting vertices evaluates an operator on the constant function. That special function has adjacency eigenvalue p+1 and cannot replace a chosen eigenfunction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://adebray.github.io/lecture_notes/m390c_GL_2021_notes.pdf#page=55">Arun Debray · Notes on the Langlands program, lattice tree, p. 55</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a></p>
+<div class="book-links">
+<a href="climb-the-prime-powers.html">Review · 434 · How far can one eigenvalue reach?</a>
+<a href="back-edges.html">Previous · 437 · Which steps take you straight back?</a>
+<a href="a-normalized-tree-wave.html">Next · 439 · How does the tree recover the two roots?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, center, outer) {
+  const {green, rust, point, line, label, signed} = experiment;
+  const sphere = p*(p+1)*outer;
+  const walks = sphere + (p+1)*center;
+  const adjusted = walks - p*center;
+  let svg = "";
+  for (let j = 0; j <= p; j++) {
+    const angle = 2*Math.PI*j/(p+1);
+    const x = 200 + 63*Math.cos(angle);
+    const y = 113 + 63*Math.sin(angle);
+    svg += line(200,113,x,y,green,2.4);
+    for (let k = 0; k < p; k++) {
+      const a = angle + (k-(p-1)/2)*2*Math.PI/(p*(p+1));
+      const u = 200+98*Math.cos(a);
+      const v = 113+98*Math.sin(a);
+      svg += line(x,y,u,v);
+      svg += point(u,v,3,rust);
+    }
+    svg += point(x,y,7);
+  }
+  svg += point(200,113,15,"#eff3e9");
+  svg += label(200,119,signed(center),green,17);
+  svg += label(200,244,"Outer value " + signed(outer) + "  ·  " + p*(p+1) + " endpoints");
+  const message = "Walk sum " + signed(walks) + ", sphere sum " + signed(sphere) +
+    ", adjusted sum " + signed(adjusted) + ".";
+  return {message, svg};
+});
+</script>
+</body>
+</html>

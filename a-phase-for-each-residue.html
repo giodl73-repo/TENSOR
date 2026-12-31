@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>416 · What makes the nonzero phases sum to −1? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 416 · Turn a count into a Jacobi sum</p>
+<h1>What makes the nonzero phases sum to −1?</h1>
+<p>To measure the length of the Jacobi walk, we need a second dial. It rotates when inputs are added. The tiny omission of the zero input will contribute an entire unit to the final answer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#additive-cancellation">Additive character cancellation</a></p>
+<p>Take <a href="concepts/primes-zeta-and-oscillation.html#complex-exponential">ζ=exp(2πi/5)</a>, a rotation through one fifth of a turn. Map y to ζʸ. Since ζ⁵=1, adding inputs modulo five multiplies these complex numbers. This is an <a href="concepts/book-wave-lab.html#cyclic-character">additive character</a>. The five arrows from the center of a regular pentagon balance.</p>
+<figure>
+<svg viewBox="0 0 400 293" role="img" aria-label="The labels give y. The arrow at 0 points to 1. The full set of five arrows has vector sum zero." font-family="system-ui, sans-serif">
+<circle cx="200" cy="151" r="97" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="324" y="158" font-size="20" fill="#a44320" text-anchor="middle">0</text>
+<line x1="200" y1="151" x2="297" y2="151" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.32" y1="155.97" x2="297" y2="151" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.32" y1="146.03" x2="297" y2="151" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="297" cy="151" r="4" fill="#08614e"/>
+<text x="238.32" y="40.07" font-size="20" fill="#133830" text-anchor="middle">1</text>
+<line x1="200" y1="151" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<line x1="232.02" y1="68.54" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<line x1="222.57" y1="65.47" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="229.97" cy="58.75" r="4" fill="#08614e"/>
+<text x="99.68" y="85.11" font-size="20" fill="#133830" text-anchor="middle">2</text>
+<line x1="200" y1="151" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="131.47" y1="95.07" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="125.63" y1="103.11" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="121.53" cy="93.98" r="4" fill="#08614e"/>
+<text x="99.68" y="230.89" font-size="20" fill="#133830" text-anchor="middle">3</text>
+<line x1="200" y1="151" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<line x1="125.63" y1="198.89" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<line x1="131.47" y1="206.93" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="121.53" cy="208.02" r="4" fill="#08614e"/>
+<text x="238.32" y="275.93" font-size="20" fill="#133830" text-anchor="middle">4</text>
+<line x1="200" y1="151" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<line x1="222.57" y1="236.53" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<line x1="232.02" y1="233.46" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="229.97" cy="243.25" r="4" fill="#08614e"/>
+<circle cx="200" cy="151" r="4" fill="#133830"/>
+</svg>
+<figcaption>The labels give y. The arrow at 0 points to 1. The full set of five arrows has vector sum zero.</figcaption>
+</figure>
+<h2>Which multiplier makes every arrow point right?</h2>
+<p class="math" data-tex-display="\sum_{y=1}^{p-1}\zeta^{cy}" style="--fit:27.72cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>ζ</mi><mrow><mi>c</mi><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\sum_{y=1}^{p-1}\zeta^{cy}</annotation></semantics></math></span></p>
+<p>Replace five by a prime p and use ζ=exp(2πi/p). Predict the displayed sum when c is divisible by p and when it is not. Restore y=0 to use a geometric series.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If c=0 in the field all p terms in the full sum are 1. Otherwise r=ζᶜ satisfies r≠1 and rᵖ=1. The p terms 1,r,r²,…,rᵖ⁻¹ telescope after multiplication by 1−r, giving 1−rᵖ=0. Thus the full sum is zero. Removing y=0 leaves p−1 or −1 respectively.</p>
+<p>At five with c=2 the exponents now run through 2,4,1,3. They omit precisely the arrow to 1. The four arrows together must point to −1.</p>
+<figure>
+<svg viewBox="0 0 400 293" role="img" aria-label="Multiplying by 2 relabels the four remaining directions. The dashed arrow shows the omitted term. It is the one direction needed to balance the sum." font-family="system-ui, sans-serif">
+<circle cx="200" cy="151" r="97" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="324" y="158" font-size="20" fill="#a44320" text-anchor="middle">0</text>
+<line x1="200" y1="151" x2="297" y2="151" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="99.68" y="85.11" font-size="20" fill="#133830" text-anchor="middle">1</text>
+<line x1="200" y1="151" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="131.47" y1="95.07" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<line x1="125.63" y1="103.11" x2="121.53" y2="93.98" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="121.53" cy="93.98" r="4" fill="#08614e"/>
+<text x="238.32" y="275.93" font-size="20" fill="#133830" text-anchor="middle">2</text>
+<line x1="200" y1="151" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<line x1="222.57" y1="236.53" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<line x1="232.02" y1="233.46" x2="229.97" y2="243.25" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="229.97" cy="243.25" r="4" fill="#08614e"/>
+<text x="238.32" y="40.07" font-size="20" fill="#133830" text-anchor="middle">3</text>
+<line x1="200" y1="151" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<line x1="232.02" y1="68.54" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<line x1="222.57" y1="65.47" x2="229.97" y2="58.75" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="229.97" cy="58.75" r="4" fill="#08614e"/>
+<text x="99.68" y="230.89" font-size="20" fill="#133830" text-anchor="middle">4</text>
+<line x1="200" y1="151" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<line x1="125.63" y1="198.89" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<line x1="131.47" y1="206.93" x2="121.53" y2="208.02" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="121.53" cy="208.02" r="4" fill="#08614e"/>
+<circle cx="200" cy="151" r="4" fill="#133830"/>
+</svg>
+<figcaption>Multiplying by 2 relabels the four remaining directions. The dashed arrow shows the omitted term. It is the one direction needed to balance the sum.</figcaption>
+</figure>
+</details>
+<p class="reason">In the squared magnitude of a Gauss sum the multiplier will be a difference. This calculation separates matching indices from all the others.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At seven, evaluate the displayed sum for c=14 and c=−3. What are the corresponding sums if y=0 is included?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce c modulo 7 before deciding whether the ratio equals 1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two residues are 0 and 4. Over the six nonzero inputs the sums are 6 and −1. Restoring y=0 gives 7 and 0.</p>
+<p class="answer-note">The formula for a finite geometric series requires special treatment when the ratio is one. Direct counting handles that branch.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="cancel-a-wave.html">Review · 142 · Why do different waves cancel?</a>
+<a href="a-sum-that-turns.html">Previous · 415 · Why does rotating a sum make it vanish?</a>
+<a href="measuring-a-gauss-sum.html">Next · 417 · How long is a Gauss sum?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

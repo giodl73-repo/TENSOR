@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>486 · Where does the inverse enter the Frobenius test? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 486 · Read the reciprocity claim in Lean</p>
+<h1>Where does the inverse enter the Frobenius test?</h1>
+<p>The numbers on the two sheets agree only after taking reciprocals. Is that an error or the specified convention? Find the exponent attached to g in the source and test a pair whose inverse can be detected.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#frobenius-inverse-test">The inverse in the Eigenvalues predicate</a></p>
+<p>Read <code>Eigenvalues</code> in AdicDefs.lean lines 16–18. For each <a href="concepts/book-prime-spectra.html#maximal-ideal">maximal ideal</a> above the place and each lift g acting on residues by raising to the absolute norm of the base ideal, the predicate looks at <code>ρ g⁻¹</code>. It maps the characteristic polynomial coefficients by ι and takes the <a href="concepts/book-reciprocity-source.html#cofinite-matching">multiset of roots</a>. We use rational entries below so the coefficient map leaves them unchanged.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A representation takes inverses to inverses. The determinant offers a quick check when the two diagonal entries look similar." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two possible readings</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">matrix</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ρ(g)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2, 5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ρ(g⁻¹)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2, 1/5</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/10</text>
+</svg>
+<figcaption>A representation takes inverses to inverses. The determinant offers a quick check when the two diagonal entries look similar.</figcaption>
+</figure>
+<h2>Which polynomial has the roots requested by the code?</h2>
+<p class="math" data-tex-display="\det(XI-\rho(g^{-1}))" style="--fit:12.65cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mi>I</mi><mo>−</mo><mi>ρ</mi><mo stretchy="false">(</mo><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\det(XI-\rho(g^{-1}))</annotation></semantics></math></span></p>
+<p>Suppose ρ(g) is diagonal with entries 2 and 5. Compute the polynomial. Then write the local denominator in T built from its roots. Locate the sign of the degree on the automorphic side.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The inverse has diagonal entries 1/2 and 1/5. Multiplication gives X²−(7/10)X+1/10. Using those eigenvalues in the denominator gives 1−(7/10)T+(1/10)T². The two polynomials reverse coefficient order. The <a href="concepts/book-global-spectra.html#inverse-location">zeros in T</a> are 2 and 5.</p>
+<p>In Challenge.lean line 9401 the other side of the comparison uses elements Φ satisfying <code>deg Φ = -1</code>. That sign is a source observation. A full dictionary must relate both conventions and the chosen local maps.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The return of 2 and 5 as T-zeros can mask an earlier mistake. Mark the polynomial variable on every list of roots." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two operations</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">invert the action</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">roots 1/2, 1/5</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">trace 7/10</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">form det(I − TF)</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">zeros 2, 5</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="16" fill="#a44320" text-anchor="middle">linear term −7/10</text>
+</svg>
+<figcaption>The return of 2 and 5 as T-zeros can mask an earlier mistake. Mark the polynomial variable on every list of roots.</figcaption>
+</figure>
+</details>
+<p class="reason">The lift condition is universal over the indicated primes and lifts. Computing a single convenient matrix shows what the convention does and leaves that independence to be proved.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A toy lift acts by an upper triangular matrix with diagonal entries 3,3,1 and a nonzero entry above the diagonal. Give the required root multiset, trace and determinant. Would a set suffice?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>An inverse triangular matrix has the reciprocal diagonal. The nonzero off-diagonal entry may affect eigenspaces without changing characteristic roots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The multiset is {1/3,1/3,1}. Its sum is 5/3 and product 1/9. A set would contain only 1/3 and 1, losing both the dimension and the correct trace.</p>
+<p class="answer-note">A polynomial records algebraic multiplicity. The size of an eigenspace is a separate question, especially at repeated roots.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicDefs.lean#L10-L18">gln · Geometric and Eigenvalues, lines 10–18</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9400-L9401">gln · HasFrobeniusEigenvalues, lines 9400–9401</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L16-L35">gln · Matching and AdicReciprocity, lines 16–35</a></p>
+<div class="book-links">
+<a href="roots-behind-the-count.html">Review · 457 · Which pair lies inside the unit circle?</a>
+<a href="all-but-finitely-many.html">Previous · 485 · What does almost every place mean in the source?</a>
+<a href="unpack-geometric.html">Next · 487 · Which hypotheses does geometric hide?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

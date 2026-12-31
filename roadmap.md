@@ -34,6 +34,15 @@ flowchart TD
     H --> M
     G --> N["gln claim dossier"]
     M --> O["Preprint claim dossier"]
+    D --> W["Find the signed odd coordinate of a Jacobi sum"]
+    F --> X["Expand the eta product in theta series"]
+    W --> Y["Match every odd Euler factor for this curve"]
+    X --> Y
+    T --> Y
+    Y --> Z["Compare the Hecke action and Frobenius"]
+    Z --> AA["Prove a family of good-prime twist identities"]
+    N --> AB["Identify what a formal match requires"]
+    AA --> AB
 ~~~
 
 ## The unifying theory
@@ -92,9 +101,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the four volumes
+## How to teach the five volumes
 
-The [complete curriculum](curriculum.html) contains 40 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages.
+The [complete curriculum](curriculum.html) contains 50 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -125,6 +134,25 @@ Read [Volume I](curriculum.html#volume-1) for vocabulary and orientation. In [Vo
 | [391–400 · Arithmetic geometry](why-the-primes-keep-coming.html) | Why do the two local factors agree for every prime congruent to 3 modulo 4? | Prove each vanishing independently, identify the supplied newform identity and explain why five does not refute the match. |
 
 Use the [teaching notes](instructor.html#proof-workshops) for each unit. Have a learner try [workshop 400](workshop-prove-the-prime-match.html) at 43, then hand out [page one of the printable workshop](output/pdf/two-ways-to-get-zero.pdf) at 47. Hold back page two until they have explained the count and the product separately. A learner who gets both numbers right should also be able to say why this proof leaves the other odd primes untreated.
+
+## From matching numbers to a correspondence
+
+[Volume V](correspondence-book.html) returns to the prime five. A reader who remembers the two zeros at seven can diagnose why the old proof fails. Ask for two independent calculations at a prime where the answer is nonzero. The distinction between **the same local data** and **the theorem that relates the objects** should survive all ten workshops.
+
+| Lessons | Question to put to the class | What to listen for |
+| --- | --- | --- |
+| [401–410 · The missing sign](five-breaks-the-pair.html) | Why would a count of 36 points be impossible at 29? | The eight exceptional points and the orbits of four inputs have different explanations. The residue chooses a sign only after the magnitude is known. |
+| [411–420 · Character sums](a-character-with-four-values.html) | How can a point on a circle know a curve count? | The sum over square fibers gives the real part. The product of Gauss sums gives the norm and requires a nontrivial product character. |
+| [421–430 · The modular form](price-a-power-of-q.html) | What forces both sheets to give the same sign? | Two cited theta identities supply the form expansion. Compare parity with the count modulo eight. Use exponent support for the other prime class. |
+| [431–440 · Hecke eigenvalues](average-the-translates.html) | Where do 23, 22 and 10 all come from at 13? | Subtract p, p+1 or 2p from the squared eigenvalue. Give the coefficient, the distance-two sphere sum and the power trace in order. |
+| [441–450 · Tensor operations](read-the-two-roots.html) | What can disappear if one keeps only the Euler factor? | Multiply inertia signs together and add monodromy on the two slots before taking invariants and kernels. Give an example of a lost direction. |
+| [451–460 · Closed points](signs-on-closed-points.html) | Can all extension counts recover a sign at a named place? | Compute the contributions from repeated orbits. Compare two marked covers at seven whose counts agree at every degree. |
+| [461–470 · Hecke modifications](how-many-lines-become-one.html) | What does a Frobenius return demand beyond a neighbor? | Give the modification with its multiplicity, a closing isomorphism for a shtuka and the hypotheses of the function-field theorem. |
+| [471–480 · Placed tensors](the-prime-inside-a-matrix.html) | Can choosing a favorable place for each example prove the simultaneous bound? | State when the laws are chosen. Separate natural-log losses from base-two wire cost and check all three limiting conditions for the latter. |
+| [481–490 · Reading gln](one-name-two-files.html) | What is quantified once, and what is required at almost every place? | Find the local-data premise, the single common family of multisets and the lift inverse. Keep formal checking and mathematical interpretation separate. |
+| [491–500 · Quadratic twists](change-x-before-counting.html) | Why do the curve and the form change by the same sign for every admissible prime? | Use a substitution, Gauss sum reciprocity, a Fourier translation and a cusp calculation. Explain exactly which local factors the proof determines. |
+
+Use the [instructor notes](instructor.html#correspondence-workshops) to choose a fresh case. On the [last worksheet](output/pdf/defend-the-twist.pdf), each student computes one row independently. Ask the pair to exchange sheets, predict the count over the quadratic extension and identify a claim that still needs a theorem.
 
 ## Where more study would help
 

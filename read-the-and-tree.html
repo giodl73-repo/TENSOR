@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>482 · How many claims hide behind the forward arrow? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-49">Volume V</a>
+<a href="curriculum.html#unit-49">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 482 · Read the reciprocity claim in Lean</p>
+<h1>How many claims hide behind the forward arrow?</h1>
+<p>A margin note calls the forward theorem one existence claim. Recover five separate components from its parentheses, then find the component about compatibility without using the theorem name as evidence.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reciprocity-source.html#conjunction-path">A path through a conjunction</a></p>
+<p>Open the <a href="concepts/book-reciprocity-source.html#pinned-comparison">paired declarations</a> at Challenge.lean line 37661 and Results/Main.lean line 174. After the inputs and assumptions, abbreviate the five propositions in order by A through E. They concern geometric representations, compatibility at places, automorphy, pure representations and Tate twists of subquotients. Each capital letter still hides a definition.</p>
+<figure>
+<svg viewBox="0 0 400 328" role="img" aria-label="Every branch point is an and. Its two children form a pair of claims. Follow a path from the top to a single letter, recording the direction at every step." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">The conclusion after specialization</text>
+<line x1="200" y1="61" x2="123" y2="123" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="61" x2="277" y2="123" stroke="#a44320" stroke-width="2"/>
+<line x1="123" y1="123" x2="56" y2="189" stroke="#08614e" stroke-width="2"/>
+<line x1="123" y1="123" x2="184" y2="189" stroke="#a44320" stroke-width="2"/>
+<line x1="277" y1="123" x2="260" y2="189" stroke="#08614e" stroke-width="2"/>
+<line x1="277" y1="123" x2="345" y2="189" stroke="#a44320" stroke-width="2"/>
+<line x1="184" y1="189" x2="117" y2="257" stroke="#08614e" stroke-width="2"/>
+<line x1="184" y1="189" x2="214" y2="257" stroke="#a44320" stroke-width="2"/>
+<circle cx="200" cy="61" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="200" y="67" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">∧</text>
+<circle cx="123" cy="123" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="123" y="129" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">∧</text>
+<circle cx="277" cy="123" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="277" y="129" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">∧</text>
+<circle cx="56" cy="189" r="20" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="56" y="195" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="184" cy="189" r="20" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="184" y="195" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">∧</text>
+<circle cx="260" cy="189" r="20" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="260" y="195" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<circle cx="345" cy="189" r="20" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="345" y="195" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<circle cx="117" cy="257" r="20" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="117" y="263" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="214" cy="257" r="20" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="214" y="263" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="310" font-size="16" fill="#48695d" text-anchor="middle">Left takes .1       Right takes .2</text>
+</svg>
+<figcaption>Every branch point is an and. Its two children form a pair of claims. Follow a path from the top to a single letter, recording the direction at every step.</figcaption>
+</figure>
+<h2>Which path isolates compatibility?</h2>
+<p class="math" data-tex-display="(A\land(B\land C))\land(D\land E)" style="--fit:9.56cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mo>∧</mo><mo stretchy="false">(</mo><mi>B</mi><mo>∧</mo><mi>C</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mi>D</mi><mo>∧</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(A\land(B\land C))\land(D\land E)</annotation></semantics></math></span></p>
+<p>After supplying the required inputs let h denote a proof of this conclusion. Lean uses <code>h.1</code> for the first part of a pair and <code>h.2</code> for the second. Predict the paths for B and D, then check them against the type.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Start at h. The expression <code>h.1</code> gives A and (B and C). Its second part gives B and C. Taking the first of that pair yields <code>h.1.2.1</code>, which is B. The path to D is <code>h.2.1</code>. The outer parentheses make the left branch contain three leaves and the right branch two.</p>
+<p>The solution term on line 176 also refers to another object named r with its own projections. A path inside that term follows its input proof, which can have a different shape from the output.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="Trace one route at a time. The first digit tells you which of the two large groups contains the claim." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Routes through the output</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">letter</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">projection</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">topic</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">.1.1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">geometric</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">.1.2.1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">places</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">.1.2.2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">automorphy</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">.2.1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">purity</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">E</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">.2.2</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">twists</text>
+</svg>
+<figcaption>Trace one route at a time. The first digit tells you which of the two large groups contains the claim.</figcaption>
+</figure>
+</details>
+<p class="reason">This is a reading of the conclusion after specialization. To use any component we must still discharge the condition to the left of the implication.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Regroup the expression as A and ((B and C) and (D and E)). Give the paths to B, C and D. Which old path now stops at a pair?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the two top-level children on paper. One of them now consists of A alone.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The paths are .2.1.1 for B, .2.1.2 for C and .2.2.1 for D. The old path .2.1 to D now gives the pair B and C. The same five leaves can have different addresses.</p>
+<p class="answer-note">A list of labels preserves their order while discarding the grouping. For a projection audit the grouping is part of the evidence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37658-L37675">gln · Challenge.lean, lines 37658–37675</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L170-L196">gln · Results.Main, lines 170–196</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<div class="book-links">
+
+<a href="one-name-two-files.html">Previous · 481 · Which file states the challenge and which supplies the term?</a>
+<a href="discharge-the-local-assumption.html">Next · 483 · Where would the local inputs come from?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

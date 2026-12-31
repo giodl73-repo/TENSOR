@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>456 · How can a global product be one local denominator? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 456 · Build a global spectrum from places</p>
+<h1>How can a global product be one local denominator?</h1>
+<p>Place two books side by side. One lists all places on a line in characteristic five. The other lists rational primes. Locate the very same quadratic polynomial in both books and decide which way up it goes.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#two-roles-of-p">Two roles of the Frobenius polynomial</a></p>
+<p>For E given by y²=x³−x, take the elliptic-curve <a href="concepts/book-determinant-proofs.html#elliptic-extension-count">extension-count theorem</a> as input. At an odd prime p write a=p+1−N₁, where Nᵣ counts projective points over the field of size pʳ. There are numbers α and β of sum a and product p with Nᵣ=pʳ+1−αʳ−βʳ.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="A degree-two place on the left still has characteristic p. Moving to the next prime on the right changes the field." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two sets of places</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">fixed p</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="17" fill="#08614e" text-anchor="middle">points of a line</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">use degree d</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">vary p</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">rational primes</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">use p itself</text>
+</svg>
+<figcaption>A degree-two place on the left still has characteristic p. Moving to the next prime on the right changes the field.</figcaption>
+</figure>
+<h2>How does the sign of the excess enter?</h2>
+<p class="math" data-tex-display="P(T)=(1-\alpha T)(1-\beta T)" style="--fit:8.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(T)=(1-\alpha T)(1-\beta T)</annotation></semantics></math></span></p>
+<p>Predict the linear term of P at five from N₁=8. Use a logarithmic derivative to compare P with the <a href="concepts/book-global-spectra.html#cubic-sign-product">sign product</a>. Then identify the factor in the other book.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The trace is 6−8=−2, so P=1+2T+5T². In general TP′/P has coefficient −αʳ−βʳ at Tʳ, by two geometric series. This is exactly Nᵣ−(pʳ+1). The quotient of zeta functions has the same logarithmic derivative and the same constant term one, so it equals P.</p>
+<p>In the second book the elliptic curve over the rationals contributes 1/P(p⁻ˢ) at p. For p=5 the reciprocal series starts 1−2T−T². Multiplying by P cancels both terms through degree two.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="For degree two remember the cross term 2·(−2). Reciprocal series generally change more than the signs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the orientation at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">series</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T⁰</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T¹</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T²</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ratio</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">factor</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">product</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>For degree two remember the cross term 2·(−2). Reciprocal series generally change more than the signs.</figcaption>
+</figure>
+</details>
+<p class="reason">The finite-field product is a polynomial whose zeros can encode all extension counts. We next separate those zeros from the eigenvalues used to predict the counts.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=13 the count is 8. Write P, the first three terms of the arithmetic factor in T and the excess over the projective line in degree two.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Find the trace first. For the excess use the negative of the power sum. For the reciprocal use multiplication by P.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The trace is 14−8=6. Thus P=1−6T+13T². The factor begins 1+6T+23T², since 23−36+13=0. The excess is −(36−26)=−10.</p>
+<p class="answer-note">The reciprocal coefficient 23 and the excess −10 answer different questions. Even when the polynomial is shared, the operation on it matters.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="elliptic-numerator.html">Review · 166 · Why the curve contributes a numerator</a>
+<a href="a-cubic-changes-the-product.html">Previous · 455 · What survives when the double cover is a cubic?</a>
+<a href="roots-behind-the-count.html">Next · 457 · Which pair lies inside the unit circle?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>428 · How do the two proofs cover every good prime? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-43">Volume V</a>
+<a href="curriculum.html#unit-43">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 428 · Match the form at every odd prime</p>
+<h1>How do the two proofs cover every good prime?</h1>
+<p>At the end of Volume IV we could defend infinitely many local matches and still leave five unexplained. Assemble a proof that a skeptic can run for any good prime of this curve.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-products.html#odd-prime-match">The good-prime match for the running curve</a></p>
+<p>Fix E given by y²=x³−x and take f to be the normalized weight-two form 32.2.a.a with the supplied <a href="concepts/book-prime-proof.html#eta-product-input">eta product</a>. Let aₚ=p+1−Nₚ for the completed curve and bₚ be the coefficient of qᵖ. The <a href="concepts/book-prime-proof.html#smooth-cubic-test">smoothness test</a> works for odd p. These are precisely the primes away from level 32. Every such prime takes one of two branches.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The first row separates the prime classes. In each branch make a curve argument and a series argument. Neither branch handles the prime 2." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Odd prime p</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3 mod 4</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">pair x, −x</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">missing qᵖ</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1 mod 4</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">norm p</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">two weights</text>
+</svg>
+<figcaption>The first row separates the prime classes. In each branch make a curve argument and a series argument. Neither branch handles the prime 2.</figcaption>
+</figure>
+<h2>What do we use from outside the counting argument?</h2>
+<p class="math" data-tex-display="1-a_pT+pT^2=1-b_pT+pT^2" style="--fit:6.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>p</mi></msub><mi>T</mi><mo>+</mo><mi>p</mi><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>b</mi><mi>p</mi></msub><mi>T</mi><mo>+</mo><mi>p</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-a_pT+pT^2=1-b_pT+pT^2</annotation></semantics></math></span></p>
+<p>Try 19 and 29. For each branch explain the curve calculation first, then the calculation from the product. State where the two theta identities enter and whether we used the desired equality as a premise.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For p≡3 modulo four the <a href="concepts/book-prime-proof.html#two-independent-zeros">opposite-column proof</a> gives Nₚ=p+1 and the product supports only exponents 1 modulo four. Thus aₚ=bₚ=0. For p≡1 the Jacobi sum has norm p and gives |aₚ|=2u for p=u²+4v² with positive u,v. The eight-point blocks select the sign.</p>
+<p>Jacobi’s fourth theta product and first theta derivative expand f as a weighted sum over those squares. The two surviving indices give magnitude 2u and the <a href="concepts/book-theta-products.html#parity-bridge">parity calculation</a> gives the same sign. Equality follows in both cases. Only the existence and uniqueness of the lengths were shared. Neither computation used the other side’s trace.</p>
+<p>At 19 both answers vanish. At 29 the lengths 5 and 2 give the curve choice −5≡15 modulo four and a negative theta sign from 2+1. Doubling gives −10 on both sheets. The normalizations supply the same constant and quadratic terms. The local factors are the reciprocals of the displayed polynomials.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="At nineteen the linear term vanishes. At twenty-nine it is positive ten. A matching coefficient can be nonzero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two branches</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">aₚ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bₚ</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Nₚ</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">19</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">20</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">29</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−10</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−10</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">40</text>
+</svg>
+<figcaption>At nineteen the linear term vanishes. At twenty-nine it is positive ten. A matching coefficient can be nonzero.</figcaption>
+</figure>
+</details>
+<p class="reason">We have derived the good-prime identity for one explicit curve and one supplied form. Identifying the form as a newform, its level and its product uses outside results. The general modularity theorem concerns all elliptic curves over the rationals.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Defend the denominators at 31 and 113. At two identify a concrete failure of a prerequisite. What part of an L-function has the argument determined?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At 113 use 7²+8². At two test the affine equation and both partial derivatives at (1,0).</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 31 the two vanishing arguments give 1+31T². At 113 the exponent 3+4 is odd, so the trace is −14 and the answer is 1+14T+113T². In characteristic two, (1,0) is singular because the equation holds and 2y and 1−3x² both vanish. The proof identifies every odd Euler factor and hence the product with the factor at two omitted, as a formal product.</p>
+<p class="answer-note">The proof does not determine the bad local factor, the archimedean term or an analytic continuation. Those are additional data for a completed L-function.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a>
+<a href="https://dlmf.nist.gov/20.2">NIST DLMF §20.2 · Fourier series for the theta functions</a>
+<a href="https://dlmf.nist.gov/20.5#E4">NIST DLMF 20.5.4 · Product for the fourth theta function</a>
+<a href="https://dlmf.nist.gov/20.4#E2">NIST DLMF 20.4.2 · Derivative of the first theta function at zero</a></p>
+<div class="book-links">
+<a href="workshop-prove-the-prime-match.html">Review · 400 · Workshop · Teach the match at infinitely many primes</a>
+<a href="one-residue-two-sign-rules.html">Previous · 427 · Do the two sign rules agree?</a>
+<a href="a-square-is-not-a-prime.html">Next · 429 · Why does the recipe misfire at twenty-five?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>440 · Workshop · Recover an eigenvalue three ways · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-3">Langlands path · 12 of 32</a>
+<a aria-label="Previous on the Langlands path · 436 · Why are there p+1 neighbors?" href="one-step-in-the-tree.html#langlands-track">Previous · 436</a>
+<a aria-label="Next on the Langlands path · 441 · What can travel through a two-dimensional parameter?" href="read-the-two-roots.html#langlands-track">Next · 441</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Workshop 440 · Hear a Hecke eigenvalue</p>
+<h1>Workshop · Recover an eigenvalue three ways</h1>
+<p>Three people report second-step answers of 23, 22 and 10. All three used the same prime and the same trace. Decide whether any of them needs to redo the calculation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#hecke-comparison">Reading one scalar in three models</a></p>
+<p>Use p=13. Eight points give a₁₃=6. The <a href="concepts/book-theta-products.html#odd-prime-match">prime identity</a> gives b₁₃=6 and normalization makes this the T₁₃ eigenvalue. For the tree take this scalar as input and put f₀=1. List separately the corrections that transform the square of 6 into the second coefficient, a sphere sum and a power trace.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The bars are amounts to subtract. They count a determinant, all immediate returns, and two copies of the determinant, respectively." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Start from 6²</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">Hecke</text>
+<rect x="108" y="55" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">13</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">sphere</text>
+<rect x="108" y="97" width="124.92" height="22" rx="3" fill="#08614e"/>
+<text x="240.92" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">14</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">power</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">26</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The bars are amounts to subtract. They count a determinant, all immediate returns, and two copies of the determinant, respectively.</figcaption>
+</figure>
+<h2>Which measurement predicts the extension count?</h2>
+<p class="math" data-tex-display="36-13,\quad36-14,\quad36-26" style="--fit:7.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>36</mn><mo>−</mo><mn>13</mn><mo separator="true">,</mo><mspace width="1em"/><mn>36</mn><mo>−</mo><mn>14</mn><mo separator="true">,</mo><mspace width="1em"/><mn>36</mn><mo>−</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">36-13,\quad36-14,\quad36-26</annotation></semantics></math></span></p>
+<p>Find each difference, recover f₂ from the sphere size and predict the completed count over the field with 169 elements. Then change the input to p=7.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The <a href="concepts/book-hecke-eigenvalues.html#prime-power-ladder">coefficient</a> is 23. The <a href="concepts/book-hecke-eigenvalues.html#sphere-operator">sphere sum</a> is 22, over 14·13=182 vertices, giving f₂=11/91. The power trace is 10, so the extension count is 169+1−10=160.</p>
+<p>At seven the scalar is zero. The three results are −7,−8,−14. The sphere contains 56 vertices, hence f₂=−1/7. The completed count is 49+1+14=64. The identities compare outputs without identifying their underlying spaces.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The first two answers differ by exactly one for a root value of one. The third depends on a trace of powers." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three second steps</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b at p²</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sphere</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">power</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">23</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">22</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−7</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−8</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−14</text>
+</svg>
+<figcaption>The first two answers differ by exactly one for a root value of one. The third depends on a trace of powers.</figcaption>
+</figure>
+</details>
+<p class="reason">The determinant term accounts for the difference between a symmetric square and a power trace. We will now apply tensor operations to local data and ask how much information those operations retain.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At p=17 the curve has sixteen points. Take g=3f. Give the coefficient of g at 17, the T₁₇ eigenvalue, the three second-step results and the count over the quadratic extension. Identify one assertion in this comparison that uses a theorem about forms.</p>
+<p><strong>Scoring.</strong> Award 2 points for the trace, scaling and eigenvalue, 2 for the coefficient and sphere sum, 2 for the power trace and count, and 2 for identifying the eigenform input and the role of the tree.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use g’s first coefficient as the denominator of the ratio. The tree degree is eighteen. The field size in the last step is 289.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The trace is 18−16=2. Thus the normalized form has b₁₇=2. The scaled coefficient is 6, while the eigenvalue remains 6/3=2. For f, the coefficient at 17² is 4−17=−13. With root value one the sphere sum is 4−18=−14. The power trace is 4−34=−30, giving 289+1+30=320 points. The newform theorem supplies the simultaneous Hecke eigenvector property.</p>
+<p class="answer-note">In the tree calculation the eigenvalue was prescribed. Constructing the radial function tests the normalization, and supplies no new proof of modularity.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://adebray.github.io/lecture_notes/m390c_GL_2021_notes.pdf#page=55">Arun Debray · Notes on the Langlands program, lattice tree, p. 55</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a></p>
+<div class="book-links">
+<a href="one-scalar-for-the-form.html">Review · 433 · Why is the eigenvalue a Fourier coefficient?</a>
+<a href="a-normalized-tree-wave.html">Previous · 439 · How does the tree recover the two roots?</a>
+<a href="read-the-two-roots.html">Next · 441 · What can travel through a two-dimensional parameter?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

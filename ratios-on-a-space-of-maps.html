@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>444 · Where do the two fixed directions come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-4">Langlands path · 14 of 32</a>
+<a aria-label="Previous on the Langlands path · 441 · What can travel through a two-dimensional parameter?" href="read-the-two-roots.html#langlands-track">Previous · 441</a>
+<a aria-label="Next on the Langlands path · 448 · What can an arrow remove from an Euler factor?" href="the-monodromy-arrow.html#langlands-track">Next · 448</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 444 · Follow the parameter through a tensor</p>
+<h1>Where do the two fixed directions come from?</h1>
+<p>A tensor square multiplies eigenvalues. What operation compares them by division? Let the operator act on a space of maps and watch what happens to a single matrix entry.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#endomorphism-weights">Weights of conjugation</a></p>
+<p>In a two-dimensional complex space let F be diagonal with entries 2,3. <a href="concepts/book-symmetry-proofs.html#hom-trace">Conjugation</a> sends B to FBF⁻¹. Take E₁₂, the map sending e₂ to e₁ and e₁ to zero. The first operation applied to an input is F⁻¹. It shrinks e₂ by a factor of three. After E₁₂ acts, F multiplies e₁ by two.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Choose a column for the input and a row for the output. The diagonal ratios are one. Each off-diagonal ratio is the reciprocal of the other." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Conjugation weights</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">output ↓</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">from 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">to 1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2/3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">to 2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Choose a column for the input and a row for the output. The diagonal ratios are one. Each off-diagonal ratio is the reciprocal of the other.</figcaption>
+</figure>
+<h2>How does the trace of this action depend on F?</h2>
+<p class="math" data-tex-display="\operatorname{tr}(\mathrm{Ad}_F)=a^2/d" style="--fit:14.14cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">d</mi></mrow><mi>F</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\mathrm{Ad}_F)=a^2/d</annotation></semantics></math></span></p>
+<p>Write a for the trace of F and d for its nonzero determinant. Here Ad denotes conjugation on the full endomorphism space. Add the ratios for eigenvalues α,β, then simplify. What changes if F is multiplied by a scalar?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The sum is 2+α/β+β/α=(α+β)²/(αβ)=a²/d. At 2,3 it is 25/6. Nonzero scalar multiples give the same ratios. The two diagonal matrices are fixed directions, spanning the entire fixed space when the eigenvalues differ. This realizes the <a href="concepts/book-symmetry-proofs.html#hom-action">action on maps</a> through a <a href="concepts/book-tensor-frames.html#dual-map">dual factor</a>.</p>
+<p>For the curve at five the trace becomes 4/5. The scalar matrices form one fixed line. On the invariant subspace of traceless maps the trace is therefore 4/5−1=−1/5.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="The bottom value is the trace on the four-dimensional space of maps. Subtract the fixed scalar line to obtain the three-dimensional trace." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Curve at five</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">trace on V</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">−2</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">det on V</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">5</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">4 / 5</text>
+</svg>
+<figcaption>The bottom value is the trace on the four-dimensional space of maps. Subtract the fixed scalar line to obtain the three-dimensional trace.</figcaption>
+</figure>
+</details>
+<p class="reason">A scalar twist can disappear in this measurement. We will test what a correspondence based on this smaller amount of data could fail to detect.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At thirteen compute the conjugation trace and the trace on traceless matrices. Repeat after replacing F by −F. Which original invariant changes?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use a=6, d=13. Multiplying a two-by-two matrix by −1 negates its trace and leaves its determinant fixed.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two traces on spaces of maps are 36/13 and 23/13. They stay the same for −F, while the trace on the original space becomes −6. The determinant stays 13.</p>
+<p class="answer-note">The map E₁₂ has weight α/β. Replacing the inverse on the right with another F would produce a product and a different action.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="the-action-on-maps.html">Review · 376 · How does a group move a linear map?</a>
+<a href="multiply-the-local-polynomials.html">Previous · 443 · Can the local polynomial see the alternating line?</a>
+<a href="one-polynomial-two-centralizers.html">Next · 445 · Can one polynomial hide two different symmetries?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

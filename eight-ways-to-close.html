@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>466 · Do eight closing maps give eight different shtukas? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 466 · Put the Hecke operation on a curve</p>
+<h1>Do eight closing maps give eight different shtukas?</h1>
+<p>A list shows eight closing maps. A second list shows just two shtukas up to isomorphism. Reconcile those counts by following a change of frame over the field of nine elements.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#closure-scalar">Changing the scalar in a Frobenius closure</a></p>
+<p>Use the <a href="concepts/book-hecke-geometry.html#conjugate-legs">chain through the trivial line</a> with legs i and −i. After identifying its endpoint with the pullback of its start, multiply the closing map by any nonzero scalar c. A global automorphism of a line on this projective line is multiplication by a nonzero constant, since invertible global functions are constant. Commuting with both inclusions forces the same scalar t on all three bundles.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Start at the old endpoint and finish at the new pullback. The change of frame on the pullback has been cubed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two routes through a square</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">first step</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">second step</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">total</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">close by c</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="17" fill="#133830" text-anchor="middle">pullback t³</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">t³c</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">change by t</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="17" fill="#133830" text-anchor="middle">close by c′</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">c′t</text>
+</svg>
+<figcaption>Start at the old endpoint and finish at the new pullback. The change of frame on the pullback has been cubed.</figcaption>
+</figure>
+<h2>How many choices survive a change of frame?</h2>
+<p class="math" data-tex-display="c&#x27;t=t^3c" style="--fit:25.28cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>t</mi><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mi>c</mi></mrow><annotation encoding="application/x-tex">c&#x27;t=t^3c</annotation></semantics></math></span></p>
+<p>Solve for c′/c. Use the cyclic group of eight nonzero elements to count classes. Decide whether 1, −1 and 1+i represent three classes.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Divide by ct to obtain c′/c=t². For c=1 and t=i the new closure is −1. Check the square directly. On one route c′t=−i, and on the other t³c=i³=−i.</p>
+<p>In a <a href="concepts/book-jacobi-sums.html#quartic-character">cyclic multiplicative group</a> of order eight the squares have order four as a subgroup, so there are two cosets. Since −1=i², it belongs with 1. The fourth power of 1+i is −1, so it represents the other class.</p>
+<p>The fourth power of any nonzero c is either 1 or −1. Multiplying by a square leaves this test unchanged because t⁸=1. Each test value occurs four times, so it detects the two classes exactly.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="One class has a square representative and the other has a nonsquare. A single class contains several possible maps." font-family="system-ui, sans-serif">
+<rect x="16" y="16" width="368" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Eight closures over nine elements</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">c⁴ = 1</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">includes 1, −1</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">four scalars</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">c⁴ = −1</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">includes 1 + i</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">four scalars</text>
+</svg>
+<figcaption>One class has a square representative and the other has a nonsquare. A single class contains several possible maps.</figcaption>
+</figure>
+</details>
+<p class="reason">A point of a moduli problem may have automorphisms of its own. Here even the identity closure is fixed by both 1 and −1. We will next see which configurations a trace counts.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat over the field of 25 elements with parameter Frobenius t ↦ t⁵. How many classes are there, and how many changes fix a chosen closure?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The ratios are fourth powers in a cyclic group of order 24. Count the kernel and image of this power map.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>A generator has order 24. Its kth power fixes a closure if 24 divides 4k, so k is 0,6,12 or 18 modulo 24. Four elements satisfy t⁴=1. There are 24/4=6 ratios, so each orbit has size six. There are four classes and four stabilizing changes for each closure.</p>
+<p class="answer-note">The classification uses isomorphisms over the chosen finite parameter field. A further field extension can supply roots and identify classes that were previously distinct.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a></p>
+<div class="book-links">
+<a href="a-character-with-four-values.html">Review · 411 · What can a fourth root see that a sign misses?</a>
+<a href="a-moving-line-on-the-curve.html">Previous · 465 · How can Frobenius close a path with different endpoints?</a>
+<a href="close-an-arrow-by-a-permutation.html">Next · 467 · Which arrows appear on the diagonal?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>403 · Where do two corners collapse? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-41">Volume V</a>
+<a href="curriculum.html#unit-41">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 403 · Where does the sign come from?</p>
+<h1>Where do two corners collapse?</h1>
+<p>Our four-corner shortcut seems to give too many points at five. Find the inputs that appear twice, and prove that one exceptional pair always carries four dots.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-split-signs.html#exceptional-columns">Exceptional columns of the cubic</a></p>
+<p>Work at an odd prime p with r²=−1. In a <a href="concepts/book-split-signs.html#reciprocal-orbit">reciprocal orbit</a>, x=−x is impossible for x≠0. The other possible collisions are x=1/x or x=−1/x. Multiplying by x gives x²=1 or x²=−1. Over a field the first equation has exactly ±1 as solutions and the second has ±r.</p>
+<figure>
+<svg viewBox="0 0 400 275" role="img" aria-label="Here r=5 modulo 13. Each diagonal repeats a label. There are two inputs, 5 and 8, even though four operations are shown." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Modulo 13</text>
+<circle cx="95" cy="89" r="30" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="95" y="97" font-size="24" fill="#a44320" text-anchor="middle">5</text>
+<circle cx="305" cy="89" r="30" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="305" y="97" font-size="24" fill="#08614e" text-anchor="middle">8</text>
+<circle cx="95" cy="217" r="30" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="95" y="225" font-size="24" fill="#08614e" text-anchor="middle">8</text>
+<circle cx="305" cy="217" r="30" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="305" y="225" font-size="24" fill="#a44320" text-anchor="middle">5</text>
+<line x1="134" y1="89" x2="266" y2="89" stroke="#48695d" stroke-width="2"/>
+<line x1="257.32" y1="93.97" x2="266" y2="89" stroke="#48695d" stroke-width="2"/>
+<line x1="142.68" y1="84.03" x2="134" y2="89" stroke="#48695d" stroke-width="2"/>
+<line x1="257.32" y1="84.03" x2="266" y2="89" stroke="#48695d" stroke-width="2"/>
+<line x1="142.68" y1="93.97" x2="134" y2="89" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="77" font-size="17" fill="#133830" text-anchor="middle">negate</text>
+<line x1="134" y1="217" x2="266" y2="217" stroke="#48695d" stroke-width="2"/>
+<line x1="257.32" y1="221.97" x2="266" y2="217" stroke="#48695d" stroke-width="2"/>
+<line x1="142.68" y1="212.03" x2="134" y2="217" stroke="#48695d" stroke-width="2"/>
+<line x1="257.32" y1="212.03" x2="266" y2="217" stroke="#48695d" stroke-width="2"/>
+<line x1="142.68" y1="221.97" x2="134" y2="217" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="205" font-size="17" fill="#133830" text-anchor="middle">negate</text>
+<line x1="95" y1="127" x2="95" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="90.03" y1="170.32" x2="95" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="99.97" y1="135.68" x2="95" y2="127" stroke="#48695d" stroke-width="2"/>
+<line x1="99.97" y1="170.32" x2="95" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="90.03" y1="135.68" x2="95" y2="127" stroke="#48695d" stroke-width="2"/>
+<line x1="305" y1="127" x2="305" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="300.03" y1="170.32" x2="305" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="309.97" y1="135.68" x2="305" y2="127" stroke="#48695d" stroke-width="2"/>
+<line x1="309.97" y1="170.32" x2="305" y2="179" stroke="#48695d" stroke-width="2"/>
+<line x1="300.03" y1="135.68" x2="305" y2="127" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="159" font-size="18" fill="#133830" text-anchor="middle">invert</text>
+</svg>
+<figcaption>Here r=5 modulo 13. Each diagonal repeats a label. There are two inputs, 5 and 8, even though four operations are shown.</figcaption>
+</figure>
+<h2>Can we exhibit the heights without a square table?</h2>
+<p class="math" data-tex-display="r^3-r=-2r=(1-r)^2" style="--fit:8.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>−</mo><mi>r</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>r</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^3-r=-2r=(1-r)^2</annotation></semantics></math></span></p>
+<p>Expand the last square and use r²=−1. Predict the two heights over r and the two over −r. Check that neither pair collapses to zero.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The square expands to 1−2r−1. Since r cannot equal ±1 in odd characteristic, both 1−r and 1+r are nonzero. The heights are ±(1−r) above r and ±(1+r) above −r. At thirteen these are ±4 and ±6.</p>
+<p>At the other short orbit, f(1)=f(−1)=0, each with one height. In fact these are the only nonzero roots since f(x)=x(x−1)(x+1).</p>
+<figure>
+<svg viewBox="0 0 400 305" role="img" aria-label="The four off-axis dots are precisely the heights just constructed. Two of the three dots on the axis come from the other short orbit." font-family="system-ui, sans-serif">
+<rect x="231.86" y="17" width="14.95" height="255" rx="5" fill="#f9deca"/>
+<rect x="172.86" y="17" width="14.95" height="255" rx="5" fill="#f9deca"/>
+<line x1="82" y1="24" x2="82" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="262" x2="320" y2="262" stroke="#bdcfc0" stroke-width="1"/>
+<text x="82" y="290" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="62" y="267" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="101.67" y1="24" x2="101.67" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="242.33" x2="320" y2="242.33" stroke="#bdcfc0" stroke-width="1"/>
+<text x="101.67" y="290" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="62" y="247.33" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="121.33" y1="24" x2="121.33" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="222.67" x2="320" y2="222.67" stroke="#bdcfc0" stroke-width="1"/>
+<text x="121.33" y="290" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="62" y="227.67" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="141" y1="24" x2="141" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="203" x2="320" y2="203" stroke="#bdcfc0" stroke-width="1"/>
+<text x="141" y="290" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<text x="62" y="208" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<line x1="160.67" y1="24" x2="160.67" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="183.33" x2="320" y2="183.33" stroke="#bdcfc0" stroke-width="1"/>
+<text x="160.67" y="290" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="62" y="188.33" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<line x1="180.33" y1="24" x2="180.33" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="163.67" x2="320" y2="163.67" stroke="#bdcfc0" stroke-width="1"/>
+<text x="180.33" y="290" font-size="14" fill="#a44320" text-anchor="middle">5</text>
+<text x="62" y="168.67" font-size="14" fill="#133830" text-anchor="middle">5</text>
+<line x1="200" y1="24" x2="200" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="144" x2="320" y2="144" stroke="#bdcfc0" stroke-width="1"/>
+<text x="200" y="290" font-size="14" fill="#133830" text-anchor="middle">6</text>
+<text x="62" y="149" font-size="14" fill="#133830" text-anchor="middle">6</text>
+<line x1="219.67" y1="24" x2="219.67" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="124.33" x2="320" y2="124.33" stroke="#bdcfc0" stroke-width="1"/>
+<text x="219.67" y="290" font-size="14" fill="#133830" text-anchor="middle">7</text>
+<text x="62" y="129.33" font-size="14" fill="#133830" text-anchor="middle">7</text>
+<line x1="239.33" y1="24" x2="239.33" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="104.67" x2="320" y2="104.67" stroke="#bdcfc0" stroke-width="1"/>
+<text x="239.33" y="290" font-size="14" fill="#a44320" text-anchor="middle">8</text>
+<text x="62" y="109.67" font-size="14" fill="#133830" text-anchor="middle">8</text>
+<line x1="259" y1="24" x2="259" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="85" x2="320" y2="85" stroke="#bdcfc0" stroke-width="1"/>
+<text x="259" y="290" font-size="14" fill="#133830" text-anchor="middle">9</text>
+<text x="62" y="90" font-size="14" fill="#133830" text-anchor="middle">9</text>
+<line x1="278.67" y1="24" x2="278.67" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="65.33" x2="320" y2="65.33" stroke="#bdcfc0" stroke-width="1"/>
+<text x="278.67" y="290" font-size="14" fill="#133830" text-anchor="middle">10</text>
+<text x="62" y="70.33" font-size="14" fill="#133830" text-anchor="middle">10</text>
+<line x1="298.33" y1="24" x2="298.33" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="45.67" x2="320" y2="45.67" stroke="#bdcfc0" stroke-width="1"/>
+<text x="298.33" y="290" font-size="14" fill="#133830" text-anchor="middle">11</text>
+<text x="62" y="50.67" font-size="14" fill="#133830" text-anchor="middle">11</text>
+<line x1="318" y1="24" x2="318" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="26" x2="320" y2="26" stroke="#bdcfc0" stroke-width="1"/>
+<text x="318" y="290" font-size="14" fill="#133830" text-anchor="middle">12</text>
+<text x="62" y="31" font-size="14" fill="#133830" text-anchor="middle">12</text>
+<text x="350" y="268" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="43" y="24" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="82" cy="262" r="6.29" fill="#08614e"/>
+<circle cx="101.67" cy="262" r="6.29" fill="#08614e"/>
+<circle cx="180.33" cy="183.33" r="6.29" fill="#a44320"/>
+<circle cx="180.33" cy="85" r="6.29" fill="#a44320"/>
+<circle cx="239.33" cy="144" r="6.29" fill="#a44320"/>
+<circle cx="239.33" cy="124.33" r="6.29" fill="#a44320"/>
+<circle cx="318" cy="262" r="6.29" fill="#08614e"/>
+</svg>
+<figcaption>The four off-axis dots are precisely the heights just constructed. Two of the three dots on the axis come from the other short orbit.</figcaption>
+</figure>
+</details>
+<p class="reason">The <a href="concepts/book-proof-tools.html#root-bound">degree bound</a> rules out any other roots of the two quadratics. The two exceptional pairs contribute six points before we count zero or infinity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Find the two short orbits at seventeen, starting with r=4. Write all six points. Explain why listing x and 1/x separately could double the answer.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Replace each negative entry by its remainder between 0 and 16. In particular −4 gives 13.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair 1,16 gives (1,0) and (16,0). At 4 the heights are 3 and 14. At 13 they are 5 and 12. Since 1/4=13 in this field, inversion merely exchanges two columns already counted.</p>
+<p class="answer-note">Counting all four corners with multiplicity would count each exceptional column twice. The orbit is a set of distinct inputs.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="five-breaks-the-pair.html">Review · 401 · Why are there four dots where we expected two?</a>
+<a href="four-related-inputs.html">Previous · 402 · How can one column settle four?</a>
+<a href="groups-of-eight.html">Next · 404 · Why does eight divide the completed count?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

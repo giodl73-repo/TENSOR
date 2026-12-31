@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>445 · Can one polynomial hide two different symmetries? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 445 · Follow the parameter through a tensor</p>
+<h1>Can one polynomial hide two different symmetries?</h1>
+<p>Two operators give exactly the same trace at every positive power. An observer who only counts fixed maps can still tell them apart. Find the measurement that distinguishes them.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#centralizer-test">The centralizer of an operator</a></p>
+<p>Compare I with J=I+N, where N takes e₂ to e₁ and e₁ to zero. Both have characteristic polynomial (X−1)². Since N²=0, the <a href="concepts/book-determinant-proofs.html#jordan-power">power formula</a> gives Jᵐ=I+mN. In characteristic zero the off-diagonal term grows, but the trace stays two.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first two rows agree. Looking at a matrix entry exposes a change, but we would like a measurement independent of basis." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A repeated eigenvalue</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">trace Iᵐ</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">trace Jᵐ</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(Jᵐ)₁₂</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>The first two rows agree. Looking at a matrix entry exposes a change, but we would like a measurement independent of basis.</figcaption>
+</figure>
+<h2>How many maps does conjugation fix?</h2>
+<p class="math" data-tex-display="BN=NB" style="--fit:23.04cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>N</mi><mo>=</mo><mi>N</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">BN=NB</annotation></semantics></math></span></p>
+<p>Take B with rows (a,b) and (c,d). Explain why the displayed equation is equivalent to BJ=JB. Multiply on each side before counting the free entries. Compare with I.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The terms BI and IB cancel. The rows of BN are (0,a),(0,c), while NB has rows (c,d),(0,0). Equality forces c=0 and d=a. The two free parameters a,b give dimension two. For I all four entries are free.</p>
+<p>Under a basis change F ↦ SFS⁻¹, the map B ↦ SBS⁻¹ identifies the corresponding centralizers, preserving dimension. Thus the <a href="concepts/book-tensor-transfer.html#endomorphism-weights">fixed space of conjugation</a> supplies a basis-independent distinction.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="One disk represents one free scalar parameter. The Jordan case loses the lower-left parameter and one diagonal choice." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fixed directions</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">identity</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<circle cx="180" cy="66" r="10" fill="#08614e"/>
+<circle cx="209" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">Jordan</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>One disk represents one free scalar parameter. The Jordan case loses the lower-left parameter and one diagonal choice.</figcaption>
+</figure>
+</details>
+<p class="reason">A semisimplification forgets this extension by retaining the diagonal factors. This is why the phrase “semisimple conjugacy class” matters in a local comparison, even if one knows every power trace.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace J by 2I+3N over the complex numbers. Compute the trace of its square, tr(F²), and give a basis for its centralizer. Compare with 2I.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A nonzero scalar multiplying the commutator can be divided out. Use N²=0 for the square.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square is 4I+12N and the trace of the square is 8. Commuting is still equivalent to BN=NB. A basis is I,N, so the dimension is two. For 2I the power trace is again 8 and the centralizer dimension is four.</p>
+<p class="answer-note">A repeated root need not imply a defective matrix. The scalar matrix and the Jordan block show both possibilities at the same root.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+<a href="what-a-repeated-root-hides.html">Review · 382 · Does a repeated eigenvalue mean a repeated action?</a>
+<a href="ratios-on-a-space-of-maps.html">Previous · 444 · Where do the two fixed directions come from?</a>
+<a href="which-weights-survive-inertia.html">Next · 446 · Which directions survive at a ramified place?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

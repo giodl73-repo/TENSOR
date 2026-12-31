@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>424 · Where does the odd multiplier come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-2">Langlands path · 6 of 32</a>
+<a aria-label="Previous on the Langlands path · 423 · Why does a square carry two votes?" href="even-squares-have-two-signs.html#langlands-track">Previous · 423</a>
+<a aria-label="Next on the Langlands path · 427 · Do the two sign rules agree?" href="one-residue-two-sign-rules.html#langlands-track">Next · 427</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-43">Volume V</a>
+<a href="curriculum.html#unit-43">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 424 · Match the form at every odd prime</p>
+<h1>Where does the odd multiplier come from?</h1>
+<p>Why does q⁹ carry −3 when a sine at angle zero contributes nothing? Hold q fixed. Change the angle before evaluating and use the result to predict the coefficient at q²⁵.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-products.html#theta-one-derivative">The first theta derivative at zero</a></p>
+<p>Use 0&lt;q&lt;1 and put Q=q⁴. The Fourier series for θ₁(z,Q) has one term for each j≥0. With u=2j+1 the term is 2(−1)ʲ Q raised to u²/4 times sin(uz). Thus its q power is q raised to u². The rapidly decaying q powers keep the series of angle derivatives <a href="concepts/book-analytic-proofs.html#uniform-convergence">uniformly convergent</a> for real z, since the extra factor u still leaves a summable bound.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Moving right increases the odd frequency by two. The exponent is the square of that frequency." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First three frequencies</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">j</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">q power</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sign</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+</svg>
+<figcaption>Moving right increases the odd frequency by two. The exponent is the square of that frequency.</figcaption>
+</figure>
+<h2>What happens if we set z=0 too early?</h2>
+<p class="math" data-tex-display="\frac12\theta_1&#x27;(0,q^4)=qA(q^4)" style="--fit:10.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mi>θ</mi><mn>1</mn><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>q</mi><mn>4</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mi>A</mi><mo stretchy="false">(</mo><msup><mi>q</mi><mn>4</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac12\theta_1&#x27;(0,q^4)=qA(q^4)</annotation></semantics></math></span></p>
+<p>The prime on θ₁ means an angle derivative. Apply it to sin(uz) before setting z to zero. Use the supplied NIST DLMF 20.4.2 product for the derivative to recognize the factor A from our <a href="concepts/book-theta-products.html#theta-factorization">split</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since the derivative is u cos(uz), the value at zero is u. After halving, the jth term is (−1)ʲu times q raised to u². For j=1 start with −2q⁹ sin(3z). Differentiating gives −6q⁹ cos(3z), so at zero the half-derivative is −3q⁹. For j=2 the positive sine term instead gives 5q²⁵. Together we get q−3q⁹+5q²⁵−7q⁴⁹+⋯. Direct substitution into the undifferentiated sine would have given zero.</p>
+<p>The cited product says half the derivative is Q to the one-quarter power times the product of (1−Q²ᵐ)³. For Q=q⁴ this is exactly qA(q⁴). Both sides in q have integer powers and converge near zero, so their coefficients agree.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The magnitude of each bar is the original frequency. The series indexes only positive odd frequencies, so there is no second copy to add." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Weights after differentiating</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">q¹</text>
+<rect x="262.33" y="55" width="18.33" height="22" rx="3" fill="#08614e"/>
+<text x="288.67" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">q⁹</text>
+<rect x="207.33" y="97" width="55" height="22" rx="3" fill="#a44320"/>
+<text x="199.33" y="114" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">q²⁵</text>
+<rect x="262.33" y="139" width="91.67" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">5</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">q⁴⁹</text>
+<rect x="134" y="181" width="128.33" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−7</text>
+<line x1="262.33" y1="45" x2="262.33" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The magnitude of each bar is the original frequency. The series indexes only positive odd frequencies, so there is no second copy to add.</figcaption>
+</figure>
+</details>
+<p class="reason">Multiplying this series by the <a href="concepts/book-theta-products.html#theta-four-series">even-square series</a> will add an odd square and an even square. Their weights multiply at the same time.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Find the coefficients of q⁸¹ and q¹²¹ in qA(q⁴). Can this factor supply q¹³? Explain the difference between a missing frequency and a negative weight.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve u²=n first, then recover j=(u−1)/2. The exponent must have a positive odd square root.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For 81, u=9 and j=4 give +9. For 121, u=11 and j=5 give −11. Thirteen is between 9 and 16, so its coefficient here is zero. The minus sign at 121 comes from a frequency that occurs. No frequency at all squares to 13.</p>
+<p class="answer-note">The final product can have a term at 13. Another factor may contribute the missing four degrees.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://dlmf.nist.gov/20.2">NIST DLMF §20.2 · Fourier series for the theta functions</a>
+<a href="https://dlmf.nist.gov/20.4#E2">NIST DLMF 20.4.2 · Derivative of the first theta function at zero</a></p>
+<div class="book-links">
+<a href="why-differentiating-works.html">Review · 356 · Where can the derivative pass through the sum?</a>
+<a href="even-squares-have-two-signs.html">Previous · 423 · Why does a square carry two votes?</a>
+<a href="two-squares-one-coefficient.html">Next · 425 · Which pairs of squares make one coefficient?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

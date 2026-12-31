@@ -86,8 +86,185 @@ const proofChecks = {
   },
 };
 
+// Independent expectations for the experiments in the correspondence book.
+function curveTrace(p) {
+  let trace = p;
+  for (let x = 0; x < p; x++) {
+    for (let y = 0; y < p; y++) {
+      if ((y*y - x**3 + x) % p === 0) trace--;
+    }
+  }
+  return trace;
+}
+
+function ledger(j, last) {
+  // Expand whole binomials at a time, keeping only the requested degrees.
+  let c = [1, ...Array(j).fill(0)];
+  for (let m = 1; m <= last; m++) {
+    const factor = m % 2 ? [1, -2, 1] : [1, -4, 6, -4, 1];
+    c = c.map((_, i) => factor.reduce((sum, v, k) => sum + v * (c[i-k*m] ?? 0), 0));
+  }
+  return c[j];
+}
+
+function thetaCoefficient(n) {
+  let coefficient = 0;
+  for (let v = -Math.floor(Math.sqrt(n)/2); 4*v*v <= n; v++) {
+    const u = Math.sqrt(n-4*v*v);
+    if (u % 2 === 1) coefficient += u * (-1)**((u-1)/2+v);
+  }
+  return coefficient;
+}
+
+const correspondenceChecks = {
+  "five-breaks-the-pair": ([p, input]) => {
+    const x = input % p;
+    if (!x) return "The fixed column has one point.";
+    const squares = new Set(Array.from({length:(p-1)/2}, (_,i) => (i+1)**2 % p));
+    const height = u => (u**3-u) % p === 0 ? 1 : squares.has((u**3-u) % p) ? 2 : 0;
+    return "Column sizes " + height(x) + " and " + height(p-x) + ". Total " + (height(x)+height(p-x)) + ".";
+  },
+  "groups-of-eight": ([p]) => {
+    const count = p+1-curveTrace(p);
+    const full = count/8-1;
+    return full + " full and " + ((p-5)/4-full) + " empty. Completed count " + count + ".";
+  },
+  "trace-a-jacobi-sum": ([p, direction]) => {
+    const imaginary = {5:2, 13:2, 17:4, 29:2, 37:-6, 41:4};
+    const trace = curveTrace(p);
+    return "Real part " + signs(-trace/2) + ", imaginary part " + signs(direction*imaginary[p]) +
+      ". N = " + (p+1-trace) + ".";
+  },
+  "measuring-a-gauss-sum": ([p, k]) => {
+    const norm = k === 4 ? 1 : p;
+    return "other terms give " + signs(norm-(p-1)) + ". Squared length " + norm + " after rounding.";
+  },
+  "price-a-power-of-q": ([j, last]) =>
+    "Now " + signs(ledger(j,last)) + ", final " + signs(ledger(j,j)) + ".",
+  "two-squares-one-coefficient": ([n]) => {
+    const j = (n-1)/4;
+    const coefficient = Number.isInteger(j) ? ledger(j,j) : 0;
+    let terms = 0;
+    for (let v = -Math.floor(Math.sqrt(n)/2); 4*v*v <= n; v++) {
+      if (Math.sqrt(n-4*v*v) % 2 === 1) terms++;
+    }
+    return terms + " signed index choices. Coefficient " + signs(coefficient) + ".";
+  },
+  "workshop-all-odd-primes": ([p]) => {
+    const a = curveTrace(p);
+    return "N = " + (p+1-a) + ". Trace " + signs(a) + ", product " + signs(a) +
+      ", lattice " + signs(a) + ".";
+  },
+  "send-a-coefficient-both-ways": ([p, n]) => {
+    const correction = n % p ? 0 : p*thetaCoefficient(n/p);
+    return "filter gives " + signs(thetaCoefficient(p*n)) + " and dilation gives " + signs(correction) +
+      ". Total " + signs(thetaCoefficient(p)*thetaCoefficient(n)) + ".";
+  },
+  "count-walks-or-neighbors": ([p, center, outer]) => {
+    const walks = (p+1)*(center + p*outer);
+    const sphere = (p+1)*p*outer;
+    return "Walk sum " + signs(walks) + ", sphere sum " + signs(sphere) +
+      ", adjusted sum " + signs(sphere+center) + ".";
+  },
+  "multiply-the-local-polynomials": ([p, mode]) => {
+    const trace = traceTable.get(p);
+    const square = trace**2-2*p;
+    const result = [square+2*p, square+p, p, 2*trace][mode];
+    return "Dimension " + [4,3,1,4][mode] + ". Linear coefficient " + signs(-result) +
+      ". Trace " + signs(result) + ".";
+  },
+  "two-ways-to-move-a-slot": ([b, c, d]) =>
+    "Image coefficients " + [b+c,d,d].map(signs).join(", ") + ". " +
+    (b === -c && !d ? "In" : "Outside") + " the kernel.",
+  "workshop-before-the-factor": ([p, sign, arrow]) => {
+    const trace = arrow ? 4*(1+p) : 4*(1+p)**2;
+    return "Input degree " + (sign === 1 ? 2-arrow : 0) + ". Tensor degree " +
+      (4-2*arrow) + " with trace " + trace + ".";
+  },
+  "weighted-return-times": ([d, sign, r]) => {
+    let value = 0;
+    for (let i = 0; i < d; i++) {
+      let position = i, weight = 1;
+      for (let j = 0; j < r; j++) {
+        position = (position+1)%d;
+        if (!position) weight *= sign;
+      }
+      if (position === i) value += weight;
+    }
+    return "Contribution " + signs(value) + ".";
+  },
+  "an-exact-wave": ([p, r]) => {
+    const half = traceTable.get(p)/2;
+    const trace = Math.round(2*p**(r/2)*Math.cos(r*Math.acos(half/Math.sqrt(p))));
+    return "Trace " + signs(trace) + ". Count " + (p**r+1-trace) + ".";
+  },
+  "workshop-recover-the-places": ([p]) => {
+    const excess = 2*p-thetaCoefficient(p)**2;
+    const total = p*(p-1)/2;
+    const A = (total+(excess-p+3)/2)/2;
+    return "Positive pairs " + A + ", negative pairs " + (total-A) + ". Excess " + signs(excess) + ".";
+  },
+  "solve-the-quotient-recurrence": ([q, lambda, step]) => {
+    // The two characteristic recurrences after clearing their denominators.
+    const evaluate = outward => {
+      if (!step) return 1;
+      const vals = [q+1,lambda*outward];
+      for (let k = 2; k <= step; k++) {
+        vals.push(lambda*vals[k-1]-q*vals[k-2]);
+      }
+      return Number((vals[step]/((q+1)*outward**step)).toFixed(4));
+    };
+    return "Step " + step + ". Gap " + signs(evaluate(1)) + ", tree " + signs(evaluate(q)) + ".";
+  },
+  "close-an-arrow-by-a-permutation": ([n,shift,direction]) => {
+    const offset = (shift*direction+n)%n;
+    const weight = offset === 1 ? 2 : offset === n-1 ? 5 : 0;
+    return "Selected weight per source " + weight + ". Trace " + n*weight + ".";
+  },
+  "scale-the-locations-too": ([p, w, scale]) => {
+    const shorter = w/scale;
+    const difference = scale*shorter*Math.log(2/(1+Math.pow(1/(p*p),1/shorter)));
+    return "Loss " + difference.toFixed(4) + ". Per unit " + (difference/w).toFixed(4) + ".";
+  },
+  "which-choice-comes-first": ([a, cap]) => {
+    const count = Number(8-a <= cap) + Number(a <= cap);
+    return "Expected losses " + (8-a)/4 + " and " + a/4 + ". Passed " + count + " of 2.";
+  },
+  "a-slice-that-cuts-miss": values => {
+    // Rank of a binary 2 by 2 matrix in characteristic zero.
+    const rows = new Set([values.slice(0,2).join(""),values.slice(2).join("")]);
+    rows.delete("00");
+    return "Wire rank " + 2*rows.size + ". Target rank " + values.filter(Boolean).length + ".";
+  },
+  "discharge-the-local-assumption": ([d,c]) =>
+    "Universal implication " + ((d&c)===d) + ". Witness for D " + (d ? "yes" : "no") +
+    ". Witness for C " + (c ? "yes" : "no") + ".",
+  "all-but-finitely-many": ([a,b]) => {
+    const remaining = new Set([5,7,11,13,17]);
+    remaining.delete(a);
+    remaining.delete(b);
+    return "Both tests at " + [...remaining].join(", ") + " in this sample.";
+  },
+  "change-x-before-counting": ([p,d]) => {
+    const trace = traceTable.get(p);
+    const character = Array.from({length:p},(_,i) => i*i%p).includes((d+p)%p) ? 1 : -1;
+    return "Original count " + (p+1-trace) + ". Twisted count " + (p+1-trace*character) + ".";
+  },
+  "frobenius-interchanges-the-primes": ([ell,p]) => {
+    const sign = Number(BigInt(p)**BigInt((ell-1)/2) % BigInt(ell)) === 1 ? 1 : -1;
+    return "Signed prime " + signs((-1)**((ell-1)/2)*ell) + ". Signs " + signs(sign) + " and " + signs(sign) + ".";
+  },
+  "workshop-a-family-of-matches": ([m,p]) => {
+    const d = m%4 === 1 ? m : -m;
+    const chi = BigInt((d%p+p)%p)**BigInt((p-1)/2) % BigInt(p) === 1n ? 1 : -1;
+    const a = thetaCoefficient(p)*chi;
+    return "d = " + signs(d) + ". Count " + (p+1-a) + ". Trace " + signs(a) + ". Coefficient " + signs(a) + ".";
+  },
+};
+
 const checks = {
   ...proofChecks,
+  ...correspondenceChecks,
   "expand-two-inputs": ([a, b]) => "= " + 26*a*b + ".",
   "flatten-the-cube": ([bits, slot]) => {
     // Nonzero entries are 000 and bits. Two independent columns require
@@ -154,7 +331,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in proofChecks) {
+        if (id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

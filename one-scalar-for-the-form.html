@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>433 · Why is the eigenvalue a Fourier coefficient? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-3">Langlands path · 10 of 32</a>
+<a aria-label="Previous on the Langlands path · 431 · Can an average pick out every fifth note?" href="average-the-translates.html#langlands-track">Previous · 431</a>
+<a aria-label="Next on the Langlands path · 436 · Why are there p+1 neighbors?" href="one-step-in-the-tree.html#langlands-track">Next · 436</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-44">Volume V</a>
+<a href="curriculum.html#unit-44">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 433 · Hear a Hecke eigenvalue</p>
+<h1>Why is the eigenvalue a Fourier coefficient?</h1>
+<p>Multiply the entire form by three. Its coefficient at five changes. Does the eigenvalue change too? The answer explains why an apparently harmless normalization is part of our correspondence.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-eigenvalues.html#normalized-eigenform">Normalization of a Hecke eigenform</a></p>
+<p>A <a href="concepts/modular-forms-and-l-functions.html#newform">newform</a> here comes with the Hecke eigenform theorem. For each odd prime p the given form f satisfies Tₚf=λₚf for some scalar λₚ. Write bₙ for its Fourier coefficients. The <a href="concepts/book-hecke-eigenvalues.html#hecke-coefficient-rule">coefficient rule</a> shows that the first coefficient on the left is bₚ. The first on the right is λₚb₁.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both rows describe the same eigenline. Scaling changes every Fourier coefficient together." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Scale the whole series</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b₁</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b₅</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b₁₃</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3f</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">18</text>
+</svg>
+<figcaption>Both rows describe the same eigenline. Scaling changes every Fourier coefficient together.</figcaption>
+</figure>
+<h2>What ratio does the operator measure?</h2>
+<p class="math" data-tex-display="\lambda_p=b_p/b_1" style="--fit:19.74cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>λ</mi><mi>p</mi></msub><mo>=</mo><msub><mi>b</mi><mi>p</mi></msub><mi mathvariant="normal">/</mi><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_p=b_p/b_1</annotation></semantics></math></span></p>
+<p>Assume b₁ is nonzero. Find the ratio at 5 and 13 before and after rescaling. Then take b₁=1 and use the result for our curve.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For f these ratios are −2/1 and 6/1. For 3f they are −6/3 and 18/3, exactly the same values. Linearity explains this invariance since Tₚ(cf)=cTₚf=λₚ(cf). Normalization makes the scalar readable without division.</p>
+<p>The <a href="concepts/book-theta-products.html#odd-prime-match">good-prime calculation</a> now identifies λₚ with the Frobenius trace on the curve. At thirteen both give 6. On one side that is 14 minus eight points. On the other it is the scalar for an operator on a space of forms.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="The common value is a trace on a two-dimensional space and an eigenvalue on an eigenline. The underlying spaces have different dimensions." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One number at thirteen</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">14 − 8</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">curve</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">18 / 3</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">Hecke line</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">6</text>
+</svg>
+<figcaption>The common value is a trace on a two-dimensional space and an eigenvalue on an eigenline. The underlying spaces have different dimensions.</figcaption>
+</figure>
+</details>
+<p class="reason">Apply the same scalar comparison at every coefficient. The resulting recurrence explains how one eigenvalue governs all prime powers.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For g=−4f with b₁₇(f)=2, give the first coefficient of T₁₇g and the eigenvalue. Can the first-slot argument identify an eigenvalue when the first coefficient vanishes?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare λ times the first coefficient with the input coefficient at 17.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first coefficient of g is −4 and its seventeenth coefficient is −8. Thus the first coefficient of T₁₇g is −8 and λ=2. With first coefficient zero, the relation bₚ=λ·0 gives no way to recover λ.</p>
+<p class="answer-note">A Fourier coefficient depends on a chosen vector in the line. The scalar by which the operator acts on the line survives rescaling.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/e5bb504df8307e211aa207c016e97025_MIT18_783S21_notes24.pdf#page=3">Andrew Sutherland · Modular forms and L-functions, §24.2</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a></p>
+<div class="book-links">
+<a href="every-good-prime.html">Review · 428 · How do the two proofs cover every good prime?</a>
+<a href="send-a-coefficient-both-ways.html">Previous · 432 · Why does the fifth slot need a correction?</a>
+<a href="climb-the-prime-powers.html">Next · 434 · How far can one eigenvalue reach?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>463 · Which direction gets the larger weight? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-47">Volume V</a>
+<a href="curriculum.html#unit-47">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 463 · Put the Hecke operation on a curve</p>
+<h1>Which direction gets the larger weight?</h1>
+<p>Walk along a line of integers using the Hecke operation. Discover why returning from gap one to zero has a different multiplicity from leaving zero, even though both moves traverse the same edge.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-hecke-geometry.html#degree-gap-graph">The graph of degree gaps</a></p>
+<p>Represent gap m by O(m) ⊕ O for m≥0. Tensoring both summands by the same <a href="concepts/book-gluing-proofs.html#twisting-line-bundle">line bundle</a> shifts both degrees equally. <a href="concepts/book-legs-lab.html#elementary-modification">Requiring a zero</a> at x=0 lowers the summand degree by one. Dividing a section by x trades this zero for a zero at infinity, since x has a simple pole there. For these split bundles the gap is intrinsic. The total degree is fixed by the determinant and the largest summand degree is the largest k for which twisting by O(−k) still leaves a nonzero section.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A downward step subtracts one from the degree of the component required to vanish. It leaves the retained component alone." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways down from gap two</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">retain</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">gap</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">first axis</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">second axis</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>A downward step subtracts one from the degree of the component required to vanish. It leaves the retained component alone.</figcaption>
+</figure>
+<h2>Which multiplicity belongs to m+1?</h2>
+<p class="math" data-tex-display="(Hf)_m=f_{m+1}+q f_{m-1}\quad(m&gt;0)" style="--fit:6.12cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>H</mi><mi>f</mi><msub><mo stretchy="false">)</mo><mi>m</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>q</mi><msub><mi>f</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="1em"/><mo stretchy="false">(</mo><mi>m</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(Hf)_m=f_{m+1}+q f_{m-1}\quad(m&gt;0)</annotation></semantics></math></span></p>
+<p>Let q be the field size. Here H sums a function f of the gap over all fiber lines. Use the <a href="concepts/book-hecke-geometry.html#bundle-shear">two orbits</a> to derive the positive-gap rule and determine the rule at zero.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For m positive the unique first axis imposes a zero in the second summand. Its target O(m) ⊕ O(−1) has gap m+1. All q remaining lines act like the second axis, giving O(m−1) ⊕ O with gap m−1. That proves the rule.</p>
+<p>At zero there is just one orbit, so (Hf)₀=(q+1)f₁. Over three elements this gives four ways outward from zero and three ways back from one. The counts refer to choices at the source of each arrow.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="Start at a disk and follow only arrows leaving it. The upper arrows increase the gap. The lower arrows decrease it. Every disk shown with all its exits has total weight four." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Degree gap over the field of 3</text>
+<circle cx="41" cy="125" r="22" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="41" y="132" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="64" y1="115" x2="121" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="112.32" y1="119.97" x2="121" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="112.32" y1="110.03" x2="121" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<text x="92" y="91" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="121" y1="136" x2="64" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="72.68" y1="131.03" x2="64" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="72.68" y1="140.97" x2="64" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<text x="92" y="174" font-size="20" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="144" cy="125" r="22" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="144" y="132" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="167" y1="115" x2="224" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="215.32" y1="119.97" x2="224" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="215.32" y1="110.03" x2="224" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<text x="195" y="91" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="224" y1="136" x2="167" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="175.68" y1="131.03" x2="167" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="175.68" y1="140.97" x2="167" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<text x="195" y="174" font-size="20" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="247" cy="125" r="22" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="247" y="132" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="270" y1="115" x2="327" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="318.32" y1="119.97" x2="327" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<line x1="318.32" y1="110.03" x2="327" y2="115" stroke="#08614e" stroke-width="2.4"/>
+<text x="298" y="91" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="327" y1="136" x2="270" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="278.68" y1="131.03" x2="270" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<line x1="278.68" y1="140.97" x2="270" y2="136" stroke="#a44320" stroke-width="2.4"/>
+<text x="298" y="174" font-size="20" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="350" cy="125" r="22" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="350" y="132" font-size="20" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="200" y="213" font-size="17" fill="#48695d" text-anchor="middle">Arrow labels count choices</text>
+</svg>
+<figcaption>Start at a disk and follow only arrows leaving it. The upper arrows increase the gap. The lower arrows decrease it. Every disk shown with all its exits has total weight four.</figcaption>
+</figure>
+</details>
+<p class="reason">The quotient records fewer destinations than the local lattice tree. The differing weights matter when we ask for an eigenfunction on this graph.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five elements take f₀=4, f₁=−1, f₂=3 and f₃=2. Compute Hf at gaps zero, one and two. Check your direction convention on the constant function one.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the boundary rule once. At each positive gap give weight five to the smaller destination.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At zero obtain 6(−1)=−6. At one obtain 3+5·4=23. At two obtain 2+5(−1)=−3. On the constant function each output is 6, the number of available lines.</p>
+<p class="answer-note">Counting two neighboring integers with equal weights ignores the choices hidden by the quotient. At gap zero there is only one destination but it still has full weight.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/abs/1012.3513">Oliver Lorscheid · Graphs of Hecke operators, examples for the rational function field</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+<div class="book-links">
+
+<a href="shear-the-fiber.html">Previous · 462 · Which change of frame extends over the curve?</a>
+<a href="solve-the-quotient-recurrence.html">Next · 464 · Why does the same eigenvalue predict two different walks?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

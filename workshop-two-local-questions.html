@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>480 · Workshop · Audit two uses of the word local · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Workshop 480 · Measure tensor loss at every prime</p>
+<h1>Workshop · Audit two uses of the word local</h1>
+<p>One speaker talks about a local loss at a prime, another about maps local to a vertex. Give a calculation for each and explain exactly which parts use a research result.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#two-comparison-claims">Separating a loss estimate from a wire bound</a></p>
+<p>Use the <a href="concepts/book-adelic-loss.html#gaussian-multiplication">matrix for 3+2i</a> multiplied by two. Keep its two indices one unit apart. For the wire problem put an independent copy of a shared binary label at each repetition of a unit equilateral triangle. The matrix comparison measures <a href="concepts/number-fields-and-representations.html#p-adic-valuation">valuations</a>, and the wire problem restricts which tensor legs can be acted on together.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The original matrix supplies the real norm. The diagonal supplies the prime weights. Both pieces are needed for the comparison." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Matrix for 6 + 4i</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">rows</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="16" fill="#133830" text-anchor="middle">(6, −4) and (4, 6)</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">determinant</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">52</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">squared norm</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">104</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Smith factors</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2 and 26</text>
+</svg>
+<figcaption>The original matrix supplies the real norm. The diagonal supplies the prime weights. Both pieces are needed for the comparison.</figcaption>
+</figure>
+<h2>What do the primes two and thirteen charge?</h2>
+<p class="math" data-tex-display="D_p=\ln\frac{2}{|2|_p+|26|_p}" style="--fit:11.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mi>ln</mi><mo>⁡</mo><mfrac><mn>2</mn><mrow><mi mathvariant="normal">∣</mi><mn>2</mn><msub><mi mathvariant="normal">∣</mi><mi>p</mi></msub><mo>+</mo><mi mathvariant="normal">∣</mi><mn>26</mn><msub><mi mathvariant="normal">∣</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">D_p=\ln\frac{2}{|2|_p+|26|_p}</annotation></semantics></math></span></p>
+<p>Use |p|ₚ=1/p at scale one. Compute the total loss and verify the height bound. Then assess a proposed wire family costing at most 1.4n in every summand under the hypotheses of Corollary 1.2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At two both Smith factors have valuation one, giving ln 2. At thirteen the weights are 1 and 1/13, giving ln(13/7). All other losses vanish. The sum ln(26/7) is below ln √104, since (26/7)²&lt;104.</p>
+<p>The shared bit costs half the perimeter times log₂ 2, or 3/2. The <a href="concepts/book-adelic-loss.html#subexponential-wire-sum">two-error corollary</a> would require some summand to reach at least 1.5n−o(n). An eventual upper bound of 1.4n for all summands leaves a constant gap per copy and is impossible under those assumptions.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The numbers belong to distinct problems. A change of logarithm base alone cannot turn one claim into the other." font-family="system-ui, sans-serif">
+<rect x="77" y="16" width="246" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">State the units</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">matrix loss</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">ln(26/7)</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">prime sum</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">wire cost</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">3/2 per copy</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">planar sites</text>
+</svg>
+<figcaption>The numbers belong to distinct problems. A change of logarithm base alone cannot turn one claim into the other.</figcaption>
+</figure>
+</details>
+<p class="reason">A source-based answer should name the law and hypotheses it uses. The next unit applies that discipline to a formal statement where a single change of quantifier alters the mathematical target.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Use the matrix with rows (−3,−6) and (6,−3), again at unit distance and scale one. Give its Smith factors, total prime loss and height check. For n copies of a shared four-valued index on the unit triangle, assess an upper bound 2.95n in every summand under the same asymptotic hypotheses.</p>
+<p><strong>Scoring.</strong> Give 2 points for the integral diagonal, 2 for the losses and height, 2 for the binary cost and rate comparison, and 2 for identifying the assumptions and the two meanings of locality.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Factor out three and use the unit pivot in the remaining matrix. For the triangle find the number of bits carried by a single index.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The determinant is 45 and the factors are 3 and 15. The losses are ln 3 and ln(5/3), totaling ln 5. The squared norm is 90, so ln 5≤ln √90. The shared label has two bits and costs 3 per copy. An eventual 2.95n upper bound contradicts the corollary because its deficit per copy is 0.05.</p>
+<p class="answer-note">The matrix calculation follows from direct weights and arithmetic. The conclusion about all large n is conditional on the cited corollary and its complete hypotheses, including separate maps, both errors and the subexponential count.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, pp. 1–3</a>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">OpenAI · Arithmetic tensor geometry, §1.1 and Corollary 1.2, pp. 1–3</a></p>
+<div class="book-links">
+<a href="a-bound-by-averaging.html">Review · 473 · How can one inequality control every prime?</a>
+<a href="audit-the-two-errors.html">Previous · 479 · Which approximation sequences qualify?</a>
+<a href="one-name-two-files.html">Next · 481 · Which file states the challenge and which supplies the term?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

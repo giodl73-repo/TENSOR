@@ -1,4 +1,4 @@
-"""Reproduce numerical examples from all four volumes with the standard library.
+"""Reproduce numerical examples from all five volumes with the standard library.
 
 Each check names a lesson, computes a witness independently and looks for a
 corresponding result on the page. These are examples, not proofs of the cited
@@ -946,6 +946,541 @@ def polynomial_and_prime_examples(check):
           and counts(43,1)==44 and series(43,2)==[1,0,-43], "21 pairs give 42 points")
 
 
+def prime_list(limit):
+    return [p for p in range(3, limit + 1, 2)
+            if all(p % d for d in range(3, math.isqrt(p) + 1, 2))]
+
+
+def square_signs(p):
+    squares = {x*x % p for x in range(1, p)}
+    return [0] + [1 if t in squares else -1 for t in range(1, p)]
+
+
+def quartic_weights(p, generator):
+    """Powers of the given generator label field elements by fourth roots of unity."""
+    powers = [pow(generator, i, p) for i in range(p-1)]
+    if (p-1) % 4 or len(set(powers)) != p-1:
+        raise ValueError("Need a generator at a prime congruent to 1 modulo 4")
+    weights = [0] * p
+    for i, t in enumerate(powers):
+        weights[t] = (1, 1j, -1, -1j)[i % 4]
+    return weights
+
+
+def jacobi_terms(p, generator):
+    chi = square_signs(p)
+    psi = quartic_weights(p, generator)
+    return [psi[t] * chi[(1-t) % p] for t in range(p)]
+
+
+def norm_pairs(n):
+    """Positive odd coordinate and nonnegative half of the even coordinate."""
+    return [(u, v) for u in range(1, math.isqrt(n)+1, 2)
+            for v in range(math.isqrt(n-u*u)//2+1) if u*u + 4*v*v == n]
+
+
+def signed_trace_examples(check):
+    def orbit(x, p):
+        inverse = pow(x, -1, p)
+        return {x, p-x, inverse, p-inverse}
+
+    check(401, columns(5) == [1,1,2,2,1] and ap(13) == 6
+          and [(5*(-1)**i % 13, 4*5**i % 13) for i in (1,2)] == [(8,7),(5,9)],
+          "first image is (8,7), then (5,9)")
+    heights = columns(17)
+    check(402, orbit(5,17) == {5,7,10,12} and sum(heights[x] for x in orbit(5,17)) == 8
+          and sum(heights[x] for x in orbit(2,17)) == 0, "5,12,7,10")
+    points = [(x,y) for x in (4,13) for y in range(17) if (y*y-x**3+x) % 17 == 0]
+    check(403, points == [(4,3),(4,14),(13,5),(13,12)], "At 13 they are 5 and 12")
+    ordinary = {frozenset(orbit(x,29)) for x in range(2,28) if (x*x+1) % 29}
+    heights = columns(29)
+    sizes = Counter(sum(heights[x] for x in group) for group in ordinary)
+    check(404, sizes == {0:2,8:4} and sum(heights)+1 == 40, "(40−8)/8=4")
+    check(405, [ap(p) for p in (29,41,53)] == [-10,10,14]
+          and counts(53,1) == 40, "N₅₃=54−14=40")
+    check(406, norm_pairs(13) == [(3,1)] and norm_pairs(17) == [(1,2)]
+          and norm_pairs(29) == [(5,1)], "u=5 and v=1")
+    check(407, [a*pow(b,-1,29) % 29 for a,b in [(5,2),(2,5)]] == [17,12]
+          and det([[5,2],[-2,5]]) == 29, "5·5−2·(−2)=29")
+    check(408, norm_pairs(37) == [(1,3)] and norm_pairs(65) == [(1,4),(7,2)]
+          and det([[1,8],[7,4]]) == -52, "Their determinant is −52")
+    check(409, [counts(p,2) for p in (29,41,53)] == [800,1664,2720]
+          and (7+2j)**2 + (7-2j)**2 == 90, "2810−90=2720")
+    check(410, ap(73) == -6 and counts(73,1) == 80 and norm_pairs(73) == [(3,4)],
+          "1+6T+73T²")
+
+    psi = quartic_weights(13,2)
+    check(411, [psi[i] for i in (6,10,8)] == [1j,-1,-1j] and 1j**6 == -1,
+          "60≡8")
+    signs = square_signs(17)
+    check(412, [sum(signs[x] for x in range(17) if x*x % 17 == t)
+                for t in (9,13,3)] == [-2,2,0], "totals are −2, 2 and 0")
+    check(413, Counter(columns(17)) == {0:8,1:3,2:6} and sum(jacobi_terms(17,3)).real == -1,
+          "2·6+3+1=16")
+    check(414, [sum(jacobi_terms(p,g)) for p,g in [(5,2),(13,2),(17,3)]]
+          == [1+2j,-3+2j,-1+4j]
+          and Counter(jacobi_terms(17,3)) == {1:3,-1:4,1j:6,-1j:2,0:2}, "J=−1+4i")
+    check(415, [sum(z**k for z in psi[2:]) for k in (3,4)] == [-1,11],
+          "Removing 1 leaves −1")
+    phases = [sum(cmath.exp(2j*math.pi*c*y/7) for y in range(1,7)) for c in (14,-3)]
+    check(416, abs(phases[0]-6) < 1e-12 and abs(phases[1]+1) < 1e-12,
+          "sums are 6 and −1")
+
+    def gauss(values):
+        return sum(z*cmath.exp(2j*math.pi*k/len(values)) for k,z in enumerate(values))
+
+    chi = square_signs(13)
+    pair = [a*b for a,b in zip(psi, chi)]
+    check(417, all(abs(abs(gauss(c))**2-13) < 1e-12 for c in (psi,chi,pair))
+          and abs(gauss([0,1,1,1,1])+1) < 1e-12, "12+1=13")
+    sign5 = square_signs(5)
+    check(418, abs(gauss(psi)*gauss(chi)-sum(jacobi_terms(13,2))*gauss(pair)) < 1e-12
+          and sum(sign5[x]*sign5[-x] for x in range(5)) == 4
+          and sum(sign5[x]*sign5[1-x] for x in range(5)) == -1, "giving 4+1=5")
+    check(419, sum(jacobi_terms(29,2)) == 5+2j and counts(97,1) == 80
+          and ap(97) == 18, "N₉₇=98−18=80")
+    check(420, Counter(jacobi_terms(37,2)) == {1:9,-1:8,1j:6,-1j:12,0:2}
+          and ap(89) == 10 and counts(89,1) == 80, "1−10T+89T²")
+
+
+def theta_terms(n):
+    """Keep both signs of the vertical index and count an axis point just once."""
+    return [u * (-1 if ((u-1)//2 + v) % 2 else 1)
+            for u, v in norm_pairs(n) for _ in range(2 if v else 1)]
+
+
+def theta_examples(check):
+    from count_points import count_points
+
+    coefficients = eta_coefficients(997)
+    check(421, [coefficients[n] for n in (9,13,17)] == [-3,6,2], "b₁₃=−2+8=6")
+    even = [1]
+    rest = [1]
+    for j in range(1,5):
+        factor = [1] + [0]*(j-1) + [-1]
+        for _ in range(3 if j % 2 == 0 else 0):
+            even = multiply(even, factor, 5)
+        for _ in range(1 if j % 2 == 0 else 2):
+            rest = multiply(rest, factor, 5)
+    check(422, even == [1,0,-3,0,0] and rest == [1,-2,0,0,2]
+          and multiply(even,rest,5) == coefficients[1:18:4], "1,−2,0,0,2")
+    signed_squares = Counter()
+    for v in range(-6,7):
+        signed_squares[4*v*v] += 1 if v % 2 == 0 else -1
+    check(423, [signed_squares[j] for j in (0,4,8,16,36,48,144)] == [1,-2,0,2,-2,0,2],
+          "indices ±6 give +2 at 144")
+    odd = [1]
+    for j in range(1,16):
+        for _ in range(3):
+            odd = multiply(odd, [1]+[0]*(j-1)+[-1], 16)
+    check(424, [odd[k] for k in (0,1,3,6,10,15)] == [1,-3,5,-7,9,-11]
+          and sum(v != 0 for v in odd) == 6, "u=11 and j=5 give −11")
+    check(425, [theta_terms(n) for n in (13,17,29,37)] ==
+          [[3,3],[1,1],[-5,-5],[-1,-1]], "b₂₉=−10 and b₃₇=−2")
+    check(426, theta_terms(85) == [7,7,-9,-9] and coefficients[85] == -4,
+          "b₈₅=−4")
+    primes = prime_list(997)
+    split = [p for p in primes if p % 4 == 1]
+    check(427, all(len(theta_terms(p)) == 2 and theta_terms(p)[0] % 4 == (p+1)//2 % 4
+                   for p in split) and (ap(73),ap(109)) == (-6,6), "traces are −6 and 6")
+    # Three independent calculations. The proofs in the lessons explain the full family.
+    check(428, len(primes) == 167 and len(split) == 80 and all(
+        p+1-count_points(p) == coefficients[p] == sum(theta_terms(p)) for p in primes)
+        and coefficients[113] == -14, "1+14T+113T²")
+    check(429, theta_terms(25) == [-3,-3,5] and theta_terms(169) == [5,5,13]
+          and all(sum(theta_terms(n)) == coefficients[n] for n in range(1,998))
+          and counts(7,2) == 64, "49+1+14=64")
+    check(430, (counts(61,1),ap(61),ap(101),counts(101,2)) == (72,-10,-2,10400)
+          and sum(jacobi_terms(101,2)) == 1+10j, "10201+1+198=10400")
+
+
+def hecke_transfer_examples(check):
+    b = eta_coefficients(13**2 * 5**2)
+
+    def output(p, n):
+        return b[p*n] + (p*b[n//p] if n % p == 0 else 0)
+
+    def phase_average(p, n):
+        return sum(cmath.exp(2j*math.pi*n*j/p) for j in range(p))/p
+
+    check(431, all(abs(phase_average(3,n)-int(n % 3 == 0)) < 1e-12 for n in (2,3,5,9))
+          and [n//3 for n in (2,3,5,9) if n % 3 == 0] == [1,3], "−q+7q³")
+    check(432, [output(5,n) for n in (1,5,13,25)] == [-2,4,-12,2] and output(7,7) == 0,
+          "12+5(−2)=2")
+    check(433, -4*output(17,1) == -8 and all(output(p,n) == b[p]*b[n]
+          for p in (3,5,7,13,17) for n in range(1,100)), "seventeenth coefficient is −8")
+    check(434, [b[5**r] for r in range(5)] == series(5,4)
+          and series(17,3) == [1,2,-13,-60], "2(−13)−17·2=−60")
+    check(435, all(b[m*n] == b[m]*b[n] for m in [1,5,25] for n in [1,13,169])
+          and [b[n] for n in (85,425,75)] == [-4,-2,0], "b₄₂₅=(−1)·2=−2")
+
+    def projective_lines(p):
+        return {frozenset((x*k % p,y*k % p) for k in range(p))
+                for x,y in product(range(p),repeat=2) if x or y}
+
+    check(436, len(projective_lines(5)) == 6 and det([[1,0],[3,5]]) == 5
+          and {(2*k % 5,k) for k in range(5)} == {(x,3*x % 5) for x in range(5)},
+          "basis (1,3),(0,5)")
+
+    # At the root all moves are outward. Else exactly one step can backtrack.
+    layers = [{()}]
+    for _ in range(3):
+        children = {v+(j,) for v in layers[-1] for j in range(6 if not v else 5)}
+        layers.append(children)
+    check(437, list(map(len,layers)) == [1,6,30,150] and len(layers[0] | layers[2]) == 31,
+          "30+1=31")
+    check(438, 4*(3+3*1) == 24 and ap(5)**2-len(layers[1]) == -2 and b[25] == -1,
+          "sphere sum is 4−6=−2")
+    f1 = Q(ap(5),6)
+    f2 = (ap(5)*f1-1)/5
+    check(439, f1 == Q(-1,3) and f2 == Q(-1,15) and 30*f2 == -2
+          and abs((1j/math.sqrt(7))**2 + 1/7) < 1e-12, "f₂=−1/15")
+    check(440, Q(ap(13)**2-14,14*13) == Q(11,91) and
+          (b[289],ap(17)**2-18,counts(17,2)) == (-13,-14,320), "289+1+30=320")
+
+    alpha, beta = 3+2j, 3-2j
+    check(441, (alpha+beta,alpha*beta) == (ap(13),13) and abs(1/alpha-beta/13) < 1e-12
+          and evaluate([5,2,1],-1+2j) == 0, "1+2T+5T²")
+    pair = [-1+2j,-1-2j]
+    weights = [x*y for x in pair for y in pair]
+    check(442, weights == [-3-4j,5,5,-3+4j] and sum(weights) == 4
+          and b[169] == 23, "trace is 4=(−2)²")
+    polynomial = [1]
+    for w in weights:
+        polynomial = multiply(polynomial,[1,-w])
+    check(443, polynomial == [1,-4,-10,-100,625] and (alpha*beta)**4 == 28561,
+          "1,−4,−10,−100,625")
+    check(444, sum(Q(i,j) for i,j in product([2,3],repeat=2)) == Q(25,6)
+          and abs(sum(x/y for x,y in product([alpha,beta],repeat=2))-36/13) < 1e-12,
+          "36/13 and 23/13")
+    jordan = [[2,3],[0,2]]
+    candidates = [[[a,b],[c,d]] for a,b,c,d in product(range(3),repeat=4)]
+    check(445, trace(mm(jordan,jordan)) == 8 and
+          all((mm(jordan,m) == mm(m,jordan)) == (m[1][0] == 0 and m[0][0] == m[1][1])
+              for m in candidates), "4I+12N")
+    check(446, [v for v in product(range(-1,2),repeat=2) if (-v[0],v[1]) == v]
+          == [(0,-1),(0,0),(0,1)] and multiply([1,-5],[1,5,25],3) == [1,0,0],
+          "reciprocal starts 1,5,25")
+    pairs = product([(1,2),(-1,3)],[(1,5),(-1,7)])
+    check(447, [x*y for (a,x),(c,y) in pairs if a*c == 1] == [10,21]
+          and 4*2 == 8, "(1−10T)(1−21T)")
+    monodromy = [[0,1],[0,0]]
+    frobenius = [[2,0],[0,6]]
+    check(448, mm(monodromy,frobenius) == [[3*x for x in row] for row in mm(frobenius,monodromy)]
+          and mm(monodromy,monodromy) == [[0,0],[0,0]], "2=6/3")
+    # Columns of D in the basis 11, 12, 21, 22.
+    action = [[0,1,1,0],[0,0,0,1],[0,0,0,1],[0,0,0,0]]
+    check(449, all((not any(mv(action,v))) == (v[3] == 0 and v[1]+v[2] == 0)
+                   for v in product(range(-2,3),repeat=4))
+          and multiply([1,-4],[1,-12]) == [1,-16,48], "1−16T+48T²")
+    check(450, multiply([1,-9],[1,-45]) == [1,-54,405]
+          and sum(a*c for a,c in product([3,15],repeat=2)) == 324, "1−54T+405T²")
+
+
+def square_table(p, c):
+    """Count square roots of a + bu over F_p with u² = c, a nonsquare."""
+    if pow(c, (p-1)//2, p) != p-1:
+        raise ValueError(f"{c} does not define a quadratic extension at {p}")
+    return Counter(((a*a+c*b*b) % p, 2*a*b % p) for a, b in product(range(p), repeat=2))
+
+
+def analyze_pairs(p, c, d=1):
+    """Enumerate y² = x³ − d²x over F_(p²), retaining one sign per conjugate pair."""
+    squares = square_table(p, c)
+    signs = Counter()
+    n = 1  # infinity
+    for a, b in product(range(p), repeat=2):
+        xa, xb = (a*a+c*b*b) % p, 2*a*b % p
+        size = squares[((xa*a+c*xb*b-d*d*a) % p, (xa*b+xb*a-d*d*b) % p)]
+        n += size
+        if 0 < b <= (p-1)//2:
+            signs[size-1] += 1
+    return signs[1], signs[-1], n
+
+
+def global_sign_examples(check):
+    s3 = square_table(3, 2)
+    s5 = square_table(5, 2)
+    check(451, [s3[x] for x in [(2,0),(0,1),(1,1),(1,2)]] == [2,2,0,0]
+          and s5[(0,1)] == 0 and s5[(2,0)] == 2, "u¹²=−1")
+    swap = [[0,1],[1,0]]
+    check(452, mv(swap,[1,-1]) == [-1,1] and trace(swap) == 0
+          and trace(mm(swap,swap)) == 2, "one orbit of length six")
+
+    def returns(places, r):
+        return sum(d*sign**(r//d) for d,sign in places if r%d == 0)
+
+    orbit_signs = [(1,1),(1,-1)] + [(2,s3[(a,1)]-1) for a in range(3)]
+    check(453, returns(orbit_signs,2) == 0 and
+          [returns([(1,-1),(2,-1),(3,-1)],r) for r in (4,6)] == [3,2],
+          "1−2+3=2")
+    check(454, sum(s5.values()) == 25 and
+          sum(s5[a,b]-1 for a in range(5) for b in (1,2)) == -2, "4+2S=0 from the return rule, so S=−2")
+    check(455, columns(5) == [1,1,2,2,1] and columns(7) == [1,1,0,0,2,2,1],
+          "N₁=8, S₁=0")
+    check(456, multiply([1,-6,13],series(13,2),3) == [1,0,0]
+          and counts(13,2) == 160, "23−36+13=0")
+    alpha = -1+2j
+    check(457, abs(2*(1/alpha**2).real + 6/25) < 1e-12
+          and counts(5,2) == 32 and counts(7,2) == 64, "−6/25")
+    check(458, 2*(alpha**3).real == 22 and (3+2j)**3 == -9+46j
+          and counts(13,3) == 2216, "2197+1+18=2216")
+    check(459, columns(7)[2:6] == [0,0,2,2] and columns(7,3)[2:6] == [2,2,0,0]
+          and sum(columns(5,2))+1 == 4, "It becomes −2, giving 4 points")
+
+    check(460, analyze_pairs(13,2) == (34,44,160)
+          and analyze_pairs(17,3) == (72,64,320), "A=72, B=64")
+
+
+def bundle_examples(check):
+    def lines(q):
+        return {(1,0)} | {(x,1) for x in range(q)}
+
+    check(461, len(lines(3))*5 == 20 and len(lines(5))*(-2) == -12, "6·(−2)=−12")
+    images = {(x % 5,y) for a in range(5) for x,y in [mv([[1,-a],[0,1]],[a,1])]}
+    check(462, images == {(0,1)} and mv([[1,2],[0,1]],[3,1]) == [5,1], "3+2=0")
+
+    def hecke(q, m, f):
+        return sum(f[m+1 if not m or not y else m-1] for x,y in lines(q))
+
+    check(463, [hecke(5,m,[4,-1,3,2]) for m in range(3)] == [-6,23,-3], "3+5·4=23")
+    f = [1,Q(1,2),-2,Q(-11,2)]
+    check(464, all(hecke(3,m,f) == 2*f[m] for m in range(3))
+          and 5*Q(-1,5)+1 == 0, "−11/2+3/2=−4")
+
+    def mul(z, w, p, c):
+        a,b = z
+        x,y = w
+        return (a*x+c*b*y) % p,(a*y+b*x) % p
+
+    def power(z, r, p, c):
+        v = (1,0)
+        for _ in range(r):
+            v = mul(v,z,p,c)
+        return v
+
+    check(465, power((0,1),3,3,-1) == (0,2) and power((1,1),5,5,2) == (1,4),
+          "(1+u)⁵=1−u")
+
+    def closures(p, c):
+        units = set(product(range(p),repeat=2))-{(0,0)}
+        ratios = [power(u,p-1,p,c) for u in units]
+        classes = {frozenset(mul(u,r,p,c) for r in ratios) for u in units}
+        return len(classes), len(set(ratios)), ratios.count((1,0))
+
+    check(466, closures(3,-1) == (2,4,2) and closures(5,2) == (4,6,4),
+          "four classes and four stabilizing changes")
+    perm = [[0,0,1],[1,0,0],[0,1,0]]
+    adjacency = [[0,5,2],[2,0,5],[5,2,0]]
+    check(467, trace(mm(mm(perm,perm),adjacency)) == 6 and trace(mm(perm,adjacency)) == 15,
+          "three backward arrows, giving 15")
+    check(468, [(ap(p),p*p+1-counts(p,2)) for p in (5,13)] == [(-2,-6),(6,10)]
+          and (6**2+10)//2 == 23, "(36−10)/2=13")
+    diag = [[1,0],[0,-1]]
+    check(469, det(diag)**2 == 1 and mv(diag,[1,0]) == [1,0]
+          and all(9**r > 1 for r in range(1,5)), "preserves two lines")
+    check(470, hecke(5,2,[0,-2,0,7]) == -3 and power((2,1),5,5,2) == (2,4)
+          and sum(power((0,b),5,5,2) != (0,b) for b in range(5)) == 4, "7+5(−2)=−3")
+
+
+def adelic_examples(check):
+    def order(n, p):
+        result = 0
+        while n % p == 0:
+            n //= p
+            result += 1
+        return result
+
+    def loss(factors, p, width=1, scale=1):
+        weights = [p**(-order(d,p)*scale/width) for d in factors]
+        return width * math.log(len(weights)/sum(weights))
+
+    m = [[3,-2],[2,3]]
+    check(471, det(m) == 13 and trace(m) == 6 and
+          all(x % 13 == 0 for x in mv(m,[8,-1])) and
+          all(x % 5 == 0 for x in mv([[-1,-2],[2,-1]],[-2,1])),
+          "(−2,1) is a kernel vector")
+    check(472, mm(mm([[1,-1],[-2,3]],m),[[1,5],[0,1]]) == [[1,0],[0,13]]
+          and mm(mm([[1,0],[-2,1]],[[2,4],[4,14]]),[[1,-2],[0,1]]) == [[2,0],[0,6]],
+          "diagonal entries 2 and 6")
+    sheared = mm([[2,0],[0,6]],[[1,0],[1,1]])
+    check(473, math.isclose(loss([2,6],2)+loss([2,6],3),math.log(3))
+          and loss([1,169],13) > loss([1,13],13) and det(sheared) == 12
+          and sum(x*x for row in sheared for x in row) == 76
+          and 9 < 12 < 40, "totaling ln 3")
+    check(474, math.isclose(loss([1,25],5,2),math.log(25/9))
+          and [round(loss([1,9],3,w),3) for w in [1,2]] == [0.588,0.811],
+          "ln(25/9)")
+    check(475, all(math.isclose(loss([1,9],3,2*t,t),2*t*math.log(3/2))
+                   for t in [1,3,6]), "12 ln(3/2)")
+    c = (2+1j)**2*(2-1j)
+    check(476, (2-2) % 5 == 0 and (2+2) % 5 != 0 and abs(c)**2 > 124
+          and math.isclose(math.log(abs(c)),1.5*math.log(5)), "5√5")
+    grid = [Q(t,24) for t in range(25)]
+    check(477, [t for t in grid if max(4-3*t,3*t) <= 2] == [Q(2,3)]
+          and not any(max(2*t,2-2*t) <= Q(3,4) for t in grid),
+          "t=2/3 is forced")
+
+    def elimination(rows):
+        rows = [list(map(Q,row)) for row in rows]
+        rank = 0
+        for col in range(len(rows[0])):
+            pivot = next((k for k in range(rank,len(rows)) if rows[k][col]),None)
+            if pivot is None:
+                continue
+            rows[rank],rows[pivot] = rows[pivot],rows[rank]
+            for j in range(rank+1,len(rows)):
+                scale = rows[j][col]/rows[rank][col]
+                rows[j] = [v-scale*w for v,w in zip(rows[j],rows[rank])]
+            rank += 1
+        return rank
+
+    # Search binary measuring rows as a finite check on both examples. The
+    # all-complex lower bound is proved by the block decomposition on the page.
+    def minimum(q):
+        ij = list(product(range(q),repeat=2))
+        return min(elimination([[int(j == h)*x[q*i+k] for h,k in ij] for i,j in ij])
+                   for x in product(range(2),repeat=q*q) if any(x))
+
+    check(478, minimum(2) == 2 and minimum(3) == 3, "minimum nonzero rank three")
+    check(479, all(Q(math.isqrt(n),2*math.isqrt(n)) == Q(1,2)
+                   and math.isqrt(n)**2 <= n for n in range(1,1025)),
+          "bₙ/qₙ=1/2")
+    check(480, det([[-3,-6],[6,-3]]) == 45 and 2*(9+36) == 90
+          and math.isclose(loss([3,15],3)+loss([3,15],5),math.log(5))
+          and Q(3,2)*2-Q(295,100) == Q(1,20), "losses are ln 3 and ln(5/3)")
+
+
+def source_reading_examples(check):
+    # Offline logical and numerical exercises. The optional check_gln_sources.py
+    # checks the actual pin and target declarations independently.
+    check(481, 3858-29 == 3829, "3858−29=3829")
+
+    def leaf(tree, path):
+        for index in path:
+            tree = tree[int(index)-1]
+        return tree
+
+    before = (("A",("B","C")),("D","E"))
+    after = ("A",(("B","C"),("D","E")))
+    check(482, [leaf(before,p) for p in ("11","121","122","21","22")] == list("ABCDE")
+          and [leaf(after,p) for p in ("211","212","221")] == list("BCD"), ".2.2.1 for D")
+
+    tests = list(product([False,True],repeat=2))
+    implication = lambda d,c: all(not u or v for u,v in zip(d,c))
+    check(483, all(not (implication(d,c) and any(d)) or any(c)
+                   for d,c in product(tests,repeat=2))
+          and implication(tests[0],tests[0]) and not any(tests[0]), "both existence claims fail")
+
+    # Fix a geometric semisimple representation. Exhaust two possible families,
+    # each with I, M, algebraicity and a cuspidal representative as separate bits.
+    families = list(product([False,True],repeat=4))
+    models = set()
+    for irreducible, x, y in product([False,True],families,families):
+        witnesses = [(a,c) for i,m,a,c in (x,y) if i and m]
+        automorphic = bool(witnesses)
+        cuspidal = all(a and (irreducible == c) for a,c in witnesses)
+        conclusion = any(a and (not irreducible or c) for a,c in witnesses)
+        models.add((automorphic,cuspidal,irreducible,conclusion))
+    weights = [(u+Q(1,2)).denominator == 1 for u in (Q(1,2),0)]
+    check(484, weights == [True,False]
+          and all((True,True,r,True) in models and (True,True,r,False) not in models
+                  and (True,False,r,False) in models and (False,True,r,False) in models
+                  for r in (False,True)), "the cuspidal field")
+    check(485, ({2,5} | {3,5}) == {2,3,5} and ({2,7} | {7,11,13}) == {2,7,11,13},
+          "combined exception list is {2,7,11,13}")
+    inverses = [Q(1,d) for d in (3,3,1)]
+    check(486, sum(inverses) == Q(5,3) and math.prod(inverses) == Q(1,9)
+          and multiply([1,Q(-1,2)],[1,Q(-1,5)]) == [1,Q(-7,10),Q(1,10)], "5/3 and product 1/9")
+    obligations = {"continuous","ramified","IsDeRham"}
+    check(487, obligations-{"continuous","ramified","semisimple"} == {"IsDeRham"},
+          "missing evidence is IsDeRham")
+    t, inv = [[3,0],[0,1]], [[Q(1,3),0],[0,1]]
+    check(488, all(mm(mm(t,[[1,2*n],[0,1]]),inv) == [[1,6*n],[0,1]]
+                   for n in range(-6,7)), "T=diag(3,1)")
+    # Exit statuses transcribed from the dated report. Exit 2 here was a
+    # declined export in each con-ron run. This does not invoke any checker.
+    statuses = {"challenge export":0, "comparator":0, "con-leche --compare":0,
+                "con-ron --compare":2, "Lean paranoid":0, "nanoda":0,
+                "con-leche":0, "con-ron":2}
+    declined = {name for name,status in statuses.items() if status == 2}
+    check(489, Counter(statuses.values()) == {0:6,2:2}
+          and declined == {"con-ron --compare","con-ron"}, "8=6+2+0")
+    check(490, Counter(Q(1,n) for n in (2,2,3)) == {Q(1,2):2,Q(1,3):1}
+          and ({3,7} | {2,7}) == {2,3,7}, "{1/2,1/2,1/3}")
+
+
+def twisted_family_examples(check):
+    def sign(n, p):
+        if n % p == 0:
+            return 0
+        return 1 if pow(n,(p-1)//2,p) == 1 else -1
+
+    def twisted_count(d, p):
+        fibers = Counter(y*y % p for y in range(p))
+        return 1 + sum(fibers[(x**3-d*d*x) % p] for x in range(p))
+
+    b = eta_coefficients(350)
+    primes = prime_list(313)
+    check(491, [twisted_count(d,p) for d,p in [(2,5),(2,13),(3,13)]] == [4,20,8],
+          "trace −6 and count 20")
+    check(492, (1+2j)**3+(1-2j)**3 == -22 and -series(5,3)[3] == -12
+          and counts(13,2) == 160, "2(−1)−5·2=−12")
+    check(493, all(any(pow(z,3,p) == 1 for z in range(2,p)) == (sign(-3,p) == 1)
+                   for p in primes if p > 3) and 5**2 % 7 == 4, "both square to 4")
+    z = cmath.exp(2j*math.pi/3)
+    check(494, all(abs((z**n-z**(-n))/(z-z**2)-sign(n,3)) < 1e-11 for n in range(1,300))
+          and [b[n]*sign(n,3) for n in (25,29,45)] == [-1,10,0], "−q²⁵+10q²⁹")
+    c = [v*sign(n,3) for n,v in enumerate(b)]
+    check(495, all(c[p*n]+(p*c[n//p] if n%p == 0 else 0) == c[p]*c[n]
+                   for p in primes if p>3 for n in range(1,350//p+1))
+          and c[289] == -13, "c₂₈₉=−13")
+
+    def gauss(ell, p, root):
+        return sum(sign(x,ell)*pow(root,x,p) for x in range(1,ell)) % p
+
+    check(496, gauss(5,11,3) == 4 and gauss(7,29,16) == 15 and 15**2 % 29 == 22,
+          "225≡22=−7")
+    check(497, all(sign(sign(-1,ell)*ell,p) == sign(p,ell)
+                   for p,ell in permutations(primes,2)) and sign(7,11) == -1, "χ₁₁(7)=−1")
+
+    def multiplier(ell, n):
+        z = cmath.exp(2j*math.pi/ell)
+        sums = [sum(sign(a,ell)*z**(a*r) for a in range(1,ell)) for r in [n,1]]
+        return sums[0]/sums[1]
+
+    check(498, all(abs(multiplier(ell,n)-sign(n,ell)) < 1e-11
+                   for ell in (3,5,7,11,13) for n in range(1,30))
+          and [c[n]*sign(n,5) for n in (13,17,25)] == [-6,2,0], "d=−15")
+    gamma = [[3,1],[800,267]]
+    delta = mm(mm([[1,Q(1,5)],[0,1]],gamma),[[1,Q(-4,5)],[0,1]])
+    first = mm(mm([[1,Q(1,3)],[0,1]],[[1,0],[288,1]]),[[1,Q(-1,3)],[0,1]])
+    check(499, first == [[97,-32],[288,-95]] and det(first) == 1
+          and delta == [[163,-76],[800,-373]] and det(delta) == 1
+          and delta[1][0]%32 == 0 and sign(1,5) == sign(4,5), "−60799+60800=1")
+
+    # Compare two independent computations, direct cubic fibers and a filtered
+    # eta expansion, for every positive odd squarefree m below 100.
+    for m in range(1,100,2):
+        factors = [ell for ell in primes if m%ell == 0]
+        if math.prod(factors) != m:
+            continue
+        d = math.prod(sign(-1,ell)*ell for ell in factors)
+        for p in primes:
+            if m%p == 0:
+                continue
+            trace = p+1-twisted_count(d,p)
+            filtered = b[p]*math.prod(sign(p,ell) for ell in factors)
+            if trace != filtered:
+                raise ValueError(f"Twisted comparison at m={m}, p={p}: {trace} != {filtered}")
+    # Independently count over both extension fields used in the workshop and key.
+    check(500, twisted_count(-15,73) == 68 and twisted_count(-35,181) == 164
+          and twisted_count(-35,43) == 44 and twisted_count(21,61) == 52
+          and analyze_pairs(61,2,21)[2] == 61**2+1-(10**2-122) == 3744
+          and analyze_pairs(181,2,-35)[2] == 181**2+1-(18**2-362) == 32800,
+          "32761+1+38=32800")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -985,7 +1520,15 @@ def verify():
     chart_and_limit_examples(check)
     character_examples(check)
     polynomial_and_prime_examples(check)
-    missing = set(range(1, 401)) - findings.keys()
+    signed_trace_examples(check)
+    theta_examples(check)
+    hecke_transfer_examples(check)
+    global_sign_examples(check)
+    bundle_examples(check)
+    adelic_examples(check)
+    source_reading_examples(check)
+    twisted_family_examples(check)
+    missing = set(range(1, 501)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

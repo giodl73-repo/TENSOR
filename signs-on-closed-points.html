@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>451 · Which field gets to decide the sign? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-5">Langlands path · 17 of 32</a>
+<a aria-label="Previous on the Langlands path · 450 · Workshop · Keep the parameter until the end" href="workshop-before-the-factor.html#langlands-track">Previous · 450</a>
+<a aria-label="Next on the Langlands path · 455 · What survives when the double cover is a cubic?" href="a-cubic-changes-the-product.html#langlands-track">Next · 455</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 451 · Build a global spectrum from places</p>
+<h1>Which field gets to decide the sign?</h1>
+<p>An input can fail the square test today and pass it after a field extension. Decide when to record its sign so that a single Euler factor will predict both tests.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#place-sign">A sign at a closed point</a></p>
+<p>Study y²=x away from zero on the line over the three-element field. Write the nine-element field as a+bi with i²=−1. The <a href="concepts/local-arithmetic-and-frobenius.html#frobenius-orbit">Frobenius orbit</a> of 1+i is the pair 1+i, 1−i, since cubing negates i. A <a href="concepts/function-fields-and-shtukas.html#closed-point">closed point</a> bundles that orbit into one place. The length d of this orbit is its <a href="concepts/book-zeta-lab.html#degree-of-place">degree</a>. Its residue field has 3ᵈ elements and contains both representatives.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The exponent in a square test depends on the third column. A place can carry two geometric inputs but still get just one sign." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three places over the field of three</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">value x</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree d</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">field size</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1+i</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+</svg>
+<figcaption>The exponent in a square test depends on the third column. A place can carry two geometric inputs but still get just one sign.</figcaption>
+</figure>
+<h2>Does the choice of representative matter?</h2>
+<p class="math" data-tex-display="s_v=x^{(3^d-1)/2}" style="--fit:15.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>v</mi></msub><mo>=</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><msup><mn>3</mn><mi>d</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">s_v=x^{(3^d-1)/2}</annotation></semantics></math></span></p>
+<p>Use cyclicity of the nonzero elements to read +1 as square and −1 as nonsquare. Predict the signs of all three rows. Then retest x=2 in the larger field.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At 2 the exponent is one, giving −1 in the three-element field. At i the exponent is four, giving +1. Now (1+i)²=2i, so (1+i)⁴=−4=−1. Cubing this result fixes it, giving the same sign at 1−i. In general the q-power map fixes both possible signs.</p>
+<p>Retest 2 in the field of nine elements. There 2=i² and 2⁴=1. Its original sign describes a single trip around the orbit. The longer test describes two trips.</p>
+<figure>
+<svg viewBox="0 0 400 304" role="img" aria-label="Each vertical arrow joins conjugates. The bottom row includes 2, now a square. The cross excludes zero. The four minus signs form two places." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Signs at a + bi in the field of nine</text>
+<text x="120" y="285" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<circle cx="120" cy="233" r="19" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="120" y="239" font-size="19" fill="#48695d" text-anchor="middle">×</text>
+<text x="63" y="239" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<circle cx="120" cy="153" r="19" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="120" y="160" font-size="22" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<text x="63" y="159" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<line x1="120" y1="97" x2="120" y2="129" stroke="#08614e" stroke-width="2.5"/>
+<line x1="115.03" y1="120.32" x2="120" y2="129" stroke="#08614e" stroke-width="2.5"/>
+<line x1="124.97" y1="105.68" x2="120" y2="97" stroke="#08614e" stroke-width="2.5"/>
+<line x1="124.97" y1="120.32" x2="120" y2="129" stroke="#08614e" stroke-width="2.5"/>
+<line x1="115.03" y1="105.68" x2="120" y2="97" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="120" cy="73" r="19" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="120" y="80" font-size="22" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<text x="63" y="79" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<text x="217" y="285" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<circle cx="217" cy="233" r="19" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="217" y="240" font-size="22" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="217" cy="153" r="19" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="217" y="160" font-size="22" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="217" y1="97" x2="217" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="212.03" y1="120.32" x2="217" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="221.97" y1="105.68" x2="217" y2="97" stroke="#a44320" stroke-width="2.5"/>
+<line x1="221.97" y1="120.32" x2="217" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="212.03" y1="105.68" x2="217" y2="97" stroke="#a44320" stroke-width="2.5"/>
+<circle cx="217" cy="73" r="19" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="217" y="80" font-size="22" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<text x="314" y="285" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<circle cx="314" cy="233" r="19" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="314" y="240" font-size="22" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="314" cy="153" r="19" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="314" y="160" font-size="22" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="314" y1="97" x2="314" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="309.03" y1="120.32" x2="314" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="318.97" y1="105.68" x2="314" y2="97" stroke="#a44320" stroke-width="2.5"/>
+<line x1="318.97" y1="120.32" x2="314" y2="129" stroke="#a44320" stroke-width="2.5"/>
+<line x1="309.03" y1="105.68" x2="314" y2="97" stroke="#a44320" stroke-width="2.5"/>
+<circle cx="314" cy="73" r="19" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="314" y="80" font-size="22" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<text x="31" y="63" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<text x="354" y="285" font-size="19" fill="#133830" text-anchor="middle">a</text>
+</svg>
+<figcaption>Each vertical arrow joins conjugates. The bottom row includes 2, now a square. The cross excludes zero. The four minus signs form two places.</figcaption>
+</figure>
+</details>
+<p class="reason">The sign can be interpreted as a permutation of the two possible y values. That interpretation explains why a repeat visit raises the sign to a power.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the five-element field let u²=2. Find the degree of the place represented by u, the Frobenius image of u, and its sign for y²=x. Compare with the sign at x=2 after extending the field.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The nonzero squares modulo five are 1 and 4. The two new tests in the field of size 25 use exponent 12. Reduce u⁴ first.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since 2 is a nonsquare, u has degree two. We have u⁴=4=−1, hence u⁵=−u and u¹²=−1. Its place has sign −1. The base value 2 has become a square by construction, so its extended test gives +1.</p>
+<p class="answer-note">Testing u with the exponent for five elements produces u²=2, which is neither of the two signs. That is a useful signal to check the field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="one-orbit-one-place.html">Review · 161 · Two roots can mean one place</a>
+<a href="workshop-before-the-factor.html">Previous · 450 · Workshop · Keep the parameter until the end</a>
+<a href="a-swap-in-the-fiber.html">Next · 452 · What does one return do to the two sheets?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

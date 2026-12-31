@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>493 · Can the prime itself predict the sign of −3? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-50">Volume V</a>
+<a href="curriculum.html#unit-50">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 493 · Defend a family of twisted matches</p>
+<h1>Can the prime itself predict the sign of −3?</h1>
+<p>The curve tests −3 modulo p. A modular form can easily test p modulo three. Prove that these questions have the same answer by looking for a third root of unity.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twisted-family.html#third-root-test">A cube-root test for the sign of −3</a></p>
+<p>Fix a prime p&gt;3. The <a href="concepts/fields-curves-and-geometry.html#finite-field">field</a> has a cyclic multiplicative group of order p−1. An element z of order three satisfies z³=1 but z≠1. Factoring z³−1 shows that such elements are exactly the roots of z²+z+1, since substitution of 1 gives 3, which is nonzero here.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The middle test is divisibility of the group size by three. The last test concerns the discriminant of a quadratic equation. We need a bridge in both directions." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two primes, two tests</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">p−1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">order 3?</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">−3 square?</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">16</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+</svg>
+<figcaption>The middle test is divisibility of the group size by three. The last test concerns the discriminant of a quadratic equation. We need a bridge in both directions.</figcaption>
+</figure>
+<h2>How do we turn z into a square root?</h2>
+<p class="math" data-tex-display="(2z+1)^2=4(z^2+z+1)-3" style="--fit:7.31cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>z</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo stretchy="false">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">(2z+1)^2=4(z^2+z+1)-3</annotation></semantics></math></span></p>
+<p>Use the identity forward and backward. Then explain how cyclicity converts existence of z into a residue test on p.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If z²+z+1=0, the identity gives a square root 2z+1 of −3. Conversely from t²=−3 set z=(t−1)/2, which is allowed since p is odd. Now 4(z²+z+1)=0 and z has order three.</p>
+<p>In a cyclic group of size p−1 such an element exists exactly if three divides p−1. Thus χₚ(−3) is +1 for p≡1 modulo three and −1 for p≡2. These are precisely the values of the <a href="concepts/book-reciprocity-lab.html#dirichlet-character">quadratic character modulo three</a> evaluated at p.</p>
+<figure>
+<svg viewBox="0 0 400 258" role="img" aria-label="Each condition is equivalent to the bottom one. This is a concrete reciprocity law with the two primes changing roles." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A sign seen from two sides</text>
+<rect x="16" y="47" width="174" height="88" rx="5" fill="#d5e9dc"/>
+<text x="103" y="80" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">curve side</text>
+<text x="103" y="114" font-size="17" fill="#133830" text-anchor="middle">−3 square mod p</text>
+<line x1="103" y1="139" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="174" y1="185.04" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<line x1="178.91" y1="176.39" x2="184" y2="185" stroke="#08614e" stroke-width="2.4"/>
+<rect x="210" y="47" width="174" height="88" rx="5" fill="#f9deca"/>
+<text x="297" y="80" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">index side</text>
+<text x="297" y="114" font-size="17" fill="#133830" text-anchor="middle">3 divides p−1</text>
+<line x1="297" y1="139" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="221.09" y1="176.39" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<line x1="226" y1="185.04" x2="216" y2="185" stroke="#a44320" stroke-width="2.4"/>
+<rect x="77" y="190" width="246" height="50" rx="5" fill="#133830"/>
+<text x="200" y="222" font-size="20" fill="#fcfbf2" text-anchor="middle" font-weight="650">an element of order 3</text>
+</svg>
+<figcaption>Each condition is equivalent to the bottom one. This is a concrete reciprocity law with the two primes changing roles.</figcaption>
+</figure>
+</details>
+<p class="reason">For d=−3 the twist sign can now be produced by a filter on Fourier indices. We will implement it using two translated copies of the original form.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=7 find an element of order three, then obtain both square roots of −3. At p=11 explain the failure without checking every square. Why was p=3 excluded?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Try z=2 at seven. At eleven use the order of the nonzero group. In characteristic three check whether 1 solves the quadratic.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At seven, 2³=1 and 2≠1, giving t=5. Its negative is 2 and both square to 4=−3 modulo seven. At eleven, three does not divide ten. At three, z²+z+1=(z−1)² and the character at −3 is zero.</p>
+<p class="answer-note">An element satisfying z³=1 may have order one. Excluding z=1 is what turns a cubic equation with an obvious solution into an informative test.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf">Keith Conrad · Finite fields, multiplicative generators</a>
+<a href="https://web.mit.edu/allenees/www/documents/notes/QuadraticReciprocityLawinFiniteFields.pdf#page=3">Allen Lin · Quadratic reciprocity law, finite-field Gauss sum proof</a></p>
+<div class="book-links">
+<a href="a-character-with-four-values.html">Review · 411 · What can a fourth root see that a sign misses?</a>
+<a href="multiply-both-roots.html">Previous · 492 · Which coefficients can detect a quadratic twist?</a>
+<a href="two-translates-make-a-character.html">Next · 494 · How can two shifts reverse selected notes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -325,7 +325,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -338,8 +338,8 @@ def teaching_routes(curriculum, numbers):
         "precision": PRECISION_GUIDE, **ADVANCED_GUIDES,
     }
     units = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8"))
-    if [entry["unit"] for entry in units["units"]] != list(range(11, 41)):
-        raise ValueError("Expected a route for each unit from 11 through 40")
+    if [entry["unit"] for entry in units["units"]] != list(range(11, 51)):
+        raise ValueError("Expected a route for each unit from 11 through 50")
     unit_ids = {entry["unit"]: entry["id"] for entry in units["units"]}
     art = {}
     route_examples = {}
@@ -362,6 +362,8 @@ def teaching_routes(curriculum, numbers):
             related.append("tensor-path")
         if unit in (31, 37, 40):
             related.append("proof-path")
+        if unit >= 41:
+            related.append("langlands-path")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -375,7 +377,7 @@ def teaching_routes(curriculum, numbers):
 
     # Make the continuation discoverable from the existing foundation routes.
     for parent, extras in {
-        "first-class": ("trace-lab", "tensor-path", "proof-path"),
+        "first-class": ("trace-lab", "tensor-path", "proof-path", "langlands-path"),
         "foundations": ("tensor-path", "symmetry-lab"),
         "primes": ("wave-lab",), "geometry": ("fibers-lab",),
         "finite-fields": ("trace-lab", "square-characters"), "modular-forms": ("zeta-lab", "prime-proof"),
@@ -393,7 +395,10 @@ def teaching_routes(curriculum, numbers):
          ("tensor", "tensor-rank-lab", "tensor-frames", "network-lab",
           "comparison-lab", "langlands-capstone")),
         ("proof_path", "curve", 301,
-         ("proof-tools", "square-characters", "prime-proof", "determinant-proofs", "tensor-path")),
+         ("proof-tools", "square-characters", "prime-proof", "determinant-proofs", "tensor-path", "langlands-path")),
+        ("langlands_path", "curve", 401,
+         ("proof-path", "jacobi-sums", "theta-products", "hecke-geometry", "adelic-loss",
+          "reciprocity-source", "twisted-family")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = units[key]
@@ -616,6 +621,8 @@ def portable_lesson(source, snapshot_directory, revision, registered, concepts):
     lesson.head.append(original.title.extract())
     stylesheet = lesson.new_tag("style")
     stylesheet.string = (ROOT / "course.css").read_text(encoding="utf-8-sig")
+    if original.select_one('link[rel="stylesheet"][href="correspondence.css"]'):
+        stylesheet.string += "\n" + (ROOT / "correspondence.css").read_text(encoding="utf-8")
     lesson.head.append(stylesheet)
     for style in original.select("style"):
         lesson.head.append(style.extract())
@@ -639,6 +646,10 @@ def portable_lesson(source, snapshot_directory, revision, registered, concepts):
     # The standalone shortcut and checkbox are replaced by Folio's own route.
     for node in original.select("[data-standalone]"):
         node.decompose()
+    # Embed the course-owned experiment controls for the offline reader.
+    for script in original.select('script[src="experiment.js"]'):
+        del script["src"]
+        script.string = (ROOT / "experiment.js").read_text(encoding="utf-8")
     if original.select_one("script[src]"):
         raise ValueError(f"Portable scripts must be inline: {source.name}")
     scripts = [script.extract() for script in original.select("script")]

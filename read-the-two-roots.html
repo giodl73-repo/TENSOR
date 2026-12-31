@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>441 · What can travel through a two-dimensional parameter? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-4">Langlands path · 13 of 32</a>
+<a aria-label="Previous on the Langlands path · 440 · Workshop · Recover an eigenvalue three ways" href="workshop-the-hecke-operator.html#langlands-track">Previous · 440</a>
+<a aria-label="Next on the Langlands path · 444 · Where do the two fixed directions come from?" href="ratios-on-a-space-of-maps.html#langlands-track">Next · 444</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 441 · Follow the parameter through a tensor</p>
+<h1>What can travel through a two-dimensional parameter?</h1>
+<p>A curve hands us a polynomial. The form hands us a scalar and the weight-two normalization. What exactly must we carry across before we can tensor either answer with another representation?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#local-parameter-package">A two-dimensional parameter at a good place</a></p>
+<p>At a good prime p use the <a href="concepts/book-hecke-eigenvalues.html#hecke-comparison">common scalar</a> a and determinant p. For an operator F on a two-dimensional complex vector space, the <a href="concepts/linear-algebra-and-tensors.html#characteristic-polynomial">characteristic polynomial</a> is X²−aX+p. The polynomial in the Euler factor is P(T)=det(I−TF)=1−aT+pT². At thirteen a=6. Complete the square in the first polynomial.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Read the first row in the eigenvalue variable and the second in the reciprocal variable. Reversing the coefficients changes the roots." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two variables at thirteen</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">constant</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">linear</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">square</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">in X</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">in T</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">13</text>
+</svg>
+<figcaption>Read the first row in the eigenvalue variable and the second in the reciprocal variable. Reversing the coefficients changes the roots.</figcaption>
+</figure>
+<h2>Can two orderings give different local data?</h2>
+<p class="math" data-tex-display="(X-3)^2+4=0" style="--fit:12.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(X-3)^2+4=0</annotation></semantics></math></span></p>
+<p>Find the two eigenvalues and their reciprocals. Predict what switches if the two basis vectors are exchanged. For this lesson semisimple means diagonalizable over the complex numbers.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We get α=3+2i and β=3−2i. Their reciprocals are (3−2i)/13 and (3+2i)/13 because αβ=13. In an eigenbasis F acts by α and β. Swapping the basis conjugates the matrix by the swap matrix, preserving the unordered list, trace and determinant.</p>
+<p>At seven a=0 gives ±i√7. The eigenvalues have magnitude √7 while the roots in T have magnitude 1/√7. Dividing each eigenvalue by √p gives the <a href="concepts/book-langlands-capstone.html#satake-pair">unitarily normalized pair</a> in our convention.</p>
+<figure>
+<svg viewBox="0 0 400 322" role="img" aria-label="The marked lattice points 3±2i are the two eigenvalues at thirteen. Their order is irrelevant. Multiplying their length by itself gives 13." font-family="system-ui, sans-serif">
+<line x1="105.15" y1="24" x2="105.15" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="50.15" x2="321" y2="50.15" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="136.76" y1="24" x2="136.76" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="81.76" x2="321" y2="81.76" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="168.38" y1="24" x2="168.38" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="113.38" x2="321" y2="113.38" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="231.62" y1="24" x2="231.62" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="176.62" x2="321" y2="176.62" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="263.24" y1="24" x2="263.24" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="208.24" x2="321" y2="208.24" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="294.85" y1="24" x2="294.85" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="239.85" x2="321" y2="239.85" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<circle cx="200" cy="145" r="114" fill="none" stroke="#48695d" stroke-width="1.6"/>
+<text x="368" y="151" font-size="17" fill="#133830" text-anchor="middle">Re</text>
+<text x="226" y="19" font-size="17" fill="#133830" text-anchor="middle">Im</text>
+<circle cx="105.15" cy="208.24" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="105.15" cy="81.76" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="136.76" cy="239.85" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="136.76" cy="50.15" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="263.24" cy="239.85" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="263.24" cy="50.15" r="6" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<line x1="294.85" y1="208.24" x2="294.85" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="294.85" cy="208.24" r="6" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<line x1="294.85" y1="81.76" x2="294.85" y2="145" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="294.85" cy="81.76" r="6" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="200" y="304" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">a² + b² = 13</text>
+</svg>
+<figcaption>The marked lattice points 3±2i are the two eigenvalues at thirteen. Their order is irrelevant. Multiplying their length by itself gives 13.</figcaption>
+</figure>
+</details>
+<p class="reason">A polynomial recovers the semisimple conjugacy class. Tensor calculations can now be made by choosing an order, computing in a basis and checking that the answer survives a swap.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=5 and a=−2 write both quadratics, list the two eigenvalues and the two roots in T, and say which pair has product 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use X²+2X+5=(X+1)²+4. Rationalize each reciprocal with the conjugate.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The characteristic polynomial is X²+2X+5 and the denominator is 1+2T+5T². Eigenvalues −1±2i have product 5. The roots in T are (−1∓2i)/5 and have product 1/5.</p>
+<p class="answer-note">Knowing the trace alone would leave the constant term of the characteristic polynomial free. We used the good-prime determinant explicitly.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<div class="book-links">
+
+<a href="workshop-the-hecke-operator.html">Previous · 440 · Workshop · Recover an eigenvalue three ways</a>
+<a href="four-products-three-values.html">Next · 442 · Why does the middle product occur twice?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>474 · What if the same matrix occupies a longer segment? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-48">Volume V</a>
+<a href="curriculum.html#unit-48">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 474 · Measure tensor loss at every prime</p>
+<h1>What if the same matrix occupies a longer segment?</h1>
+<p>Move the two indices apart while keeping every coefficient fixed. Test whether doubling the distance simply doubles the local loss. The direct-sum rule lets us answer exactly.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-loss.html#soft-direct-sum">The width-dependent direct sum</a></p>
+<p>Take diagonal entries 1 and 9. They occupy disjoint coordinate blocks at both endpoints. At prime three and scale one the <a href="concepts/book-comparison-lab.html#normalized-local-loss">scalar values</a> are the logarithms of 1 and 1/9, hence 0 and −ln 9. The <a href="concepts/book-comparison-lab.html#placement-weight">half-perimeter</a> of the segment is its length w. Definition 1.2 in the comparison preprint combines the blocks by a rule depending on w.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Form each weight by exponentiating the scalar value divided by distance. Moving the endpoints changes the weight before the logarithm is taken." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One matrix at two distances</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">w</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight 9</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/9</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+</svg>
+<figcaption>Form each weight by exponentiating the scalar value divided by distance. Moving the endpoints changes the weight before the logarithm is taken.</figcaption>
+</figure>
+<h2>Why does a square root appear?</h2>
+<p class="math" data-tex-display="P_w=w\ln(1+9^{-1/w})" style="--fit:10.31cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>w</mi></msub><mo>=</mo><mi>w</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mn>9</mn><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>w</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_w=w\ln(1+9^{-1/w})</annotation></semantics></math></span></p>
+<p>Here the subscript records distance with scale fixed. The geometric value uses both scalar values zero, giving H=w ln 2. Find H−P at distances one and two. Predict what happens if the legs coincide.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At one the loss is ln(2/(1+1/9))=ln(9/5). At two it is 2 ln(2/(1+1/3))=2 ln(3/2). The latter is smaller than twice the first. Halving the exponent has taken the square root of the old weight.</p>
+<p>At a single location the width-zero rule takes the larger scalar value. Here both H and P become zero. Equivalently the flattened single-site vector has a unit coordinate. The separated two-site rank interpretation has changed.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The last bar is twice the distance-one loss as a prediction. The measured distance-two loss falls short. Values are rounded." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Loss in natural log units</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">w = 0</text>
+<circle cx="108" cy="66" r="4" fill="#48695d"/>
+<text x="116" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">w = 1</text>
+<rect x="108" y="97" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0.588</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">w = 2</text>
+<rect x="108" y="139" width="159.99" height="22" rx="3" fill="#08614e"/>
+<text x="275.99" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0.811</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">twice</text>
+<rect x="108" y="181" width="232" height="22" rx="3" fill="#a44320"/>
+<text x="348" y="198" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">1.176</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The last bar is twice the distance-one loss as a prediction. The measured distance-two loss falls short. Values are rounded.</figcaption>
+</figure>
+</details>
+<p class="reason">Placement affects the geometric and local sides differently when scale is fixed. Next we will move scale and distance together and look for an exact law.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use diagonal entries 1 and 25 at prime five. Compare distance one with distance two at scale one. Which choice gives the larger total loss?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The second weight changes from 1/25 to 1/5. Combine before taking the logarithm and keep the factor w.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At one the loss is ln(25/13). At two it is 2 ln(5/3)=ln(25/9). The latter is larger since 25/9 exceeds 25/13, yet it is less than twice the first loss.</p>
+<p class="answer-note">At width zero use the separate maximum rule. Inserting zero in the exponent denominator would make the formula undefined.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, pp. 1–3</a></p>
+<div class="book-links">
+
+<a href="a-bound-by-averaging.html">Previous · 473 · How can one inequality control every prime?</a>
+<a href="scale-the-locations-too.html">Next · 475 · How can one rule serve every positive scale?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

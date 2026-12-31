@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>417 · How long is a Gauss sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 417 · Turn a count into a Jacobi sum</p>
+<h1>How long is a Gauss sum?</h1>
+<p>A sum of p−1 complex numbers of length one could cancel or reinforce itself. We can find its exact length by turning a square array into a list of ratios.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#gauss-sum-norm">The length of a Gauss sum</a></p>
+<p>Let A be a nontrivial multiplicative character on the <a href="concepts/book-wave-lab.html#cyclic-character">cyclic group</a> of nonzero residues, zero at 0. Set G(A)=Σₓ A(x)ζˣ using the <a href="concepts/book-jacobi-sums.html#additive-cancellation">additive phase</a> ζ=exp(2πi/p). Multiply by the complex conjugate. Each pair x,y≠0 gives A(x) times the conjugate of A(y), multiplied by ζ raised to x−y. Since the values have modulus one, the character part is A(x/y).</p>
+<figure>
+<svg viewBox="0 0 400 304" role="img" aria-label="Each cell gives t=x/y modulo 5. The diagonal has t=1. Every other value also occurs once in each column because multiplication by y is invertible." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">t = x/y</text>
+<text x="51" y="61" font-size="16" fill="#08614e" text-anchor="middle">x ↓</text>
+<text x="355" y="62" font-size="16" fill="#08614e" text-anchor="middle">y →</text>
+<text x="126.5" y="61" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<text x="64" y="100.5" font-size="18" fill="#48695d" text-anchor="middle">1</text>
+<rect x="100" y="68" width="53" height="53" rx="5" fill="#f9deca"/>
+<text x="126.5" y="100.5" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="155" y="68" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="181.5" y="100.5" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="210" y="68" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="236.5" y="100.5" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="265" y="68" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="291.5" y="100.5" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<text x="181.5" y="61" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<text x="64" y="155.5" font-size="18" fill="#48695d" text-anchor="middle">2</text>
+<rect x="100" y="123" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="126.5" y="155.5" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="155" y="123" width="53" height="53" rx="5" fill="#f9deca"/>
+<text x="181.5" y="155.5" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="210" y="123" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="236.5" y="155.5" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="265" y="123" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="291.5" y="155.5" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<text x="236.5" y="61" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<text x="64" y="210.5" font-size="18" fill="#48695d" text-anchor="middle">3</text>
+<rect x="100" y="178" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="126.5" y="210.5" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="155" y="178" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="181.5" y="210.5" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="210" y="178" width="53" height="53" rx="5" fill="#f9deca"/>
+<text x="236.5" y="210.5" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="265" y="178" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="291.5" y="210.5" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<text x="291.5" y="61" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<text x="64" y="265.5" font-size="18" fill="#48695d" text-anchor="middle">4</text>
+<rect x="100" y="233" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="126.5" y="265.5" font-size="18" fill="#133830" text-anchor="middle">4</text>
+<rect x="155" y="233" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="181.5" y="265.5" font-size="18" fill="#133830" text-anchor="middle">2</text>
+<rect x="210" y="233" width="53" height="53" rx="5" fill="#d5e9dc"/>
+<text x="236.5" y="265.5" font-size="18" fill="#133830" text-anchor="middle">3</text>
+<rect x="265" y="233" width="53" height="53" rx="5" fill="#f9deca"/>
+<text x="291.5" y="265.5" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Each cell gives t=x/y modulo 5. The diagonal has t=1. Every other value also occurs once in each column because multiplication by y is invertible.</figcaption>
+</figure>
+<h2>How does the diagonal survive the change of variables?</h2>
+<p class="math" data-tex-display="|G(A)|^2=\sum_{t\ne0}A(t)\sum_{y\ne0}\zeta^{(t-1)y}" style="--fit:6.95cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>G</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><mi>A</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><munder><mo>∑</mo><mrow><mi>y</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><msup><mi>ζ</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|G(A)|^2=\sum_{t\ne0}A(t)\sum_{y\ne0}\zeta^{(t-1)y}</annotation></semantics></math></span></p>
+<p>Set x=ty. Evaluate the inner sum first for t=1 and then for t≠1. Predict the sum of A(t) over all t except 0 and 1.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The change from (x,y) to (t,y) is bijective. The diagonal contributes A(1)(p−1)=p−1. At each other t the inner sum is −1. The <a href="concepts/book-jacobi-sums.html#multiplicative-orthogonality">nontrivial character sum</a> over all nonzero t vanishes, so the weights away from 1 total −1. Their contribution is (−1)(−1)=1. Hence |G(A)|²=p.</p>
+<p>At thirteen the same calculation reads 12+1=13 for each of ψ, χ and ψχ, since all three are nontrivial.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The off-diagonal entries can be complex individually. Their aggregate is a positive real unit." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Squared length at thirteen</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">diagonal</text>
+<rect x="108" y="55" width="214.15" height="22" rx="3" fill="#08614e"/>
+<text x="330.15" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">12</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">other</text>
+<rect x="108" y="97" width="17.85" height="22" rx="3" fill="#a44320"/>
+<text x="133.85" y="114" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">total</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">13</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The off-diagonal entries can be complex individually. Their aggregate is a positive real unit.</figcaption>
+</figure>
+<div class="lab">
+<h3>Break the cancellation</h3>
+<p>For each field try powers 1, 2 and 4 of the quartic character. Predict which setting changes the off-diagonal contribution. The graph uses the full complex sum.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="13">13</option><option value="5">5</option><option value="17">17</option><option value="29">29</option><option value="37">37</option>
+</select></label>
+<label>Character power<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">At 13 the diagonal gives 12 and the other terms give 1. Squared length 13 after rounding.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="At 13 the diagonal gives 12 and the other terms give 1. Squared length 13 after rounding." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Squared length of G</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Diagonal</text>
+<line x1="165" y1="78.66666666666667" x2="309.9230769230769" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="316.9230769230769" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">12</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Other</text>
+<line x1="165" y1="142" x2="177.07692307692307" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="184.07692307692307" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Sum</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">13</text>
+</svg>
+<figcaption>The diagonal contains p−1 unit terms. The middle bar is the net contribution from other pairs, computed by removing the diagonal from the squared length.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The Gauss sum itself need not have integer coordinates. Its length will determine the length of the integer-coordinate Jacobi sum through a product identity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the argument at five for the trivial character on the nonzero inputs, extended by zero. Find G directly, then diagnose the line in the proof that changes.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>There are three off-diagonal ratios and each now carries weight 1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The sum of the four nonzero phases is −1. Its squared magnitude is 1. The diagonal contributes 4, but the sum of weights at the other ratios is 3, giving 4−3=1.</p>
+<p class="answer-note">The change of variables still works. Only the nontrivial character cancellation required a hypothesis that the new example lacks.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="a-sum-that-turns.html">Review · 415 · Why does rotating a sum make it vanish?</a>
+<a href="a-phase-for-each-residue.html">Previous · 416 · What makes the nonzero phases sum to −1?</a>
+<a href="group-by-the-total.html">Next · 418 · Where does the Jacobi sum hide in a product?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, k) {
+  const generator = {5:2, 13:2, 17:3, 29:2, 37:2}[p];
+  let real = 0;
+  let imag = 0;
+  let x = 1;
+  for (let j = 0; j < p-1; j++) {
+    const angle = Math.PI * (j*k/2 + 2*x/p);
+    real += Math.cos(angle);
+    imag += Math.sin(angle);
+    x = x * generator % p;
+  }
+  const norm = Math.round(real**2 + imag**2);
+  const other = norm - (p-1);
+  const message = "At " + p + " the diagonal gives " + (p-1) + " and the other terms give " +
+    experiment.signed(other) + ". Squared length " + norm + " after rounding.";
+  const svg = experiment.bars("Squared length of G", [["Diagonal",p-1],["Other",other],["Sum",norm]]);
+  return {message, svg};
+});
+</script>
+</body>
+</html>

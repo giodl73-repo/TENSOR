@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>455 · What survives when the double cover is a cubic? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="langlands-track" class="tensor-track" aria-label="Langlands path" data-standalone>
+<a href="langlands-path.html#stage-5">Langlands path · 18 of 32</a>
+<a aria-label="Previous on the Langlands path · 451 · Which field gets to decide the sign?" href="signs-on-closed-points.html#langlands-track">Previous · 451</a>
+<a aria-label="Next on the Langlands path · 458 · Can a single angle predict every extension?" href="an-exact-wave.html#langlands-track">Next · 458</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-46">Volume V</a>
+<a href="curriculum.html#unit-46">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 455 · Build a global spectrum from places</p>
+<h1>What survives when the double cover is a cubic?</h1>
+<p>Keep the two-sheet idea but replace x by x³−x. A calculation with just two ordinary fibers will detect a nonconstant global product and bring the original TENSOR curve back into view.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-spectra.html#cubic-sign-product">The sign product of a cubic cover</a></p>
+<p>Take the smooth projective curve E over a field of odd size q and the map to the <a href="concepts/fields-curves-and-geometry.html#projective-point">projective line</a> given by x. At 0, 1 and −1 the cubic vanishes and the only root is y=0. There is also <a href="concepts/book-prime-proof.html#cubic-infinity">one point at infinity</a> above infinity. Each contributes equally to both counts over every extension.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Three base values share the first row. Add all six base points, including infinity, before taking the difference." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fibers over the line modulo five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">base x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">x³−x</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">points</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">excess</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0, 1, 4</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1 each</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">∞</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">—</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Three base values share the first row. Add all six base points, including infinity, before taking the difference.</figcaption>
+</figure>
+<h2>What remains after the base factors cancel?</h2>
+<p class="math" data-tex-display="L(T)=Z_E(T)/Z_{\mathbf P^1}(T)" style="--fit:10.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>Z</mi><mi>E</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi>Z</mi><msup><mi mathvariant="bold">P</mi><mn>1</mn></msup></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(T)=Z_E(T)/Z_{\mathbf P^1}(T)</annotation></semantics></math></span></p>
+<p>Write Z for the product of the reciprocal place factors. At every unbranched place v put the sign of x³−x in the residue field. Predict the first coefficient at q=5 and give a product formula valid at every degree.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The six base points have 8 points above them. Thus S₁=8−6=2. In the quotient the two unbranched rational places give (1−T)⁻², whose linear coefficient is 2. Each of the other four ratios is one.</p>
+<p>At a degree-d unbranched place the roots are fixed or exchanged on return. The <a href="concepts/book-global-spectra.html#fiber-sign-line">difference line</a> gives 1/(1−sᵥTᵈ) after division. Multiplying these factors over all unbranched places gives exactly L, since the branch factors cancel.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="The two positive signs determine the linear term. Finding the quadratic term will require new places or a theorem about the curve." font-family="system-ui, sans-serif">
+<rect x="73.5" y="16" width="253" height="45" rx="5" fill="#133830"/>
+<text x="200" y="45" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Two unbranched fibers</text>
+<line x1="200" y1="62" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="111.85" y1="83.71" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<line x1="114.75" y1="93.22" x2="105" y2="91" stroke="#08614e" stroke-width="2.4"/>
+<rect x="17" y="95" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="122" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">x = 2</text>
+<line x1="105" y1="137" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="145.32" x2="105" y2="154" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="157" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="184" font-size="18" fill="#08614e" text-anchor="middle">y = ±1</text>
+<line x1="105" y1="199" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="100.03" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<line x1="109.97" y1="207.32" x2="105" y2="216" stroke="#08614e" stroke-width="1.8"/>
+<rect x="17" y="219" width="176" height="41" rx="5" fill="#d5e9dc"/>
+<text x="105" y="246" font-size="18" fill="#08614e" text-anchor="middle">sign +1</text>
+<line x1="200" y1="62" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="285.25" y1="93.22" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.15" y1="83.71" x2="295" y2="91" stroke="#a44320" stroke-width="2.4"/>
+<rect x="207" y="95" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="122" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">x = 3</text>
+<line x1="295" y1="137" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="145.32" x2="295" y2="154" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="157" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="184" font-size="18" fill="#a44320" text-anchor="middle">y = ±2</text>
+<line x1="295" y1="199" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="290.03" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<line x1="299.97" y1="207.32" x2="295" y2="216" stroke="#a44320" stroke-width="1.8"/>
+<rect x="207" y="219" width="176" height="41" rx="5" fill="#f9deca"/>
+<text x="295" y="246" font-size="18" fill="#a44320" text-anchor="middle">sign +1</text>
+</svg>
+<figcaption>The two positive signs determine the linear term. Finding the quadratic term will require new places or a theorem about the curve.</figcaption>
+</figure>
+</details>
+<p class="reason">The coefficients of this global ratio encode extension counts over one fixed finite field. It will turn out to be the very polynomial that appears in a local denominator when we vary rational primes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the rational-fiber check over seven elements. Name the four unbranched inputs, find their signs and decide what you can conclude about L.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The nonzero squares are 1, 2 and 4. The cubic values at 2, 3, 4 and 5 can be paired by negation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At x=2,3,4,5 the residues are 6, 3, 4 and 1, with signs −,−,+,+. There are 4 branch points and 4 more points in the ordinary fibers. Thus N₁=8, S₁=0 and L has zero linear coefficient. The first count alone gives no reason for the entire ratio to be one.</p>
+<p class="answer-note">A vanishing linear term says that the rational signs balance. The degree-two factors can change the next coefficient.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="a-swap-in-the-fiber.html">Review · 452 · What does one return do to the two sheets?</a>
+<a href="disappearing-euler-product.html">Previous · 454 · How can infinitely many factors multiply to one?</a>
+<a href="one-polynomial-two-addresses.html">Next · 456 · How can a global product be one local denominator?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>415 · Why does rotating a sum make it vanish? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-42">Volume V</a>
+<a href="curriculum.html#unit-42">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 415 · Turn a count into a Jacobi sum</p>
+<h1>Why does rotating a sum make it vanish?</h1>
+<p>A complex number that equals its own quarter turn has to be zero. We can use that observation on a whole sum even when drawing every term would be impractical.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-jacobi-sums.html#multiplicative-orthogonality">Cancellation of a nontrivial character</a></p>
+<p>Let A be a multiplicative character and S its sum over nonzero inputs. For the <a href="concepts/book-jacobi-sums.html#quartic-character">quartic character</a> at five, multiplying the input by 2 sends 1,2,4,3 cyclically to 2,4,3,1. The weights move together around a square. The list changes order yet its sum stays put.</p>
+<figure>
+<svg viewBox="0 0 400 313" role="img" aria-label="Multiplication by 2 moves each label forward a quarter turn. The new list uses every old label once." font-family="system-ui, sans-serif">
+<circle cx="200" cy="157" r="85" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<line x1="200" y1="157" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="272.32" y1="161.97" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="272.32" y1="152.03" x2="281" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="285" cy="157" r="7" fill="#08614e"/>
+<text x="255" y="147" font-size="20" fill="#08614e" text-anchor="middle">1</text>
+<text x="321" y="164" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<line x1="200" y1="157" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<line x1="204.97" y1="84.68" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<line x1="195.03" y1="84.68" x2="200" y2="76" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="200" cy="72" r="7" fill="#a44320"/>
+<text x="186" y="108" font-size="20" fill="#a44320" text-anchor="middle">i</text>
+<text x="200" y="43" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<line x1="200" y1="157" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="127.68" y1="152.03" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<line x1="127.68" y1="161.97" x2="119" y2="157" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="115" cy="157" r="7" fill="#08614e"/>
+<text x="145" y="147" font-size="20" fill="#08614e" text-anchor="middle">−1</text>
+<text x="79" y="164" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<line x1="200" y1="157" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<line x1="195.03" y1="229.32" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<line x1="204.97" y1="229.32" x2="200" y2="238" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="200" cy="242" r="7" fill="#a44320"/>
+<text x="186" y="218" font-size="20" fill="#a44320" text-anchor="middle">−i</text>
+<text x="200" y="285" font-size="22" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<circle cx="200" cy="157" r="4" fill="#08614e"/>
+</svg>
+<figcaption>Multiplication by 2 moves each label forward a quarter turn. The new list uses every old label once.</figcaption>
+</figure>
+<h2>What would go wrong with a constant weight?</h2>
+<p class="math" data-tex-display="S=\sum_{x\ne0}A(ux)=A(u)S" style="--fit:9.04cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><mi>A</mi><mo stretchy="false">(</mo><mi>u</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">S=\sum_{x\ne0}A(ux)=A(u)S</annotation></semantics></math></span></p>
+<p>Identify the step using a <a href="concepts/book-proof-tools.html#finite-permutation">permutation</a> and the step using multiplication of character values. Predict the sum for A=ψ² and for A=ψ⁴ on the nonzero inputs at five.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For u≠0 we can divide by u to recover every x. Thus the middle sum equals S. Factoring out A(u) gives (1−A(u))S=0. If A is nontrivial there is a u with A(u)≠1, forcing S=0. Here ψ²(2)=−1, so its sum vanishes too.</p>
+<p>The fourth power ψ⁴ is the constant one on the group. Its sum is 4 and our equality just says S=S. One must find a multiplier that actually changes the weights.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The first two columns of weights cancel. In the last column all four nonzero inputs now point in the same direction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Character powers at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ψ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ψ²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ψ⁴</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="252" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="109" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="252" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="278" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>The first two columns of weights cancel. In the last column all four nonzero inputs now point in the same direction.</figcaption>
+</figure>
+</details>
+<p class="reason">The same permutation proof works for many characters. We will use it to add all terms except one in a squared length.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Modulo thirteen let ψ(2)=i. Sum ψ³(t) over all nonzero t other than 1. Then do the same for ψ⁴.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Restore the term at 1 first. Both characters take the value 1 there.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since ψ³(2)=−i, its full sum vanishes. Removing 1 leaves −1. The fourth power has twelve unit terms, leaving 11 after removing one.</p>
+<p class="answer-note">A nontrivial character cancels over the entire group. Omitting one input changes the answer even when that input looks unremarkable.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf">Keith Conrad · Gauss and Jacobi sums, §2</a></p>
+<div class="book-links">
+<a href="multiply-the-square-signs.html">Review · 362 · Why does a nonsquare flip the whole table?</a>
+<a href="trace-a-jacobi-sum.html">Previous · 414 · Can a walk on squared paper count a curve?</a>
+<a href="a-phase-for-each-residue.html">Next · 416 · What makes the nonzero phases sum to −1?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

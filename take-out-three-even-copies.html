@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>422 · Why set aside three copies of every even factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-43">Volume V</a>
+<a href="curriculum.html#unit-43">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 422 · Match the form at every odd prime</p>
+<h1>Why set aside three copies of every even factor?</h1>
+<p>Four copies of an even factor sound like too many for a formula about two squares. Allocate three copies to one series and the last one to another. Predict which powers disappear before we recognize the two series.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-products.html#theta-factorization">Separating even and odd factors</a></p>
+<p>Write f=qAB. Here Q=q⁴, A is the product of (1−Q²ᵐ)³ over m≥1 and B is the product of (1−Q²ᵐ)(1−Q²ᵐ⁻¹)². In these expressions 2m and 2m−1 are the exponents. Use the <a href="concepts/book-theta-products.html#eta-coefficient-ledger">ledger for f/q</a> to inspect the first six degrees.</p>
+<figure>
+<svg viewBox="0 0 400 310" role="img" aria-label="Each disk is a factor 1−Qᵈ, with d given at left. Odd and even degrees alternate between two and four copies." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Copies in the original product</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">2</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<circle cx="180" cy="108" r="10" fill="#08614e"/>
+<circle cx="209" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">3</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">4</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<circle cx="151" cy="192" r="10" fill="#08614e"/>
+<circle cx="180" cy="192" r="10" fill="#08614e"/>
+<circle cx="209" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">5</text>
+<circle cx="122" cy="234" r="10" fill="#08614e"/>
+<circle cx="151" cy="234" r="10" fill="#08614e"/>
+<text x="365" y="240" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="92" y="282" font-size="17" fill="#133830" text-anchor="end">6</text>
+<circle cx="122" cy="276" r="10" fill="#08614e"/>
+<circle cx="151" cy="276" r="10" fill="#08614e"/>
+<circle cx="180" cy="276" r="10" fill="#08614e"/>
+<circle cx="209" cy="276" r="10" fill="#08614e"/>
+<text x="365" y="282" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Each disk is a factor 1−Qᵈ, with d given at left. Odd and even degrees alternate between two and four copies.</figcaption>
+</figure>
+<h2>Does this rearrangement change a coefficient?</h2>
+<p class="math" data-tex-display="f(q)=q\,A(Q)B(Q)" style="--fit:11.42cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mtext> </mtext><mi>A</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo><mi>B</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(q)=q\,A(Q)B(Q)</annotation></semantics></math></span></p>
+<p>For a cutoff d, check each factor 1−Qʲ with j≤d. Predict the degrees below five that can occur in A. Then compute the first five coefficients of B.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>An even degree supplies three copies to A and one to B. An odd degree supplies zero to A and two to B. This verifies the equality at every <a href="concepts/book-analytic-proofs.html#coefficient-stabilization">finite cutoff</a>. Through degree four we have A=(1−Q²)³(1−Q⁴)³, giving 1−3Q² with zero Q⁴ coefficient because 3−3=0.</p>
+<p>For B, multiply (1−Q)²(1−Q²) to get 1−2Q+2Q³−Q⁴. Multiplying by (1−Q³)² cancels the cubic and leaves 3Q⁴. The factor 1−Q⁴ leaves 2Q⁴. Thus the first five coefficients of B are 1,−2,0,0,2.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Read down each column. The two lists reassemble the original multiplicities. The values in a row count factors before expansion." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The split by degree</text>
+<rect x="17" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="42.29" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="69.57" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="94.86" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="122.14" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="147.43" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="174.71" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="227.29" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="252.57" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="279.86" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="305.14" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5</text>
+<rect x="332.43" y="47" width="50.57" height="39" rx="3" fill="#08614e"/>
+<text x="357.71" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">6</text>
+<rect x="17" y="88" width="50.57" height="39" rx="3" fill="#d5e9dc"/>
+<text x="42.29" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<rect x="69.57" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="94.86" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="122.14" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="147.43" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="174.71" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="227.29" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="252.57" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="279.86" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="305.14" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="332.43" y="88" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="357.71" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="50.57" height="39" rx="3" fill="#d5e9dc"/>
+<text x="42.29" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<rect x="69.57" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="94.86" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="122.14" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="147.43" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="174.71" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="227.29" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="252.57" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="279.86" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="305.14" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="332.43" y="129" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="357.71" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="50.57" height="39" rx="3" fill="#d5e9dc"/>
+<text x="42.29" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="69.57" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="94.86" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="122.14" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="147.43" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="174.71" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="227.29" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="252.57" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="279.86" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="305.14" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="332.43" y="170" width="50.57" height="39" rx="3" fill="#fcfbf2"/>
+<text x="357.71" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>Read down each column. The two lists reassemble the original multiplicities. The values in a row count factors before expansion.</figcaption>
+</figure>
+</details>
+<p class="reason">The zeros in B are the first clue that it sees square exponents. We will identify B first, then read qA from a derivative.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Using only the two short expansions, recover the coefficients at q⁹, q¹³ and q¹⁷. Explain why dropping the q outside AB would give the wrong indices.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Find degrees 2,3,4 in the product. The only nonconstant term of A through this cutoff is −3Q².</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get −3 from −3·1, 6 from (−3)(−2) and 2 from 1·2. Skipping the leading q would put the 6 at q¹². The outer q makes the degrees 1+4j, so the resulting list is b₉=−3, b₁₃=6, b₁₇=2.</p>
+<p class="answer-note">The powers Qʲ and qʲ live on different scales. Multiplying by q shifts the final exponent after rescaling.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/">LMFDB · Newform 32.2.a.a and its eta product</a>
+<a href="https://dlmf.nist.gov/20.5#E4">NIST DLMF 20.5.4 · Product for the fourth theta function</a>
+<a href="https://dlmf.nist.gov/20.4#E2">NIST DLMF 20.4.2 · Derivative of the first theta function at zero</a></p>
+<div class="book-links">
+<a href="the-second-zero.html">Review · 396 · Which coefficients cannot appear at all?</a>
+<a href="price-a-power-of-q.html">Previous · 421 · What does the product pay for q¹³?</a>
+<a href="even-squares-have-two-signs.html">Next · 423 · Why does a square carry two votes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

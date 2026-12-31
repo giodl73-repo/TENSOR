@@ -1,8 +1,30 @@
 # TENSOR curriculum review
 
-## Four volumes and two shorter paths
+## Volume V and the Langlands path
 
-The [400-lesson course](curriculum.html) now gives a reader two ways to revisit its central examples. The [tensor path](tensor-path.html) goes from a price table to the tools for understanding tensor arguments. The [proof path](proof-path.html) starts with a point count and asks why a match with a modular form persists for an infinite set of primes. Use the [proof book](proof-book.html) for all ten new units, including the geometry and representation theory between the two ends of this argument.
+[Lesson 400](workshop-prove-the-prime-match.html) proves two zeros for primes congruent to three modulo four. At [five](five-breaks-the-pair.html) both measurements are −2. What carries the sign from the curve to the form? The [correspondence book](correspondence-book.html) follows that question to a proof for the running curve at every odd prime. A second test changes both the curve and the form. The [32-lesson path](langlands-path.html) selects eight stages. Use the ten full units for the intervening arguments.
+
+| Review lens | Page evidence and revision | Test with a learner |
+| --- | --- | --- |
+| Visual Linear Algebra | The [shtuka diagram](a-moving-line-on-the-curve.html) distinguishes the two modifications from the closing map. In the [triangle example](a-slice-that-cuts-miss.html), aligned labels let the reader locate the two copies of a selected matrix entry and compare their ranks with one diagonal slice. | Cover the second figure. Have the learner draw the two copies and explain why a change of basis cannot remove the rank obstruction. |
+| Algebra and Symmetry | The [inertia table](a-line-returns-after-tensoring.html) now separates signs from Frobenius weights. In the [monodromy example](two-ways-to-move-a-slot.html) the reader must first find the kernel. A product of two local denominators loses information needed for that calculation. | Give two nontrivial sign lines with new weights. Ask which product remains fixed and what its eigenvalue is. |
+| Problem Solving | [Workshop 410](workshop-the-sign-of-a-trace.html) leaves a gap on purpose. The congruence selects a sign once the magnitude is known. [Workshop 420](workshop-the-jacobi-walk.html) supplies the magnitude. Each of the [ten workshops](instructor.html#correspondence-workshops) has an eight-point key. The [detachable key](output/pdf/defend-the-twist.pdf) tests the final argument at 61. | Give the two sides of the worksheet to different readers. Ask each to justify the sign before comparing answers. Ask why 39 and −22 play different roles. |
+| Abstraction and Connections | [The tree](count-walks-or-neighbors.html) separates all two-step walks from the sphere sum. The [function-field comparison](which-correspondence-applies.html) asks which theorem applies. [Workshop 480](workshop-two-local-questions.html) separates a place of a number field from the location of a tensor leg. | Ask which quantities should be compared at a good prime. Change one hypothesis and ask the learner to identify the first inference that fails. |
+| Mathematics and Evidence | [Workshop 430](workshop-all-odd-primes.html) lists the supplied inputs. [Workshop 500](workshop-a-family-of-matches.html) gives a level that works and excludes primes dividing 2m. [Lesson 489](a-verdict-has-an-address.html) separates the dated checker report from the [source-text check](check_gln_sources.py). | Ask for the hypotheses and quantifier in the formal matching field. Ask which would still need proof after computing a thousand examples. |
+| Browser and Classroom | All 100 pages have two captioned comparisons and a visible route to a worked concept before the first reveal. The 25 experiments have a third diagram and a fixed result. The phone, keyboard, script-free and print checks are recorded in [acceptance](../acceptance/tensor.md#volume-v-and-the-langlands-path). | Watch a reader follow one unfamiliar term on a phone and return to the question. Time a workshop without allowing the key until the learner has committed to an answer. |
+
+The [rubric](lesson-rubric.md) requires 24/32, at least 3/4 for reason to read and correctness, and resolution of all blockers. The [100 new scorecards](lesson-scores.json) range from 26 to 31 and average 29.27. Every dimension scored at least 3. All browser and teaching scores remain at 3 pending learner or instructor feedback. These are editorial judgments. Independent proof review, classroom timing and evidence of transfer remain open.
+
+### First two learner checks
+
+The two pages at 26/32 are a useful place to start a classroom trial.
+
+- In [lesson 468](which-degree-holds-the-wave.html), give the reader the counts at 13 and 13². Ask them to label the contributions in degrees zero, one and two before reconstructing the local polynomial. Check which Frobenius convention they use.
+- In [lesson 487](unpack-geometric.html), cover the source labels. Ask which statement requires semisimplicity explicitly and which part of the geometric hypothesis still needs evidence after proving continuity and finite ramification.
+
+## Review of Volume IV and the two earlier paths
+
+The first [400 lessons](curriculum.html) gave a reader two ways to revisit its central examples. The [tensor path](tensor-path.html) goes from a price table to the tools for understanding tensor arguments. The [proof path](proof-path.html) starts with a point count and asks why a match with a modular form persists for an infinite set of primes. Use the [proof book](proof-book.html) for all ten units in Volume IV, including the geometry and representation theory between the two ends of this argument.
 
 | Review lens | What changed in Volume IV | How to test with a learner |
 | --- | --- | --- |
@@ -13,7 +35,7 @@ The [400-lesson course](curriculum.html) now gives a reader two ways to revisit 
 | Mathematics and Evidence | The examples reproduce selected results and test the two zero calculations independently at the applicable primes through 127. The proof identifies the given product identity and states the congruence restriction. | Ask why a finite computation cannot settle the whole family. Require a separate justification for why there are infinitely many eligible primes. |
 | Browser and Classroom | In 58 lessons the new refresher link was initially inside a closed explanation. The key link now appears before the reveal in all 100. Both paths work with scripts off, and browser checks cover the links, keyboard, progress and narrow displays. | Ask a reader on a physical phone to explain the first unfamiliar term, open its worked example and return to the original step. |
 
-The [400 refreshers](index.html#concepts) pair definitions with examples and a route back. Add a card when a learner has a distinct question. The [rubric](lesson-rubric.md) covers eight dimensions. The latest 100 scorecards range from 26 to 31 out of 32, averaging 29.01. These are editorial self-assessments. Classroom timing, student transfer and independent specialist review remain open.
+The first [400 refreshers](index.html#concepts) pair definitions with examples and a route back. Add a card when a learner has a distinct question. The [rubric](lesson-rubric.md) covers eight dimensions. The Volume IV scorecards range from 26 to 31 out of 32, averaging 29.01. These are editorial self-assessments. Classroom timing, student transfer and independent specialist review remain open.
 
 ## Review of Volumes I–III
 

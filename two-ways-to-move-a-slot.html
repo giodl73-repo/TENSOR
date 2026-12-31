@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>449 · Which mixed vector does monodromy kill? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="correspondence-book.html#unit-45">Volume V</a>
+<a href="curriculum.html#unit-45">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume V · Lesson 449 · Follow the parameter through a tensor</p>
+<h1>Which mixed vector does monodromy kill?</h1>
+<p>We removed one line with one arrow. Tensor the example with itself. A second fixed direction appears because two paths end at the same place with opposite coefficients.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-transfer.html#tensor-monodromy">The sum of the two slot actions</a></p>
+<p>Keep p=5, F=diag(1,5), trivial inertia and the <a href="concepts/book-tensor-transfer.html#monodromy-kernel">arrow</a> Ne₂=e₁, Ne₁=0. Write ij for eᵢ⊗eⱼ. The operator D on the tensor square acts in each slot in turn and adds the results. For instance D(22)=12+21.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Each downward edge applies N in one slot. Add the outgoing terms. The two middle arrows share a destination." font-family="system-ui, sans-serif">
+<line x1="172.96" y1="68" x2="120.96" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="123.97" y1="106.46" x2="120.96" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="130.71" y1="113.76" x2="120.96" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="120.96" y1="162" x2="172.96" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<line x1="163.29" y1="210.47" x2="172.96" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<line x1="170.24" y1="203.38" x2="172.96" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<line x1="227.04" y1="68" x2="279.04" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="269.29" y1="113.76" x2="279.04" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="276.03" y1="106.46" x2="279.04" y2="116" stroke="#08614e" stroke-width="2.4"/>
+<line x1="279.04" y1="162" x2="227.04" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<line x1="229.76" y1="203.38" x2="227.04" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<line x1="236.71" y1="210.47" x2="227.04" y2="213" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="200" cy="42" r="28" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="200" y="49" font-size="20" fill="#133830" text-anchor="middle" font-weight="650">22</text>
+<circle cx="96" cy="140" r="28" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="96" y="147" font-size="20" fill="#133830" text-anchor="middle" font-weight="650">12</text>
+<circle cx="304" cy="140" r="28" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="304" y="147" font-size="20" fill="#133830" text-anchor="middle" font-weight="650">21</text>
+<circle cx="200" cy="237" r="28" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="200" y="244" font-size="20" fill="#133830" text-anchor="middle" font-weight="650">11</text>
+</svg>
+<figcaption>Each downward edge applies N in one slot. Add the outgoing terms. The two middle arrows share a destination.</figcaption>
+</figure>
+<h2>Can cancellation create a new survivor?</h2>
+<p class="math" data-tex-display="D=N\otimes I+I\otimes N" style="--fit:11.65cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>⊗</mo><mi>I</mi><mo>+</mo><mi>I</mi><mo>⊗</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">D=N\otimes I+I\otimes N</annotation></semantics></math></span></p>
+<p>Compute D on all four basis tensors. For a general vector a·11+b·12+c·21+d·22, find exactly the conditions for its image to vanish.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>We have D(11)=0, D(12)=D(21)=11 and D(22)=12+21. The image is (b+c)·11+d(12+21). The two output vectors are independent, so d=0 and c=−b. Thus the kernel has basis 11,12−21. Their Frobenius weights are 1 and 5. With trivial inertia the denominator is (1−T)(1−5T).</p>
+<p>The first line lies in ker N tensor ker N. The second is the <a href="concepts/book-tensor-powers.html#exterior-square">alternating line</a>, which becomes visible only after the two slot actions have been added.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Equal Frobenius weights do not imply equal behavior under D. The difference survives and the sum moves." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two middle directions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">vector</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">D sends to</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12+21</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2·11</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12−21</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+</svg>
+<figcaption>Equal Frobenius weights do not imply equal behavior under D. The difference survives and the sum moves.</figcaption>
+</figure>
+<div class="lab">
+<h3>Cancel two arrows</h3>
+<p>Set the coefficient of 11 to zero and vary b, c and d in b·12+c·21+d·22. First make the 11 output vanish. Can it vanish while the full image stays nonzero?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>b<select>
+<option value="1">1</option><option value="0">0</option><option value="-1">−1</option><option value="2">2</option>
+</select></label>
+<label>c<select>
+<option value="-1">−1</option><option value="0">0</option><option value="1">1</option><option value="-2">−2</option>
+</select></label>
+<label>d<select>
+<option value="0">0</option><option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Image coefficients 0, 0, 0. In the kernel.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Image coefficients 0, 0, 0. In the kernel." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">In the kernel</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">11</text>
+<circle cx="165" cy="78.66666666666667" r="4" fill="#08614e"/>
+<text x="172" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">12</text>
+<circle cx="165" cy="142" r="4" fill="#a44320"/>
+<text x="172" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">21</text>
+<circle cx="165" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="172" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The coefficients of the three displayed outputs must all vanish to put the input in the kernel. There is no 22 output.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This calculation explains why local tensor constructions are performed on the full parameter. Even knowing every original factor and its degree would leave the extra kernel line unjustified.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change F to diag(2,6) at three. Keep the arrow. Find both weights on ker D, the denominator and the polynomial one would get by tensoring the two kernels first.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The matrix of D has stayed fixed. Reuse its kernel basis, then multiply the new Frobenius weights in each slot.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The weights are 2²=4 and 2·6=12. The denominator is (1−4T)(1−12T)=1−16T+48T². Tensoring the two original kernels first would give only 1−4T.</p>
+<p class="answer-note">Using N⊗N would kill both individual mixed basis vectors. That is a different operator, with the wrong kernel dimension.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Alexander Paulin · Number theory notes, §11, L-factors and conductors</a></p>
+<div class="book-links">
+<a href="a-line-returns-after-tensoring.html">Review · 447 · How can two invisible lines produce a factor?</a>
+<a href="the-monodromy-arrow.html">Previous · 448 · What can an arrow remove from an Euler factor?</a>
+<a href="workshop-before-the-factor.html">Next · 450 · Workshop · Keep the parameter until the end</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (b, c, d) {
+  const {bars, signed} = experiment;
+  const image = [b+c, d, d];
+  const status = image.every(x => x === 0) ? "In the kernel" : "Outside the kernel";
+  const message = "Image coefficients " + image.map(signed).join(", ") + ". " + status + ".";
+  const svg = bars(status, [["11",b+c],["12",d],["21",d]]);
+  return {message, svg};
+});
+</script>
+</body>
+</html>
