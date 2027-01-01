@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>740 · Workshop · Decide how many edge directions survive · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-4">Spectra path · 14 of 32</a>
+<a aria-label="Previous on the Spectra path · 736 · What changes when we mark a single neighbor?" href="mark-a-neighbor.html#spectra-track">Previous · 736</a>
+<a aria-label="Next on the Spectra path · 743 · Which diagonal values are forced to be zero?" href="when-the-diagonal-must-vanish.html#spectra-track">Next · 743</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 740 · Resolve a vertex value into two edge directions</p>
+<h1>Workshop · Decide how many edge directions survive</h1>
+<p>Three records say that only one direction was found. In one record the observer simply picked a root. In another a second eigenline does not exist. In the third the two starting vectors coincide. Write a report that distinguishes these observations.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#edge-refinement-test">The marked-space test</a></p>
+<p>Work at three, mark the horizontal neighbor and use the <a href="concepts/book-edge-vectors.html#edge-compact-subgroup">two section values</a> at identity and swap. In the full induction compare (u,v)=(1,−1), (1,1), (√3,1/√3). A refinement means selecting an eigenline of the <a href="concepts/book-edge-vectors.html#forward-edge-operator">forward operator</a> U. Write e=f₀ and w=π(diag(1,3))e.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle pair repeats the inducing parameter. Only the last pair repeats the two starting vectors. Distinguish the rank of this list from the dimension of the ambient fixed space." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the initial data</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">e</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, −1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1,1)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(−√3,1/√3)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1,1)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(√3,1/√3)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">√3, 1/√3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(1,1)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(1,1)</text>
+</svg>
+<figcaption>The middle pair repeats the inducing parameter. Only the last pair repeats the two starting vectors. Distinguish the rank of this list from the dimension of the ambient fixed space.</figcaption>
+</figure>
+<h2>Which check must come before using a two-vector matrix?</h2>
+<p class="math" data-tex-display="\det[e\ w]=\frac{u-pv}{\sqrt p}" style="--fit:12.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>e</mi><mtext> </mtext><mi>w</mi><mo stretchy="false">]</mo><mo>=</mo><mfrac><mrow><mi>u</mi><mo>−</mo><mi>p</mi><mi>v</mi></mrow><msqrt><mi>p</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\det[e\ w]=\frac{u-pv}{\sqrt p}</annotation></semantics></math></span></p>
+<p>Give the two spherical measurements in each case. Find one explicit eigenvector in the first, a chain in the second and the surviving <a href="concepts/book-edge-vectors.html#steinberg-fixed-line">quotient action</a> in the last. Identify the fixed dimensions before and after this quotient.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>All three full inductions have K dimension one and J dimension two. The measurements (τ,d) are (0,−1), (2√3,1) and (4,1). In the first, Ue=3w and Uw=e, so w+e/√3 carries √3. Replacing plus by minus gives the other line.</p>
+<p>In the second, (U−√3)e/3=w−e/√3 is nonzero and killed by U−√3. The repeated root gives one eigenline. In the last, e=w and the constant direction carries three. The full action on values is (A+2C,3C). Modulo constants the difference survives unchanged. The quotient has K dimension zero and J dimension one.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The second line of the picture concerns an operator with only one eigenvalue. In the last line the ambient operator has two distinct eigenvalues. A failed choice of basis hid one." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three reasons for one report</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two roots</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">also −√3</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">select √3</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">double root</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one eigenline</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">check rank</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">constant e</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same C − A</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">take quotient</text>
+</svg>
+<figcaption>The second line of the picture concerns an operator with only one eigenvalue. In the last line the ambient operator has two distinct eigenvalues. A failed choice of basis hid one.</figcaption>
+</figure>
+</details>
+<p class="reason">An edge resolves a choice of root. Our next test replaces the compact average by a functional that hears addition in the upper corner. It will produce a different sequence with the same spherical input.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Repeat at five with pairs (i,−i), (i,i) and (−√5,−1/√5). Supply the measurements and ranks, exhibit the line for i√5 in the first case, build the chain in the second and recover the third quotient including its conductor exponent. Explain why the first two cases have different central data.</p>
+<p><strong>Scoring.</strong> Give 2 points for all three measurements with ranks, 2 for a checked eigenline, 2 for a nonzero two-step chain and 2 for the quotient eigenvalue with both fixed dimensions and conductor.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the last pair undo a determinant twist by −1. For each case check the two input columns before calculating with their coordinates.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The data are (0,1), (2i√5,−1) and (−6,1), since opposite and equal imaginary units have products 1 and −1. The ranks are 2, 2, 1. First, w+(i/√5)e carries i√5. Second, U−i√5 sends e/5 to w−(i/√5)e and then to zero. Third, the twist negates the forward action. The original line carries −5, and the quotient has one J direction of eigenvalue −1 and no K direction. Its conductor exponent is one.</p>
+<p class="answer-note">The marked operator depends on the forward convention and has p summands. A neighbor sum at the vertex has p+1. Changing conventions changes the measurements that can be compared.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=69">Leonard Tomczak · Automorphic Notes, the Steinberg representation</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="mark-a-neighbor.html">Review · 736 · What changes when we mark a single neighbor?</a>
+<a href="quotient-by-the-constant-line.html">Previous · 739 · Where is the missing direction at the exceptional ratio?</a>
+<a href="one-shell-outside-the-integers.html">Next · 741 · Why does only the first outer shell leave a trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

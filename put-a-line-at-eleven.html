@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>755 · How can the finite level become Γ₀(11)? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 755 · Put a modular form on the adelic group</p>
+<h1>How can the finite level become Γ₀(11)?</h1>
+<p>A classical modular form may tolerate only a fraction of the basis changes found in the last lesson. Mark one line at eleven and absorb its image into the rational factor. Verify the resulting transition law without assuming a global approximation theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#level-line-adelization">Matching a level subgroup to a classical group</a></p>
+<p>Write g=γ(h,k) with h of positive determinant and k in K_f by <a href="concepts/book-adelic-lift.html#rational-adelic-factorization">rational factorization</a>. Require k₁₁ to lie in the <a href="concepts/book-edge-vectors.html#edge-compact-subgroup">subgroup J</a> preserving the horizontal line modulo eleven. Denote the resulting compact subgroup by K₀(11). Let ℓ be the image of the horizontal line under the current k₁₁.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The first matrix sends (1,0) to (4,1). Its determinant is one. The inverse moves the chosen image back to the horizontal line. Both are integral at every prime." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Carry the horizontal line to ℓ</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">image (4,1)</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">inverse</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>The first matrix sends (1,0) to (4,1). Its determinant is one. The inverse moves the chosen image back to the horizontal line. Both are integral at every prime.</figcaption>
+</figure>
+<h2>How can one change k without spoiling any other place?</h2>
+<p class="math" data-tex-display="g=\gamma\delta\,(\delta^{-1}h,\delta^{-1}k)" style="--fit:11.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mi>γ</mi><mi>δ</mi><mtext> </mtext><mo stretchy="false">(</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>h</mi><mo separator="true">,</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g=\gamma\delta\,(\delta^{-1}h,\delta^{-1}k)</annotation></semantics></math></span></p>
+<p>Construct δ in SL₂(Z) for every possible ℓ. Why does the new k lie in K₀(11)? Prove that the residual transitions are exactly Γ₀(11) and count the left cosets of this subgroup in SL₂(Z).</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Take δ equal to the identity if ℓ is horizontal. Every other line has a representative (b,1), for which rows (b,−1),(1,0) give the required δ. Then δ⁻¹k fixes the line at eleven and remains compact everywhere finite. Its real companion still has positive determinant.</p>
+<p>Two valid rational choices differ on the right by a member of SL₂(Z) that lies in K₀(11), which means its lower left entry vanishes modulo eleven. Conversely each such change works. The orbit of the horizontal line has twelve members, with stabilizer Γ₀(11). The index is twelve.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The vertical case is b=0. The final column records the action of δ⁻¹k. Using δk instead generally leaves the wrong line." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One line condition at eleven</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input ℓ</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">choice δ</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">remaining image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">horizontal</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">identity</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">horizontal</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">vertical</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="14" fill="#133830" text-anchor="middle">swap with sign</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">horizontal</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(b,1)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="14" fill="#133830" text-anchor="middle">first column ℓ</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">horizontal</text>
+</svg>
+<figcaption>The vertical case is b=0. The final column records the action of δ⁻¹k. Using δk instead generally leaves the wrong line.</figcaption>
+</figure>
+</details>
+<p class="reason">This transition subgroup is precisely the invariance built into a classical form of level eleven. We still need to move the weight factor from the upper half-plane onto real matrices.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At prime level seven suppose the first column of k₇ reduces to (6,2). Give δ, check the restored column and the index. Would replacing its upper left entry by ten affect the level condition?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Normalize the column by dividing by its lower coordinate modulo seven. Use the same determinant-one lift.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The line is (3,1). Take δ with rows (3,−1),(1,0). Its inverse sends (6,2) to (2,0). The index is eight. Replacing 3 by 10 gives a lower entry 14 after the inverse, still zero modulo seven, with determinant one unchanged.</p>
+<p class="answer-note">Here K₀(11) is a subgroup of the product over finite places. The notation at a single place means its local factor. For composite level one must also keep track of prime powers.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=120">Leonard Tomczak · Automorphic Notes, strong approximation</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=131">Leonard Tomczak · Automorphic Notes, the classical lift</a></p>
+<div class="book-links">
+<a href="mark-a-neighbor.html">Review · 736 · What changes when we mark a single neighbor?</a>
+<a href="choose-a-positive-real-factor.html">Previous · 754 · How much freedom remains after a rational change of basis?</a>
+<a href="a-real-vector-of-weight-k.html">Next · 756 · Where is the weight after moving from z to a matrix?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

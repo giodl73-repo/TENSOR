@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>770 · Workshop · Build one coefficient across three places · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-6">Spectra path · 24 of 32</a>
+<a aria-label="Previous on the Spectra path · 765 · How can a finite diagonal read a Fourier coefficient?" href="fix-the-real-height.html#spectra-track">Previous · 765</a>
+<a aria-label="Next on the Spectra path · 772 · What polynomial does extraction satisfy on the old space?" href="the-two-by-two-old-action.html#spectra-track">Next · 772</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-77">Volume VIII</a>
+<a href="curriculum.html#unit-77">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 770 · Check the normalization at level eleven</p>
+<h1>Workshop · Build one coefficient across three places</h1>
+<p>A spreadsheet gives three incompatible answers for the same index. Decide which answer belongs to the global Fourier expansion, which to the integral and which to the finite diagonal. Find one local mistake that would invalidate all three.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-level-eleven.html#mixed-whittaker-coefficient">A mixed coefficient with a special place</a></p>
+<p>Use the normalized <a href="concepts/book-level-eleven.html#level-eleven-model">form 11.2.a.a</a>. Take n=132=2²·3·11. The known prime coefficients are −2,−1,1 respectively. Use the <a href="concepts/book-level-eleven.html#pure-whittaker-factorization">normalized local product</a> with positive real phase for the global character. At eleven we have the <a href="concepts/book-level-eleven.html#level-eleven-steinberg">special representation</a>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The second column is input. In the first row the coefficient at four uses one subtraction. In the last row even higher powers would need no subtraction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compute one entry per place</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime power</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">prime aₚ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">a at power</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">W value</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−1/3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1/11</text>
+</svg>
+<figcaption>The second column is input. In the first row the coefficient at four uses one subtraction. In the last row even higher powers would need no subtraction.</figcaption>
+</figure>
+<h2>Which product is the global Fourier coefficient?</h2>
+<p class="math" data-tex-display="a_n=n\prod_{p\mid n} W_p(a(p^{v_p(n)}))" style="--fit:8.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><munder><mo>∏</mo><mrow><mi>p</mi><mo>∣</mo><mi>n</mi></mrow></munder><msub><mi>W</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_n=n\prod_{p\mid n} W_p(a(p^{v_p(n)}))</annotation></semantics></math></span></p>
+<p>Derive all three answers. State the value of WΦ on finite diagonal n and real height y. What error would occur if one multiplied two first-step values at two? What would happen on replacing eleven by its square?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At two a₄=(−2)²−2=2, so w₂ at this prime is 2/4. The other two local values are −1/3 and 1/11. The product is −1/66. Multiplication by 132 gives −2. The shifted series coefficient is −2/√132. The global WΦ value is −y exp(−2πy)/66.</p>
+<p>Squaring R(2)=−1 would double the answer in magnitude. Replacing eleven by 121 gives n=1452, with aₙ still −2 and ratio −1/726. Its series coefficient is −2/√1452. A spurious good-prime rule at eleven would have used 1−11=−10 in that row.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last two rows multiply the first. To go between them divide the Fourier coefficient by the square root of the index. No conductor factor is needed for an individual coefficient." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which coefficient is requested?</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite diagonal</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1/66</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">product</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Fourier term</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">times 132</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">shifted series</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2/√132</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">times √132</text>
+</svg>
+<figcaption>The last two rows multiply the first. To go between them divide the Fourier coefficient by the square root of the index. No conductor factor is needed for an individual coefficient.</figcaption>
+</figure>
+<div class="lab">
+<h3>Assemble a mixed coefficient</h3>
+<p>Choose a good prime power and the exponent of eleven. Change only the latter and compare the three normalizations. Try the cube at two and justify the zero before reading the answer.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Good prime<select>
+<option value="3">3</option><option value="2">2</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Good exponent<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<label>Exponent at eleven<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Fourier −2. Finite −2/99. Shifted −2/√99.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Fourier −2. Finite −2/99. Shifted −2/√99." font-family="system-ui, sans-serif">
+<text x="200" y="29" fill="#133830" font-size="18" text-anchor="middle">Prime powers at index 99</text>
+<text x="41" y="117" fill="#08614e" font-size="16" text-anchor="middle">p=3</text>
+<text x="113" y="67" fill="#08614e" font-size="15" text-anchor="middle">r=0</text>
+<circle cx="113" cy="111" r="22" fill="#08614e"/>
+<text x="113" y="116" fill="white" font-size="16" text-anchor="middle">1</text>
+<text x="192" y="67" fill="#08614e" font-size="15" text-anchor="middle">r=1</text>
+<line x1="136" y1="111" x2="171" y2="111" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="192" cy="111" r="22" fill="#08614e"/>
+<text x="192" y="116" fill="white" font-size="16" text-anchor="middle">−1</text>
+<text x="271" y="67" fill="#08614e" font-size="15" text-anchor="middle">r=2</text>
+<line x1="215" y1="111" x2="250" y2="111" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="271" cy="111" r="22" fill="#a44320"/>
+<text x="271" y="116" fill="white" font-size="16" text-anchor="middle">−2</text>
+<text x="350" y="67" fill="#08614e" font-size="15" text-anchor="middle">r=3</text>
+<line x1="294" y1="111" x2="329" y2="111" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="41" y="209" fill="#08614e" font-size="16" text-anchor="middle">p=11</text>
+<circle cx="113" cy="203" r="22" fill="#08614e"/>
+<text x="113" y="208" fill="white" font-size="16" text-anchor="middle">1</text>
+<line x1="136" y1="203" x2="171" y2="203" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="192" cy="203" r="22" fill="#a44320"/>
+<text x="192" y="208" fill="white" font-size="16" text-anchor="middle">1</text>
+<line x1="215" y1="203" x2="250" y2="203" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="294" y1="203" x2="329" y2="203" stroke="#acc4b3" stroke-width="1.5"/>
+</svg>
+<figcaption>The upper row uses the good-prime recurrence. The lower row uses the single root at eleven. Empty positions lie beyond your selected powers. The two final entries multiply to the Fourier coefficient.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">So far we always used the distinguished newvector. We will next shift that vector to a higher level and find how a series can lose a root without changing the underlying representation.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Take n=3²·5·11². Use a₃=−1, a₅=1 and a₁₁=1. Give each local value, all three coefficients and the global WΦ value at real height two. Diagnose both possible errors of squaring the first local value at three and subtracting eleven in the other square. Would this one good calculation identify a global representation?</p>
+<p><strong>Scoring.</strong> Give 2 points for the three local entries, 2 for the three scales, 2 for the height calculation and 2 for diagnosing both local errors and stating the limit of one test.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute the integer index before restoring the classical coefficient. Evaluate the finite product once for each error in isolation. Recall the premise on the set of good primes in the identification theorem.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The index is 5445. The local values are −2/9, 1/5 and 1/121. The ratio is −2/5445, the Fourier coefficient −2 and the shifted one −2/√5445. At height two the value is −4 exp(−4π)/5445. Squaring the first value at three gives 1/9, leading to a false coefficient 1. A good-prime subtraction at eleven would give −10 in place of 1, hence 20. One index does not meet the cofinite comparison hypothesis.</p>
+<p class="answer-note">The product applies to the specified normalized pure vector. Replacing a single local vector can change several composite coefficients while retaining the same ambient representation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=137">Leonard Tomczak · Automorphic Notes, Hecke operators on the lift</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=140">Leonard Tomczak · Automorphic Notes, unfolding and local integrals</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">LMFDB · Weight two newform 11.2.a.a</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/11/a/2">LMFDB · Elliptic curve 11.a2</a></p>
+<div class="book-links">
+<a href="when-the-coefficient-factors.html">Review · 766 · When can we multiply the prime-by-prime answers?</a>
+<a href="the-level-eleven-edge.html">Previous · 769 · Which local line carries the coefficient at eleven?</a>
+<a href="a-second-copy-at-higher-level.html">Next · 771 · How does one form give two old vectors?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,r,k) {
+  const {label,line,point,green,rust,signed}=experiment;
+  const a={2:-2,3:-1,5:1,7:-2}[p],n=p**r*11**k;
+  let seq=[1,a];
+  for(let i=2;i<=r;i++)seq.push(a*seq[i-1]-p*seq[i-2]);
+  let svg=label(200,29,"Prime powers at index "+n);
+  for(const [j,b,h] of [[0,p,r],[1,11,k]]){
+   const y=111+92*j;
+   svg+=label(41,y+6,"p="+b,green,16);
+   for(let l=0;l<=3;l++){
+    const x=113+79*l;
+    if(!j)svg+=label(x,67,"r="+l,green,15);
+    if(l)svg+=line(x-56,y,x-21,y);
+    if(l<=h)svg+=point(x,y,22,l===h?rust:green)+label(x,y+5,signed(j?1:seq[l]),"white",16);
+   }
+  }
+  const c=signed(seq[r]);
+  return {message:"Fourier "+c+". Finite "+c+"/"+n+". Shifted "+c+"/√"+n+".",svg};
+});
+</script>
+</body>
+</html>

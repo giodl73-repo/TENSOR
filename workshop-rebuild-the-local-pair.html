@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>730 · Workshop · Reconstruct a spherical pair · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-3">Spectra path · 12 of 32</a>
+<a aria-label="Previous on the Spectra path · 725 · Can every symmetric Laurent expression be measured?" href="recover-the-symmetric-algebra.html#spectra-track">Previous · 725</a>
+<a aria-label="Next on the Spectra path · 736 · What changes when we mark a single neighbor?" href="mark-a-neighbor.html#spectra-track">Next · 736</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 730 · Build the two Satake parameters</p>
+<h1>Workshop · Reconstruct a spherical pair</h1>
+<p>A report supplies an operator sum, a scalar translation and a candidate Euler polynomial. Decide which line uses the wrong convention. Produce a function realizing the two measured values, then give a sharper verdict about what that function proves.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#spherical-reconstruction">Reconstructing a rank-two unramified spectrum</a></p>
+<p>Work at p=13 with K of mass one. A right K-fixed vector is reported to have τ=6i and d=−1. The proposed normalized reciprocal denominator is 1−6iX−X². Test it using the <a href="concepts/book-unramified-series.html#rank-two-satake-isomorphism">Satake map</a>, the <a href="concepts/book-unramified-series.html#principal-series-exception">ratio criterion</a> and the <a href="concepts/book-unramified-series.html#unitary-versus-tempered">unit-circle test</a>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="One coefficient of the proposed polynomial has been left at the wrong scale. Recover the roots of the monic equation in the parameter variable before writing the corrected polynomial in X." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three reports at thirteen</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">item</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">submitted</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first operator</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">6i</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">scalar step</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">unit denominator</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1 − 6iX − X²</text>
+</svg>
+<figcaption>One coefficient of the proposed polynomial has been left at the wrong scale. Recover the roots of the monic equation in the parameter variable before writing the corrected polynomial in X.</figcaption>
+</figure>
+<h2>Can all three reports hold at once?</h2>
+<p class="math" data-tex-display="P(X)=1-\frac{\tau}{\sqrt p}X+dX^2" style="--fit:9.33cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>τ</mi><msqrt><mi>p</mi></msqrt></mfrac><mi>X</mi><mo>+</mo><mi>d</mi><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(X)=1-\frac{\tau}{\sqrt p}X+dX^2</annotation></semantics></math></span></p>
+<p>Construct the normalized principal series by specifying the character values. Check the assertions of irreducibility and temperedness. Recover the arithmetic-scale denominator and the values of A₂ and H₂. Explain how to distinguish normalized from arithmetic input even when the trace vanishes.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The normalized sum is 6i/√13. The entries (2+3i)/√13 and (−2+3i)/√13 have this sum, product −1 and modulus one. Assign these values on thirteen and one on units. The ratio has modulus one, so cannot be 13 or 1/13. The supplied theorems give an irreducible tempered spherical representation.</p>
+<p>The corrected denominator is 1−(6i/√13)X−X². Substitution of √13X gives 1−6iX−13X². Thus A₂=−36+13=−23 while H₂=−36+14=−22. Even when the linear coefficient vanishes the quadratic coefficients are d and pd. Their ratio still detects the scale.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="One phase choice restores the familiar arithmetic pair at thirteen. Its negative would also give central value one. The original measurements must remain available to check the chosen phase." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Recover the source pair</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">τ = 6i</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide by i</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">d = −1</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide by i²</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">scale √13</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3 ± 2i</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">restore</text>
+</svg>
+<figcaption>One phase choice restores the familiar arithmetic pair at thirteen. Its negative would also give central value one. The original measurements must remain available to check the chosen phase.</figcaption>
+</figure>
+</details>
+<p class="reason">A fixed line forgets the order of the parameters. To see the two entries separately we will mark an edge at a vertex and keep fewer symmetries.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At five use τ=−2i and d=−1. Give the normalized pair, both standard denominators and the symmetric trace at both scales. Construct the relevant principal series, test the two local conditions and calculate the third all-index value. Would the two measurements alone identify a global curve?</p>
+<p><strong>Scoring.</strong> Give 2 points for the pair with both polynomial scales, 2 for the two symmetric traces, 2 for the model with both local tests and 2 for the third value and the scope of the claim.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Divide by i to get a real sum on arithmetic scale, then put the phase back. For A₃ use τ³−2pdτ. The symmetric trace is the second all-index coefficient on the corresponding scale.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The normalized pair is (2−i)/√5 and (−2−i)/√5. The denominators are 1+(2i/√5)X−X² and 1+2iX−5X². The symmetric traces are 1/5 and 1. Assign the pair on five and use trivial values on units. The ratio has modulus one, excluding the exceptional set, and both entries have modulus one, giving temperedness. The third value is 8i−20i=−12i. These data alone cannot identify a global curve. The restored product −5 already fails the ordinary elliptic determinant.</p>
+<p class="answer-note">A spherical parameter is an unordered local datum. Specifying one ordered induction realizes a model. It gives no global comparison across primes by itself.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a>
+<a href="https://web.math.princeton.edu/sarnak/FieldNotesCurrent.pdf#page=5">Peter Sarnak · Notes on the generalized Ramanujan conjectures, §1</a></p>
+<div class="book-links">
+<a href="recover-the-symmetric-algebra.html">Review · 725 · Can every symmetric Laurent expression be measured?</a>
+<a href="rotate-the-central-character.html">Previous · 729 · Which measurements survive a common twist?</a>
+<a href="from-a-section-to-a-wave.html">Next · 731 · Where does the radial wave live in the representation?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

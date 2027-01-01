@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>705 · How can integral row and column moves diagonalize a fraction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 705 · Find the space that carries a Hecke operator</p>
+<h1>How can integral row and column moves diagonalize a fraction?</h1>
+<p>Pivoting on the largest entry in ordinary absolute value can force division by a nonunit. Choose the pivot by a local test instead. Then see why two valuations determine the answer before you even begin the row operations.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#local-elementary-divisors">Two local elementary divisors</a></p>
+<p>Let O=Zₚ and K=GL₂(O). Use vₚ(0)=+∞ so that a zero is never selected as pivot. For g invertible set h=vₚ(det g) as in the <a href="concepts/book-lattice-cosets.html#relative-lattice-size">volume calculation</a>. Let m be the least <a href="concepts/number-fields-and-representations.html#p-adic-valuation">entry valuation</a>. We allow multiplication by K on either side.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The column swap puts the entry of least valuation first. Dividing each lower or sideways entry by the pivot gives an integral multiplier even though the pivot is a fraction." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Pivot over the field at three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">original</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">swap columns</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">9</text>
+</svg>
+<figcaption>The column swap puts the entry of least valuation first. Dividing each lower or sideways entry by the pivot gives an integral multiplier even though the pivot is a fraction.</figcaption>
+</figure>
+<h2>Which diagonal must result?</h2>
+<p class="math" data-tex-display="g\in K\,\mathrm{diag}(p^m,p^{h-m})\,K" style="--fit:9.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>∈</mo><mi>K</mi><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><msup><mi>p</mi><mi>m</mi></msup><mo separator="true">,</mo><msup><mi>p</mi><mrow><mi>h</mi><mo>−</mo><mi>m</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>K</mi></mrow><annotation encoding="application/x-tex">g\in K\,\mathrm{diag}(p^m,p^{h-m})\,K</annotation></semantics></math></span></p>
+<p>After the swap subtract a multiple of the first row to clear the lower entry. Clear the top right by a column move. Which unit remains in the second diagonal entry? Prove that no different pair of ordered exponents is possible.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The lower multiplier is 18. The second entry becomes 9−18·3=−45. Subtracting nine times the first column from the second leaves the diagonal 1/3,−45. Divide the second row by the unit −5 to get 1/3,9.</p>
+<p>In general a least-valuation pivot divides every entry over O. The two clearing moves have integral multipliers and integral inverses. No entry of lower valuation can appear through integral combinations. Running those operations backwards shows the minimum is invariant. Determinants change only by units, so h is invariant too. Remove the diagonal units to obtain powers with exponents m,h−m. The latter is at least m.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The negative first exponent survives clearing. The volume depends only on the sum. The pair also remembers that one direction expands." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two invariants in the example</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">least entry</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">v₃(1/3)</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">determinant</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">v₃(15)</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">second entry</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">1 − (−1)</text>
+</svg>
+<figcaption>The negative first exponent survives clearing. The volume depends only on the sum. The pair also remembers that one direction expands.</figcaption>
+</figure>
+</details>
+<p class="reason">Left multiplication by K changes the lattice within a finite orbit and right multiplication changes its basis. We can now label each such orbit by two integers.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five compare the matrices with rows (5,10),(15,55) and (1,0),(0,125). Find the ordered exponents and the indices in L₀. Check whether one matrix can be changed to the other by integral invertible row and column operations.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Their determinants agree. Look for the largest common power of five dividing all entries. In the first matrix the upper left entry is an available pivot.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first determinant is 275−150=125. Its exponents are (1,2) since the minimum is one. For the diagonal matrix they are (0,3). Both have index 125. The different minima prevent equivalence. Directly the first lower row minus three times the upper ends in 25.</p>
+<p class="answer-note">A matrix of determinant zero has no finite second exponent. The classification in this lesson is for the invertible group.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a></p>
+<div class="book-links">
+
+<a href="relative-size-of-a-lattice.html">Previous · 704 · Can a determinant measure a lattice that sticks out?</a>
+<a href="two-integers-for-a-double-coset.html">Next · 706 · What does the tree forget about a lattice?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

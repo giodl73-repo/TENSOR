@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>714 · Why do all the immediate returns land at pL? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 714 · Count compositions in the spherical Hecke algebra</p>
+<h1>Why do all the immediate returns land at pL?</h1>
+<p>Two steps on the homothety tree may return home. Two proper inclusions of lattices cannot end where they began. Find the actual endpoint and the coefficient of its contribution to a right K-invariant function.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#central-backtrack">A two-step return on actual lattices</a></p>
+<p>Use the <a href="concepts/book-spherical-algebra.html#spherical-convolution">operator convention</a> T and D with K of mass one. At a lattice L let M be an endpoint of two successive index-p inclusions. Every intermediate lattice X between L and M corresponds to a subgroup X/M of order p in L/M. Revisit the <a href="concepts/book-hecke-eigenvalues.html#tree-distance">backtracking calculation</a> with the scale retained.</p>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="At three, take M=3L. Every one of the four possible first steps contains M. The four solid paths use different intermediate lattices but read the same final value." font-family="system-ui, sans-serif">
+<text x="200" y="23" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Which first step reaches the endpoint?</text>
+<line x1="200" y1="55" x2="40" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="40" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="146.67" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="146.67" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="253.33" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="253.33" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="360" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="360" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<circle cx="200" cy="55" r="12" fill="#a44320"/>
+<text x="223" y="61" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">L</text>
+<circle cx="200" cy="217" r="12" fill="#a44320"/>
+<text x="223" y="223" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">M</text>
+<circle cx="40" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="40" y="139" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="146.67" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="146.67" y="139" font-size="15" fill="white" text-anchor="middle">2</text>
+<circle cx="253.33" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="253.33" y="139" font-size="15" fill="white" text-anchor="middle">3</text>
+<circle cx="360" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="360" y="139" font-size="15" fill="white" text-anchor="middle">4</text>
+<text x="200" y="256" font-size="16" fill="#133830" text-anchor="middle">admissible first steps   4 of 4</text>
+</svg>
+<figcaption>At three, take M=3L. Every one of the four possible first steps contains M. The four solid paths use different intermediate lattices but read the same final value.</figcaption>
+</figure>
+<h2>Where does the multiplicity belong?</h2>
+<p class="math" data-tex-display="T^2=H_2+(p+1)D" style="--fit:10.98cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mo>+</mo><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">T^2=H_2+(p+1)D</annotation></semantics></math></span></p>
+<p>Use the two possible ordered exponent pairs of sum two. Count subgroups in each quotient. Why is there only one endpoint with quotient killed by p? Then check total mass at three by acting on the constant function.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For exponents (0,2) the quotient is cyclic of order p². It has one subgroup of order p, the multiples of p. Each such endpoint contributes once. For (1,1) the quotient is a two-dimensional residue space, with p+1 lines. Since p kills it, pL lies inside M. The equal index p² forces M=pL.</p>
+<p>The first endpoints give H₂ and the last gives (p+1)D. At three the cyclic endpoints number 3·4=12. Adding four paths gives sixteen, exactly (3+1)². The mass check alone would also pass if we accidentally put the four paths at L.</p>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="For a chosen cyclic endpoint only one intermediate lattice works. The other dashed paths indicate impossible second steps. Different cyclic endpoints can select different first steps." font-family="system-ui, sans-serif">
+<text x="200" y="23" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Which first step reaches the endpoint?</text>
+<line x1="200" y1="55" x2="40" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="40" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="146.67" y2="133" stroke="#bdcfc0" stroke-width="2.4"/>
+<line x1="146.67" y1="133" x2="200" y2="217" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="55" x2="253.33" y2="133" stroke="#bdcfc0" stroke-width="2.4"/>
+<line x1="253.33" y1="133" x2="200" y2="217" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="55" x2="360" y2="133" stroke="#bdcfc0" stroke-width="2.4"/>
+<line x1="360" y1="133" x2="200" y2="217" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="200" cy="55" r="12" fill="#a44320"/>
+<text x="223" y="61" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">L</text>
+<circle cx="200" cy="217" r="12" fill="#a44320"/>
+<text x="223" y="223" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">M</text>
+<circle cx="40" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="40" y="139" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="146.67" cy="133" r="15" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="146.67" y="139" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="253.33" cy="133" r="15" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="253.33" y="139" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<circle cx="360" cy="133" r="15" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="360" y="139" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<text x="200" y="256" font-size="16" fill="#133830" text-anchor="middle">admissible first steps   1 of 4</text>
+</svg>
+<figcaption>For a chosen cyclic endpoint only one intermediate lattice works. The other dashed paths indicate impossible second steps. Different cyclic endpoints can select different first steps.</figcaption>
+</figure>
+</details>
+<p class="reason">One special coefficient came from all p+1 lines. In a longer cyclic step exactly one of the lines can become inadmissible. Count it explicitly.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On a joint eigenvector at five suppose T acts by 2i and D by −1. Compute the H₂ eigenvalue. Compare it with the eigenvalue obtained by replacing D with the identity. Give an independent test on functions that distinguishes the endpoints L and pL.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the operator identity to the vector and keep the sign of (2i)². To test an individual endpoint, take the indicator of a single lattice.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The correct value is −4−6(−1)=2. The incorrect one is −4−6=−10. For Φ the indicator of pL, evaluating T²Φ at L gives six while Φ(L)=0. The extra term belongs at pL.</p>
+<p class="answer-note">The homothety picture correctly records an immediate return to a class. Evaluation at the original lattice requires the scalar action as well.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a></p>
+<div class="book-links">
+<a href="count-walks-or-neighbors.html">Review · 438 · Where did the extra copy of the root go?</a>
+<a href="compose-two-integrals.html">Previous · 713 · Which order does the convolution use?</a>
+<a href="one-forbidden-first-step.html">Next · 715 · Why is the next coefficient p instead of p plus one?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

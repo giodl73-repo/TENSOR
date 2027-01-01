@@ -631,7 +631,170 @@ const geometryChecks = {
   },
 };
 
+// Volume VIII uses independent expectations for each control setting.
+const spectraChecks = {
+  "two-scales-at-seven": ([p,s])=>{
+    const t={5:3,7:3,11:6,13:2}[p];
+    let a=p;
+    for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y-x*(x-1)*(x-t))%p===0)a--;
+    const sym=a*a-p;
+    return "Standard "+signs(s*a)+". Symmetric on unit scale "+signs(sym)+"/"+p+". Restored "+signs(sym)+".";
+  },
+  "an-operator-needs-representatives": ([b,k])=>{
+    const perm=[[],[0,-1,1,3,2,4],[-1,1,2,3,4,0],[1,0,3,4,2,-1]];
+    const t=perm[k][b+1],name=x=>x<0?"∞":String(x);
+    return "Label "+name(b)+" goes to "+name(t)+". "+(t===b?"Fixed.":"Moved.");
+  },
+  "workshop-a-fractional-lattice": ([p,h,c])=>{
+    const modulus=p**(h+2);
+    const count=(modulus**2-(modulus/p)**2)/(modulus-modulus/p);
+    return "Exponents "+signs(c-1)+" and "+signs(h+1+c)+". Terms "+count+".";
+  },
+  "a-finite-average-inside-k": ([p,n,k])=>{
+    const m=p**n;
+    let count=0;
+    for(let i=0;i<m;i++)for(let j=0;j<m;j++)if(i%p!==0||j%p!==0)count++;
+    const h=count*(m*m-m*m/p);
+    return "Group size "+h+". Matrices per line "+h/(p+1)+". Mean "+[1,0,p][k]+"/"+(p+1)+".";
+  },
+  "the-adjoint-moves-the-center": ([p,d,t])=>{
+    const [x,y]=[[3,0],[0,3],[2,2],[2,-2],[0,5],[7,0],[0,0]][t];
+    const r=Math.abs(d)===1?d:0,i=(d-r)/2;
+    return "Adjoint "+(r*x+i*y===x&&i*x-r*y===y?"passes":"fails")+". Norm bound "+(Math.hypot(x,y)<=p+1?"passes":"fails")+".";
+  },
+  "workshop-which-middle-moves": ([p,r])=>{
+    const total=p*(p+1)*(p+1)*p**(r-1),far=total*p/(p+1),near=(total-far)/p;
+    return "Far "+far+". Middle "+(total-far-near)+". Near "+near+". Total "+total+".";
+  },
+  "extend-a-value-from-k": ([a,b,t])=>{
+    const n=t===1?0:t===0?b-a:2*(b-a);
+    return "Exponent of √p is "+signs(n)+". "+(n===0?"Value one.":"Value differs from one.");
+  },
+  "all-neighbors-at-the-identity": ([p,a,b])=>{
+    const re=k=>Math.round(Math.cos(Math.PI*k/2)),im=k=>Math.round(Math.sin(Math.PI*k/2));
+    const msg=(x,y)=>"("+signs(x)+", "+signs(y)+").";
+    return "Normalized sum "+msg(re(a)+re(b),im(a)+im(b))+" Product "+msg(re(a+b),im(a+b));
+  },
+  "two-bounds-for-the-same-operator": ([p,k])=>{
+    return "Sum bound "+(k*k<=4*(p+1)**2?"passes":"fails")+". Unit pair "+(k*k<=16*p?"yes":"no")+".";
+  },
+  "the-inward-step-has-a-phase": ([p,a,d])=>{
+    const z=a*a;
+    const h2=z-(p+1),h4=z*z-(3*p+1)*z+p*(p+1);
+    return "Second sum "+signs(d*h2)+". Fourth sum "+signs(h4)+".";
+  },
+  "mass-on-each-shell": ([p,s])=>{
+    const x=p*p,y=p**s;
+    return "Mass ratio "+(x>=y?x/y:"1/"+(y/x))+". Total "+(x<y?"finite.":"infinite.");
+  },
+  "quotient-by-the-constant-line": ([p,a,c])=>{
+    let sum=a;
+    for(let b=1;b<p;b++)sum+=c;
+    return "Change "+signs(sum-a)+". Difference after U "+signs(c-a)+".";
+  },
+  "when-the-diagonal-must-vanish": ([p,m,h])=>{
+    const d=Math.round(Math.max(1,p**(-m)/p**h));
+    return "Phase order "+d+". "+(h < -m?"This shear forces zero.":m<0?"Try a smaller shear valuation.":"No integral shear forces zero.");
+  },
+  "a-polynomial-with-no-extreme-correction": ([j,m])=>{
+    const z=[1,0,0,0];
+    for(let k=1;k<=m;k++)z[k*j%4]++;
+    return "Complete sum ("+signs(z[0]-z[2])+", "+signs(z[1]-z[3])+"). "+(j===0?"Repeated pair.":"Distinct pair.");
+  },
+  "translate-before-integrating": ([p,b])=>{
+    const sum=k=>{
+      let x=0,y=0;
+      for(let r=0;r<p;r++){
+        const t=r*r*k*2*Math.PI/p;
+        x+=Math.cos(t);y+=Math.sin(t);
+      }
+      return k%p?[x,y]:[x-p,y];
+    };
+    const [u,v]=sum(1),[x,y]=sum(b),n=Math.round((x*u+y*v)/p),size=Math.round(x*x+y*y);
+    return "Relative sum "+signs(n)+". Squared magnitude after averaging "+(size?size+"/"+(p-1)**2:"0")+".";
+  },
+  "glue-a-rational-lattice": ([a,b])=>{
+    const c=Array.from({length:15},(_,k)=>k).find(t=>t%3===a&&t%5===b);
+    return "Basis (15, 0), ("+c+", 1). Index 15.";
+  },
+  "a-real-vector-of-weight-k": ([k,q,t])=>{
+    const x=Math.round(Math.cos(k*q*Math.PI/4)),y=Math.round(Math.sin(k*q*Math.PI/4));
+    const z=x===1?"1":x===-1?"−1":y===1?"i":"−i";
+    return "Magnitude multiplier "+Math.sqrt(t**k)+". Phase "+z+".";
+  },
+  "find-the-period-at-another-cusp": ([n,c])=>{
+    let a=n,b=c*c;
+    while(b)[a,b]=[b,a%b];
+    return "Width "+n/a+". Finite mass "+(a===n?"1":"1/"+(n/a))+".";
+  },
+  "a-second-curve-at-level-eleven": ([p])=>{
+    const a={2:-2,3:-1,5:1,7:-2,13:4,17:-2,19:0}[p];
+    return "Trace "+signs(a)+". Product coefficient "+signs(a)+". Points "+(p+1-a)+".";
+  },
+  "agreement-except-finitely-many": ([q,p])=>{
+    let t=1;
+    for(let k=0;k<(q-1)/2;k++)t=t*p%q;
+    const a={2:-2,3:-1,5:1,7:-2,19:0}[p],b=t===1?a:-a;
+    return "Sign "+signs(t===1?1:-1)+". Coefficients "+(a===b?"agree.":"differ.")+" Twisted "+signs(b)+".";
+  },
+  "workshop-reconstruct-an-index": ([p,r,k])=>{
+    const a={2:-2,3:-1,5:1,7:-2}[p],c=signs([1,a,a*a-p,a**3-2*p*a][r]);
+    const n=(p**r)*[1,11,121][k];
+    return "Fourier "+c+". Finite "+c+"/"+n+". Shifted "+c+"/√"+n+".";
+  },
+  "delete-every-multiple": ([p,n])=>{
+    const a=[0,1,...Array(n-1).fill(0)];
+    for(let j=1;j<=n;j++)for(const s of [j,11*j])for(let k=0;k<2;k++){
+      for(let i=n;i>s;i--)a[i]-=a[i-s];
+    }
+    const d=n%p===0?0:a[n],z=n%(p*p)===0?p*a[n/(p*p)]:0;
+    return "Original "+signs(a[n])+". After one correction "+signs(d-z)+". Depleted "+signs(d)+".";
+  },
+  "the-angle-of-two-translates": ([p,k])=>{
+    const a={2:-2,3:-1,5:1,7:-2}[p],v=[-p-1,0,a,0,p+1,1][k+2];
+    return "Gram determinant "+((p+1-v)*(p+1+v))+"/"+(p+1)**2+". "+(Math.abs(k)===2?"Dependent.":"Independent.");
+  },
+  "correct-the-diagonal-series": ([u,v,r])=>{
+    const c=(a,r)=>a===1?r+1:r%2===0?1:0,d=j=>c(u,j)*c(v,j);
+    let t=0;
+    for(let j=0;j<=r/2;j++)t+=(u*v)**j*d(r-2*j);
+    return "Tensor "+t+". Correction "+signs(d(r)-t)+". Diagonal "+d(r)+".";
+  },
+  "which-number-goes-under-the-root": ([p,f])=>{
+    let q=1;
+    for(let j=0;j<f;j++)q*=p;
+    const composite=Array.from({length:q-2},(_,k)=>k+2).some(v=>q%v===0);
+    return "Orbit "+(q*q-1)/(q-1)+". Scalar squared "+(q*2*2)+". Extra premise "+(composite?"passes.":"fails.");
+  },
+  "planes-first-lines-second": ([v,w])=>{
+    const digits=n=>("000"+n.toString(2)).slice(-3);
+    const x=digits(v).split("").reduce((n,t,i)=>n+Number(t)*Number(digits(w)[i]),0)%2;
+    return "Dot product "+(x?"1. Outside.":"0. Contained.")+" Plane "+digits(w)+", line "+digits(v)+".";
+  },
+  "subset-positions-not-distinct-values": ([t,j])=>{
+    const n=[1,4,6,4,1][j],v=[[1,2,2,2,1],[1,0,-2,0,1],[1,4,6,4,1],[1,-4,6,-4,1]][t][j];
+    return "Subsets "+n+". Sum "+signs(v)+". Scalar "+signs(v*[1,8,16,8,1][j])+".";
+  },
+  "the-actual-three-by-three-map": ([a,b,c,d])=>{
+    const M=[[a*a,a*b,b*b],[2*a*c,a*d+b*c,2*b*d],[c*c,c*d,d*d]];
+    let n=0;
+    for(let j=0;j<3;j++)n+=M[0][j]*(M[1][(j+1)%3]*M[2][(j+2)%3]-M[1][(j+2)%3]*M[2][(j+1)%3]);
+    const z=a*d-b*c;
+    return "Input determinant "+signs(z)+". Output trace "+signs((a+d)**2-z)+". Output determinant "+signs(n)+".";
+  },
+  "test-a-cubic-for-a-preimage": ([q,x,y,d])=>{
+    const m=q*d+x;
+    return "Second test "+(y*d===x?"passes. Required square "+signs(m)+".":"fails. No pair for this d.");
+  },
+  "workshop-defend-the-spectrum": ([p])=>{
+    const [a,b]={3:[-1,0],5:[1,-2],7:[-2,0],13:[4,6],17:[-2,2],19:[0,0],
+      23:[-1,0],29:[0,-10],31:[7,0],37:[3,-2]}[p];
+    return "Rank two "+(a===b?"agrees.":"differs.")+" Rank three "+(Math.abs(a)===Math.abs(b)?"agrees.":"differs.")+" Scalars "+signs(a**2-p)+", "+signs(b**2-p)+".";
+  },
+};
+
 const checks = {
+  ...spectraChecks,
   ...geometryChecks,
   ...localGlobalChecks,
   ...proofChecks,
@@ -702,7 +865,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in localGlobalChecks || id in geometryChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }
@@ -712,7 +875,8 @@ async function main() {
           (acc, choices) => acc.flatMap(values => choices.map(c => [...values, c])), [[]]);
         for (const values of inputs) {
           for (const [i, value] of values.entries()) {
-            await live.locator(".lab select").nth(i).selectOption(value);
+            const chosen = await live.locator(".lab select").nth(i).selectOption({value});
+            assert.deepEqual(chosen, [value], id + " input " + i);
           }
           const message = await live.locator(".lab output").innerText();
           assert(message.includes(expected(values.map(Number))), id + " " + values + " gave " + message);

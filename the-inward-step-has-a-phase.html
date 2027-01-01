@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>732 · How does an inward step remember a scalar? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 732 · Resolve a vertex value into two edge directions</p>
+<h1>How does an inward step remember a scalar?</h1>
+<p>A path toward the root can pick up a minus sign. Find the matrix responsible for that sign. Then use the first two layers to decide whether a table computed on homothety classes can describe a particular representation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#central-radial-equation">Radial equation with central character</a></p>
+<p>Take aᵣ=diag(pʳ,1), r≥0. Set φᵣ=F(aᵣ) using the <a href="concepts/book-edge-vectors.html#spherical-matrix-coefficient">projected coefficient</a>. The scalar action gives F(pI g)=dF(g) for d=uv. The neighbor sum T acts on F by τ=√p(u+v) since the same sum acts on f₀ before we average. The origin gives φ₀=1 and φ₁=τ/(p+1).</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Here b runs over residues. At left the bottom unit keeps the full exponent gap. At right factor out the common p to get a₁." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Multiply on the right at radius two</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">p choices</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">p³</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">p²b</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">last choice</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">p²</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">p</text>
+</svg>
+<figcaption>Here b runs over residues. At left the bottom unit keeps the full exponent gap. At right factor out the common p to get a₁.</figcaption>
+</figure>
+<h2>What replaces the ordinary tree equation for r≥1?</h2>
+<p class="math" data-tex-display="\tau\phi_r=p\phi_{r+1}+d\phi_{r-1}" style="--fit:9.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><msub><mi>ϕ</mi><mi>r</mi></msub><mo>=</mo><mi>p</mi><msub><mi>ϕ</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>d</mi><msub><mi>ϕ</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\tau\phi_r=p\phi_{r+1}+d\phi_{r-1}</annotation></semantics></math></span></p>
+<p>Verify the equation by multiplying aᵣ by the <a href="concepts/book-lattice-cosets.html#neighbor-representatives">first-step matrices</a>. Evaluate φ₂ when p=5, τ=−2i and d=−1. Check the answer by summing that value over a cyclic shell.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Multiplication by the p matrices with rows (p,b),(0,1) gives a bottom unit and determinant p to the power r+1. Their elementary divisors give the double coset of aᵣ₊₁. The remaining product diag(pʳ,p) equals pI aᵣ₋₁, which contributes dφᵣ₋₁.</p>
+<p>At five the first value is −i/3. Thus 5φ₂=−2/3+1=1/3. Summing 1/15 over thirty lattices gives 2. The second shell operator has eigenvalue τ²−6d=−4+6=2. Forgetting d would instead give a sum of −10.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The second pair comes from a determinant twist taking five to i. Every step adds one to the determinant valuation. Check the rows by multiplying the first profile by successive powers of i." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two profiles at five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">radius</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">τ = −2, d = 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">τ = −2i, d = −1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1/3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−i/3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1/15</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/15</text>
+</svg>
+<figcaption>The second pair comes from a determinant twist taking five to i. Every step adds one to the determinant valuation. Check the rows by multiplying the first profile by successive powers of i.</figcaption>
+</figure>
+<div class="lab">
+<h3>Locate the sign lost in a return</h3>
+<p>At trace zero compare central values 1 and −1. For a nonzero trace choose its real part before twisting the data by i. Inspect the signs of the two even shell sums and decide which radius detects the twist.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<label>Trace before twist<select>
+<option value="0">0</option><option value="-2">−2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<label>Central value<select>
+<option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Second sum −6. Fourth sum 30.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Second sum −6. Fourth sum 30." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Sums with central value 1</text>
+<line x1="191.16666666666666" y1="47" x2="191.16666666666666" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Radius 0</text>
+<line x1="191.16666666666666" y1="78.66666666666667" x2="195.52777777777777" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="202.52777777777777" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Radius 2</text>
+<line x1="191.16666666666666" y1="142" x2="165" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="148" fill="#a44320" font-size="17" text-anchor="end">−6</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Radius 4</text>
+<line x1="191.16666666666666" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">30</text>
+</svg>
+<figcaption>Each bar gives a sum over an even shell. For the second central value the trace has been multiplied by i. Divide a sum by its population to recover an individual coefficient.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Each new value now follows from two previous ones. Compress the entire radial sequence into one fraction and look for the effect of the exceptional first step.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three use τ=0 and d=−1. Find φ₁ through φ₄. Give the fourth shell sum. Would its sign alone detect the error of setting d=1?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each even step multiplies the previous even value by −d/p when τ vanishes. Use the cyclic shell size.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The values are 0, 1/3, 0, 1/9. There are 4·27=108 points on the fourth shell and their sum is 12. With d=1 the second value would be −1/3 but the fourth stays 1/9. One sign check two layers too late loses the evidence.</p>
+<p class="answer-note">Scalar matrices preserve a homothety class. F itself descends to these classes only when the center acts trivially. Its absolute value descends if the central character has modulus one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=70">Leonard Tomczak · Automorphic Notes, matrix coefficients</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="where-the-return-landed.html">Review · 714 · Why do all the immediate returns land at pL?</a>
+<a href="from-a-section-to-a-wave.html">Previous · 731 · Where does the radial wave live in the representation?</a>
+<a href="numerator-at-the-root.html">Next · 733 · Why does the radial series need a numerator?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,a,d) {
+  const t2=a*a*d,b=t2-(p+1)*d,c=t2*(b-p*d)-p*d*b;
+  return {message:"Second sum "+experiment.signed(b)+". Fourth sum "+experiment.signed(c)+".",
+   svg:experiment.bars("Sums with central value "+experiment.signed(d),[["Radius 0",1],["Radius 2",b],["Radius 4",c]])};
+});
+</script>
+</body>
+</html>

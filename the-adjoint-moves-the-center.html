@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>718 · When is a neighbor sum self-adjoint? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-2">Spectra path · 7 of 32</a>
+<a aria-label="Previous on the Spectra path · 716 · Which sum has the Euler recurrence at every step?" href="every-sublattice-once.html#spectra-track">Previous · 716</a>
+<a aria-label="Next on the Spectra path · 720 · Workshop · Count a pair of long moves" href="workshop-which-middle-moves.html#spectra-track">Next · 720</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 718 · Count compositions in the spherical Hecke algebra</p>
+<h1>When is a neighbor sum self-adjoint?</h1>
+<p>The neighbor graph has reversible edges. Why might the corresponding operator have a nonreal eigenvalue? Reverse one step on actual lattices and find a scalar shift waiting at the other end.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#spherical-adjoint">The adjoint of the first Hecke operator</a></p>
+<p>Assume π preserves a complex Hilbert inner product. Work on the K-fixed subspace with the operators <a href="concepts/book-spherical-algebra.html#spherical-convolution">T and D</a>. In this lesson a superscript star means Hilbert adjoint. Integration uses the <a href="concepts/book-spherical-algebra.html#matrix-haar-density">two-sided invariant measure</a> with K of mass one.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The second panel is in the original neighbor orbit by interchanging the coordinates on both sides. The inverse panel is one scalar step below it." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Reverse the first step</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">inverse</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1/p</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">shift by p</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">p</text>
+</svg>
+<figcaption>The second panel is in the original neighbor orbit by interchanging the coordinates on both sides. The inverse panel is one scalar step below it.</figcaption>
+</figure>
+<h2>What relation must a joint eigenvalue satisfy?</h2>
+<p class="math" data-tex-display="T^*=D^{-1}T,\qquad\bar\tau=d^{-1}\tau" style="--fit:8.73cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>T</mi><mo>∗</mo></msup><mo>=</mo><msup><mi>D</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>T</mi><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>τ</mi><mo>ˉ</mo></mover><mo>=</mo><msup><mi>d</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>τ</mi></mrow><annotation encoding="application/x-tex">T^*=D^{-1}T,\qquad\bar\tau=d^{-1}\tau</annotation></semantics></math></span></p>
+<p>Take the adjoint inside the integral. Why does inversion preserve the normalized measure? Check that T commutes with its adjoint. On a joint eigenvector write T=τ and D=d. Find a simple norm bound without using any theorem about cusp forms.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Unitarity changes π(x) to π(x⁻¹) on taking adjoints. Inversion takes left Haar measure to right Haar measure and preserves K, hence preserves our measure. The indicator is real. Inverting the double coset replaces (0,1) by (−1,0), so the adjoint is D⁻¹T. Centrality gives normality.</p>
+<p>D acts unitarily with |d|=1. Applying the adjoint identity to the joint eigenline gives the conjugation constraint. The restriction of T is a sum of p+1 unitary translates on fixed vectors, so its norm is at most p+1 by the triangle inequality. This bound need not be sharp.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Compare the third column with the complex conjugate of the second. A central character can rotate the allowed line of eigenvalues without changing the operator norm bound." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test a reported eigenvalue</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">d</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">τ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">τ/d</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">passes</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−2i</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2+2i</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2−2i</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−3i</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+</svg>
+<figcaption>Compare the third column with the complex conjugate of the second. A central character can rotate the allowed line of eigenvalues without changing the operator norm bound.</figcaption>
+</figure>
+<div class="lab">
+<h3>Reject a proposed Hecke value</h3>
+<p>Choose a central character value and a proposed eigenvalue. Compare the eigenvalue with the line allowed by the adjoint equation, then test its length. Passing both tests is only a necessary condition.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Central d<select>
+<option value="1">1</option><option value="-1">−1</option><option value="2">i</option><option value="-2">−i</option>
+</select></label>
+<label>First value<select>
+<option value="0">3</option><option value="1">3i</option><option value="2">2 + 2i</option><option value="3">2 − 2i</option><option value="4">5i</option><option value="5">7</option><option value="6">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Adjoint passes. Norm bound passes.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Adjoint passes. Norm bound passes." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Conjugation and length</text>
+<line x1="101" y1="143" x2="107" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="44" x2="200" y2="50" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="112" y1="143" x2="118" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="55" x2="200" y2="61" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="123" y1="143" x2="129" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="66" x2="200" y2="72" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="134" y1="143" x2="140" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="77" x2="200" y2="83" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="145" y1="143" x2="151" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="88" x2="200" y2="94" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="156" y1="143" x2="162" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="99" x2="200" y2="105" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="167" y1="143" x2="173" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="110" x2="200" y2="116" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="178" y1="143" x2="184" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="121" x2="200" y2="127" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="189" y1="143" x2="195" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="132" x2="200" y2="138" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="143" x2="206" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="143" x2="200" y2="149" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="211" y1="143" x2="217" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="154" x2="200" y2="160" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="222" y1="143" x2="228" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="165" x2="200" y2="171" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="233" y1="143" x2="239" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="176" x2="200" y2="182" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="244" y1="143" x2="250" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="187" x2="200" y2="193" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="255" y1="143" x2="261" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="198" x2="200" y2="204" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="266" y1="143" x2="272" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="209" x2="200" y2="215" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="277" y1="143" x2="283" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="220" x2="200" y2="226" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="288" y1="143" x2="294" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="231" x2="200" y2="237" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="299" y1="143" x2="305" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="242" x2="200" y2="248" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="328" y="148" fill="#08614e" font-size="15" text-anchor="middle">Re</text>
+<text x="223" y="52" fill="#08614e" font-size="15" text-anchor="middle">Im</text>
+<line x1="156" y1="143" x2="244" y2="143" stroke="#08614e" stroke-width="5"/>
+<circle cx="233" cy="143" r="7" fill="#a44320"/>
+</svg>
+<figcaption>The green segment is the allowed part of a line through zero in the complex plane. The dashed coordinate directions use the real axis horizontally. The dot shows the proposed first value. The full segment has length 2(p+1).</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">On an irreducible spherical representation the fixed space will itself be one line. We can prove the dimension using compact averaging and commutativity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take p=3, d=−1. Test 3i, 2+i and 5i using both restrictions. If w is either square root of d, prove that τ/w must be real. What happens to this real value upon changing w to −w?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The conjugate of a complex number of modulus one equals its reciprocal. The sum bound is four here. Keep the two tests separate.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The conjugation relation forces τ purely imaginary. Hence 2+i fails it. The value 5i passes conjugation but exceeds four. Only 3i passes both. Since |w|=1, the conjugate of τ/w equals wτ/d=τ/w. Changing w reverses the sign.</p>
+<p class="answer-note">These necessary conditions do not assert temperedness or even the existence of a representation with a proposed pair. The norm estimate uses all p+1 terms without cancellation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=18">Aaron Pollack · Introduction to Modular and Automorphic Forms, measure on the matrix group</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=20">Aaron Pollack · Introduction to Modular and Automorphic Forms, principal series</a></p>
+<div class="book-links">
+
+<a href="no-hidden-operator-relation.html">Previous · 717 · Could the two generators satisfy a hidden relation?</a>
+<a href="why-a-single-fixed-line.html">Next · 719 · How can one fixed vector control all the others?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,d,t) {
+  const {label,line,point,green,rust}=experiment;
+  const [x,y]=[[3,0],[0,3],[2,2],[2,-2],[0,5],[7,0],[0,0]][t];
+  const [a,b]=({1:[1,0],"-1":[0,1],2:[1,1],"-2":[1,-1]})[d];
+  const fits=x*b===y*a,short=x*x+y*y<=(p+1)**2;
+  const L=11*(p+1)/Math.sqrt(a*a+b*b);
+  let svg=label(200,25,"Conjugation and length");
+  for(let i=-9;i<=9;i++)svg+=line(200+i*11,143,206+i*11,143)+line(200,143+i*11,200,149+i*11);
+  svg+=label(328,148,"Re",green,15)+label(223,52,"Im",green,15);
+  svg+=line(200-L*a,143+L*b,200+L*a,143-L*b,green,5)+point(200+11*x,143-11*y,7,rust);
+  return {message:"Adjoint "+(fits?"passes":"fails")+". Norm bound "+(short?"passes":"fails")+".",svg};
+});
+</script>
+</body>
+</html>

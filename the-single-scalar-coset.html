@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>724 · Why does the second Hecke operator have just one term? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 724 · Build the two Satake parameters</p>
+<h1>Why does the second Hecke operator have just one term?</h1>
+<p>The second operator carries determinant p². The previous count gave many lattices of that index. Explain why evaluating this particular operator still takes just one value, and why the answer comes without a square root.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#central-satake-product">The central spherical eigenvalue</a></p>
+<p>Keep the <a href="concepts/book-unramified-series.html#first-satake-sum">inducing values</a> u and v. Let D be the indicator of K(pI)K. Since pI is central the left copy of K slides through it. A second reason for seeing one term comes from the <a href="concepts/book-lattice-cosets.html#lattice-double-coset">gap</a> of the elementary exponents (1,1).</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The left matrix belongs to an orbit of size p(p+1). The other generates pL₀. They have equal determinant magnitudes and only one acts by a scalar translation on every function." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two index-p² representatives</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">cyclic gap two</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">p²</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">central gap zero</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">p</text>
+</svg>
+<figcaption>The left matrix belongs to an orbit of size p(p+1). The other generates pL₀. They have equal determinant magnitudes and only one acts by a scalar translation on every function.</figcaption>
+</figure>
+<h2>How is the central action measured?</h2>
+<p class="math" data-tex-display="(Df_0)(g)=f_0(gpI)=uv\, f_0(g)" style="--fit:6.86cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>D</mi><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>g</mi><mi>p</mi><mi>I</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mi>v</mi><mtext> </mtext><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(Df_0)(g)=f_0(gpI)=uv\, f_0(g)</annotation></semantics></math></span></p>
+<p>Move the scalar to the left and calculate its triangular weight. Use the result with τ=√p(u+v) to recover the entire reciprocal series for the <a href="concepts/book-spherical-algebra.html#all-index-operator">all-index sums</a>. Check the second coefficient for u=1, v=i at five.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The two diagonal valuations are both one. Their ratio has absolute value one, so the weight is χ₁(p)χ₂(p)=uv. This works at every g. On the fixed line the all-index denominator becomes 1−√p(u+v)X+puvX²=(1−√p uX)(1−√p vX).</p>
+<p>At five and (1,i) the square of the first eigenvalue is 10i. Subtracting 5i gives coefficient 5i. Direct expansion gives 5(1+i+i²)=5i. The coefficient of X² in the denominator is also 5i in this example, a coincidence we can test.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The final two columns agree only in the first example. For a repeated pair the recurrence generates a factor of three at the second index. Direct expansion checks it." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At five on two pairs</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">τ²</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5d</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A₂</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, i</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">10i</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">5i</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5i</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">20</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">15</text>
+</svg>
+<figcaption>The final two columns agree only in the first example. For a repeated pair the recurrence generates a factor of three at the second index. Direct expansion checks it.</figcaption>
+</figure>
+</details>
+<p class="reason">Now view T and D as functions of the two inducing parameters. We will determine exactly which expressions in u and v can appear as operator values.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over seven take the standard arithmetic trace 4 from the moving curve. Compute the first two all-index values with d=1, then change to d=−1 while keeping τ=4. Does the new pair meet the necessary adjoint test for unitarity?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use A₁=T, A₂=T²−pD. For the new central value conjugating τ would have to reverse its sign.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Originally the values are 4 and 9. With d=−1 they become 4 and 23. The adjoint equation would require 4=−4, impossible. The second specialization is a valid algebra character, but it cannot be the indicated joint spectrum in a unitary representation.</p>
+<p class="answer-note">The arithmetic determinant in the denominator is pd. The eigenvalue of the scalar operator is d. This difference of p is a common source of a spurious determinant mismatch.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a></p>
+<div class="book-links">
+
+<a href="all-neighbors-at-the-identity.html">Previous · 723 · How can p terms and one term give equal coefficients?</a>
+<a href="recover-the-symmetric-algebra.html">Next · 725 · Can every symmetric Laurent expression be measured?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

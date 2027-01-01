@@ -11,7 +11,7 @@ from check_lessons import LESSONS, ROOT
 from check_study import Page
 
 
-START = """TENSOR · 700 lessons in seven volumes
+START = """TENSOR · 800 lessons in eight volumes
 RADIX, by Gio Della-Libera · https://github.com/giodl73-repo/RADIX
 See LICENSE.md for content, software and attribution terms.
 
@@ -22,12 +22,14 @@ Where to begin
   langlands-path.html  32 lessons from the count at five to a family of twisted matches
   local-global-path.html  32 lessons from bad reduction to a central value
   geometry-path.html  32 lessons from the missing chart to a family trace
+  spectra-path.html  32 lessons from the Hecke action to a symmetric-square lift
   tensor-path.html     28 lessons from a price table to a tensor bound
   proof-path.html      16 lessons from seven columns to a proof for infinitely many primes
   output/pdf/two-ways-to-get-zero.pdf    Student sheet and teacher key at 47
   output/pdf/defend-the-twist.pdf        Student sheet and teacher key at 61
   output/pdf/defend-the-center.pdf       Cumulative exam and separate teacher key
   output/pdf/defend-the-family.pdf       Cumulative exam and separate teacher key
+  output/pdf/defend-the-spectrum.pdf       Cumulative exam and separate teacher key
   instructor.html      ten placement questions, worked answers and teaching plans
   curriculum.html      search every lesson by number, topic or title
   problem-book.html    Volume II, worked problems and workshops
@@ -36,6 +38,7 @@ Where to begin
   correspondence-book.html   Volume V, local factors, reciprocity and twisted forms
   local-global-book.html     Volume VI, bad primes, conductors and central values
   geometry-book.html     Volume VII, curves, sheaves, counts and families
+  spectra-book.html     Volume VIII, lattices, Hecke operators and the symmetric square
 
 The examples run locally. Links to books, papers and repositories need internet
 access. Browser storage for files opened from disk varies. For shared progress
@@ -60,7 +63,8 @@ def course_files():
         if path.suffix not in {".html", ".css", ".js"} and key not in {
                 "output/pdf/two-ways-to-get-zero.pdf", "output/pdf/defend-the-twist.pdf",
                 "output/pdf/defend-the-center.pdf",
-                "output/pdf/defend-the-family.pdf"}:
+                "output/pdf/defend-the-family.pdf",
+                "output/pdf/defend-the-spectrum.pdf"}:
             raise ValueError(f"Review the linked file before packaging it: {key}")
         files[key] = path.read_bytes()
         if path.suffix == ".html":

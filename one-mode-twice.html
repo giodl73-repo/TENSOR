@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>734 · What happens when the two radial modes coincide? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 734 · Resolve a vertex value into two edge directions</p>
+<h1>What happens when the two radial modes coincide?</h1>
+<p>A formula that divides by u−v breaks down on the diagonal. Compute there first. The answer turns out to bound a whole circle of cases for which the parameters can be different.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#repeated-spherical-root">The repeated-root spherical coefficient</a></p>
+<p>Let τ=√p(u+v) and d=uv. Put z=w/√p when both parameters equal w. The <a href="concepts/book-edge-vectors.html#spherical-series-numerator">radial series</a> then has denominator (1−zX)² and numerator 1−2zX/(p+1). We will use its coefficients before dealing with two different roots.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="First remove the common factor zʳ. Convolution of two identical geometric series counts all splittings of r. The boundary correction uses the preceding count." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A doubled series at three</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle" font-weight="650">radius r</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">r + 1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">subtract r/2</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">result</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>First remove the common factor zʳ. Convolution of two identical geometric series counts all splittings of r. The boundary correction uses the preceding count.</figcaption>
+</figure>
+<h2>What multiplies the geometric mode?</h2>
+<p class="math" data-tex-display="\phi_r=z^r\left(1+r\frac{p-1}{p+1}\right)" style="--fit:9.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ϕ</mi><mi>r</mi></msub><mo>=</mo><msup><mi>z</mi><mi>r</mi></msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mfrac><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi_r=z^r\left(1+r\frac{p-1}{p+1}\right)</annotation></semantics></math></span></p>
+<p>Derive the formula from the product of series. Prove that for any unit pair its magnitude at w=1 is an upper bound. Use the positive weights of the <a href="concepts/book-unramified-series.html#cyclic-satake-coefficients">cyclic shell</a>. When can equality hold for r positive?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The squared geometric series has coefficient (r+1)zʳ. Subtracting the shifted multiple leaves r+1−2r/(p+1) times zʳ. At three with w=1 the fourth value is 3/9. The missing linear factor would divide this answer by three.</p>
+<p>The sum over one cyclic shell is its size times φᵣ. In parameter coordinates that sum has two extreme monomials of weight one and r−1 interior terms of weight 1−1/p, all times p to the power r/2. Every monomial has magnitude one. The triangle inequality gives the sum for u=v=1 as an upper bound. Equality forces neighboring terms to have the same argument. Their ratio u/v has modulus one, so u=v.</p>
+<figure>
+<svg viewBox="0 0 400 211" role="img" aria-label="All weights have been multiplied by three. Repeated unit parameters make every contribution point the same way. For opposite parameters the contributions alternate, even though the absolute weights stay fixed." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Relative weights at three</text>
+<text x="13" y="74" font-size="16" fill="#133830" text-anchor="start" font-weight="650">r = 1</text>
+<circle cx="133" cy="68" r="20" fill="#08614e"/>
+<text x="133" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+<line x1="153" y1="68" x2="178" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="68" r="20" fill="#08614e"/>
+<text x="197" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+<text x="13" y="127" font-size="16" fill="#133830" text-anchor="start" font-weight="650">r = 2</text>
+<circle cx="133" cy="121" r="20" fill="#08614e"/>
+<text x="133" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+<line x1="153" y1="121" x2="178" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="121" r="20" fill="#08614e"/>
+<text x="197" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">2</text>
+<line x1="217" y1="121" x2="242" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="121" r="20" fill="#08614e"/>
+<text x="261" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+<text x="13" y="180" font-size="16" fill="#133830" text-anchor="start" font-weight="650">r = 3</text>
+<circle cx="133" cy="174" r="20" fill="#08614e"/>
+<text x="133" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+<line x1="153" y1="174" x2="178" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="174" r="20" fill="#08614e"/>
+<text x="197" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">2</text>
+<line x1="217" y1="174" x2="242" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="174" r="20" fill="#08614e"/>
+<text x="261" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">2</text>
+<line x1="281" y1="174" x2="306" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="174" r="20" fill="#08614e"/>
+<text x="325" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>All weights have been multiplied by three. Repeated unit parameters make every contribution point the same way. For opposite parameters the contributions alternate, even though the absolute weights stay fixed.</figcaption>
+</figure>
+</details>
+<p class="reason">The bound supplies exponential decay with a linear correction. To test summability we still need to count how many vertices carry each value.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For p=5 at radius two compare the pairs (i,i) and (i,−i). Compute both signed coefficients and test the bound. Does repeating a root force the principal series to be reducible?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the second pair the first eigenvalue vanishes. Use the boundary and one step of the interior equation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first value at radius two is −(1+8/6)/5=−7/15. The second has τ=0 and d=1, giving −1/5. Its magnitude 3/15 is strictly smaller. The repeated pair has ratio one, outside the reducibility set {5,1/5}.</p>
+<p class="answer-note">This estimate uses unit moduli in the triangle inequality. The constant spherical function at the exceptional ratio would violate the decaying bound for large r.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=70">Leonard Tomczak · Automorphic Notes, matrix coefficients</a>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a></p>
+<div class="book-links">
+<a href="the-interior-monomials.html">Review · 726 · Which weights lose one copy on a single shell?</a>
+<a href="numerator-at-the-root.html">Previous · 733 · Why does the radial series need a numerator?</a>
+<a href="mass-on-each-shell.html">Next · 735 · How can a decaying coefficient have infinite square mass?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>776 · Can the spherical coefficient measure an angle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-78">Volume VIII</a>
+<a href="curriculum.html#unit-78">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 776 · Change a vector and track its Euler factors</p>
+<h1>Can the spherical coefficient measure an angle?</h1>
+<p>A q-expansion showed that the two old vectors were independent. Their first coefficients alone said little about their angle. Recover an inner product from a finite average and explain why the endpoint of a norm bound is special.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-old-vectors.html#oldvector-gram-matrix">The Gram matrix of two old vectors</a></p>
+<p>Use the unitary realization of a cuspidal representation, or any unitary spherical representation with trivial center and one-dimensional K-fixed space. Take e of norm one. Let w=π(h)e, h=diag(1,p). Its norm is one too. The real modular expression corresponding to w is pᵏ⁄²Vₚf when e corresponds to f. Take the inner product linear in its first input.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The orbit average uses equal masses for cosets of the stabilizer of the marked neighbor. Its scalar is the same first value obtained earlier by averaging a translated section." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Project the translate</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">P w</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">average by K</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">orbit</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Te/(p+1)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">p + 1 terms</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">projection</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">τ/(p+1)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">on e</text>
+</svg>
+<figcaption>The orbit average uses equal masses for cosets of the stabilizer of the marked neighbor. Its scalar is the same first value obtained earlier by averaging a translated section.</figcaption>
+</figure>
+<h2>What is the squared length left after projection?</h2>
+<p class="math" data-tex-display="\|w-Pw\|^2=1-\frac{|\tau|^2}{(p+1)^2}" style="--fit:8.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><mo>−</mo><mi>P</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>τ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\|w-Pw\|^2=1-\frac{|\tau|^2}{(p+1)^2}</annotation></semantics></math></span></p>
+<p>Prove that the compact average is orthogonal and evaluate Pw by orbit counting. Derive the <a href="concepts/book-approximation-lab.html#column-gram">Gram matrix</a> and the squared length. At two with τ=−2 give an orthonormal pair. What happens for τ=p+1?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Invariance of measure under inversion gives P*=P, since each translation is unitary. Averaging twice gives P²=P. The p+1 cosets of J in K give all translates in the neighbor sum, so Pw=Te/(p+1)=ce with c=τ/(p+1). This is also the <a href="concepts/book-edge-vectors.html#spherical-matrix-coefficient">matrix coefficient</a> at h.</p>
+<p>Both diagonal entries of the Gram matrix are one. The two off-diagonal entries are c and its conjugate, equal here since τ is real. The orthogonal remainder has squared length 1−|c|². At two take e and (3w+2e)/√5. At the positive endpoint w=e, so the two columns become dependent.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The determinants are 5/9 and zero. The second matrix models the constant representation. The ordinary two-copy construction for a cusp form cannot give that endpoint." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two Gram matrices at two</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">τ = −2</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">−2/3</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">−2/3</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">τ = 3</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The determinants are 5/9 and zero. The second matrix models the constant representation. The ordinary two-copy construction for a cusp form cannot give that endpoint.</figcaption>
+</figure>
+<div class="lab">
+<h3>Draw the two normalized translates</h3>
+<p>Vary the prime and select a permitted neighbor value. Include both endpoints of the elementary sum bound as comparison cases. Determine when the second vector collapses into the first line.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Value<select>
+<option value="0">Level eleven</option><option value="1">Zero</option><option value="2">p plus one</option><option value="-2">Minus p minus one</option><option value="3">One</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Gram determinant 5/9. Independent.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Gram determinant 5/9. Independent." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Inner product −2/3</text>
+<line x1="32" y1="198" x2="368" y2="198" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="198" x2="317" y2="198" stroke="#08614e" stroke-width="5"/>
+<line x1="122" y1="110.79334887750821" x2="122" y2="198" stroke="#a44320" stroke-width="1.5"/>
+<line x1="200" y1="198" x2="122" y2="110.79334887750821" stroke="#a44320" stroke-width="2.5"/>
+<circle cx="200" cy="198" r="5" fill="#08614e"/>
+<circle cx="317" cy="198" r="6" fill="#08614e"/>
+<circle cx="122" cy="110.79334887750821" r="5" fill="#a44320"/>
+<text x="317" y="228" fill="#08614e" font-size="18" text-anchor="middle">e</text>
+<text x="122" y="93.79334887750821" fill="#a44320" font-size="18" text-anchor="middle">w</text>
+</svg>
+<figcaption>The horizontal vector is e. The other is w with nonnegative second coordinate in this drawing. Its perpendicular drop gives the component removed by compact projection. At either endpoint the two lines coincide.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An inner product pairs coefficients with their conjugates. We next compare squaring individual coefficients with taking all pairwise products of the two parameters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 and τ=−1 compute the squared length of the remainder and give an orthogonal vector with coefficient four on w. Would τ=0 make either vector vanish?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The condition on the inner product fixes the coefficient of e. Orthogonality refers to the unitary normalization of the translates.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here c=−1/4 and the squared length is 15/16. The vector 4w+e is orthogonal to e with squared norm 15. When τ=0 the two original unit vectors are already orthogonal, so neither vanishes.</p>
+<p class="answer-note">Unitarity supplies the inner product. Applying this calculation to raw f(pz) without its scaling would change the diagonal length. Positivity of this Gram matrix alone gives the sum bound. The sharper tempered estimate requires more.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=70">Leonard Tomczak · Automorphic Notes, matrix coefficients</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=133">Leonard Tomczak · Automorphic Notes, cuspidal eigenforms</a>
+<a href="https://www.ma.imperial.ac.uk/~dhelm/M4P58/ModularForms2.pdf#page=64">David Helm · Modular forms of higher level, §3.4</a></p>
+<div class="book-links">
+<a href="from-a-section-to-a-wave.html">Review · 731 · Where does the radial wave live in the representation?</a>
+<a href="delete-every-multiple.html">Previous · 775 · How much extra level does complete deletion require?</a>
+<a href="two-ways-of-squaring.html">Next · 777 · Does squaring a coefficient compute the tensor product?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,k) {
+  const {label,line,point,green,rust,signed}=experiment;
+  const t=k===0?({2:-2,3:-1,5:1,7:-2})[p]:k===1?0:k===3?1:k/2*(p+1);
+  const c=t/(p+1),r=(p+1)**2,x=200+117*c,y=198-117*Math.sqrt(1-c*c);
+  let svg=label(200,25,"Inner product "+signed(t)+"/"+(p+1));
+  svg+=line(32,198,368,198)+line(200,198,317,198,green,5)+line(x,y,x,198,rust);
+  svg+=line(200,198,x,y,rust,2.5)+point(200,198,5,green)+point(317,198,6,green)+point(x,y,5,rust);
+  svg+=label(317,228,"e",green)+label(x,y-17,"w",rust);
+  return {message:"Gram determinant "+(r-t*t)+"/"+r+". "+(r===t*t?"Dependent.":"Independent."),svg};
+});
+</script>
+</body>
+</html>

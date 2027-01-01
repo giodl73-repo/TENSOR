@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>746 · Which half power recovers the standard factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 746 · Recover an Euler factor from a Whittaker function</p>
+<h1>Which half power recovers the standard factor?</h1>
+<p>Our diagonal values carry a power of p that the Euler coefficients do not. Find the exponent in a multiplicative integral that cancels it exactly. Test the answer at a point where a wrong half shift would leave an irrational term.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#whittaker-zeta-integral">The local Whittaker zeta integral</a></p>
+<p>Let Z(W,s) integrate W(a(y)) times |y|ₚ to the power s−1/2 against <a href="concepts/book-tate-integral.html#spherical-zeta-integral">multiplicative measure</a> on Qₚˣ. Here a(y)=diag(y,1) and the units have mass one. Write X=p⁻ˢ, using the real logarithm of p. For the <a href="concepts/book-whittaker-values.html#spherical-whittaker-polynomial">normalized spherical function</a> the value at pᵐ with m≥0 is p⁻ᵐ⁄²hₘ(u,v).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every nonzero shell has multiplicative mass one. The half powers cancel before summing. Including an extra factor p⁻ᵐ would use the wrong measure." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Factors on one shell</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">W</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">h₁/√p</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">√p X</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">h₁X</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">h₂/p</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">pX²</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">h₂X²</text>
+</svg>
+<figcaption>Every nonzero shell has multiplicative mass one. The half powers cancel before summing. Including an extra factor p⁻ᵐ would use the wrong measure.</figcaption>
+</figure>
+<h2>When does the series give an ordinary integral?</h2>
+<p class="math" data-tex-display="Z(W,s)=\frac1{(1-uX)(1-vX)}" style="--fit:7.73cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>W</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mi>X</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z(W,s)=\frac1{(1-uX)(1-vX)}</annotation></semantics></math></span></p>
+<p>Derive the series by splitting into valuations. Give a sufficient condition for absolute convergence. At p=5 with τ=−2,d=1,s=1/2 compute the result and the value produced by putting s in the integrand instead of s−1/2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The negative valuations vanish. On shell m≥0 every unit gives the same diagonal value. The magnitude weight is pᵐ⁄²Xᵐ, leaving hₘXᵐ. When both |uX| and |vX| are below one, the double geometric series converges absolutely and grouping terms by total degree gives the displayed fraction.</p>
+<p>At five the parameters have modulus one. With X=1/√5 the denominator is 1+2/5+1/5=8/5, giving 5/8. The alternative integrand evaluates Z(W,s+1/2), giving denominator 1+2/(5√5)+1/25. The difference survives even with mass one on the units.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first choice fixes a constant. The other two supply opposite powers of p that depend on m. A constant rescaling alone cannot correct a missing half shift across all shells." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep three adjustments separate</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unit shell</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">mass one</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">multiplicative</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">diagonal</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">p⁻ᵐ⁄²hₘ</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">normalized</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">weight</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">pᵐ⁄²Xᵐ</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">shifted</text>
+</svg>
+<figcaption>The first choice fixes a constant. The other two supply opposite powers of p that depend on m. A constant rescaling alone cannot correct a missing half shift across all shells.</figcaption>
+</figure>
+</details>
+<p class="reason">Next we insert a character of the multiplicative group. Its behavior on units will decide whether this very same vector can still detect the factor.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take u=i and v=−i. Find Z(W,1) in two ways. If the units had mass 2/3, how would the answer change? Check the answer by listing the first three nonzero series terms.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The denominator is 1+X². The even complete polynomials alternate, with odd ones zero.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At X=1/3 the reciprocal gives 9/10. Equivalently the series starts 1−1/9+1/81 and has ratio −1/9. Giving units mass 2/3 multiplies the result by that amount to give 3/5. Changing the measure scales every term together.</p>
+<p class="answer-note">The rational expression also defines a continuation in X. At a point beyond the convergence region its value alone supplies no proof of convergence of the original integral.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=83">Leonard Tomczak · Automorphic Notes, local integrals</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=86">Leonard Tomczak · Automorphic Notes, the spherical integral</a></p>
+<div class="book-links">
+<a href="integrate-the-valuations.html">Review · 562 · Can a local integral produce an Euler factor?</a>
+<a href="a-polynomial-with-no-extreme-correction.html">Previous · 745 · Which symmetric polynomial is heard at every depth?</a>
+<a href="a-twist-on-the-unit-shell.html">Next · 747 · Can one vector miss the entire local factor?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

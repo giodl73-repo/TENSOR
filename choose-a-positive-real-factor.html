@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>754 · How much freedom remains after a rational change of basis? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 754 · Put a modular form on the adelic group</p>
+<h1>How much freedom remains after a rational change of basis?</h1>
+<p>Glue the finite lattices first. The rational basis that works for them might put the real component on the wrong side of determinant zero. Fix the sign and find exactly the ambiguity that a modular form must absorb.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#rational-adelic-factorization">A rational factor and a positive real component</a></p>
+<p>Let g=(g∞,g_f) be in GL₂(A) and let γ have columns an integral basis of the <a href="concepts/book-adelic-lift.html#rational-lattice-gluing">glued lattice</a> in Q². Then γ⁻¹gₚ belongs to Kₚ for every p. Write K_f for the product of these compact groups. A rational matrix acts at every place, including infinity.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Both bases give the same local lattices. For g∞=diag(−2,3) the first real remainder has determinant −1. The other has determinant one." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Match a negative real determinant</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">basis γ</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">swapped γ′</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Both bases give the same local lattices. For g∞=diag(−2,3) the first real remainder has determinant −1. The other has determinant one.</figcaption>
+</figure>
+<h2>What is the exact group of changes between valid choices?</h2>
+<p class="math" data-tex-display="g=\gamma(h,k),\quad \det h&gt;0,\quad k\in K_f" style="--fit:6.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mi>γ</mi><mo stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>det</mi><mo>⁡</mo><mi>h</mi><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"/><mi>k</mi><mo>∈</mo><msub><mi>K</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">g=\gamma(h,k),\quad \det h&gt;0,\quad k\in K_f</annotation></semantics></math></span></p>
+<p>Choose the order of the columns. For the swapped example compute h. Given two valid decompositions, prove the transition matrix has integral entries, integral inverse and determinant one. Conversely show that every such matrix gives another valid choice.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Choose the sign of det γ to match det g∞. Put h=γ⁻¹g∞ and k=γ⁻¹g_f. In the example the inverse swapped basis has rows (0,1),(1/6,−5/6), so h has rows (0,3),(−1/3,−5/2). Its determinant is one.</p>
+<p>If g=γ(h,k)=γ′(h′,k′), then δ=γ⁻¹γ′=kk′⁻¹ at finite places. Hence δ and its inverse are rational matrices integral everywhere finite, so both are integral over Z. Their determinants are ±1. At infinity δ=hh′⁻¹ has positive determinant, forcing +1. Conversely replace γ by γδ and multiply the other two factors on the left by δ⁻¹.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="One can read the conclusion as an intersection of a rational group with specified real and finite subgroups. The real sign removes the last ambiguity in the determinant." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three restrictions on δ</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite entries</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">integer matrix</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">all integral</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite inverse</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">det = ±1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">all integral</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">real sign</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">det = 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">positive</text>
+</svg>
+<figcaption>One can read the conclusion as an intersection of a rational group with specified real and finite subgroups. The real sign removes the last ambiguity in the determinant.</figcaption>
+</figure>
+</details>
+<p class="reason">At level eleven we will also ask one finite component to preserve a chosen line. That extra restraint cuts the transition group down to the required congruence subgroup.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let g∞=diag(3,2) and prescribe the finite lattices of the basis with columns (5/2,0),(2,1). Find h using that basis. Replace the second column by itself minus the first and find h′ without recomputing an inverse.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Identify the determinant-one change on the right of γ. Its inverse acts on the left of h.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The determinant 5/2 is positive. The inverse has rows (2/5,−4/5),(0,1), giving h with rows (6/5,−8/5),(0,2). The change is the upper shear by −1. Its inverse adds the second row to the first, giving (6/5,2/5),(0,2) for h′.</p>
+<p class="answer-note">The rational factor belongs to GL₂(Q) and can have either sign. The determinant-one conclusion applies to the transition between two valid choices for the same input.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=120">Leonard Tomczak · Automorphic Notes, strong approximation</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=15">Aaron Pollack · Introduction to Modular and Automorphic Forms, approximation</a></p>
+<div class="book-links">
+
+<a href="glue-a-rational-lattice.html">Previous · 753 · Can one rational lattice realize every local prescription?</a>
+<a href="put-a-line-at-eleven.html">Next · 755 · How can the finite level become Γ₀(11)?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

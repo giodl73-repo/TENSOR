@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>773 · Why do the local and classical U matrices look reversed? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-78">Volume VIII</a>
+<a href="curriculum.html#unit-78">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 773 · Change a vector and track its Euler factors</p>
+<h1>Why do the local and classical U matrices look reversed?</h1>
+<p>Our local forward operator sends the spherical vector to p times its translate. The classical extractor sends it to a linear combination. Resolve the discrepancy using one explicit matrix that turns the marked pair around.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-old-vectors.html#edge-reversal-conjugacy">Edge reversal and classical extraction</a></p>
+<p>Use trivial central character and denote the spherical vector by e, its translate by h=diag(1,p) by w. On the real side w=pᵏ⁄²Vₚf. Let R=π(ω), with ω as in the display below. It sends the pair (L,hL) to (hL,pL). It preserves J-fixed vectors since that new pair also has stabilizer J. Let U be the <a href="concepts/book-edge-vectors.html#forward-edge-operator">forward sum</a>.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The change is ωgᵦω⁻¹. The new upper triangular list has exactly the short-argument terms used in the classical action. The extra spherical term is absent." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Conjugate the p summands</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">forward gᵦ</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">pb</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">reversed</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="331" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">b</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The change is ωgᵦω⁻¹. The new upper triangular list has exactly the short-argument terms used in the classical action. The extra spherical term is absent.</figcaption>
+</figure>
+<h2>What does the reversal do to the basis?</h2>
+<p class="math" data-tex-display="\omega=\begin{pmatrix}0&amp;1\\p&amp;0\end{pmatrix},\quad R^2=I" style="--fit:9.04cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ω</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>p</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"/><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\omega=\begin{pmatrix}0&amp;1\\p&amp;0\end{pmatrix},\quad R^2=I</annotation></semantics></math></span></p>
+<p>Verify the conjugation and compute R on e and w. Use it to find RUR⁻¹. Then start again from the <a href="concepts/book-old-vectors.html#oldspace-up-matrix">classical matrix</a>, rescale g=Vₚf to w, and compare the two answers.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Direct multiplication gives the reversed matrix shown. The square of ω is pI. Since ω=h times the swap, Re=w and Rw=e at trivial center. The forward formulas are Ue=pw and Uw=τw−e, hence the reversed images are τe−w and pe.</p>
+<p>Classically Uₚe=aₚe−pᵏ⁻¹g and Uₚg=e. Replacing g by p⁻ᵏ⁄²w and multiplying the operator by p¹⁻ᵏ⁄² gives exactly the reversed images with τ=p¹⁻ᵏ⁄²aₚ. The weight factor also follows by summing the p short arguments after moving each local matrix to its real inverse.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Conjugating by the swap of basis vectors reverses both the rows and the columns. Trace and determinant agree, while the first columns do different jobs." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">At three with τ = −1</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">forward</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">reversed</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Conjugating by the swap of basis vectors reverses both the rows and the columns. Trace and determinant agree, while the first columns do different jobs.</figcaption>
+</figure>
+</details>
+<p class="reason">The choice of one root can now be carried into a q-series. We will calculate the factor of the original series that this choice removes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At weight four, p=2 and supplied a₂=4, compute the forward and reversed matrices on e,w. Derive the latter from the classical determinant eight. Why would comparing determinants before rescaling fail?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The translate is four times V₂f and the local operator is one half of classical extraction. Conjugation alone preserves the determinant.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here τ=2. The forward rows are (0,−1),(2,2) and the reversed rows are (2,2),(−1,0). Classical extraction sends e to 4e−2w and w to 4e. Dividing by two gives the claimed result and changes determinant eight to two. A basis change alone leaves it eight.</p>
+<p class="answer-note">A nontrivial central character gives R²=dI. Its inverse must then retain d. The plain swap calculation uses trivial central character throughout.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=137">Leonard Tomczak · Automorphic Notes, Hecke operators on the lift</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=138">Leonard Tomczak · Automorphic Notes, the spherical comparison</a>
+<a href="https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecture_notes_part_ii.pdf#page=37">Chris Williams · An introduction to p-adic L-functions II, modular forms</a></p>
+<div class="book-links">
+<a href="take-all-but-the-return.html">Review · 737 · Which matrix sums just the forward continuations?</a>
+<a href="the-two-by-two-old-action.html">Previous · 772 · What polynomial does extraction satisfy on the old space?</a>
+<a href="keep-one-classical-root.html">Next · 774 · How can an old vector keep just one Euler root?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

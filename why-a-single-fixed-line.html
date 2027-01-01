@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>719 · How can one fixed vector control all the others? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 719 · Count compositions in the spherical Hecke algebra</p>
+<h1>How can one fixed vector control all the others?</h1>
+<p>A commutative family of operators might act by scalars on a space of dimension ten. Why does our fixed space have dimension exactly one? Find the step where irreducibility of the entire group representation enters.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#spherical-line-theorem">The K-fixed line of an irreducible spherical representation</a></p>
+<p>Let V be a smooth complex representation. Admissible means the fixed space of every compact open subgroup is finite-dimensional. Spherical here means V has a nonzero K-fixed vector. Assume irreducibility in the algebraic category of smooth representations. Use the <a href="concepts/book-spherical-algebra.html#compact-open-average">projection P</a> and the <a href="concepts/book-spherical-algebra.html#spherical-free-generators">two commuting generators</a>.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first span, before averaging, is a nonzero stable subspace of V. After applying P its image is exactly the fixed space. We need to connect each averaged translate to a spherical operator." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Start from one fixed vector</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">π(g)v</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">translate</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">average</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Pπ(g)v</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">apply P</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all g</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">fixed space</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">take span</text>
+</svg>
+<figcaption>The first span, before averaging, is a nonzero stable subspace of V. After applying P its image is exactly the fixed space. We need to connect each averaged translate to a spherical operator.</figcaption>
+</figure>
+<h2>Which sum supplies the average?</h2>
+<p class="math" data-tex-display="P\pi(g)v=\frac{1}{m}\sum_{rK\subset KgK}\pi(r)v" style="--fit:8.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mi>π</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mrow><mi>r</mi><mi>K</mi><mo>⊂</mo><mi>K</mi><mi>g</mi><mi>K</mi></mrow></munder><mi>π</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">P\pi(g)v=\frac{1}{m}\sum_{rK\subset KgK}\pi(r)v</annotation></semantics></math></span></p>
+<p>Here m is the number of cosets rK in KgK. Explain why the average gives equal weight to the m terms. Then choose a common eigenvector for T,D and run the span argument. Why does a common eigenvector exist even without an inner product?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The map k↦kgK from K is onto this finite orbit. Its fibers are translates of the stabilizer and hence have equal mass 1/m. Since v is fixed on the right the displayed sum follows. Irreducibility makes the span of its unaveraged translates all of V, so the averages span the fixed space.</p>
+<p>On that nonzero finite-dimensional complex space choose a T-eigenvalue. Its eigenspace is D-stable by commutation. Take a D-eigenvector v there. The eigenvalue of D is nonzero and every spherical operator is a polynomial in T,D,D⁻¹. Each averaged translate of this v thus belongs to its line. That line spans the fixed space.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last line supplies a conclusion about all of V, including vectors that were never fixed. Without it several copies of the same eigenline can coexist." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which step needs which input?</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">consequence</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">admissible</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="18" fill="#133830" text-anchor="middle">finite dimension</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">complex field</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">eigenvector</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">commutation</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">common line</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">irreducible</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">full span</text>
+</svg>
+<figcaption>The last line supplies a conclusion about all of V, including vectors that were never fixed. Without it several copies of the same eigenline can coexist.</figcaption>
+</figure>
+</details>
+<p class="reason">The two eigenvalues are now intrinsic to an irreducible spherical representation. In the workshop we will compute the result of composing longer moves before realizing the eigenvalues on an explicit induced representation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take the direct sum of two trivial representations. Calculate m and the action of the double coset of diag(9,1). Give its averaged translate operator and the dimension of the common eigenspace. Identify the failed inference in a proposed proof that the dimension is one.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The number of cosets is the cyclic count at r=2. A sum and an average differ even when all translates are identical.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are twelve cosets, so the indicator acts as 12 times the identity on both copies. The averaged translate acts as the identity. The common eigenspace has dimension two. The translates of one vector span its own line only. The claim that this span equals V would require irreducibility.</p>
+<p class="answer-note">This proof gives uniqueness of the fixed line inside a specified irreducible spherical representation. Classifying all such representations by their two numbers is a further assertion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=73">Leonard Tomczak · Automorphic Notes, spherical representations</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=74">Leonard Tomczak · Automorphic Notes, spherical characters</a></p>
+<div class="book-links">
+<a href="a-finite-average-inside-k.html">Review · 711 · How can we average over infinitely many matrices?</a>
+<a href="the-adjoint-moves-the-center.html">Previous · 718 · When is a neighbor sum self-adjoint?</a>
+<a href="workshop-which-middle-moves.html">Next · 720 · Workshop · Count a pair of long moves</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

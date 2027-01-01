@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>758 · Why can the additive period grow to eleven? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-5">Spectra path · 19 of 32</a>
+<a aria-label="Previous on the Spectra path · 756 · Where is the weight after moving from z to a matrix?" href="a-real-vector-of-weight-k.html#spectra-track">Previous · 756</a>
+<a aria-label="Next on the Spectra path · 760 · Workshop · Evaluate a lift at a marked lattice" href="workshop-lift-a-marked-lattice.html#spectra-track">Next · 760</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 758 · Put a modular form on the adelic group</p>
+<h1>Why can the additive period grow to eleven?</h1>
+<p>Moving the finite component of an automorphic form can lengthen the real interval over which a constant term must be tested. Locate this interval by conjugating a shear. Keep both copies of the lower left entry in the calculation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#adelic-cusp-width">Cusp width from a finite stabilizer</a></p>
+<p>Use an integral matrix σ with rows (a,b),(c,d) and determinant one. A finite shear n(x) fixes the right coset σK₀(N) under left multiplication exactly when σ⁻¹ n(x)σ belongs to K₀(N). Here K₀(N) has integral invertible entries and lower left entry divisible by N in Ẑ. Consider Φ from the <a href="concepts/book-adelic-lift.html#adelic-modular-lift">level-eleven lift</a>, and allow other N in the calculation.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The conjugated matrix still has determinant one. Check integrality before testing its lower left entry. The square on c can remove more than one factor of a prime." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Conjugate the upper shear</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">before</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">x</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">after</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1+cdx</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">d²x</text>
+<text x="261" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−c²x</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1−cdx</text>
+</svg>
+<figcaption>The conjugated matrix still has determinant one. Check integrality before testing its lower left entry. The square on c can remove more than one factor of a prime.</figcaption>
+</figure>
+<h2>Which positive integer describes the subgroup of allowed x?</h2>
+<p class="math" data-tex-display="w=\frac{N}{\gcd(N,c^2)}" style="--fit:14.53cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mi>N</mi><mrow><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>N</mi><mo separator="true">,</mo><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">w=\frac{N}{\gcd(N,c^2)}</annotation></semantics></math></span></p>
+<p>Derive the formula and show why it also supplies a real period for f|ₖσ⁻¹. Compare σ equal to the identity and the swap with sign at N=11. Why is the index relevant to a quotient integral?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Since σ and its inverse are integral everywhere, conjugation preserves membership in the full compact group. Thus x must be integral. Multiplication gives lower left entry −c²x. The condition N divides c²x is precisely x in wẐ, as can be checked one prime at a time.</p>
+<p>For x=w rational the conjugate lies in Γ₀(N). Therefore (f|ₖσ⁻¹)|ₖn(w)=f|ₖσ⁻¹ by moving the conjugate to the left. The widths are one at the identity and eleven for the swap. The <a href="concepts/book-adelic-lift.html#level-additive-domain">quotient domain</a> replaces finite mass one by 1/w and real length one by w.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At composite level a single power of c in the formula would give six in the last row. Direct conjugation shows why three already suffices." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three possible widths</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">N</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">gcd(N,c²)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">11</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>At composite level a single power of c in the formula would give six in the last row. Direct conjugation shows why three already suffices.</figcaption>
+</figure>
+<div class="lab">
+<h3>Test a finite period one step at a time</h3>
+<p>Use σ with bottom row (c,1). Shift by an integer t and test whether the conjugated lower entry is divisible by the level. Compare c and twice c at composite levels.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Level<select>
+<option value="11">11</option><option value="8">8</option><option value="9">9</option><option value="12">12</option><option value="18">18</option>
+</select></label>
+<label>Entry c<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="11">11</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Width 11. Finite mass 1/11.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Width 11. Finite mass 1/11." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">Level 11 with c = 1</text>
+<line x1="38" y1="87" x2="74" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="38" cy="87" r="9" fill="#a44320"/>
+<text x="38" y="120" fill="#08614e" font-size="15" text-anchor="middle">0</text>
+<line x1="74" y1="87" x2="110" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="74" cy="87" r="4" fill="#08614e"/>
+<text x="74" y="120" fill="#08614e" font-size="15" text-anchor="middle">1</text>
+<line x1="110" y1="87" x2="146" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="110" cy="87" r="4" fill="#08614e"/>
+<text x="110" y="120" fill="#08614e" font-size="15" text-anchor="middle">2</text>
+<line x1="146" y1="87" x2="182" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="146" cy="87" r="4" fill="#08614e"/>
+<text x="146" y="120" fill="#08614e" font-size="15" text-anchor="middle">3</text>
+<line x1="182" y1="87" x2="218" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="182" cy="87" r="4" fill="#08614e"/>
+<text x="182" y="120" fill="#08614e" font-size="15" text-anchor="middle">4</text>
+<line x1="218" y1="87" x2="254" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="218" cy="87" r="4" fill="#08614e"/>
+<text x="218" y="120" fill="#08614e" font-size="15" text-anchor="middle">5</text>
+<line x1="254" y1="87" x2="290" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="254" cy="87" r="4" fill="#08614e"/>
+<text x="254" y="120" fill="#08614e" font-size="15" text-anchor="middle">6</text>
+<line x1="290" y1="87" x2="326" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="290" cy="87" r="4" fill="#08614e"/>
+<text x="290" y="120" fill="#08614e" font-size="15" text-anchor="middle">7</text>
+<line x1="326" y1="87" x2="362" y2="87" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="326" cy="87" r="4" fill="#08614e"/>
+<text x="326" y="120" fill="#08614e" font-size="15" text-anchor="middle">8</text>
+<circle cx="362" cy="87" r="4" fill="#08614e"/>
+<text x="362" y="120" fill="#08614e" font-size="15" text-anchor="middle">9</text>
+<line x1="38" y1="178" x2="74" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="38" cy="178" r="4" fill="#08614e"/>
+<text x="38" y="211" fill="#08614e" font-size="15" text-anchor="middle">10</text>
+<line x1="74" y1="178" x2="110" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="74" cy="178" r="9" fill="#a44320"/>
+<text x="74" y="211" fill="#08614e" font-size="15" text-anchor="middle">11</text>
+<line x1="110" y1="178" x2="146" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="110" cy="178" r="4" fill="#08614e"/>
+<text x="110" y="211" fill="#08614e" font-size="15" text-anchor="middle">12</text>
+<line x1="146" y1="178" x2="182" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="146" cy="178" r="4" fill="#08614e"/>
+<text x="146" y="211" fill="#08614e" font-size="15" text-anchor="middle">13</text>
+<line x1="182" y1="178" x2="218" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="182" cy="178" r="4" fill="#08614e"/>
+<text x="182" y="211" fill="#08614e" font-size="15" text-anchor="middle">14</text>
+<line x1="218" y1="178" x2="254" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="218" cy="178" r="4" fill="#08614e"/>
+<text x="218" y="211" fill="#08614e" font-size="15" text-anchor="middle">15</text>
+<line x1="254" y1="178" x2="290" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="254" cy="178" r="4" fill="#08614e"/>
+<text x="254" y="211" fill="#08614e" font-size="15" text-anchor="middle">16</text>
+<line x1="290" y1="178" x2="326" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="290" cy="178" r="4" fill="#08614e"/>
+<text x="290" y="211" fill="#08614e" font-size="15" text-anchor="middle">17</text>
+<line x1="326" y1="178" x2="362" y2="178" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="326" cy="178" r="4" fill="#08614e"/>
+<text x="326" y="211" fill="#08614e" font-size="15" text-anchor="middle">18</text>
+<circle cx="362" cy="178" r="4" fill="#08614e"/>
+<text x="362" y="211" fill="#08614e" font-size="15" text-anchor="middle">19</text>
+</svg>
+<figcaption>The horizontal lines show the tested shifts t. A rust disc marks acceptance. Zero always passes. Find the first positive success and compare it with the distance between consecutive successes.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This width belongs to the cusp σ⁻¹∞. It will reduce the full adelic constant term to a classical period even when the finite part sits away from the identity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At N=18 test the matrix with rows (1,0),(3,1). Give the width and the additive mass of the allowed finite parameters. Compare the result for lower left entry six. Is the width always the smallest period of a particular form?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the exponent of each prime in the square. The stabilizer condition is stated for the group.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For c=3 the gcd is nine, hence width two and finite mass 1/2. For c=6 the gcd is eighteen and the width is one. A particular form can have an extra symmetry or vanish identically, so the group calculation need not give its shortest period.</p>
+<p class="answer-note">Our convention puts σ in the finite component. A classical source using a matrix carrying infinity to the cusp may consequently write σ⁻¹ where this calculation writes σ.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=131">Leonard Tomczak · Automorphic Notes, the classical lift</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=13">Aaron Pollack · Introduction to Modular and Automorphic Forms, adeles</a></p>
+<div class="book-links">
+<a href="widen-the-additive-window.html">Review · 752 · Which real interval belongs with a smaller finite subgroup?</a>
+<a href="make-the-global-function.html">Previous · 757 · Does the adelic value depend on the chosen basis?</a>
+<a href="check-every-constant-term.html">Next · 759 · How can finitely many cusp tests cover every adelic input?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,c) {
+  const {label,line,point,green,rust}=experiment;
+  const hits=Array.from({length:20},(_,j)=>j*c*c%n===0);
+  let svg=label(200,26,"Level "+n+" with c = "+c);
+  for(let j=0;j<20;j++){
+   const x=38+(j%10)*36,y=87+91*Math.floor(j/10);
+   if(j%10<9)svg+=line(x,y,x+36,y);
+   svg+=point(x,y,hits[j]?9:4,hits[j]?rust:green)+label(x,y+33,j,green,15);
+  }
+  const w=hits.indexOf(true,1);
+  return {message:"Width "+w+". Finite mass "+(w===1?"1":"1/"+w)+".",svg};
+});
+</script>
+</body>
+</html>

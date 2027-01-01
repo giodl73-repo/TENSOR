@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>721 · Where does the square root in induction come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 721 · Build the two Satake parameters</p>
+<h1>Where does the square root in induction come from?</h1>
+<p>The p finite representatives share one diagonal and the extra representative has its reverse. The desired answer treats both diagonal characters equally. Discover a scale on the triangular group that makes p small contributions balance one large one.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#borel-half-density">The half-density in normalized induction</a></p>
+<p>Let b have rows (a,c),(0,d) with ad nonzero. Write n(x) for the matrix with rows (1,x),(0,1). Such matrices form the upper unipotent group, a copy of the additive field. Take its integer ball of measure one. An unramified character χ of the multiplicative field is trivial on the <a href="concepts/book-prime-spectra.html#local-unit">units</a>, hence χ(a)=uᵛ where v=vₚ(a) and u=χ(p) is any nonzero complex number.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Multiply b n(x) by the inverse of b on the right. The term c cancels. Only the ratio of the two diagonal entries survives in the upper corner." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Conjugation changes the upper entry</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">before</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">x</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">after</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">ax/d</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Multiply b n(x) by the inverse of b on the right. The term c cancels. Only the ratio of the two diagonal entries survives in the upper corner.</figcaption>
+</figure>
+<h2>What weight records half the change of volume?</h2>
+<p class="math" data-tex-display="\delta(b)^{1/2}=|a/d|_p^{1/2}" style="--fit:11.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mo stretchy="false">(</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo>=</mo><mi mathvariant="normal">∣</mi><mi>a</mi><mi mathvariant="normal">/</mi><mi>d</mi><msubsup><mi mathvariant="normal">∣</mi><mi>p</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\delta(b)^{1/2}=|a/d|_p^{1/2}</annotation></semantics></math></span></p>
+<p>Prove the conjugation rule and the measure change. At five compare the weights on the two diagonal types in the <a href="concepts/book-lattice-cosets.html#neighbor-representatives">first neighbor sum</a>. Find the real exponent s for which p copies of δˢ on the first type balance one on the second.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The upper right entry is −c/d+(ax+c)/d=ax/d. Multiplication by a/d scales additive measure by |a/d|ₚ. This positive factor is multiplicative in b because diagonal entries multiply. Its square root, the half-density, squares back to the change in volume.</p>
+<p>For diag(p,1) the factor is 1/p and for diag(1,p) it is p. Equal total weights require p·p⁻ˢ=pˢ, so s=1/2. At five, five copies of 1/√5 add to √5. This explains the symmetry supplied by the normalization. Characters on the two diagonal entries will supply the actual values being weighted.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These are total weights for trivial diagonal characters. With arbitrary characters the two columns acquire different multipliers. The middle convention gives those multipliers equal coefficients." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three conventions at five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">exponent</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">five terms</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">one term</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">√5</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">√5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+</svg>
+<figcaption>These are total weights for trivial diagonal characters. With arbitrary characters the two columns acquire different multipliers. The middle convention gives those multipliers equal coefficients.</figcaption>
+</figure>
+</details>
+<p class="reason">Use this half-density to extend two characters to functions on the full matrix group. We will check exactly why the overlap in a triangular decomposition causes no ambiguity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take b with diagonal 9 and 1/3. Compute δ and its square root. If the first character sends 3 to i and the second sends 3 to −1, find the full normalized weight. Check what happens if both diagonal entries are multiplied by the same unit.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The diagonal valuation difference is three. Apply the two characters to their own valuations, including the negative one, before taking the product.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The ratio has magnitude 1/27 and its square root is 1/(3√3). The character values are i²=−1 and (−1)⁻¹=−1. Thus the full weight is 1/(3√3). Multiplying both entries by a common unit changes neither character nor the ratio.</p>
+<p class="answer-note">Here δ is defined by conjugation on the upper unipotent group. For a lower triangular convention the ratio reverses. Carry the displayed transformation rule with the name of the convention.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=1">Michael Harris · Automorphic representations of inner forms of GL(2), normalized principal series</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=20">Aaron Pollack · Introduction to Modular and Automorphic Forms, principal series</a></p>
+<div class="book-links">
+<a href="triangular-from-the-bottom-row.html">Review · 708 · Can one integral basis change make any matrix triangular?</a>
+<a href="workshop-which-middle-moves.html">Previous · 720 · Workshop · Count a pair of long moves</a>
+<a href="extend-a-value-from-k.html">Next · 722 · Can a single value define a function on all matrices?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

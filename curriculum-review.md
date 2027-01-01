@@ -1,5 +1,17 @@
 # TENSOR curriculum review
 
+## Volume VIII and the spectra path
+
+Give the four student sheets of [Defend the spectrum](output/pdf/defend-the-spectrum.pdf) after the [spectra path](spectra-path.html) or [the full volume](spectra-book.html). Keep a copy of the first diagram the student draws for the two-step question. Compare their explanation of the central term with the marker's answer before looking at numerical slips.
+
+- **Mathematical argument.** Exchange the cyclic endpoint count with the path count, compare two different normalizations of the same coefficient and try applying the correction at a good prime to eleven. Ask which claim fails first.
+- **Prerequisites and pacing.** Review the curve at seven and the unit convention for local integration. Use the edge calculation in unit 74 to check whether the student can distinguish a change of vector from a change of representation.
+- **Sources.** In [unit 79](spectra-book.html#unit-79) read the two versions of the Satake hypothesis. Ask what happens at degree zero. In [unit 80](spectra-book.html#unit-80) locate the lifting theorem and its exceptional case. Record separately the evidence for a self-twist and the theorem applied to it.
+- **Independent test.** Run `python projects/tensor/check_spectra.py`. It enumerates composite lattices and primitive rows, compares two eta expansions with point counts and checks the tensor coefficients in separate recurrences. The exam repeats the calculation with fresh data.
+- **Reader evidence still needed.** Try the source reading with and without the accompanying index examples. Ask another marker to score the two global verdicts and compare the reasons given. Time the four student sheets independently.
+
+The 100 editorial scorecards average 30.04/32 with a minimum of 29. The volume has 230 diagrams including 30 experiments and ten workshop keys. Classroom results, independent mathematical review and a local proof build remain open.
+
 ## Volume VII and the geometry path
 
 Use [Defend the family](output/pdf/defend-the-family.pdf) to test transfer from [601–700](geometry-book.html). Give pages 1–4 before disclosing the table in the key. Ask what polynomial a student expects after a deletion. Ask the same question again after moving from the x-line to the t-line. Keep a record of which space they name each time.

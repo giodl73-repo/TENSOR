@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>756 · Where is the weight after moving from z to a matrix? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-5">Spectra path · 18 of 32</a>
+<a aria-label="Previous on the Spectra path · 753 · Can one rational lattice realize every local prescription?" href="glue-a-rational-lattice.html#spectra-track">Previous · 753</a>
+<a aria-label="Next on the Spectra path · 758 · Why can the additive period grow to eleven?" href="find-the-period-at-another-cusp.html#spectra-track">Next · 758</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 756 · Put a modular form on the adelic group</p>
+<h1>Where is the weight after moving from z to a matrix?</h1>
+<p>The point i and all its rotations describe the same argument of a modular form. A function on the real group can still tell which rotation you used. Recover that information from the factor that makes the slash operation compose.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#real-weight-lift">Real lift of a holomorphic modular form</a></p>
+<p>Let k be a positive even integer and f a <a href="concepts/modular-forms-and-l-functions.html#modular-form">holomorphic modular form</a> on Γ₀(11) with trivial character. For a real matrix h of positive determinant put hz=(az+b)/(cz+d), j(h,z)=cz+d, and (f|ₖh)(z)=det(h)ᵏ⁄²j(h,z)⁻ᵏf(hz). Set F(h)=(f|ₖh)(i). Use rotations rθ with rows (cos θ,sin θ),(−sin θ,cos θ).</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The triangular matrix sends i to x+iy. The quarter turn fixes i and its j value is −i. A weight-two function picks up a minus sign under this right rotation." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two real motions</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">point x + iy</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">y</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">x</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">quarter turn</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The triangular matrix sends i to x+iy. The quarter turn fixes i and its j value is −i. A weight-two function picks up a minus sign under this right rotation.</figcaption>
+</figure>
+<h2>How does right rotation affect F?</h2>
+<p class="math" data-tex-display="F(hr_\theta)=e^{ik\theta}F(h)" style="--fit:11.98cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>h</mi><msub><mi>r</mi><mi>θ</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>k</mi><mi>θ</mi></mrow></msup><mi>F</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(hr_\theta)=e^{ik\theta}F(h)</annotation></semantics></math></span></p>
+<p>Prove the <a href="concepts/book-mellin.html#weight-two-slash">composition rule</a> at general even weight by multiplying denominators. Deduce invariance under left Γ₀(11), invariance under nonzero real scalars and the formula for rotations. Compute the value for an upper triangular matrix with diagonal y,1.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The lower row of h₁h₂ gives j(h₁h₂,z)=j(h₁,h₂z)j(h₂,z). Determinants multiply too. Thus (f|ₖh₁)|ₖh₂=f|ₖ(h₁h₂). For γ in Γ₀(11), f|ₖγ=f, giving F(γh)=F(h). The determinant contribution of a scalar λI is |λ|ᵏ, canceled by λ⁻ᵏ for even k.</p>
+<p>The rotation fixes i, has determinant one and j(rθ,i)=exp(−iθ). This gives the displayed multiplier. On the triangular matrix with upper entry x we obtain yᵏ⁄²f(x+iy). At y=3,x=2,k=4 this is 9f(2+3i).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Two matrices sending i to the same point can have different lifted values. The right action retains precisely the weight information lost by recording the point alone." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same argument at weight four</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle" font-weight="650">right motion</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">argument</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">multiplier</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2 + 3i</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">θ = π/4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2 + 3i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">θ = π/2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2 + 3i</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Two matrices sending i to the same point can have different lifted values. The right action retains precisely the weight information lost by recording the point alone.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep the point and rotate its frame</h3>
+<p>Take h sending i to x+iy by the upper triangular matrix. Keep the point fixed and multiply h on the right by a rotation through qπ/4. Test which quarter or eighth turns leave the lifted value unchanged at each weight.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Weight k<select>
+<option value="4">4</option><option value="2">2</option><option value="6">6</option><option value="8">8</option>
+</select></label>
+<label>Eighth turns q<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+</select></label>
+<label>Height y<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Magnitude multiplier 9. Phase −1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Magnitude multiplier 9. Phase −1." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">Input frame and weight phase</text>
+<line x1="22" y1="134" x2="186" y2="134" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="104" y1="55" x2="104" y2="211" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="104" y1="134" x2="152.08326112068522" y2="182.08326112068522" stroke="#08614e" stroke-width="3"/>
+<circle cx="152.08326112068522" cy="182.08326112068522" r="6" fill="#08614e"/>
+<text x="104" y="242" fill="#08614e" font-size="18" text-anchor="middle">Frame</text>
+<line x1="214" y1="134" x2="378" y2="134" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="296" y1="55" x2="296" y2="211" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="296" y1="134" x2="228" y2="134" stroke="#a44320" stroke-width="3"/>
+<circle cx="228" cy="134" r="6" fill="#a44320"/>
+<text x="296" y="242" fill="#a44320" font-size="18" text-anchor="middle">Phase</text>
+</svg>
+<figcaption>The green segment gives the direction of the rotating input coordinate frame. With the chosen matrix convention it turns clockwise. The rust segment shows the complex phase of the lifted value relative to f(x+iy). Both have been drawn with unit length.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The left invariance absorbs the ambiguity in the rational decomposition. The right rotation law will remain visible when the function is extended to the adelic group.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take k=6, h with rows (2,−1),(0,1), and θ=π/6. Evaluate F(−3h rθ) in terms of f. Repeat with angle −π/12.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First remove the scalar. The two angle multipliers are exp(iπ) and exp(−iπ/2).</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The triangular value is 8f(−1+2i). The first rotation gives −8f(−1+2i). With angle −π/12 the result is −8i f(−1+2i). The scalar contributes no sign because the weight is even.</p>
+<p class="answer-note">Reversing the rotation convention changes the exponent sign. Changing the determinant normalization changes scalar invariance. Both choices matter when comparing Hecke actions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=10">Aaron Pollack · Introduction to Modular and Automorphic Forms, the classical action</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=131">Leonard Tomczak · Automorphic Notes, the classical lift</a></p>
+<div class="book-links">
+<a href="compose-the-slash-actions.html">Review · 573 · Which matrix factor makes composition work?</a>
+<a href="put-a-line-at-eleven.html">Previous · 755 · How can the finite level become Γ₀(11)?</a>
+<a href="make-the-global-function.html">Next · 757 · Does the adelic value depend on the chosen basis?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (k,q,t) {
+  const {label,line,point,green,rust}=experiment;
+  let svg=label(200,26,"Input frame and weight phase");
+  for(const [x,ang,color,title] of [[104,-q,green,"Frame"],[296,k*q,rust,"Phase"]]){
+   const a=Math.PI*ang/4,u=x+68*Math.cos(a),v=134-68*Math.sin(a);
+   svg+=line(x-82,134,x+82,134)+line(x,55,x,211);
+   svg+=line(x,134,u,v,color,3)+point(u,v,6,color)+label(x,242,title,color);
+  }
+  const phase=["1","i","−1","−i"][k*q/2%4];
+  return {message:"Magnitude multiplier "+t**(k/2)+". Phase "+phase+".",svg};
+});
+</script>
+</body>
+</html>

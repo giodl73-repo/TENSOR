@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>771 · How does one form give two old vectors? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-78">Volume VIII</a>
+<a href="curriculum.html#unit-78">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 771 · Change a vector and track its Euler factors</p>
+<h1>How does one form give two old vectors?</h1>
+<p>A level can grow without the conductor growing. Make two linearly independent functions from a single newform and check their shared eigenvalues away from the added prime. Identify the local translate that produced the second function.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-old-vectors.html#oldform-degeneracy-pair">The two degeneracy maps at a good prime</a></p>
+<p>Let f be a <a href="concepts/modular-forms-and-l-functions.html#newform">normalized newform</a> of weight k and trivial character on Γ₀(N). Fix a prime p not dividing N. Call an image of a lower-level form under f(z)↦f(mz) an oldform at level Nm, and include the unchanged form at the larger level. Write Vₚf=f(pz), and use h=diag(p,1) in the real slash action.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The determinant is one throughout. Dividing the bottom entry by p still leaves a multiple of N. This makes the added level sufficient for the scaled argument." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Check the lower left entry</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">γ at level Np</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<text x="67" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">Npc</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">d</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">hγh⁻¹</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">pb</text>
+<text x="261" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">Nc</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">d</text>
+</svg>
+<figcaption>The determinant is one throughout. Dividing the bottom entry by p still leaves a multiple of N. This makes the added level sufficient for the scaled argument.</figcaption>
+</figure>
+<h2>Which real function represents a finite translate?</h2>
+<p class="math" data-tex-display="f\vert_k h=p^{k/2}V_p f" style="--fit:14.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><msub><mi mathvariant="normal">∣</mi><mi>k</mi></msub><mi>h</mi><mo>=</mo><msup><mi>p</mi><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><msub><mi>V</mi><mi>p</mi></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">f\vert_k h=p^{k/2}V_p f</annotation></semantics></math></span></p>
+<p>Use conjugation to prove the modular transformation law and justify cuspidality. Compare the first and pth coefficients of the pair. Explain why the same Hecke eigenvalues occur at primes ℓ away from Np and how the <a href="concepts/book-level-eleven.html#finite-translate-real-inverse">finite action</a> produces the scaled copy.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For γ in Γ₀(Np), moving h past γ gives hγh⁻¹ in Γ₀(N). Hence f|ₖh is invariant at the larger level. At a rational cusp h sends that cusp to another rational cusp. After choosing integral cusp matrices the remaining change is upper triangular with positive slope, so vanishing at large imaginary height persists.</p>
+<p>The two coefficient columns at 1,p are (1,aₚ) and (0,1), independent. For ℓ different from p the divisibility test by p commutes with multiplying or dividing an index by ℓ. Thus the Fourier rule gives TℓVₚ=VₚTℓ away from Np. The finite translate by diag(1,p) gives precisely pᵏ⁄²Vₚf on the real side.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last column uses the group normalization of the translate. The middle column is the convenient choice for coefficient computations. Record the basis before comparing matrices." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two copies at level twenty-two</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">index</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">V₂f</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2V₂f</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">−4</text>
+</svg>
+<figcaption>The last column uses the group normalization of the translate. The middle column is the convenient choice for coefficient computations. Record the basis before comparing matrices.</figcaption>
+</figure>
+</details>
+<p class="reason">At the added prime a new operator can mix the columns. Read its two images directly from the q-expansion.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the <a href="concepts/book-level-eleven.html#level-eleven-model">level-eleven form</a> at level 33. Give the coefficients at 1,3,6 of f and V₃f and their common T₂ eigenvalue. Explain why V₃f alone cannot be a normalized newform there.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The coefficient of q⁶ in V₃f is the coefficient of q² in f. Look at the first coefficient to test normalization.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The lists are (1,−1,2) and (0,1,−2). Both have T₂ eigenvalue −2. The second vector starts at three, so no scalar multiple gives first coefficient one. Both copies already come from level eleven.</p>
+<p class="answer-note">Old and new refer to the position of a vector at a specified level. The underlying cuspidal representation has not changed when we apply a group translate and a scalar.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.ma.imperial.ac.uk/~dhelm/M4P58/ModularForms2.pdf#page=64">David Helm · Modular forms of higher level, §3.4</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=131">Leonard Tomczak · Automorphic Notes, the classical lift</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">LMFDB · Weight two newform 11.2.a.a</a></p>
+<div class="book-links">
+<a href="send-a-finite-step-to-infinity.html">Review · 761 · Why does a finite translation act by an inverse at infinity?</a>
+<a href="workshop-reconstruct-an-index.html">Previous · 770 · Workshop · Build one coefficient across three places</a>
+<a href="the-two-by-two-old-action.html">Next · 772 · What polynomial does extraction satisfy on the old space?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

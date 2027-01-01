@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>787 · Why do equal parameters still occupy different slots? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 787 · Read the Satake equation at each rank</p>
+<h1>Why do equal parameters still occupy different slots?</h1>
+<p>Four entries contain only three different values. A program discards duplicates before forming the second operator and reports half the expected value. Recover the missing products directly from the finite index set in the source.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#satake-subset-cardinality">Elementary products indexed by positions</a></p>
+<p>Let α be the function from <code>Fin n</code> to the complex numbers in <code>HasSatake</code>. The indices start at zero. In line 65 <code>Finset.univ.powersetCard j</code> selects subsets of indices of size j. Their products add to eⱼ(α), before including the <a href="concepts/book-satake-source.html#satake-residue-scale">power of √q</a>. Test n=4 with entries 1,1,i,−i and q=4.</p>
+<figure>
+<svg viewBox="0 0 400 254" role="img" aria-label="A rust disc selects a position in a pair. Compare the pairs {0,2} and {1,2}. Their products both equal i. A set of parameter values would suppress one occurrence even though the subsets differ." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Choose 2 of 4 positions</text>
+<text x="42" y="64" font-size="15" fill="#133830" text-anchor="middle">{0,1}</text>
+<circle cx="110" cy="58" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="63" font-size="15" fill="white" text-anchor="middle">0</text>
+<circle cx="183" cy="58" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="63" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="256" cy="58" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="63" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="329" cy="58" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="63" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<text x="42" y="97" font-size="15" fill="#133830" text-anchor="middle">{0,2}</text>
+<circle cx="110" cy="91" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="96" font-size="15" fill="white" text-anchor="middle">0</text>
+<circle cx="183" cy="91" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="96" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="256" cy="91" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="96" font-size="15" fill="white" text-anchor="middle">2</text>
+<circle cx="329" cy="91" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="96" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<text x="42" y="130" font-size="15" fill="#133830" text-anchor="middle">{0,3}</text>
+<circle cx="110" cy="124" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="129" font-size="15" fill="white" text-anchor="middle">0</text>
+<circle cx="183" cy="124" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="129" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="256" cy="124" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="129" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="329" cy="124" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="129" font-size="15" fill="white" text-anchor="middle">3</text>
+<text x="42" y="163" font-size="15" fill="#133830" text-anchor="middle">{1,2}</text>
+<circle cx="110" cy="157" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="162" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="183" cy="157" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="162" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="256" cy="157" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="162" font-size="15" fill="white" text-anchor="middle">2</text>
+<circle cx="329" cy="157" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="162" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<text x="42" y="196" font-size="15" fill="#133830" text-anchor="middle">{1,3}</text>
+<circle cx="110" cy="190" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="195" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="183" cy="190" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="195" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="256" cy="190" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="195" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="329" cy="190" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="195" font-size="15" fill="white" text-anchor="middle">3</text>
+<text x="42" y="229" font-size="15" fill="#133830" text-anchor="middle">{2,3}</text>
+<circle cx="110" cy="223" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="110" y="228" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="183" cy="223" r="14" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="183" y="228" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="256" cy="223" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="256" y="228" font-size="15" fill="white" text-anchor="middle">2</text>
+<circle cx="329" cy="223" r="14" fill="#a44320" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="329" y="228" font-size="15" fill="white" text-anchor="middle">3</text>
+</svg>
+<figcaption>A rust disc selects a position in a pair. Compare the pairs {0,2} and {1,2}. Their products both equal i. A set of parameter values would suppress one occurrence even though the subsets differ.</figcaption>
+</figure>
+<h2>Which small polynomial computes every eⱼ at once?</h2>
+<p class="math" data-tex-display="\prod_i(1+\alpha_i T)=\sum_{j=0}^n e_j T^j" style="--fit:8.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∏</mo><mi>i</mi></munder><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>α</mi><mi>i</mi></msub><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>e</mi><mi>j</mi></msub><msup><mi>T</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">\prod_i(1+\alpha_i T)=\sum_{j=0}^n e_j T^j</annotation></semantics></math></span></p>
+<p>Prove the coefficient rule by making one choice per factor. Compute the full list of elementary sums, then all four required operator scalars. What would collapsing the two copies of one do to the second sum if we kept the original rank in the multiplier?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Choosing the linear term at exactly j positions contributes their product to degree j. The polynomial here is (1+T)²(1+T²), with coefficients 1,2,2,2,1. The six pair products are 1,i,−i,i,−i,1. Dropping one repeated entry gives only i,−i,1 with sum one.</p>
+<p>Since √q=2, the powers for j=1,2,3,4 are 2³,2⁴,2³,1. Thus the correct operator scalars are 16,32,16,1. The erroneous sum at j=2 would return 16. The last scalar agrees with the <a href="concepts/book-satake-source.html#full-block-satake-test">central product</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The reduced product has degree three. Even if the middle measurements were unavailable, the nonzero top product would expose the accidental change in rank." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two polynomials</text>
+<rect x="17" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="46.67" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="78.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="139.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="169.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="230.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="262.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="323.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="353.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="17" y="88" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">all slots</text>
+<rect x="78.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="139.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="59.33" height="39" rx="3" fill="#f9deca"/>
+<text x="230.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="262.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="323.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">one lost</text>
+<rect x="78.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="139.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="59.33" height="39" rx="3" fill="#f9deca"/>
+<text x="230.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="323.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The reduced product has degree three. Even if the middle measurements were unavailable, the nonzero top product would expose the accidental change in rank.</figcaption>
+</figure>
+<div class="lab">
+<h3>Evaluate the four subset sums</h3>
+<p>Use residue size four. Choose four parameters and a block size. Compare the number of selected subsets with the signed sum of their products and then apply the source scale. Which zero is caused by cancellation?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Entries<select>
+<option value="0">1, 1, i, −i</option><option value="1">1, −1, 1, −1</option><option value="2">1, 1, 1, 1</option><option value="3">−1, −1, −1, −1</option>
+</select></label>
+<label>Block size<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Subsets 6. Sum 2. Scalar 32.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Subsets 6. Sum 2. Scalar 32." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Block 2 at norm four</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Subsets</text>
+<line x1="165" y1="78.66666666666667" x2="194.4375" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="201.4375" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">6</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Sum</text>
+<line x1="165" y1="142" x2="174.8125" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="181.8125" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Scaled</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">32</text>
+</svg>
+<figcaption>The first bar counts subsets and the second gives their sum of products. For these lists the imaginary parts cancel. The last multiplies by the required power of two. An entry is counted once per chosen position.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Computing all the right-hand scalars is still only a conditional calculation. We need to read the global hypotheses before interpreting their absolute values as a Ramanujan statement.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At rank four, q=2 and entries (1,−1,1,−1), compute the polynomial and all four scalars. What result comes from replacing the pair subsets by ordered pairs of distinct positions?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Group opposite factors. Every two-element subset has two orderings.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product is (1−T²)²=1−2T²+T⁴. The required scalars are 0, −8, 0, 1. Using ordered pairs would double the second sum to −4 and the scaled result to −16. The zero odd degrees would hide related overcounts.</p>
+<p class="answer-note">The product with plus signs reads the elementary sums. A standard reciprocal denominator uses minus signs and alternates them. The two conventions agree in even degree.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=5">Stanford JL seminar · Spherical representations and the Satake isomorphism, the dual group</a></p>
+<div class="book-links">
+
+<a href="planes-first-lines-second.html">Previous · 786 · Which orbit sees planes and which sees lines?</a>
+<a href="what-the-bound-assumes.html">Next · 788 · Which extra hypotheses turn the local test into a bound?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (t,j) {
+  const p=[[0,0,1,3],[0,2,0,2],[0,0,0,0],[2,2,2,2]][t];
+  let n=0,a=0;
+  for(let mask=1;mask<16;mask++){
+   const v=p.filter((_,r)=>mask&(1<<r));
+   if(v.length!==j)continue;
+   n++;a+=[1,0,-1,0][v.reduce((u,z)=>u+z,0)%4];
+  }
+  const s=2**(j*(4-j)),v=a*s;
+  return {message:"Subsets "+n+". Sum "+experiment.signed(a)+". Scalar "+experiment.signed(v)+".",
+   svg:experiment.bars("Block "+j+" at norm four",[["Subsets",n],["Sum",a],["Scaled",v]])};
+});
+</script>
+</body>
+</html>

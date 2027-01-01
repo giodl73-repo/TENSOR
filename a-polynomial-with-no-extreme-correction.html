@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>745 · Which symmetric polynomial is heard at every depth? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 745 · Recover an Euler factor from a Whittaker function</p>
+<h1>Which symmetric polynomial is heard at every depth?</h1>
+<p>A single shell in the spherical algebra had reduced weights in its interior. On the Whittaker diagonal every monomial returns with weight one. Find the rescaling that explains why and use it where division by the difference of two roots would fail.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#spherical-whittaker-polynomial">The rank-two spherical Whittaker formula</a></p>
+<p>Write cₘ=p to the power m/2 times the <a href="concepts/book-whittaker-values.html#whittaker-hecke-boundary">diagonal value wₘ</a>. We know c₋₁=0 and c₀=1. The first eigenvalue is √p(u+v) and the center is d=uv. Define hₘ(u,v) as the sum of uᵐ⁻ʲvʲ for j=0 through m and put h₋₁=0.</p>
+<figure>
+<svg viewBox="0 0 400 211" role="img" aria-label="The positions stand for u³, u²v, uv² and v³. The two inner terms appear twice in the product on the first row. Subtracting the second row leaves one copy of each." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Count each mixed term once</text>
+<text x="13" y="74" font-size="16" fill="#133830" text-anchor="start" font-weight="650">(u+v)h₂</text>
+<circle cx="133" cy="68" r="20" fill="#08614e"/>
+<text x="133" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="153" y1="68" x2="178" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="68" r="20" fill="#08614e"/>
+<text x="197" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">2</text>
+<line x1="217" y1="68" x2="242" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="68" r="20" fill="#08614e"/>
+<text x="261" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">2</text>
+<line x1="281" y1="68" x2="306" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="68" r="20" fill="#08614e"/>
+<text x="325" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<text x="13" y="127" font-size="16" fill="#133830" text-anchor="start" font-weight="650">uv h₁</text>
+<circle cx="133" cy="121" r="20" fill="#08614e"/>
+<text x="133" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">0</text>
+<line x1="153" y1="121" x2="178" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="121" r="20" fill="#08614e"/>
+<text x="197" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="217" y1="121" x2="242" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="121" r="20" fill="#08614e"/>
+<text x="261" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="281" y1="121" x2="306" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="121" r="20" fill="#08614e"/>
+<text x="325" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">0</text>
+<text x="13" y="180" font-size="16" fill="#133830" text-anchor="start" font-weight="650">h₃</text>
+<circle cx="133" cy="174" r="20" fill="#08614e"/>
+<text x="133" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="153" y1="174" x2="178" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="174" r="20" fill="#a44320"/>
+<text x="197" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="217" y1="174" x2="242" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="174" r="20" fill="#a44320"/>
+<text x="261" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="281" y1="174" x2="306" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="174" r="20" fill="#08614e"/>
+<text x="325" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The positions stand for u³, u²v, uv² and v³. The two inner terms appear twice in the product on the first row. Subtracting the second row leaves one copy of each.</figcaption>
+</figure>
+<h2>How does rescaling remove the square roots?</h2>
+<p class="math" data-tex-display="p^{m/2}w_m=h_m(u,v)" style="--fit:11.37cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>p</mi><mrow><mi>m</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><msub><mi>w</mi><mi>m</mi></msub><mo>=</mo><msub><mi>h</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p^{m/2}w_m=h_m(u,v)</annotation></semantics></math></span></p>
+<p>Derive the recurrence for cₘ. Check it for hₘ by grouping equal monomials, then prove the formula at every depth. For p=5 with the repeated pair i,i compute the fourth value. Compare the <a href="concepts/book-unramified-series.html#cyclic-satake-coefficients">cyclic shell</a> under the same pair.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Substituting wₘ=p⁻ᵐ⁄²cₘ and dividing out the common power gives cₘ₊₁=(u+v)cₘ−uv cₘ₋₁. The product (u+v)hₘ supplies both extremes once and every mixed term twice. Subtraction removes precisely the extra copies. The initial values agree, so induction gives the equality.</p>
+<p>For the repeated pair, all five fourth-degree monomials are i⁴=1. Thus w₄=5/25. The fourth cyclic sum divided by 25 has two extreme terms and three terms of weight 4/5, totaling 22/5. This differs from c₄=5 even after matching the powers of p.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The second and third pairs give the same fourth coefficient for different reasons. Check h₁ as well before trying to infer the parameters." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three specializations of h₄</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 and 1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">five equal</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">i and −i</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">alternate</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">i and 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">two pairs cancel</text>
+</svg>
+<figcaption>The second and third pairs give the same fourth coefficient for different reasons. Check h₁ as well before trying to infer the parameters.</figcaption>
+</figure>
+<div class="lab">
+<h3>Add monomials at a collision</h3>
+<p>Put u=1 and choose v among four unit values. Build the complete polynomial hₘ term by term in the complex plane. When do repeated roots give a nonzero answer even though the quotient formula divides by zero?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Value v<select>
+<option value="1">i</option><option value="0">1</option><option value="2">−1</option><option value="3">−i</option>
+</select></label>
+<label>Degree<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Complete sum (0, 0). Distinct pair.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Complete sum (0, 0). Distinct pair." font-family="system-ui, sans-serif">
+<text x="200" y="27" fill="#133830" font-size="18" text-anchor="middle">Partial sums of 4 terms</text>
+<line x1="52" y1="217" x2="348" y2="217" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="52" y1="180" x2="348" y2="180" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="52" y1="143" x2="348" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="52" y1="106" x2="348" y2="106" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="52" y1="69" x2="348" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="52" y1="217" x2="52" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="52" y="241" fill="#08614e" font-size="14" text-anchor="middle">0</text>
+<line x1="89" y1="217" x2="89" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="89" y="241" fill="#08614e" font-size="14" text-anchor="middle">1</text>
+<line x1="126" y1="217" x2="126" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="126" y="241" fill="#08614e" font-size="14" text-anchor="middle">2</text>
+<line x1="163" y1="217" x2="163" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="163" y="241" fill="#08614e" font-size="14" text-anchor="middle">3</text>
+<line x1="200" y1="217" x2="200" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="200" y="241" fill="#08614e" font-size="14" text-anchor="middle">4</text>
+<line x1="237" y1="217" x2="237" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="237" y="241" fill="#08614e" font-size="14" text-anchor="middle">5</text>
+<line x1="274" y1="217" x2="274" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="274" y="241" fill="#08614e" font-size="14" text-anchor="middle">6</text>
+<line x1="311" y1="217" x2="311" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="311" y="241" fill="#08614e" font-size="14" text-anchor="middle">7</text>
+<line x1="348" y1="217" x2="348" y2="69" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="348" y="241" fill="#08614e" font-size="14" text-anchor="middle">8</text>
+<line x1="52" y1="143" x2="89" y2="143" stroke="#08614e" stroke-width="3"/>
+<circle cx="52" cy="143" r="4" fill="#08614e"/>
+<line x1="89" y1="143" x2="89" y2="106" stroke="#08614e" stroke-width="3"/>
+<circle cx="89" cy="143" r="4" fill="#08614e"/>
+<line x1="89" y1="106" x2="52" y2="106" stroke="#08614e" stroke-width="3"/>
+<circle cx="89" cy="106" r="4" fill="#08614e"/>
+<line x1="52" y1="106" x2="52" y2="143" stroke="#08614e" stroke-width="3"/>
+<circle cx="52" cy="106" r="4" fill="#08614e"/>
+<circle cx="52" cy="143" r="7" fill="#a44320"/>
+<text x="27" y="112" fill="#08614e" font-size="18" text-anchor="middle">i</text>
+<text x="27" y="186" fill="#08614e" font-size="18" text-anchor="middle">−i</text>
+</svg>
+<figcaption>Each step adds the next power of v starting with one. Green marks the partial sums and rust marks the end. Opposite steps can retrace exactly. One grid interval represents one unit in either direction.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">These are exactly the coefficients needed to expand the reciprocal of the local quadratic. The multiplicative integration measure determines how to put the powers of p back.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three use u=1,v=i. Give c₁ through c₅ and w₃,w₄. Which zero is forced by symmetry of the additive character and which is a cancellation among monomials?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The successive partial sums of powers of i repeat after four steps. Compare with w₋₁.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The list is 1+i, i, 0, 1, 1+i. Thus w₃=0 and w₄=1/9. The zero at three comes from 1+i−1−i, whereas w₋₁ is forced by the nontrivial shear phase at negative valuation. Both are compatible with the same support bound.</p>
+<p class="answer-note">The formula assumes W(1)=1 and additive conductor Zₚ. The raw stable integral would multiply all these values by the same possibly order-dependent factor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="the-interior-monomials.html">Review · 726 · Which weights lose one copy on a single shell?</a>
+<a href="a-new-first-step.html">Previous · 744 · Why does the first value now divide by p?</a>
+<a href="integrate-the-diagonal.html">Next · 746 · Which half power recovers the standard factor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (j,m) {
+  const {label,line,point,rust,green,signed}=experiment;
+  const terms=[[1,0],[0,1],[-1,0],[0,-1]],coords=[[0,0]];
+  let x=0,y=0;
+  for(let r=0;r<=m;r++){
+   const [a,b]=terms[(r*j)%4];
+   x+=a;y+=b;coords.push([x,y]);
+  }
+  const X=k=>52+37*k,Y=k=>143-37*k;
+  let svg=label(200,27,"Partial sums of "+(m+1)+" terms");
+  for(let r=-2;r<=2;r++)svg+=line(X(0),Y(r),X(8),Y(r));
+  for(let r=0;r<=8;r++)svg+=line(X(r),Y(-2),X(r),Y(2))+label(X(r),241,r,green,14);
+  for(let r=1;r<=m+1;r++){
+   const [a,b]=coords[r-1],[c,d]=coords[r];
+   svg+=line(X(a),Y(b),X(c),Y(d),green,3)+point(X(a),Y(b),4,green);
+  }
+  svg+=point(X(x),Y(y),7,rust)+label(27,Y(1)+6,"i",green)+label(27,Y(-1)+6,"−i",green);
+  return {message:"Complete sum ("+signed(x)+", "+signed(y)+"). "+(j===0?"Repeated pair.":"Distinct pair."),svg};
+});
+</script>
+</body>
+</html>

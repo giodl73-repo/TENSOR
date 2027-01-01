@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>741 · Why does only the first outer shell leave a trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 741 · Recover an Euler factor from a Whittaker function</p>
+<h1>Why does only the first outer shell leave a trace?</h1>
+<p>We want to pick out an additive frequency in the top corner of a matrix. The coordinate ranges over an infinite field. A single outer layer will change the answer, and every farther layer will vanish exactly. Find the exceptional layer before introducing the matrices.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#additive-shell-integral">Integrating a phase over a local shell</a></p>
+<p>Use the positive finite phase <a href="concepts/book-adeles.html#global-additive-character">ψ(x)=exp(2πi frₚ(x))</a>. If x=a/pʲ modulo Zₚ take frₚ(x) to be that fraction modulo one. Its conductor here means the largest additive ball on which ψ is identically one, namely Zₚ. Write Bⱼ=p⁻ʲZₚ with <a href="concepts/book-adeles.html#additive-haar">additive mass</a> pʲ. For j≥1 let Sⱼ be the part of Bⱼ outside Bⱼ₋₁.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="All outer balls have zero integral. Compare two consecutive integrals before discarding any of the shell contributions. The exceptional layer is the one next to a nonzero integral." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A ball and its new layer at three</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">j</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mass Bⱼ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">phase sum</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">new part</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">all Z₃</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">27</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>All outer balls have zero integral. Compare two consecutive integrals before discarding any of the shell contributions. The exceptional layer is the one next to a nonzero integral.</figcaption>
+</figure>
+<h2>What is the integral over Sⱼ?</h2>
+<p class="math" data-tex-display="\int_{S_j}\psi(-x)\,dx=-[j=1]" style="--fit:7.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><msub><mi>S</mi><mi>j</mi></msub></msub><mi>ψ</mi><mo stretchy="false">(</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><mo>−</mo><mo stretchy="false">[</mo><mi>j</mi><mo>=</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\int_{S_j}\psi(-x)\,dx=-[j=1]</annotation></semantics></math></span></p>
+<p>The brackets mean one when their condition holds and zero otherwise. Prove the rule by translating each outer ball by 1/p. Reconcile the minus sign with the sum of positive contributions from the unit ball. Then integrate a function constant on each shell multiplied by this phase.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every Bⱼ with j≥1 is fixed as a set by adding 1/p. Translation multiplies its integral by ψ(−1/p)≠1. Hence that integral is zero. Over B₀ the phase is one and the integral is one. Taking differences gives −1 for S₁ and zero thereafter.</p>
+<p>Suppose a function equals c₀ on B₀ and cⱼ on each Sⱼ. Its phase integral over any Bᵣ for r≥1 is c₀−c₁. At three, c₀=1 and cⱼ=3⁻ʲ give 2/3. The masses of later layers grow, but their weighted integrals cancel exactly.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first multiplier comes from the function. The second is the integral of the phase on the whole region. Multiplying by the mass again would double count it." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First three contributions at three</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Z₃</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">1 × 1</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">S₁</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1/3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">1/3 × (−1)</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">S₂</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">1/9 × 0</text>
+</svg>
+<figcaption>The first multiplier comes from the function. The second is the integral of the phase on the whole region. Multiplying by the mass again would double count it.</figcaption>
+</figure>
+</details>
+<p class="reason">This stable value will define a functional on sections. The next step is to prove that a matrix section actually becomes constant on each sufficiently far shell.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five take c₀=2, c₁=−1 and cⱼ=1 for j≥2. Compute the phase integral over B₃. Then replace ψ(x) by ψ(5x). Which layer now carries the negative contribution from the phase?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the new character the first ball of zero integral is B₂. Keep the actual masses of B₀ and B₁.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The initial result is 2−(−1)=3. The new phase is trivial on B₁. Contributions are 2 on B₀, −4 on S₁, −5 on S₂ and zero on S₃. Thus the new result is −7 and the negative phase integral moves to S₂.</p>
+<p class="answer-note">Stability along these expanding balls does not imply absolute convergence over the field. For weights 3⁻ʲ the integral of the absolute value contributes 2/3 on every positive shell.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=4">Leonard Tomczak · Automorphic Notes, Haar measures</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=76">Leonard Tomczak · Automorphic Notes, the diagonal recurrence</a></p>
+<div class="book-links">
+<a href="the-reciprocal-ball.html">Review · 559 · Why does a smaller ball admit more frequencies?</a>
+<a href="workshop-choose-an-edge.html">Previous · 740 · Workshop · Decide how many edge directions survive</a>
+<a href="a-frequency-on-the-upper-corner.html">Next · 742 · Can an infinite integral define a Whittaker functional?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

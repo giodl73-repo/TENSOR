@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>713 · Which order does the convolution use? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-2">Spectra path · 5 of 32</a>
+<a aria-label="Previous on the Spectra path · 710 · Workshop · Recover the orbit of a fractional lattice" href="workshop-a-fractional-lattice.html#spectra-track">Previous · 710</a>
+<a aria-label="Next on the Spectra path · 716 · Which sum has the Euler recurrence at every step?" href="every-sublattice-once.html#spectra-track">Next · 716</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 713 · Count compositions in the spherical Hecke algebra</p>
+<h1>Which order does the convolution use?</h1>
+<p>You know how to sum the neighboring values of a function. Compose that operation with a second move. An inverse must appear when you describe all ways to arrive at z. Find its position before testing any formula for multiplication.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#spherical-convolution">Multiplication in the spherical Hecke algebra</a></p>
+<p>For G=GL₂(Qₚ) take compactly supported K-biinvariant functions f,h. Write π(f)v for the integral of f(x)π(x)v with <a href="concepts/book-spherical-algebra.html#matrix-haar-density">group measure</a> μ. Use a smooth representation. Compact support and local constancy reduce the integral to finite sums. On functions Φ of g we take π(x)Φ(g)=Φ(gx).</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="For the operator product the rightmost operator acts first on the vector. Evaluating its result at gx then gives a term with input gxy. In either calculation the group element is xy." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compose at a fixed endpoint</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first factor</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f(x)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">choose x</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">second factor</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">h(x⁻¹z)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">xy = z</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all choices</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(f ∗ h)(z)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">integrate x</text>
+</svg>
+<figcaption>For the operator product the rightmost operator acts first on the vector. Evaluating its result at gx then gives a term with input gxy. In either calculation the group element is xy.</figcaption>
+</figure>
+<h2>Does integration respect operator order?</h2>
+<p class="math" data-tex-display="\pi(f)\pi(h)=\pi(f*h)" style="--fit:10.93cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>π</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mi>π</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false">(</mo><mi>f</mi><mo>∗</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\pi(f)\pi(h)=\pi(f*h)</annotation></semantics></math></span></p>
+<p>Expand both integrals and substitute z=xy for fixed x. Check both K-invariances of the new function. Then show that the indicator e of K is the algebra identity and acts by the <a href="concepts/book-spherical-algebra.html#compact-open-average">fixed-vector projection</a>. Give the operator for the first neighbor double coset.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The product integrand is f(x)h(y)π(xy)v. Left invariance gives dμ(z)=dμ(y), so the coefficient of π(z)v is the integral of f(x)h(x⁻¹z). Changing x to kx handles left K-invariance and right invariance follows from h. Support lies in the compact product of the two supports. Associativity follows by integrating three factors and regrouping.</p>
+<p>For e∗h average h(k⁻¹z) over K. For h∗e integrate h on zK. Both give h(z). The integrated action of e projects to the fixed vectors. For T the indicator of the first neighbor double coset, each coset rK contributes π(r)v once on a fixed vector.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Here x and y do not commute. Calculate the top right entries of xy and yx. This is a test of the substitution in the group before passing to any biinvariant averages." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Test a failed interchange</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">y</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Here x and y do not commute. Calculate the top right entries of xy and yx. This is a test of the substitution in the group before passing to any biinvariant averages.</figcaption>
+</figure>
+</details>
+<p class="reason">The symbol T can now stand for the indicator in the algebra or its action on fixed vectors. We will compute T∗T by counting how often each lattice appears.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three compute xy and yx from the panel. For D the indicator of 3IK show that D∗h and h∗D agree for every spherical h. Identify its inverse and give the value of D∗D at the identity.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The argument of h after the scalar translation can be taken to be z/3. The inverse must undo a scalar translation without changing the unit mass.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The upper right entries are 1 and 3 respectively, with diagonal entries 3,1 in both products. Both convolutions give h(z/3), by integrating over 3K or zK/3. The inverse is the indicator of K/3. The square is supported on 9K, so its value at the identity is zero.</p>
+<p class="answer-note">The unit acts as the identity on the fixed space. On a vector outside that space its action is a projection. Confusing these spaces can give an incorrect claim about a representation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="a-finite-average-inside-k.html">Review · 711 · How can we average over infinitely many matrices?</a>
+<a href="weight-a-matrix-ball.html">Previous · 712 · What makes every coset have mass one?</a>
+<a href="where-the-return-landed.html">Next · 714 · Why do all the immediate returns land at pL?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

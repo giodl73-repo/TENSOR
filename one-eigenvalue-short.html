@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>702 · How many operator values identify the pair? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 702 · Find the space that carries a Hecke operator</p>
+<h1>How many operator values identify the pair?</h1>
+<p>A table of first Hecke eigenvalues contains a zero. A colleague fills in the corresponding polynomial as 1+T². Find a second polynomial consistent with the same entry and describe the extra measurement that chooses between them.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#two-hecke-values">Two rank-two spherical eigenvalues</a></p>
+<p>Use complex unramified parameters u,v distinct from zero. Here is the target convention, to be derived by summing normalized induced functions in unit 73. The first operator has eigenvalue τ=√q(u+v). The scalar step has eigenvalue d=uv. Use <a href="concepts/book-langlands-capstone.html#satake-pair">unordered pairs</a> and the <a href="concepts/book-lattice-cosets.html#symmetric-rescaling">two scales</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both pairs have absolute values one and the same first sum. The last column records det(1−TF) with unitary parameters. Only the central step distinguishes them." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two reports at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">τ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">d</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">polynomial</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i, −i</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1 + T²</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, −1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1 − T²</text>
+</svg>
+<figcaption>Both pairs have absolute values one and the same first sum. The last column records det(1−TF) with unitary parameters. Only the central step distinguishes them.</figcaption>
+</figure>
+<h2>How do the measurements find the parameters?</h2>
+<p class="math" data-tex-display="X^2-\frac{\tau}{\sqrt q}X+d=0" style="--fit:11.81cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mfrac><mi>τ</mi><msqrt><mi>q</mi></msqrt></mfrac><mi>X</mi><mo>+</mo><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X^2-\frac{\tau}{\sqrt q}X+d=0</annotation></semantics></math></span></p>
+<p>Determine the two pairs from the table using the displayed equation. Check which polynomial has the parameters themselves as roots and which has their reciprocals. What extra information did the earlier elliptic example supply without a separate operator measurement?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The roots of the monic polynomial in X are u,v by sum and product. For τ=0 this gives X²+1 or X²−1, recovering the indicated pairs. The factor in T is (1−uT)(1−vT) and has roots 1/u,1/v. For these examples the unordered sets happen to be closed under inversion.</p>
+<p>The elliptic pairing gave arithmetic determinant q, so normalization fixed d=1. In the broader local calculation a nontrivial central action is allowed. Modulus one for u and v only implies that d has modulus one.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The second measurement can be nonreal. Even on the unit circle the zeros of the denominator can differ from the input pair. Conjugating the pair changes d here." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A pair with a nonreal product</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">u = 1, v = i</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + i</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">add</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">central step</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">i</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">factor zeros</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 and −i</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">invert</text>
+</svg>
+<figcaption>The second measurement can be nonreal. Even on the unit circle the zeros of the denominator can differ from the input pair. Conjugating the pair changes d here.</figcaption>
+</figure>
+</details>
+<p class="reason">The central step multiplies a whole lattice by a uniformizer. To see it, retain actual lattices before identifying any by common scaling.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At q=5 take τ=√5(1+i) and d=i. Recover the unitary polynomial, the two arithmetic parameters obtained by restoring √5 and the normalized symmetric trace. Can this be the unmodified degree-one cohomology pair of an elliptic curve over five?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test the two roots 1,i of the monic polynomial. Compare the arithmetic product with five, then calculate u²+uv+v².</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The polynomial in T is 1−(1+i)T+iT². The restored pair is √5 and i√5, of product 5i. Its normalized symmetric trace is 1+i−1=i. The elliptic determinant would have to be 5, so this pair fails that test.</p>
+<p class="answer-note">The central character measures the scalar action. Assuming it trivial is a choice of setting. Forgetting to state that choice makes reconstruction from one eigenvalue ambiguous.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=7">Stanford JL seminar · Spherical representations and the Satake isomorphism, the rank-two result</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+
+<a href="two-scales-at-seven.html">Previous · 701 · Which scale recovers the missing factor?</a>
+<a href="a-lattice-keeps-its-scale.html">Next · 703 · Which changes of a matrix keep the lattice fixed?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

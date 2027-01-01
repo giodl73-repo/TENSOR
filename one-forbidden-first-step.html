@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>715 · Why is the next coefficient p instead of p plus one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 715 · Count compositions in the spherical Hecke algebra</p>
+<h1>Why is the next coefficient p instead of p plus one?</h1>
+<p>One first step and a cyclic move of length two give a chain of total length three. Predict how many chains can end at the scaled neighbor pM of a given neighbor M. There are p+1 candidates, and one of them fails.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#spherical-shell-recurrence">The recurrence for cyclic lattice sums</a></p>
+<p>Write L for the initial lattice and N for the final one. We need intermediate X with L/X of order p and X/N cyclic of order pʳ, for r≥2. Put H₁=T and H₀ equal to the identity on fixed vectors. Recall the <a href="concepts/book-spherical-algebra.html#central-backtrack">two-step exception</a> and the <a href="concepts/book-lattice-cosets.html#cyclic-lattice-quotient">cyclic orbit count</a>.</p>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="The endpoint in this panel has quotient of type (1,2) at three. One proposed first step would leave two independent directions of order three. The dashed path drops out of the cyclic sum." font-family="system-ui, sans-serif">
+<text x="200" y="23" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Which first step reaches the endpoint?</text>
+<line x1="200" y1="55" x2="40" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="40" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="146.67" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="146.67" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="253.33" y2="133" stroke="#08614e" stroke-width="2.4"/>
+<line x1="253.33" y1="133" x2="200" y2="217" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="55" x2="360" y2="133" stroke="#bdcfc0" stroke-width="2.4"/>
+<line x1="360" y1="133" x2="200" y2="217" stroke="#bdcfc0" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="200" cy="55" r="12" fill="#a44320"/>
+<text x="223" y="61" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">L</text>
+<circle cx="200" cy="217" r="12" fill="#a44320"/>
+<text x="223" y="223" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">M</text>
+<circle cx="40" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="40" y="139" font-size="15" fill="white" text-anchor="middle">1</text>
+<circle cx="146.67" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="146.67" y="139" font-size="15" fill="white" text-anchor="middle">2</text>
+<circle cx="253.33" cy="133" r="15" fill="#08614e" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="253.33" y="139" font-size="15" fill="white" text-anchor="middle">3</text>
+<circle cx="360" cy="133" r="15" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="360" y="139" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<text x="200" y="256" font-size="16" fill="#133830" text-anchor="middle">admissible first steps   3 of 4</text>
+</svg>
+<figcaption>The endpoint in this panel has quotient of type (1,2) at three. One proposed first step would leave two independent directions of order three. The dashed path drops out of the cyclic sum.</figcaption>
+</figure>
+<h2>Which index-p subgroup fails?</h2>
+<p class="math" data-tex-display="TH_r=H_{r+1}+pDH_{r-1}" style="--fit:9.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><msub><mi>H</mi><mi>r</mi></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>p</mi><mi>D</mi><msub><mi>H</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">TH_r=H_{r+1}+pDH_{r-1}</annotation></semantics></math></span></p>
+<p>The quotient L/N has order pʳ⁺¹ and contains an element of order pʳ. List its possible types. For type (1,r) represent maps onto the residue field by rows (a,b) on the short and long generators. When is the kernel cyclic?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The largest exponent is at least r. The two types are (0,r+1) and (1,r). In the cyclic case there is exactly one subgroup of index p. In the other case a surjection has a nonzero row (a,b) modulo p up to a common nonzero scalar. For a≠0 its kernel is a graph over the long cyclic factor, so cyclic. There are p such rows after normalizing a to one.</p>
+<p>For a=0 the kernel is the product of cyclic groups of orders p and pʳ⁻¹. It fails the cyclic test since r≥2. The endpoints of type (1,r) come from multiplying a cyclic endpoint of length r−1 by p, explaining DHᵣ₋₁.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The left side has four first choices and twelve cyclic continuations. The right side counts endpoints with their multiplicities. Check that both give 48." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Chains for p=3 and r=2</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">type</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ends</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ways</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">chains</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0,3)</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1,2)</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">total</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">40</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">—</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">48</text>
+</svg>
+<figcaption>The left side has four first choices and twelve cyclic continuations. The right side counts endpoints with their multiplicities. Check that both give 48.</figcaption>
+</figure>
+</details>
+<p class="reason">The operator attached to all sublattices of a given index will have a simpler recurrence, without the exception at length one.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the count at five with r=3. Give the number of endpoints of each admissible type and the total number of chains. Why does the type (2,2) contribute none, even though its index is correct?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The two admissible gaps are four and two. Test the order of every element of the remaining quotient against the required cyclic subgroup.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The (0,4) orbit has 5³·6=750 endpoints. Type (1,3) has 5·6=30. Hence 750+5·30=900 chains, also 6·150. Every element in type (2,2) has order at most 25 and the needed subgroup would have order 125.</p>
+<p class="answer-note">When r=1 the kernel with a=0 has only the short factor left. It is cyclic, restoring the exceptional coefficient p+1.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+
+<a href="where-the-return-landed.html">Previous · 714 · Why do all the immediate returns land at pL?</a>
+<a href="every-sublattice-once.html">Next · 716 · Which sum has the Euler recurrence at every step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

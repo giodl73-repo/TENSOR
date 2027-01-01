@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>784 · Is the square root taken over p or the residue size? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 784 · Read the Satake equation at each rank</p>
+<h1>Is the square root taken over p or the residue size?</h1>
+<p>A form over a quadratic field is tested above three. One report predicts four terms in the first operator and another predicts ten. Read the input to the square root in the actual source. The same small field calculation resolves both differences.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#satake-residue-scale">The residue scale in the Satake equation</a></p>
+<p>Let v correspond to a prime ideal of the ring of integers of E. The expression <code>v.asIdeal.absNorm</code> on line 65 of <code>Statement.lean</code> counts the residue field. Write it as q=pᶠ with <a href="concepts/book-local-fields.html#residue-degree">residue degree f</a>. The diagonal in <code>heckeMatrix</code> uses a local uniformizer ϖ, a field element of valuation one. Its local field inverse exists even though it is not an integral unit.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The size of the field depends on the prime ideal. The last two rows have residue degree one even though the ambient number field has degree two." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two places above different primes</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">ideal in Z[i]</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">p</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">q</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">√q</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3)</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2+i)</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">√5</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1+i)</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">√2</text>
+</svg>
+<figcaption>The size of the field depends on the prime ideal. The last two rows have residue degree one even though the ambient number field has degree two.</figcaption>
+</figure>
+<h2>How does the source weight the jth operator?</h2>
+<p class="math" data-tex-display="q^{j(n-j)/2}\,e_j(\alpha)" style="--fit:15.33cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>q</mi><mrow><mi>j</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q^{j(n-j)/2}\,e_j(\alpha)</annotation></semantics></math></span></p>
+<p>Here eⱼ is the sum of all products from j distinct parameter positions. Prove the first two field sizes in the table. For n=2, j=1 and pair (1,1) compute the required eigenvalues and the <a href="concepts/book-satake-source.html#satake-orbit-representative">orbit sizes</a>. What does the source valuation written with exponent −1 mean?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Modulo three the polynomial X²+1 has no root, so adjoining i gives a field of nine elements. Modulo 2+i the image i=−2 works in the field of five elements and the ideal has norm 2²+1²=5. The first orbit in rank two consists of the q+1 lines over the residue field. Thus the cases have ten and six terms with eigenvalues 6 and 2√5.</p>
+<p>The source writes the valuation multiplicatively with a negative exponent on a uniformizer. This encodes one step into the maximal ideal. The separate real square root uses q, even when a rational prime itself supplies ϖ.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The operator has ten summands. The prescribed scalar for this pair is six. The number of summands would itself be the eigenvalue on a constant function." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the case above three</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">residue field</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">3²</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first orbit</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">10</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">9 + 1</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">α = (1,1)</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">3 times 2</text>
+</svg>
+<figcaption>The operator has ten summands. The prescribed scalar for this pair is six. The number of summands would itself be the eigenvalue on a constant function.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which places enter the restricted implication?</h3>
+<p>Choose a rational prime and residue degree. Predict the first orbit count in rank two and the square of the first scalar for parameters (1,1). Test whether the size of the residue field meets the extra norm hypothesis in the restricted Ramanujan proposition.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="2">2</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Residue degree<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Orbit 10. Scalar squared 36. Extra premise passes.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Orbit 10. Scalar squared 36. Extra premise passes." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Norm and degree</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Prime</text>
+<line x1="165" y1="70.75" x2="178.08333333333334" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="185.08333333333334" y="76.75" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Norm</text>
+<line x1="165" y1="118.25" x2="204.25" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="211.25" y="124.25" fill="#a44320" font-size="17" text-anchor="start">9</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Orbit</text>
+<line x1="165" y1="165.75" x2="208.61111111111111" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="215.61111111111111" y="171.75" fill="#08614e" font-size="17" text-anchor="start">10</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Square</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">36</text>
+</svg>
+<figcaption>The first two bars give the rational prime and the residue field size. The next bars compare the number of neighbors with the square of the prescribed scalar. They need not agree. The norm premise passes for composite q.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Rank two has another allowed degree. It is the quickest way to catch a proposed list with the right sum on the wrong scale.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In Z[i] consider (7). Find the residue size, first orbit size and first eigenvalue for pair (i,−1). Would a Gaussian prime above seven have to be represented by an element of absolute norm seven?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test whether −1 occurs among the squares modulo seven. Distinguish the complex parameter i from the residue class used to construct the field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The squares are 0,1,2,4. The polynomial X²+1 is irreducible and the quotient has size 49. There are 50 terms and the scalar is 7(i−1). Seven itself generates the prime ideal and its absolute norm is 49. An element of norm seven would give a different residue degree and does not exist here.</p>
+<p class="answer-note">The example calculates source inputs and conditional eigenvalues. A pair of numbers with a computed scalar does not supply a global function satisfying all the source fields.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a></p>
+<div class="book-links">
+
+<a href="why-the-orbit-has-one-term-per-class.html">Previous · 783 · Why can the source choose any representative?</a>
+<a href="one-entry-at-full-degree.html">Next · 785 · Why must the last Satake measurement be nonzero?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,f) {
+  const q=p**f;
+  return {message:"Orbit "+(q+1)+". Scalar squared "+4*q+". Extra premise "+(f>1?"passes.":"fails."),
+   svg:experiment.bars("Norm and degree",[["Prime",p],["Norm",q],["Orbit",q+1],["Square",4*q]])};
+});
+</script>
+</body>
+</html>

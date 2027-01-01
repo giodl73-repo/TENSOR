@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>737 · Which matrix sums just the forward continuations? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 737 · Resolve a vertex value into two edge directions</p>
+<h1>Which matrix sums just the forward continuations?</h1>
+<p>In a neighbor sum the one step straight back hides the two possible directions of propagation. Remove that step and write the resulting operation on a vector and its translate. Check each column before computing any eigenvalues.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#forward-edge-operator">The forward operator on edges</a></p>
+<p>Mark L→M with M=hL, h=diag(1,p). Its stabilizer is <a href="concepts/book-edge-vectors.html#edge-compact-subgroup">J</a>. Write kᵦ for the lower shear with rows (1,0),(b,1). Set gᵦ=h kᵦ for b modulo p. The forward operator on J-fixed vectors is U=∑π(gᵦ). The translates send the marked pair to (M,gᵦM). In M coordinates the new lines are spanned by (1,b).</p>
+<figure>
+<svg viewBox="0 0 400 257" role="img" aria-label="In the basis of M the returning lattice pL reduces to the vertical line. The other three lines at p=3 each give one continuation. At the level of actual lattices the return still has a scalar." font-family="system-ui, sans-serif">
+<text x="200" y="22" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">One return and 3 forward choices</text>
+<circle cx="51" cy="129" r="17" fill="#08614e"/>
+<text x="51" y="135" font-size="17" fill="white" text-anchor="middle" font-weight="650">L</text>
+<circle cx="183" cy="129" r="17" fill="#08614e"/>
+<text x="183" y="135" font-size="17" fill="white" text-anchor="middle" font-weight="650">M</text>
+<line x1="69" y1="129" x2="162" y2="129" stroke="#08614e" stroke-width="2.4"/>
+<line x1="153.32" y1="133.97" x2="162" y2="129" stroke="#08614e" stroke-width="2.4"/>
+<line x1="153.32" y1="124.03" x2="162" y2="129" stroke="#08614e" stroke-width="2.4"/>
+<line x1="173" y1="145" x2="69" y2="211" stroke="#a44320" stroke-width="2.4"/>
+<line x1="73.66" y1="202.15" x2="69" y2="211" stroke="#a44320" stroke-width="2.4"/>
+<line x1="78.99" y1="210.55" x2="69" y2="211" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="51" cy="221" r="17" fill="#a44320"/>
+<text x="51" y="227" font-size="17" fill="white" text-anchor="middle" font-weight="650">pL</text>
+<text x="131" y="217" font-size="16" fill="#a44320" text-anchor="middle">return</text>
+<line x1="201" y1="129" x2="311" y2="60" stroke="#08614e" stroke-width="2.4"/>
+<line x1="306.29" y1="68.82" x2="311" y2="60" stroke="#08614e" stroke-width="2.4"/>
+<line x1="301.01" y1="60.4" x2="311" y2="60" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="327" cy="60" r="11" fill="#08614e"/>
+<text x="367" y="65" font-size="15" fill="#08614e" text-anchor="middle">b=0</text>
+<line x1="201" y1="129" x2="311" y2="136.5" stroke="#08614e" stroke-width="2.4"/>
+<line x1="302" y1="140.87" x2="311" y2="136.5" stroke="#08614e" stroke-width="2.4"/>
+<line x1="302.68" y1="130.95" x2="311" y2="136.5" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="327" cy="136.5" r="11" fill="#08614e"/>
+<text x="367" y="141.5" font-size="15" fill="#08614e" text-anchor="middle">b=1</text>
+<line x1="201" y1="129" x2="311" y2="213" stroke="#08614e" stroke-width="2.4"/>
+<line x1="301.09" y1="211.68" x2="311" y2="213" stroke="#08614e" stroke-width="2.4"/>
+<line x1="307.12" y1="203.78" x2="311" y2="213" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="327" cy="213" r="11" fill="#08614e"/>
+<text x="367" y="218" font-size="15" fill="#08614e" text-anchor="middle">b=2</text>
+</svg>
+<figcaption>In the basis of M the returning lattice pL reduces to the vertical line. The other three lines at p=3 each give one continuation. At the level of actual lattices the return still has a scalar.</figcaption>
+</figure>
+<h2>What two columns does U produce?</h2>
+<p class="math" data-tex-display="[U]_{e,w}=\begin{pmatrix}0&amp;-d\\p&amp;\tau\end{pmatrix}" style="--fit:10.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>U</mi><msub><mo stretchy="false">]</mo><mrow><mi>e</mi><mo separator="true">,</mo><mi>w</mi></mrow></msub><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mi>d</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>p</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>τ</mi></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">[U]_{e,w}=\begin{pmatrix}0&amp;-d\\p&amp;\tau\end{pmatrix}</annotation></semantics></math></span></p>
+<p>Let e be a K-fixed vector with Te=τe and π(pI)e=de. Set w=π(h)e. Prove e,w are J-fixed and derive the matrix when they are independent. Why does the operator land in the same fixed space? Check the square for τ=0,d=−1 at three.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every j in J fixes L and hL, so h⁻¹jh belongs to K. Thus w is J-fixed. Also j permutes forward pairs, making jgᵦ a new representative gᵦ′ times a member of J. This preserves the sum. Each gᵦ sends e to w because kᵦ belongs to K.</p>
+<p>For Uw the endpoints gᵦhL are all neighbors of hL except pL. The full sum gives π(h)Te=τw. The missing <a href="concepts/book-spherical-algebra.html#central-backtrack">return</a> contributes de. This yields the two columns shown. At three the images are 3w and e. The square sends both basis vectors to three times themselves.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="A column is the image of one basis vector. At τ=0 and d=−1 the two directions exchange with unequal factors. After two steps each sees the same product." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Matrices on the marked pair</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">one step</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">two steps</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>A column is the image of one basis vector. At τ=0 and d=−1 the two directions exchange with unequal factors. After two steps each sees the same product.</figcaption>
+</figure>
+</details>
+<p class="reason">In the induced model the two vectors can be checked for independence by evaluating at just two matrices. Then the forward operator can distinguish the two parameters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=5, τ=−2 and d=1 compute U²w in the two-vector span. Test U²+2U+5 on w. What would happen to the coefficient of w in U²w if the return were retained in the second column?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply U to −e−2w. For the last question keep Ue fixed and change just the second column.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The result is −5w+2e+4w=2e−w. Adding 2Uw+5w gives zero. Retaining the return would give Uw=−2w and the changed square would have coefficient 4 on w. The missing subtraction accounts for the difference of five.</p>
+<p class="answer-note">The display is a matrix in a basis only when the two vectors are independent. For a constant section they coincide. The translation identities still hold in their span.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=59">Leonard Tomczak · Automorphic Notes, principal series</a></p>
+<div class="book-links">
+
+<a href="mark-a-neighbor.html">Previous · 736 · What changes when we mark a single neighbor?</a>
+<a href="choose-a-refinement.html">Next · 738 · Can an ordered root select a line?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

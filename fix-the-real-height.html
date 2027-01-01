@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>765 · How can a finite diagonal read a Fourier coefficient? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-6">Spectra path · 23 of 32</a>
+<a aria-label="Previous on the Spectra path · 763 · Can a product and a curve give the same first test?" href="a-second-curve-at-level-eleven.html#spectra-track">Previous · 763</a>
+<a aria-label="Next on the Spectra path · 770 · Workshop · Build one coefficient across three places" href="workshop-reconstruct-an-index.html#spectra-track">Next · 770</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-77">Volume VIII</a>
+<a href="curriculum.html#unit-77">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 765 · Check the normalization at level eleven</p>
+<h1>How can a finite diagonal read a Fourier coefficient?</h1>
+<p>A global Fourier coefficient carries rapid exponential decay. How can a product of finite local values recover the coefficient without that decay? Hold the final height fixed as the frequency changes. Track precisely which power of n remains.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-level-eleven.html#finite-fourier-ratio">The finite Whittaker ratio</a></p>
+<p>Use a normalized <a href="concepts/modular-forms-and-l-functions.html#cusp-form">holomorphic cusp form</a> with a₁=1 and denote its global function by WΦ. For y&gt;0 put gᵧ=(diag(y,1),1). Write a_f(n) for diag(n,1) at all finite places, identity at infinity. Write R(n) for the ratio of WΦ at gᵧ a_f(n) to its value at gᵧ. The <a href="concepts/book-level-eleven.html#global-whittaker-coefficient">frequency identity</a> uses a(n) at all places.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="In each row multiply the starting height by the frequency. The decay now cancels in the ratio. The starting height still enters the real weight." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare at final height y</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle" font-weight="650">frequency</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">start</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">final</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">decay</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">y</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">y</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="16" fill="#133830" text-anchor="middle">exp(−2πy)</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">y/3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">y</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="16" fill="#133830" text-anchor="middle">exp(−2πy)</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">y/9</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">y</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">exp(−2πy)</text>
+</svg>
+<figcaption>In each row multiply the starting height by the frequency. The decay now cancels in the ratio. The starting height still enters the real weight.</figcaption>
+</figure>
+<h2>Which quantity no longer depends on y?</h2>
+<p class="math" data-tex-display="R(n)=\frac{a_n}{n^{k/2}}" style="--fit:17.9cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>n</mi></msub><msup><mi>n</mi><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">R(n)=\frac{a_n}{n^{k/2}}</annotation></semantics></math></span></p>
+<p>Write gᵧ a_f(n) as a(n) times a real input and apply the frequency formula. Use n=3 and 9 on the <a href="concepts/book-level-eleven.html#level-eleven-model">level-eleven form</a>. Verify the second value independently by the local Whittaker recurrence.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since a(n)gᵧ⁄ₙ=gᵧ a_f(n), the numerator is Cₙ(gᵧ⁄ₙ)=(y/n)ᵏ⁄² aₙ exp(−2πy). The denominator is yᵏ⁄² exp(−2πy), nonzero for positive y. Cancellation gives the formula.</p>
+<p>At weight two a₃=−1 and a₉=−2, so R(3)=−1/3 and R(9)=−2/9. At three the eigenvalue is −1 and the central value is one. Thus w₁=−1/3 and 3w₂=1/3−1=−2/3, as required. Scaling the finite phase by −1 to agree with Ψ keeps both diagonal entries unchanged.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Both divisions start from the Fourier coefficient. To go from the finite value to the unitary series coefficient multiply by √9, as the local integral predicts." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three readings at index nine</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Fourier</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">a₉</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite diagonal</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2/9</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide by 9</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unitary series</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2/3</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide by 3</text>
+</svg>
+<figcaption>Both divisions start from the Fourier coefficient. To go from the finite value to the unitary series coefficient multiply by √9, as the local integral predicts.</figcaption>
+</figure>
+</details>
+<p class="reason">So far we have extracted a finite ratio directly. To split it into separate prime factors we need a statement about the chosen vector of an automorphic representation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compute R(5) and R(25) at level eleven. Show why R(25) differs from R(5)² by exactly one reciprocal prime. What would happen if one used the power (k−1)/2 in the ratio formula?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The prime-square relation has a determinant term. Divide it by pᵏ for the finite ratio.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two values are 1/5 and −4/25. Their difference R(25)−R(5)² is −5/25=−1/5. Dividing a₂₅ by 5 instead gives −4/5, the normalized series coefficient. It would miss the direct fixed-height calculation by a factor of five.</p>
+<p class="answer-note">The ratio identity for a single n uses the classical expansion. It does not assume that an arbitrary vector is a product of independent local vectors.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=134">Leonard Tomczak · Automorphic Notes, Whittaker expansion</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=137">Leonard Tomczak · Automorphic Notes, Hecke operators on the lift</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">LMFDB · Weight two newform 11.2.a.a</a></p>
+<div class="book-links">
+
+<a href="an-adelic-fourier-mode.html">Previous · 764 · Which rational frequencies survive the finite integral?</a>
+<a href="when-the-coefficient-factors.html">Next · 766 · When can we multiply the prime-by-prime answers?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

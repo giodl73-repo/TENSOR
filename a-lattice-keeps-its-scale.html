@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>703 · Which changes of a matrix keep the lattice fixed? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-1">Spectra path · 2 of 32</a>
+<a aria-label="Previous on the Spectra path · 701 · Which scale recovers the missing factor?" href="two-scales-at-seven.html#spectra-track">Previous · 701</a>
+<a aria-label="Next on the Spectra path · 707 · Which p plus one matrices should enter the sum?" href="an-operator-needs-representatives.html#spectra-track">Next · 707</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 703 · Find the space that carries a Hecke operator</p>
+<h1>Which changes of a matrix keep the lattice fixed?</h1>
+<p>Start with a diagonal matrix. Multiply it from the right or from the left by the same shear. Both determinants stay unchanged. Test the point (0,1) and decide whether both moves preserve the original lattice.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#matrix-lattice-coset">Lattices as cosets of the integral group</a></p>
+<p>For a prime p put O=Zₚ, the <a href="concepts/number-fields-and-representations.html#p-adic-valuation">integers of nonnegative valuation</a> in Qₚ. A full lattice in Qₚ² is the O-span of a basis of the vector space. Let G=GL₂(Qₚ), K=GL₂(O) and L₀=O². A matrix lies in K exactly when its entries are integral and its determinant is a unit. Use column vectors throughout.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Let g=diag(5,1) and use the shear with rows (1,1),(0,1). The panels give gk and kg. Ask which linear combinations of the two columns can give (0,1) using integral coefficients." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two products at five</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">right shear</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="137" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">left shear</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="331" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Let g=diag(5,1) and use the shear with rows (1,1),(0,1). The panels give gk and kg. Ask which linear combinations of the two columns can give (0,1) using integral coefficients.</figcaption>
+</figure>
+<h2>What is the exact equivalence relation?</h2>
+<p class="math" data-tex-display="gL_0=hL_0\iff h^{-1}g\in K" style="--fit:8.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>L</mi><mn>0</mn></msub><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><msup><mi>h</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>g</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">gL_0=hL_0\iff h^{-1}g\in K</annotation></semantics></math></span></p>
+<p>Explain the inverse condition in the definition of K by testing the images of the standard basis. Then describe the two lattices in the panels by congruences on coordinates. Relate them to the <a href="concepts/book-hecke-eigenvalues.html#lattice-lines">line picture</a> over the residue field.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The equality is equivalent to h⁻¹g sending L₀ onto itself. Inclusion in one direction puts the columns in O², and surjectivity puts the columns of the inverse there as well. This is exactly membership in K. Conversely each k in K acts bijectively on L₀. Thus the set of matrices for a given lattice is gK, with the basis change on the right.</p>
+<p>In gk the first coordinate is a multiple of five and every such pair occurs. In kg the first coordinate differs from the second by a multiple of five. Only the first lattice contains (0,1).</p>
+<figure>
+<svg viewBox="0 0 400 276" role="img" aria-label="The two sets of residues are vertical and diagonal lines. In each case the lattice is the full inverse image of the pictured set. Equal size is weaker than equality of the subsets." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two images modulo 5</text>
+<line x1="36" y1="207" x2="171" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="36" y1="207" x2="36" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="36" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="19" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="36" y1="173.25" x2="171" y2="173.25" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="69.75" y1="207" x2="69.75" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="69.75" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="19" y="178.25" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="36" y1="139.5" x2="171" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="103.5" y1="207" x2="103.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="103.5" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="19" y="144.5" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="36" y1="105.75" x2="171" y2="105.75" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="137.25" y1="207" x2="137.25" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="137.25" y="230" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<text x="19" y="110.75" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<line x1="36" y1="72" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="171" y1="207" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="171" y="230" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="19" y="77" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<circle cx="36" cy="207" r="6" fill="#08614e"/>
+<circle cx="36" cy="173.25" r="6" fill="#08614e"/>
+<circle cx="36" cy="139.5" r="6" fill="#08614e"/>
+<circle cx="36" cy="105.75" r="6" fill="#08614e"/>
+<circle cx="36" cy="72" r="6" fill="#08614e"/>
+<text x="103" y="259" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 0y</text>
+<line x1="227" y1="207" x2="362" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="227" y1="207" x2="227" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="227" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="210" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="227" y1="173.25" x2="362" y2="173.25" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="260.75" y1="207" x2="260.75" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="260.75" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="210" y="178.25" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="227" y1="139.5" x2="362" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="294.5" y1="207" x2="294.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="294.5" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="210" y="144.5" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="227" y1="105.75" x2="362" y2="105.75" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="328.25" y1="207" x2="328.25" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="328.25" y="230" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<text x="210" y="110.75" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<line x1="227" y1="72" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="362" y1="207" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="362" y="230" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="210" y="77" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<circle cx="227" cy="207" r="6" fill="#a44320"/>
+<circle cx="260.75" cy="173.25" r="6" fill="#a44320"/>
+<circle cx="294.5" cy="139.5" r="6" fill="#a44320"/>
+<circle cx="328.25" cy="105.75" r="6" fill="#a44320"/>
+<circle cx="362" cy="72" r="6" fill="#a44320"/>
+<text x="294" y="259" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x = 1y</text>
+</svg>
+<figcaption>The two sets of residues are vertical and diagonal lines. In each case the lattice is the full inverse image of the pictured set. Equal size is weaker than equality of the subsets.</figcaption>
+</figure>
+</details>
+<p class="reason">A scalar p also preserves the shape of a lattice while changing its size. We need a number that detects the change before passing to homothety classes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let h have rows (5,2),(0,1). Write a congruence for hL₀. Test whether h and the matrix with rows (10,7),(0,1) represent the same lattice. Then replace the 10 by 25. Which test changes?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use h⁻¹ to express each new column in the basis of h. A matrix with integral columns may have a nonintegral inverse.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The condition is x≡2y modulo five. For 10 the change matrix has rows (2,1),(0,1) and determinant 2, a unit. For 25 the rows become (5,1),(0,1), with determinant 5. The last lattice is a proper sublattice even though its reduction gives the same line.</p>
+<p class="answer-note">The quotient G/K uses cosets gK, also called left cosets. The term right K-invariant describes where the basis change acts. Keep these two usages distinct.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=41">Leonard Tomczak · Automorphic Notes, smooth representations</a></p>
+<div class="book-links">
+<a href="one-step-in-the-tree.html">Review · 436 · Why are there p+1 neighbors?</a>
+<a href="one-eigenvalue-short.html">Previous · 702 · How many operator values identify the pair?</a>
+<a href="relative-size-of-a-lattice.html">Next · 704 · Can a determinant measure a lattice that sticks out?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

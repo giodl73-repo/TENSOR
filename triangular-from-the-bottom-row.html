@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>708 · Can one integral basis change make any matrix triangular? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 708 · Find the space that carries a Hecke operator</p>
+<h1>Can one integral basis change make any matrix triangular?</h1>
+<p>The representatives in the previous sum were all triangular. Suppose you know the value of a right K-invariant function on every upper triangular matrix. Decide whether a single entry below the diagonal can hide a new value of the function.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#local-iwasawa-decomposition">Local Iwasawa decomposition in rank two</a></p>
+<p>Use G=GL₂(Qₚ), K=GL₂(Zₚ) and let B consist of invertible upper triangular matrices. The <a href="concepts/book-lattice-cosets.html#neighbor-representatives">triangular representatives</a> suggest testing G=BK. For the last row (c,d) take s=min(vₚ(c),vₚ(d)). Write (c,d)=pˢ(C,D). This primitive row has integral entries and at least one is a unit.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The last row is three times (2,3). Dot this primitive row with the two columns on the right. The answers should be zero and one, in that order." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Triangularize at three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">input g</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">right change k</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last row is three times (2,3). Dot this primitive row with the two columns on the right. The answers should be zero and one, in that order.</figcaption>
+</figure>
+<h2>How do we choose the two columns?</h2>
+<p class="math" data-tex-display="k=\begin{pmatrix}D&amp;r\\-C&amp;t\end{pmatrix},\quad Cr+Dt=1" style="--fit:7.03cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>D</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>r</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mi>C</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>t</mi></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"/><mi>C</mi><mi>r</mi><mo>+</mo><mi>D</mi><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=\begin{pmatrix}D&amp;r\\-C&amp;t\end{pmatrix},\quad Cr+Dt=1</annotation></semantics></math></span></p>
+<p>Choose r,t in the integers of the field. Verify the determinant and compute the last row of gk. Why are the valuations of the two diagonal entries fixed even if the choices of r,t vary? Check that the function has the same value on g and gk.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A unit among C,D has an integral inverse, so set the other coefficient to zero and solve. The determinant of k is Dt+Cr=1. The last row of gk is (0,pˢ). Its first diagonal entry is det(g)/pˢ. Thus g=(gk)k⁻¹ with gk in B and k⁻¹ in K. For any triangular factorization the last row of the compact factor is primitive, so the lower valuation must be s. The determinant fixes the other valuation.</p>
+<p>In the example the choice r=−1,t=1 gives gk with rows (−4,3),(0,3). Its diagonal valuations are 0 and 1. Right K-invariance gives Φ(g)=Φ(gk).</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Only the bottom row and determinant enter this pair. The elementary divisors in a double coset also involve the least valuation in the top row." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two kinds of input</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">bottom row</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s = 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">(6, 9)</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">determinant</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">h = 1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">−12</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">diagonal</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(0, 1)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">h − s, s</text>
+</svg>
+<figcaption>Only the bottom row and determinant enter this pair. The elementary divisors in a double coset also involve the least valuation in the top row.</figcaption>
+</figure>
+</details>
+<p class="reason">We now have two useful descriptions. A triangular matrix will evaluate a function. A double coset will say how many distinct lattice inputs we must count.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five apply the column method to the matrix with rows (1,5),(5,0). Give k, the resulting triangle and its diagonal valuations. Compare the ordered elementary exponents. Why can these pairs differ even though both methods preserve the determinant valuation?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use C=1,D=0. The upper right entry of the triangle may have smaller valuation than either diagonal. For <a href="concepts/book-lattice-cosets.html#local-elementary-divisors">elementary divisors</a> use all four entries.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Choose k with rows (0,1),(−1,0). The product has rows (−5,1),(0,5). Its diagonal valuations are (1,1). The minimum of all entries is zero, so the elementary exponents are (0,2). Triangularization used right multiplication alone, while the diagonal reduction allows both sides.</p>
+<p class="answer-note">Two decompositions g=bk=b′k′ differ by an element b′⁻¹b=k′k⁻¹ in B∩K. A rule defined on the triangular part must be consistent with this overlap.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=20">Aaron Pollack · Introduction to Modular and Automorphic Forms, principal series</a>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a></p>
+<div class="book-links">
+
+<a href="an-operator-needs-representatives.html">Previous · 707 · Which p plus one matrices should enter the sum?</a>
+<a href="count-a-whole-double-coset.html">Next · 709 · How many inputs lie in a double coset at distance r?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

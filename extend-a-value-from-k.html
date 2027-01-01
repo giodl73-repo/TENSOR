@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>722 · Can a single value define a function on all matrices? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-3">Spectra path · 9 of 32</a>
+<a aria-label="Previous on the Spectra path · 720 · Workshop · Count a pair of long moves" href="workshop-which-middle-moves.html#spectra-track">Previous · 720</a>
+<a aria-label="Next on the Spectra path · 723 · How can p terms and one term give equal coefficients?" href="all-neighbors-at-the-identity.html#spectra-track">Next · 723</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 722 · Build the two Satake parameters</p>
+<h1>Can a single value define a function on all matrices?</h1>
+<p>Set the value at the identity to one. Keep it unchanged under right integral basis changes. Multiply it by the prescribed weight under left triangular moves. Do those two instructions give a value at every matrix, and can they ever disagree?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#spherical-section">The normalized spherical section</a></p>
+<p>Write G=GL₂(Qₚ), K=GL₂(Zₚ). On the upper triangular group B define λ(b)=δ(b)¹ᐟ²χ₁(a)χ₂(d) using diagonal entries a,d and the <a href="concepts/book-unramified-series.html#borel-half-density">normalizing factor</a>. Let I(χ₁,χ₂) consist of complex functions f on G with f(bg)=λ(b)f(g) and some open right stabilizer. The group acts by right translation. We assume both characters unramified.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The two prescriptions meet on B∩K. Each diagonal entry of a triangular integral invertible matrix is a unit. This is where the unramified assumption enters." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to factor g</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g = b k</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">λ(b)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">read b</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g = b′ k′</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">λ(b′)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">read b′</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">b′⁻¹ b</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">weight 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">in B ∩ K</text>
+</svg>
+<figcaption>The two prescriptions meet on B∩K. Each diagonal entry of a triangular integral invertible matrix is a unit. This is where the unramified assumption enters.</figcaption>
+</figure>
+<h2>What is the normalized spherical vector?</h2>
+<p class="math" data-tex-display="f_0(bk)=\lambda(b),\qquad f_0(1)=1" style="--fit:7.38cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>b</mi><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f_0(bk)=\lambda(b),\qquad f_0(1)=1</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-lattice-cosets.html#local-iwasawa-decomposition">decomposition G=BK</a>. Check independence of the decomposition, membership of f₀ in I and uniqueness. Compute f₀ at the matrix of lesson 708 for χ₁(3)=i and χ₂(3)=−1. What would a character nontrivial on units do here?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Existence of a factorization gives a proposed value everywhere. The quotient b′⁻¹b belongs to B∩K, so λ takes value one on it. This proves independence. Left triangular multiplication gives exactly the factor λ by multiplicativity. Right K-invariance makes f₀ smooth. Every right K-fixed function in I has f(bk)=λ(b)f(1), giving uniqueness after normalization.</p>
+<p>The earlier matrix gives diagonal −4,3 in the triangular representative, hence f₀(g)=√3·1·(−1)=−√3. If χ₁ is nontrivial on a unit a, the matrix diag(a,1) forces f(1)=χ₁(a)f(1) for a K-fixed f, making f zero throughout.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="These matrices represent the same right coset. On the second, only the two diagonal entries enter the character. The off-diagonal three is irrelevant to this evaluation." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A well-defined value at three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">g</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">b</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">−4</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>These matrices represent the same right coset. On the second, only the two diagonal entries enter the character. The off-diagonal three is irrelevant to this evaluation.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which inducing pair makes the function constant?</h3>
+<p>Evaluate the spherical section at an upper triangular matrix with diagonal pᵃ,pᵇ. Choose inducing values u and v from the displayed powers of √p. Compare a pair, its reverse and the repeated pair.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First exponent a<select>
+<option value="1">1</option><option value="-1">−1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Second exponent b<select>
+<option value="0">0</option><option value="-1">−1</option><option value="1">1</option><option value="2">2</option>
+</select></label>
+<label>Pair<select>
+<option value="0">1 and 1</option><option value="1">√p and 1/√p</option><option value="-1">1/√p and √p</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Exponent of √p is −1. Value differs from one.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Exponent of √p is −1. Value differs from one." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Powers of √p</text>
+<line x1="322" y1="47" x2="322" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Half-density</text>
+<line x1="322" y1="70.75" x2="165" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="76.75" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">First</text>
+<circle cx="322" cy="118.25" r="4" fill="#a44320"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Second</text>
+<circle cx="322" cy="165.75" r="4" fill="#08614e"/>
+<text x="329" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Total</text>
+<line x1="322" y1="213.25" x2="165" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="219.25" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>Each bar gives an exponent of √p. Add the character exponents and the exponent for the half-density to get the final power. A zero exponent gives value one.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The vector has been constructed even before we ask whether the induced representation is irreducible. Its fixed line is enough to compute the action of T and D.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take p=5, χ₁(5)=2 and χ₂(5)=−1. Find the values on the triangle with rows (−5,1),(0,5), on diag(1,25) and on 5I. Which two matrices belong to the same double coset? Does f₀ have to agree on it?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use valuations (1,1),(0,2),(1,1) for the weights. For the double cosets take the least valuation among all entries and the determinant valuation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The values are −2, 5 and −2. The first two have elementary exponents (0,2). The last has (1,1). A right K-invariant vector may take different values on two right orbits inside a single double coset, as the first two entries show.</p>
+<p class="answer-note">The function f₀ is fixed on the right by K. Biinvariance belongs to the algebra elements that act on it. Averaging on the left would change the function.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=21">Aaron Pollack · Introduction to Modular and Automorphic Forms, the fixed vector</a></p>
+<div class="book-links">
+
+<a href="a-character-on-a-triangle.html">Previous · 721 · Where does the square root in induction come from?</a>
+<a href="all-neighbors-at-the-identity.html">Next · 723 · How can p terms and one term give equal coefficients?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b,t) {
+  const h=b-a,l=a*t,r=-b*t,v=h+l+r;
+  return {message:"Exponent of √p is "+experiment.signed(v)+". "+(v===0?"Value one.":"Value differs from one."),
+   svg:experiment.bars("Powers of √p",[["Half-density",h],["First",l],["Second",r],["Total",v]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>709 · How many inputs lie in a double coset at distance r? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 709 · Find the space that carries a Hecke operator</p>
+<h1>How many inputs lie in a double coset at distance r?</h1>
+<p>At distance one, count lines over a field. Try the same idea at distance two and the arithmetic takes place in a ring with zero divisors. Replace a careless division by every nonzero scalar with a count of genuine unit relabelings.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#cyclic-lattice-quotient">The cyclic quotient count</a></p>
+<p>Let L₀=Zₚ². The <a href="concepts/book-lattice-cosets.html#lattice-double-coset">double coset</a> of diag(pʳ,1) consists of lattices M whose quotient L₀/M is cyclic of size pʳ. The diagonal form gives this equivalence by a change of basis. A linear map to the residue ring is specified by a row (a,b) acting on a column.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Every primitive row has a unit entry. Map the corresponding basis vector to that unit and scale it to hit one. If both entries are multiples of three, one is missed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Rows over the ring modulo nine</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">kind</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">count</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">reason</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">all</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">81</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">9²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">both divisible</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3²</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">primitive</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">72</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">81 − 9</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">units</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">9 − 3</text>
+</svg>
+<figcaption>Every primitive row has a unit entry. Map the corresponding basis vector to that unit and scale it to hit one. If both entries are multiples of three, one is missed.</figcaption>
+</figure>
+<h2>What is the size of the finite orbit?</h2>
+<p class="math" data-tex-display="\frac{p^{2r}-p^{2r-2}}{p^r-p^{r-1}}=p^{r-1}(p+1)" style="--fit:7.8cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msup><mi>p</mi><mrow><mn>2</mn><mi>r</mi></mrow></msup><mo>−</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>r</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow><mrow><msup><mi>p</mi><mi>r</mi></msup><mo>−</mo><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{p^{2r}-p^{2r-2}}{p^r-p^{r-1}}=p^{r-1}(p+1)</annotation></semantics></math></span></p>
+<p>Count the maps that miss one. Why must two surjections with the same kernel differ by an automorphism of their target? Explain why each orbit of rows under multiplication by units has the full size of the unit group.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A row misses one exactly when both entries are divisible by p, giving p²ʳ⁻² bad rows. The other rows are surjective. Two such maps with kernel M give isomorphisms from the same quotient to the target. Composing one with the inverse of the other is multiplication by a unit, since the image of one determines the map. A unit fixing the row fixes its unit entry and must equal one.</p>
+<p>Division by the unit count gives the formula. At nine the result is 72/6=12. Another description uses rows (1,b) for nine choices of b and (a,1) for a=0,3,6. This is a disjoint list of the twelve kernels.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The first two rows count the cyclic case. For all lattices of index nine the additional possibility is the central lattice 3L₀. Its quotient has nine elements but exponent three." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Representatives at nine</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">first unit</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="66" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="66" r="10" fill="#08614e"/>
+<circle cx="203.75" cy="66" r="10" fill="#08614e"/>
+<circle cx="231" cy="66" r="10" fill="#08614e"/>
+<circle cx="258.25" cy="66" r="10" fill="#08614e"/>
+<circle cx="285.5" cy="66" r="10" fill="#08614e"/>
+<circle cx="312.75" cy="66" r="10" fill="#08614e"/>
+<circle cx="340" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">second only</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="149.25" cy="108" r="10" fill="#08614e"/>
+<circle cx="176.5" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">central</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The first two rows count the cyclic case. For all lattices of index nine the additional possibility is the central lattice 3L₀. Its quotient has nine elements but exponent three.</figcaption>
+</figure>
+</details>
+<p class="reason">The shell count depends on the gap alone. Combine it with triangularization and the action of the central step to solve an inverse problem.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five count lattices in the double cosets with exponents (0,3), (1,2) and (−1,2). How many sublattices have index 125 in total? Which of the three orbits is outside that count?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Scaling both coordinates by pᶜ gives a bijection on orbits with the same gap. Actual sublattices of L₀ need both exponents nonnegative.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The gaps are 3,1,3 and the counts are 150, 6 and 150. The first two pairs exhaust the ordered nonnegative pairs summing to three. Thus there are 156 sublattices of index 125. The last pair has height one with a negative first exponent and is outside the count.</p>
+<p class="answer-note">At r=0 the quotient is trivial and the double coset K consists of a single coset modulo K. The formula with primitive rows requires positive r.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="an-operator-needs-representatives.html">Review · 707 · Which p plus one matrices should enter the sum?</a>
+<a href="triangular-from-the-bottom-row.html">Previous · 708 · Can one integral basis change make any matrix triangular?</a>
+<a href="workshop-a-fractional-lattice.html">Next · 710 · Workshop · Recover the orbit of a fractional lattice</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

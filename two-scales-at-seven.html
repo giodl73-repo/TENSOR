@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>701 · Which scale recovers the missing factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-1">Spectra path · 1 of 32</a>
+<a aria-label="Next on the Spectra path · 703 · Which changes of a matrix keep the lattice fixed?" href="a-lattice-keeps-its-scale.html#spectra-track">Next · 703</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 701 · Find the space that carries a Hecke operator</p>
+<h1>Which scale recovers the missing factor?</h1>
+<p>The deleted curve in workshop 700 left a cubic factor with a middle eigenvalue of seven. Another calculation reports a middle eigenvalue of one. Reconcile the two reports, then decide whether a change of scale could also explain a wrong sign.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#symmetric-rescaling">Restoring the scale on a symmetric square</a></p>
+<p>Keep t=3 over seven in the <a href="concepts/book-legendre-family.html#deleted-legendre-setting">deletion problem</a>. The arithmetic polynomial is 1−4T+7T². A local unramified comparison will use two complex numbers u,v on the unit circle. Recall the <a href="concepts/book-langlands-capstone.html#unitary-normalization">weight-two convention</a> and use the positive square root of the field size.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The left pair is 2±i√3. Both panels use the same axis scale. The right pair has the same angles and a different radius. The axis direction is unchanged by the rescaling." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two scales over 7</text>
+<circle cx="103" cy="130" r="65" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.8"/>
+<line x1="22" y1="130" x2="184" y2="130" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="103" y1="50" x2="103" y2="210" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="103" y1="130" x2="152.14" y2="87.45" stroke="#08614e" stroke-width="2"/>
+<circle cx="152.14" cy="87.45" r="5" fill="#a44320"/>
+<line x1="103" y1="130" x2="152.14" y2="172.55" stroke="#08614e" stroke-width="2"/>
+<circle cx="152.14" cy="172.55" r="5" fill="#a44320"/>
+<text x="103" y="230" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fiber</text>
+<text x="103" y="256" font-size="16" fill="#133830" text-anchor="middle">radius √7</text>
+<circle cx="297" cy="130" r="24.57" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.8"/>
+<line x1="216" y1="130" x2="378" y2="130" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="297" y1="50" x2="297" y2="210" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="297" y1="130" x2="315.57" y2="113.92" stroke="#08614e" stroke-width="2"/>
+<circle cx="315.57" cy="113.92" r="5" fill="#a44320"/>
+<line x1="297" y1="130" x2="315.57" y2="146.08" stroke="#08614e" stroke-width="2"/>
+<circle cx="315.57" cy="146.08" r="5" fill="#a44320"/>
+<text x="297" y="230" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unitary</text>
+<text x="297" y="256" font-size="16" fill="#133830" text-anchor="middle">radius 1</text>
+</svg>
+<figcaption>The left pair is 2±i√3. Both panels use the same axis scale. The right pair has the same angles and a different radius. The axis direction is unchanged by the rescaling.</figcaption>
+</figure>
+<h2>Which variable restores the symmetric determinant?</h2>
+<p class="math" data-tex-display="P_{\rm arith}^{(2)}(T)=P_{\rm unit}^{(2)}(7T)" style="--fit:10.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>P</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mi>P</mi><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">(</mo><mn>7</mn><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{\rm arith}^{(2)}(T)=P_{\rm unit}^{(2)}(7T)</annotation></semantics></math></span></p>
+<p>Here the superscript means symmetric square. Write each polynomial as a product of three factors 1−λT. Derive the substitution by looking at one eigenvalue at a time. Try replacing seven by its square root and test the middle eigenvalue.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Write α=√7u, β=√7v. Then α²=7u², αβ=7uv=7 and β²=7v². Every parameter in the symmetric polynomial has the same multiplier seven. On unitary scale u²+v²=16/7−2=2/7 and u²v²=1. Thus the polynomial there is (1−T)(1−(2/7)T+T²).</p>
+<p>Substituting 7T gives (1−7T)(1−2T+49T²), the factor we removed from the family calculation. The trace changes from 9/7 to 9. Substituting √7T would change the middle eigenvalue only to √7.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two rows are built from two entries of the standard pair. Both carry two powers of √7. Use the standard row to test a proposed sign correction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A change of scale</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace here</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">restored</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">standard</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4/√7</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">alternating</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">symmetric</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">9/7</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+</svg>
+<figcaption>The last two rows are built from two entries of the standard pair. Both carry two powers of √7. Use the standard row to test a proposed sign correction.</figcaption>
+</figure>
+<div class="lab">
+<h3>Restore a pair before taking a symmetric square</h3>
+<p>Start at seven. Change the sign of the two standard parameters together, then try a different field. Predict which trace changes and which one is unchanged. The settings are Legendre parameters with the displayed arithmetic trace before changing signs.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Field and setting<select>
+<option value="7">7 at t = 3</option><option value="5">5 at t = 3</option><option value="13">13 at t = 2</option><option value="11">11 at t = 6</option>
+</select></label>
+<label>Common sign<select>
+<option value="1">Keep both</option><option value="-1">Negate both</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Standard 4. Symmetric on unit scale 9/7. Restored 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Standard 4. Symmetric on unit scale 9/7. Restored 9." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Three traces</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Standard</text>
+<line x1="165" y1="78.66666666666667" x2="234.77777777777777" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="241.77777777777777" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">4</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Unit Sym²</text>
+<line x1="165" y1="142" x2="187.43355555555556" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="194.43355555555556" y="148" fill="#a44320" font-size="17" text-anchor="start">1.286</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Restored</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">9</text>
+</svg>
+<figcaption>The first bar is the arithmetic standard trace. The next two bars show the symmetric trace on unitary and arithmetic scales. Only the unitary bar is rounded, to three decimal places.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A spherical Hecke calculation will supply scaled symmetric functions of u and v. We will first determine how many operator values are needed to recover the pair.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At t=2 over thirteen the arithmetic trace is 6. Recover the normalized symmetric trace and the arithmetic symmetric polynomial. Would these two symmetric answers distinguish a standard trace of −6? Which comparison would?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Square the trace before subtracting the determinant. The two outside symmetric entries have sum equal to the trace of the second return.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The normalized trace is 36/13−1=23/13. The outside sum on arithmetic scale is 36−26=10. Thus the factor is (1−13T)(1−10T+169T²). Negating both standard parameters leaves the symmetric square unchanged. Compare the first standard trace, 6 versus −6, to see the difference.</p>
+<p class="answer-note">The local computation converts conventions on a specified fiber. Associating an automorphic representation to that fiber requires a separate comparison. No form has yet been identified by this substitution.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a></p>
+<div class="book-links">
+
+<a href="workshop-delete-a-setting.html">Previous · 700 · Workshop · Remove a single smooth setting</a>
+<a href="one-eigenvalue-short.html">Next · 702 · How many operator values identify the pair?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, sign) {
+  const a=sign*({7:4,5:2,13:6,11:0})[p];
+  const b=a*a-p,u=Number((b/p).toFixed(3));
+  return {message:"Standard "+experiment.signed(a)+". Symmetric on unit scale "+experiment.signed(b)+"/"+p+". Restored "+experiment.signed(b)+".",
+   svg:experiment.bars("Three traces",[["Standard",a],["Unit Sym²",u],["Restored",b]])};
+});
+</script>
+</body>
+</html>

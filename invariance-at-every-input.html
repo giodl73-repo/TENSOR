@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>782 · Can one sample establish unramifiedness? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 782 · Read the Satake equation at each rank</p>
+<h1>Can one sample establish unramifiedness?</h1>
+<p>A test records the same value before and after every compact move at the identity. The tested function still fails the source definition. Find one input that detects the failure and identify the exact quantifier missed by the test.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#unramified-global-vector">Unramifiedness of a function at one place</a></p>
+<p>In <code>Statement.lean</code> lines 53–56, <code>maximalCompact</code> is the image of invertible matrices over the local integers. Call this K. For a function φ on the adelic group let Mᵥ be the <a href="concepts/book-satake-source.html#matrix-at-one-place">single-place insertion</a>. Use p=3 over Q for an explicit counterexample. Define φ(g)=1 if the first column of g₃ lies in 3Z₃² and zero otherwise.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="At the identity all compact inputs have primitive first column. At g₃=diag(3,1) the two columns behave differently. A swap is integral invertible and changes the test." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Change the column tested at three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">g₃</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">g₃ times swap</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="261" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>At the identity all compact inputs have primitive first column. At g₃=diag(3,1) the two columns behave differently. A swap is integral invertible and changes the test.</figcaption>
+</figure>
+<h2>What is the order of the two quantifiers?</h2>
+<p class="math" data-tex-display="\forall k\in K,\quad\forall g,\quad\phi(gM_v(k))=\phi(g)" style="--fit:6.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>k</mi><mo>∈</mo><mi>K</mi><mo separator="true">,</mo><mspace width="1em"/><mi mathvariant="normal">∀</mi><mi>g</mi><mo separator="true">,</mo><mspace width="1em"/><mi>ϕ</mi><mo stretchy="false">(</mo><mi>g</mi><msub><mi>M</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall k\in K,\quad\forall g,\quad\phi(gM_v(k))=\phi(g)</annotation></semantics></math></span></p>
+<p>Explain why the identity test passes. Refute the full assertion using the swap. Would left multiplication by K pass? Now replace the first-column condition with divisibility of both columns. Test the repaired property in both directions.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At I every k in K has a nonzero first column after reduction, so φ stays zero. For g with the displayed component it equals one, and right swapping makes it zero. Left multiplication by K preserves membership of a column in 3Z₃², since the inverse also has integral entries.</p>
+<p>Testing both columns is equivalent to asking whether g₃Z₃² lies in 3Z₃². This image lattice is unchanged by right basis change, giving invariance for all inputs. Left invariance also holds by the previous argument. In the old space the <a href="concepts/book-old-vectors.html#oldvector-gram-matrix">nonproportional translate</a> gives another reason to distinguish one vector from its representation.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Neither left invariance nor a test at one input supplies the required right invariance. The last row checks the actual source condition." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four possible tests</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">first column</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">both columns</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">right at I</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">passes</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">passes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">left for all g</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">passes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">passes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">right for all g</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">fails</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">passes</text>
+</svg>
+<figcaption>Neither left invariance nor a test at one input supplies the required right invariance. The last row checks the actual source condition.</figcaption>
+</figure>
+</details>
+<p class="reason">This condition allows the Hecke sum to use a representative chosen from each quotient class. Next we will replace those representatives and count what stays fixed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five use the function testing the second column for membership in 5Z₅². Give a diagonal matrix and compact witness to failure. Does invariance under the diagonal unit subgroup suffice? Explain with this function.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Choose a second column that becomes divisible and a first one that stays primitive.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take diag(1,5) and swap on the right. The value goes from one to zero. Every right diagonal unit matrix just scales each column by a unit, so this entire subgroup passes. It is too small to verify invariance under K.</p>
+<p class="answer-note">The example is a test function for a single predicate. It is not asserted to be a cusp form. Read <code>IsUnramified</code> separately from the equations and the global assumptions that later use it.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L52-L59">gln · Statement.lean 52–59, compact invariance and the diagonal</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L38-L50">gln · Statement.lean 38–50, one matrix at one place</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a></p>
+<div class="book-links">
+
+<a href="how-to-insert-one-matrix.html">Previous · 781 · Why does the source insert h minus the identity?</a>
+<a href="why-the-orbit-has-one-term-per-class.html">Next · 783 · Why can the source choose any representative?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>749 · What shifts when the additive character changes? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 749 · Recover an Euler factor from a Whittaker function</p>
+<h1>What shifts when the additive character changes?</h1>
+<p>An assistant has normalized every function by dividing by its value at the identity. One function now has a zero denominator. Diagnose the problem by tracking a change of frequency through the conductor, the diagonal support and the integral.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#scaled-whittaker-function">Scaling a Whittaker character</a></p>
+<p>Take the <a href="concepts/book-whittaker-values.html#whittaker-diagonal-support">normalized W</a> for ψ of conductor Zₚ. For c in Qₚˣ put Wᶜ(g)=W(a(c)g), a(c)=diag(c,1). This is left multiplication in the argument. We previously changed the vector by a shear on the right. Write k=vₚ(c) and wₘ=W(a(pᵐ)).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The original sequence begins with one at index zero. The new first nonzero entry sits where m+k=0. Even a nonzero spherical function can vanish at the identity in these coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Find the first nonzero entry</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">k</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">index used</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first m</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">m + 1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">unit</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">m</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/p</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">m − 1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The original sequence begins with one at index zero. The new first nonzero entry sits where m+k=0. Even a nonzero spherical function can vanish at the identity in these coordinates.</figcaption>
+</figure>
+<h2>What factor appears after y is replaced by cy?</h2>
+<p class="math" data-tex-display="Z(W^c,s)=|c|_p^{1/2-s} Z(W,s)" style="--fit:8.11cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><msup><mi>W</mi><mi>c</mi></msup><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∣</mi><mi>c</mi><msubsup><mi mathvariant="normal">∣</mi><mi>p</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mi>s</mi></mrow></msubsup><mi>Z</mi><mo stretchy="false">(</mo><mi>W</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z(W^c,s)=|c|_p^{1/2-s} Z(W,s)</annotation></semantics></math></span></p>
+<p>Check the new left shear law, right K-invariance and the shifted support. Prove the integral identity with <a href="concepts/book-whittaker-values.html#whittaker-zeta-integral">multiplicative measure</a>. Give the new value at one and the integral multiplier for c=1/5 at s=3/2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The product a(c)n(t)=n(ct)a(c) gives ψ(ct). Right K-invariance survives since the new matrix is on the left. The largest ball on which the new phase is trivial is c⁻¹Zₚ. On the diagonal we get wₘ₊ₖ by removing a unit on the right. Thus the first nonzero index is −k.</p>
+<p>Substitute z=cy. Multiplicative measure is unchanged and |y|ₚ=|z|ₚ/|c|ₚ. This gives the multiplier displayed. For c=1/5 the identity now gives w₋₁=0 and the multiplier is 5⁻¹. The value one is available at a(5) instead.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="At τ=0 even a shift toward permitted valuations can make the identity value zero. To find a reliable normalization, follow the first nonzero entry." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two encounters with zero</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">c = 1/p</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w₋₁ = 0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">outside support</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">c = p, τ = 0</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w₁ = 0</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">cancellation</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">c = 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w₀ = 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">normalized</text>
+</svg>
+<figcaption>At τ=0 even a shift toward permitted valuations can make the identity value zero. To find a reliable normalization, follow the first nonzero entry.</figcaption>
+</figure>
+</details>
+<p class="reason">We can now audit an integral whose data include the conductor, the vector and both character choices. Each piece controls a different part of the calculation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take τ=0,d=1 and c=9. Find the first occupied diagonal, the value at one and the multiplier at s=1. How would making the identity value one affect that integral?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The new sequence uses index m+2. Apply the recurrence at m=1 to find w₂.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first occupied index is −2. The identity value is w₂=−1/3. The integral multiplier is (1/9)⁻¹⁄²=3. Normalizing the new identity value requires multiplication by −3, so the final integral is −9 times the original.</p>
+<p class="answer-note">For a further multiplicative twist by χ the same change of variables contributes χ(c)⁻¹ as well. The displayed rule is for the untwisted integral with no new scalar normalization.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=85">Leonard Tomczak · Automorphic Notes, changing the additive character</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a></p>
+<div class="book-links">
+<a href="when-the-diagonal-must-vanish.html">Review · 743 · Which diagonal values are forced to be zero?</a>
+<a href="translate-before-integrating.html">Previous · 748 · How does a shear rescue the missing integral?</a>
+<a href="workshop-hear-a-local-factor.html">Next · 750 · Workshop · Recover the factor from a diagonal</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

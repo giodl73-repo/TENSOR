@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>739 · Where is the missing direction at the exceptional ratio? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 739 · Resolve a vertex value into two edge directions</p>
+<h1>Where is the missing direction at the exceptional ratio?</h1>
+<p>At the exceptional inducing pair the spherical section and its translate are literally the same function. Return to two values on the marked space. Compute what survives after we identify sections differing by a constant.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#steinberg-fixed-line">The Steinberg fixed line</a></p>
+<p>Take u=√p and v=1/√p. The <a href="concepts/book-unramified-series.html#borel-half-density">half-density</a> cancels the character weights, so every section is left B-invariant. The constants form a subrepresentation. We use the local classification theorem identifying the quotient with the irreducible Steinberg representation. Denote the values of a J-fixed section at identity and swap by A,C.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The left bottom row has a common p to remove in the triangular decomposition. The right one is already primitive. Left multiplication by the upper triangular group can rescale a bottom row by any nonzero number." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Read the bottom row</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">gᵦ</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">pb</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">s gᵦ</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">pb</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The left bottom row has a common p to remove in the triangular decomposition. The right one is already primitive. Left multiplication by the upper triangular group can rescale a bottom row by any nonzero number.</figcaption>
+</figure>
+<h2>Which measurement descends to the quotient?</h2>
+<p class="math" data-tex-display="U(A,C)=\big(A+(p-1)C,\ pC\big)" style="--fit:7.1cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>A</mi><mo>+</mo><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>C</mi><mo separator="true">,</mo><mtext> </mtext><mi>p</mi><mi>C</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">U(A,C)=\big(A+(p-1)C,\ pC\big)</annotation></semantics></math></span></p>
+<p>Compute the <a href="concepts/book-edge-vectors.html#forward-edge-operator">forward sum</a> using the two bottom rows. Follow the difference C−A. Why do taking K or J invariants and passing to this quotient give the expected dimensions?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>For gᵦ the primitive row is (b,1). Its first entry vanishes modulo p exactly at b=0, giving A there and C in the other p−1 cases. For sgᵦ the row (1,0) always gives C. Thus the new difference is pC−A−(p−1)C=C−A. Constants have eigenvalue p.</p>
+<p>Any fixed class can be lifted and averaged over the compact group. The average stays in the class and is fixed. This proves surjectivity on fixed vectors. The K-fixed line disappears entirely. The two J dimensions lose one, leaving one dimension with eigenvalue one. With trivial center the first level admitting a K₀(pʳ)-fixed vector defines the conductor exponent here. It is one.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The change is a nonzero constant section, so it vanishes in the quotient. The computation works even though the two-vector basis from the spherical section failed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Modulo constants at three</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">section</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">C</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">difference</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">start</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">after U</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">change</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The change is a nonzero constant section, so it vanishes in the quotient. The computation works even though the two-vector basis from the spherical section failed.</figcaption>
+</figure>
+<div class="lab">
+<h3>Follow a class through the forward operator</h3>
+<p>At the exceptional pair vary the two values on the marked section. Predict the common amount added to each by U. Try a constant section, a nonconstant section with second value zero and two different sections of the same class.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="2">2</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>First value<select>
+<option value="2">2</option><option value="-1">−1</option><option value="0">0</option><option value="3">3</option>
+</select></label>
+<label>Second value<select>
+<option value="5">5</option><option value="-1">−1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Change 10. Difference after U 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Change 10. Difference after U 3." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Two coordinates before and after</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">A</text>
+<line x1="165" y1="70.75" x2="185.93333333333334" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="192.93333333333334" y="76.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">C</text>
+<line x1="165" y1="118.25" x2="217.33333333333334" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="224.33333333333334" y="124.25" fill="#a44320" font-size="17" text-anchor="start">5</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">New A</text>
+<line x1="165" y1="165.75" x2="290.6" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="297.6" y="171.75" fill="#08614e" font-size="17" text-anchor="start">12</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">New C</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">15</text>
+</svg>
+<figcaption>The first two bars show the given section and the last two show its image. Subtract the first of each pair from the second to see what survives in the quotient.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can now tell three outcomes apart by one calculation on a marked edge. Test the ordinary, repeated and exceptional cases side by side.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five use the class of (7,4). Find its image and the difference of that image. Twist the whole representation by the unramified determinant character with value −1 at five. Give the two forward eigenvalues before taking the twisted quotient and the one that remains afterward.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Every forward representative has determinant of valuation one. The character is trivial on K and J.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The untwisted image is (23,20), with difference −3. Twisting negates U on both lines, giving −5 on the original constant direction and −1 on the quotient. Thus only −1 remains there. The fixed dimensions stay the same.</p>
+<p class="answer-note">The Steinberg quotient has no spherical pair measured on a K-fixed vector. Its marked eigenvalue has been obtained at its own level. The original inducing pair describes a larger space.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=69">Leonard Tomczak · Automorphic Notes, the Steinberg representation</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=78">Leonard Tomczak · Automorphic Notes, conductors</a></p>
+<div class="book-links">
+<a href="a-constant-hidden-in-induction.html">Review · 727 · Is a repeated parameter the reducible case?</a>
+<a href="choose-a-refinement.html">Previous · 738 · Can an ordered root select a line?</a>
+<a href="workshop-choose-an-edge.html">Next · 740 · Workshop · Decide how many edge directions survive</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,a,c) {
+  const x=a+(p-1)*c,y=p*c;
+  return {message:"Change "+experiment.signed(x-a)+". Difference after U "+experiment.signed(y-x)+".",
+   svg:experiment.bars("Two coordinates before and after",[["A",a],["C",c],["New A",x],["New C",y]])};
+});
+</script>
+</body>
+</html>

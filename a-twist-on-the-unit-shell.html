@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>747 · Can one vector miss the entire local factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 747 · Recover an Euler factor from a Whittaker function</p>
+<h1>Can one vector miss the entire local factor?</h1>
+<p>Two characters can agree on the prime and give entirely different integrals. A spherical vector averages over units before it sees the value at the prime. Test the two characters separately and decide which assertion about the representation still needs a theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#whittaker-unit-cancellation">Unit cancellation in a twisted Whittaker integral</a></p>
+<p>Write Z(W,χ,s) for the <a href="concepts/book-whittaker-values.html#whittaker-zeta-integral">integral</a> with extra factor χ(y). Use W from an irreducible unramified principal series induced by χ₁,χ₂ with parameter values u,v. Write X=p⁻ˢ and z=χ(p). A character is ramified here if it is nontrivial on units. We work first where the integrals converge absolutely.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both characters send five to one. These columns represent equal-mass parts of the unit group. The diagonal values of W are constant across each row before the multipliers are applied." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same value at five</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">character</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">trivial</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">quadratic</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="273.6" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Both characters send five to one. These columns represent equal-mass parts of the unit group. The diagonal values of W are constant across each row before the multipliers are applied.</figcaption>
+</figure>
+<h2>Which average multiplies every new coefficient?</h2>
+<p class="math" data-tex-display="Z(W,\chi,s)=\sum_{m\ge0} h_m(zX)^m\int_{\mathbf Z_p^\times}\chi(t)\,d^\times t" style="--fit:5.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>W</mi><mo separator="true">,</mo><mi>χ</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>h</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mi>X</mi><msup><mo stretchy="false">)</mo><mi>m</mi></msup><msub><mo>∫</mo><msubsup><mi mathvariant="bold">Z</mi><mi>p</mi><mo>×</mo></msubsup></msub><mi>χ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>d</mi><mo>×</mo></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">Z(W,\chi,s)=\sum_{m\ge0} h_m(zX)^m\int_{\mathbf Z_p^\times}\chi(t)\,d^\times t</annotation></semantics></math></span></p>
+<p>Here hₘ means hₘ(u,v). Derive the expression by writing y=pᵐt. Compare the two characters at five for u=v=1 and s=1. Then use the supplied principal-series rule L(π⊗χ,s)=L(χ₁χ,s)L(χ₂χ,s), where a ramified character contributes one.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Only χ varies over each unit shell, since W and the magnitude are constant there. Its pᵐ part is zᵐ. By <a href="concepts/book-jacobi-sums.html#multiplicative-orthogonality">multiplicative orthogonality</a> a nontrivial unit character averages to zero. Otherwise the average is one and the two parameters are multiplied by z.</p>
+<p>At five the trivial integral is (1−1/5)⁻²=25/16. The quadratic integral is zero. Both inducing characters are unramified, so each product with the quadratic character is ramified. The theorem therefore gives 1·1=1 as the factor. The zero belongs to this vector and this integration procedure.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The zero in the first row explains the second. The last row uses a classification of local factors. To obtain it with an integral we will change the vector." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three computations at five</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unit average</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">quadratic</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">vector integral</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">all shells</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">local factor</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">two factors</text>
+</svg>
+<figcaption>The zero in the first row explains the second. The last row uses a classification of local factors. To obtain it with an integral we will change the vector.</figcaption>
+</figure>
+</details>
+<p class="reason">A translation by a nonintegral shear introduces an additive phase across the units. It can make the first shell audible while leaving every later one silent.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take u=v=1 and compare two characters sending three to −1. One is trivial on units and one gives the two nonzero residues opposite signs. Find both spherical integrals at s=1 and both local factors.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The unramified substitution sends X to −X. A common determinant twist preserves the ratio of the two inducing characters.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first integral is (1+1/3)⁻²=9/16 and equals its factor. The second is zero while its factor is one. The second character never gets a chance to alternate the shells because their unit averages already vanish.</p>
+<p class="answer-note">This argument starts with both inducing characters unramified. In a different principal series twisting could remove ramification from one of them and create a nonconstant local factor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=82">Leonard Tomczak · Automorphic Notes, Theorem 24.3 on local factors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=83">Leonard Tomczak · Automorphic Notes, local integrals</a>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=1">Michael Harris · Automorphic representations of inner forms of GL(2), normalized principal series</a></p>
+<div class="book-links">
+<a href="a-character-inside-the-integral.html">Review · 563 · Why can a local integral vanish when the factor is one?</a>
+<a href="integrate-the-diagonal.html">Previous · 746 · Which half power recovers the standard factor?</a>
+<a href="translate-before-integrating.html">Next · 748 · How does a shear rescue the missing integral?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

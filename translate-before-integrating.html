@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>748 · How does a shear rescue the missing integral? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 748 · Recover an Euler factor from a Whittaker function</p>
+<h1>How does a shear rescue the missing integral?</h1>
+<p>The spherical vector lost a ramified twist on every shell. Move the vector by a shear just outside K. Show that a single shell now survives. Compute the exact scalar needed to turn this measurement into the local factor one.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#translated-whittaker-gauss-sum">A translated Whittaker test vector</a></p>
+<p>Take p odd and ψ of conductor Zₚ with positive finite phase. Assume the restriction of χ to units factors through a nontrivial character of the nonzero residues modulo p. For a unit b write Wᵦ(g)=W(g n(b/p)). This uses right translation of the vector in the same Whittaker model. The <a href="concepts/book-whittaker-values.html#whittaker-unit-cancellation">twisted integral</a> still inserts χ(y).</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Here ζ=exp(2πi/3). At valuation zero the two products add instead of canceling completely. At every positive valuation the phases both become one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Shear by 1/3 at three</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">unit t</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(t)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">phase</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">ζ</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">ζ</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">ζ²</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−ζ²</text>
+</svg>
+<figcaption>Here ζ=exp(2πi/3). At valuation zero the two products add instead of canceling completely. At every positive valuation the phases both become one.</figcaption>
+</figure>
+<h2>Why is the result independent of s?</h2>
+<p class="math" data-tex-display="Z(W_b,\chi,s)=\frac1{p-1}\sum_{t=1}^{p-1}\chi(t)\psi(bt/p)" style="--fit:6.0cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>b</mi></msub><mo separator="true">,</mo><mi>χ</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>χ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>b</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z(W_b,\chi,s)=\frac1{p-1}\sum_{t=1}^{p-1}\chi(t)\psi(bt/p)</annotation></semantics></math></span></p>
+<p>Move the shear past a(y) and check negative, zero and positive valuations separately. Prove nonvanishing by the <a href="concepts/book-jacobi-sums.html#gauss-sum-norm">Gauss sum norm</a>. For p=3 and quadratic χ, compute the result and find a multiple of W₁ that gives integral one.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The identity a(y)n(b/p)=n(yb/p)a(y) multiplies the old value by ψ(yb/p). Negative valuations keep their zero. At positive valuation the phase is one and the unit character averages to zero. At valuation zero the weight is one, W(a(y))=1 and each nonzero residue has multiplicative mass 1/(p−1). This gives the displayed sum.</p>
+<p>Its magnitude is √p/(p−1), since replacing t by bt changes the Gauss sum by χ(b)⁻¹. At three we obtain (ζ−ζ²)/2=i√3/2. Multiplying the translated vector by 2/(i√3) gives integral one.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="All dependence on the local magnitude disappears with the other shells. The integral can now be evaluated exactly with finitely many residue classes." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Select the surviving shell</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">negative</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">W vanishes</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">units</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">i√3/2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">two phases</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">positive</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">χ cancels</text>
+</svg>
+<figcaption>All dependence on the local magnitude disappears with the other shells. The integral can now be evaluated exactly with finitely many residue classes.</figcaption>
+</figure>
+<div class="lab">
+<h3>Translate by a residue frequency</h3>
+<p>Use the quadratic character modulo an odd prime and translate by n(b/p). Try b=0, then compare a square and a nonsquare. Determine the ratio to the frequency-one sum, without needing to choose a square root in the complex plane.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Frequency b<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Relative sum 1. Squared magnitude after averaging 5/16.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Relative sum 1. Squared magnitude after averaging 5/16." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">Gauss sum at frequency 1</text>
+<line x1="188" y1="145" x2="212" y2="145" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="133" x2="200" y2="157" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="145" x2="212.29949750012594" y2="107.14603902833423" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="212.29949750012594" cy="107.14603902833423" r="3" fill="#08614e"/>
+<line x1="212.29949750012594" y1="107.14603902833423" x2="244.5" y2="130.54107351763568" stroke="#a44320" stroke-width="2.5"/>
+<circle cx="244.5" cy="130.54107351763568" r="3" fill="#a44320"/>
+<line x1="244.5" y1="130.54107351763568" x2="276.70050249987406" y2="107.14603902833423" stroke="#a44320" stroke-width="2.5"/>
+<circle cx="276.70050249987406" cy="107.14603902833423" r="3" fill="#a44320"/>
+<line x1="276.70050249987406" y1="107.14603902833423" x2="289" y2="145" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="289" cy="145" r="3" fill="#08614e"/>
+<circle cx="289" cy="145" r="7" fill="#08614e"/>
+<circle cx="289" cy="145" r="4" fill="white"/>
+</svg>
+<figcaption>At each residue t the green vector adds the corresponding phase for a square. A rust vector subtracts it for a nonsquare. The hollow circle marks the final sum, before division by p−1. A cross marks the origin.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Translating a vector on the right and changing the additive character by a left diagonal have different effects. Next we will distinguish them by finding the first allowed valuation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five use a character with χ(2)=i on the units modulo five. Compare the integrals for b=1,2,4. Give their common magnitude. What if the shear were n(1) instead?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the inverse character when substituting r=bt. An integral shear lies in K.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Call the first integral C. The next two are −iC and −C, since 4=2². Each has magnitude √5/4. With n(1) the spherical vector stays fixed, so the integral is again zero. A larger frequency in ordinary size need not move the vector outside K.</p>
+<p class="answer-note">Only twists of conductor exponent one on units are covered by this residue sum. The normalized translate realizes the known local factor. That single equality alone would not prove the general factor theorem.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=82">Leonard Tomczak · Automorphic Notes, Theorem 24.3 on local factors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=83">Leonard Tomczak · Automorphic Notes, local integrals</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=4">Leonard Tomczak · Automorphic Notes, Haar measures</a></p>
+<div class="book-links">
+
+<a href="a-twist-on-the-unit-shell.html">Previous · 747 · Can one vector miss the entire local factor?</a>
+<a href="move-the-additive-conductor.html">Next · 749 · What shifts when the additive character changes?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,b) {
+  const {label,line,point,green,rust,signed}=experiment;
+  const squares=new Set(Array.from({length:p-1},(_,j)=>(j+1)**2%p));
+  let x=0,y=0,steps=[];
+  for(let j=1;j<p;j++){
+   const s=squares.has(j)?1:-1,a=2*Math.PI*b*j/p;
+   x+=s*Math.cos(a);y+=s*Math.sin(a);
+   steps.push([x,y,s]);
+  }
+  const scale=89/Math.max(1,...steps.map(([a,c])=>Math.hypot(a,c)));
+  let X=200,Y=145,svg=label(200,28,"Gauss sum at frequency "+b)+line(188,145,212,145)+line(200,133,200,157);
+  for(const [r,s,t] of steps){
+   const u=200+scale*r,v=145-scale*s,color=t>0?green:rust;
+   svg+=line(X,Y,u,v,color,2.5)+point(u,v,3,color);
+   X=u;Y=v;
+  }
+  svg+=point(X,Y,7,green)+point(X,Y,4,"white");
+  const ratio=b%p===0?0:squares.has(b%p)?1:-1;
+  return {message:"Relative sum "+signed(ratio)+". Squared magnitude after averaging "+(ratio===0?"0":p+"/"+((p-1)**2))+".",svg};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>704 · Can a determinant measure a lattice that sticks out? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 704 · Find the space that carries a Hecke operator</p>
+<h1>Can a determinant measure a lattice that sticks out?</h1>
+<p>A lattice has a third of the volume of the standard one. Does that imply it has index three inside it? Compare two examples with equal determinant. In one you can form the quotient immediately. In the other you must first find a common sublattice.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#relative-lattice-size">Relative size of a local lattice</a></p>
+<p>Let L₀=Zₚ² have translation-invariant volume one. For L=gL₀ recall that a <a href="concepts/book-lattice-cosets.html#matrix-lattice-coset">change of integral basis</a> changes the determinant by a unit. Define h(L)=vₚ(det g). A line pᵉZₚ in one coordinate has measure p⁻ᵉ by subdivision, valid also for negative e.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Read the scale in each coordinate separately. The second lattice contains (1/3,0) and misses (0,1). Its total volume is still smaller than one." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two determinants equal three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">one shrinks</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">both change</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+</svg>
+<figcaption>Read the scale in each coordinate separately. The second lattice contains (1/3,0) and misses (0,1). Its total volume is still smaller than one.</figcaption>
+</figure>
+<h2>How does the determinant enter the measure?</h2>
+<p class="math" data-tex-display="\mathrm{vol}(gL_0)=p^{-h(L)}" style="--fit:12.37cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">(</mo><mi>g</mi><msub><mi>L</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>h</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\mathrm{vol}(gL_0)=p^{-h(L)}</annotation></semantics></math></span></p>
+<p>For a general invertible matrix reduce to coordinate scalings, exchanges and shears by ordinary elimination over the field. Use product measure for a shear by fixing one coordinate. Then compute the relative indices using the intersection with L₀ in the second example.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A coordinate exchange preserves product measure. Adding a multiple of one coordinate to the other translates each slice of fixed first input, and therefore preserves volume. A scaling by c multiplies measure by p raised to −vₚ(c), since its unit part just permutes balls of a given size. Multiplication of these effects proves the formula by the <a href="concepts/linear-algebra-and-tensors.html#determinant">determinant product law</a>.</p>
+<p>For L=diag(1/3,9)L₀ the intersection M is Z₃ times 9Z₃. There are nine cosets of M in L₀ and three in L. Hence vol(L)=3/9=1/3. The ratio makes sense without either lattice containing the other.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The units of comparison are translates of M, each of volume one ninth. In the left panel above the smaller lattice already served as its own intersection." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Use the common intersection</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">L₀</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">volume 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">9 cosets</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">M</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">volume 1/9</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">one coset</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">L</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">volume 1/3</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">3 cosets</text>
+</svg>
+<figcaption>The units of comparison are translates of M, each of volume one ninth. In the left panel above the smaller lattice already served as its own intersection.</figcaption>
+</figure>
+</details>
+<p class="reason">Volume reads the sum of two exponents. Another valuation will tell us how far apart the two exponents are, even for a matrix with entries off the diagonal.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five take L generated by (1/5,0) and (0,25). Compute the two indices over its intersection with L₀ and h(L). What happens to the volume and inclusion when you multiply the whole lattice by five?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The coordinatewise intersection takes the smaller subgroup in each direction. Multiplication by the scalar five acts in two coordinates.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The intersection is Z₅ times 25Z₅. The indices in L₀ and L are 25 and 5. The determinant has valuation 1 and the volume is 1/5. Multiplication by five divides volume by 25, giving 1/125. The new lattice has generators (1,0),(0,125) and index 125 in L₀.</p>
+<p class="answer-note">A negative exponent in a coordinate is a warning to check inclusion. An index [L₀:L] requires L inside L₀ even when the reciprocal volume is an integer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=18">Aaron Pollack · Introduction to Modular and Automorphic Forms, measure on the matrix group</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a></p>
+<div class="book-links">
+
+<a href="a-lattice-keeps-its-scale.html">Previous · 703 · Which changes of a matrix keep the lattice fixed?</a>
+<a href="least-entry-first.html">Next · 705 · How can integral row and column moves diagonalize a fraction?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

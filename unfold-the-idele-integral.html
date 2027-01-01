@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>767 · Where does the shift of the center come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-77">Volume VIII</a>
+<a href="curriculum.html#unit-77">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 767 · Check the normalization at level eleven</p>
+<h1>Where does the shift of the center come from?</h1>
+<p>A product of local integrals and a single classical Mellin transform can have different-looking centers. Recover the shift directly from a change of domain. The same number must emerge from the real height and from each finite coefficient.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-level-eleven.html#unfolded-standard-shift">Unfolding the standard integral</a></p>
+<p>For y an idele put a(y)=diag(y,1). Integrate Φ(a(y)) times the <a href="concepts/book-adeles.html#idele-norm">idele norm</a> to power s−1/2 over Qˣ∖Aˣ with quotient measure induced by multiplicative measure and counting rationals. Work far enough to the right for absolute convergence. The global Fourier expansion at additive coordinate zero is Φ(a(y))=∑WΦ(a(ry)) over nonzero rationals r. The constant term vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="A fundamental region and all its rational multiples fill the idele group up to boundary choices. Multiplication by r preserves the norm, so the weight follows the translated variable." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One change of domain</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one copy</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sum over r</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">quotient</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all copies</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ideles</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">translate by r</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pure vector</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">local integrals</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">separate</text>
+</svg>
+<figcaption>A fundamental region and all its rational multiples fill the idele group up to boundary choices. Multiplication by r preserves the norm, so the weight follows the translated variable.</figcaption>
+</figure>
+<h2>Which exponent reaches the classical series?</h2>
+<p class="math" data-tex-display="t=s+\frac{k-1}{2}" style="--fit:16.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mi>s</mi><mo>+</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">t=s+\frac{k-1}{2}</annotation></semantics></math></span></p>
+<p>Unfold the sum by substituting u=ry in each term. At positive real height the Whittaker function is yᵏ⁄² exp(−2πy) after normalizing the finite factors. Compute its Mellin integral with dy/y. Check the same shift using the <a href="concepts/book-level-eleven.html#finite-fourier-ratio">finite ratio</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The product formula gives norm one to each r. The translated regions tile Aˣ. This gives the integral of WΦ(a(u)) with the original weight, which factors for our <a href="concepts/book-level-eleven.html#pure-whittaker-factorization">pure vector</a>. At infinity the negative heights give zero by the negative-frequency calculation. The positive real power is y to the power k/2+s−1/2. Integrating against exp(−2πy) dy/y gives Γ(t)/(2π)ᵗ.</p>
+<p>At a finite index n the ratio aₙ/nᵏ⁄² is multiplied by n¹⁄²⁻ˢ, giving aₙn⁻ᵗ. Thus weight two gives t=s+1/2, with the coefficient −2 at nine divided by three in the s series.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The classical center k/2 moves to 1/2 in every row. This tracks the location of the symmetry. It makes no claim about the central value." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Match the two variables</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">weight k</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">classical t</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">t at s = 1/2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">s + 1/2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">s + 3/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">s + 11/2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+</svg>
+<figcaption>The classical center k/2 moves to 1/2 in every row. This tracks the location of the symmetry. It makes no claim about the central value.</figcaption>
+</figure>
+</details>
+<p class="reason">With a common variable we can ask whether agreement of local measurements forces agreement of entire cuspidal representations. The number of places covered by the premise matters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For weight four take a₉=27. Give the finite ratio, the coefficient of 9⁻ˢ in the shifted series and the two matching center indices. Which power is missing from the ratio if it is used directly as the series coefficient?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the exponent k/2 for the ratio and (k−1)/2 for the shifted series. Their difference always contributes √n.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The ratio is 27/81=1/3. Multiplying by √9 gives 1 for the shifted coefficient. The points s=1/2 and t=2 coincide under the change of variable. Treating 1/3 as the coefficient would miss a factor of three.</p>
+<p class="answer-note">Unfolding and separating integrals were justified in a domain of absolute convergence. The continuation and functional equation use additional analysis. The Mellin calculation here leaves the conductor convention separate.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=138">Leonard Tomczak · Automorphic Notes, the spherical comparison</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=139">Leonard Tomczak · Automorphic Notes, global L-functions</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">LMFDB · Weight two newform 11.2.a.a</a></p>
+<div class="book-links">
+<a href="integrate-the-diagonal.html">Review · 746 · Which half power recovers the standard factor?</a>
+<a href="when-the-coefficient-factors.html">Previous · 766 · When can we multiply the prime-by-prime answers?</a>
+<a href="agreement-except-finitely-many.html">Next · 768 · How many matching primes force a global identification?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

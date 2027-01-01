@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>723 · How can p terms and one term give equal coefficients? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-3">Spectra path · 10 of 32</a>
+<a aria-label="Previous on the Spectra path · 722 · Can a single value define a function on all matrices?" href="extend-a-value-from-k.html#spectra-track">Previous · 722</a>
+<a aria-label="Next on the Spectra path · 725 · Can every symmetric Laurent expression be measured?" href="recover-the-symmetric-algebra.html#spectra-track">Next · 725</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 723 · Build the two Satake parameters</p>
+<h1>How can p terms and one term give equal coefficients?</h1>
+<p>The four from the curve over seven now faces a different test. Feed its normalized parameters into a representation on functions. Add eight values of one function and see whether four returns. Then locate the equality that turns one sum into an eigenvalue calculation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#first-satake-sum">The first Satake eigenvalue by evaluation</a></p>
+<p>For a prime p let u=χ₁(p), v=χ₂(p). Take the <a href="concepts/book-unramified-series.html#spherical-section">section f₀</a> with value one at the identity in the normalized principal series. Let T be the indicator of the first neighbor double coset and use μ(K)=1. Its action on a fixed function sums over the <a href="concepts/book-lattice-cosets.html#neighbor-representatives">p+1 matrices</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The off-diagonal entry b varies in the first row and does not affect the value. The displayed weights include the half-density. Check which row receives the small factor before multiplying by the number of copies." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Evaluate f₀ on the list</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">diagonal</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">copies</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value each</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">p, 1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">u/√p</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, p</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">√p v</text>
+</svg>
+<figcaption>The off-diagonal entry b varies in the first row and does not affect the value. The displayed weights include the half-density. Check which row receives the small factor before multiplying by the number of copies.</figcaption>
+</figure>
+<h2>Why is this much more than an identity at one point?</h2>
+<p class="math" data-tex-display="T f_0=\sqrt p\,(u+v)f_0" style="--fit:11.0cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><msqrt><mi>p</mi></msqrt><mtext> </mtext><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T f_0=\sqrt p\,(u+v)f_0</annotation></semantics></math></span></p>
+<p>Prove that Tf₀ lies in the fixed line of the induced representation. Determine its scalar by evaluation at one. Work the example at seven and compare with the prediction from the cubic. Does the sum identify the inducing values individually?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Right translation preserves the left transformation law, so each term belongs to the induced space. The full sum is K-fixed because multiplication by K permutes the cosets. This space of fixed vectors has dimension one by the construction of f₀. Thus Tf₀ is a scalar multiple of f₀, and evaluation at one reads off that scalar.</p>
+<p>The first p terms give p·u/√p=√p u and the last gives √p v. At seven these are 2+i√3 and 2−i√3, summing to 4. The sum alone leaves the product unspecified. The match at this one setting follows from our chosen inputs.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The upper line is a subtotal of seven equal values. The imaginary parts disappear only when the single exceptional value joins them. Reversing the characters exchanges the subtotals." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The eight values at seven</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">seven copies</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2+i√3</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">(2+i√3)/7</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one copy</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2−i√3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">2−i√3</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">combine</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">add</text>
+</svg>
+<figcaption>The upper line is a subtotal of seven equal values. The imaginary parts disappear only when the single exceptional value joins them. Reversing the characters exchanges the subtotals.</figcaption>
+</figure>
+<div class="lab">
+<h3>Sum normalized contributions in the complex plane</h3>
+<p>Pick unramified character values u and v. Divide every contribution by √p to see p equal segments followed by one long segment. Exchange the two choices and decide which points in the picture stay fixed.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="2">2</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<label>Value u<select>
+<option value="0">1</option><option value="1">i</option><option value="2">−1</option><option value="3">−i</option>
+</select></label>
+<label>Value v<select>
+<option value="1">i</option><option value="0">1</option><option value="2">−1</option><option value="3">−i</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Normalized sum (1, 1). Product (0, 1).</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Normalized sum (1, 1). Product (0, 1)." font-family="system-ui, sans-serif">
+<text x="200" y="25" fill="#133830" font-size="18" text-anchor="middle">Sum after dividing by √p</text>
+<line x1="84" y1="143" x2="316" y2="143" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="200" y1="37" x2="200" y2="249" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="334" y="148" fill="#08614e" font-size="15" text-anchor="middle">Re</text>
+<text x="224" y="50" fill="#08614e" font-size="15" text-anchor="middle">Im</text>
+<line x1="200" y1="143" x2="247" y2="143" stroke="#08614e" stroke-width="3"/>
+<circle cx="200" cy="143" r="3" fill="#08614e"/>
+<circle cx="209.4" cy="143" r="3" fill="#08614e"/>
+<circle cx="218.8" cy="143" r="3" fill="#08614e"/>
+<circle cx="228.2" cy="143" r="3" fill="#08614e"/>
+<circle cx="237.6" cy="143" r="3" fill="#08614e"/>
+<circle cx="247" cy="143" r="3" fill="#08614e"/>
+<line x1="247" y1="143" x2="247" y2="96" stroke="#a44320" stroke-width="2"/>
+<circle cx="247" cy="96" r="6" fill="#a44320"/>
+<circle cx="247" cy="96" r="3" fill="white"/>
+</svg>
+<figcaption>The green points follow the finite terms from the origin. The last segment is rust and the hollow marker is the final sum. For opposite characters the path returns to the origin. The axes span two units each way.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can read the product from another operator with exactly one coset. It will distinguish parameters that no first sum could separate.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=5 take u=1, v=i. Compute the first eigenvalue. Evaluate Tf₀ at g=diag(1,5) using the eigenline. Check independently by evaluating f₀ on each gr in the list. What if the two characters are interchanged?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The matrix g is itself upper triangular, so multiplication by it on the left contributes a known weight. Track the two diagonal entries of gr.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The eigenvalue is √5(1+i). As f₀(g)=√5 i the value is −5+5i. For the first five terms gr has diagonal 5,5 and weight i. The last diagonal is 1,25 with weight 5i²=−5. Interchanging characters keeps the eigenvalue but changes f₀(g) to √5 and the result to 5+5i.</p>
+<p class="answer-note">An eigenvalue at one place can be built from arbitrary nonzero inducing values. Establishing a global comparison calls for an independently specified function and a compatible family of places.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=7">Stanford JL seminar · Spherical representations and the Satake isomorphism, the rank-two result</a></p>
+<div class="book-links">
+
+<a href="extend-a-value-from-k.html">Previous · 722 · Can a single value define a function on all matrices?</a>
+<a href="the-single-scalar-coset.html">Next · 724 · Why does the second Hecke operator have just one term?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,a,b) {
+  const {line,label,point,green,rust,signed}=experiment;
+  const z=[[1,0],[0,1],[-1,0],[0,-1]];
+  const [x,y]=z[a],[m,n]=z[b],X=t=>200+t*47,Y=t=>143-t*47;
+  let svg=label(200,25,"Sum after dividing by √p")+line(84,143,316,143)+line(200,37,200,249);
+  svg+=label(334,148,"Re",green,15)+label(224,50,"Im",green,15);
+  svg+=line(200,143,X(x),Y(y),green,3);
+  for(let j=0;j<=p;j++)svg+=point(X(j*x/p),Y(j*y/p),3,green);
+  svg+=line(X(x),Y(y),X(x+m),Y(y+n),rust,2);
+  svg+=point(X(x+m),Y(y+n),6,rust)+point(X(x+m),Y(y+n),3,"white");
+  return {message:"Normalized sum ("+signed(x+m)+", "+signed(y+n)+"). Product ("+signed(x*m-y*n)+", "+signed(x*n+y*m)+").",svg};
+});
+</script>
+</body>
+</html>

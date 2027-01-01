@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>750 · Workshop · Recover the factor from a diagonal · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-4">Spectra path · 16 of 32</a>
+<a aria-label="Previous on the Spectra path · 743 · Which diagonal values are forced to be zero?" href="when-the-diagonal-must-vanish.html#spectra-track">Previous · 743</a>
+<a aria-label="Next on the Spectra path · 753 · Can one rational lattice realize every local prescription?" href="glue-a-rational-lattice.html#spectra-track">Next · 753</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 750 · Recover an Euler factor from a Whittaker function</p>
+<h1>Workshop · Recover the factor from a diagonal</h1>
+<p>A report has copied the first value from a tree calculation and claims the local factor disappears on twisting. Correct both claims. Include enough information that a reader could reproduce your integral using only finitely many residue computations and a geometric series.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#whittaker-data-test">Checking a local Whittaker computation</a></p>
+<p>At seven take an irreducible unramified principal series with τ=4i and d=−1. Use ψ of conductor Z₇ with positive phase, multiplicative unit mass one and <a href="concepts/book-whittaker-values.html#whittaker-diagonal-support">W(1)=1</a>. The submitted w₁ is i/2. The twist is quadratic on nonzero residues and sends seven to one. The report calls its zero spherical integral a zero L-factor.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Test the first value by substituting at the origin of the recurrence. The backward step vanishes there. For the next step it has scalar −1." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Rebuild the diagonal at seven</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">submitted</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">correct</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">unknown</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">i/2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4i/7</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">unknown</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−9/49</text>
+</svg>
+<figcaption>Test the first value by substituting at the origin of the recurrence. The backward step vanishes there. For the next step it has scalar −1.</figcaption>
+</figure>
+<h2>Which quadratic should the integral recover?</h2>
+<p class="math" data-tex-display="Z(W,s)^{-1}=1-\frac{4i}{\sqrt7}X-X^2" style="--fit:8.1cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>W</mi><mo separator="true">,</mo><mi>s</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>4</mn><mi>i</mi></mrow><msqrt><mn>7</mn></msqrt></mfrac><mi>X</mi><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Z(W,s)^{-1}=1-\frac{4i}{\sqrt7}X-X^2</annotation></semantics></math></span></p>
+<p>Here X=7⁻ˢ. Determine the normalized pair, w₁ through w₃ and Z(W,1/2). Defend the region of convergence. Explain the twist and give a <a href="concepts/book-whittaker-values.html#translated-whittaker-gauss-sum">translated vector</a> whose twisted integral has a known nonzero magnitude. What happens to W(1) if we change ψ(t) to ψ(t/7) by left scaling?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The pair (±√3+2i)/√7 has product −1 and both magnitudes one. The <a href="concepts/book-whittaker-values.html#whittaker-hecke-boundary">recurrence</a> gives 7w₁=4i, 49w₂=−16+7=−9 and 343w₃=−36i+28i=−8i. The submitted value belongs to the compact projection. The integral converges for positive real part of s and at 1/2 gives 7/(6−4i).</p>
+<p>The quadratic character has zero unit average. Both twisted inducing characters are ramified and their factors are one. Translating by n(1/7) leaves only the unit shell and yields a Gauss sum divided by six, of magnitude √7/6. Left scaling by 1/7 gives identity value w₋₁=0.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first two rows compare integrals. The last locates the first nonzero entry of a different diagonal function. It uses the original untwisted data." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three changes at seven</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">twist alone</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">unit average</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">also shear</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">size √7/6</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">Gauss sum</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">scale by 1/7</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">first index</text>
+</svg>
+<figcaption>The first two rows compare integrals. The last locates the first nonzero entry of a different diagonal function. It uses the original untwisted data.</figcaption>
+</figure>
+</details>
+<p class="reason">An adelic form will put these local calculations into a single function. To compare them reliably we first have to choose signs for the global character and identify the real component.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Repeat at thirteen with τ=6i,d=−1. Give the pair, three values, denominator, convergence region and integral at 1/2. Repeat the twist and shear check for the quadratic character. Compare shear numerators 1 and 2, then give the first index after scaling the additive character by 1/13.</p>
+<p><strong>Scoring.</strong> Give 2 points for the pair and diagonal, 2 for the polynomial and convergent value, 2 for separating the twisted integral and factor and 2 for the two shears and the new first index.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply wₘ by 13ᵐ to use a recurrence with integer coefficients in i. Check whether two is a square modulo thirteen before comparing the two Gauss sums.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair is (±2+3i)/√13. The values are 6i/13, −23/169 and −60i/2197. The denominator is 1−(6i/√13)X−X² with X=13⁻ˢ. Unit magnitudes give convergence for real part positive and value 13/(12−6i) at 1/2. The untranslated twisted integral is zero and the factor is one because both characters ramify. Translation by n(1/13) gives magnitude √13/12. Two is absent from the nonzero squares 1,4,9,3,12,10, so the second shear negates the result. Left scaling moves the first index to one.</p>
+<p class="answer-note">A change of vector, a change of character and a different functional can all alter a reported number. The meaning of that number depends on which changes were made.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=83">Leonard Tomczak · Automorphic Notes, local integrals</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="integrate-the-diagonal.html">Review · 746 · Which half power recovers the standard factor?</a>
+<a href="move-the-additive-conductor.html">Previous · 749 · What shifts when the additive character changes?</a>
+<a href="which-matrices-are-adelic.html">Next · 751 · Which tuples of matrices give an adelic group element?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

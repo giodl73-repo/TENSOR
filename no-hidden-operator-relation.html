@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>717 · Could the two generators satisfy a hidden relation? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 717 · Count compositions in the spherical Hecke algebra</p>
+<h1>Could the two generators satisfy a hidden relation?</h1>
+<p>A recurrence reduces every operator to two symbols. It could still give two different expressions for the same operator. To test uniqueness, keep track of the most distant lattice that a monomial reaches and its position relative to the center.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#spherical-free-generators">The rank-two spherical Hecke algebra as a Laurent polynomial algebra</a></p>
+<p>Use the algebra of <a href="concepts/book-spherical-algebra.html#spherical-convolution">compactly supported biinvariant functions</a>. Each double coset is open. A compact support meets only finitely many such cosets, by the finite subcover property. Their indicators form a basis by disjointness. By the <a href="concepts/book-lattice-cosets.html#lattice-double-coset">classification</a> each indicator is DᵃHᵣ for one integer a and one nonnegative r.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Three monomials in the table have the same maximum distance. Their leading cells are disjoint because the central exponents differ. Use the pair of exponents when breaking ties." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read off the top support</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">monomial</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">distance</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">exponents</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T²</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(0,2)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D⁻¹T²</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(−1,1)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">DT²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">(1,3)</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">(1,1)</text>
+</svg>
+<figcaption>Three monomials in the table have the same maximum distance. Their leading cells are disjoint because the central exponents differ. Use the pair of exponents when breaking ties.</figcaption>
+</figure>
+<h2>Why is the algebra free of further relations?</h2>
+<p class="math" data-tex-display="\mathcal H(G,K)\simeq\mathbf C[T,D,D^{-1}]" style="--fit:9.81cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">H</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>K</mi><mo stretchy="false">)</mo><mo>≃</mo><mi mathvariant="bold">C</mi><mo stretchy="false">[</mo><mi>T</mi><mo separator="true">,</mo><mi>D</mi><mo separator="true">,</mo><msup><mi>D</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mathcal H(G,K)\simeq\mathbf C[T,D,D^{-1}]</annotation></semantics></math></span></p>
+<p>Prove that Hᵣ equals Tʳ plus terms with lower T-degree by induction using the two cyclic recurrences. Reverse that triangular statement to analyze TʳDᵃ. Why can a Laurent polynomial in D have finitely many negative exponents here?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have H₀=1, H₁=T and H₂=T²−(p+1)D. The recurrence Hᵣ₊₁=THᵣ−pDHᵣ₋₁ preserves the leading coefficient one. Since D commutes with T, every basis element has a Laurent polynomial expression. Reversing the induction gives Tʳ=Hᵣ plus lower shells.</p>
+<p>In a finite relation collect the monomials with largest r. For each a evaluate the relation on the orbit (a,a+r). Only the corresponding leading term contributes, so its coefficient must vanish. Descend to prove all coefficients zero. Compact support allowed only finite combinations in the first place.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="This is a statement about the algebra before choosing any eigenvector. On an eigenvector many different polynomials can have the same value." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test a claimed zero</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">top degree</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ignore lower</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">fix r</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">central shift</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">read one cell</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">choose a</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">coefficient</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">descend</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">forced zero</text>
+</svg>
+<figcaption>This is a statement about the algebra before choosing any eigenvector. On an eigenvector many different polynomials can have the same value.</figcaption>
+</figure>
+</details>
+<p class="reason">Since the algebra has two commuting generators we can try to realize any pair of scalar values. First examine which pairs are compatible with adjoints in a unitary representation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three expand D⁻¹T³−7T in the double-coset basis. Could the result vanish on the constant function? Could some other nonzero algebra element vanish there? Supply one explicit example.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Calculate H₃ using H₂=T²−4D. On constants use D=1 and T=4. The identity on K-fixed vectors is the indicator e of K.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We get H₃=T³−7DT, so the result is D⁻¹H₃. Its mass is 36 and on constants the value is 64−28=36. The element T−4e kills constants while its coefficient on the first shell is one, so it is nonzero.</p>
+<p class="answer-note">Freeness concerns T together with an invertible D. The symbol D⁻¹ is constrained by DD⁻¹=e. A central character specialization adds a new relation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+
+<a href="every-sublattice-once.html">Previous · 716 · Which sum has the Euler recurrence at every step?</a>
+<a href="the-adjoint-moves-the-center.html">Next · 718 · When is a neighbor sum self-adjoint?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

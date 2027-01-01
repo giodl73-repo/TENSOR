@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>760 · Workshop · Evaluate a lift at a marked lattice · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-5">Spectra path · 20 of 32</a>
+<a aria-label="Previous on the Spectra path · 758 · Why can the additive period grow to eleven?" href="find-the-period-at-another-cusp.html#spectra-track">Previous · 758</a>
+<a aria-label="Next on the Spectra path · 762 · Which power of p converts a classical eigenvalue?" href="convert-the-hecke-normalization.html#spectra-track">Next · 762</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 760 · Put a modular form on the adelic group</p>
+<h1>Workshop · Evaluate a lift at a marked lattice</h1>
+<p>A change at three and a change at eleven reach the real calculation together. Work out a complete value of the lifted form in terms of one classical evaluation. Explain how the same correction matrix predicts the period needed to test cuspidality.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#marked-lattice-evaluation">Evaluating an adelic form with a level condition</a></p>
+<p>Let f be a weight-two cusp form of level eleven and trivial character. Take g∞=I, g₃=diag(3,1), g₁₁ with rows (6,−1),(1,0) and identity elsewhere. Choose γ₀=diag(3,1) by <a href="concepts/book-adelic-lift.html#rational-lattice-gluing">lattice gluing</a>. Its finite remainder is compact. Inspect the first column at eleven before using the <a href="concepts/book-adelic-lift.html#level-line-adelization">level condition</a>.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The upper entry of the first column changes because the inverse rational factor divides the top row by three at every place. Using the original line would select the wrong correction." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">First two choices</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">g₁₁</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">correction δ</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The upper entry of the first column changes because the inverse rational factor divides the top row by three at every place. Using the original line would select the wrong correction.</figcaption>
+</figure>
+<h2>Which real matrix enters the weight-two slash?</h2>
+<p class="math" data-tex-display="h=\delta^{-1}\gamma_0^{-1}g_\infty" style="--fit:15.17cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msubsup><mi>γ</mi><mn>0</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>g</mi><mi mathvariant="normal">∞</mi></msub></mrow><annotation encoding="application/x-tex">h=\delta^{-1}\gamma_0^{-1}g_\infty</annotation></semantics></math></span></p>
+<p>Determine the corrected rational factor and check the finite conditions. Give h, hi and Φ(g). Would changing the lift 2 to 13 change Φ? Identify the width of the <a href="concepts/book-adelic-lift.html#adelic-cuspidality-test">constant-term integral</a> and explain its vanishing.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At eleven the remainder sends the line to (2,1). Take δ with rows (2,−1),(1,0). The new rational factor γ₀δ has determinant three. Its inverse restores the marked line at eleven and leaves the remainders compact elsewhere. The real matrix h has rows (0,1),(−1/3,2). Thus hi=3/(6−i)=(18+3i)/37 and Φ(g)=3f(hi)/(6−i)².</p>
+<p>Replacing 2 by 13 changes δ on the right by a matrix in Γ₀(11), preserving the lift. Removing the triangular γ₀ in the constant-term calculation leaves δ with lower left entry one. The width is eleven, so the average kills all positive frequencies at this cusp.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="At the real place the rightmost result is the new argument. Multiplying by the slash factor is still required. Keeping the determinant in this last step is essential." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three places in one value</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">three</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">det = 3</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">choose γ₀</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">eleven</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">line restored</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">choose δ</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">real</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3/(6−i)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">use inverse</text>
+</svg>
+<figcaption>At the real place the rightmost result is the new argument. Multiplying by the slash factor is still required. Keeping the determinant in this last step is essential.</figcaption>
+</figure>
+</details>
+<p class="reason">Now hold the level fixed and sum over all p+1 choices at a good prime. Each finite translation will become a rational inverse at the real place and the classical Hecke normalization will emerge.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Repeat with g₅=diag(5,1), g₁₁ with rows (5,−1),(1,0) and all other components identity. Give the uncorrected line, correction, real matrix, argument and multiplier. Prove invariance when the upper left of your correction increases by eleven. State the finite mass used in the cusp integral and what it averages.</p>
+<p><strong>Scoring.</strong> Give 2 points for the initial line and corrected finite components, 2 for the real matrix and argument, 2 for the weight and invariance calculation and 2 for the normalized cusp average.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The corrected line computation starts with division of the top row by five. Compute δ⁻¹δ′ for your two choices.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The line after the first basis change is (1,1). Use δ with rows (1,−1),(1,0), giving h with rows (0,1),(−1/5,1). The argument is (25+5i)/26 and the multiplier is 5/(5−i)². For the new choice δ⁻¹δ′ has rows (1,0),(−11,1), in Γ₀(11). The finite mass 1/11 makes the real integral an average over eleven of the transformed expansion with its fixed weight factor. Cuspidality makes that average zero.</p>
+<p class="answer-note">A rational factor moves the real matrix as well as all finite components. The full adelic value is independent of its choice only after the level and real sign conditions have both been enforced.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=13">Aaron Pollack · Introduction to Modular and Automorphic Forms, adeles</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=130">Leonard Tomczak · Automorphic Notes, adelization</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=132">Leonard Tomczak · Automorphic Notes, the cusp condition</a></p>
+<div class="book-links">
+<a href="put-a-line-at-eleven.html">Review · 755 · How can the finite level become Γ₀(11)?</a>
+<a href="check-every-constant-term.html">Previous · 759 · How can finitely many cusp tests cover every adelic input?</a>
+<a href="send-a-finite-step-to-infinity.html">Next · 761 · Why does a finite translation act by an inverse at infinity?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

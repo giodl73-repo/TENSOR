@@ -2403,6 +2403,348 @@ def legendre_examples(check):
           and [3+a[3]**2-7, 3+old[1]**2-49] == [12, -42], "new middle traces are 12 and −42")
 
 
+def matrix_orbit_examples(check):
+    check(701, multiply([1, -13], [1, 26-36, 169]) == [1, -23, 299, -2197]
+          and Q(4**2, 7)-1 == Q(9, 7), "36/13−1=23/13")
+    check(702, (1j)**2+1j+1 == 1j and (1j)*(-1j) != 1*(-1),
+          "normalized symmetric trace is 1+i−1=i")
+    h = [[5, 2], [0, 1]]
+    check(703, [mm(h, [[c, 1], [0, 1]]) for c in [2, 5]]
+          == [[[10, 7], [0, 1]], [[25, 7], [0, 1]]], "determinant 2, a unit")
+    check(704, Q(5, 25) == Q(1, 5) and Q(5, 25)/25 == Q(1, 125), "giving 1/125")
+    check(705, det([[5, 10], [15, 55]]) == 125 and math.gcd(5, 10, 15, 55) == 5
+          and 125//5 == 25, "275−150=125")
+    check(706, [(a, b) for a in range(-4, 5) for b in range(a, 6) if a+b == 4 and b-a == 2]
+          == [(1, 3)], "The pair is (1,3), the inverse is (−3,−1)")
+    def line_set(x, y):
+        return frozenset((k*x % 3, k*y % 3) for k in range(3))
+    lines = [line_set(j, 1) for j in range(3)]+[line_set(1, 0)]
+    check(707, len(set(lines)) == 4 and [lines.index(frozenset((y, x) for x, y in line))
+          for line in lines] == [3, 1, 2, 0], "Both 1 and 2 are fixed")
+    check(708, mm([[2, 5], [6, 9]], [[3, -1], [-2, 1]]) == [[-4, 3], [0, 3]]
+          and mm([[1, 5], [5, 0]], [[0, 1], [-1, 0]]) == [[-5, 1], [0, 5]],
+          "rows (−5,1),(0,5)")
+    check(709, len({frozenset((x, y) for x, y in product(range(9), repeat=2)
+                             if (a*x+b*y) % 9 == 0)
+                    for a, b in product(range(9), repeat=2) if a % 3 or b % 3}) == 12
+          and sum(5**j for j in range(4)) == 156, "156 sublattices of index 125")
+    check(710, mm([[1, Q(1, 5)], [5, 26]], [[26, -5], [-5, 1]]) == [[25, -Q(24, 5)], [0, 1]]
+          and (625**2-125**2)//(625-125) == 750, "5³·6=750 terms")
+
+
+def cyclic_shell_values(p, t, d, n):
+    """Cyclic sums by subtracting the scaled inner layers from all indices."""
+    all_indices = [1, t]
+    for _ in range(2, n+1):
+        all_indices.append(t*all_indices[-1]-p*d*all_indices[-2])
+    return [1, t]+[all_indices[r]-d*all_indices[r-2] for r in range(2, n+1)]
+
+
+def spherical_examples(check):
+    def invertible_lifts(m, p):
+        return sum((a*d-b*c) % p != 0 for a, b, c, d in product(range(m), repeat=4))
+    check(711, [invertible_lifts(n, 2) for n in (2, 4)] == [6, 96]
+          and sum([2, -1, 5])/3 == 2, "96 matrices and 32 images per line")
+    check(712, Q(invertible_lifts(5, 5), 5**6) == Q(96, 3125)
+          and invertible_lifts(3, 3) == 48, "96/3125")
+    x, y = [[1, 1], [0, 1]], [[3, 0], [0, 1]]
+    check(713, mm(x, y) == [[3, 1], [0, 1]] and mm(y, x) == [[3, 3], [0, 1]],
+          "upper right entries are 1 and 3")
+    check(714, [cyclic_shell_values(5, 2j, d, 2)[2] for d in (-1, 1)] == [2, -10],
+          "−4−6(−1)=2")
+    check(715, cyclic_shell_values(5, 6, 1, 4) == [1, 6, 30, 150, 750]
+          and 750+5*30 == 6*150, "750+5·30=900")
+    h = cyclic_shell_values(5, -2, 1, 3)
+    check(716, h == [1, -2, -2, 14] and [h[2]+1, h[3]+h[1]] == [-1, 12],
+          "cyclic ones are −2 and 14")
+    check(717, cyclic_shell_values(3, 4, 1, 3)[3] == 4**3-7*4 == 36, "D⁻¹H₃")
+    check(718, [(t.conjugate() == -t, abs(t) <= 4) for t in (3j, 2+1j, 5j)]
+          == [(True, True), (False, True), (True, False)], "Only 3i passes both")
+    check(719, sum(1 for x in range(9))+sum(1 for x in range(9) if x % 3 == 0) == 12
+          and det([[12, 0], [0, 12]]) == 144, "12 times the identity")
+    h = cyclic_shell_values(5, 2j, -1, 5)
+    check(720, h[2:] == [2, 14j, -18, 34j] and h[2]*h[3] == h[5]-4*h[3]+25*h[1] == 28j
+          and 3750+4*150+25*6 == 30*150, "34i−56i+50i=28i")
+
+
+def section_examples(check):
+    check(721, Q(1, 3)**(2-(-1)) == Q(1, 27) and (1j)**2*(-1)**(-1) == 1,
+          "ratio has magnitude 1/27")
+    def weight(p, u, v, a, b):
+        return p**((b-a)/2)*u**a*v**b
+    check(722, [weight(5, 2, -1, a, b) for a, b in ((1, 1), (0, 2), (1, 1))] == [-2, 5, -2],
+          "values are −2, 5 and −2")
+    check(723, 5*weight(5, 1, 1j, 1, 1)+weight(5, 1, 1j, 0, 2) == -5+5j
+          and abs(7*weight(7, (2+1j*math.sqrt(3))/math.sqrt(7), 1, 1, 0)
+                  + 2-1j*math.sqrt(3)-4) < 1e-12,
+          "−5+5i")
+    check(724, [16-7*d for d in [1, -1]] == [9, 23] and 5*(1+1j+1j**2) == 5j, "4 and 23")
+    check(725, (1+1j)**3/1j - 3*(1+1j) == 1/1j + 1j**2 == -1-1j
+          and Q(2, 3)+Q(3, 2) == Q(13, 6), "1/i+i²=−1−i")
+    check(726, cyclic_shell_values(3, 0, -1, 4)[4] == 12
+          and sum(v*(-1)**j for j, v in enumerate([9, 6, 6, 6, 9])) == 12,
+          "9,6,6,6,9")
+    check(727, all(abs(weight(3, 1j*math.sqrt(3), 1j/math.sqrt(3), a, b)-1j**(a+b)) < 1e-12
+                   for a, b in product(range(-3, 4), repeat=2)), "so T gives 4i")
+    check(728, 12 < Q(49, 4) < 16 and Q(4, 3)+2+Q(3, 4) == Q(49, 12)
+          and Q(5, 4)+2+Q(4, 5) == Q(81, 20), "square 49/4 exceeds 12")
+    z, w = 2+3j, -2+3j
+    check(729, z+w == 6j and z*w == -13 and abs(z/w+w/z-Q(10, 13)) < 1e-12, "36/13−2=10/13")
+    z, w = 2-1j, -2-1j
+    check(730, z+w == -2j and z*w == -5 and sum(z**i*w**(2-i) for i in range(3)) == 1
+          and sum(z**i*w**(3-i) for i in range(4)) == -12j, "8i−20i=−12i")
+
+
+def edge_examples(check):
+    p = 3
+    a = sum(1 if d else -p for c, d in product(range(p), repeat=2) if c or d)
+    check(731, a == 0 and (1-p)/2 == -1, "Thus F vanishes")
+    h = cyclic_shell_values(3, 0, -1, 4)
+    check(732, h == [1, 0, 4, 0, 12] and cyclic_shell_values(5, -2j, -1, 2)[2] == 2,
+          "their sum is 12")
+    m = multiply([1, -1j], [1, -0.2j])
+    check(733, m == [1, -1.2j, -0.2] and sum(Q(1, 5)**k for k in range(3)) == Q(31, 25),
+          "−31/25")
+    check(734, [Q(-t-6*d, 30) for t, d in [(20, -1), (0, 1)]] == [Q(-7, 15), Q(-1, 5)]
+          and Q(1+4*Q(2, 4), 9) == Q(1, 3), "−7/15")
+    def even_mass(p, s, k):
+        return Q((p+1)*p**(2*k-1), p**(k*s))
+    check(735, all(even_mass(5, 2, k) == Q(6, 5) for k in range(1, 10))
+          and 1+even_mass(5, 4, 1)/(1-Q(1, 25)) == Q(21, 20)
+          and 1+even_mass(3, 3, 1)/(1-Q(1, 3)) == Q(5, 3), "21/20")
+    check(736, len({(2+c) % 5 for c in range(5)}) == 5 and sum([3]+[-1]*3) == 0,
+          "average is (3+3·(−1))/4=0")
+    m = [[0, -1], [5, -2]]
+    check(737, mm(m, m) == [[-5, 2], [-10, -1]], "2e−w")
+    def chain(p, lam):
+        n = [[-lam, -lam*lam/p], [p, lam]]
+        return abs(n[0][0]/p + lam/p) < 1e-12 and n[1][0]/p == 1 and max(
+            abs(x) for row in mm(n, n) for x in row) < 1e-12
+    def line_test(p):
+        lam = 1j*math.sqrt(p)
+        return abs(1j/math.sqrt(p)*lam + 1) < 1e-12 and abs(p*1j/math.sqrt(p)-lam) < 1e-12
+    check(738, line_test(3) and chain(3, 1j*math.sqrt(3)), "X²−2i√3X−3")
+    m = [[1, 4], [0, 5]]
+    check(739, mm(m, [[7], [4]]) == [[23], [20]] and mm([[-1, 1]], m) == [[-1, 1]],
+          "image is (23,20)")
+    check(740, line_test(5) and chain(5, 1j*math.sqrt(5))
+          and mm([[-1, 1]], [[-1, -4], [0, -5]]) == [[1, -1]], "ranks are 2, 2, 1")
+
+
+def whittaker_examples(check):
+    def phase(q):
+        return cmath.exp(2j*math.pi*q)
+    def stable(k):
+        return sum([2, -1, 1, 1][j]*sum(phase(-k*b/5**j)
+                   for b in range(5**j) if not j or b % 5) for j in range(4))
+    check(741, abs(stable(1)-3) < 1e-10 and abs(stable(5)+7) < 1e-10, "result is −7")
+    check(742, abs(1+Q(2, 5)*sum(phase(-b/5) for b in range(1, 5))-0.6) < 1e-12,
+          "(3/5)exp(2πi/5)")
+    check(743, abs(phase(4/27*9)-phase(1/3)) < 1e-12 and abs(phase(4/3)-1) > 1.7,
+          "take t=9 to give yt=4/3")
+    def complete(u, v, m):
+        return sum(u**j*v**(m-j) for j in range(m+1))
+    u, v = (3j+math.sqrt(3))/2, (3j-math.sqrt(3))/2
+    check(744, all(abs(complete(u, v, j)/3**j-a) < 1e-12
+                   for j, a in enumerate([1, 1j, -2/3, -1j/3])), "3w₃=−2i+i")
+    check(745, [complete(1, 1j, j) for j in range(1, 6)] == [1+1j, 1j, 0, 1, 1+1j],
+          "w₃=0 and w₄=1/9")
+    check(746, abs(sum(complete(1j, -1j, j)/3**j for j in range(40))-0.9) < 1e-12
+          and Q(9, 10)*Q(2, 3) == Q(3, 5), "reciprocal gives 9/10")
+    check(747, abs(sum((j+1)*(-1/3)**j for j in range(50))-9/16) < 1e-12
+          and sum([1, -1]) == 0, "9/16 and equals")
+    def gauss(chi, b):
+        p = len(chi)
+        return sum(c*phase(b*x/p) for x, c in enumerate(chi))/(p-1)
+    a, b, c = [gauss([0, 1, 1j, -1j, -1], k) for k in (1, 2, 4)]
+    check(748, abs(b+1j*a)+abs(c+a)+abs(abs(a)**2-5/16) < 1e-11, "−iC and −C")
+    check(749, Q(1, 9)**(-1) == 9 and complete(1j, -1j, 2)/3 == -1/3
+          and 3*Q(-3) == -9, "−9 times the original")
+    chi = [0]+[1 if x in {a*a % 13 for a in range(13)} else -1 for x in range(1, 13)]
+    check(750, [complete(2+3j, -2+3j, j) for j in range(4)] == [1, 6j, -23, -60j]
+          and abs(gauss(chi, 1)+gauss(chi, 2)) < 1e-12 and abs(abs(gauss(chi, 1))**2-13/144) < 1e-12,
+          "−60i/2197")
+
+
+def adelization_examples(check):
+    check(751, all(det([[1, 1], [1, p+1]]) % p == 0 and det([[1, 1], [1, p+2]]) % p == 1
+                   for p in (3, 5, 7, 11)), "determinant congruent to one")
+    r = Q(-5, 3)
+    check(752, Q(4, 3)-r == 3 and Q(1, 3)-r == 2 and r.numerator % 5 == 0, "r=−5/3")
+    check(753, all(((x-4*y) % 5 == 0) == ((x*3-2*y) % 5 == 0)
+                   for x, y in product(range(5), repeat=2)) and det([[Q(5, 2), 2], [0, 1]]) == Q(5, 2),
+          "determinant 5/2")
+    h = [[Q(6, 5), Q(2, 5)], [0, 2]]
+    check(754, mm([[Q(5, 2), Q(-1, 2)], [0, 1]], h) == [[3, 0], [0, 2]], "(6/5,2/5),(0,2)")
+    check(755, mv([[0, 1], [-1, 10]], [6, 2]) == [2, 14] and det([[10, -1], [1, 0]]) == 1,
+          "entry 14 after")
+    check(756, abs(2**3*cmath.exp(-6j*math.pi/12)+8j) < 1e-12, "−8i f(−1+2i)")
+    check(757, Q(1, 49)*49 == 1 and Q(-2, 49)*49 == -2 and math.gcd(49, 11) == 1, "−2/49")
+    def period(n, c):
+        return next(k for k in range(1, n+1) if (k*c*c) % n == 0)
+    check(758, [period(n, c) for n, c in ((11, 1), (12, 2), (18, 3), (18, 6))] == [11, 3, 2, 1],
+          "width two and finite mass 1/2")
+    check(759, abs(sum(2+3*cmath.exp(2j*math.pi*j/11)-cmath.exp(4j*math.pi*j/11)
+                       for j in range(11))/11-2) < 1e-12, "eleven leaves 2")
+    check(760, abs(1/(1-1j/5)-(25+5j)/26) < 1e-12 and abs(1/(2-1j/3)-(18+3j)/37) < 1e-12
+          and mm([[0, 1], [-1, 1]], [[12, -1], [1, 0]]) == [[1, 0], [-11, 1]], "(25+5i)/26")
+
+
+def eleven_eta_series(n):
+    """Pentagonal number expansion of q product (1-q^m)^2 (1-q^(11m))^2."""
+    indices = {0: 1}
+    k = 1
+    while k*(3*k-1)//2 < n:
+        for j in [k, -k]:
+            i = j*(3*j-1)//2
+            if i < n:
+                indices[i] = (-1)**k
+        k += 1
+    pairs = Counter()
+    for i, a in indices.items():
+        for j, b in indices.items():
+            if i+j < n:
+                pairs[i+j] += a*b
+    values = [0]*(n+1)
+    for i, a in pairs.items():
+        for j, b in pairs.items():
+            if i+11*j < n:
+                values[i+11*j+1] += a*b
+    return values
+
+
+def eleven_affine(p):
+    return [sum((y*y+y-x**3+x*x+10*x+20) % p == 0 for y in range(p)) for x in range(p)]
+
+
+def level_eleven_examples(check):
+    check(761, mm([[5, 3], [0, 1]], [[1, -3], [0, 5]]) == [[5, 0], [0, 5]]
+          and Q(5**2, 5**4) == Q(1, 25), "multiplier 1/25")
+    check(762, (-6)**2-3**5 == -207 and Q(-6, 9)**2-3 == Q(-23, 9), "36−243=−207")
+    a = eleven_eta_series(5445)
+    check(763, [a[p] for p in (2, 3, 5, 7, 13, 17, 19)] == [-2, -1, 1, -2, 4, -2, 0]
+          and all(p-sum(eleven_affine(p)) == a[p] for p in (2, 3, 5, 7, 13, 17, 19))
+          and a[9] == -2, "affine counts are 0,2,2")
+    check(764, abs(sum(cmath.exp(-2j*math.pi*b/2) for b in range(2))) < 1e-12
+          and 2*a[5] == 2, "2 exp(−20π)")
+    check(765, Q(a[25], 25)-Q(a[5], 5)**2 == Q(-1, 5), "−5/25=−1/5")
+    check(766, [a[k] for k in (6, 9, 12, 20)] == [2, -2, -2, 2]
+          and det([[1, 2], [3, 7]]) == 1, "R(20)=(1/2)(1/5)=1/10")
+    check(767, Q(27, 9**2)*math.isqrt(9) == 1, "ratio is 27/81=1/3")
+    check(768, [[pow(x, (p-1)//2, p) for x in [2, 3, 5]] for p in [73, 41]]
+          == [[1, 1, 72], [1, 40, 1]], "3²⁰≡−1")
+    check(769, [a[11**r] for r in (1, 2, 3)] == [1, 1, 1]
+          and {x for x in range(11) if (x*x-3) % 11 == 0} == {5, 6}, "a₁₂₁=a₁₃₃₁=1")
+    check(770, [a[n] for n in [132, 1452, 5445]] == [-2, -2, -2]
+          and 9*5*11**2 == 5445, "−4 exp(−4π)/5445")
+
+
+def oldvector_examples(check):
+    a = eleven_eta_series(121)
+    def shift(p, n):
+        return a[n//p] if n % p == 0 else 0
+    check(771, [a[i] for i in [1, 3, 6]] == [1, -1, 2]
+          and [shift(3, i) for i in [1, 3, 6]] == [0, 1, -2], "(0,1,−2)")
+    u = [[-1, 1], [-3, 0]]
+    check(772, mv(u, [1, 2]) == [1, -3] and mv(mm(u, u), [1, 2]) == [-4, -3], "−4e−3g")
+    swap = [[0, 1], [1, 0]]
+    check(773, mm(swap, mm([[0, -1], [2, 2]], swap)) == [[2, 2], [-1, 0]]
+          and det([[4, 1], [-8, 0]]) == 8, "(2,2),(−1,0)")
+    check(774, [a[n]-(-1+1j)*shift(2, n) for n in [4, 6, 8]] == [2j, 1+1j, 2-2j],
+          "β³=2−2i")
+    check(775, all(a[n]-a[p]*shift(p, n)+p*shift(p*p, n) == (0 if n % p == 0 else a[n])
+                   for n in range(1, 122) for p in [2, 3, 5, 7]), "4+2−6=0")
+    gram = [[1, Q(-1, 4)], [Q(-1, 4), 1]]
+    check(776, det(gram) == Q(15, 16) and mv(gram, [1, 4]) == [0, Q(15, 4)], "norm 15")
+
+    def tensor_coeff(slots, degree):
+        c = [1]
+        for x in slots:
+            c = multiply(c, [x**j for j in range(degree+1)], degree+1)
+        return c[degree]
+    t = (-1+1j*math.sqrt(11))/(2*math.sqrt(3))
+    check(777, abs(tensor_coeff([t*t, 1, 1, t.conjugate()**2], 2)-13/9) < 1e-10
+          and tensor_coeff([1]*4, 2) == 10, "tensor one is 13/9")
+    check(778, [tensor_coeff([6, 2, 3, 1], n) for n in (1, 2, 3)] == [12, 97, 672], "15·40+6·12=672")
+    check(779, [tensor_coeff([Q(1, 11), 1], j) for j in (1, 2)] == [Q(12, 11), Q(133, 121)]
+          and tensor_coeff([Q(-1, 11), -1], 1) == Q(-12, 11), "133/121")
+    z = -1+1j*math.sqrt(6)
+    check(780, abs(z*z+5+2j*math.sqrt(6)) < 1e-12 and a[49] == -3
+          and abs(tensor_coeff([z*z/7, 1, 1, z.conjugate()**2/7], 2)-58/49) < 1e-12, "58/49")
+
+
+def satake_record_examples(check):
+    from itertools import combinations
+    h, g = [[3, 2], [0, 1]], [[1, 1], [0, 1]]
+    check(781, [mm(x, y)[0][1] for x, y in [(g, h), (h, g)]] == [3, 5],
+          "gh and hg are 3 and 5")
+    swap = [[0, 1], [1, 0]]
+    m = [[1, 0], [0, 5]]
+    check(782, mv(m, [0, 1]) == [0, 5] and mv(mm(m, swap), [0, 1]) == [1, 0],
+          "value goes from one to zero")
+    order = sum((a*d-b*c) % 5 != 0 for a, b, c, d in product(range(5), repeat=4))
+    check(783, order == 480 and order//6*sum(range(1, 7)) == 1680, "raw sum is 1680")
+    check(784, all((r*r+1) % p != 0 for p in [3, 7] for r in range(p)) and (49**2-1)//48 == 50,
+          "50 terms and the scalar is 7(i−1)")
+    check(785, [3*(x+y) for x, y in [(2, Q(1, 2)), (Q(5, 2), 0)]] == [Q(15, 2)]*2,
+          "Both first scalars are 15/2")
+
+    def scalars(q, entries):
+        n = len(entries)
+        return [q**(j*(n-j)/2)*sum(math.prod(s) for s in combinations(entries, j))
+                for j in range(1, n+1)]
+
+    lines = [x for x in product(range(3), repeat=3) if next((z for z in x if z), None) == 1]
+    check(786, len(lines) == 13 and sum(dot(v, w) % 3 == 0 for v, w in product(lines, repeat=2)) == 52
+          and scalars(3, [1, 1, -1]) == [3, -3, -1], "totaling 52")
+    check(787, scalars(2, [1, -1, 1, -1]) == [0, -8, 0, 1]
+          and scalars(4, [1, 1, 1j, -1j]) == [16, 32, 16, 1], "scalars are 0, −8, 0, 1")
+    masks = [[[(i < k <= j)*1 for j in range(3)] for i in range(3)] for k in (1, 2)]
+    check(788, all(mm(m, m) == [[0]*3]*3 and sum(map(sum, m)) == 2 for m in masks)
+          and 49 == 7**2, "At 49 the extra norm test passes")
+    rows = [[True, False], [False, True]]
+    check(789, all(map(any, zip(*rows))) and not any(map(all, rows))
+          and scalars(1, [1, -1, -1]) == [-1, -1, 1], "sums are −1, −1, 1")
+    check(790, scalars(4, [1, 1, -1j]) == [8-4j, 4-8j, -1j]
+          and multiply([1, -2, 1], [1, 1j]) == [1, -2+1j, 1-2j, 1j],
+          "8−4i, 4−8i, −i")
+
+
+def symmetric_lift_examples(check):
+    m = [[4, 2, 1], [4, 3, 2], [1, 1, 1]]
+    check(791, sum(m[k][k] for k in range(3)) == 8
+          and sum(m[0][j]*(m[1][(j+1) % 3]*m[2][(j+2) % 3]-m[1][(j+2) % 3]*m[2][(j+1) % 3])
+                  for j in range(3)) == 1, "(4,4,1),(2,3,1),(1,2,1)")
+    def denom(zs):
+        poly = [1]
+        for z in zs:
+            poly = multiply(poly, [1, -z])
+        return poly
+    check(792, denom([4, -4, 4]) == [1, -4, -16, 64], "quadratic coefficient −16")
+    z = [1, 1j, -1]
+    check(793, math.prod(z) == -1j and sum(z) == 1j and [x/1j for x in z] == [-1j, 1, 1j],
+          "product −i")
+    z = [x*x/5 for x in (2-1j, -2-1j)] + [-1]
+    check(794, all(abs(v-w) < 1e-10 for v, w in zip(denom(z), [1, -0.2, -0.2, 1])),
+          "1−X/5−X²/5+X³")
+    check(795, abs((((1+2j)/(2+1j))**3).real+44/125) < 1e-12
+          and sum([1j, -1j]) == 0, "real part −44/125")
+    d, s = [[1, 0], [0, -1]], [[0, 3], [2, 0]]
+    check(796, mm(d, mm(s, d)) == [[0, -3], [-2, 0]]
+          and 4+1+Q(1, 4) == Q(21, 4), "21/4")
+    check(797, [a*b for a, b in zip([0, 2, -3], [-1, -1, 1])] == [0, -2, -3],
+          "change from 2 to −2")
+    check(798, 7-sum(eleven_affine(7)) == -2 and ap(7) == 0 and [(-2)**2-7, 0-7] == [-3, -7],
+          "−3,−3 and the second gives −7,−7")
+    a = 13-sum((y*y-x*(x-1)*(x-2)) % 13 == 0 for x in range(13) for y in range(13))
+    check(799, a == 6 and (a*a-26)**2-169 == 23**2-2*299 == -69, "529−598=−69")
+    values = eleven_eta_series(37)
+    common = (3, 5, 7, 13, 17, 19, 23, 29, 31, 37)
+    check(800, all(values[p] == p-sum(eleven_affine(p)) for p in common)
+          and [(values[p], ap(p)) for p in (17, 19, 37)] == [(-2, 2), (0, 0), (3, -2)]
+          and denom([-1, 1, -1]) == [1, 1, -1, -1] and 19**2+19+1 == 381, "381,381,1")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -2470,7 +2812,17 @@ def verify():
     cubic_sign_examples(check)
     genus_two_examples(check)
     legendre_examples(check)
-    missing = set(range(1, 701)) - findings.keys()
+    matrix_orbit_examples(check)
+    spherical_examples(check)
+    section_examples(check)
+    edge_examples(check)
+    whittaker_examples(check)
+    adelization_examples(check)
+    level_eleven_examples(check)
+    oldvector_examples(check)
+    satake_record_examples(check)
+    symmetric_lift_examples(check)
+    missing = set(range(1, 801)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

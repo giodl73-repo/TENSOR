@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>711 · How can we average over infinitely many matrices? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 711 · Count compositions in the spherical Hecke algebra</p>
+<h1>How can we average over infinitely many matrices?</h1>
+<p>The first sum had p+1 terms because a double coset split into finitely many pieces. Now average over all integral invertible matrices. Find the finite calculation hiding inside that apparently infinite instruction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#compact-open-average">Averaging a smooth vector over a compact open subgroup</a></p>
+<p>A complex representation π of G=GL₂(Qₚ) is smooth if each vector is fixed by some open subgroup. Write Kₙ for the kernel of reduction from K to GL₂(Z/pⁿ), for n≥1. These normal subgroups of K form a neighborhood basis of the identity. Hence a given vector v is fixed by some Kₙ. This is a different use of smoothness from that for a curve.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="A deeper level increases the number of representatives but repeats each old image equally often. The level may depend on the vector. The resulting projection does not." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A vector determines the level</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">finite orbit</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">fixed by Kₙ</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">choose lifts</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">P v</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">average</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finer level</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same P v</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">repeat terms</text>
+</svg>
+<figcaption>A deeper level increases the number of representatives but repeats each old image equally often. The level may depend on the vector. The resulting projection does not.</figcaption>
+</figure>
+<h2>Why does the average stabilize exactly?</h2>
+<p class="math" data-tex-display="P v=\frac{\sum_{kK_n}\pi(k)v}{[K:K_n]}" style="--fit:12.56cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mi>v</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>k</mi><msub><mi>K</mi><mi>n</mi></msub></mrow></munder><mi>π</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mi>v</mi></mrow><mrow><mo stretchy="false">[</mo><mi>K</mi><mo>:</mo><msub><mi>K</mi><mi>n</mi></msub><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P v=\frac{\sum_{kK_n}\pi(k)v}{[K:K_n]}</annotation></semantics></math></span></p>
+<p>Check the choice of lifts, compare levels n and n+1 and show that applying any element of K fixes the result. Use the earlier <a href="concepts/book-symmetry-proofs.html#fixed-space-projection">finite projection argument</a>. For a numerical model use the K-action on functions on <a href="concepts/book-hecke-eigenvalues.html#lattice-lines">residue lines</a>, which factors through reduction.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A new lift replaces k by kh with h fixing v. Every coset at depth n contains the same number [Kₙ:Kₙ₊₁] of pieces at depth n+1, cancelling the new factor in the denominator. A common level for two vectors proves linearity. Multiplication by a member of K permutes the cosets and fixes the average. For a fixed vector the average is itself. Hence P²=P.</p>
+<p>At three the reduced group has (9−1)(9−3)=48 matrices by selecting independent columns. It acts transitively on four lines. The average of the basis vector at one line assigns 12/48=1/4 to each.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="Equal counts follow from transitivity. Lifting one of the matrices to an integral representative is allowed because a nonzero determinant modulo three is a unit." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where the 48 images go</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">line 0</text>
+<circle cx="122" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="141.82" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="161.64" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="181.45" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="201.27" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="221.09" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="240.91" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="260.73" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="280.55" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="300.36" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="320.18" cy="66" r="8.33" fill="#08614e"/>
+<circle cx="340" cy="66" r="8.33" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">line 1</text>
+<circle cx="122" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="141.82" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="161.64" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="181.45" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="201.27" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="221.09" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="240.91" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="260.73" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="280.55" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="300.36" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="320.18" cy="108" r="8.33" fill="#08614e"/>
+<circle cx="340" cy="108" r="8.33" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">line 2</text>
+<circle cx="122" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="141.82" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="161.64" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="181.45" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="201.27" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="221.09" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="240.91" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="260.73" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="280.55" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="300.36" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="320.18" cy="150" r="8.33" fill="#08614e"/>
+<circle cx="340" cy="150" r="8.33" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">extra</text>
+<circle cx="122" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="141.82" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="161.64" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="181.45" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="201.27" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="221.09" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="240.91" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="260.73" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="280.55" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="300.36" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="320.18" cy="192" r="8.33" fill="#08614e"/>
+<circle cx="340" cy="192" r="8.33" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+</svg>
+<figcaption>Equal counts follow from transitivity. Lifting one of the matrices to an integral representative is allowed because a nonzero determinant modulo three is a unit.</figcaption>
+</figure>
+<div class="lab">
+<h3>Average a function at two levels</h3>
+<p>The p+1 lines have labels 0 through p−1 and ∞. Try a single basis vector, the difference of two or the indicator of every finite label. How many matrices land at each line? What changes when the level doubles from one to two?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="2">2</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Level n<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<label>Input<select>
+<option value="0">One line</option><option value="1">A difference</option><option value="2">Finite lines</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Group size 48. Matrices per line 12. Mean 1/4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Group size 48. Matrices per line 12. Mean 1/4." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">Input and projected values</text>
+<line x1="20" y1="126" x2="380" y2="126" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="37" y="61" fill="#08614e" font-size="16" text-anchor="middle">0</text>
+<circle cx="37" cy="94" r="18" fill="#08614e"/>
+<text x="37" y="99" fill="white" font-size="16" text-anchor="middle">1</text>
+<text x="37" y="168" fill="#a44320" font-size="18" text-anchor="middle">1</text>
+<line x1="25" y1="177" x2="49" y2="177" stroke="#a44320" stroke-width="1.5"/>
+<text x="37" y="199" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+<text x="145.66666666666669" y="61" fill="#08614e" font-size="16" text-anchor="middle">1</text>
+<circle cx="145.66666666666669" cy="94" r="18" fill="#08614e"/>
+<text x="145.66666666666669" y="99" fill="white" font-size="16" text-anchor="middle">0</text>
+<text x="145.66666666666669" y="168" fill="#a44320" font-size="18" text-anchor="middle">1</text>
+<line x1="133.66666666666669" y1="177" x2="157.66666666666669" y2="177" stroke="#a44320" stroke-width="1.5"/>
+<text x="145.66666666666669" y="199" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+<text x="254.33333333333334" y="61" fill="#08614e" font-size="16" text-anchor="middle">2</text>
+<circle cx="254.33333333333334" cy="94" r="18" fill="#08614e"/>
+<text x="254.33333333333334" y="99" fill="white" font-size="16" text-anchor="middle">0</text>
+<text x="254.33333333333334" y="168" fill="#a44320" font-size="18" text-anchor="middle">1</text>
+<line x1="242.33333333333334" y1="177" x2="266.33333333333337" y2="177" stroke="#a44320" stroke-width="1.5"/>
+<text x="254.33333333333334" y="199" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+<text x="363" y="61" fill="#08614e" font-size="16" text-anchor="middle">∞</text>
+<circle cx="363" cy="94" r="18" fill="#08614e"/>
+<text x="363" y="99" fill="white" font-size="16" text-anchor="middle">0</text>
+<text x="363" y="168" fill="#a44320" font-size="18" text-anchor="middle">1</text>
+<line x1="351" y1="177" x2="375" y2="177" stroke="#a44320" stroke-width="1.5"/>
+<text x="363" y="199" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+</svg>
+<figcaption>The top row displays the input at the lines. The lower row gives the numerator of the average over a common denominator p+1. The result also counts matrices at the chosen level.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We will assign K mass one. That choice makes the averaging operator an identity on its image and gives each neighbor a precise weight.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Work at two. Average the function with values 2,−1,5 on the three lines. How many matrices and how many images at each line enter the computation at level one? Repeat at level two. Give a nonzero vector in the kernel of P.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>There are four entries to lift independently, each with two choices. All the lifts remain invertible. For the kernel consider a difference of two basis vectors.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are six matrices at level one and two taking a given line to each image. At level two the 16 lifts give 96 matrices and 32 images per line. The average is (2,2,2). The vector (1,−1,0) has average zero.</p>
+<p class="answer-note">A single bound on the level for the entire representation is unnecessary. Each computation involves only finitely many vectors and thus admits a common level for that calculation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=41">Leonard Tomczak · Automorphic Notes, smooth representations</a>
+<a href="https://www.math.columbia.edu/~goldfeld/LanglandsBookChapter.pdf#page=2">Dorian Goldfeld and Hervé Jacquet · Automorphic representations and L-functions for GL(n), smooth representations</a></p>
+<div class="book-links">
+
+<a href="workshop-a-fractional-lattice.html">Previous · 710 · Workshop · Recover the orbit of a fractional lattice</a>
+<a href="weight-a-matrix-ball.html">Next · 712 · What makes every coset have mass one?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, n, k) {
+  const {line,point,label,green,rust,signed}=experiment;
+  const a=Array.from({length:p+1},(_,j)=>k===2?Number(j<p):j===0?1:k===1&&j===1?-1:0);
+  const order=(p*p-1)*(p*p-p)*p**(4*(n-1)),y=a.reduce((x,z)=>x+z,0);
+  let svg=label(200,26,"Input and projected values")+line(20,126,380,126);
+  for(let j=0;j<=p;j++){
+   const X=37+326*j/p;
+   svg+=label(X,61,j===p?"∞":j,green,16)+point(X,94,18,a[j]<0?rust:green)+label(X,99,signed(a[j]),"white",16);
+   svg+=label(X,168,y,rust)+line(X-12,177,X+12,177,rust)+label(X,199,p+1,rust);
+  }
+  return {message:"Group size "+order+". Matrices per line "+(order/(p+1))+". Mean "+y+"/"+(p+1)+".",svg};
+});
+</script>
+</body>
+</html>

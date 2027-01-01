@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [700 illustrated lessons](curriculum.html) and [700 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [800 illustrated lessons](curriculum.html) and [800 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-700.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-800.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -15,6 +15,17 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [V · Correspondence book, 401–500](correspondence-book.html) | Prove the local match at every odd prime for the running curve. Follow the data through Hecke operators, tensor products and function fields, read the formal reciprocity claim and defend a family of quadratic twists. |
 | [VI · Local to global, 501–600](local-global-book.html) | Recover the missing factors, determine the conductor and reflection sign, and defend an exact central value for a twist. |
 | [VII · Geometry of arithmetic, 601–700](geometry-book.html) | Recover a curve from two charts, turn a cover into a trace function and calculate the determinant for a whole family. |
+| [VIII · Symmetry and spectra, 701–800](spectra-book.html) | Count paths between lattices, recover a Fourier coefficient and decide whether two symmetric-square lifts are cuspidal. |
+
+## Returning from lesson 700
+
+[Start with the two scales at seven](two-scales-at-seven.html). The missing factor in the family came from one deleted setting. Now imagine receiving a neighbor sum and a central translation in place of a point count. What determines the pair of roots?
+
+- Take the [32-lesson route](spectra-path.html) or work through the [ten units](spectra-book.html). Keep track of whether a matrix is acting on a vertex, an edge or a Fourier coefficient.
+- In [lesson 763](a-second-curve-at-level-eleven.html) compare the coefficients of a named modular form with a new curve. In [lesson 778](correct-the-diagonal-series.html) decide whether squaring coefficients gives a tensor product.
+- In [unit 79](spectra-book.html#unit-79) compare the pinned orbit and subset formulas with the actual action. In [workshop 800](workshop-defend-the-spectrum.html) test what one local match tells you about two global lifts.
+
+Use the [ten teaching prompts](instructor.html#spectra-workshops) before trying [Defend the spectrum](output/pdf/defend-the-spectrum.pdf) at thirty-one. Give out sheets 1–4 and reserve sheets 5–8 for marking.
 
 ## Returning from lesson 600
 

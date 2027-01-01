@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>753 · Can one rational lattice realize every local prescription? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-5">Spectra path · 17 of 32</a>
+<a aria-label="Previous on the Spectra path · 750 · Workshop · Recover the factor from a diagonal" href="workshop-hear-a-local-factor.html#spectra-track">Previous · 750</a>
+<a aria-label="Next on the Spectra path · 756 · Where is the weight after moving from z to a matrix?" href="a-real-vector-of-weight-k.html#spectra-track">Next · 756</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 753 · Put a modular form on the adelic group</p>
+<h1>Can one rational lattice realize every local prescription?</h1>
+<p>One local basis is easy to choose. A single pair of rational vectors that works at every prime looks much less likely. Construct it first for two different line conditions, then prove that finite congruences always suffice over Q.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#rational-lattice-gluing">Gluing local lattices over Q</a></p>
+<p>Take the finite part g_f of an <a href="concepts/book-adelic-lift.html#adelic-matrix-group">adelic matrix</a> and Lₚ=gₚZₚ². At all but finitely many primes this is Zₚ². In our example demand integral coordinates everywhere, with x≡y modulo two and x≡−y modulo three. Write Λ for the set of rational pairs belonging to all prescribed lattices.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use one coordinate as a free integer. The restriction on the other is a single residue class modulo six. The two basis columns are visible once its general solution is written down." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the two local lines</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">condition</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">x when y = 1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">x = y</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1 mod 2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">x = −y</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2 mod 3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">combined</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">x = 5y</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5 mod 6</text>
+</svg>
+<figcaption>Use one coordinate as a free integer. The restriction on the other is a single residue class modulo six. The two basis columns are visible once its general solution is written down.</figcaption>
+</figure>
+<h2>How can we prove equality of the local spans?</h2>
+<p class="math" data-tex-display="\Lambda=\mathbf Q^2\cap\prod_p L_p" style="--fit:13.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo>=</mo><msup><mi mathvariant="bold">Q</mi><mn>2</mn></msup><mo>∩</mo><munder><mo>∏</mo><mi>p</mi></munder><msub><mi>L</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\Lambda=\mathbf Q^2\cap\prod_p L_p</annotation></semantics></math></span></p>
+<p>Find a basis in the example. In general choose a positive integer D with D Zₚ² inside Lₚ inside D⁻¹ Zₚ² for all p. After multiplying by D, use residue classes modulo D² to prove that the prescribed local lattices are recovered exactly.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Here x=6a+5y, giving basis (6,0),(5,1). At two and three the determinant gives index one prime factor, exactly the size required by the line. Elsewhere it is a unit.</p>
+<p>In general clear denominators of both the local matrices and their inverses to choose D. Then DΛ lies between D²Z² and Z², so has rank two. For p dividing D the permitted pairs modulo p to the power 2vₚ(D) are the image of DLₚ. Every such pair lifts to a global integer pair by choosing zero at the other exceptional primes and using the Chinese remainder theorem. The local span already contains D²Zₚ². Hence it equals DLₚ. Divide back by D. At all other primes the two bounds already agree.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Subtracting the first column from the second preserves the lattice at every place. The second choice emphasizes the condition at three. The rational lattice is determined even though its basis is free to change." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two bases for the example</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">second</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Subtracting the first column from the second preserves the lattice at every place. The second choice emphasizes the condition at three. The rational lattice is determined even though its basis is free to change.</figcaption>
+</figure>
+<div class="lab">
+<h3>Glue two congruences into a basis</h3>
+<p>Pick the slope of x as a multiple of y modulo three and modulo five. Predict the coefficient c between zero and fourteen for which the columns (15,0) and (c,1) generate all solutions.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Slope at three<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Slope at five<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Basis (15, 0), (11, 1). Index 15.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Basis (15, 0), (11, 1). Index 15." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">Representatives modulo fifteen</text>
+<line x1="37" y1="74" x2="37" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="37" y="59" fill="#08614e" font-size="13" text-anchor="middle">0</text>
+<line x1="60" y1="74" x2="60" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="60" y="59" fill="#08614e" font-size="13" text-anchor="middle">1</text>
+<circle cx="60" cy="145" r="7" fill="#08614e"/>
+<line x1="83" y1="74" x2="83" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="83" y="59" fill="#08614e" font-size="13" text-anchor="middle">2</text>
+<circle cx="83" cy="93" r="7" fill="#08614e"/>
+<line x1="106" y1="74" x2="106" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="106" y="59" fill="#08614e" font-size="13" text-anchor="middle">3</text>
+<line x1="129" y1="74" x2="129" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="129" y="59" fill="#08614e" font-size="13" text-anchor="middle">4</text>
+<line x1="152" y1="74" x2="152" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="152" y="59" fill="#08614e" font-size="13" text-anchor="middle">5</text>
+<circle cx="152" cy="93" r="7" fill="#08614e"/>
+<line x1="175" y1="74" x2="175" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="175" y="59" fill="#08614e" font-size="13" text-anchor="middle">6</text>
+<circle cx="175" cy="145" r="7" fill="#08614e"/>
+<line x1="198" y1="74" x2="198" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="198" y="59" fill="#08614e" font-size="13" text-anchor="middle">7</text>
+<line x1="221" y1="74" x2="221" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="221" y="59" fill="#08614e" font-size="13" text-anchor="middle">8</text>
+<circle cx="221" cy="93" r="7" fill="#08614e"/>
+<line x1="244" y1="74" x2="244" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="244" y="59" fill="#08614e" font-size="13" text-anchor="middle">9</text>
+<line x1="267" y1="74" x2="267" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="267" y="59" fill="#08614e" font-size="13" text-anchor="middle">10</text>
+<line x1="290" y1="74" x2="290" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="290" y="59" fill="#08614e" font-size="13" text-anchor="middle">11</text>
+<circle cx="290" cy="93" r="7" fill="#08614e"/>
+<circle cx="290" cy="145" r="7" fill="#08614e"/>
+<circle cx="290" cy="199" r="8" fill="#a44320"/>
+<line x1="313" y1="74" x2="313" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="313" y="59" fill="#08614e" font-size="13" text-anchor="middle">12</text>
+<line x1="336" y1="74" x2="336" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="336" y="59" fill="#08614e" font-size="13" text-anchor="middle">13</text>
+<line x1="359" y1="74" x2="359" y2="200" stroke="#acc4b3" stroke-width="1.5"/>
+<text x="359" y="59" fill="#08614e" font-size="13" text-anchor="middle">14</text>
+<circle cx="359" cy="93" r="7" fill="#08614e"/>
+<text x="17" y="99" fill="#08614e" font-size="14" text-anchor="middle">3</text>
+<text x="17" y="150" fill="#08614e" font-size="14" text-anchor="middle">5</text>
+<text x="200" y="241" fill="#a44320" font-size="18" text-anchor="middle">Common value 11</text>
+</svg>
+<figcaption>Each row marks admissible values of c. The residue axis is shared. The only column marked in both rows supplies the global basis. Changing one local slope preserves the other row.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A basis matrix for Λ will be the rational factor in a decomposition of the adelic group. The possible changes of basis will account for the classical modular group.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Allow a denominator of two in x at two, keep y integral everywhere, and require x integral at every odd prime with x≡2y modulo five. Find a basis and test the determinant at two and five.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use X=2x. Write down the condition on X modulo five before returning to x.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Now X is an integer with X≡4y modulo five. A basis is (5/2,0),(2,1). Its determinant 5/2 has valuations −1 and 1. At two the first column supplies the allowed half, and at five the columns span the required line modulo five with index five.</p>
+<p class="answer-note">The argument uses the fact that a full lattice in Q² has a free integral basis. Over a general number field one must address ideal classes before using the same conclusion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=120">Leonard Tomczak · Automorphic Notes, strong approximation</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=15">Aaron Pollack · Introduction to Modular and Automorphic Forms, approximation</a></p>
+<div class="book-links">
+<a href="a-lattice-keeps-its-scale.html">Review · 703 · Which changes of a matrix keep the lattice fixed?</a>
+<a href="widen-the-additive-window.html">Previous · 752 · Which real interval belongs with a smaller finite subgroup?</a>
+<a href="choose-a-positive-real-factor.html">Next · 754 · How much freedom remains after a rational change of basis?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const {label,line,point,green,rust}=experiment;
+  let svg=label(200,28,"Representatives modulo fifteen");
+  const c=(10*a+6*b)%15;
+  for(let j=0;j<15;j++){
+   const x=37+23*j;
+   svg+=line(x,74,x,200)+label(x,59,j,green,13);
+   if(j%3===a)svg+=point(x,93,7,green);
+   if(j%5===b)svg+=point(x,145,7,green);
+   if(j===c)svg+=point(x,199,8,rust);
+  }
+  svg+=label(17,99,3,green,14)+label(17,150,5,green,14)+label(200,241,"Common value "+c,rust);
+  return {message:"Basis (15, 0), ("+c+", 1). Index 15.",svg};
+});
+</script>
+</body>
+</html>

@@ -24,6 +24,7 @@ HASHES = {
 }
 MODEL = "Results/Clauses/NumberFields/ReciprocityModels/"
 WEIL = "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/"
+SPECTRA = "GaussianModel/Ramanujan/Statement.lean"
 # Anchor the reading to the actual declarations at the stated lines.
 LANDMARKS = {
     "AbcConjecture/Preliminaries/WittJets/LocalFiltration.lean": {
@@ -47,7 +48,26 @@ LANDMARKS = {
     WEIL + "Product.lean": {
         114: "theorem red_mul", 115: ":= by", 116: "chg_symm_reduction_comp, cmp_red",
     },
+    SPECTRA: {
+        10: "def unipotent", 21: "def IsCuspidal", 25: "structure IsCuspForm",
+        26: "ne_zero : φ ≠ 0", 28: "bounded", 30: "cuspidal", 32: "def HasCentralCharacter",
+        38: "def adeleAt", 44: "def matrixAt", 45: "1 + (h - 1).map (adeleAt v)",
+        48: "g * h - 1 =", 53: "def maximalCompact", 56: "def IsUnramified",
+        58: "def heckeMatrix", 59: "if i < j then ϖ else 1", 61: "structure HasSatake",
+        62: "unramified : IsUnramified", 63: "∀ j, 1 ≤ j → j ≤ n → ∀ g",
+        64: "MulAction.orbit", 65: "Finset.univ.powersetCard j",
+        67: "def RamanujanBeyondDegreeOne", 69: "¬v.asIdeal.absNorm.Prime",
+        71: "def Ramanujan", 73: "HasSatake v φ α → ∀ i, ‖α i‖ = 1",
+    },
     "Challenge.lean": {
+        3928: "def blockScalarDiagonal", 3929: "if a.val < i then t else 1",
+        3947: "structure IsCuspForm", 3950: "cen :", 3953: "IsAddFundamentalDomain",
+        3961: "def q", 3975: "def hecke", 3978: "def Sat", 3979: "∀ i ≤ n, ∀ g",
+        4038: "structure Form", 4079: "∀ v ∉ S, Sat v f.φ (a v)", 4083: "def ten",
+        7799: "def unipotent", 7814: "structure IsCuspForm", 7824: "def adeleAt",
+        7830: "def matrixAt", 7834: "g * h - 1 =", 7847: "structure HasSatake",
+        7851: "Finset.univ.powersetCard j", 7868: "abbrev Sys", 7873: "∃ f, Par f S a",
+        7881: "def tw", 7885: "def res",
         7488: "abbrev TorsionEtaleCohomology", 7494: "red X h i (x n) = x m",
         7502: "if h : ∀ n m", 7506: "else 0", 7510: "abbrev RationalAdicCohomology",
         7515: "tr c i", 7581: "theorem red_mul", 7582: ":= sorry",
@@ -125,6 +145,14 @@ def check(checkout):
     written = " ".join(implementation[113:115]).partition(":=")[0]
     require(stated == written and names[1386] == "EtaleCohomologyTheory.red_mul",
             "Check the reduction/product signature or target index in lesson 655")
+    # Only the indicated fields are shared. Separate predicates elsewhere in
+    # these files have different hypotheses and quantifier conventions.
+    statement = files[SPECTRA].splitlines()
+    for start, stop, target in ((10, 30, 7799), (38, 65, 7824)):
+        require(statement[start-1:stop] == problem[target-1:target+stop-start],
+                f"Rank and orbit definitions differ from the pinned source at {start}")
+    require("a.esymm i" in problem[3978] and "1 ≤ j" in statement[62],
+            "Review the zero-degree distinction in 789")
     entry = source("Results/All.lean")
     solutions = []
     for module in ("Main", "Definitions", "Beyond"):
@@ -138,7 +166,7 @@ def check(checkout):
         require(sum(body.count(signature) for body in solutions) == 1, f"Check source text for {qualified}")
 
     # Earlier books also cite other revisions. Require every lesson on this pin.
-    expected = {53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660}
+    expected = {53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660, *range(781, 791), 792, 793, 794, 795, 799}
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")
     prefix = "https://github.com/constantterm/gln/blob/" + PIN + "/"
@@ -167,6 +195,7 @@ def check(checkout):
     print(f"Report parent {REPORT_COMMIT}, README addition only, two report hashes agree.")
     print(f"{len(names)} names, {len(targets)} Results signatures agree as text, {checked} source links in {len(seen)} lessons.")
     print("Adic definitions agree, red_mul signature agrees and the comparator names it at index 1386.")
+    print("Cusp and indexed Satake blocks agree. Checked the separate multiset and degree conventions.")
     print("Source checks only. No Lean build, axiom audit or proof verification was run.")
 
 

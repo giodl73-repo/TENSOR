@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>783 · Why can the source choose any representative? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-7">Spectra path · 27 of 32</a>
+<a aria-label="Previous on the Spectra path · 778 · Which single factor repairs every higher coefficient?" href="correct-the-diagonal-series.html#spectra-track">Previous · 778</a>
+<a aria-label="Next on the Spectra path · 790 · Workshop · Audit a rank-three Satake record" href="workshop-a-rank-three-record.html#spectra-track">Next · 790</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 783 · Read the Satake equation at each rank</p>
+<h1>Why can the source choose any representative?</h1>
+<p>A formula in the source chooses an element of every quotient class without specifying the choice. We have to prove that changing those choices does nothing. We also have to prove that a formal finite-support sum is really counting the desired finite set.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#satake-orbit-representative">Representatives in the Satake orbit</a></p>
+<p>Look at <code>HasSatake.hecke</code> in <code>Statement.lean</code> lines 63–65 and <code>Challenge.lean</code> 7849–7851. Put G=GLₙ(Eᵥ), K the integral group and t the indicated diagonal matrix. The expression <code>MulAction.orbit</code> takes the orbit of tK under left K multiplication. The term <code>x.out</code> selects a representative of the quotient class. Use <a href="concepts/book-satake-source.html#unramified-global-vector">right invariance</a> and the <a href="concepts/book-satake-source.html#matrix-at-one-place">map Mᵥ</a>.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The k on the left moves through the orbit. The k′ on the right only moves inside one class. They play different roles even though both lie in K." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow one class</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">tK</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ktK</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">left action</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one choice</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">choose</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">other choice</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">xk′</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">same class</text>
+</svg>
+<figcaption>The k on the left moves through the orbit. The k′ on the right only moves inside one class. They play different roles even though both lie in K.</figcaption>
+</figure>
+<h2>Which subgroup fixes the class of t?</h2>
+<p class="math" data-tex-display="\operatorname{Stab}_K(tK)=K\cap tKt^{-1}" style="--fit:9.41cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi mathvariant="normal">Stab</mi><mo>⁡</mo></mrow><mi>K</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mi>K</mi><mo stretchy="false">)</mo><mo>=</mo><mi>K</mi><mo>∩</mo><mi>t</mi><mi>K</mi><msup><mi>t</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\operatorname{Stab}_K(tK)=K\cap tKt^{-1}</annotation></semantics></math></span></p>
+<p>Derive this subgroup. Use compactness and openness to prove finiteness. If two representatives differ by right k′, explain the exact step in the summand where the choice disappears. Count repetitions at three for the first rank-two operator.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have ktK=tK just when t⁻¹kt lies in K. This gives the displayed intersection, open in K since K is open in G and conjugation is continuous. Its open cosets cover the compact K and a finite subcover suffices. Thus the orbit is finite.</p>
+<p>Replacing x by xk′ introduces the final right factor Mᵥ(k′), which leaves the value unchanged for the input gMᵥ(x). At three the cosets correspond to the four lines. The finite reduction group has (9−1)(9−3)=48 elements, each line occurring twelve times. The source sums the four values once each.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A sum over classes has its own normalization. Treating the orbit as a probability distribution would divide even the constant example by four." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinguish three totals</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">list</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">terms</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">constant one</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">orbit</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">reduction group</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">48</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">48</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">probability mean</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="14" fill="#133830" text-anchor="middle">4 equal weights</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>A sum over classes has its own normalization. Treating the orbit as a probability distribution would divide even the constant example by four.</figcaption>
+</figure>
+</details>
+<p class="reason">At a number field place the residue field can have size p² or larger. Both the orbit count and the eigenvalue weight depend on that size, in different ways.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five in rank two attach values 1,2,3,4,5,6 to the six classes. Find the orbit sum, the raw sum over GL₂ of the residue field and the probability average. Which value enters the left side of the source equation?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Count independent columns and use equal fibers of the orbit map. The source uses each quotient element once.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The orbit sum is 21. The reduction group has 24·20=480 members, hence 80 per class. The raw sum is 1680 and the average 7/2. The required left side is 21. An arbitrary assignment illustrates counting without asserting an eigenfunction.</p>
+<p class="answer-note">The notation <code>∑ᶠ</code> is a finite-support summation convention. The open stabilizer supplies the mathematical finiteness argument in this setting. Reading the notation alone would leave that step unjustified.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L52-L59">gln · Statement.lean 52–59, compact invariance and the diagonal</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a></p>
+<div class="book-links">
+
+<a href="invariance-at-every-input.html">Previous · 782 · Can one sample establish unramifiedness?</a>
+<a href="which-number-goes-under-the-root.html">Next · 784 · Is the square root taken over p or the residue size?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

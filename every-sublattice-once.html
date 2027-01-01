@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>716 · Which sum has the Euler recurrence at every step? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-2">Spectra path · 6 of 32</a>
+<a aria-label="Previous on the Spectra path · 713 · Which order does the convolution use?" href="compose-two-integrals.html#spectra-track">Previous · 713</a>
+<a aria-label="Next on the Spectra path · 718 · When is a neighbor sum self-adjoint?" href="the-adjoint-moves-the-center.html#spectra-track">Next · 718</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 716 · Count compositions in the spherical Hecke algebra</p>
+<h1>Which sum has the Euler recurrence at every step?</h1>
+<p>At three, twelve, thirteen and sixteen have all been proposed for the same second step. Each answers a sensible question. Decide which question gives a recurrence without a special first case.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#all-index-operator">The sum over every lattice of a fixed index</a></p>
+<p>For a lattice L define Aᵣ by summing Φ(M) for all M inside L with index pʳ. Every M counts once. Use Hᵣ for the <a href="concepts/book-spherical-algebra.html#spherical-shell-recurrence">cyclic version</a> and D for the <a href="concepts/book-spherical-algebra.html#central-backtrack">central step</a>. The empty move A₀ acts as the identity.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The first bar counts cyclic quotients. The second adds the central endpoint once. The third counts that endpoint four times. Subtracting the second bar from the third gives the correction in the recurrence." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three answers at three</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">H₂</text>
+<rect x="108" y="55" width="174" height="22" rx="3" fill="#08614e"/>
+<text x="290" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">12</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">A₂</text>
+<rect x="108" y="97" width="188.5" height="22" rx="3" fill="#08614e"/>
+<text x="304.5" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">13</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">T²</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">16</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The first bar counts cyclic quotients. The second adds the central endpoint once. The third counts that endpoint four times. Subtracting the second bar from the third gives the correction in the recurrence.</figcaption>
+</figure>
+<h2>What is the operator generating series?</h2>
+<p class="math" data-tex-display="\sum_{r\ge0}A_rX^r=(1-TX+pDX^2)^{-1}" style="--fit:6.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>A</mi><mi>r</mi></msub><msup><mi>X</mi><mi>r</mi></msup><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>T</mi><mi>X</mi><mo>+</mo><mi>p</mi><mi>D</mi><msup><mi>X</mi><mn>2</mn></msup><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sum_{r\ge0}A_rX^r=(1-TX+pDX^2)^{-1}</annotation></semantics></math></span></p>
+<p>For an endpoint N of index pʳ⁺¹ count all index-p choices M′ containing N. This time no condition is imposed on M′/N beyond its size. Which N have more than one choice? Describe them uniquely by division by p.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If L/N is cyclic there is one choice. Otherwise both elementary exponents are positive, so N is contained in pL. All p+1 index-p sublattices contain pL and therefore contain N. Such N have the form pM for a unique M inside L of index pʳ⁻¹, because scaling costs index p².</p>
+<p>Every endpoint occurs once in Aᵣ₊₁ and the extra p copies contribute pDAᵣ₋₁. Rearranging and multiplying the series by 1−TX+pDX² leaves just the constant term. The calculation is formal. At three A₂=T²−3D while H₂=T²−4D.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The operator D commutes with T. On a simultaneous eigenvector substitute the two operator values before comparing with the reciprocal coefficients in the standard factor." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A third step</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A₂</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">T² − pD</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">substitute</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">T A₂</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">A₃</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">remove pDT</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">collect terms</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">T³ − 2pDT</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">D central</text>
+</svg>
+<figcaption>The operator D commutes with T. On a simultaneous eigenvector substitute the two operator values before comparing with the reciprocal coefficients in the standard factor.</figcaption>
+</figure>
+</details>
+<p class="reason">Every cyclic sum is now a polynomial in T and D. Allowing inverse central steps gives a candidate description of the whole spherical algebra. We must still rule out a hidden relation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five take the arithmetic eigenvalues T=−2 and D=1 from the original curve calculation. Find A₂,A₃,H₂,H₃. Compare with the second power trace of the curve. Why can a sum of many evaluations have a negative eigenvalue?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the third shell use TH₂=H₃+5DT. In the second power trace subtract twice the determinant. The vector being summed need not be nonnegative.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The all-index values are −1 and 12. The cyclic ones are −2 and 14. The power trace is 4−10=−6. Even an operator with positive counting coefficients can sum negative or complex values of an eigenfunction. The count of sublattices is its eigenvalue on constants only.</p>
+<p class="answer-note">Aᵣ counts every index-pʳ sublattice once, even when the quotient is noncyclic. Its series is a formal identity. Analytic convergence will require a bound on the actual scalar values.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=103">Leonard Tomczak · Automorphic Notes, abstract Hecke operators</a></p>
+<div class="book-links">
+
+<a href="one-forbidden-first-step.html">Previous · 715 · Why is the next coefficient p instead of p plus one?</a>
+<a href="no-hidden-operator-relation.html">Next · 717 · Could the two generators satisfy a hidden relation?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

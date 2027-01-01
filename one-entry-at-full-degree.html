@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>785 · Why must the last Satake measurement be nonzero? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 785 · Read the Satake equation at each rank</p>
+<h1>Why must the last Satake measurement be nonzero?</h1>
+<p>A proposed parameter list contains zero. It still gives the right first operator value. Use the highest-degree equation and a single nonzero value of the function to refute that list for every nonzero candidate, without assuming any bound on its entries.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#full-block-satake-test">The full block in a Satake system</a></p>
+<p>The function <code>heckeMatrix</code> at lines 58–59 uses ϖ in the first j slots and one elsewhere. In <code>HasSatake</code> we are allowed j=n. Write Mᵥ for the <a href="concepts/book-satake-source.html#matrix-at-one-place">local insertion</a> and b for Mᵥ(ϖI). Let αᵢ be the n complex inputs and assume φ is not identically zero.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first scalar is three times the sum. Testing the last product is independent of that input. A nonzero product is necessary but alone gives no unit-circle conclusion." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fix the first scalar at six</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair at q = 9</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">last</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 and 1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2 and 0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3 and −1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+</svg>
+<figcaption>The first scalar is three times the sum. Testing the last product is independent of that input. A nonzero product is necessary but alone gives no unit-circle conclusion.</figcaption>
+</figure>
+<h2>Which identity remains at j=n?</h2>
+<p class="math" data-tex-display="\phi(gb)=\Big(\prod_i\alpha_i\Big)\phi(g)" style="--fit:9.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>g</mi><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(gb)=\Big(\prod_i\alpha_i\Big)\phi(g)</annotation></semantics></math></span></p>
+<p>Justify all three simplifications of the source equation. Prove nonvanishing without dividing by a value of φ that might be zero. If φ is bounded on the whole group, show that the product has magnitude one.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The central local scalar commutes with K, so its K-orbit in the quotient is a single class. The <a href="concepts/book-satake-source.html#satake-residue-scale">scale exponent</a> is n(n−n)=0. There is exactly one subset of size n. Put d equal to the product. Take h with φ(h) nonzero and evaluate at g=hb⁻¹. Then φ(h)=dφ(hb⁻¹), forcing d≠0.</p>
+<p>Now φ(hbᵐ)=dᵐφ(h) for every integer m by iteration in both directions. Boundedness rules out growth for both positive and negative powers, hence |d|=1. This still allows two entries 2 and 1/2 as far as the product test is concerned.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The backward direction needs an inverse scalar. It was obtained from right translation being a bijection and a nonzero sample of the function. The orbit argument itself did not use boundedness." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Force both inequalities</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">positive m</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">magnitude ≤ 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">bounded</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">negative m</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">magnitude ≥ 1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">bounded</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">both tails</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">magnitude 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">combine</text>
+</svg>
+<figcaption>The backward direction needs an inverse scalar. It was obtained from right translation being a bijection and a nonzero sample of the function. The orbit argument itself did not use boundedness.</figcaption>
+</figure>
+</details>
+<p class="reason">In rank three the first and second orbits have the same size. Their readings are still different. Identify each orbit by the dimension of the subspace it leaves behind.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At q=9 compare (2,1/2) and (5/2,0). Give both first and full scalars. Can a nonzero bounded solution realize either first value on the strength of these two tests? Does the full equation force both entries to have magnitude one?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Separate an impossibility from a candidate that merely passes necessary checks. A first orbit has ten terms and a sum bound of ten.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both first scalars are 15/2. The full scalars are one and zero. The second pair is impossible for any nonzero solution. The first passes both the product and elementary sum bounds, with no existence conclusion. Its two magnitudes show why the product argument alone falls short.</p>
+<p class="answer-note">The nonzero and bounded hypotheses occur in the separate cusp record. The field <code>HasSatake</code> by itself allows the zero function. No implication about individual absolute values has been proved here.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="the-single-scalar-coset.html">Review · 724 · Why does the second Hecke operator have just one term?</a>
+<a href="which-number-goes-under-the-root.html">Previous · 784 · Is the square root taken over p or the residue size?</a>
+<a href="planes-first-lines-second.html">Next · 786 · Which orbit sees planes and which sees lines?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

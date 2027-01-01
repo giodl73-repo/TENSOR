@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>736 · What changes when we mark a single neighbor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-4">Spectra path · 13 of 32</a>
+<a aria-label="Previous on the Spectra path · 730 · Workshop · Reconstruct a spherical pair" href="workshop-rebuild-the-local-pair.html#spectra-track">Previous · 730</a>
+<a aria-label="Next on the Spectra path · 740 · Workshop · Decide how many edge directions survive" href="workshop-choose-an-edge.html#spectra-track">Next · 740</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 736 · Resolve a vertex value into two edge directions</p>
+<h1>What changes when we mark a single neighbor?</h1>
+<p>A K-fixed section cannot tell which of the p+1 neighbors you picked. Mark just one of them. Before counting possible new values, decide whether the remaining p neighbors can still be distinguished from each other.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#edge-compact-subgroup">The Iwahori subgroup in rank two</a></p>
+<p>Write h=diag(1,p), L=Zₚ² and M=hL. Its reduction inside L/pL is the horizontal line. The subgroup J fixing this ordered pair consists of k in K with lower left entry divisible by p. It is called the Iwahori subgroup here. Use the same <a href="concepts/book-unramified-series.html#borel-half-density">normalized induction</a> from the upper triangular group B with characters trivial on units.</p>
+<figure>
+<svg viewBox="0 0 400 276" role="img" aria-label="A marked neighbor corresponds to the horizontal line at left. The other lines have equations x=by. The one at right has b=2. An upper shear adds any chosen residue to b." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two images modulo 5</text>
+<line x1="36" y1="207" x2="171" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="36" y1="207" x2="36" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="36" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="19" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="36" y1="173.25" x2="171" y2="173.25" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="69.75" y1="207" x2="69.75" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="69.75" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="19" y="178.25" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="36" y1="139.5" x2="171" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="103.5" y1="207" x2="103.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="103.5" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="19" y="144.5" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="36" y1="105.75" x2="171" y2="105.75" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="137.25" y1="207" x2="137.25" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="137.25" y="230" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<text x="19" y="110.75" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<line x1="36" y1="72" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="171" y1="207" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="171" y="230" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="19" y="77" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<circle cx="36" cy="207" r="6" fill="#08614e"/>
+<circle cx="69.75" cy="207" r="6" fill="#08614e"/>
+<circle cx="103.5" cy="207" r="6" fill="#08614e"/>
+<circle cx="137.25" cy="207" r="6" fill="#08614e"/>
+<circle cx="171" cy="207" r="6" fill="#08614e"/>
+<text x="103" y="259" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y = 0</text>
+<line x1="227" y1="207" x2="362" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="227" y1="207" x2="227" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="227" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="210" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="227" y1="173.25" x2="362" y2="173.25" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="260.75" y1="207" x2="260.75" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="260.75" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="210" y="178.25" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="227" y1="139.5" x2="362" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="294.5" y1="207" x2="294.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="294.5" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="210" y="144.5" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="227" y1="105.75" x2="362" y2="105.75" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="328.25" y1="207" x2="328.25" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="328.25" y="230" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<text x="210" y="110.75" font-size="14" fill="#133830" text-anchor="middle">3</text>
+<line x1="227" y1="72" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="362" y1="207" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="362" y="230" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="210" y="77" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<circle cx="227" cy="207" r="6" fill="#a44320"/>
+<circle cx="294.5" cy="173.25" r="6" fill="#a44320"/>
+<circle cx="362" cy="139.5" r="6" fill="#a44320"/>
+<circle cx="260.75" cy="105.75" r="6" fill="#a44320"/>
+<circle cx="328.25" cy="72" r="6" fill="#a44320"/>
+<text x="294" y="259" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x = 2y</text>
+</svg>
+<figcaption>A marked neighbor corresponds to the horizontal line at left. The other lines have equations x=by. The one at right has b=2. An upper shear adds any chosen residue to b.</figcaption>
+</figure>
+<h2>How many coordinates does a J-fixed section need?</h2>
+<p class="math" data-tex-display="\dim I(u,v)^J=2" style="--fit:14.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>dim</mi><mo>⁡</mo><mi>I</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><msup><mo stretchy="false">)</mo><mi>J</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\dim I(u,v)^J=2</annotation></semantics></math></span></p>
+<p>Here I(u,v) is the induced representation with character values u,v at p. Explain why a function on K/J determines a section only after imposing left invariance under B∩K. Identify its independent coordinates using the identity and the swap matrix s that exchanges the two axes.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The <a href="concepts/book-lattice-cosets.html#local-iwasawa-decomposition">triangular decomposition</a> gives every matrix as bk. On B∩K the inducing multiplier is one. Thus the restriction to K has to be left invariant there. Conversely such a restriction extends by multiplying by the inducing weight of b, independent of the decomposition. Right J-invariance means it is a function of kJ.</p>
+<p>The map kJ↦kM identifies K/J with lines in L/pL. The upper triangular matrices fix the horizontal line. Their shears x↦x+cy act transitively on the remaining lines. These are two orbits. Hence A=f(1) and C=f(s) determine the restriction and can be chosen freely.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The orbit sizes enter the average even though each orbit supplies just one coordinate. The diagonal line A=C gives the old K-fixed vectors." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two coordinates at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">section</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">C</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">K average</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">marked</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1/6</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">others</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">5/6</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">both</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The orbit sizes enter the average even though each orbit supplies just one coordinate. The diagonal line A=C gives the old K-fixed vectors.</figcaption>
+</figure>
+</details>
+<p class="reason">A marked neighbor also gives a sense of direction. We can now sum over forward choices alone, with one forbidden return. The resulting operator acts on both coordinates.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three take A=3 and C=−1. Compute the K average and explain why the section can be nonzero. What subgroup would mark the vertical line instead? Would its fixed dimension change?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Count lines with their multiplicities and use the swap matrix to move the marked line.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The average is (3+3·(−1))/4=0 although the section takes value 3 at the identity. For the vertical line the upper right entry must vanish modulo three. Conjugating J by s gives that subgroup and transports its fixed vectors, so there are still two dimensions.</p>
+<p class="answer-note">This dimension belongs to the entire unramified induced representation. At an exceptional ratio a subrepresentation or quotient can carry only one of those dimensions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=59">Leonard Tomczak · Automorphic Notes, principal series</a></p>
+<div class="book-links">
+<a href="extend-a-value-from-k.html">Review · 722 · Can a single value define a function on all matrices?</a>
+<a href="mass-on-each-shell.html">Previous · 735 · How can a decaying coefficient have infinite square mass?</a>
+<a href="take-all-but-the-return.html">Next · 737 · Which matrix sums just the forward continuations?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

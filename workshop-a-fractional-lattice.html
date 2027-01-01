@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>710 · Workshop · Recover the orbit of a fractional lattice · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-1">Spectra path · 4 of 32</a>
+<a aria-label="Previous on the Spectra path · 707 · Which p plus one matrices should enter the sum?" href="an-operator-needs-representatives.html#spectra-track">Previous · 707</a>
+<a aria-label="Next on the Spectra path · 713 · Which order does the convolution use?" href="compose-two-integrals.html#spectra-track">Next · 713</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Workshop 710 · Find the space that carries a Hecke operator</p>
+<h1>Workshop · Recover the orbit of a fractional lattice</h1>
+<p>A proposed Hecke sum has just four terms because its matrix has determinant three. The matrix also contains a third. Decide how many values are actually needed, and whether multiplying the entire matrix by three repairs the proposed sum.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#fractional-orbit-test">An orbit calculation for a fractional lattice</a></p>
+<p>Take p=3 and g with rows (1/3,3),(1,18). Use the <a href="concepts/book-lattice-cosets.html#local-elementary-divisors">two elementary exponents</a> and the <a href="concepts/book-lattice-cosets.html#local-iwasawa-decomposition">triangular decomposition</a>. The inputs in the proposed sum are all distinct cosets rK inside KgK. Count them for a general right K-invariant function, before assuming any central character.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Multiplication by three moves the least exponent to zero. The determinant changes by nine. Identify which count can be read from the integral panel without further scaling." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two changes of scale</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">start with g</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">18</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">clear denominators</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">54</text>
+</svg>
+<figcaption>Multiplication by three moves the least exponent to zero. The determinant changes by nine. Identify which count can be read from the integral panel without further scaling.</figcaption>
+</figure>
+<h2>What fixes the number of inputs?</h2>
+<p class="math" data-tex-display="r=h-2m,\qquad \#(KgK/K)=4\cdot3^{r-1}" style="--fit:5.64cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mi>h</mi><mo>−</mo><mn>2</mn><mi>m</mi><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">#</mi><mo stretchy="false">(</mo><mi>K</mi><mi>g</mi><mi>K</mi><mi mathvariant="normal">/</mi><mi>K</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>⋅</mo><msup><mn>3</mn><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">r=h-2m,\qquad \#(KgK/K)=4\cdot3^{r-1}</annotation></semantics></math></span></p>
+<p>Verify that the gap r is positive here. Identify the cyclic quotient after clearing denominators, use the <a href="concepts/book-lattice-cosets.html#cyclic-lattice-quotient">primitive row count</a> and also find an upper triangular representative of gK. How would the sum change if Φ(3x)=dΦ(x)?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The determinant is 6−3=3, so h=1. The minimum is −1, the exponents (−1,2) and the gap three. Multiplying by three gives (0,3) with quotient cyclic of order 27. Primitive rows number 729−81=648 and there are 18 units. The 36 cosets are carried bijectively back by dividing by three.</p>
+<p>The bottom row has minimum zero. Right multiplication by the integral matrix with rows (18,1),(−1,0) gives the upper triangle with rows (3,1/3),(0,1). When the central action is d, the sum for 3g is d times that for g. The number of terms is unchanged.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first line makes an unjustified assumption. Four terms would be right for an integral matrix of determinant three. The negative valuation is precisely the missing evidence." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Repair the four-term claim</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">det only</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4 terms</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">assume (0, 1)</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all entries</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">36 terms</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">find (−1, 2)</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">clear thirds</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">36 terms</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">obtain (0, 3)</text>
+</svg>
+<figcaption>The first line makes an unjustified assumption. Four terms would be right for an integral matrix of determinant three. The negative valuation is precisely the missing evidence.</figcaption>
+</figure>
+<div class="lab">
+<h3>How much of the orbit changes under scaling?</h3>
+<p>Start with rows (1, 1/p) and (p, 1+pʰ). Its determinant is pʰ. Multiply every entry by pᶜ. Predict how many terms enter the sum before changing c. Try two heights with the same final determinant valuation.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="2">2</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<label>Initial height h<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<label>Scale exponent c<select>
+<option value="0">0</option><option value="-1">−1</option><option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Exponents −1 and 3. Terms 750.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Exponents −1 and 3. Terms 750." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="18" text-anchor="middle">Ordered elementary exponents</text>
+<line x1="22" y1="149" x2="342" y2="149" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="22" y1="143" x2="22" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="22" y="181" fill="#08614e" font-size="16" text-anchor="middle">−2</text>
+<line x1="62" y1="143" x2="62" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="62" y="181" fill="#08614e" font-size="16" text-anchor="middle">−1</text>
+<line x1="102" y1="143" x2="102" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="102" y="181" fill="#08614e" font-size="16" text-anchor="middle">0</text>
+<line x1="142" y1="143" x2="142" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="142" y="181" fill="#08614e" font-size="16" text-anchor="middle">1</text>
+<line x1="182" y1="143" x2="182" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="182" y="181" fill="#08614e" font-size="16" text-anchor="middle">2</text>
+<line x1="222" y1="143" x2="222" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="222" y="181" fill="#08614e" font-size="16" text-anchor="middle">3</text>
+<line x1="262" y1="143" x2="262" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="262" y="181" fill="#08614e" font-size="16" text-anchor="middle">4</text>
+<line x1="302" y1="143" x2="302" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="302" y="181" fill="#08614e" font-size="16" text-anchor="middle">5</text>
+<line x1="342" y1="143" x2="342" y2="155" stroke="#08614e" stroke-width="1.5"/>
+<text x="342" y="181" fill="#08614e" font-size="16" text-anchor="middle">6</text>
+<line x1="62" y1="117" x2="222" y2="117" stroke="#a44320" stroke-width="4"/>
+<circle cx="62" cy="117" r="7" fill="#08614e"/>
+<circle cx="222" cy="117" r="7" fill="#08614e"/>
+<text x="200" y="80" fill="#a44320" font-size="18" text-anchor="middle">Gap 4</text>
+<text x="200" y="227" fill="#08614e" font-size="18" text-anchor="middle">Height 2</text>
+</svg>
+<figcaption>The two elementary exponents are marked above a common number line. A horizontal segment joins them. The gap controls the number of terms. The sum gives the final height.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The set of inputs is now fixed. Next we will turn the sum into an operator on representations and compute what happens when two such sums are composed.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At five use g with rows (1,1/5),(5,26). Find the triple m,h,s and an integral basis change making g triangular. Give the double-coset exponents, volume, distance and number of terms. What changes under multiplication by 5I? Test the claim that determinant 25 always gives 30 terms.</p>
+<p><strong>Scoring.</strong> Give 2 points each for the invariant triple, the basis change with product, the size and distance calculation, and the scaling argument with a counterexample.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Try the relation −5·5+26=1 in the bottom row. After clearing denominators, inspect the minimum and determinant again. For a countercheck test the scalar matrix 5I itself.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have det g=26−1=25 and (m,h,s)=(−1,2,0). Use rows (26,−5),(−5,1) on the right to get rows (25,−24/5),(0,1). The exponents are (−1,3), volume 1/25 and distance four. There are 5³·6=750 terms. Scaling gives (0,4), volume 1/625 and the same distance and count. The sums differ by the central action if scalar. The matrix 5I alone has determinant 25 and only one term.</p>
+<p class="answer-note">Even equal distances can give different operators on functions with nontrivial central action. State the subgroup and the normalization before identifying two sums.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a></p>
+<div class="book-links">
+
+<a href="count-a-whole-double-coset.html">Previous · 709 · How many inputs lie in a double coset at distance r?</a>
+<a href="a-finite-average-inside-k.html">Next · 711 · How can we average over infinitely many matrices?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p, h, c) {
+  const {label,point,line,green,rust,signed}=experiment;
+  const lo=c-1,hi=c+h+1,r=hi-lo,count=(p+1)*p**(r-1),X=x=>102+40*x;
+  let svg=label(200,30,"Ordered elementary exponents")+line(X(-2),149,X(6),149);
+  for(let j=-2;j<=6;j++)svg+=line(X(j),143,X(j),155,green)+label(X(j),181,signed(j),green,16);
+  svg+=line(X(lo),117,X(hi),117,rust,4)+point(X(lo),117,7,green)+point(X(hi),117,7,green);
+  svg+=label(200,80,"Gap "+r,rust)+label(200,227,"Height "+signed(lo+hi),green);
+  return {message:"Exponents "+signed(lo)+" and "+signed(hi)+". Terms "+count+".",svg};
+});
+</script>
+</body>
+</html>

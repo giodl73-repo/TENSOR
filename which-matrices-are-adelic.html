@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>751 · Which tuples of matrices give an adelic group element? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-76">Volume VIII</a>
+<a href="curriculum.html#unit-76">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 751 · Put a modular form on the adelic group</p>
+<h1>Which tuples of matrices give an adelic group element?</h1>
+<p>A local operator moves one matrix at one prime. To use it globally we must know which families of matrices can be multiplied and inverted without leaving the space. Test a family where every local determinant is one and a second where every entry is integral.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adelic-lift.html#adelic-matrix-group">The adelic matrix group</a></p>
+<p>Write A for the <a href="concepts/number-fields-and-representations.html#adeles">adeles</a> of Q and A_f for the finite components. An adelic entry means a real number and local entries integral outside a finite set of primes. A determinant is an <a href="concepts/book-adeles.html#idele-condition">idele</a> when it is nonzero everywhere and a unit at almost every finite place. Let Kₚ=GL₂(Zₚ). At the real place take the identity in the examples below.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Repeat the prescribed local matrix at every prime. In the first case inspect the inverse. In the second inspect the entry before trying to invert anything." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two infinite prescriptions</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">second</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/p</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Repeat the prescribed local matrix at every prime. In the first case inspect the inverse. In the second inspect the entry before trying to invert anything.</figcaption>
+</figure>
+<h2>Which determinant condition suffices for adelic entries?</h2>
+<p class="math" data-tex-display="GL_2(\mathbf A)=\prod_v&#x27;GL_2(\mathbf Q_v)" style="--fit:9.58cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi mathvariant="bold">A</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></munderover><mi>G</mi><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="false">(</mo><msub><mi mathvariant="bold">Q</mi><mi>v</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">GL_2(\mathbf A)=\prod_v&#x27;GL_2(\mathbf Q_v)</annotation></semantics></math></span></p>
+<p>The prime on the product requires gₚ in Kₚ for almost all p. Prove the equivalence with the entry and determinant test. Decide whether either infinite prescription qualifies. What changes if the first prescription is used at seven alone?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If both g and its inverse have adelic entries, then away from finitely many primes their local entries are integral. Their determinants are integral and multiply to one, so both are units. Conversely, for integral entries with unit determinant, the adjugate formula gives an integral inverse. Local invertibility at the finitely many remaining places completes the test.</p>
+<p>The first family has determinants p, failing the unit requirement infinitely often. The second has determinant one everywhere but the upper entry alone fails integrality infinitely often. A single change at seven satisfies both tests, with determinant valuation one there.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The third row measures the behavior away from a finite set. The exceptional local matrix must still be invertible. At seven it can move the standard lattice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At all but finitely many primes</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">family</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">integral g</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">unit det</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in Kₚ</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">only at 7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+</svg>
+<figcaption>The third row measures the behavior away from a finite set. The exceptional local matrix must still be invertible. At seven it can move the standard lattice.</figcaption>
+</figure>
+</details>
+<p class="reason">The upper shear n(x) gives an adelic matrix exactly when x is an adele. We will integrate along these shears and need an interval adapted to the finite level.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take gₚ with rows (1,1),(1,p+1) at every odd prime and the identity elsewhere. Test membership. Repeat with the bottom right entry replaced by p+2. Explain the effect of changing the real determinant to a negative number.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce each determinant modulo p. At infinity invertibility is the only condition in the full group.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The determinants are p and p+1. The first choice fails infinitely often. The second has integral entries and determinant congruent to one at every odd prime, hence qualifies. A negative real determinant is allowed. Choosing a positive real component in a decomposition will require an additional adjustment.</p>
+<p class="answer-note">An arbitrary determinant idele cannot repair an entry family that fails the adelic condition. Both hypotheses belong in the test.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=11">Leonard Tomczak · Automorphic Notes, background on adeles</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=14">Aaron Pollack · Introduction to Modular and Automorphic Forms, adelic matrix groups</a></p>
+<div class="book-links">
+<a href="invert-the-tuple.html">Review · 552 · Why can an everywhere nonzero tuple fail to have an inverse?</a>
+<a href="workshop-hear-a-local-factor.html">Previous · 750 · Workshop · Recover the factor from a diagonal</a>
+<a href="widen-the-additive-window.html">Next · 752 · Which real interval belongs with a smaller finite subgroup?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

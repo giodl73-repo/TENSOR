@@ -128,9 +128,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the seven volumes
+## How to teach the eight volumes
 
-The [complete curriculum](curriculum.html) contains 70 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 80 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -218,6 +218,25 @@ In [Volume VII](geometry-book.html), start with the completion of y² = x³ − 
 | [691–700 · Legendre family](move-one-branch-value.html) | Why does a symmetric-square sum stay at −3? | An exact moment, two shears, a compact polynomial and the extra factor after deleting one setting. |
 
 Use [the cumulative exam](output/pdf/defend-the-family.pdf) with the Legendre setting 3 over eleven. Require separate explanations of the loss of one x-column and the loss of one t-setting. Return to the two eigenvalues of a single good fiber. How should a local operator on another space be scaled to supply the same polynomial?
+
+## From a lattice to two distinct lifts
+
+In [Volume VIII](spectra-book.html), give the group a lattice, two index changes and the same point count as in the final geometry workshop. Which count gives the Fourier coefficient? Which gives the trace after changing the field? Keep the square root of the norm in view when moving from one action to another.
+
+| Unit | Question for the group | What the reader carries forward |
+| --- | --- | --- |
+| [701–710 · Lattices](two-scales-at-seven.html) | Why sum these matrices? | A quotient by the compact group, classified by elementary divisors and counted by reduction. |
+| [711–720 · Compositions](a-finite-average-inside-k.html) | How often does one endpoint occur? | A convolution with a central return and a separate all-index recurrence. |
+| [721–730 · Induced representation](a-character-on-a-triangle.html) | Which square root belongs on the diagonal? | A compact fixed section and the two parameters behind its eigenvalue. |
+| [731–740 · Vertices and edges](from-a-section-to-a-wave.html) | Which step feels the scalar? | A radial coefficient, its decay and two measurements at an oriented edge. |
+| [741–750 · Whittaker functions](one-shell-outside-the-integers.html) | Why does one side of the sequence disappear? | The conductor of an additive character and an integral giving the standard denominator. |
+| [751–760 · Adelic lift](which-matrices-are-adelic.html) | Where does a change at a finite prime appear at infinity? | A representative of a marked lattice and the well-defined value of a lift. |
+| [761–770 · Level eleven](send-a-finite-step-to-infinity.html) | Which normalization recovers the coefficients? | A named form, its arithmetic return and a special factor at a bad prime. |
+| [771–780 · Old vectors](a-second-copy-at-higher-level.html) | How can a factor disappear? | A vector with a chosen eigenvalue and a correction to the series of squared coefficients. |
+| [781–790 · Reading gln](how-to-insert-one-matrix.html) | What does the eigenfunction equation require? | A check of the insertion, orbit, exponent and subset sum, followed by the missing global hypotheses. |
+| [791–800 · Lifting](the-actual-three-by-three-map.html) | Can two matching triples lead to different global outcomes? | The adjoint and symmetric squares, the ambiguity in the original pair and a test for self-twists. |
+
+Use [the cumulative exam](output/pdf/defend-the-spectrum.pdf) to compare a lattice path, a trace and a tensor coefficient at 31. Ask the group to draw the space of all possible intermediate lattices when the endpoint is scalar. Which parts of that space should account for the two summands of a tensor square?
 
 ## Where more study would help
 

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>777 · Does squaring a coefficient compute the tensor product? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-78">Volume VIII</a>
+<a href="curriculum.html#unit-78">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 777 · Change a vector and track its Euler factors</p>
+<h1>Does squaring a coefficient compute the tensor product?</h1>
+<p>At the first prime coefficient two constructions agree perfectly. At its square they differ by exactly one for every determinant-one pair. Count the source of the extra term before giving the resulting Euler product a name.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-old-vectors.html#rankin-diagonal-mismatch">Degree two in a Rankin–Selberg comparison</a></p>
+<p>Use normalized Satake values u,v with uv=1 at a good prime. Write λᵣ=hᵣ(u,v) for the <a href="concepts/book-whittaker-values.html#spherical-whittaker-polynomial">complete polynomial</a>, the coefficient at pʳ on the unitary series scale. The diagonal series has coefficients λᵣ². The Rankin–Selberg tensor factor for pairing the representation with itself is the product of four geometric factors, one for each ordered product u²,uv,vu,v².</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="For weight two the normalized coefficient at four is a₄/2. The real pair of equal entries in the tensor list comes from two different slots and must be counted twice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The first two tests at two</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">λᵣ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">square</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">tensor</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−√2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>For weight two the normalized coefficient at four is a₄/2. The real pair of equal entries in the tensor list comes from two different slots and must be counted twice.</figcaption>
+</figure>
+<h2>Where does the first mismatch occur?</h2>
+<p class="math" data-tex-display="h_2(u^2,uv,vu,v^2)=h_2(u,v)^2+(uv)^2" style="--fit:5.9cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo separator="true">,</mo><mi>u</mi><mi>v</mi><mo separator="true">,</mo><mi>v</mi><mi>u</mi><mo separator="true">,</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>u</mi><mi>v</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h_2(u^2,uv,vu,v^2)=h_2(u,v)^2+(uv)^2</annotation></semantics></math></span></p>
+<p>For a list of variables, h₂ sums the products in slots i≤j, allowing a slot to repeat. Show that the linear coefficients agree and count all degree-two products by powers of u. Verify the comparison using the <a href="concepts/book-level-eleven.html#level-eleven-model">form at two</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first tensor coefficient is u²+2uv+v²=(u+v)². For degree two the square of u²+uv+v² has multiplicities 1,2,3,2,1 at descending powers of u. The four tensor slots give ten products. At u²v² there is the pair of extremes plus three choices using the two identical middle slots. This gives 1,2,4,2,1. The extra term is (uv)².</p>
+<p>At two the classical roots −1±i become unit entries on division by √2. The tensor list is −i,1,1,i. Its factor is 1/((1+X²)(1−X)²), with quadratic coefficient 3−1=2. The diagonal gives (2/2)²=1.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Nine ordered pairs on the first row and ten unordered pairs with repetition on the second row agree in every column except the middle. This counting applies before specializing the values." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count products with repetition</text>
+<rect x="17" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="46.67" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle" font-weight="650">deg u</text>
+<rect x="78.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="139.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="169.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="201" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="230.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="262.33" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="323.67" y="47" width="59.33" height="39" rx="3" fill="#08614e"/>
+<text x="353.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="17" y="88" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="114" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">square</text>
+<rect x="78.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="139.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="230.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="323.67" y="88" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="59.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="155" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">tensor</text>
+<rect x="78.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="108" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="139.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="169.33" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="59.33" height="39" rx="3" fill="#f9deca"/>
+<text x="230.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="262.33" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="323.67" y="129" width="59.33" height="39" rx="3" fill="#fcfbf2"/>
+<text x="353.33" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Nine ordered pairs on the first row and ten unordered pairs with repetition on the second row agree in every column except the middle. This counting applies before specializing the values.</figcaption>
+</figure>
+</details>
+<p class="reason">One extra term at degree two suggests a correction in X². To recover every higher coefficient we will prove a series identity for two unrelated parameter pairs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 on the same form the arithmetic values are a₃=−1, a₉=−2. Find the two linear and the two quadratic coefficients. Repeat the degree-two comparison at u=v=1 directly by counting slots.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Normalize by √3 and 3 respectively. At a repeated parameter h₂ counts size-two multisets.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both linear terms are 1/3. The diagonal quadratic term is 4/9 and the tensor one is 13/9. At the repeated pair the diagonal gives 3²=9 while the tensor gives ten, since four slots allow four repeats and six distinct pairs.</p>
+<p class="answer-note">These are squares of coefficients. For an absolute square in a complex system use the conjugate second pair. A trivial central character and real coefficients make the two comparisons coincide here.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.mcgill.ca/~shahabi/Master%20Thesis.pdf#page=43">Rankin–Selberg convolution and the symmetric square, §2.3</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/">LMFDB · Weight two newform 11.2.a.a</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a></p>
+<div class="book-links">
+<a href="a-polynomial-with-no-extreme-correction.html">Review · 745 · Which symmetric polynomial is heard at every depth?</a>
+<a href="the-angle-of-two-translates.html">Previous · 776 · Can the spherical coefficient measure an angle?</a>
+<a href="correct-the-diagonal-series.html">Next · 778 · Which single factor repairs every higher coefficient?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

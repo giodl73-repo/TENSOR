@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI", "VII")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -370,6 +370,8 @@ def teaching_routes(curriculum, numbers):
             related.append("local-global-path")
         if 60 <= unit <= 70:
             related.append("geometry-path")
+        if 70 <= unit <= 80:
+            related.append("spectra-path")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -410,7 +412,10 @@ def teaching_routes(curriculum, numbers):
           "inertia-action", "tate-integral", "mellin", "reflection", "central-value", "geometry-path")),
         ("geometry_path", "curve", 601,
          ("local-global-path", "two-charts", "coherent-classes", "hasse-invariant", "etale-covers",
-          "trace-sheaves", "adic-cohomology", "compact-support", "sign-cohomology", "curve-weights", "legendre-family")),
+          "trace-sheaves", "adic-cohomology", "compact-support", "sign-cohomology", "curve-weights", "legendre-family", "spectra-path")),
+        ("spectra_path", "orbits", 701,
+         ("geometry-path", "lattice-cosets", "spherical-algebra", "unramified-series", "edge-vectors",
+          "whittaker-values", "adelic-lift", "level-eleven", "old-vectors", "satake-source", "symmetric-lift")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = units[key]

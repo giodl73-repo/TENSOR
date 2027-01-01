@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>725 · Can every symmetric Laurent expression be measured? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-3">Spectra path · 11 of 32</a>
+<a aria-label="Previous on the Spectra path · 723 · How can p terms and one term give equal coefficients?" href="all-neighbors-at-the-identity.html#spectra-track">Previous · 723</a>
+<a aria-label="Next on the Spectra path · 730 · Workshop · Reconstruct a spherical pair" href="workshop-rebuild-the-local-pair.html#spectra-track">Next · 730</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 725 · Build the two Satake parameters</p>
+<h1>Can every symmetric Laurent expression be measured?</h1>
+<p>Ask for the ratio of the first parameter to the second. No spherical operator can give it uniformly because the first slot has no preferred name. Add the reverse ratio and the request becomes possible. Construct the measuring operator and prove the exact boundary of this trick.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#rank-two-satake-isomorphism">The Satake isomorphism in rank two</a></p>
+<p>Write S for the map sending an operator to its scalar on the <a href="concepts/book-unramified-series.html#spherical-section">normalized fixed line</a> for each nonzero pair u,v. Because composition multiplies scalars, S is an algebra homomorphism. By <a href="concepts/book-spherical-algebra.html#spherical-free-generators">the generator theorem</a> the source is the algebra of polynomials in T,D,D⁻¹ with DD⁻¹=e. Use s=u+v and d=uv.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last value equals u/v+2+v/u. Subtract twice the identity operator to measure the symmetric sum of ratios. A negative central step is needed to remove the common scale." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Build a measuring operator</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">T/√p</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">evaluate</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D⁻¹</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/d</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">evaluate</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">T²D⁻¹/p</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s²/d</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">evaluate</text>
+</svg>
+<figcaption>The last value equals u/v+2+v/u. Subtract twice the identity operator to measure the symmetric sum of ratios. A negative central step is needed to remove the common scale.</figcaption>
+</figure>
+<h2>What is the exact range?</h2>
+<p class="math" data-tex-display="\mathcal H(G,K)\cong\mathbf C[u^{\pm1},v^{\pm1}]^{S_2}" style="--fit:9.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">H</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>K</mi><mo stretchy="false">)</mo><mo>≅</mo><mi mathvariant="bold">C</mi><mo stretchy="false">[</mo><msup><mi>u</mi><mrow><mo>±</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><msup><mi>v</mi><mrow><mo>±</mo><mn>1</mn></mrow></msup><msup><mo stretchy="false">]</mo><msub><mi>S</mi><mn>2</mn></msub></msup></mrow><annotation encoding="application/x-tex">\mathcal H(G,K)\cong\mathbf C[u^{\pm1},v^{\pm1}]^{S_2}</annotation></semantics></math></span></p>
+<p>Show that a power of d clears all negative exponents while preserving symmetry. For ordinary symmetric polynomials pair monomials of unequal exponents and reduce to uʳ+vʳ by factoring d. For injectivity explain why arbitrary complex s and nonzero d occur.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have S(T)=√p s and S(D)=d by direct evaluation. Every image is symmetric. After multiplying a symmetric Laurent polynomial by a high enough power of d, group its terms into powers of d and terms dᵏ(uʳ+vʳ). The power sums start with 2,s and satisfy Pᵣ=sPᵣ₋₁−dPᵣ₋₂. Thus all terms, including the clearing power in reverse, are in the image.</p>
+<p>Given s,d with d≠0, the roots of X²−sX+d give two nonzero complex inducing values. A Laurent polynomial vanishing for all such s,d becomes an ordinary polynomial vanishing on every line of fixed nonzero d after clearing denominators. Its coefficients in s vanish for infinitely many d and hence identically. This proves injectivity.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The individual ratio fails the first symmetry test. Agreement on one swapped pair alone cannot prove an identity. The monomial argument gives the general conclusion." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the swap</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">(2, 3)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">(3, 2)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u/v</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2/3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u/v + v/u</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">13/6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">13/6</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">s²/d</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">25/6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">25/6</text>
+</svg>
+<figcaption>The individual ratio fails the first symmetry test. Agreement on one swapped pair alone cannot prove an identity. The monomial argument gives the general conclusion.</figcaption>
+</figure>
+</details>
+<p class="reason">The next task is to identify the images of two natural bases. A coefficient in a reciprocal series and a single distance shell will differ even for the same inducing values.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Construct an operator for u²/v+v²/u. Evaluate it at u=1, v=i, and decide whether u²/v alone could be the value of one spherical operator for all inputs.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start from u³+v³=s³−3ds and divide by d. Use the normalized generator B=T/√p. Test the single term under interchange.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Use B³D⁻¹−3B. The value is 1/i+i²=−1−i. A swap changes the individual term from −i to −1, so it cannot be such an operator. This obstruction disappears for the sum.</p>
+<p class="answer-note">The construction allows complex inducing values of any nonzero magnitude. Restricting the input to particular arithmetic forms could conceal polynomial relations that fail on the full parameter space.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=78">Leonard Tomczak · Automorphic Notes, conductors</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="no-hidden-operator-relation.html">Review · 717 · Could the two generators satisfy a hidden relation?</a>
+<a href="the-single-scalar-coset.html">Previous · 724 · Why does the second Hecke operator have just one term?</a>
+<a href="the-interior-monomials.html">Next · 726 · Which weights lose one copy on a single shell?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

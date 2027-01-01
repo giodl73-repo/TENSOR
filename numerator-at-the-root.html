@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>733 · Why does the radial series need a numerator? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-74">Volume VIII</a>
+<a href="curriculum.html#unit-74">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 733 · Resolve a vertex value into two edge directions</p>
+<h1>Why does the radial series need a numerator?</h1>
+<p>Two roots determine the interior equation. The geometric series made from them may still miss the first value. Use a single subtraction to enforce the boundary and explain how one mode can disappear entirely.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-edge-vectors.html#spherical-series-numerator">The boundary term in the radial series</a></p>
+<p>Let R(X) be the formal sum of φᵣXʳ for r≥0. The <a href="concepts/book-edge-vectors.html#central-radial-equation">radial equation</a> gives φᵣ₊₁=(τ/p)φᵣ−(d/p)φᵣ₋₁ for r≥1. If that rule began one step earlier with a zero for φ₋₁, it would give τ/p at radius one. Our actual first value is τ/(p+1).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The second row feels the boundary. Beginning with the third row the recurrence cancels the entire row sum. This manipulation works even when a mode is constant." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Multiply before substituting</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">R</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−τXR/p</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">dX²R/p</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">φ₁</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−τ/p</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">φ₂</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−τφ₁/p</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">d/p</text>
+</svg>
+<figcaption>The second row feels the boundary. Beginning with the third row the recurrence cancels the entire row sum. This manipulation works even when a mode is constant.</figcaption>
+</figure>
+<h2>Which fraction remembers the missing neighbor?</h2>
+<p class="math" data-tex-display="R(X)=\frac{1-\frac{\tau X}{p(p+1)}}{1-\frac{\tau X}{p}+\frac{dX^2}{p}}" style="--fit:10.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mi>τ</mi><mi>X</mi></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mi>τ</mi><mi>X</mi></mrow><mi>p</mi></mfrac><mo>+</mo><mfrac><mrow><mi>d</mi><msup><mi>X</mi><mn>2</mn></msup></mrow><mi>p</mi></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">R(X)=\frac{1-\frac{\tau X}{p(p+1)}}{1-\frac{\tau X}{p}+\frac{dX^2}{p}}</annotation></semantics></math></span></p>
+<p>Derive both coefficients in the numerator. Compare this series with the <a href="concepts/book-spherical-algebra.html#all-index-operator">all-index series</a> after replacing its variable by X/p. Take p=3 and the constant section with τ=4 and d=1. Which root disappears?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The constant coefficient is one. The linear coefficient is τ/(p+1)−τ/p=−τ/(p(p+1)). Every later coefficient vanishes by the interior equation. The all-index series at X/p has exactly this denominator with numerator one. If Aᵣ acts by bᵣ then pʳφᵣ=bᵣ−τbᵣ₋₁/(p+1) for positive r.</p>
+<p>At three the denominator factors as (1−X)(1−X/3). The numerator removes 1−X/3, leaving the constant sequence from 1/(1−X). The mode with ratio 1/3 fits the interior but has zero coefficient here.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first column gives the all-index values divided by the corresponding powers of three. Correct each with the preceding term. A series with the right denominator can have quite different coefficients." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The missing mode at three</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4/3</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">subtract 1/3</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">13/9</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">subtract 4/9</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">40/27</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">subtract 13/27</text>
+</svg>
+<figcaption>The first column gives the all-index values divided by the corresponding powers of three. Correct each with the preceding term. A series with the right denominator can have quite different coefficients.</figcaption>
+</figure>
+</details>
+<p class="reason">For a repeated parameter the two denominator factors coincide. The boundary now decides whether the surviving terms need a factor linear in the radius.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=5, τ=6i and d=−1, factor the denominator. Give the corrected sequence through radius four. What erroneous value would come from ignoring the numerator at radius two?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Twist the constant section by the character sending five to i, or factor using modes i and i/5.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The denominator is (1−iX)(1−iX/5) and the numerator is 1−iX/5. The coefficients are 1, i, −1, −i, 1. With numerator one the quadratic coefficient would be −1−1/5−1/25=−31/25, too large in magnitude even for a normalized unitary coefficient.</p>
+<p class="answer-note">The canceled factor belongs to the recurrence polynomial. The reduced series of one solution can have lower degree. Recovering both parameters here used the measured operator and the center.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=70">Leonard Tomczak · Automorphic Notes, matrix coefficients</a></p>
+<div class="book-links">
+<a href="every-sublattice-once.html">Review · 716 · Which sum has the Euler recurrence at every step?</a>
+<a href="the-inward-step-has-a-phase.html">Previous · 732 · How does an inward step remember a scalar?</a>
+<a href="one-mode-twice.html">Next · 734 · What happens when the two radial modes coincide?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

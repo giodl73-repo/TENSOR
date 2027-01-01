@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>706 · What does the tree forget about a lattice? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 706 · Find the space that carries a Hecke operator</p>
+<h1>What does the tree forget about a lattice?</h1>
+<p>Take a walk of length three without returning along the last edge. At the endpoint you see only a lattice up to uniform scaling. How much information did the walk discard? Recover what you can from distance and volume together.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#lattice-double-coset">A compact double coset and its central exponent</a></p>
+<p>Use the <a href="concepts/book-lattice-cosets.html#local-elementary-divisors">ordered exponents</a> (a,b) of a lattice relative to L₀. The <a href="concepts/book-hecke-eigenvalues.html#tree-distance">tree</a> identifies lattices related by any common nonzero scalar. Such classes are called homothety classes. The vertex of L₀ is fixed by K. For g in G write KgK for all k₁gk₂ with both kᵢ in K.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each step down the table represents multiplication of the previous lattice by p. Height is the sum of the two exponents. Moving down changes height by two." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three views of a class</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">exponents</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">height h</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">distance</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(−1, 2)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 3)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 4)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Each step down the table represents multiplication of the previous lattice by p. Height is the sum of the two exponents. Moving down changes height by two.</figcaption>
+</figure>
+<h2>When do height and distance determine a double coset?</h2>
+<p class="math" data-tex-display="a=(h-r)/2,\qquad b=(h+r)/2" style="--fit:6.59cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo separator="true">,</mo><mspace width="2em"/><mi>b</mi><mo>=</mo><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a=(h-r)/2,\qquad b=(h+r)/2</annotation></semantics></math></span></p>
+<p>Use r=b−a. Justify the distance by giving a path of length r and proving that one edge changes the gap by one in absolute value. Does the pair (h,r)=(4,3) occur? Find the inverse double coset in the first row.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Factor out pᵃ and interchange axes if needed. For diag(pʳ,1) reduce the exponent one at a time to obtain a path of r edges. For any index-p sublattice M of L we have pL contained in M contained in L. Thus the minimum exponent stays fixed or rises by one, while the sum rises by one. The gap changes by one in absolute value. So no shorter path suffices.</p>
+<p>Height and distance must have the same parity, ruling out (4,3). Inversion negates and reverses the two ordered exponents, so (−1,2) gives (−2,1). These describe double cosets because K on the right ranges over bases and K on the left over the integral orbit.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first operation preserves the gap and increases the height. The second preserves the gap and reverses the height. In each line the order of exponents is retained." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Operations on a pair</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(a, b)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(a+1, b+1)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">scale by p</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(a, b)</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(−b, −a)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">invert g</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(a, b)</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">b − a</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">take gap</text>
+</svg>
+<figcaption>The first operation preserves the gap and increases the height. The second preserves the gap and reverses the height. In each line the order of exponents is retained.</figcaption>
+</figure>
+</details>
+<p class="reason">A double coset contains a finite list of cosets on which an operator will sum. We will find the list concretely and identify its central member when the distance is zero.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A lattice has relative volume p⁻⁴ and tree distance two from the standard class. Find its ordered exponents, its inverse orbit and its rescaling of volume one. Does volume one force that rescaling to be in K?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use h=4 and r=2. Multiplying by pᶜ adds 2c to h and leaves the gap unchanged.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair is (1,3), the inverse is (−3,−1) and multiplication by p⁻² gives (−1,1) with volume one. The gap is still two, whereas the orbit of K has exponents (0,0). Equal volumes allow different lattices.</p>
+<p class="answer-note">Distance is measured after passing to homothety classes. On actual lattices the central step pI will give an operator which the ordinary tree cannot see.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a></p>
+<div class="book-links">
+
+<a href="least-entry-first.html">Previous · 705 · How can integral row and column moves diagonalize a fraction?</a>
+<a href="an-operator-needs-representatives.html">Next · 707 · Which p plus one matrices should enter the sum?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

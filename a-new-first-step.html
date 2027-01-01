@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>744 · Why does the first value now divide by p? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-75">Volume VIII</a>
+<a href="curriculum.html#unit-75">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 744 · Recover an Euler factor from a Whittaker function</p>
+<h1>Why does the first value now divide by p?</h1>
+<p>The same vector still has p+1 neighbors and exactly the same eigenvalue. Yet one term disappears at the first step and the other p terms cancel one step farther back. Trace the difference to the upper entry of a product.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-whittaker-values.html#whittaker-hecke-boundary">Boundary condition for the Whittaker recurrence</a></p>
+<p>Put aₘ=diag(pᵐ,1) and wₘ=W(aₘ) for the <a href="concepts/book-whittaker-values.html#whittaker-diagonal-support">normalized function</a>. We have w₀=1 and wₘ=0 for m&lt;0. The neighbor sum has eigenvalue <a href="concepts/book-unramified-series.html#first-satake-sum">τ=√p(u+v)</a> even after applying the functional, by linearity. A scalar pI acts by d=uv.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="The first product is n(pᵐb)aₘ₊₁ and the last is pI aₘ₋₁. The first family shares a diagonal but the shear contributes a phase for each residue b." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Multiply aₘ by each type</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">p products</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">pᵐ⁺¹</text>
+<text x="137" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">pᵐb</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">last product</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">pᵐ</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">p</text>
+</svg>
+<figcaption>The first product is n(pᵐb)aₘ₊₁ and the last is pI aₘ₋₁. The first family shares a diagonal but the shear contributes a phase for each residue b.</figcaption>
+</figure>
+<h2>Which sum controls the forward coefficient?</h2>
+<p class="math" data-tex-display="\tau w_m=d w_{m-1}+w_{m+1}\sum_{b=0}^{p-1}\psi(p^m b)" style="--fit:5.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><msub><mi>w</mi><mi>m</mi></msub><mo>=</mo><mi>d</mi><msub><mi>w</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><munderover><mo>∑</mo><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>ψ</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mi>m</mi></msup><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau w_m=d w_{m-1}+w_{m+1}\sum_{b=0}^{p-1}\psi(p^m b)</annotation></semantics></math></span></p>
+<p>Evaluate this identity at m=0 and m=−1. Explain how both equations can hold with w₀=1. Then calculate w₂ for p=5, τ=−2 and d=1. Compare with the <a href="concepts/book-edge-vectors.html#central-radial-equation">radial coefficient</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At m=0 all p phases are one and w₋₁ is zero. Thus w₁=τ/p. At m=−1 the phases run around the pth roots of unity and sum to zero, so w₀ can be nonzero. Earlier indices have all three values zero.</p>
+<p>For m≥0 the phase sum stays p. At five, w₁=−2/5 and 5w₂=4/5−1=−1/5, giving −1/25. The compact average gave −1/3 and −1/15. The interior equations agree. Their starting values differ because the last representative at m=0 is no longer equivalent to the others under the left symmetry.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The third entry in each column is forced by the preceding two. Changing only the first positive value changes the whole recurrence solution." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two measurements at five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">compact</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Whittaker</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1/3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2/5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1/15</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1/25</text>
+</svg>
+<figcaption>The third entry in each column is forced by the preceding two. Changing only the first positive value changes the whole recurrence solution.</figcaption>
+</figure>
+</details>
+<p class="reason">Removing a power of √p from the recurrence will reveal a familiar symmetric expression. This time its generating series needs no correction at the origin.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 with τ=3i,d=−1 compute w₁,w₂,w₃. Check the neighbor equation one step before the origin. What false conclusion would come from replacing every phase by one there?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep the sign of d in the backward term. At −1 sum the three cube roots of unity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The values are i, −2/3 and −i/3. Indeed 3w₂=−3+1 and 3w₃=−2i+i. At −1 the sum is 1+exp(2πi/3)+exp(4πi/3)=0. Replacing it by three would force 0=3w₀ and contradict normalization.</p>
+<p class="answer-note">For m below −1 the chosen representatives still give a valid sum. The phase alone can depend on the residue lift there, but it multiplies a vanishing coefficient.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=76">Leonard Tomczak · Automorphic Notes, the diagonal recurrence</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a></p>
+<div class="book-links">
+<a href="the-inward-step-has-a-phase.html">Review · 732 · How does an inward step remember a scalar?</a>
+<a href="when-the-diagonal-must-vanish.html">Previous · 743 · Which diagonal values are forced to be zero?</a>
+<a href="a-polynomial-with-no-extreme-correction.html">Next · 745 · Which symmetric polynomial is heard at every depth?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

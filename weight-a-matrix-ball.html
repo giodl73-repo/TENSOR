@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>712 · What makes every coset have mass one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-72">Volume VIII</a>
+<a href="curriculum.html#unit-72">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 712 · Count compositions in the spherical Hecke algebra</p>
+<h1>What makes every coset have mass one?</h1>
+<p>Multiply every matrix in K by diag(3,1) on the left. One row shrinks and its two entries are now divisible by three. Why should this smaller-looking region carry exactly as much weight in a neighbor sum?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-spherical-algebra.html#matrix-haar-density">A translation-invariant measure on GL₂</a></p>
+<p>Give M₂(Zₚ) additive volume one in the four-entry space over Qₚ. Write dX for product additive measure. The <a href="concepts/book-lattice-cosets.html#relative-lattice-size">change of volume in two dimensions</a> applies separately to each column. We seek Haar measure on G, invariant under translation in the matrix group. Normalize by μ(K)=1 as in the <a href="concepts/book-spherical-algebra.html#compact-open-average">compact average</a>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="There are two entries in the first row. Each gains a factor of three in divisibility. The determinant gains just one factor of three, so its magnitude must enter twice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Left multiplication by diag(3,1)</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">on K</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">on gK</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">additive size</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">48/81</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">48/729</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">density factor</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">after scaling</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>There are two entries in the first row. Each gains a factor of three in divisibility. The determinant gains just one factor of three, so its magnitude must enter twice.</figcaption>
+</figure>
+<h2>How is the correction determined?</h2>
+<p class="math" data-tex-display="d\mu(X)=c\,|\det X|_p^{-2}\,dX" style="--fit:9.86cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>μ</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>c</mi><mtext> </mtext><mi mathvariant="normal">∣</mi><mi>det</mi><mo>⁡</mo><mi>X</mi><msubsup><mi mathvariant="normal">∣</mi><mi>p</mi><mrow><mo>−</mo><mn>2</mn></mrow></msubsup><mtext> </mtext><mi>d</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">d\mu(X)=c\,|\det X|_p^{-2}\,dX</annotation></semantics></math></span></p>
+<p>For a fixed g calculate the change of dX under X↦gX. Repeat on the right by thinking of rows. Count the invertible residue matrices for general p to obtain c. What would go wrong with exponent −1?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Acting by g on both columns multiplies additive volume by |det g|ₚ². The density at gX contributes the reciprocal because det(gX)=det g det X. Right multiplication acts on both rows by the transpose on column coordinates, with the same determinant. Thus μ works on both sides.</p>
+<p>Of the p⁴ residue boxes, (p²−1)(p²−p) have independent columns. Exactly those form K, with density factor one before scaling. Hence c=1/((1−1/p)(1−1/p²)). At three this gives 81/48. Exponent −1 would leave an uncancelled factor 1/3 on the translated set.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The two translated sets may contain different matrices. Equality of their measures permits a later change of variables, while the side of a coset still matters in its action." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Integrate a coset indicator</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">K</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">mass 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">normalize</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">gK</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">mass 1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">left shift</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Kg</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">mass 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">right shift</text>
+</svg>
+<figcaption>The two translated sets may contain different matrices. Equality of their measures permits a later change of variables, while the side of a coset still matters in its action.</figcaption>
+</figure>
+</details>
+<p class="reason">A double coset is a disjoint union of sets of mass one. Integrating a function constant on those sets gives a finite sum with no extra coefficient.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five compute c, the additive volume of diag(5,1)K and the group measure of the whole double coset of diag(5,1). If K were given mass two instead, what would the indicator of K do to a K-fixed vector upon integration?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The double coset has six pieces. Apply the two-column change of variables to one piece before multiplying by its density. On a fixed vector the integrand over K is constant.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The group modulo five has 24·20=480 members, so c=625/480=125/96. The translated additive volume is (480/625)/25=96/3125. Each of six pieces has group mass one, giving total six. With K of mass two the indicator acts on fixed vectors by twice the identity.</p>
+<p class="answer-note">The absolute value is the local one with |p|ₚ=1/p. A factor p in a determinant shrinks additive volume, even though the ordinary real number p exceeds one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=18">Aaron Pollack · Introduction to Modular and Automorphic Forms, measure on the matrix group</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=19">Aaron Pollack · Introduction to Modular and Automorphic Forms, double cosets and elementary divisors</a></p>
+<div class="book-links">
+<a href="relative-size-of-a-lattice.html">Review · 704 · Can a determinant measure a lattice that sticks out?</a>
+<a href="a-finite-average-inside-k.html">Previous · 711 · How can we average over infinitely many matrices?</a>
+<a href="compose-two-integrals.html">Next · 713 · Which order does the convolution use?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

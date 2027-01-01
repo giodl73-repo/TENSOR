@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>792 · Which copy of the middle root belongs to the determinant? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-80">Volume VIII</a>
+<a href="curriculum.html#unit-80">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 792 · Decide what the symmetric square transfers</p>
+<h1>Which copy of the middle root belongs to the determinant?</h1>
+<p>Two equal entries occur in the four-slot tensor list. Throwing away all duplicates can sometimes produce the desired number of entries by accident. Identify the invariant line to remove so the operation still works when all four entries agree.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-symmetric-lift.html#alternating-factor-removal">Removing the exterior square</a></p>
+<p>Take the exchange map S(x⊗y)=y⊗x. Its projections (I+S)/2 and (I−S)/2 split V⊗V over C. Each commutes with g⊗g. Write D₄(X) for the determinant of I−X(g⊗g) and D₃(X) for the corresponding <a href="concepts/book-symmetric-lift.html#symmetric-square-homomorphism">symmetric determinant</a>. In <code>Challenge.lean</code> line 4083 the operation <code>ten</code> lists all slot products with multiplicity.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The two slots have the same eigenvalue under a diagonal g. The exchange operation distinguishes the sum and the difference. Only the latter spans the alternating subspace." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Examine the middle space</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">exchange</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">diagonal g</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e ⊗ f</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">f ⊗ e</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">uv</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f ⊗ e</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">e ⊗ f</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">uv</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">fixed</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">uv</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">negated</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">uv</text>
+</svg>
+<figcaption>The two slots have the same eigenvalue under a diagonal g. The exchange operation distinguishes the sum and the difference. Only the latter spans the alternating subspace.</figcaption>
+</figure>
+<h2>Which factor is removed exactly once?</h2>
+<p class="math" data-tex-display="D_4(X)=(1-\det(g)X)D_3(X)" style="--fit:7.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>X</mi><mo stretchy="false">)</mo><msub><mi>D</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D_4(X)=(1-\det(g)X)D_3(X)</annotation></semantics></math></span></p>
+<p>Expand the image of e⊗f−f⊗e for general g, identify the complementary space with the symmetric quotient and prove the determinant identity. Test it at two on the <a href="concepts/book-level-eleven.html#level-eleven-model">level-eleven form</a>. Then test a repeated pair.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If ge=ae+cf and gf=be+df, the two square terms cancel in the alternating difference. What remains is (ad−bc)(e⊗f−f⊗e). The symmetric projection has basis e⊗e, (e⊗f+f⊗e)/2, f⊗f mapping to the quotient basis. The two stable summands give the product of determinants.</p>
+<p>At two the normalized tensor slots are −i,1,1,i. Remove one factor 1−X to get 1−X+X²−X³. For u=v=1 the fourth power of 1−X becomes its cube. Removing all repetitions would give just the first power, losing two dimensions.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The displayed lists count eigenvalues with multiplicities. They do not themselves provide the invariant subspaces. The projections do that work." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the multiplicities</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">four slots</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1, 1, 1, 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">tensor</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one line</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">alternating</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">three slots</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1, 1, 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">symmetric</text>
+</svg>
+<figcaption>The displayed lists count eigenvalues with multiplicities. They do not themselves provide the invariant subspaces. The projections do that work.</figcaption>
+</figure>
+</details>
+<p class="reason">The remaining three weights depend on the center of the input. A closely related map erases a common scalar and is the one used in the original lifting theorem.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take u=2,v=−2. List the tensor weights, the alternating weight and the symmetric weights. Give D₃ and its first two coefficients after the constant. Why would removing the fixed value 1 fail?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the actual product uv. Group the two positive weights before multiplying by the remaining linear factor.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The tensor list is 4,−4,−4,4. The alternating weight is −4. Thus D₃=(1−4X)²(1+4X), with linear coefficient −4 and quadratic coefficient −16. There is no factor 1−X to remove. The determinant is essential here.</p>
+<p class="answer-note">The identity concerns reciprocal denominators. For L-factors themselves the tensor product factor is the product of the symmetric and determinant factors. Taking a coefficientwise square first would require a different correction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://www.math.mcgill.ca/~shahabi/Master%20Thesis.pdf#page=43">Rankin–Selberg convolution and the symmetric square, §2.3</a></p>
+<div class="book-links">
+<a href="two-ways-of-squaring.html">Review · 777 · Does squaring a coefficient compute the tensor product?</a>
+<a href="the-actual-three-by-three-map.html">Previous · 791 · Which three-by-three matrix carries the transfer?</a>
+<a href="divide-out-the-center.html">Next · 793 · Which degree-three lift forgets every common twist?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

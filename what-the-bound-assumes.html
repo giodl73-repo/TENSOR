@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>788 · Which extra hypotheses turn the local test into a bound? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 788 · Read the Satake equation at each rank</p>
+<h1>Which extra hypotheses turn the local test into a bound?</h1>
+<p>One could pass every Hecke equation with parameters 2 and 1/2 by handing in the zero function. Locate the field that forbids this shortcut. Then decide which residue fields are actually covered by a conditional bound in the source.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#ramanujan-source-hypotheses">The two Ramanujan propositions in the source</a></p>
+<p>At the pinned revision read <code>Statement.lean</code> lines 10–33 and 67–73. The <a href="concepts/book-satake-source.html#unramified-global-vector">invariance</a> and orbit equations belong to <code>HasSatake</code>. The structure <code>IsCuspForm</code> separately asks for a nonzero function, continuity, boundedness, left invariance by rational points over E and block constant terms equal to zero. The latter condition uses every split 0&lt;k&lt;n and every input g. The nearby central character predicate has its own name.</p>
+<figure>
+<svg viewBox="0 0 400 236" role="img" aria-label="The display shows the allowed entries of N in I+N for the two proper splits at rank three, numbered from zero. Products of two supported entries cannot join through a middle index. Thus N²=0 and I−N is the inverse." font-family="system-ui, sans-serif">
+<text x="200" y="22" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">The upper block for each split</text>
+<text x="101" y="47" font-size="16" fill="#133830" text-anchor="middle">k = 1</text>
+<rect x="26" y="65" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="50" y="94" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="76" y="65" width="47" height="47" rx="5" fill="#a44320"/>
+<text x="100" y="94" font-size="16" fill="white" text-anchor="middle">x01</text>
+<rect x="126" y="65" width="47" height="47" rx="5" fill="#a44320"/>
+<text x="150" y="94" font-size="16" fill="white" text-anchor="middle">x02</text>
+<rect x="26" y="115" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="50" y="144" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="76" y="115" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="100" y="144" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="126" y="115" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="150" y="144" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="26" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="50" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="76" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="100" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="126" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="150" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<text x="291" y="47" font-size="16" fill="#133830" text-anchor="middle">k = 2</text>
+<rect x="216" y="65" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="240" y="94" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="266" y="65" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="290" y="94" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="316" y="65" width="47" height="47" rx="5" fill="#a44320"/>
+<text x="340" y="94" font-size="16" fill="white" text-anchor="middle">x02</text>
+<rect x="216" y="115" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="240" y="144" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="266" y="115" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="290" y="144" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="316" y="115" width="47" height="47" rx="5" fill="#a44320"/>
+<text x="340" y="144" font-size="16" fill="white" text-anchor="middle">x12</text>
+<rect x="216" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="240" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="266" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="290" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="316" y="165" width="47" height="47" rx="5" fill="#e5f0eb"/>
+<text x="340" y="194" font-size="16" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The display shows the allowed entries of N in I+N for the two proper splits at rank three, numbered from zero. Products of two supported entries cannot join through a middle index. Thus N²=0 and I−N is the inverse.</figcaption>
+</figure>
+<h2>Which places satisfy the additional premise?</h2>
+<p class="math" data-tex-display="q=p^f,\qquad \neg\operatorname{Prime}(q)\iff f&gt;1" style="--fit:6.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>p</mi><mi>f</mi></msup><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">¬</mi><mi mathvariant="normal">Prime</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>f</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=p^f,\qquad \neg\operatorname{Prime}(q)\iff f&gt;1</annotation></semantics></math></span></p>
+<p>Prove the equivalence and explain the zero-function test. In rank three identify the two blocks and justify the inverse formula. Which fields in the cusp record can be inferred just from a numerical table of right-hand scalars?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For residue degree one the norm is the prime p. For degree f&gt;1 it factors as p times pᶠ⁻¹ with both factors greater than one. Thus the test concerns the place, independently of the rank. For φ=0 both sides of every Hecke equation vanish and right invariance holds. The field <code>ne_zero</code> explicitly excludes it.</p>
+<p>At rank three the blocks occupy positions (0,1),(0,2) or (0,2),(1,2). A nonzero product would need a middle index both below k and at least k. Hence N²=0. A table of scalars alone verifies none of the global fields, including the <a href="concepts/book-adelic-lift.html#adelic-cuspidality-test">constant terms</a>.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The premise excludes primes of degree one over the rational prime. The full proposition allows those places too. The nearby HasCentralCharacter predicate is not an extra displayed premise of either implication here." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the extra premise</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">norm</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">included</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">25</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The premise excludes primes of degree one over the rational prime. The full proposition allows those places too. The nearby HasCentralCharacter predicate is not an extra displayed premise of either implication here.</figcaption>
+</figure>
+</details>
+<p class="reason">Another source record packages a system of multisets across places. We must check how its function, exceptional set and even its definition of cusp form are supplied.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For n=2 compare a zero function with pair (2,1/2) above norm 49 and a nonzero function satisfying only the local equations above norm seven. State exactly which premise fails or is missing for each and whether the full proposition, if assumed, implies the restricted one.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Separate truth of the local equations from the global hypotheses. A proposition defined with <code>def</code> is a statement that can be assumed or proved.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 49 the extra norm test passes but the zero function fails <code>ne_zero</code>. At seven the extra norm test fails and the cusp hypotheses are unverified. In neither case can one conclude the bound from these data. Assuming the full proposition would imply the restricted one by ignoring the extra premise.</p>
+<p class="answer-note">These are definitions of propositions. The lesson checks their logical content against pinned text. It claims neither a proof of the bound nor an audit of axioms or dependencies.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L10-L33">gln · Statement.lean 10–33, block integrals and the cusp record</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7799-L7819">gln · Challenge.lean 7799–7819, cusp hypotheses</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L67-L73">gln · Statement.lean 67–73, two Ramanujan propositions</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a></p>
+<div class="book-links">
+<a href="check-every-constant-term.html">Review · 759 · How can finitely many cusp tests cover every adelic input?</a>
+<a href="subset-positions-not-distinct-values.html">Previous · 787 · Why do equal parameters still occupy different slots?</a>
+<a href="from-an-indexed-list-to-a-system.html">Next · 789 · What must survive the passage to multisets?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

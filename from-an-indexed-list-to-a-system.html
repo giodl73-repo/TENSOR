@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>789 · What must survive the passage to multisets? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 789 · Read the Satake equation at each rank</p>
+<h1>What must survive the passage to multisets?</h1>
+<p>A second source formula looks just like the equation we have studied. It changes the list to a multiset, adds a zero-degree case and refers to a different cusp structure. Decide which changes are bookkeeping and which still require an argument.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#satake-system-record">A system outside a finite set</a></p>
+<p>Open <code>Challenge.lean</code> at 3978–3979 for <code>RamanujanSelberg.Sat</code>, at 4079 for <code>Par</code> and at 7868–7873 for <code>Sys</code> and <code>satakeSystemTheory</code>. Here a system a assigns a multiset a(v) to each place v. S is a finite set of places. Compare the <a href="concepts/book-satake-source.html#satake-subset-cardinality">indexed sums</a> and the <a href="concepts/book-satake-source.html#ramanujan-source-hypotheses">cusp fields</a> of the previous record.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The same repeated value can occur several times in a multiset. The zero-degree case has empty product one. Its matrix is the identity and its orbit is a singleton." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two local formats</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">HasSatake</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Sat</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">length</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">Fin n</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">card = n</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">degrees</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1 to n</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0 to n</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">subsets</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">esymm</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">all g</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">all g</text>
+</svg>
+<figcaption>The same repeated value can occur several times in a multiset. The zero-degree case has empty product one. Its matrix is the identity and its orbit is a singleton.</figcaption>
+</figure>
+<h2>How is a common form required?</h2>
+<p class="math" data-tex-display="\exists f,\quad \forall v\notin S,\quad \mathrm{Sat}_v(f.\phi,a(v))" style="--fit:7.16cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>f</mi><mo separator="true">,</mo><mspace width="1em"/><mi mathvariant="normal">∀</mi><mi>v</mi><mo mathvariant="normal">∉</mo><mi>S</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mi mathvariant="normal">.</mi><mi>ϕ</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\exists f,\quad \forall v\notin S,\quad \mathrm{Sat}_v(f.\phi,a(v))</annotation></semantics></math></span></p>
+<p>Explain why the extra degree follows from right invariance. Recover the degree-two sum for {1,1,i}. Compare this quantifier order with choosing a form separately for each place. Read lines 3947–3955 to find two differences in the cusp record.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At degree zero every diagonal entry is one. The scale is one, the empty product is one and the only class has representatives in K. Thus the equation reads φ(g)=φ(g). The three pair products 1,i,i give 1+2i even though two entries coincide.</p>
+<p>The system predicate requires one form working simultaneously outside S. Individual local witnesses might disagree on every other place. Furthermore this <code>IsCuspForm</code> has a field <code>cen</code> for scalar action, and its cusp integral uses fundamental domains for block variables. The earlier structure uses representatives of additive quotient classes. Comparing those definitions needs an argument about central action and integration.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The exceptional set removes tests, not coordinates. The assigned multiset may be read at an excluded place even though the proposition places no constraint there." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Assemble the record</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Sys</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a(v)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">all places</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Par</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one form</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">outside S</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">theory</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">exists f</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">witness</text>
+</svg>
+<figcaption>The exceptional set removes tests, not coordinates. The assigned multiset may be read at an excluded place even though the proposition places no constraint there.</figcaption>
+</figure>
+</details>
+<p class="reason">We will now audit a complete rank-three numerical proposal, including the zero-degree convention and the boundary between a formal input check and an existence claim.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use two places v,w and two proposed forms F,G. F passes only v, G passes only w. Which quantifier order passes over these candidates for empty S? What changes if w enters S? For a(v)={1,−1,−1}, give its first, second and last sums.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the two-by-two table of successes. A common row has to work at all retained places.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>With no exclusions each column has a witness, but no row covers both columns. If w is excluded, F covers all retained tests in this two-place model. The elementary sums are −1, −1, 1. The second sum includes the product of the two distinct negative slots.</p>
+<p class="answer-note">The finite table illustrates a logical distinction. It supplies no adelic cusp form. The two source structures have been compared at the displayed fields, without asserting a formal equivalence between them.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L3961-L3979">gln · Challenge.lean 3961–3979, the multiset Sat relation</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L3928-L3955">gln · Challenge.lean 3928–3955, the other cusp structure</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7868-L7881">gln · Challenge.lean 7868–7881, systems of multisets</a></p>
+<div class="book-links">
+<a href="subset-positions-not-distinct-values.html">Review · 787 · Why do equal parameters still occupy different slots?</a>
+<a href="what-the-bound-assumes.html">Previous · 788 · Which extra hypotheses turn the local test into a bound?</a>
+<a href="workshop-a-rank-three-record.html">Next · 790 · Workshop · Audit a rank-three Satake record</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

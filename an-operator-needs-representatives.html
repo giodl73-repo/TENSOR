@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>707 · Which p plus one matrices should enter the sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-1">Spectra path · 3 of 32</a>
+<a aria-label="Previous on the Spectra path · 703 · Which changes of a matrix keep the lattice fixed?" href="a-lattice-keeps-its-scale.html#spectra-track">Previous · 703</a>
+<a aria-label="Next on the Spectra path · 710 · Workshop · Recover the orbit of a fractional lattice" href="workshop-a-fractional-lattice.html#spectra-track">Next · 710</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-71">Volume VIII</a>
+<a href="curriculum.html#unit-71">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 707 · Find the space that carries a Hecke operator</p>
+<h1>Which p plus one matrices should enter the sum?</h1>
+<p>The tree counted p+1 choices. A function on matrices needs an actual list of inputs with the correct side for multiplication. Write the list so that every entry is upper triangular. Then try a lower triangular list that looks just as plausible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lattice-cosets.html#neighbor-representatives">Triangular representatives for one Hecke step</a></p>
+<p>Work with G and K as in the <a href="concepts/book-lattice-cosets.html#matrix-lattice-coset">coset model</a>. The operator will act on a right K-invariant function Φ, meaning Φ(gk)=Φ(g). A single value therefore suffices on each rK. The double coset of diag(p,1) has exponents (0,1), hence its lattices have index p in L₀.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Read columns as the generators. The second column of the first matrix records a slope measured as x divided by y. The extra matrix supplies the horizontal direction." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A finite and an extra choice</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">finite b</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">p</text>
+<text x="137" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">b</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">extra</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">p</text>
+</svg>
+<figcaption>Read columns as the generators. The second column of the first matrix records a slope measured as x divided by y. The extra matrix supplies the horizontal direction.</figcaption>
+</figure>
+<h2>Why is the sum over this list intrinsic?</h2>
+<p class="math" data-tex-display="(T\Phi)(g)=\sum_{rK}\Phi(gr)" style="--fit:10.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>T</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>r</mi><mi>K</mi></mrow></munder><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>g</mi><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(T\Phi)(g)=\sum_{rK}\Phi(gr)</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-hecke-eigenvalues.html#lattice-lines">lines in the residue plane</a> to prove coverage and disjointness. Explain why replacing r by rk does nothing. Why is the output again right K-invariant even though the same coset need not be fixed?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Each index-p lattice is the inverse image of a line. When y can be nonzero on the line, x=by for one residue b. The columns (p,0),(b,1) span exactly the lifts with x−by divisible by p. The remaining line y=0 gives the columns of diag(1,p). Distinct lines give distinct cosets.</p>
+<p>Replacing r by rk leaves Φ(grk)=Φ(gr). For gk, left multiplication rK↦krK permutes the whole list because k belongs to K and the set is a double coset. Thus every term reappears exactly once, proving right invariance of the output.</p>
+<figure>
+<svg viewBox="0 0 400 276" role="img" aria-label="Over three the finite choice b=2 and the extra line share only zero after reduction. Changing a lift of 2 to 5 gives exactly the same set of integral points upstairs." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two images modulo 3</text>
+<line x1="36" y1="207" x2="171" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="36" y1="207" x2="36" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="36" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="19" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="36" y1="139.5" x2="171" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="103.5" y1="207" x2="103.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="103.5" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="19" y="144.5" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="36" y1="72" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="171" y1="207" x2="171" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="171" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="19" y="77" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<circle cx="36" cy="207" r="6" fill="#08614e"/>
+<circle cx="171" cy="139.5" r="6" fill="#08614e"/>
+<circle cx="103.5" cy="72" r="6" fill="#08614e"/>
+<text x="103" y="259" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 2y</text>
+<line x1="227" y1="207" x2="362" y2="207" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="227" y1="207" x2="227" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="227" y="230" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="210" y="212" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="227" y1="139.5" x2="362" y2="139.5" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="294.5" y1="207" x2="294.5" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="294.5" y="230" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<text x="210" y="144.5" font-size="14" fill="#133830" text-anchor="middle">1</text>
+<line x1="227" y1="72" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="362" y1="207" x2="362" y2="72" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="362" y="230" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<text x="210" y="77" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<circle cx="227" cy="207" r="6" fill="#a44320"/>
+<circle cx="294.5" cy="207" r="6" fill="#a44320"/>
+<circle cx="362" cy="207" r="6" fill="#a44320"/>
+<text x="294" y="259" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">y = 0</text>
+</svg>
+<figcaption>Over three the finite choice b=2 and the extra line share only zero after reduction. Changing a lift of 2 to 5 gives exactly the same set of integral points upstairs.</figcaption>
+</figure>
+<div class="lab">
+<h3>Follow a neighbor through an integral move</h3>
+<p>At five choose the line x=by or the extra line y=0. First interchange coordinates, then try adding y to x. Which labels are fixed? Each move starts afresh from the chosen line.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Label<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="-1">∞</option>
+</select></label>
+<label>Operation<select>
+<option value="1">Swap</option><option value="2">Add y to x</option><option value="3">Add x to y</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Label 2 goes to 3. Moved.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Label 2 goes to 3. Moved." font-family="system-ui, sans-serif">
+<text x="200" y="26" fill="#133830" font-size="18" text-anchor="middle">The induced permutation</text>
+<line x1="39" y1="65" x2="39" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="39" y1="65" x2="171" y2="65" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="72" y1="65" x2="72" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="39" y1="98" x2="171" y2="98" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="105" y1="65" x2="105" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="39" y1="131" x2="171" y2="131" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="138" y1="65" x2="138" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="39" y1="164" x2="171" y2="164" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="171" y1="65" x2="171" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="39" y1="197" x2="171" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="39" cy="197" r="7" fill="#08614e"/>
+<circle cx="105" cy="164" r="7" fill="#08614e"/>
+<circle cx="171" cy="131" r="7" fill="#08614e"/>
+<circle cx="72" cy="98" r="7" fill="#08614e"/>
+<circle cx="138" cy="65" r="7" fill="#08614e"/>
+<line x1="225" y1="65" x2="225" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="225" y1="65" x2="357" y2="65" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="258" y1="65" x2="258" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="225" y1="98" x2="357" y2="98" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="291" y1="65" x2="291" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="225" y1="131" x2="357" y2="131" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="324" y1="65" x2="324" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="225" y1="164" x2="357" y2="164" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="357" y1="65" x2="357" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="225" y1="197" x2="357" y2="197" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="225" cy="197" r="7" fill="#a44320"/>
+<circle cx="258" cy="131" r="7" fill="#a44320"/>
+<circle cx="291" cy="65" r="7" fill="#a44320"/>
+<circle cx="324" cy="164" r="7" fill="#a44320"/>
+<circle cx="357" cy="98" r="7" fill="#a44320"/>
+<text x="105" y="235" fill="#08614e" font-size="18" text-anchor="middle">Input 2</text>
+<text x="291" y="235" fill="#a44320" font-size="18" text-anchor="middle">Image 3</text>
+</svg>
+<figcaption>The left grid shows the original line modulo five and the right grid shows its image. Each line includes the origin. The horizontal coordinate is x. The vertical coordinate is y.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">All chosen representatives are triangular. Next we will see why the value on every matrix, and not just this list, can be read from triangular data in an induced model.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 try instead the three matrices with rows (3,0),(b,1) for b=0,1,2. Count their distinct cosets rK. Test the old upper triangular list by left multiplication by the coordinate swap. Give the resulting permutation of the four labels 0,1,2,∞.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In the lower triangular attempt subtract b times the second column from the first. In the correct list exchange the coordinates in x=by and handle zero separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>All three lower triangular choices give the single coset diag(3,1)K. In the upper triangular list the swap exchanges 0 with ∞ and sends nonzero b to its inverse. Both 1 and 2 are fixed over three. The four distinct summands survive the permutation.</p>
+<p class="answer-note">Changing the side on which invariance is imposed changes the representatives one needs. Transposing the list while leaving Φ right invariant can turn p distinct terms into p copies of one value.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=22">Aaron Pollack · Introduction to Modular and Automorphic Forms, Example 4.15 in rank two</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a></p>
+<div class="book-links">
+
+<a href="two-integers-for-a-double-coset.html">Previous · 706 · What does the tree forget about a lattice?</a>
+<a href="triangular-from-the-bottom-row.html">Next · 708 · Can one integral basis change make any matrix triangular?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (b, action) {
+  const {label,point,line,green,rust}=experiment;
+  let svg=label(200,26,"The induced permutation");
+  let target;
+  for(let s=0;s<2;s++){
+   const x0=39+s*186;
+   for(let j=0;j<5;j++)svg+=line(x0+j*33,65,x0+j*33,197)+line(x0,65+j*33,x0+132,65+j*33);
+   for(let i=0;i<5;i++){
+    let x=b<0?i:b*i%5,y=b<0?0:i;
+    if(s===1){
+     if(action===1)[x,y]=[y,x];
+     if(action===2)x=(x+y)%5;
+     if(action===3)y=(y+x)%5;
+     if(i===1)target=y===0?-1:[0,1,2,3,4].find(a=>a*y%5===x);
+    }
+    svg+=point(x0+33*x,197-33*y,7,s===0?green:rust);
+   }
+  }
+  const name=i=>i===-1?"∞":String(i);
+  svg+=label(105,235,"Input "+name(b),green)+label(291,235,"Image "+name(target),rust);
+  return {message:"Label "+name(b)+" goes to "+name(target)+". "+(b===target?"Fixed.":"Moved."),svg};
+});
+</script>
+</body>
+</html>

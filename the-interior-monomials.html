@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>726 · Which weights lose one copy on a single shell? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 726 · Build the two Satake parameters</p>
+<h1>Which weights lose one copy on a single shell?</h1>
+<p>Two symmetric polynomials have identical outer terms and different coefficients in the middle. One describes a distance shell. The other describes a full index. Find the geometric origin of every unit of the discrepancy.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#cyclic-satake-coefficients">The transform of a cyclic shell</a></p>
+<p>Let S be the <a href="concepts/book-unramified-series.html#rank-two-satake-isomorphism">Satake map</a>. Put hᵣ=Σⱼ uʳ⁻ʲvʲ for j from 0 to r, so h₀=1. These are the coefficients of 1/((1−uX)(1−vX)). Use Aᵣ for <a href="concepts/book-spherical-algebra.html#all-index-operator">all lattices of a fixed index</a> and Hᵣ for the cyclic ones.</p>
+<figure>
+<svg viewBox="0 0 400 211" role="img" aria-label="Read from u³ through u²v and uv² to v³. A central move multiplies by uv. It cannot reach either pure cube and touches each interior weight once." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Cubic weights over five</text>
+<text x="13" y="74" font-size="16" fill="#133830" text-anchor="start" font-weight="650">A₃ / √5</text>
+<circle cx="133" cy="68" r="20" fill="#08614e"/>
+<text x="133" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+<line x1="153" y1="68" x2="178" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="68" r="20" fill="#08614e"/>
+<text x="197" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+<line x1="217" y1="68" x2="242" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="68" r="20" fill="#08614e"/>
+<text x="261" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+<line x1="281" y1="68" x2="306" y2="68" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="68" r="20" fill="#08614e"/>
+<text x="325" y="74" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+<text x="13" y="127" font-size="16" fill="#133830" text-anchor="start" font-weight="650">D A₁ / √5</text>
+<circle cx="133" cy="121" r="20" fill="#08614e"/>
+<text x="133" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">0</text>
+<line x1="153" y1="121" x2="178" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="121" r="20" fill="#08614e"/>
+<text x="197" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="217" y1="121" x2="242" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="121" r="20" fill="#08614e"/>
+<text x="261" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">1</text>
+<line x1="281" y1="121" x2="306" y2="121" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="121" r="20" fill="#08614e"/>
+<text x="325" y="127" font-size="16" fill="white" text-anchor="middle" font-weight="650">0</text>
+<text x="13" y="180" font-size="16" fill="#133830" text-anchor="start" font-weight="650">H₃ / √5</text>
+<circle cx="133" cy="174" r="20" fill="#08614e"/>
+<text x="133" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+<line x1="153" y1="174" x2="178" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="197" cy="174" r="20" fill="#a44320"/>
+<text x="197" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">4</text>
+<line x1="217" y1="174" x2="242" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="261" cy="174" r="20" fill="#a44320"/>
+<text x="261" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">4</text>
+<line x1="281" y1="174" x2="306" y2="174" stroke="#bdcfc0" stroke-width="2"/>
+<circle cx="325" cy="174" r="20" fill="#08614e"/>
+<text x="325" y="180" font-size="16" fill="white" text-anchor="middle" font-weight="650">5</text>
+</svg>
+<figcaption>Read from u³ through u²v and uv² to v³. A central move multiplies by uv. It cannot reach either pure cube and touches each interior weight once.</figcaption>
+</figure>
+<h2>How do we remove every noncyclic quotient?</h2>
+<p class="math" data-tex-display="H_r=A_r-D A_{r-2}\qquad(r\ge2)" style="--fit:7.29cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mi>r</mi></msub><mo>=</mo><msub><mi>A</mi><mi>r</mi></msub><mo>−</mo><mi>D</mi><msub><mi>A</mi><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow></msub><mspace width="2em"/><mo stretchy="false">(</mo><mi>r</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H_r=A_r-D A_{r-2}\qquad(r\ge2)</annotation></semantics></math></span></p>
+<p>Prove the identity directly by finding the common sublattice of L that contains every noncyclic endpoint. Transform both sides. Check the example r=3 and explain why the formula for hᵣ still works when u=v.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The quotient L/M of order pʳ is noncyclic precisely when M lies in pL. Such M are p times the sublattices of L of index pʳ⁻². Hence subtracting DAᵣ₋₂ removes each exactly once. The two factors of the reciprocal generating series give S(Aᵣ)=pʳᐟ²hᵣ.</p>
+<p>The removed term has value uv·p⁽ʳ⁻²⁾ᐟ²hᵣ₋₂. After dividing by pʳᐟ² this subtracts 1/p from each mixed coefficient and nothing from either endpoint. At five and r=3 divide by √5 to get 5,4,4,5. The finite sum for hᵣ has no division by u−v. At equal inputs it has r+1 identical terms.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="In the last line the removed term is 15, the sum for index 25. Compare these values with the much larger number of lattices. These inducing values do not give the constant function." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">When u = v = 1 at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">hᵣ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">S(Aᵣ)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">S(Hᵣ)</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">14</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">20√5</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">18√5</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">125</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">110</text>
+</svg>
+<figcaption>In the last line the removed term is 15, the sum for index 25. Compare these values with the much larger number of lattices. These inducing values do not give the constant function.</figcaption>
+</figure>
+</details>
+<p class="reason">A repeated parameter gives no singularity in this expression. Does repetition make the representation split? We will test this by locating a very different pair with a constant vector.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p=3 find S(H₄) by listing its coefficients. Test it at u=1,v=−1. Compare with S(A₄) and explain the sign of the correction.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The three mixed entries of the five-term sum each lose one third after normalization. A central move has eigenvalue −1 for this pair.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The coefficients are 9,6,6,6,9. At this pair the value is 9−6+6−6+9=12. The all-index value is 9. The removed term is −1 times S(A₂)=3, hence −3. Subtracting a negative contribution raises the value.</p>
+<p class="answer-note">The factor 1−1/p belongs to each mixed monomial of the cyclic sum. The exterior terms, the central character and the coefficients of the reciprocal series obey different rules.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=6">Stanford JL seminar · Spherical representations and the Satake isomorphism, the split calculation</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a></p>
+<div class="book-links">
+<a href="every-sublattice-once.html">Review · 716 · Which sum has the Euler recurrence at every step?</a>
+<a href="recover-the-symmetric-algebra.html">Previous · 725 · Can every symmetric Laurent expression be measured?</a>
+<a href="a-constant-hidden-in-induction.html">Next · 727 · Is a repeated parameter the reducible case?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

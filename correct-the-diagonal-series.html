@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>778 · Which single factor repairs every higher coefficient? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="spectra-track" class="tensor-track" aria-label="Spectra path" data-standalone>
+<a href="spectra-path.html#stage-7">Spectra path · 26 of 32</a>
+<a aria-label="Previous on the Spectra path · 772 · What polynomial does extraction satisfy on the old space?" href="the-two-by-two-old-action.html#spectra-track">Previous · 772</a>
+<a aria-label="Next on the Spectra path · 783 · Why can the source choose any representative?" href="why-the-orbit-has-one-term-per-class.html#spectra-track">Next · 783</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-78">Volume VIII</a>
+<a href="curriculum.html#unit-78">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 778 · Change a vector and track its Euler factors</p>
+<h1>Which single factor repairs every higher coefficient?</h1>
+<p>A degree-two check alone cannot license an infinite product correction. Prove it coefficient by coefficient using two arbitrary pairs. A negative product in the example will test which side of the equation receives the correction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-old-vectors.html#rankin-diagonal-identity">The two-pair diagonal identity</a></p>
+<p>Write H(t)=∑hᵣ(a,b)tʳ=1/((1−at)(1−bt)). Let D(X) sum hᵣ(u,v)hᵣ(a,b)Xʳ over r≥0. Write L(X) for the reciprocal product of the four factors 1−zX for z in the ordered list ua,ub,va,vb. Keep the entries as independent variables during the calculation.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The division is performed with independent variables. Each coefficient of the numerator is already divisible by u−v, so the result extends to the diagonal u=v after simplification." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three operations</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H(uX)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">u H(uX)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">multiply by u</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H(vX)</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">v H(vX)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">multiply by v</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D(X)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide by u−v</text>
+</svg>
+<figcaption>The division is performed with independent variables. Each coefficient of the numerator is already divisible by u−v, so the result extends to the diagonal u=v after simplification.</figcaption>
+</figure>
+<h2>Which side contains the correction polynomial?</h2>
+<p class="math" data-tex-display="D(X)=(1-uvabX^2)L(X)" style="--fit:8.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mi>v</mi><mi>a</mi><mi>b</mi><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mi>L</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(X)=(1-uvabX^2)L(X)</annotation></semantics></math></span></p>
+<p>Use (u−v)hᵣ(u,v)=uʳ⁺¹−vʳ⁺¹. Combine the two fractions and check the middle coefficient of their numerator. Specialize to (1,1) and (1,−1). Why does the correction go in the opposite direction from the <a href="concepts/book-old-vectors.html#rankin-diagonal-mismatch">determinant-one example</a>?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>We have (u−v)D=uH(uX)−vH(vX). With the common denominator the numerator is u(1−avX)(1−bvX)−v(1−auX)(1−buX). Its linear terms cancel. Its other terms are u−v and ab(uv²−vu²)X². Divide the polynomial identity by u−v before evaluating any parameters.</p>
+<p>For (1,1),(1,−1) the product uvab is −1. The slots 1,−1,1,−1 give L=1/(1−X²)². Thus D=(1+X²)L. Its even coefficients are 1,3,5 and so on, matching (r+1) times the alternating monomial sum at each r.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The sign follows the product of the two determinants. For determinant one on both sides, subtract the shifted row instead. Odd coefficients vanish for this example." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Add the shifted tensor row</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">4</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">6</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">L</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">X²L</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="90.6" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="170" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="237.8" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="311.4" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="196" font-size="19" fill="#133830" text-anchor="middle">7</text>
+</svg>
+<figcaption>The sign follows the product of the two determinants. For determinant one on both sides, subtract the shifted row instead. Odd coefficients vanish for this example.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare a diagonal with four tensor slots</h3>
+<p>Take pairs (1,u) and (1,v). Set each second entry to 1 or −1. At each degree predict the shifted correction and decide which sign it needs. Compare a repeated pair with opposite entries.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First u<select>
+<option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<label>Second v<select>
+<option value="-1">−1</option><option value="1">1</option>
+</select></label>
+<label>Degree<select>
+<option value="4">4</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Tensor 3. Correction 2. Diagonal 5.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Tensor 3. Correction 2. Diagonal 5." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Degree 4 comparison</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Tensor</text>
+<line x1="165" y1="78.66666666666667" x2="259.2" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="266.2" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Correction</text>
+<line x1="165" y1="142" x2="227.8" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="234.8" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Diagonal</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">5</text>
+</svg>
+<figcaption>The first bar is the four-slot tensor coefficient. The correction bar is the signed contribution from degree two less. The sum is the coefficientwise product in the bottom row.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For two trivial central characters, the product over good primes therefore introduces a partial zeta factor at 2s. We must inspect a ramified prime separately before including it.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use pairs (2,1) and (3,1). Compute the degree-one and degree-two diagonal coefficients, the degree-two tensor coefficient and the degree-three tensor coefficient. Check one by multiplying geometric factors directly.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The tensor slots are 6,2,3,1. The recursive relation is Lᵣ=Dᵣ+6Lᵣ₋₂, with negative indices zero.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The diagonal coefficients are 3·4=12 and 7·13=91. The tensor quadratic term is 91+6=97. Directly the four squares sum to 50 and the six cross products to 47. At degree three the tensor term is 15·40+6·12=672.</p>
+<p class="answer-note">The identity is formal and local at an unramified place. Passing to analytic products needs convergence or another theorem. When deleting a finite set, delete it consistently from both the tensor and correcting factors.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.mcgill.ca/~shahabi/Master%20Thesis.pdf#page=43">Rankin–Selberg convolution and the symmetric square, §2.3</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=77">Leonard Tomczak · Automorphic Notes, the Satake isomorphism</a>
+<a href="https://math.stanford.edu/~conrad/JLseminar/Notes/L4.pdf#page=5">Stanford JL seminar · Spherical representations and the Satake isomorphism, the dual group</a></p>
+<div class="book-links">
+
+<a href="two-ways-of-squaring.html">Previous · 777 · Does squaring a coefficient compute the tensor product?</a>
+<a href="what-the-diagonal-misses-at-eleven.html">Next · 779 · What corrects the squared coefficients at eleven?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (u,v,r) {
+  const a=[1,...Array(r).fill(0)];
+  for(const k of [1,u,v,u*v])for(let j=1;j<=r;j++)a[j]+=k*a[j-1];
+  const change=-u*v*a[r-2],d=a[r]+change;
+  return {message:"Tensor "+a[r]+". Correction "+experiment.signed(change)+". Diagonal "+d+".",
+   svg:experiment.bars("Degree "+r+" comparison",[["Tensor",a[r]],["Correction",change],["Diagonal",d]])};
+});
+</script>
+</body>
+</html>

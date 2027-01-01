@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>781 · Why does the source insert h minus the identity? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-79">Volume VIII</a>
+<a href="curriculum.html#unit-79">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 781 · Read the Satake equation at each rank</p>
+<h1>Why does the source insert h minus the identity?</h1>
+<p>In the last ten lessons we translated a form by a matrix at a single prime. An entrywise insertion appears to destroy invertibility at every other place. Read two adjacent definitions in the pinned gln source and reconstruct the exact repair.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-satake-source.html#matrix-at-one-place">Inserting one local matrix</a></p>
+<p>Use a number field E and a finite place v, meaning a nonzero prime ideal of its integers. In gln at revision 9924a353, open <code>GaussianModel/Ramanujan/Statement.lean</code> lines 38–50. The map <code>adeleAt</code> puts x in the v component with zeros everywhere else. Denote this map by ι and apply it entrywise to matrices. Use the <a href="concepts/book-adelic-lift.html#adelic-matrix-group">adelic group test</a> and the <a href="concepts/book-reciprocity-source.html#formal-reading-record">source reading record</a>.</p>
+<figure>
+<svg viewBox="0 0 400 188" role="img" aria-label="Only the difference matrix is inserted with zero values elsewhere. In the next operation add the same identity in every component. Check the result at the real place as well." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Inserting a local change at three</text>
+<text x="102" y="62" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">h</text>
+<line x1="25" y1="80" x2="25" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="80" x2="35" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="25" y1="165" x2="35" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="180" y2="165" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="80" x2="170" y2="80" stroke="#08614e" stroke-width="2"/>
+<line x1="180" y1="165" x2="170" y2="165" stroke="#08614e" stroke-width="2"/>
+<text x="67" y="108" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<text x="137" y="108" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<text x="67" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="137" y="150" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<text x="296" y="62" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">h minus I</text>
+<line x1="219" y1="80" x2="219" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="80" x2="229" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="219" y1="165" x2="229" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="374" y2="165" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="80" x2="364" y2="80" stroke="#a44320" stroke-width="2"/>
+<line x1="374" y1="165" x2="364" y2="165" stroke="#a44320" stroke-width="2"/>
+<text x="261" y="108" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="331" y="108" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<text x="261" y="150" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<text x="331" y="150" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>Only the difference matrix is inserted with zero values elsewhere. In the next operation add the same identity in every component. Check the result at the real place as well.</figcaption>
+</figure>
+<h2>Which formula defines «matrixAt»?</h2>
+<p class="math" data-tex-display="M_v(h)=I+\iota(h-I)" style="--fit:10.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>I</mi><mo>+</mo><mi>ι</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M_v(h)=I+\iota(h-I)</annotation></semantics></math></span></p>
+<p>Evaluate at v and at any different place. Prove multiplicativity without assuming that h commutes with another matrix g. Match the proof with line 48 and the corresponding line of <code>Challenge.lean</code>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At v the difference is h−I, so the result is h. Elsewhere it is zero and the result is I. Mapping h itself entrywise would leave singular zero matrices.</p>
+<p>Expand gh−I as (g−I)+(h−I)+(g−I)(h−I). The scalar insertion preserves addition and multiplication, hence products of matrices by finite summation. Adding I after insertion gives Mᵥ(g)Mᵥ(h) in that order. This also inserts the correct inverse. Line 48 records the expansion and line 7834 of the pinned target has the same step. The file comparison checks the spelling and location of this argument.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A scalar insertion takes the multiplicative identity to an idempotent supported at one place. The added matrix identity repairs precisely those components on which that idempotent vanishes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the two rules</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">entrywise h</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">corrected</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">three</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">h</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">h</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">five</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">zero</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">I</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">real</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">zero</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">I</text>
+</svg>
+<figcaption>A scalar insertion takes the multiplicative identity to an idempotent supported at one place. The added matrix identity repairs precisely those components on which that idempotent vanishes.</figcaption>
+</figure>
+</details>
+<p class="reason">The local maximal compact subgroup can now act on any global input without changing its other components. We will check the quantifier in the invariance condition.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Insert g with rows (1,1),(0,1) and h above, both at three. Give the two ordered products at three and at five. Now insert h at five alone. What changes about commutation?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At the same place ordinary matrix multiplication survives. At separate places each nonidentity component meets an identity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At three the upper right entries of gh and hg are 3 and 5, with diagonal 3,1. At five both products are I. If h moves to five, both products have g at three and h at five, so they commute. No commutativity was assumed in the expansion.</p>
+<p class="answer-note">The source links are pinned to a Git object. Checking definitions and a displayed algebraic argument gives reading evidence. It does not establish that a Lean project elaborates or that a larger theorem is proved.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L38-L50">gln · Statement.lean 38–50, one matrix at one place</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7824-L7851">gln · Challenge.lean 7824–7851, the target definitions</a>
+<a href="https://mathweb.ucsd.edu/~apollack/204C_Spring_2025.pdf#page=14">Aaron Pollack · Introduction to Modular and Automorphic Forms, adelic matrix groups</a></p>
+<div class="book-links">
+<a href="workshop-read-a-formal-match.html">Review · 490 · Workshop · Defend one line of reciprocity</a>
+<a href="workshop-change-the-vector.html">Previous · 780 · Workshop · Change the vector and audit the series</a>
+<a href="invariance-at-every-input.html">Next · 782 · Can one sample establish unramifiedness?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

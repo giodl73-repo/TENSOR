@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>728 · Why can a unitary operator model fail the unit-circle test? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="spectra-book.html#unit-73">Volume VIII</a>
+<a href="curriculum.html#unit-73">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume VIII · Lesson 728 · Build the two Satake parameters</p>
+<h1>Why can a unitary operator model fail the unit-circle test?</h1>
+<p>A unitary representation preserves lengths under every group element. A spherical sum combines several such elements. Does this force its two normalized parameters onto the unit circle? Test a number only slightly larger than the expected bound.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-unramified-series.html#unitary-versus-tempered">Unitarity and the unramified tempered test</a></p>
+<p>Assume central action d=1. The <a href="concepts/book-spherical-algebra.html#spherical-adjoint">adjoint identity</a> makes τ real and unitarity gives |τ|≤p+1. Use the standard unramified tempered criterion stated in the reading. For an irreducible spherical representation the test is |u|=|v|=1 in the normalized convention. We will prove the equivalent inequality on τ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Twice the square root of five lies just below 4.5. Squaring avoids deciding that comparison with rounded values. All three rows pass the sum bound six." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A small difference at five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">τ</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">τ²</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">test vs 20</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">16</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">inside</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9/2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">81/4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">outside</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">outside</text>
+</svg>
+<figcaption>Twice the square root of five lies just below 4.5. Squaring avoids deciding that comparison with rounded values. All three rows pass the sum bound six.</figcaption>
+</figure>
+<h2>Which bound is equivalent to unit parameters?</h2>
+<p class="math" data-tex-display="|\tau|\le 2\sqrt p" style="--fit:22.23cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>τ</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>2</mn><msqrt><mi>p</mi></msqrt></mrow><annotation encoding="application/x-tex">|\tau|\le 2\sqrt p</annotation></semantics></math></span></p>
+<p>For a unit parameter u use v=u⁻¹ and write the sum by a cosine. Conversely solve the normalized quadratic with real sum and product one. At five recover the pair with τ=9/2 and compare it with the <a href="concepts/book-unramified-series.html#principal-series-exception">exceptional ratios</a>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Writing u as exp(iθ) makes τ=2√p cos θ. Conversely every real number in the indicated interval has that form, giving a unit pair by the monic quadratic. At the endpoints the pair repeats. For τ=9/2 at five the discriminant of the normalized quadratic is 81/20−4=1/20. The two roots are √5/2 and 2/√5. Their ratio 5/4 is outside the exceptional set.</p>
+<p>The supplied complementary-series theorem says the normalized induction of |·|⁻ˢ and |·|ˢ is unitarizable for 0&lt;s&lt;1/2. Taking 5ˢ=√5/2 meets these inequalities. This gives an actual irreducible unitary example failing the stronger test.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The constant representation also fails the unit-pair test at five. The worked example shows the distinction even away from the reducible ratio." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three levels of evidence</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unitary</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">τ² ≤ 36</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">triangle bound</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">tempered</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">τ² ≤ 20</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">unit pair</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">example</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">between</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">81/4</text>
+</svg>
+<figcaption>The constant representation also fails the unit-pair test at five. The worked example shows the distinction even away from the reducible ratio.</figcaption>
+</figure>
+<div class="lab">
+<h3>Separate two tests at the endpoints</h3>
+<p>For central value one choose a real first eigenvalue given in halves. Compare its square with 4p and with (p+1)². In particular try 9/2 at five and 7/2 at three before deciding whether a weaker test implies the stronger one.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<label>Value<select>
+<option value="9">9/2</option><option value="7">7/2</option><option value="0">0</option><option value="4">2</option><option value="8">4</option><option value="10">5</option><option value="12">6</option><option value="16">8</option><option value="18">9</option><option value="-8">−4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Sum bound passes. Unit pair no.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Sum bound passes. Unit pair no." font-family="system-ui, sans-serif">
+<text x="200" y="27" fill="#133830" font-size="18" text-anchor="middle">Two intervals at 5</text>
+<line x1="24" y1="138" x2="376" y2="138" stroke="#acc4b3" stroke-width="1.5"/>
+<line x1="92" y1="87" x2="92" y2="164" stroke="#a44320" stroke-width="3"/>
+<text x="92" y="74" fill="#a44320" font-size="18" text-anchor="middle">−6</text>
+<text x="119.50155281000757" y="204" fill="#08614e" font-size="16" text-anchor="middle">−2√5</text>
+<line x1="308" y1="87" x2="308" y2="164" stroke="#a44320" stroke-width="3"/>
+<text x="308" y="74" fill="#a44320" font-size="18" text-anchor="middle">6</text>
+<text x="280.4984471899924" y="204" fill="#08614e" font-size="16" text-anchor="middle">2√5</text>
+<line x1="119.50155281000757" y1="138" x2="280.4984471899924" y2="138" stroke="#08614e" stroke-width="8"/>
+<circle cx="281" cy="138" r="8" fill="#a44320"/>
+</svg>
+<figcaption>The long gray line is the real axis. The wider interval bounded by the rust ticks passes the sum bound. The green interval gives the unit-circle test. A dot marks the chosen value.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The assumption d=1 simplified the comparison. Next remove a phase from the central character and follow exactly which measurements survive a twist.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three decide whether τ=7/2 with d=1 passes each bound. Find the normalized roots and justify whether the same complementary-series input applies. What happens at τ=4?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The sum of the roots is 7/(2√3). The discriminant is 1/12. At the second value compare with the pair producing the constant function.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square 49/4 exceeds 12 and is below 16. The roots are 2/√3 and √3/2, with 1&lt;2/√3&lt;√3, so the same theorem applies. At 4 the pair is √3,1/√3. Its ratio is 3 and the strict complementary range ends. The constant line gives a unitary spherical example there.</p>
+<p class="answer-note">A theorem asserting temperedness for a particular global source would use additional hypotheses. The elementary estimate and this local example alone decide no global conjecture.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%282%29.pdf#page=2">Michael Harris · Automorphic representations of inner forms of GL(2), reducibility and spherical vectors</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=66">Leonard Tomczak · Automorphic Notes, unitarity</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/QualPrepAutomorphic.pdf#page=73">Leonard Tomczak · Automorphic Notes, spherical representations</a>
+<a href="https://web.math.princeton.edu/sarnak/FieldNotesCurrent.pdf#page=5">Peter Sarnak · Notes on the generalized Ramanujan conjectures, §1</a></p>
+<div class="book-links">
+<a href="the-adjoint-moves-the-center.html">Review · 718 · When is a neighbor sum self-adjoint?</a>
+<a href="a-constant-hidden-in-induction.html">Previous · 727 · Is a repeated parameter the reducible case?</a>
+<a href="rotate-the-central-character.html">Next · 729 · Which measurements survive a common twist?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,k) {
+  const {label,line,point,green,rust}=experiment;
+  const X=x=>200+18*x,h=2*Math.sqrt(p),v=k/2;
+  let svg=label(200,27,"Two intervals at "+p)+line(24,138,376,138);
+  for(const s of [-1,1]){
+   const m=s*(p+1);
+   svg+=line(X(m),87,X(m),164,rust,3)+label(X(m),74,experiment.signed(m),rust);
+   svg+=label(X(s*h),204,s>0?"2√"+p:"−2√"+p,green,16);
+  }
+  svg+=line(X(-h),138,X(h),138,green,8)+point(X(v),138,8,rust);
+  return {message:"Sum bound "+(Math.abs(v)<=p+1?"passes":"fails")+". Unit pair "+(Math.abs(v)<=h?"yes":"no")+".",svg};
+});
+</script>
+</body>
+</html>
