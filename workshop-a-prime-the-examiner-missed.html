@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1180 · Workshop · Design the examiner’s missing test · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Workshop 1180 · Chebotarev and finite-image recovery</p>
+<h1>Workshop · Design the examiner’s missing test</h1>
+<p>An examiner rejects a report because one group element has never appeared. The report concerns complex characters. Decide whether the rejection is justified, then design a second exam where the missing observation really is decisive.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#inverse-class-completion">Using inversion to complete a complex character sample</a></p>
+<p>Use the cyclotomic field of fifth roots of unity. Each unramified prime p gives the arithmetic exponent p modulo five in the four-element group {1, 2, 3, 4}. Every conjugacy class is a singleton. Recall the <a href="concepts/book-character-multiplicity.html#invariant-hom-average">inverse and complex conjugate relation</a> for a finite group character.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The exponent 3 is missing. Its inverse already has a usable observation. The convention is fixed on both sides of the comparison." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Record the actual prime classes</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">residue</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inverse</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">19</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The exponent 3 is missing. Its inverse already has a usable observation. The convention is fixed on both sides of the comparison.</figcaption>
+</figure>
+<h2>Can the fourth equality be deduced?</h2>
+<p class="math" data-tex-display="\chi(3)=\overline{\chi(2)}" style="--fit:17.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>χ</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mrow><mi>χ</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\chi(3)=\overline{\chi(2)}</annotation></semantics></math></span></p>
+<p>Assume two complex characters agree at the three recorded primes. Justify the displayed equation, decide equality on the whole group and give an example showing why the same deduction would fail for arbitrary functions.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A finite-order complex matrix has roots of unity as eigenvalues. Inverting it conjugates each eigenvalue and therefore its trace. Since 2·3 = 1 modulo five, agreement at 2 supplies agreement at 3. The records now determine equality everywhere, and hence isomorphism.</p>
+<p>For arbitrary class functions a missing singleton is independent. The zero function and the indicator of 3 agree at all the observed residues but differ at 3. The examiner must identify the kind of data before deciding whether the objection stands.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="A character value at either middle element determines the other by complex conjugation. The outer two elements are their own inverses." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Inversion modulo five</text>
+<line x1="83" y1="89" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="78.03" y1="178.32" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="87.97" y1="178.32" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="161" y1="89" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="229.71" y1="183.3" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="237.48" y1="177.12" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="239" y1="89" x2="161" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="162.52" y1="177.12" x2="161" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="170.29" y1="183.3" x2="161" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="317" y1="89" x2="317" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="312.03" y1="178.32" x2="317" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="321.97" y1="178.32" x2="317" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<rect x="61" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="61" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="139" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="139" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="217" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="217" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="295" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="295" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>A character value at either middle element determines the other by complex conjugation. The outer two elements are their own inverses.</figcaption>
+</figure>
+<div class="lab">
+<h3>What does the inverse tell us?</h3>
+<p>Choose a group of exponents. Withhold one unit residue and keep the other three. Can the values of a complex character at the observed classes determine the missing value by inversion?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Modulus<select>
+<option value="5">5</option><option value="8">8</option>
+</select></label>
+<label>Hide position<select>
+<option value="2">Third</option><option value="0">First</option><option value="1">Second</option><option value="3">Fourth</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Hidden 3. Inverse 2. Recover by conjugation.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Hidden 3. Inverse 2. Recover by conjugation." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">Inversion among units</text>
+<text x="64" y="67" fill="#08614e" font-size="19" text-anchor="middle">1</text>
+<line x1="64" y1="83" x2="64" y2="180" stroke="#08614e" stroke-width="2"/>
+<circle cx="64" cy="180" r="5" fill="#08614e"/>
+<text x="64" y="212" fill="#133830" font-size="19" text-anchor="middle">1</text>
+<text x="155" y="67" fill="#08614e" font-size="19" text-anchor="middle">2</text>
+<line x1="155" y1="83" x2="246" y2="180" stroke="#08614e" stroke-width="2"/>
+<circle cx="246" cy="180" r="5" fill="#08614e"/>
+<text x="155" y="212" fill="#133830" font-size="19" text-anchor="middle">2</text>
+<text x="246" y="67" fill="#a44320" font-size="19" text-anchor="middle">3</text>
+<line x1="246" y1="83" x2="155" y2="180" stroke="#a44320" stroke-width="4"/>
+<circle cx="155" cy="180" r="5" fill="#a44320"/>
+<text x="246" y="212" fill="#133830" font-size="19" text-anchor="middle">3</text>
+<text x="337" y="67" fill="#08614e" font-size="19" text-anchor="middle">4</text>
+<line x1="337" y1="83" x2="337" y2="180" stroke="#08614e" stroke-width="2"/>
+<circle cx="337" cy="180" r="5" fill="#08614e"/>
+<text x="337" y="212" fill="#133830" font-size="19" text-anchor="middle">4</text>
+</svg>
+<figcaption>Arrows connect each unit to its inverse. Follow the strand from the missing input and ask whether it lands at any observed residue.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">At the next stage we change coefficients. Before transporting this reasoning, we will ask which properties depend on complex numbers and which tests still make sense in a finite field.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Now take the units modulo eight, with primes 17, 19 and 7. In the order 1, 3, 5, 7 use two line characters a = (1, −1, 1, −1) and b = (1, 1, −1, −1). Compare the representations with characters 1 + a and b + ab. Identify the missing class, explain why inversion cannot supply it and propose one new unramified prime. Certify your decision by the two readings there.</p>
+<p><strong>Scoring.</strong> Award two points for coverage and inversion, two for each character computation, one for an admissible new prime and one for the two distinguishing readings.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each unit squares to 1 modulo eight. Multiply the rows entry by entry before adding. A prime congruent to 5 can be chosen above 10.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The observed residues are 1, 3 and 7. Inversion fixes each, so 5 remains missing. The two characters are (2, 0, 2, 0) and (2, 0, −2, 0). They agree at all three observed classes. At 13, congruent to 5 modulo eight, their readings are 2 and −2. This extra test distinguishes genuine representations. The line assignments are valid since 3 and 5 are independent involutions with product 7.</p>
+<p class="answer-note">A class cover is a sufficient general certificate. A smaller certificate needs a proof that the additional relations used really hold for the objects under examination.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2015fa/LectureNotes20.pdf#page=2">Andrew Sutherland · The Artin map, §20.2, cyclotomic Frobenius over the rationals</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="a-direction-the-cubic-misses.html">Review · 1167 · Which Frobenius does the Lean question ask for?</a>
+<a href="a-list-that-misses-the-turns.html">Previous · 1179 · Can Lean certify a false positive?</a>
+<a href="a-reflection-turns-into-a-shear.html">Next · 1181 · What happens to a mirror in characteristic two?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,r) {
+  const u=m===5?[1,2,3,4]:[1,3,5,7];
+  const inv=u.map(x=>u.findIndex(q=>x*q%m===1));
+  const X=i=>64+91*i;
+  let svg=experiment.label(200,28,"Inversion among units",experiment.ink,18);
+  for(let i=0;i<4;i++){
+   const color=i===r?experiment.rust:experiment.green;
+   svg+=experiment.label(X(i),67,u[i],color,19)+experiment.line(X(i),83,X(inv[i]),180,color,i===r?4:2)+experiment.point(X(inv[i]),180,5,color)+experiment.label(X(i),212,u[i],experiment.ink,19);
+  }
+  return {message:"Hidden "+u[r]+". Inverse "+u[inv[r]]+". "+(inv[r]===r?"No help from inversion.":"Recover by conjugation."),svg};
+});
+</script>
+</body>
+</html>

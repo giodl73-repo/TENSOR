@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1156 · How do we certify a list of six signs? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1156 · A cubic as a finite Galois action</p>
+<h1>How do we certify a list of six signs?</h1>
+<p>A program labels the three rotations positive and the three mirrors negative. Counting three plus signs and three minus signs would allow many corrupt tables. Test the two properties a later calculation will actually use.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#lean-six-signs">Testing a sign rule on the triangle group</a></p>
+<p>Reuse <code>Tip</code>, <code>Move</code>, <code>act</code> and <code>compose</code> from the <a href="concepts/book-triangle-character.html#lean-triangle-action">triangle action</a>. A name should identify a unique permutation. A sign assigned to a product must be the product of the two assigned signs. Start with r sending a to b to c to a and s exchanging b and c.</p>
+<figure>
+<svg viewBox="0 0 400 347" role="img" aria-label="No two rows share the ordered pair of images. There are only three choices for the first image and two remaining choices for the second." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the first two images</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">move</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">a goes to</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">b goes to</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">r</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">r²</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">s</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="252" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">rs</text>
+<rect x="109" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="278" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<rect x="201" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="278" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="293" y="252" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="278" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="293" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="319" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">r²s</text>
+<rect x="109" y="293" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="319" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="201" y="293" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="319" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<rect x="293" y="293" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="319" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>No two rows share the ordered pair of images. There are only three choices for the first image and two remaining choices for the second.</figcaption>
+</figure>
+<h2>Why are two input letters sufficient?</h2>
+<p class="math" data-tex-display="\epsilon(gh)=\epsilon(g)\epsilon(h)" style="--fit:12.49cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ϵ</mi><mo stretchy="false">(</mo><mi>g</mi><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ϵ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>ϵ</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\epsilon(gh)=\epsilon(g)\epsilon(h)</annotation></semantics></math></span></p>
+<p>Compare r with rs on a alone, then on a and b. Compute (rs)(r²s) using sr = r²s. Does the proposed product sign agree? Would a constant sign rule pass that same product equation?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Both r and rs send a to b. Their images of b are c and a respectively. Two distinct images force the third because the map permutes the letters. The Lean proof <code>moves_apart</code> checks the implication on all ordered pairs of constructors.</p>
+<p>Using sr² = rs gives (rs)(r²s) = r². Both signs on the left are −1 and the product has sign 1. The proof <code>sign_product</code> checks all 36 pairs. A constant assignment of +1 would pass that theorem too. The explicit values on r and s and their geometric meanings select the intended sign.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="The composition is the reverse turn r². Read the images in the first two columns and find the matching row above." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The product of two mirrors</text>
+<line x1="122" y1="89" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="268.01" y1="186.59" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="273.29" y1="178.18" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="123.52" y1="177.12" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.29" y1="183.3" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="201.52" y1="177.12" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="209.29" y1="183.3" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+</svg>
+<figcaption>The composition is the reverse turn r². Read the images in the first two columns and find the matching row above.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def signMove : Move → Int
+  | .e | .r | .rr =&gt; 1
+  | .s | .rs | .rrs =&gt; -1
+
+theorem moves_apart (g h : Move) :
+    act g .a = act h .a → act g .b = act h .b → g = h := by
+  cases g &lt;;&gt; cases h &lt;;&gt; simp [act, word, turn, mirror]
+
+theorem sign_product (g h : Move) :
+    signMove (compose g h) = signMove g * signMove h := by
+  cases g &lt;;&gt; cases h &lt;;&gt; decide</code></pre>
+</details>
+<p class="reason">With names, composition and parity separated, we can check the action in a second coordinate system. The roots themselves will no longer be needed for every calculation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A data entry error changes only the value at s from −1 to +1. Exhibit a pair whose product law fails. Find a pair involving s on both sides of a multiplication that would miss the error.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>One factor can be r, which retains its positive sign. Then try squaring s.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair (r, s) has product rs, still assigned −1, but the proposed factors now multiply to +1. The pair (s, s) gives e, assigned +1. Squaring either of the two possible signs gives +1, so that check sees no difference.</p>
+<p class="answer-note">The Lean code checks a labeling on six known moves. It uses the earlier mathematical identification of these moves with the Galois action of the chosen cubic.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/">Theorem Proving in Lean 4 · Induction and recursion</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-word-acts-twice.html">Review · 1143 · How can six words encode an action?</a>
+<a href="the-orbit-and-the-odd-move.html">Previous · 1155 · What forces all six permutations?</a>
+<a href="a-basis-made-of-root-differences.html">Next · 1157 · Can we run the cubic action with two registers?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

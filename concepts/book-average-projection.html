@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Averaging over a finite group · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1200 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XII · Unit 113</p>
+<h1>Averaging over a finite group</h1>
+<p>A group translates its own list of elements. Reindexing turns a sum of conjugates into a map compatible with the action when the group order is invertible.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../recovery-book.html#unit-113">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="reflection-unstable-kernel">
+<h3>A projection with a moving kernel</h3>
+<p>A projection onto W is a linear map into W that fixes W pointwise. Its kernel gives a complementary subspace. Symmetry of W alone does not force that particular kernel to be stable.</p>
+<p class="illustration">Under R(x, y) = (x + 2y, −y), the vertical line goes to the line through (2, −1). Both complement the horizontal line.</p>
+<p><a href="../the-reflection-moves-the-kernel.html">Apply it · 1121 · What is wrong with a perfectly good projection?</a></p>
+</article>
+<article class="card" id="averaged-reflection">
+<h3>Averaging a projection over an involution</h3>
+<p>If R² = I and W is stable, then P and RPR both project onto W. When 2 is invertible, their average fixes W, lands in W and commutes with R.</p>
+<p class="illustration">The vertical projection and its reflected copy send (0, 1) to (0, 0) and (2, 0). Their average sends it to (1, 0).</p>
+<p><a href="../average-the-two-drops.html">Apply it · 1122 · Where should the new projection land?</a></p>
+</article>
+<article class="card" id="left-translation-inverse">
+<h3>Left translation as a permutation</h3>
+<p>For fixed a in a group, the function g ↦ ag has inverse g ↦ a⁻¹g. On a finite group it therefore reorders the full list without omissions or repeats.</p>
+<p class="illustration">Adding 2 modulo 5 sends the list 0, 1, 2, 3, 4 to 2, 3, 4, 0, 1. Adding 3 reverses that shift.</p>
+<p><a href="../undo-a-left-translation.html">Apply it · 1123 · Why does moving every group element keep the list intact?</a></p>
+</article>
+<article class="card" id="projection-by-restriction">
+<h3>Recognizing a projection by its range and restriction</h3>
+<p>A linear map that lands in W and is the identity on W is a projection onto W. Once a vector lands there, a second application fixes it.</p>
+<p class="illustration">The unscaled sum of two projections onto the same line doubles each point already on that line. Dividing by two repairs the restriction.</p>
+<p><a href="../keep-the-target-fixed.html">Apply it · 1124 · Why is the average still a projection?</a></p>
+</article>
+<article class="card" id="equivariance-by-reindexing">
+<h3>Equivariance of the averaged projection</h3>
+<p>Conjugating each term gPg⁻¹ by h produces the term indexed by hg. The average over all group elements is unchanged, so the resulting operator commutes with every h.</p>
+<p class="illustration">If a group of order three has elements e, r and r², conjugation of the list of projections by r moves its labels cyclically.</p>
+<p><a href="../the-unchanged-average.html">Apply it · 1125 · Why does a translated average stay put?</a></p>
+</article>
+<article class="card" id="permutation-sum-certificate">
+<h3>A permutation certificate for a sum</h3>
+<p>Lean’s List.Perm relation records equality of two lists up to reordering, including multiplicity. Mapping both lists by the same integer function preserves equality of their sums.</p>
+<p class="illustration">The lists [2, 3, 1] and [1, 2, 3] have the same sum under every integer weighting. Replacing the last 1 by 2 can change the result.</p>
+<p><a href="../the-list-must-come-back.html">Apply it · 1126 · What exactly does a reindexing proof consume?</a></p>
+</article>
+<article class="card" id="maschke-stable-kernel">
+<h3>Maschke’s projection argument</h3>
+<p>For a finite group G and a field in which its order is invertible, every invariant subspace of a finite-dimensional representation has an invariant complement. Average a projection onto the subspace and take its kernel.</p>
+<p class="illustration">For a reflection of order two over the rationals, averaging the two conjugate drops gives a projection that commutes with the reflection.</p>
+<p><a href="../a-kernel-that-stays-put.html">Apply it · 1127 · Can every stable subspace be split off?</a></p>
+</article>
+<article class="card" id="simple-decomposition">
+<h3>Complete reducibility by dimension induction</h3>
+<p>A representation is completely reducible if it is a direct sum of simple representations. In finite dimension, if every invariant subspace has an invariant complement, repeatedly splitting a proper nonzero subspace decreases dimension in both branches.</p>
+<p class="illustration">The permutation action of the triangle group on complex triples splits into a constant line and a simple plane of coordinate sum zero.</p>
+<p><a href="../split-until-simple.html">Apply it · 1128 · Why does the splitting process stop?</a></p>
+</article>
+<article class="card" id="undo-group-order">
+<h3>Normalization on a subspace</h3>
+<p>The unscaled sum of m conjugated projections sends every w in the target to mw. A map undoing multiplication by m restores the identity there. This describes the normalization step alone.</p>
+<p class="illustration">If multiplication by the group order sends every point to zero on a nonzero space, no function can undo it on every vector.</p>
+<p><a href="../the-missing-scalar-in-lean.html">Apply it · 1129 · Which line of the proof needs division?</a></p>
+</article>
+<article class="card" id="order-two-shear">
+<h3>A nonsplit action of a finite group</h3>
+<p>In characteristic two the unit shear has order two. Its sole invariant line is the horizontal line. Hence it gives a representation of a finite group with a submodule that cannot split off.</p>
+<p class="illustration">The two other lines in the binary plane are exchanged. No choice of projection with that horizontal image can commute with the shear.</p>
+<p><a href="../workshop-three-lines-on-trial.html">Apply it · 1130 · Can you rule out every possible repair?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

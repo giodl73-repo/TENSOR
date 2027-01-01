@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1198 · Can a displacement measure an extension? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-12">Recovery path · 47 of 48</a>
+<a aria-label="Previous on the Recovery path · 1196 · What does the short Lean proof actually consume?" href="assemble-the-multiplicity-proof.html#recovery-track">Previous · 1196</a>
+<a aria-label="Next on the Recovery path · 1199 · Which direction survives the proof checker?" href="a-correct-implication-and-its-failed-converse.html#recovery-track">Next · 1199</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1198 · A reconstruction theorem with limits</p>
+<h1>Can a displacement measure an extension?</h1>
+<p>The trace meter is stuck at two, although the upper channel sometimes moves. You can mark a unit on the fixed line and a unit in the quotient. Find a measurement that gives the same reading for every lift of the marked quotient unit.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#lift-displacement">Displacement of a quotient lift</a></p>
+<p>Over the complex numbers let the group of integer pairs act by T(m, n)(x, y) = (x + (m + 2n)y, y). The first axis is fixed pointwise. The quotient records y and is trivial as an action. Recall the <a href="concepts/book-triangular-extensions.html#no-equivariant-section">need for a compatible section</a> if the extension splits.</p>
+<figure>
+<svg viewBox="0 0 400 309" role="img" aria-label="Track a lift at height one under successive applications of (1, 0). Each step adds the marked horizontal vector u = (1, 0)." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A quotient unit under repeated moves</text>
+<line x1="26" y1="199" x2="377" y2="199" stroke="#48695d" stroke-width="1.5"/>
+<line x1="46" y1="45" x2="46" y2="244" stroke="#48695d" stroke-width="1.5"/>
+<line x1="46" y1="101" x2="46" y2="199" stroke="#bdcfc0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="46" cy="199" r="3" fill="#48695d"/>
+<text x="46" y="221" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<circle cx="46" cy="101" r="6" fill="#08614e"/>
+<text x="46" y="88" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="146.67" y1="101" x2="146.67" y2="199" stroke="#bdcfc0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="146.67" cy="199" r="3" fill="#48695d"/>
+<text x="146.67" y="221" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<line x1="46" y1="101" x2="146.67" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="137.99" y1="105.97" x2="146.67" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="137.99" y1="96.03" x2="146.67" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="146.67" cy="101" r="6" fill="#a44320"/>
+<text x="146.67" y="88" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="247.33" y1="101" x2="247.33" y2="199" stroke="#bdcfc0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="247.33" cy="199" r="3" fill="#48695d"/>
+<text x="247.33" y="221" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<line x1="146.67" y1="101" x2="247.33" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="238.66" y1="105.97" x2="247.33" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="238.66" y1="96.03" x2="247.33" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="247.33" cy="101" r="6" fill="#a44320"/>
+<text x="247.33" y="88" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="348" y1="101" x2="348" y2="199" stroke="#bdcfc0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="348" cy="199" r="3" fill="#48695d"/>
+<text x="348" y="221" font-size="17" fill="#133830" text-anchor="middle">3</text>
+<line x1="247.33" y1="101" x2="348" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="339.32" y1="105.97" x2="348" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<line x1="339.32" y1="96.03" x2="348" y2="101" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="348" cy="101" r="6" fill="#a44320"/>
+<text x="348" y="88" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="200" y="266" font-size="16" fill="#48695d" text-anchor="middle">Step above each dot</text>
+<text x="200" y="291" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">Height stays at 1</text>
+</svg>
+<figcaption>Track a lift at height one under successive applications of (1, 0). Each step adds the marked horizontal vector u = (1, 0).</figcaption>
+</figure>
+<h2>Can changing the lift erase the reading?</h2>
+<p class="math" data-tex-display="g(v+tu)-(v+tu)=gv-v" style="--fit:7.19cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>t</mi><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>t</mi><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mi>v</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">g(v+tu)-(v+tu)=gv-v</annotation></semantics></math></span></p>
+<p>Test the lifts (0, 1) and (5, 1) at g = (1, 2). Explain why their displacements agree. For a general extension of two trivial lines show that c(gh) = c(g) + c(h). How does a nonzero reading rule out a splitting?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both lifts move by (5, 0). Generally gv − v is in the fixed line because the quotient unit is fixed. Replacing v by v + tu adds g(tu) − tu = 0 to this displacement. Also ghv − v = g(hv − v) + (gv − v), and the first term is hv − v because it belongs to the trivial submodule. This proves additivity.</p>
+<p>A splitting would supply a lift fixed under every element. Its readings would all be zero, and independence of the lift would make them zero for every lift. Conversely if all readings vanish, the chosen lift spans a stable complementary line. The reading five therefore detects a nonsplit extension.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="An element with zero reading does not certify splitting. In this family readings on the two generators determine all the others by additivity." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same traces, different response</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c(m, n)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0, 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2, −1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 2</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+</svg>
+<figcaption>An element with zero reading does not certify splitting. In this family readings on the two generators determine all the others by additivity.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find an element that separates the extensions</h3>
+<p>Use the displacements 2m − n and 2m + n. Find a nonzero group element acting trivially on just one system. Then change the horizontal coordinate of the quotient lift.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First m<select>
+<option value="1">1</option><option value="0">0</option><option value="-1">−1</option><option value="2">2</option>
+</select></label>
+<label>Second n<select>
+<option value="2">2</option><option value="-2">−2</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Lift x<select>
+<option value="0">0</option><option value="3">3</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Displacements 0 and 4. One action is the identity here.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Displacements 0 and 4. One action is the identity here." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Coordinates and displacements</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">First x</text>
+<circle cx="165" cy="70.75" r="4" fill="#08614e"/>
+<text x="172" y="76.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Second x</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">4</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">First shift</text>
+<circle cx="165" cy="165.75" r="4" fill="#08614e"/>
+<text x="172" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Next shift</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">4</text>
+</svg>
+<figcaption>The first two bars locate the moved points at height one. The last two are their displacements from the same starting coordinate.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The numerical reading uses marked units. Rescaling the first coordinate can multiply every reading by the same nonzero factor. To distinguish unmarked actions, look for a group element that acts as the identity in only one of them.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare the actions with displacements c(m, n) = 2m − n and d(m, n) = 2m + n. Choose one group element separating them without marked coordinates. Then compare c with 3c. Do the same tests show those two actions are nonisomorphic?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve c(m, n) = 0 and keep m nonzero. For the rescaled example try a diagonal change of basis.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At (1, 2) the first action is the identity and the second shifts by four times the height. Conjugation cannot turn the identity into that shift. For 3c the zero set is unchanged and the map (x, y) ↦ (3x, y) intertwines c with 3c. The marked readings differ, but the unmarked representations are isomorphic.</p>
+<p class="answer-note">Independence of a lift used triviality of the submodule action. For a nontrivial action changing a lift by w changes the displacement by gw − w, and individual readings need additional interpretation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="no-fixed-lift-of-one.html">Review · 1119 · Can a single height refute every section?</a>
+<a href="different-maps-at-different-places.html">Previous · 1197 · Can local changes of basis disagree?</a>
+<a href="a-correct-implication-and-its-failed-converse.html">Next · 1199 · Which direction survives the proof checker?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,n,x) {
+  const u=x+2*m-n,v=x+2*m+n,c=u-x,d=v-x;
+  return {message:"Displacements "+experiment.signed(c)+" and "+experiment.signed(d)+". "+((!c)!==(!d)?"One action is the identity here.":"The identity test does not separate them here."),svg:experiment.bars("Coordinates and displacements",[["First x",u],["Second x",v],["First shift",c],["Next shift",d]])};
+});
+</script>
+</body>
+</html>

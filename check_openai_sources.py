@@ -146,6 +146,10 @@ def check_readings(data, guide):
     for number, file in enumerate(curriculum.lessons, 1):
         html = (ROOT / file).read_text(encoding="utf-8")
         links = readings(html)
+        if number in (1167, 1170, 1177, 1195, 1200):
+            block = "L294-L319" if number == 1167 else "L321-L339"
+            require(links == [BLOB + "lean/ComparatorChallenges/StrongArtin.lean#" + block],
+                    f"Review the Strong Artin comparison in {file}")
         if number in RETROSPECTIVE:
             require(links and html.count('class="source-case"') == 1, f"Missing comparison in {file}")
         if links:

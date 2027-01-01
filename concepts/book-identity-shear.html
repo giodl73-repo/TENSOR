@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The identity and the shear · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1200 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XII · Unit 111</p>
+<h1>The identity and the shear</h1>
+<p>The same trace appears in linear algebra, point counts and local factors. A simple experiment shows why even a perfect trace record can conceal a change of action.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../recovery-book.html#unit-111">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="shear-basis-test">
+<h3>A shear on two basis vectors</h3>
+<p>A horizontal shear adds a multiple of the second coordinate to the first. It fixes the horizontal axis pointwise. The unit shear adds one copy.</p>
+<p class="illustration">The unit shear sends (2, 3) to (5, 3). Doubling the entire input doubles the entire output.</p>
+<p><a href="../the-second-input.html">Apply it · 1101 · Which vector would you send?</a></p>
+</article>
+<article class="card" id="shear-orbit">
+<h3>The orbit under repeated shearing</h3>
+<p>An orbit here is the sequence of vectors obtained by applying the same map repeatedly, starting at step zero. The shear preserves height, so each horizontal displacement equals the first one.</p>
+<p class="illustration">Starting at (1, −2) gives (−1, −2), (−3, −2) and (−5, −2) after one, two and three steps.</p>
+<p><a href="../footsteps-of-a-column.html">Apply it · 1102 · How far does one column travel?</a></p>
+</article>
+<article class="card" id="lean-shear-pair">
+<h3>A pair of integers in Lean</h3>
+<p>The type Int × Int stores two signed integers. For a pair v, v.1 and v.2 retrieve the first and second components. An abbreviation gives a shorter name to an existing type.</p>
+<p class="illustration">At v = (2, −3), v.1 + v.2 evaluates to −1. Both coordinates of the output are negative.</p>
+<p><a href="../a-pair-with-negative-height.html">Apply it · 1103 · Can your program move left?</a></p>
+</article>
+<article class="card" id="shear-induction">
+<h3>Induction on the number of moves</h3>
+<p>Prove the claim for zero moves and show that its truth at an arbitrary n implies its truth at n + 1. Induction then supplies every natural exponent.</p>
+<p class="illustration">For a shear, one more move adds y to x + ny, giving x + (n + 1)y.</p>
+<p><a href="../a-shear-at-every-step.html">Apply it · 1104 · How do we prove the next step?</a></p>
+</article>
+<article class="card" id="shear-power-invariants">
+<h3>The two diagonal measurements of a triangular action</h3>
+<p>For an upper triangular two by two matrix with diagonal entries a and d, the trace is a + d and the determinant is ad. A change in the upper right entry alone affects neither.</p>
+<p class="illustration">The fourth power of the unit shear has upper right entry 4, trace 2 and determinant 1.</p>
+<p><a href="../every-trace-still-two.html">Apply it · 1105 · Could the determinant rescue the trace?</a></p>
+</article>
+<article class="card" id="lean-iterate-rewrite">
+<h3>Rewriting an induction hypothesis inside a function</h3>
+<p>In the successor case of a recursively defined iteration, first unfold the outer step. Then the induction hypothesis can replace the inner iterate by its coordinate formula.</p>
+<p class="illustration">The expression shear (steps shear n v) becomes shear (v.1 + n · v.2, v.2) after rewriting the inner value.</p>
+<p><a href="../inducting-over-the-machine.html">Apply it · 1106 · What is Lean still waiting for?</a></p>
+</article>
+<article class="card" id="fixed-space-shear">
+<h3>Fixed space of a linear action</h3>
+<p>For a linear map A, its fixed space consists of the solutions of Av = v. It is the kernel of A − I. Over a field its dimension counts independent fixed directions.</p>
+<p class="illustration">The shear fixes all (x, 0). These vectors form a line of dimension one over the rationals.</p>
+<p><a href="../how-big-is-the-fixed-set.html">Apply it · 1107 · Which vectors can stand still?</a></p>
+</article>
+<article class="card" id="fixed-space-transport">
+<h3>Transport of fixed vectors</h3>
+<p>An invertible linear map P satisfying PA = BP carries the fixed space of A isomorphically onto the fixed space of B. Its inverse carries fixed vectors back.</p>
+<p class="illustration">If A has a one-dimensional fixed space, every matrix obtained by an invertible change of coordinates has one too.</p>
+<p><a href="../change-the-labels-not-the-count.html">Apply it · 1108 · Can a change of axes hide the line?</a></p>
+</article>
+<article class="card" id="function-counterexample">
+<h3>A counterexample to equality of functions</h3>
+<p>If functions f and g are equal, then their values at any common input must be equal. An input with unequal outputs therefore proves f ≠ g.</p>
+<p class="illustration">The shear and identity disagree at (0, 1) even though both take (1, 0) to itself.</p>
+<p><a href="../a-witness-against-equality.html">Apply it · 1109 · How can one vector refute an equality?</a></p>
+</article>
+<article class="card" id="shifted-fixed-test">
+<h3>A shifted fixed-space test</h3>
+<p>For a proposed eigenvalue c, measure the dimension of the solutions Av = cv. Replacing A by a similar matrix transports this space by an invertible map.</p>
+<p class="illustration">The scalar matrix −I sends every vector to its negative. A nontrivial two by two Jordan block with diagonal −1 does so on only one line.</p>
+<p><a href="../workshop-beyond-the-trace.html">Apply it · 1110 · Which measurement survives a hidden basis?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

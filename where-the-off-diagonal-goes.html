@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1193 · Where did the off-diagonal block go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-11">Recovery path · 43 of 48</a>
+<a aria-label="Previous on the Recovery path · 1192 · Why can different chains give the same answer?" href="two-chains-one-inventory.html#recovery-track">Previous · 1192</a>
+<a aria-label="Next on the Recovery path · 1194 · What if the group has infinitely many elements?" href="characters-beyond-a-finite-group.html#recovery-track">Next · 1194</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1193 · A reconstruction theorem with limits</p>
+<h1>Where did the off-diagonal block go?</h1>
+<p>A proof of trace additivity could be just a statement about concatenating lists. The key is to show that the list being added really comes from the diagonal of the whole matrix. Let Lean extract that diagonal from a block matrix of arbitrary finite sizes.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#lean-trace-layers">Trace additivity in an adapted basis</a></p>
+<p>Index the first block by a type I and the quotient by J. The tagged type <code>Sum I J</code> keeps their names distinct even if both blocks use the number 1. In the <a href="concepts/book-modular-reflection.html#layer-polynomial-product">adapted basis</a>, A acts on the subspace and D on the quotient. B holds the coupling. The lower-left block is zero.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Read the highlighted entries. The quotient block includes the 4, which does not contribute to its trace. The coupling row contains 3 and −1." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A three-coordinate check</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">left</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">right 1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">right 2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">left</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">right 1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">right 2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>Read the highlighted entries. The quotient block includes the 4, which does not contribute to its trace. The coupling row contains 3 and −1.</figcaption>
+</figure>
+<h2>Which branch can a diagonal lookup enter?</h2>
+<p class="math" data-tex-display="\operatorname{tr}T=\operatorname{tr}A+\operatorname{tr}D" style="--fit:14.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>T</mi><mo>=</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>A</mi><mo>+</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}T=\operatorname{tr}A+\operatorname{tr}D</annotation></semantics></math></span></p>
+<p>Predict the trace of the example. For an index tagged <code>inl</code>, evaluate the block matrix at that index twice. Repeat for <code>inr</code>. Which mixed branch could a repeated index ever select?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The trace is 1 + (2 + 3) = 6. A repeated left index reads A and a repeated right index reads D. It cannot select a mixed branch. The Lean function <code>diagSum</code> forms its own list by evaluating the two inputs at the very same index.</p>
+<p>The proof expands the concatenation, simplifies each tagged lookup and separates the two sums. No premise about the entries of B is used. For a trace interpretation the lists should enumerate each block’s basis once. The displayed list identity itself even holds with repeated indices.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A tagged left index and a tagged right index cannot be equal. This excludes the coupling block without setting its entries to zero." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two tags</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">left i</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">A(i,i)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">same index</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">right j</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D(j,j)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">same index</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">both lists</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + 5</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">sum</text>
+</svg>
+<figcaption>A tagged left index and a tagged right index cannot be equal. This excludes the coupling block without setting its entries to zero.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def diagSum {I : Type} (xs : List I) (A : I → I → Int) :=
+  (xs.map (fun i =&gt; A i i)).sum
+
+def block {I J : Type} (A : I → I → Int) (B : I → J → Int)
+    (D : J → J → Int) : Sum I J → Sum I J → Int
+  | .inl i, .inl j =&gt; A i j
+  | .inl i, .inr j =&gt; B i j
+  | .inr _, .inl _ =&gt; 0
+  | .inr i, .inr j =&gt; D i j
+
+theorem trace_layers {I J : Type} (xs : List I) (ys : List J)
+    (A : I → I → Int) (B : I → J → Int) (D : J → J → Int) :
+    diagSum (xs.map Sum.inl ++ ys.map Sum.inr) (block A B D) =
+    diagSum xs A + diagSum ys D := by
+  simp [diagSum, List.map_map, Function.comp_def, block]</code></pre>
+</details>
+<p class="reason">Iteration proves trace equality with the semisimplification for each group element. To reverse this implication we will need a theorem separating the simple character functions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the displayed matrix and use a right-index list containing the first quotient coordinate twice and the second once. Compute both sides of the Lean identity. Is the common value now the true trace? Give the smallest repair.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Count every occurrence of the entry 2. A proof about lists can be correct for an unsuitable enumeration.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The full tagged list gives 1 + 2 + 2 + 3 = 8. The separated sums give 1 + (2 + 2 + 3) = 8 as well. This is not the trace 6. Remove one repeated index to recover the correct enumeration.</p>
+<p class="answer-note">The formal identity uses integer entries and explicit lists. The mathematical argument for a representation additionally requires a stable subspace so that D really represents the quotient action.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="zeroes-below-the-first-block.html">Review · 1189 · Which zeroes remove the extra terms?</a>
+<a href="two-chains-one-inventory.html">Previous · 1192 · Why can different chains give the same answer?</a>
+<a href="characters-beyond-a-finite-group.html">Next · 1194 · What if the group has infinitely many elements?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

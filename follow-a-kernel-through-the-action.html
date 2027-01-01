@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1132 · Where does the missing direction go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1132 · Schur’s lemma and character inner products</p>
+<h1>Where does the missing direction go?</h1>
+<p>The complex adapter with columns (1, i) and (i, −1) kept one direction and lost another. Test both lines under the appropriate rotation. Then determine which end of an arbitrary adapter can prevent a loss.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#intertwiner-subspaces">Invariant kernel and image</a></p>
+<p>Write A(g) for the action on the source V and B(g) for the action on the target W. Let T satisfy TA(g) = B(g)T for all g. The <a href="concepts/book-character-multiplicity.html#quarter-turn-intertwiner">quarter-turn example</a> has A = J and B = −J on the generator. The kernel consists of inputs sent to zero. The image contains precisely the possible outputs.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Read T down the sides. If the bottom left is zero, the bottom right is zero. If the lower left is reachable, so is its image under B." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Intertwining routes</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Av</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">apply A</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Tv</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">TAv</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">apply B</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Read T down the sides. If the bottom left is zero, the bottom right is zero. If the lower left is reachable, so is its image under B.</figcaption>
+</figure>
+<h2>Which assumption rules out a partial loss?</h2>
+<p class="math" data-tex-display="T(A(g)v)=B(g)T(v)" style="--fit:9.98cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>T</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(A(g)v)=B(g)T(v)</annotation></semantics></math></span></p>
+<p>Take v in the kernel. Then take an arbitrary output w = Tv. Write one line of reasoning for each invariant subspace. Which proof needs T to be nonzero?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For Tv = 0, the displayed expression is B(g)0 = 0, so A(g)v stays in the kernel. For w = Tv, we have B(g)w = T(A(g)v), again in the image. Neither assertion needs T to be nonzero.</p>
+<p>If T is nonzero, its kernel is proper and its image is nonzero. A simple source forces that kernel to vanish. A simple target forces the image to be the entire target. With both assumptions we obtain the isomorphism alternative in <a href="concepts/book-symmetry-proofs.html#schur-kernel">Schur’s lemma</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="For the kernel J(−i, 1) = (−1, −i) = −i(−i, 1). Check the output line with the opposite rotation." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The rank-one adapter</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">space</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">generator</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">action</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">kernel</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(−i, 1)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">J gives −i</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">image</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, i)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−J gives i</text>
+</svg>
+<figcaption>For the kernel J(−i, 1) = (−1, −i) = −i(−i, 1). Check the output line with the opposite rotation.</figcaption>
+</figure>
+</details>
+<p class="reason">A diagram that carries zero back to zero needs very few assumptions. We will formalize that part before using the full linear theory.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the trivial group consider the maps from a line into a plane given by t ↦ (t, 0) and from a plane onto a line given by (x, y) ↦ y. Which simplicity hypothesis holds for each? Which conclusion can fail?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Every subspace is stable for the trivial action.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The inclusion has simple source and is injective, but misses (0, 1). The projection has simple target and is surjective, but kills (1, 0). The plane is reducible in both examples.</p>
+<p class="answer-note">The two halves of the argument can be used separately. Calling every nonzero intertwiner invertible without checking both ends would be too strong.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="what-an-intertwiner-can-lose.html">Review · 374 · How much can a symmetry-preserving map forget?</a>
+<a href="the-quarter-turn-equations.html">Previous · 1131 · Can a mirror reverse a quarter-turn?</a>
+<a href="a-kernel-without-addition.html">Next · 1133 · Can the kernel step dispense with addition?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

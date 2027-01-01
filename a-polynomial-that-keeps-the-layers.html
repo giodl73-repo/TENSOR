@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1188 · What can be multiplied without a splitting? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-119">Volume XII</a>
+<a href="curriculum.html#unit-119">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1188 · Changing the coefficient field</p>
+<h1>What can be multiplied without a splitting?</h1>
+<p>A student proposes multiplying the characteristic polynomials of the layers. A second objects that a nonsplit action has no compatible direct sum. Determine which kind of basis the determinant calculation actually needs.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-modular-reflection.html#layer-polynomial-product">Characteristic polynomials along a filtration</a></p>
+<p>Choose a basis of a stable subspace W. Extend it to a basis of V by lifting a basis of V/W. The <a href="concepts/book-modular-reflection.html#binary-composition-series">binary shear</a> shows why the lifted vectors need not span a stable space. Use columns for images. Write A for the action on W, D for the quotient action and B for the parts of the lifted images landing in W.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The bottom-left block is zero because vectors of W stay in W. The upper-right block is free to retain the movement of the lifts." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The four matrix blocks</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">rows by columns</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">W</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">lifts</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">W</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">A</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">B</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">quotient</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">D</text>
+</svg>
+<figcaption>The bottom-left block is zero because vectors of W stay in W. The upper-right block is free to retain the movement of the lifts.</figcaption>
+</figure>
+<h2>Can an entry of B contribute to the determinant?</h2>
+<p class="math" data-tex-display="P_V(X)=P_W(X)\,P_{V/W}(X)" style="--fit:8.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>V</mi></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>P</mi><mi>W</mi></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>P</mi><mrow><mi>V</mi><mi mathvariant="normal">/</mi><mi>W</mi></mrow></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_V(X)=P_W(X)\,P_{V/W}(X)</annotation></semantics></math></span></p>
+<p>In XI − T inspect a nonzero determinant term. Which rows can the first dim W columns use? How many rows of W remain available for the other columns? Apply the answer twice to a three-step chain.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every first-block column must use one of the top rows. A determinant term uses distinct rows, so these columns exhaust all the top rows. The remaining columns must use the bottom rows. No entry of B participates. The surviving permutations act separately within the two blocks, and their signs multiply. This proves the product formula.</p>
+<p>For the binary shear this gives (X − 1)². Along a longer chain repeat the argument with the next invariant subspace and its quotient. Every successive factor contributes once, regardless of whether a complement exists.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="For an upper triangular matrix over the field of five elements, the first one and then the first two coordinate vectors give this chain when the diagonal is 2, 2, 3." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three one-dimensional factors</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">A possible chain</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="138.67" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="259.33" y="70" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="318.17" y="96" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">3</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Polynomial factors</text>
+<rect x="18" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">X − 2</text>
+<rect x="138.67" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">X − 2</text>
+<rect x="259.33" y="152" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="318.17" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">X − 3</text>
+</svg>
+<figcaption>For an upper triangular matrix over the field of five elements, the first one and then the first two coordinate vectors give this chain when the diagonal is 2, 2, 3.</figcaption>
+</figure>
+</details>
+<p class="reason">The determinant ignores the off-diagonal coupling. A shifted fixed-space test can still detect a coupling between equal eigenvalues.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the field of five elements use a matrix with rows (2, 1, 0), (0, 2, 1), (0, 0, 3). Compare its characteristic polynomial and its eigenspace for 2 with those of the diagonal matrix with the same diagonal.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Subtract 2I before solving the three coordinate equations. The polynomial can already be read from the chain.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both characteristic polynomials are (X − 2)²(X − 3). For the given matrix the first row after subtraction gives y = 0 and the second gives z = 0, leaving x free. The eigenspace has dimension one. For the diagonal matrix only z has to vanish, leaving dimension two.</p>
+<p class="answer-note">The polynomial product is valid for each group element preserving the chain. It does not supply the common invariant complement that would convert a filtration into an internal direct sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+
+<a href="peel-a-line-from-the-shear.html">Previous · 1187 · Can both layers be trivial while the action moves?</a>
+<a href="zeroes-below-the-first-block.html">Next · 1189 · Which zeroes remove the extra terms?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

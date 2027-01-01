@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1169 · Why compare coefficients instead of samples? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1169 · Frobenius at unramified primes</p>
+<h1>Why compare coefficients instead of samples?</h1>
+<p>Every proposed denominator gives one at the origin. A second test point would help, yet two different quadratic polynomials can still agree twice. Use all three coefficients and make the comparison exact.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#lean-plane-denominator">A coefficient certificate for local plane data</a></p>
+<p>Lean stores <code>Int × Int × Int</code> in increasing order of degree. Evaluate the <a href="concepts/book-cubic-action.html#cubic-plane-coordinates">plane action</a> on (1, 0) and (0, 1) to get columns u and v. Use them to obtain a row independently of the orbit lookup <code>byCycles</code>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The diagonal is the top of u and the bottom of v. The other two entries are needed for the determinant." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read columns for r</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">column</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">top</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bottom</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The diagonal is the top of u and the bottom of v. The other two entries are needed for the determinant.</figcaption>
+</figure>
+<h2>Which coefficient knows the sign?</h2>
+<p class="math" data-tex-display="1-(a+d)t+(ad-bc)t^2" style="--fit:8.17cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mi>t</mi><mo>+</mo><mo stretchy="false">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-(a+d)t+(ad-bc)t^2</annotation></semantics></math></span></p>
+<p>Write the columns as (a, c) and (b, d). Expand the determinant to justify the coefficient order. Compute the triple for r and for s. Locate the field selected by <code>.2.2</code> in the Lean code.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The product (1 − ta)(1 − td) minus (−tb)(−tc) gives the displayed expression. For r the trace is −1 and the determinant is 1. For s the columns are (1, −1) and (0, −1), giving trace zero and determinant −1.</p>
+<p>The nested pair is read as (constant, (linear, quadratic)). Thus <code>.2.2</code> selects the determinant. The first theorem compares all three fields with the orbit rule on all six words. The second compares the top coefficient with the sign that was computed in the cubic unit.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last column separates the mirrors from the two kinds of rotation. The middle column separates the identity from a nonidentity turn." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three exact comparisons</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">type</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">t</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">t²</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">mirror</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">turn</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last column separates the mirrors from the two kinds of rotation. The middle column separates the identity from a nonidentity turn.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def localCoeffs (g : Move) : Int × Int × Int :=
+  let u := onPlane g (1, 0)
+  let v := onPlane g (0, 1)
+  (1, -(u.1 + v.2), u.1 * v.2 - u.2 * v.1)
+
+def byCycles : Move → Int × Int × Int
+  | .e =&gt; (1, -2, 1)
+  | .r | .rr =&gt; (1, 1, 1)
+  | .s | .rs | .rrs =&gt; (1, 0, -1)
+
+theorem cycle_coefficients (g : Move) : localCoeffs g = byCycles g := by
+  cases g &lt;;&gt; decide
+
+theorem top_sign (g : Move) : (localCoeffs g).2.2 = signMove g := by
+  cases g &lt;;&gt; decide</code></pre>
+<div class="lab">
+<h3>Find two polynomials at one height</h3>
+<p>Predict which denominators agree at the selected t. Choose a reference move. The values are evaluations of polynomials, so no division is needed even at a zero.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Reference<select>
+<option value="1">Mirror</option><option value="0">Identity</option><option value="2">Turn</option>
+</select></label>
+<label>Input t<select>
+<option value="1">1</option><option value="0">0</option><option value="-1">−1</option><option value="2">2</option><option value="-2">−2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Value 0. Matches 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Value 0. Matches 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Evaluate the three rows</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Identity</text>
+<circle cx="165" cy="78.66666666666667" r="4" fill="#08614e"/>
+<text x="172" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Mirror</text>
+<circle cx="165" cy="142" r="4" fill="#a44320"/>
+<text x="172" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Turn</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">3</text>
+</svg>
+<figcaption>Compare the three heights. Count how many, including the reference, have the same value as your chosen row.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The algebra is finite and fully specified. Applying the answer at a prime still requires justification that this is the space on which Frobenius should act.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A sampler checks only t = 0 and t = 1. Which two rows in the table agree at both sample points? Separate them at t = −1. Explain why a test of only the leading coefficient would miss a different pair.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Evaluate the sum of the three coefficients at 1. At −1 change just the sign of the middle entry.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Identity and mirror both give 1 at zero and 0 at one. At −1 the identity gives 4 and the mirror gives 0. Checking the leading coefficient alone would miss the difference between identity and turn because both determinants are 1.</p>
+<p class="answer-note">Equality of polynomial coefficients proves a formal identity over the specified coefficient ring. It still does not distinguish a turn from its inverse in the plane.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=5">Adam Block · Artin L-Functions, the local determinant and induction</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-computations-of-one-trace.html">Review · 1159 · Can the two trace programs disagree?</a>
+<a href="multiply-one-factor-per-orbit.html">Previous · 1168 · Why does a moving orbit pay just one factor?</a>
+<a href="workshop-a-broken-orbit-at-twenty-three.html">Next · 1170 · Workshop · When two reduced roots collide</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (g,t) {
+  const vals=[(1-t)**2,1-t*t,1+t+t*t],v=vals[g];
+  return {message:"Value "+experiment.signed(v)+". Matches "+vals.filter(q=>q===v).length+".",svg:experiment.bars("Evaluate the three rows",[["Identity",vals[0]],["Mirror",vals[1]],["Turn",vals[2]]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1168 · Why does a moving orbit pay just one factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1168 · Frobenius at unramified primes</p>
+<h1>Why does a moving orbit pay just one factor?</h1>
+<p>A colleague knows only the factor degrees of a good reduction. She wants the entire local denominator of the complex plane action, including its quadratic term. Compute it directly from the orbits without building a diagonalizing matrix.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#permutation-denominator">The determinant for a cycle</a></p>
+<p>Write P for the action on the full complex permutation space. For the <a href="concepts/book-frobenius-test.html#separable-factor-orbits">cycle lengths read from factors</a>, define the denominator as D(t) = det(I − tP). We keep this polynomial separate from its reciprocal 1/D(t) and from the characteristic polynomial det(XI − P).</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="A matrix column moves to the next row. In the determinant expansion, taking any one moving entry forces the remaining entries to follow the whole cycle." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One three-cycle</text>
+<line x1="122" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="190.71" y1="183.3" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="198.48" y1="177.12" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="268.71" y1="183.3" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="276.48" y1="177.12" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="126.71" y1="178.18" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="131.99" y1="186.59" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+</svg>
+<figcaption>A matrix column moves to the next row. In the determinant expansion, taking any one moving entry forces the remaining entries to follow the whole cycle.</figcaption>
+</figure>
+<h2>Why do all intermediate powers disappear?</h2>
+<p class="math" data-tex-display="\det(I-tP_d)=1-t^d" style="--fit:10.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>I</mi><mo>−</mo><mi>t</mi><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>t</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\det(I-tP_d)=1-t^d</annotation></semantics></math></span></p>
+<p>For a cycle of length at least two, count the nonzero terms of the determinant expansion. The identity choice contributes 1. What sign accompanies the term choosing all d moving entries? Then handle the length-one case.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If a column uses its moving entry, the next column has lost its diagonal row. Repeating forces the full cycle. Its permutation sign is (−1) raised to d − 1 and its entry product is (−t)ᵈ. Together they give −tᵈ. For length one the single entry is 1 − t.</p>
+<p>Disjoint cycles give block matrices, so multiply the factors. The constant line has denominator 1 − t. Removing it gives (1 − t)² for three fixed points, 1 − t² for a swap with a fixed point and 1 + t + t² for a three-cycle.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The coefficient of t is minus the plane trace. The leading coefficient is the plane determinant. Together they offer two independent checks on the orbit calculation." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Local plane denominators</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">orbits</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">plane</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">59</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1, 1, 1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1 − t)²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1, 2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1 − t²</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1 + t + t²</text>
+</svg>
+<figcaption>The coefficient of t is minus the plane trace. The leading coefficient is the plane determinant. Together they offer two independent checks on the orbit calculation.</figcaption>
+</figure>
+</details>
+<p class="reason">The next lab computes these same coefficients by direct two-by-two arithmetic. That approach will catch a sign error that a quick check at t = 0 misses.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A five-letter action has a two-cycle and a three-cycle. Remove one global constant line. Find the resulting denominator and explain why a factor 1 − t still divides it. Predict the dimension of the fixed space after removal.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each orbit admits its own constant value. Divide out just one copy of 1 − t.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The quotient is (1 − t²)(1 + t + t²) = 1 + t − t³ − t⁴. The two orbit-constant vectors span a two-dimensional fixed space before removal. One dimension survives in the sum-zero subspace, giving the remaining factor 1 − t.</p>
+<p class="answer-note">The fixed dimension here equals the multiplicity of eigenvalue one because a finite permutation action over the complex numbers is diagonalizable. Arbitrary matrices can behave differently.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=5">Adam Block · Artin L-Functions, the local determinant and induction</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="recover-the-cubic-zeta-quotient.html">Review · 929 · Can ideal counting recover the matrix polynomial?</a>
+<a href="a-direction-the-cubic-misses.html">Previous · 1167 · Which Frobenius does the Lean question ask for?</a>
+<a href="check-the-three-coefficients.html">Next · 1169 · Why compare coefficients instead of samples?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -32,7 +32,7 @@ async function main() {
   if (!deps || !executablePath) throw Error("Usage: node capture_search.cjs DEPENDENCY_ROOT BROWSER_EXE");
   const git = (...args) => execFileSync("git", args, {cwd:__dirname, encoding:"utf8"}).trim();
   const revision = git("rev-parse", "HEAD");
-  const sources = ["index.html", "curriculum.html", "study.js", "course.css", "study.css"];
+  const sources = ["index.html", "curriculum.html", "study.js", "course.css", "study.css", "docs/search/plan.json"];
   git("diff", "--quiet", revision, "--", ...sources);
   const {chromium} = require(resolve(deps, "node_modules/playwright"));
   const browser = await chromium.launch({executablePath});
@@ -44,7 +44,7 @@ async function main() {
       const page = await browser.newPage({viewport:{width:390,height:850}});
       page.on("pageerror", e => errors.push(e.message));
       await page.goto(pathToFileURL(join(__dirname, surface.file)).href);
-      assert.equal(await page.locator(surface.rows).count(), 1100);
+      assert.equal(await page.locator(surface.rows).count(), 1200);
       pages[name] = page;
     }
     for (const {id, query, filters} of plan.cases) {

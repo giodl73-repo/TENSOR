@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1104 · How do we prove the next step? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-1">Recovery path · 4 of 48</a>
+<a aria-label="Previous on the Recovery path · 1103 · Can your program move left?" href="a-pair-with-negative-height.html#recovery-track">Previous · 1103</a>
+<a aria-label="Next on the Recovery path · 1105 · Could the determinant rescue the trace?" href="every-trace-still-two.html#recovery-track">Next · 1105</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-111">Volume XII</a>
+<a href="curriculum.html#unit-111">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1104 · The identity and the shear</p>
+<h1>How do we prove the next step?</h1>
+<p>A student enters a thousand correct positions in a table. The examiner asks for the position at a time chosen after the table is sealed. Give a proof that lets you answer without adding another row.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-identity-shear.html#shear-induction">Induction on the number of moves</a></p>
+<p>Keep a single rational pair v = (x, y) arbitrary. Let P(n) assert the proposed formula for the <a href="concepts/book-identity-shear.html#shear-orbit">orbit</a> of this pair. The symbol n counts applications, so it ranges over the nonnegative integers. You can use a claim at stage n when proving the next stage only if you explain how to start the chain.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The top row anchors the chain. The bottom row says how to extend it, whatever n may be." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two required checks</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">start</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(x, y)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">zero moves</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">step</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">S(Sⁿv)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">one more</text>
+</svg>
+<figcaption>The top row anchors the chain. The bottom row says how to extend it, whatever n may be.</figcaption>
+</figure>
+<h2>Which equality closes the induction?</h2>
+<p class="math" data-tex-display="S^n(x,y)=(x+ny,y)" style="--fit:10.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>S</mi><mi>n</mi></msup><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>n</mi><mi>y</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S^n(x,y)=(x+ny,y)</annotation></semantics></math></span></p>
+<p>Verify n = 0. Then assume the formula at n, apply one shear to that output and identify the coefficient of y. Where would the argument break if the second component also changed?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At zero moves S⁰ is the identity and x + 0y = x. For the step, substitute the induction hypothesis into S(Sⁿv). This gives S(x + ny, y) = ((x + ny) + y, y). Regroup the first component to obtain x + (n + 1)y.</p>
+<p>This proves P(n + 1) from P(n). Since the original pair was arbitrary, the same proof applies throughout the plane. If the height changed, the term added in the step could differ from y.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The middle column changes sign. The right column supplies the identical increment at every stage." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check a negative height</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">xₙ</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">yₙ</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−4</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+</svg>
+<figcaption>The middle column changes sign. The right column supplies the identical increment at every stage.</figcaption>
+</figure>
+</details>
+<p class="reason">The proof gives every entry of the nth matrix by applying the result to the two basis vectors. We can now audit a whole sequence of proposed traces.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For T(x, y) = (x − 2y, y), prove a power formula. Check the fourth position starting at (3, −1). Would that one check detect a formula shifted by one step if you had started at (3, 0)?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Replace the amount added at each step by −2y and inspect the zero case separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The claim is Tⁿ(x, y) = (x − 2ny, y). At zero it returns (x, y). Applying T once more replaces x − 2ny by x − 2ny − 2y = x − 2(n + 1)y. The fourth position from (3, −1) is (11, −1). At height zero both the correct and shifted formulas give (3, 0).</p>
+<p class="answer-note">Checking only fixed vectors will forgive an indexing error. In the proof, the base case for arbitrary y would expose it.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/">Theorem Proving in Lean 4 · Induction and recursion</a></p>
+
+<div class="book-links">
+<a href="footsteps-of-a-column.html">Review · 1102 · How far does one column travel?</a>
+<a href="a-pair-with-negative-height.html">Previous · 1103 · Can your program move left?</a>
+<a href="every-trace-still-two.html">Next · 1105 · Could the determinant rescue the trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

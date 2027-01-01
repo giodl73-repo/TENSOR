@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1191 · What does semisimplification keep? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-11">Recovery path · 41 of 48</a>
+<a aria-label="Previous on the Recovery path · 1190 · Workshop · Two reductions, one list of factors" href="workshop-same-factors-different-lattices.html#recovery-track">Previous · 1190</a>
+<a aria-label="Next on the Recovery path · 1192 · Why can different chains give the same answer?" href="two-chains-one-inventory.html#recovery-track">Next · 1192</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1191 · A reconstruction theorem with limits</p>
+<h1>What does semisimplification keep?</h1>
+<p>Imagine receiving a repaired version of a device in which the simple layers can be disconnected and handled separately. You are promised the same characteristic polynomial for every input. Can you recover which layers were coupled in the original?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#semisimplification-of-action">Semisimplification of a finite-length representation</a></p>
+<p>Let the additive group of integers act on complex triples. Its generator 1 acts by T(x, y, z) = (x + y, y, −z). Use a <a href="concepts/book-modular-reflection.html#binary-composition-series">composition series</a>, a finite chain of invariant subspaces with simple successive quotients. Such a series exists in finite dimension by splitting the task at a proper submodule and its quotient until dimensions can no longer decrease.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="The first two layers have the same simple type. Their joint update can still include the extra y term in the original action." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three simple layers</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">In the chain</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<rect x="138.67" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">height</text>
+<rect x="259.33" y="70" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="318.17" y="96" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">sign</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">In the direct sum</text>
+<rect x="18" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="138.67" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="259.33" y="152" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="318.17" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>The first two layers have the same simple type. Their joint update can still include the extra y term in the original action.</figcaption>
+</figure>
+<h2>Which measurements survive replacing the device?</h2>
+<p class="math" data-tex-display="V^{\mathrm{ss}}=\bigoplus_i V_i/V_{i-1}" style="--fit:10.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>V</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msup><mo>=</mo><munder><mo>⨁</mo><mi>i</mi></munder><msub><mi>V</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>V</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V^{\mathrm{ss}}=\bigoplus_i V_i/V_{i-1}</annotation></semantics></math></span></p>
+<p>Begin with the x axis, enlarge to z = 0, then take the whole space. Determine the generator on each quotient and write its action on the new direct sum. Compare the traces of all powers and the fixed spaces of the generators.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On the first line the generator acts by 1. The next quotient measures y, also fixed. The final quotient measures z and has generator −1. Thus T on the semisimplification acts by (x, y, −z).</p>
+<p>For every integer n both actions have trace 2 + (−1)ⁿ. Their characteristic polynomials agree by the layer product. But the original fixed vectors have y = z = 0 and the replacement requires only z = 0. The fixed dimension increases from one to two. There can be no isomorphism between the two actions.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The generator’s trace is one because the sign contribution is negative. Its fixed dimension is a separate calculation." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What a test can remember</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">original</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">new</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">trace of T</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">trace of T²</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">fixed dim.</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The generator’s trace is one because the sign contribution is negative. Its fixed dimension is a separate calculation.</figcaption>
+</figure>
+</details>
+<p class="reason">Semisimplification gives exactly the original representation up to isomorphism when it was already a direct sum of simples. We still owe a reason that choosing a different series cannot change the resulting list.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Modify T to send (x, y, z) to (x + y, y, z + y). Determine the simple factors, semisimplification and fixed dimensions. Is either fixed-space comparison enough to tell which output receives the extra y?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start with the two fixed coordinate axes for x and z. Use their span as the penultimate space.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take the x axis, then the plane y = 0 and then the whole space. Each quotient is trivial. The semisimplification is the three-dimensional identity. The original fixed plane has dimension two and the new fixed space has dimension three. Knowing these two dimensions would give the same answer if the extra y were added only to x, so they do not locate the coupling in the chosen coordinates.</p>
+<p class="answer-note">There is no preferred identification of a module with the direct sum of its composition factors. In a nonsplit example there is no equivariant identification at all.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a></p>
+
+<div class="book-links">
+<a href="peel-a-line-from-the-shear.html">Review · 1187 · Can both layers be trivial while the action moves?</a>
+<a href="workshop-same-factors-different-lattices.html">Previous · 1190 · Workshop · Two reductions, one list of factors</a>
+<a href="two-chains-one-inventory.html">Next · 1192 · Why can different chains give the same answer?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

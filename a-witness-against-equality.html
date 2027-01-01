@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1109 · How can one vector refute an equality? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-111">Volume XII</a>
+<a href="curriculum.html#unit-111">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1109 · The identity and the shear</p>
+<h1>How can one vector refute an equality?</h1>
+<p>A Lean goal asks you to disprove equality of two functions. Directly comparing their values at every integer pair would be an endless job. Change the shape of the goal until one finite check is enough.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-identity-shear.html#function-counterexample">A counterexample to equality of functions</a></p>
+<p>Use the <a href="concepts/book-identity-shear.html#lean-shear-pair">integer pair</a> model. For functions f and g, <code>f ≠ g</code> means that a proof of <code>f = g</code> would lead to a contradiction. The command <code>intro h</code> lets you assume that equality temporarily. The expression <code>congrFun h v</code> specializes h to equality at v.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="A test that returns the same answer is compatible with h. The second input exposes an impossible consequence." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What equality would force</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">use (1, 0)</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">conflict</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">use (0, 1)</text>
+</svg>
+<figcaption>A test that returns the same answer is compatible with h. The second input exposes an impossible consequence.</figcaption>
+</figure>
+<h2>Where should the computation go?</h2>
+<p class="math" data-tex-display="S(0,1)=(1,1)\ne(0,1)" style="--fit:9.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(0,1)=(1,1)\ne(0,1)</annotation></semantics></math></span></p>
+<p>Decide whether to put <code>by decide</code> on a statement about functions or on one about two concrete pairs. Then find the line where the assumed equality is used.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The named fact <code>moved</code> compares explicit pairs. Lean can evaluate both and decide the result. The second proof assumes <code>h : shear = id</code>. Then <code>congrFun h (0, 1)</code> would prove exactly the equality that <code>moved</code> rules out. Applying the inequality proof to that equality yields a contradiction.</p>
+<p>Replacing the input in only the second proof by (1, 0) introduces a mismatch. Changing it in both proofs exposes a false first theorem. The failure tells you whether the witness itself is wrong or the two lines used different witnesses.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The witness has to be the same in the two lines of the proof. It also has to separate the functions." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test both coordinates</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">v</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">S(v)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">I(v)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(1, 1)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(0, 1)</text>
+</svg>
+<figcaption>The witness has to be the same in the two lines of the proof. It also has to separate the functions.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem moved : shear (0, 1) ≠ id (0, 1) := by decide
+
+theorem disagree : shear ≠ id := by
+  intro h
+  exact moved (congrFun h (0, 1))</code></pre>
+</details>
+<p class="reason">Unequal functions in one frame might still be the same action in different bases. For the identity specifically, every conjugate is again the identity. The workshop asks what to do for an unfamiliar pair.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take F(x, y) = (x, −y) and G(x, y) = (−x, y). Supply a witness of inequality on integer pairs. Does it rule out an invertible linear relabeling? Try P(x, y) = (y, x).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare PF and GP on a variable input.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At (1, 0) the outputs are (1, 0) and (−1, 0). Thus F ≠ G. But PF(x, y) = (−y, x) = GP(x, y). The swap is its own inverse, so the two actions are conjugate.</p>
+<p class="answer-note">The witness proof and the relabeling proof are both valid. They answer different questions. State the target before presenting the witness.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-pair-with-negative-height.html">Review · 1103 · Can your program move left?</a>
+<a href="change-the-labels-not-the-count.html">Previous · 1108 · Can a change of axes hide the line?</a>
+<a href="workshop-beyond-the-trace.html">Next · 1110 · Which measurement survives a hidden basis?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

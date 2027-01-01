@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1112 · Can a line move without leaving itself? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1112 · Submodules and extensions</p>
+<h1>Can a line move without leaving itself?</h1>
+<p>A reader circles the horizontal line and says the action fixes it. Is each point stationary, or does the whole line merely return to itself? The distinction will determine what data survive on the quotient.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#stable-line-module">A submodule for a group action</a></p>
+<p>Work in the rational plane. Let A(x, y) = (2x + y, y) generate an <a href="concepts/book-triangular-extensions.html#integer-generator-action">integer action</a>. The line W spanned by w = (1, 0) consists of all rational multiples of w. To test its stability, follow w under A and its inverse.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Both directions keep the horizontal generator in its line. The last input leaves its own vertical line." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Track the horizontal generator</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(2, 0)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">apply A</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1/2, 0)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">apply inverse</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1, 1)</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">apply A</text>
+</svg>
+<figcaption>Both directions keep the horizontal generator in its line. The last input leaves its own vertical line.</figcaption>
+</figure>
+<h2>Which other line is stable?</h2>
+<p class="math" data-tex-display="A(t,1)=(2t+1,1)" style="--fit:11.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A(t,1)=(2t+1,1)</annotation></semantics></math></span></p>
+<p>Every nonhorizontal line through the origin has a unique vector of height one. For the image to lie on that line it must be a scalar multiple of (t, 1). Determine the scalar before solving for t.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The height forces the scalar to be 1. Then 2t + 1 = t gives t = −1. So A fixes (−1, 1). Every multiple of this vector stays fixed. Every multiple of (1, 0) stays horizontal, though only the zero vector on that line is fixed.</p>
+<p>In both cases the generator acts on the line by a nonzero scalar. Its inverse acts by the reciprocal scalar. This proves stability under all integers.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A line is stable once the multiplier is nonzero. It is fixed pointwise only when the multiplier equals one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two invariant lines</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">generator</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">multiplier</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">fixed points</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">only 0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(−1, 1)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">all</text>
+</svg>
+<figcaption>A line is stable once the multiplier is nonzero. It is fixed pointwise only when the multiplier equals one.</figcaption>
+</figure>
+</details>
+<p class="reason">Calling W a submodule tells us to remember its inherited action along with its vector space. We next encode the action laws so that the inverse behavior can be checked.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace A by the unit shear. List all invariant rational lines. Then repeat for the identity. Which step of the calculation changes?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>On a nonhorizontal candidate (t, 1), what does the second coordinate force the multiplier to be?</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The shear would require t + 1 = t. There is no such rational t. Only the horizontal line survives. For the identity the equation becomes t = t and the horizontal line also survives. Every line is invariant.</p>
+<p class="answer-note">Normalizing to height one leaves out exactly the horizontal line. Check it separately before claiming the list is complete.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="average-a-choice.html">Review · 372 · Can we choose a complement that respects the symmetry?</a>
+<a href="negative-steps-on-the-plane.html">Previous · 1111 · What would a negative step mean?</a>
+<a href="put-the-action-laws-in-the-type.html">Next · 1113 · What must a move button promise?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

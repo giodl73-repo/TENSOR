@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 from check_lessons import LESSONS, ROOT
 from check_study import Page
+from skillpaks import PLAN
 
 
 def check_links():
@@ -34,7 +35,8 @@ def check_links():
                 url = urlsplit(link.removeprefix(site) or "index.html")
                 base = ROOT
                 if url.path in {f"TENSOR-{LESSONS}.zip", f"TENSOR-{LESSONS}.zip.sha256",
-                                "TENSOR-1000.zip", "TENSOR-1000.zip.sha256"}:
+                                "TENSOR-1000.zip", "TENSOR-1000.zip.sha256",
+                                "TENSOR-1100.zip", "TENSOR-1100.zip.sha256"}:
                     continue  # Generated after the link checks.
             elif url.scheme or url.netloc:
                 continue
@@ -44,6 +46,10 @@ def check_links():
             checked += 1
             if not target.is_relative_to(ROOT) or not target.exists():
                 problems.append(f"{path.relative_to(ROOT)} points outside the project or to a missing file: {link}")
+            elif url.fragment and target in (ROOT / "skillpaks", ROOT / "skillpaks/index.html"):
+                # The game reads the level from location.hash before rendering its pins.
+                if url.fragment not in {f"level-{n}" for n in range(1, len(PLAN) + 1)}:
+                    problems.append(f"{path.relative_to(ROOT)} points to an unknown level: {link}")
             elif url.fragment and target.suffix in (".html", ".md"):
                 if target not in anchors:
                     if target.suffix == ".html":

@@ -72,12 +72,14 @@ def check_lesson(work, doc, rendition, md, figures, is_new):
         excerpt = source_doc.select_one("pre.seminar-lean code")
         if excerpt:
             code = excerpt.get_text()
-            if code not in md or "proofs/Seminar.lean" not in md:
-                raise ValueError(f"Missing seminar proof or source in the text edition of {work}")
+            proof = source_doc.select_one('a[download][href^="proofs/"]')
+            if (not proof or proof["href"] not in {"proofs/Seminar.lean", "proofs/Recovery.lean"}
+                    or code not in md or proof["href"] not in md):
+                raise ValueError(f"Missing Lean proof or source in the text edition of {work}")
             for main in (live, still):
                 block = main.select_one("pre.seminar-lean code")
                 if not block or block.get_text() != code:
-                    raise ValueError(f"Changed seminar proof in the portable edition of {work}")
+                    raise ValueError(f"Changed Lean proof in the portable edition of {work}")
         titles = [a.get_text(" ", strip=True) for a in sources]
         if not titles or any(a["href"] not in md for a in sources):
             raise ValueError(f"Missing reading links in the text edition of {work}")
@@ -144,9 +146,9 @@ def main():
     catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
     rows = catalog["rows"]
     counts = Counter(row["section"] for row in rows)
-    # The 48-lesson Synthesis path needs two sequences under the 40-link cap.
+    # Each 48-lesson path needs two checklists under the 40-link cap.
     if catalog["schema"] != "folio.drive-markdown.v1" or counts != {
-            "Lessons": LESSONS, "Concepts": LESSONS, "Routes": UNITS + 1 + len(PATHS) + 1}:
+            "Lessons": LESSONS, "Concepts": LESSONS, "Routes": UNITS + 1 + len(PATHS) + 2}:
         raise ValueError(f"Unexpected schema or counts: {counts}")
     known = {row["work_id"] for row in rows}
     if len(known) != len(rows):
@@ -167,10 +169,10 @@ def main():
     for key, _, _ in PATHS:
         path = route_data[key]
         steps = [lesson_ids[n-1] for stop in path["stops"] for n in stop["lessons"]]
-        if key == "synthesis_path":
+        if key in ("synthesis_path", "recovery_path"):
             if len(steps) != 48 or len(set(steps)) != 48:
-                raise ValueError("Expected twelve distinct groups of four on the Synthesis path")
-            sequences["tensor.route.synthesis-defense"] = steps[24:]
+                raise ValueError(f"Expected twelve distinct groups of four on {key}")
+            sequences["tensor.route." + key.removesuffix("_path") + "-defense"] = steps[24:]
             steps = steps[:24]
         sequences["tensor.route." + path["id"]] = steps
     actual = set()
@@ -229,9 +231,11 @@ def main():
                 raise ValueError(f"Route order disagrees with the study guide in {work}")
             actual.update(links)
     routes = {r["work_id"]: r["portable_html"] for r in rows if r["section"] == "Routes"}
-    for name, other in (("synthesis-path", "synthesis-defense"), ("synthesis-defense", "synthesis-path")):
-        if "tensor.route." + other not in routes["tensor.route." + name].get("related", []):
-            raise ValueError(f"Missing link between Synthesis checklists in {name}")
+    for pair in ("synthesis", "recovery"):
+        first, second = f"tensor.route.{pair}-path", f"tensor.route.{pair}-defense"
+        for name, other in ((first, second), (second, first)):
+            if other not in routes[name].get("related", []):
+                raise ValueError(f"Missing link between {pair} checklists in {name}")
     if set(sequences) - known or actual != set(lesson_ids):
         raise ValueError("Missing route or lesson outside the route network")
     linked = {key for key, links in refs.items()

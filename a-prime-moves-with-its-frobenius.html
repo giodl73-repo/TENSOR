@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1165 · What changes if we choose another prime? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1165 · Frobenius at unramified primes</p>
+<h1>What changes if we choose another prime?</h1>
+<p>Two notebooks place the same rational prime on opposite arrows around a triangle. One author found r and the other r². Before suspecting a convention error, ask which primes in the splitting field they used.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#frobenius-transport">Conjugating Frobenius when the prime moves</a></p>
+<p>Let L be a finite Galois extension of ℚ, P above an unramified p, and F the unique lift of the p-th power map at P. Thus F(x) and xᵖ differ by an element of P for every algebraic integer x in L. An automorphism h sends P to another prime Q = hP. Recall the <a href="concepts/book-frobenius-test.html#residue-action-kernel">uniqueness of a lift</a> when inertia is trivial.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Read h down both sides. The upper congruence is modulo P. The lower congruence is modulo hP." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Change the residue field</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">F(x)</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">F</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h(x)</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">h(F(x))</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">hFh⁻¹</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Read h down both sides. The upper congruence is modulo P. The lower congruence is modulo hP.</figcaption>
+</figure>
+<h2>How do you transfer the test to every input at Q?</h2>
+<p class="math" data-tex-display="F_{hP}=hF_Ph^{-1}" style="--fit:15.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mi>h</mi><mi>P</mi></mrow></msub><mo>=</mo><mi>h</mi><msub><mi>F</mi><mi>P</mi></msub><msup><mi>h</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">F_{hP}=hF_Ph^{-1}</annotation></semantics></math></span></p>
+<p>Take any integral y and start upstairs with x = h⁻¹y. Apply h to the difference F(x) − xᵖ. Where does the difference land? What lets you deduce equality of the lifts from equality of the residue maps?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The difference becomes hFh⁻¹(y) − yᵖ and belongs to hP = Q. Also hFh⁻¹ preserves Q because F preserves P. Uniqueness of the lift gives the formula. In a finite Galois extension the group acts transitively on the primes above p, so every choice gives a conjugate.</p>
+<p>In the splitting field of X³ − X − 1 at 2, a three-cycle generates the decomposition group of size three. There are six divided by three, or two, primes. A mirror outside that subgroup moves one prime to the other and conjugates r to r².</p>
+<figure>
+<svg viewBox="0 0 400 219" role="img" aria-label="Changing the chosen prime can reverse the arrows in this example. The multiset of cycle lengths and the plane trace are unchanged." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two primes, one class</text>
+<line x1="70" y1="72" x2="28" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="112" y1="145" x2="70" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="28" y1="145" x2="112" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="70" cy="72" r="22" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="70" cy="72" r="18" fill="#08614e"/>
+<text x="70" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="112" cy="145" r="22" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="112" cy="145" r="18" fill="#58497e"/>
+<text x="112" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="28" cy="145" r="22" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="28" cy="145" r="18" fill="#a44320"/>
+<text x="28" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<text x="70" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">reference</text>
+<line x1="200" y1="72" x2="158" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="242" y1="145" x2="200" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="158" y1="145" x2="242" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="200" cy="72" r="18" fill="#a44320"/>
+<text x="200" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<circle cx="242" cy="145" r="18" fill="#08614e"/>
+<text x="242" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="158" cy="145" r="18" fill="#58497e"/>
+<text x="158" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<text x="200" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r</text>
+<line x1="330" y1="72" x2="288" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="372" y1="145" x2="330" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="288" y1="145" x2="372" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="330" cy="72" r="18" fill="#58497e"/>
+<text x="330" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="372" cy="145" r="18" fill="#a44320"/>
+<text x="372" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<circle cx="288" cy="145" r="18" fill="#08614e"/>
+<text x="288" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<text x="330" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r²</text>
+</svg>
+<figcaption>Changing the chosen prime can reverse the arrows in this example. The multiset of cycle lengths and the plane trace are unchanged.</figcaption>
+</figure>
+</details>
+<p class="reason">Conjugation always preserves the fixed-point count. We will formalize this without giving the proof checker a list of all the automorphisms of a number field.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At 59 our cubic splits into three distinct linear factors. In its splitting field, how many primes lie above 59? How many different Frobenius elements occur? Compare with the number of primes over 5, where there is one swap.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At an unramified prime the decomposition group is generated by the lift of the residue power map. Use orbit and stabilizer on the primes.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 59 the Frobenius is the identity. Its decomposition group has size one and there are six primes, all yielding that same element. At 5 the order of a swap is two, so there are three primes. All three conjugate swaps occur by the transport formula.</p>
+<p class="answer-note">The set of primes above p maps onto the conjugacy class. Distinct primes can give the very same group element, even when the entire Galois group acts faithfully on the roots.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a></p>
+
+<div class="book-links">
+<a href="choose-the-prime-upstairs.html">Review · 1161 · Why does a rational prime need a second label?</a>
+<a href="let-the-factors-give-the-orbits.html">Previous · 1164 · How does a factor degree become a cycle length?</a>
+<a href="count-before-and-after-renaming.html">Next · 1166 · Can a name change manufacture a fixed point?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

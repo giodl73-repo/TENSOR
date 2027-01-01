@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1151 · How do we choose a cubic with enough symmetry? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-7">Recovery path · 25 of 48</a>
+<a aria-label="Previous on the Recovery path · 1148 · When do equal traces force the same action?" href="the-complex-reconstruction-theorem.html#recovery-track">Previous · 1148</a>
+<a aria-label="Next on the Recovery path · 1153 · Can parity rule out every rational root?" href="no-fraction-escapes-parity.html#recovery-track">Next · 1153</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1151 · A cubic as a finite Galois action</p>
+<h1>How do we choose a cubic with enough symmetry?</h1>
+<p>We want a number field whose three embeddings behave like the three vertices of the triangle. A colleague proposes trying the smallest positive integers in one family until two separate tests pass. Decide what each test buys.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#cubic-family-sieve">Selecting a cubic by two tests</a></p>
+<p>Use the monic cubic fₘ(X) = X³ − mX − 1 over the rational numbers. In degree three, a factorization into positive degrees has a linear factor. A rational root of a monic integral polynomial is an integer dividing the constant term. For a cubic X³ + pX + q the <a href="concepts/local-arithmetic-and-frobenius.html#discriminant">discriminant</a> is −4p³ − 27q².</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Discard a candidate as soon as a rational root appears. Passing this screen says nothing yet about the parity of the permutations." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Before taking any roots</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fₘ(1)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fₘ(−1)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Discard a candidate as soon as a rational root appears. Passing this screen says nothing yet about the parity of the permutations.</figcaption>
+</figure>
+<h2>Which survivor still has a square discriminant?</h2>
+<p class="math" data-tex-display="\Delta_m=4m^3-27" style="--fit:14.0cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>m</mi></msub><mo>=</mo><mn>4</mn><msup><mi>m</mi><mn>3</mn></msup><mo>−</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">\Delta_m=4m^3-27</annotation></semantics></math></span></p>
+<p>Calculate the three discriminants. Cross out every square in the rationals, including zero. Which of m = 1, 2, 3 remains after both screens? Can you describe all integer m failing the first screen?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Substitution gives fₘ(1) = −m and fₘ(−1) = m − 2. Thus only 0 and 2 fail the rational-root screen in the entire integer family. For m = 1, 2, 3 the discriminants are −23, 5 and 81. The first is negative, the second belongs to a reducible cubic and the last is 9².</p>
+<p>Select f(X) = X³ − X − 1. Its roots are distinct since the discriminant is nonzero. Irreducibility will let us reach all three roots from one. A square root of the discriminant will detect an odd permutation.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="Even a positive nonsquare discriminant is insufficient when the cubic has a rational root. The two tests must be kept separate." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two different rejections</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">m = 1</text>
+<rect x="134" y="55" width="48.65" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="72" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−23</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">m = 2</text>
+<rect x="182.65" y="97" width="10.58" height="22" rx="3" fill="#08614e"/>
+<text x="201.23" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">5</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">m = 3</text>
+<rect x="182.65" y="139" width="171.35" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">81</text>
+<line x1="182.65" y1="45" x2="182.65" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Even a positive nonsquare discriminant is insufficient when the cubic has a rational root. The two tests must be kept separate.</figcaption>
+</figure>
+<div class="lab">
+<h3>Search the cubic family</h3>
+<p>Pick m first. Predict which screen will exclude the candidate and check by reading the two possible root values. Find both signs of a nonsquare discriminant.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient m<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="0">0</option><option value="-1">−1</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Discriminant −23. Both screens pass.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Discriminant −23. Both screens pass." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Values at the candidates</text>
+<line x1="322" y1="47" x2="322" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">f(1)</text>
+<line x1="322" y1="94.5" x2="165" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="100.5" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">f(−1)</text>
+<line x1="322" y1="189.5" x2="165" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="195.5" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>The bars show substitutions into the cubic. A zero bar supplies a rational root regardless of the discriminant.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can work exactly with the three ways of sending one generator into a splitting field.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Try m = 4. Does it pass both screens? If so, does the sign of the discriminant have to be negative for this project? Certify any nonsquare assertion without decimal approximations.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>An integer that is a rational square is an integer square. Locate the discriminant between consecutive squares.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The only candidates give −4 and 2, both nonzero. The discriminant is 4·64 − 27 = 229. Since 15² = 225 and 16² = 256, it is not a square. This positive example passes both tests.</p>
+<p class="answer-note">The absence of rational roots establishes irreducibility in degrees two and three. A quartic can split into two quadratics without any rational root.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf#page=8">Andrew Sutherland · Discriminants, Example 12.21 on the cubic of discriminant −23</a></p>
+
+<div class="book-links">
+<a href="why-the-cubic-needs-six-symmetries.html">Review · 922 · Why do three roots need six symmetries?</a>
+<a href="workshop-a-subgroup-in-the-dark.html">Previous · 1150 · Workshop · Predict the quiet channels</a>
+<a href="embeddings-as-three-labels.html">Next · 1152 · How can one number have three addresses?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m) {
+  const d=4*m*m*m-27;
+  const root=m===0||m===2,square=d>=0&&Number.isInteger(Math.sqrt(d));
+  return {message:"Discriminant "+experiment.signed(d)+". "+(root?"Rational root.":square?"Square discriminant.":"Both screens pass."),svg:experiment.bars("Values at the candidates",[["f(1)",-m],["f(−1)",m-2]])};
+});
+</script>
+</body>
+</html>

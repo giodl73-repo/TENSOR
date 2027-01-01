@@ -14,6 +14,7 @@ from itertools import permutations, product
 
 from check_lessons import Curriculum, LESSONS, ROOT
 from check_synthesis import synthesis_examples
+from check_recovery import UNIT_CHECKS, recovery_examples, check_exam as check_recovery_exam
 
 
 def dot(v, w):
@@ -3328,7 +3329,7 @@ class Reader(HTMLParser):
         self.words.append(data)
 
 
-def verify():
+def verify(recovery_unit=None):
     curriculum = Curriculum()
     curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     findings = {}
@@ -3343,6 +3344,12 @@ def verify():
         if marker not in Reader(ROOT / name).text:
             errors.append(f"{n}: page no longer states {marker!r} in {name}")
         findings[n] = marker
+
+    if recovery_unit is not None:
+        recovery_examples(check, curriculum.lessons, recovery_unit)
+        if errors:
+            raise ValueError("\n".join(errors))
+        return findings
 
     foundations(check)
     arithmetic(check)
@@ -3415,6 +3422,8 @@ def verify():
     reading_examples(check)
     quartic_examples(check)
     synthesis_examples(check)
+    recovery_examples(check, curriculum.lessons)
+    check_recovery_exam()
     missing = set(range(1, LESSONS + 1)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
@@ -3424,4 +3433,10 @@ def verify():
 
 
 if __name__ == "__main__":
-    print(f"{len(verify())} worked examples checked against the lesson text.")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recovery-unit", type=int, choices=UNIT_CHECKS,
+                        help="Check the examples, activity mix and reviews for one Volume XII unit")
+    args = parser.parse_args()
+    print(f"{len(verify(args.recovery_unit))} worked examples checked against the lesson text.")

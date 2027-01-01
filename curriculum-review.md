@@ -11,6 +11,25 @@ The [source seminar](openai-math.html#seminar) builds on 70 lessons across Volum
 
 Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
 
+## Volume XII and the Recovery path
+
+In [1101](the-second-input.html), first let the reader choose any vector.
+Then change basis. A learner who only remembers the second column may miss
+the invariant test in [1110](workshop-beyond-the-trace.html). Listen for
+a reason why an intertwiner must take one fixed space to the other.
+
+- **Algebra and symmetry.** Ask for the denominator in an average and an example where the group order vanishes. At [1140](workshop-the-real-quarter-turn.html) ask which field contains the eigenvalue used in the scalar argument.
+- **Problem solving.** Give the identity and all three swaps, withhold both turns and ask for two different character rows that fit. Then ask how the [prime sample](one-usable-prime-per-class.html) changes the problem.
+- **Mathematics and evidence.** At [1195](three-jobs-in-one-recovery-proof.html), separate constructing a matching object from comparing two existing actions. Ask which step in [1196](assemble-the-multiplicity-proof.html) relies on an assumption supplied to Lean.
+- **Visual linear algebra.** Have a reader predict which two bars should agree before changing the representation or field in [1200](workshop-what-traces-determine.html). Require a vector or subspace that witnesses a failed comparison.
+- **Abstraction and connections.** Ask why the change of lattice in [1190](workshop-same-factors-different-lattices.html) can change the fixed dimension while preserving the simple factors.
+- **Browser and classroom.** Use the [twelve stops](recovery-path.html) and [new exam](output/pdf/defend-the-reconstruction.pdf) a week apart. Record which arguments survive a change of cubic. Have two instructors score the last response independently.
+
+The editorial mean is 30.27/32 across the new hundred, with scores from
+28 to 31. Browser and teaching use stays at three pending learner or
+instructor feedback. See the [unit review](context/waves/2027-01-01-volume-xii/pulses/02-recovery.md)
+for the fixtures, observed checks and remaining evidence.
+
 ## Volume XI and the Synthesis path
 
 In the [opening problem](two-curves-one-archive.html), ask for both possible counts before introducing a second instrument. Give a student who proposes another even extension the two lists of roots. Have them write down what changes after raising each root to the fourth power. Then change to the swap. Can they explain a failure that persists even with all four coefficients?

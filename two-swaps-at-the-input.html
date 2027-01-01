@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1136 · Which swap reaches the input first? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-5">Recovery path · 19 of 48</a>
+<a aria-label="Previous on the Recovery path · 1135 · Why does the input move backward?" href="passenger-or-coordinates.html#recovery-track">Previous · 1135</a>
+<a aria-label="Next on the Recovery path · 1140 · Workshop · Can a simple plane hide a second scalar?" href="workshop-the-real-quarter-turn.html#recovery-track">Next · 1140</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1136 · Schur’s lemma and character inner products</p>
+<h1>Which swap reaches the input first?</h1>
+<p>A transport formula has four operations and a tempting symmetry. A test with rotations of a single circle misses an order error. Three labels and two exchanges expose it.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#lean-map-action-order">Order of input substitutions</a></p>
+<p>In the <a href="concepts/book-character-multiplicity.html#transport-of-maps">action on maps</a>, keep the maps on the output named a and b. Call the input substitutions i and j. They already represent the backward moves. Lean’s <code>carry a i T</code> sends v to a(T(i(v))). In <code>f ∘ g</code> the rightmost function runs first.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="Begin with the top label 0. The first substitution i sends it to 1. Follow it with the swap of 1 and 2." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First swap 0 and 1</text>
+<line x1="122" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="190.71" y1="183.3" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="198.48" y1="177.12" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="123.52" y1="177.12" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.29" y1="183.3" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="273.03" y1="178.32" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="282.97" y1="178.32" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Begin with the top label 0. The first substitution i sends it to 1. Follow it with the swap of 1 and 2.</figcaption>
+</figure>
+<h2>What is the first argument that T sees?</h2>
+<p class="math" data-tex-display="a\big(b(T(j(i(v))))\big)" style="--fit:12.13cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>b</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">a\big(b(T(j(i(v))))\big)</annotation></semantics></math></span></p>
+<p>Expand <code>carry a i (carry b j T)</code> on an arbitrary v. Predict the two composites before reading the equality. With i swapping 0 and 1 and j swapping 1 and 2, compare the two possible results at v = 0.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The outer call receives v, so its first input operation i feeds j in the inner call. Then T runs, followed by b and a. The two functions are equal by expansion, which is why <code>rfl</code> closes the first theorem.</p>
+<p>For the swaps, j(i(0)) = j(1) = 2. In the other order i(j(0)) = i(0) = 1. The second theorem uses <code>decide</code> to separate these values in <code>Fin 3</code>, the type of natural numbers strictly below three.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="All three labels move. Reading the same arrows backward gives the inverse composite and sends 0 to 1." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Composite j after i</text>
+<line x1="122" y1="89" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="268.01" y1="186.59" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="273.29" y1="178.18" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="123.52" y1="177.12" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.29" y1="183.3" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="201.52" y1="177.12" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="209.29" y1="183.3" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>All three labels move. Reading the same arrows backward gives the inverse composite and sends 0 to 1.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def carry {X Y : Type} (out : Y → Y) (back : X → X) (T : X → Y) : X → Y :=
+  fun v =&gt; out (T (back v))
+
+theorem carry_twice {X Y : Type} (a b : Y → Y) (i j : X → X) (T : X → Y) :
+    carry a i (carry b j T) = carry (a ∘ b) (j ∘ i) T := by
+  rfl
+
+def flip01 (k : Fin 3) : Fin 3 := if k = 0 then 1 else if k = 1 then 0 else k
+
+def flip12 (k : Fin 3) : Fin 3 := if k = 1 then 2 else if k = 2 then 1 else k
+
+theorem order_matters :
+    (flip12 ∘ flip01) 0 ≠ (flip01 ∘ flip12) 0 := by decide</code></pre>
+</details>
+<p class="reason">Now we can use the action on maps to count intertwiners. Before averaging it, we need an efficient way to compute its trace.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep both substitutions. Let the output be Boolean. Give a nonconstant function T for which the two orders agree at input 0 and another for which they differ there. Use identity output maps.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Only T(1) and T(2) enter this test.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Let T be true exactly at 0. Both orders give false there because T is false at 1 and 2. Instead let T be true exactly at 2. The composite j after i then gives true and its reverse gives false.</p>
+<p class="answer-note">An observed agreement after a function has discarded information need not imply equality of substitutions. The first theorem proves a function identity for every T without imposing invertibility.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-kernel-without-addition.html">Review · 1133 · Can the kernel step dispense with addition?</a>
+<a href="passenger-or-coordinates.html">Previous · 1135 · Why does the input move backward?</a>
+<a href="the-diagonal-of-a-space-of-maps.html">Next · 1137 · Can four entries replace a sixteen-entry matrix?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

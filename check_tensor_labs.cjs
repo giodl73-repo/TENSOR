@@ -1207,7 +1207,55 @@ const synthesisChecks = {
   },
 };
 
+const recoveryChecks = {
+  "the-second-input": ([x,y]) => "First coordinates "+signs(x)+" and "+signs(x+y)+".",
+  "footsteps-of-a-column": ([y,n]) => {
+    let v=1;
+    for(let k=0;k<n;k++) v+=y;
+    return "After "+n+" steps the first coordinate is "+signs(v)+".";
+  },
+  "workshop-beyond-the-trace": ([n,c]) => {
+    if(c) return c===1?"Readings 0 and 0.":"Readings 2 and 1.";
+    let [a,b,d,e]=[1,0,0,1];
+    for(let i=0;i<n;i++) [a,b,d,e]=[b,-a-2*b,e,-d-2*e];
+    return "Readings "+signs(n%2?-2:2)+" and "+signs(a+e)+".";
+  },
+  "forget-the-horizontal-coordinate": ([x,y,k])=>"Recorded row "+signs(k*y)+".",
+  "tilt-the-lift": ([m,t])=>"Difference "+signs([5-t,1,0][m])+".",
+  "workshop-when-the-join-splits": ([r,m])=>{
+    if(2*(2+r)===0) return "Singular.";
+    const fits=[-2,-1,-.5,0,.5,1,2].filter(t=>2*t+(m===1?1:r)===(2+r)*t);
+    return fits.length===0?"No section.":fits.length===1?"One section.":"Every lift works.";
+  },
+  "average-the-two-drops": ([t,x,y])=>"Midpoint coordinate "+signs(x+y)+".",
+  "the-unchanged-average": ([w,y])=>"Gap "+signs((w-2)*y)+".",
+  "workshop-three-lines-on-trial": ([p,b])=>"Stable lines including the horizontal one: "+(b%p===0?p+1:1)+".",
+  "the-quarter-turn-equations": ([a,c,d])=>"Determinant "+signs((d?1:-1)*c*c-a*a)+". Rank "+(d&&c===a?(a?1:0):a+c?2:0)+".",
+  "the-bar-in-the-character-pairing": ([a,b,h])=>"Average "+((h?a===b:(a+b)%4===0)?1:0)+".",
+  "three-boxes-six-elements": ([a,m])=>"Numerator "+[12,3-m,3+m][a]+".",
+  "a-word-acts-twice": ([g,h])=>{const v=["abc","bca","cab","acb","bac","cba"]; const out=[...v[h]].map(x=>v[g]["abc".indexOf(x)]);return "Product "+["e","r","r²","s","rs","r²s"][v.indexOf(out.join(""))]+". Images "+out.join(", ")+".";
+  },
+  "the-seven-dimensional-report": ([k])=>["Counts 1, 2, 2.","Impossible report.","Counts 1, 1, 2.","Impossible report.","Counts 0, 1, 1."][k],
+  "workshop-a-subgroup-in-the-dark": ([a,b,c])=>"Ranks "+[a+c,a+b,a].join(", ")+". "+(b*c?"Minimum fails.":"Minimum agrees."),
+  "choose-a-cubic-on-purpose": ([m])=>"Discriminant "+signs(4*m**3-27)+". "+([0,2].includes(m)?"Rational root.":m===3?"Square discriminant.":"Both screens pass."),
+  "a-basis-made-of-root-differences": ([x,y,g])=>"Output "+[[0,1,2],[2,0,1],[0,2,1],[1,2,0]][g].map(i=>signs([x,y,-x-y][i])).join(", ")+".",
+  "two-computations-of-one-trace": ([g,d])=>{const h=d?[0,2,1,3,5,4][g]:g,v=[[1,0],[-1,1],[0,-1],[1,-1],[0,1],[-1,0]][h];return "Trace "+signs([2,-1,-1,0,0,0][g])+". First column ("+v.map(x=>signs(x)).join(", ")+").";},
+  "let-the-factors-give-the-orbits": ([p])=>"Roots "+({2:"none",5:"2",7:"5",11:"6",13:"none",23:"3, 10",59:"4, 13, 42",101:"20, 89, 93"})[p]+". "+(p===23?"Repeated root. Check inertia.":"Plane trace "+signs([2,13].includes(p)?-1:p<59?0:2)+"."),
+  "a-direction-the-cubic-misses": ([p,a])=>{const h=[2,1,5,4,3,0][[2,3,5,11,13,29].indexOf(p)];return "Arithmetic exponent "+(a*h%6)+". Geometric exponent "+(a*(6-h)%6)+".";},
+  "check-the-three-coefficients": ([g,t])=>{const y=[[1,-2,1],[1,0,-1],[1,1,1]].map(row=>row.reduce((s,c,i)=>s+c*t**i,0));return "Value "+signs(y[g])+". Matches "+y.filter(v=>v===y[g]).length+".";},
+  "one-usable-prime-per-class": ([k,b])=>{const t=[[1,0],[1,1],[2,2],[0,0]][k].concat(b===3?2:b===59||b===101?0:1);return "Classes "+new Set(t).size+" of 3. "+(t.includes(2)?"Rows separated.":"Rows still agree.");},
+  "a-character-beyond-every-finite-list": ([m,p])=>{const d=m**2+1,c=new Set(Array.from({length:p},(_,i)=>i*i%p));return "D = "+d+". Roots "+(p===2?2:d%p===0?1:c.has(d%p)?2:0)+".";},
+  "workshop-a-prime-the-examiner-missed": ([m,j])=>{const u=m===5?[1,2,3,4]:[1,3,5,7],v=m===5?[1,3,2,4]:u;return "Hidden "+u[j]+". Inverse "+v[j]+". "+(u[j]===v[j]?"No help from inversion.":"Recover by conjugation.");},
+  "two-lattices-one-rational-mirror": ([p,a,b])=>"Image ("+((a+p-b)%p)+", "+((2*b+p)%p)+"). "+(a===0&&b===0?"The input was zero.":p===2&&a*b!==0?"A nonzero class vanished.":"Nonzero image."),
+  "three-invisible-signs": ([p,n])=>{let c=1;for(let i=0;i<n;i++)c=(c+c)%p;return "Traces "+(n%p)+" and "+((n*(p-1))%p)+". At 1 the polynomials give 0 and "+c+".";},
+  "zeroes-below-the-first-block": ([b,c,z])=>"Determinant "+signs(-6-z*(b+3*c))+". "+(!z?"The line is invariant.":b+3*c===0?"Coincidence at this input.":"Product fails."),
+  "characters-beyond-a-finite-group": ([a,b])=>"Dimension "+(a+b)+". Trace "+signs(2*a-b)+". Selected copies "+a+".",
+  "a-measurement-for-an-extension": ([m,n,x])=>"Displacements "+signs(2*m-n)+" and "+signs(2*m+n)+". "+(m!==0&&Math.abs(2*m)===Math.abs(n)?"One action is the identity here.":"The identity test does not separate them here."),
+  "workshop-what-traces-determine": ([k,p])=>p===0?(k===2?"Refuted. The sign lines remain nontrivial.":"Supported. Both layers are trivial in each action."):"Refuted. The fixed dimensions differ.",
+};
+
 const checks = {
+  ...recoveryChecks,
   ...synthesisChecks,
   ...researchChecks,
   ...convolutionChecks,
@@ -1282,7 +1330,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in synthesisChecks || id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in recoveryChecks || id in synthesisChecks || id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

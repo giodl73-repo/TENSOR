@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1167 · Which Frobenius does the Lean question ask for? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1167 · Frobenius at unramified primes</p>
+<h1>Which Frobenius does the Lean question ask for?</h1>
+<p>Every test on the triangle plane passed after a programmer reversed Frobenius. The next file asks for a geometric lift. Design a test that fails when the programmer supplies the arithmetic one and check it against the exact definition in the linked openai/math file.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#cyclic-orientation-test">Testing a Frobenius convention on a line</a></p>
+<p>Use the cyclotomic field ℚ(ζ) for a primitive seventh root ζ. Its Galois group consists of exponents u modulo 7 that send ζ to ζᵘ, with multiplication as the group law. For p ≠ 7 the arithmetic exponent is p modulo 7. This group is abelian, so <a href="concepts/book-frobenius-test.html#frobenius-transport">conjugation</a> cannot switch two different exponents.</p>
+<figure>
+<svg viewBox="0 0 400 347" role="img" aria-label="Choose η = exp(2πi/6) and send the generator 3 to η. Then ω = η² has order three. Read the value of the line character in the last column." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers of the generator 3</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">exponent</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">η</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">ω</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">ω²</text>
+<rect x="17" y="293" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="319" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="293" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="319" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="293" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="319" font-size="19" fill="#133830" text-anchor="middle">η⁵</text>
+</svg>
+<figcaption>Choose η = exp(2πi/6) and send the generator 3 to η. Then ω = η² has order three. Read the value of the line character in the last column.</figcaption>
+</figure>
+<h2>Where is the inverse hidden in the specification?</h2>
+<p class="math" data-tex-display="2\cdot4\equiv1\pmod7" style="--fit:11.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>≡</mo><mn>1</mn><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>7</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\cdot4\equiv1\pmod7</annotation></semantics></math></span></p>
+<p>At 2 compute both exponents and their values on this character. Read <code>Geometric</code> in the linked StrongArtin file, lines 316–318. Is the power congruence imposed on the candidate σ or on its inverse? Which value should be supplied for σ?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Arithmetic Frobenius sends ζ to ζ², so its value is η² = ω. The definition tests σ⁻¹ against the residue power map. Thus σ has exponent 4 and value η⁴ = ω². These are distinct because ω has order three.</p>
+<p>In the triangle plane a turn and its inverse have the same trace and the same unordered pair of eigenvalues. Here a one-dimensional multiset contains just one of the two conjugate values. This makes the test sensitive to direction even if the cubic tests stay green.</p>
+<figure>
+<svg viewBox="0 0 400 294" role="img" aria-label="The upper value comes from exponent 2. Its inverse lies below the real axis. A one-entry multiset keeps the difference visible." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinct eigenvalues on one line</text>
+<line x1="33" y1="156" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="160.97" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="151.03" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="200" y1="273" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="204.97" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="195.03" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<text x="373" y="180" font-size="15" fill="#133830" text-anchor="middle">Re</text>
+<text x="172" y="51" font-size="15" fill="#133830" text-anchor="middle">Im</text>
+<line x1="200" y1="156" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="160.97" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="151.03" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="291" cy="156" r="5" fill="#08614e"/>
+<text x="301" y="146" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="200" y1="156" x2="154.5" y2="77.19" stroke="#a44320" stroke-width="2.4"/>
+<line x1="163.14" y1="82.23" x2="154.5" y2="77.19" stroke="#a44320" stroke-width="2.4"/>
+<line x1="154.54" y1="87.19" x2="154.5" y2="77.19" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="154.5" cy="77.19" r="5" fill="#a44320"/>
+<text x="144.5" y="67.19" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">ω</text>
+<line x1="200" y1="156" x2="154.5" y2="234.81" stroke="#58497e" stroke-width="2.4"/>
+<line x1="154.54" y1="224.81" x2="154.5" y2="234.81" stroke="#58497e" stroke-width="2.4"/>
+<line x1="163.14" y1="229.77" x2="154.5" y2="234.81" stroke="#58497e" stroke-width="2.4"/>
+<circle cx="154.5" cy="234.81" r="5" fill="#58497e"/>
+<text x="144.5" y="255.81" font-size="16" fill="#58497e" text-anchor="end" font-weight="650">ω²</text>
+</svg>
+<figcaption>The upper value comes from exponent 2. Its inverse lies below the real axis. A one-entry multiset keeps the difference visible.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which direction survives the character?</h3>
+<p>Set the character value at 3 to η raised to a. Find a nonreal pair of observations. Can a change of character make those two directions indistinguishable at the same prime?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="11">11</option><option value="13">13</option><option value="29">29</option>
+</select></label>
+<label>Exponent a<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="0">0</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Arithmetic exponent 2. Geometric exponent 4. Distinct values.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Arithmetic exponent 2. Geometric exponent 4. Distinct values." font-family="system-ui, sans-serif">
+<text x="200" y="21" fill="#133830" font-size="18" text-anchor="middle">Exponents of η</text>
+<line x1="230" y1="132" x2="285" y2="132" stroke="#133830" stroke-width="1"/>
+<text x="307" y="137" fill="#133830" font-size="16" text-anchor="middle">0</text>
+<line x1="215" y1="106.01923788646684" x2="242.5" y2="58.38784067832272" stroke="#133830" stroke-width="1"/>
+<text x="253.5" y="44.33528179506507" fill="#133830" font-size="16" text-anchor="middle">1</text>
+<line x1="185" y1="106.01923788646684" x2="157.50000000000003" y2="58.3878406783227" stroke="#133830" stroke-width="1"/>
+<text x="146.50000000000003" y="44.33528179506506" fill="#133830" font-size="16" text-anchor="middle">2</text>
+<line x1="170" y1="132" x2="115" y2="132" stroke="#133830" stroke-width="1"/>
+<text x="93" y="137" fill="#133830" font-size="16" text-anchor="middle">3</text>
+<line x1="185" y1="157.98076211353316" x2="157.49999999999997" y2="205.61215932167727" stroke="#133830" stroke-width="1"/>
+<text x="146.49999999999994" y="229.6647182049349" fill="#133830" font-size="16" text-anchor="middle">4</text>
+<line x1="215" y1="157.98076211353316" x2="242.5" y2="205.61215932167727" stroke="#133830" stroke-width="1"/>
+<text x="253.5" y="229.66471820493493" fill="#133830" font-size="16" text-anchor="middle">5</text>
+<circle cx="160.5" cy="63.583993101029336" r="7" fill="#08614e"/>
+<circle cx="176.99999999999997" cy="171.83716857408416" r="7" fill="#a44320"/>
+</svg>
+<figcaption>Positions are labeled by powers of η around the circle. The outer dot indicates the arithmetic value and the inner dot the geometric value. Aligned dots give the same value.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We have checked the direction of a definition in a challenge statement. No construction of an automorphic representation is implied. Next we will distinguish the polynomial built from eigenvalues from the list of eigenvalues itself.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Test the convention at p = 11 and p = 13 using the same character. Which prime would fail to expose a direction error? Explain why choosing a different prime ideal above it would not help.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce each prime modulo 7, find its multiplicative inverse and read both rows of the table.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 11 the arithmetic exponent is 4 and the geometric exponent is 2, giving ω² and ω. At 13 both exponents are 6 since 6² ≡ 1 modulo 7, and both values equal −1. The second test misses the error. All choices above a prime yield the same element in this abelian group.</p>
+<p class="answer-note">An inverse convention is a choice about the object being compared. State the convention before translating a power map into an eigenvalue.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2015fa/LectureNotes20.pdf#page=2">Andrew Sutherland · The Artin map, §20.2, cyclotomic Frobenius over the rationals</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean#L294-L319">openai/math · StrongArtin, irreducibility, inertia and geometric lifts</a></p>
+
+<div class="book-links">
+<a href="an-inverse-the-cubic-cannot-hear.html">Review · 925 · Can the right polynomial conceal the wrong Frobenius?</a>
+<a href="count-before-and-after-renaming.html">Previous · 1166 · Can a name change manufacture a fixed point?</a>
+<a href="multiply-one-factor-per-orbit.html">Next · 1168 · Why does a moving orbit pay just one factor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,a) {
+  const j=[1,3,2,6,4,5].indexOf(p%7),v=j*a%6,w=(6-v)%6;
+  const x=(k,r)=>200+Math.cos(k*Math.PI/3)*r,y=(k,r)=>132-Math.sin(k*Math.PI/3)*r;
+  let svg=experiment.label(200,21,"Exponents of η",experiment.ink,18);
+  for(let k=0;k<6;k++){
+    svg+=experiment.line(x(k,30),y(k,30),x(k,85),y(k,85),experiment.ink,1)+experiment.label(x(k,107),y(k,107)+5,k,experiment.ink,16);
+  }
+  svg+=experiment.point(x(v,79),y(v,79),7,experiment.green)+experiment.point(x(w,46),y(w,46),7,experiment.rust);
+  return {message:"Arithmetic exponent "+v+". Geometric exponent "+w+". "+(v===w?"Same value.":"Distinct values."),svg};
+});
+</script>
+</body>
+</html>

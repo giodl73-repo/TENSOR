@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1128 · Why does the splitting process stop? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1128 · Averaging over a finite group</p>
+<h1>Why does the splitting process stop?</h1>
+<p>A display reads three dimensions. A student asks for a list of three one-dimensional characters. Explain why the splitting theorem cannot promise that list and give an example where the correct list has only two entries.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#simple-decomposition">Complete reducibility by dimension induction</a></p>
+<p>A <a href="concepts/book-symmetry-lab.html#irreducible-representation">simple representation</a> is nonzero with no proper nonzero invariant subspace. If V is already simple, stop. If it is zero, use the empty sum. Otherwise take a nonzero proper invariant W and apply the <a href="concepts/book-average-projection.html#maschke-stable-kernel">splitting theorem</a>. The two summands are smaller representations of the same finite group.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A list of dimensions alone does not certify that the remaining summands are simple. Check their invariant subspaces before stopping." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A possible descent</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">stage</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">dimensions</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">largest</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">start</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">split once</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3 + 4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">split again</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3 + 2 + 2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>A list of dimensions alone does not certify that the remaining summands are simple. Check their invariant subspaces before stopping.</figcaption>
+</figure>
+<h2>Why can a plane be the last piece?</h2>
+<p class="math" data-tex-display="\mathbf C^3=\mathbf C(1,1,1)\oplus U" style="--fit:11.3cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="bold">C</mi><mn>3</mn></msup><mo>=</mo><mi mathvariant="bold">C</mi><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⊕</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">\mathbf C^3=\mathbf C(1,1,1)\oplus U</annotation></semantics></math></span></p>
+<p>Here U consists of triples summing to zero. Let all six permutations act. Take a nonzero vector in an invariant subspace of U. Why can you find two unequal coordinates? Subtract the vector obtained by swapping them.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>With all coordinates equal, the sum condition would give 3x = 0 and force the zero vector. Swapping two unequal coordinates and subtracting therefore produces a nonzero multiple of a difference of two basis vectors. Permuting gives every such difference. Two independent differences span U. Thus the subspace must be all of U.</p>
+<p>The full representation has one simple line and one simple plane. More generally induction on dimension terminates since each proper split gives two strictly smaller dimensions. The argument proves existence of a decomposition. Counting its multiplicities needs additional work.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last two outputs are independent. Each has coordinate sum zero. They generate the plane." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Produce the plane</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(2, −1, −1)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(−1, 2, −1)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">swap first two</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1, −1, 0)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">divide by 3</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, −1, 0)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(0, 1, −1)</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">cycle</text>
+</svg>
+<figcaption>The last two outputs are independent. Each has coordinate sum zero. They generate the plane.</figcaption>
+</figure>
+</details>
+<p class="reason">The choice of field and group was visible in the proof. Next isolate the exact normalization condition rather than relying on dimension alone.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the zero-sum plane but let only the three cyclic rotations act over the complex numbers. Let ω be a primitive cube root of unity. Show that (1, ω, ω²) and (1, ω², ω) span stable lines for the rotation (x, y, z) ↦ (z, x, y).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use 1 + ω + ω² = 0. To read the multiplier, look at the first coordinate after rotation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both vectors have sum zero. The first rotates to (ω², 1, ω), which is ω² times itself. The second rotates to (ω, 1, ω²), which is ω times itself. The distinct eigenvalues force independent lines, so these two lines span the plane.</p>
+<p class="answer-note">Removing the transpositions changes the answer. A representation that is simple for one group can split on restriction to a subgroup.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="workshop-decompose-a-tensor.html">Review · 380 · Workshop · Find the sign inside a tensor square</a>
+<a href="a-kernel-that-stays-put.html">Previous · 1127 · Can every stable subspace be split off?</a>
+<a href="the-missing-scalar-in-lean.html">Next · 1129 · Which line of the proof needs division?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

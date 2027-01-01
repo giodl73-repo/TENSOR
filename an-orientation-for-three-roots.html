@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1154 · Which square root remembers a swap? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1154 · A cubic as a finite Galois action</p>
+<h1>Which square root remembers a swap?</h1>
+<p>Your assistant sends the squared separations of three objects. You can reconstruct their product, but a single exchange of two labels has become invisible. Retain one signed product and discover the one-dimensional part of the Galois action that it records.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#vandermonde-sign-action">The sign action on the Vandermonde product</a></p>
+<p>Begin with arbitrary distinct numbers a, b, c. Later they will be the roots of X³ − X − 1. In the splitting field the <a href="concepts/book-cubic-action.html#cubic-embedding-action">automorphisms permute these roots</a>. We need an expression that changes by a predictable scalar under every such permutation.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use the positions in each row to define a, b, c afresh. The first two rows differ by one exchange. The last is a cyclic shift of the first." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the sign on ordinary numbers</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">order</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b − a</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c − a</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c − b</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 3, 4</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3, 1, 4</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4, 1, 3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Use the positions in each row to define a, b, c afresh. The first two rows differ by one exchange. The last is a cyclic shift of the first.</figcaption>
+</figure>
+<h2>Why does the square lose exactly the sign?</h2>
+<p class="math" data-tex-display="\delta=(b-a)(c-a)(c-b)" style="--fit:8.53cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mo>=</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\delta=(b-a)(c-a)(c-b)</annotation></semantics></math></span></p>
+<p>Swap the first two entries in the product and simplify. Do the same with the last two. What happens to δ under two swaps? Use this to explain why the sign character is built into the field.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Swapping a and b gives (a − b)(c − b)(c − a) = −δ. Swapping b and c gives (c − a)(b − a)(b − c) = −δ. These swaps generate all permutations, so g(δ) = sign(g)δ. Every permutation fixes δ².</p>
+<p>For our chosen cubic, δ² = −23. If every Galois element acted evenly, δ would lie in the fixed field ℚ, impossible for a rational square root of −23. The line ℚδ therefore has a nontrivial sign action. The field generated by δ also contains the constant line ℚ and has degree two.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A line of signed quantities is stable even though its chosen generator changes. The squared product alone is unchanged for every move." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which quantities change</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δ</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−δ</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">one swap</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δ</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">δ</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">three-cycle</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">δ²</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">δ²</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">any move</text>
+</svg>
+<figcaption>A line of signed quantities is stable even though its chosen generator changes. The squared product alone is unchanged for every move.</figcaption>
+</figure>
+</details>
+<p class="reason">There is now an odd permutation in the Galois group. We will combine that fact with the size of the orbit of a single root.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace every label x by 2x + 5, then exchange the last two labels. By what factors do δ and the discriminant change? Do the original and transformed values of δ generate the same quadratic field when δ² = −23?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Translation cancels inside every difference. Count the number of scaled differences before applying the exchange.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Each difference acquires a factor 2, so the exchange produces −8δ. Squaring gives 64δ². Since −8 is a nonzero rational number, ℚ(−8δ) = ℚ(δ). The discriminants differ by a rational square.</p>
+<p class="answer-note">To infer that an element fixed by every automorphism is rational we used the fixed-field theorem for a finite Galois extension of ℚ. A field containing a single root need not have this property.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf#page=8">Andrew Sutherland · Discriminants, Example 12.21 on the cubic of discriminant −23</a></p>
+
+<div class="book-links">
+<a href="why-the-cubic-needs-six-symmetries.html">Review · 922 · Why do three roots need six symmetries?</a>
+<a href="no-fraction-escapes-parity.html">Previous · 1153 · Can parity rule out every rational root?</a>
+<a href="the-orbit-and-the-odd-move.html">Next · 1155 · What forces all six permutations?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

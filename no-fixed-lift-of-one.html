@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1119 · Can a single height refute every section? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1119 · Submodules and extensions</p>
+<h1>Can a single height refute every section?</h1>
+<p>You have a lift for every height. The examiner asks for a rule that chooses one representative from every row and keeps all its choices fixed. Refuting the obvious rule would leave infinitely many alternatives. How do you refute them all?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#no-equivariant-section">An obstruction to an equivariant section</a></p>
+<p>Return to the <a href="concepts/book-triangular-extensions.html#height-intertwiner">height map</a> on integer pairs. A section s might choose any first coordinate at height y. The section condition fixes the second coordinate. Equivariance for the generator requires shear (s y) = s y because the target action is trivial.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The unknown x appears on both sides of the equality a fixed lift would have to satisfy." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A hypothetical choice at one</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(x, 1)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">lift with s</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(x, 1)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(x + 1, 1)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">apply S</text>
+</svg>
+<figcaption>The unknown x appears on both sides of the equality a fixed lift would have to satisfy.</figcaption>
+</figure>
+<h2>Which equation eliminates the unknown?</h2>
+<p class="math" data-tex-display="x+1=x" style="--fit:22.86cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x+1=x</annotation></semantics></math></span></p>
+<p>Read the argument of <code>no_section</code> as an arbitrary function. Assume it has the section law and fixes every chosen lift under S. Project the fixed-vector equation at y = 1 to its first component. Where is the second component supplied?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The command <code>congrArg Prod.fst (fixed 1)</code> applies the first projection to a pair equality. Calling the first component x and the second z, the result is x + z = x. The section law at 1 gives z = 1. Substitution yields x + 1 = x, a contradiction in the integers.</p>
+<p>The command <code>change</code> exposes the definitionally equal coordinate expression. The tactic <code>omega</code> closes the resulting integer arithmetic. No linearity of s was assumed. Even a nonlinear rule cannot choose fixed lifts on every row.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each rule solves half of the problem. The impossible pair of equations explains why searching for a cleverer rule will fail." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two separate conditions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">rule</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">section</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">fixed image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y to (0, y)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y to (y, 0)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>Each rule solves half of the problem. The impossible pair of equations explains why searching for a cleverer rule will fail.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem no_section (s : Int → Vector) (rightInverse : ∀ y, height (s y) = y) :
+    ¬ (∀ y, shear (s y) = s y) := by
+  intro fixed
+  have first := congrArg Prod.fst (fixed 1)
+  change (s 1).1 + (s 1).2 = (s 1).1 at first
+  have second : (s 1).2 = 1 := rightInverse 1
+  omega</code></pre>
+</details>
+<p class="reason">The witness 1 proved an obstruction without testing every function. In the workshop use the same idea to classify a family and explain when the obstruction disappears.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Instead let S₂(x, y) = (x + 2y, y). Show why no fixed section exists over the integers. Then reduce all coordinates modulo two. Give a fixed section there and identify the failed inference.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Ask what the first component of a lift of 1 would have to satisfy in each domain.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Over the integers one would need x + 2 = x, which implies 2 = 0. This is false. Modulo two, 2 is zero and S₂ is the identity. The rule s(y) = (0, y) is now both a section and fixed.</p>
+<p class="answer-note">The integer theorem cannot be applied automatically after reduction. The step that refuted 2 = 0 depended on the coefficient domain.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-ways-to-read-a-height.html">Review · 1116 · Can Lean check the quotient without constructing it?</a>
+<a href="rebuild-without-the-join.html">Previous · 1118 · What does taking the pieces apart cost?</a>
+<a href="workshop-when-the-join-splits.html">Next · 1120 · Which members of the family split?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

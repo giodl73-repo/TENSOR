@@ -20,7 +20,10 @@ const campaign = (() => {
       [[12, 63], [37, 47], [59, 36], [87, 23]]],
     ["Black", "Obsidian Meridian", "meridian", "The eclipse dial", "Identify a curve and defend a new prediction",
       "Twin towers, a glass wheel and silver arches lead across a dark lake to a telescope under an eclipse.",
-      [[13, 64], [36, 48], [61, 36], [86, 22]]]
+      [[13, 64], [36, 48], [61, 36], [86, 22]]],
+    ["Red", "The Hall of Mirrors", "canyon", "The ruby prism", "Decide when traces determine a representation",
+      "A path through Vermilion Canyon passes a slanted gate, an amphitheater and three signal towers on its way to a ruby under a brass dome.",
+      [[14, 65], [37, 52], [62, 36], [86, 21]]]
   ];
   const roles = [
     ["Scout", "compass", "Find a pattern", "Start with an example. Draw or tabulate what changes when you vary one input."],
@@ -31,7 +34,8 @@ const campaign = (() => {
   const specialties = [
     "012", "102", "012", "021", "021", "102", "210", "012", "120", "201",
     "201", "012", "012", "021", "120", "102", "021", "201", "012", "021",
-    "012", "102", "210", "120"
+    "012", "102", "210", "120",
+    "012", "102", "012", "021"
   ];
   const die = [
     "Draw the smallest example you can make work.",
@@ -61,10 +65,12 @@ const campaign = (() => {
   const specialty = id => Number(specialties[home(id) - 1][paks.indexOf(id) % 3]);
   // Old version-one characters keep their belt at 20 and continue directly to 21.
   const blackAt = 20;
+  const seminarAt = 24;
+  const earnedBlack = s => s.trials.length >= blackAt;
   const last = course.levels.length;
   const level = s => Math.min(last, s.trials.length + 1);
   const region = n => Math.floor((n - 1) / 4);
-  const belt = s => s.trials.length >= blackAt ? "Black" : belts[region(level(s))][0];
+  const belt = s => belts[region(level(s))][0];
   const stripes = (s, i) => Math.max(0, Math.min(4, s.trials.length - 4 * i));
   const xp = s => 25 * (s.paks.length + s.trials.length);
   const available = (s, n) => course.levels[n - 1].filter(id => !s.paks.includes(id));
@@ -117,6 +123,6 @@ const campaign = (() => {
     const face = Math.floor(random() * 20) + 1;
     return {unit: choices[Math.floor(random() * choices.length)].number, face};
   }
-  return {key, belts, roles, paks, die, blackAt, last, blank, restore, correct, pass, graduate, stamp,
+  return {key, belts, roles, paks, die, blackAt, seminarAt, earnedBlack, last, blank, restore, correct, pass, graduate, stamp,
     level, region, stripes, belt, xp, home, specialty, available, next, detour};
 })();

@@ -9,6 +9,7 @@
   const g = campaign;
   const icons = {
     map: "M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17",
+    prism: "M12 2l8 8-8 12-8-12zM4 10h16M12 2l-3 8 3 12 3-12z",
     book: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v15",
     shield: "M12 2Q16 5 21 5v6q0 7-9 11-9-4-9-11V5q5 0 9-3Zm0 5v9m-4-6h8",
     help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1",
@@ -44,7 +45,7 @@
   const art = id => "maps/" + id + ".webp";
   const title = (over, text) => '<div class="over">' + esc(over) + '</div><h2 id="panel-title" tabindex="-1">' + esc(text) + '</h2>';
   const maps = g.belts.map(b => art(b[2]));
-  const keepsake = ["compass", "sun", "leaf", "gem", "key", "eclipse"];
+  const keepsake = ["compass", "sun", "leaf", "gem", "key", "eclipse", "prism"];
   const hero = () => state.name || g.roles[state.role][0];
   const count = n => n.toLocaleString("en-US");
   const badge = i => '<i aria-hidden="true" class="belt b' + i + '"></i>';
@@ -52,9 +53,10 @@
     [0, 1, 2, 3].map(n => '<i class="' + (n < g.stripes(state, i) ? "earned" : "") + '"></i>').join("") + '</span>';
   const short = n => "Level " + n;
   const tier = n => g.belts[g.region(n)][0] + " " + ["I", "II", "III", "IV"][(n - 1) % 4];
-  const earnedBlack = () => state.trials.length >= g.blackAt;
+  const earnedBlack = () => g.earnedBlack(state);
+  const defended = () => state.trials.length >= g.seminarAt;
   const isDone = () => state.trials.length === g.last;
-  const trialKind = n => n === g.last ? "Seminar defense" : n % 4 ? "Level trial" : "Belt trial";
+  const trialKind = n => n === g.seminarAt ? "Seminar defense" : n === g.last ? "Recovery defense" : n % 4 ? "Level trial" : "Belt trial";
   const here = () => g.level(state);
   const position = n => n <= state.trials.length ? "Cleared" : n === here() ? "Current level" : "Preview";
   const mainId = new Map(g.paks.flatMap(id => course.paks[id].lessons.map(n => [n, id])));
@@ -65,6 +67,8 @@
     return course.lessons[n - 1][1] + (track ? "#" + track : "");
   };
   const seminar = () => link("synthesis-book.html", "Grand Unified Seminar", "text");
+  const recovery = () => link("recovery-book.html", "Volume XII guide", "text");
+  const finalExam = () => link("output/pdf/defend-the-reconstruction.pdf", "Defend the reconstruction · PDF", "primary");
   const exam = () => link("output/pdf/defend-the-probes.pdf", "Defend the probes · PDF", "primary");
   for (const button of document.querySelectorAll("[data-icon]")) {
     button.insertAdjacentHTML("afterbegin", svg(button.dataset.icon));
@@ -207,7 +211,7 @@
       const label = todo === "F" ? "Start First Class" : todo ? "Next SkillPak" : "Take the trial";
       cta = action(todo ? "pak:" + todo : "trial:" + n, label + svg("arrow"), "gold next");
     } else if (isDone()) {
-      cta = action("black", "Seminar honors" + svg("award"), "gold next");
+      cta = action("black", "Red honors" + svg("award"), "gold next");
     } else {
       cta = action("resume", "Resume Level " + here() + svg("arrow"), "gold next");
     }
@@ -272,25 +276,26 @@
       '<ol class="rules"><li><b>Choose your class.</b> Scouts look for examples, Artificers build models and Sages test claims. Change class on your character sheet at any time.</li>' +
       '<li><b>Earn 25 XP per SkillPak.</b> Open the lessons you need in new tabs. Solve a fresh challenge and explain your reasoning before claiming it.</li>' +
       '<li><b>Win a stripe.</b> Clear all three SkillPaks to open the trial. Give a short answer, then defend it aloud or on paper. Check your work yourself or with your party for the last 25 XP.</li>' +
-      '<li><b>Graduate.</b> Each 100 XP clears one level. Go from White I to White IV. The fourth stripe opens Gold I, and every color follows the same pattern. Clear Level 20 for Black Belt. It stays yours. Take the optional Grand Unified Seminar at Levels 21–24 for four Black Belt stripes and the eclipse dial.</li></ol>' +
+      '<li><b>Graduate.</b> Each 100 XP clears one level. At White IV the fourth stripe opens Gold I. Clear Level 20 for Black Belt. It stays yours. Take the optional Grand Unified Seminar at Levels 21–24 for four Black Belt stripes and the eclipse dial. Then earn a Red stripe at each of Levels 25–28 as you find out what a trace can hide.</li></ol>' +
       '<p>Use the Library to find your path and printable party challenges. Preview any level or replay for practice. There is no penalty for trying again. Each challenge awards XP once.</p>' +
       '<p><b>Roll a d20</b> for a bonus challenge in a course unit. Collect stamps at your pace. A roll never decides graduation.</p>' +
-      '<p class="muted">Self-checked pilot · 287 main readings across 72 SkillPaks. All 1,100 lessons are in the Library. Your character lives in this browser. Export a save to move it.</p>' +
+      '<p class="muted">Self-checked pilot · 335 main readings across 84 SkillPaks. All 1,200 lessons are in the Library. Your character lives in this browser. Export a save to move it.</p>' +
       '<div class="actions">' + action("resume", "Go to my level" + svg("arrow"), "primary") +
       action("character", "Choose a class", "secondary") + '</div>');
   }
   function black() {
-    const message = isDone() ? "You earned the eclipse dial at the observatory. Try a fresh defense with the written exam." :
+    const message = isDone() ? "You earned the ruby prism. Try a fresh case on paper or revisit a defense in your journal." :
+      defended() ? "Your Black Belt and eclipse dial are yours to keep. Earn four Red stripes by testing what traces can tell us." :
       earnedBlack() ? "Black Belt is yours. The Grand Unified Seminar offers four more stripes at Levels 21–24." :
         "Collect 60 SkillPaks and defend 20 trials to earn Black Belt. You can practice on every map from the start.";
-    show('<div class="reward">' + svg(isDone() ? "eclipse" : "award") + '</div>' +
-      title(isDone() ? "Seminar defended · 2,400 XP" : "Graduation · 2,000 XP",
-        earnedBlack() ? "Black Belt earned" : "The Black Belt") +
+    show('<div class="reward">' + svg(isDone() ? "prism" : defended() ? "eclipse" : "award") + '</div>' +
+      title(isDone() ? "Recovery defended · 2,800 XP" : defended() ? "Seminar defended · 2,400 XP" : "Graduation · 2,000 XP",
+        isDone() ? "Red IV earned" : earnedBlack() ? "Black Belt earned" : "The Black Belt") +
       '<p>' + message + '</p><div class="summary">' + state.paks.length + ' / ' + g.paks.length +
       ' SkillPaks · ' + state.trials.length + ' / ' + g.last + ' trials · ' + count(g.xp(state)) +
       ' XP</div><p>Progress records your own or your party’s review of each explanation.</p><div class="actions">' +
-      (isDone() ? exam() : action("resume", "Resume Level " + here() + svg("arrow"), "primary")) +
-      seminar() + action("character", "See my record", "secondary") + '</div>', "celebrate");
+      (isDone() ? finalExam() : action("resume", "Resume Level " + here() + svg("arrow"), "primary")) +
+      (defended() ? recovery() + exam() : "") + seminar() + action("character", "See my record", "secondary") + '</div>', "celebrate");
   }
 
   function openPak(id) {
@@ -376,7 +381,8 @@
   function compare() {
     const run = encounter;
     const label = run.practice ? "Finish practice" : run.id ? "Claim SkillPak · 25 XP" :
-      run.level === g.last ? "Earn the eclipse dial" : run.level === g.blackAt ? "Earn Black Belt" :
+      run.level === g.last ? "Earn the ruby prism" : run.level === g.seminarAt ? "Earn the eclipse dial" :
+        run.level === g.blackAt ? "Earn Black Belt" :
         run.level % 4 === 0 ? "Graduate to " +
         g.belts[g.region(run.level) + 1][0] : "Earn stripe · 25 XP";
     $("#review").innerHTML = '<div class="answer" tabindex="-1"><b>Worked explanation</b><p>' + esc(run.solution) +
@@ -421,18 +427,19 @@
       const region = g.region(n);
       const b = n % 4 === 0;
       show('<div class="reward">' + svg(b ? keepsake[region] : "shield") + '</div>' +
-        title(short(n) + " cleared · +25 XP", isDone() ? "Seminar defended!" :
+        title(short(n) + " cleared · +25 XP", isDone() ? "Recovery defended!" : n === g.seminarAt ? "Seminar defended!" :
           b ? g.belt(state) + " Belt earned!" : "Welcome to " + tier(n + 1)) +
         '<div class="ribbon">' + badge(region) + g.belts[region][0] + ' Belt ' + stripes(region) +
         ' ' + g.stripes(state, region) + ' / 4</div>' +
         '<p>' + esc(hero()) + ', you earned stripe ' + g.stripes(state, region) + ' and reached ' + count(g.xp(state)) +
         ' XP. ' + (b ? "Your keepsake is <b>" + g.belts[region][3] + "</b>. " : "") +
         (n === g.blackAt ? "Your Black Belt is permanent. The next four seminar levels are optional. " : "") +
-        (isDone() ? "All four Black Belt stripes are yours. Test a fresh case in the written defense." :
+        (n === g.seminarAt ? "Your four Black Belt stripes are complete. Continue to Red I when you’re ready. " : "") +
+        (isDone() ? "All four Red stripes are yours. Test a fresh case in the written defense." :
           "Level " + (n + 1) + " starts at " + esc(trials[n][0]) +
            " in " + g.belts[g.region(n + 1)][1] + ".") + '</p><div class="actions">' +
-        (isDone() ? exam() : action("resume", "Explore Level " + (n + 1) + svg("arrow"), "primary")) +
-        (n === g.blackAt ? seminar() : "") +
+        (isDone() ? finalExam() : action("resume", "Explore Level " + (n + 1) + svg("arrow"), "primary")) +
+        (n === g.blackAt ? seminar() : n === g.seminarAt ? exam() + recovery() : isDone() ? recovery() : "") +
         action("character", "Character sheet", "secondary") + '</div>', "celebrate");
     }
   }
@@ -462,10 +469,11 @@
     S: ["Defend the spectrum", "defend-the-spectrum"],
     C: ["Defend the three legs", "defend-the-three-legs"],
     R: ["Defend the quartic", "defend-the-quartic"],
-    U: ["Defend the probes", "defend-the-probes"]
+    U: ["Defend the probes", "defend-the-probes"],
+    V: ["Defend the reconstruction", "defend-the-reconstruction"]
   };
   function paths() {
-    return '<details class="paths"><summary>First Class and the nine study paths</summary>' +
+    return '<details class="paths"><summary>First Class and the ten study paths</summary>' +
       '<p>Choose a path to see its SkillPaks in order and find the corresponding levels.</p>' +
       '<div class="path-grid">' + Array.from(new Set(g.paks.map(id => id[0]))).map(code => {
         const ids = g.paks.filter(id => id[0] === code);
@@ -494,7 +502,7 @@
     const options = [["all", "All " + count(course.lessons.length) + " lessons"], ["main", "Main adventure · " + mainId.size],
       ["side", "Side readings · " + (course.lessons.length - mainId.size)],
       ...trials.map((t, i) => [String(i + 1), short(i + 1) + " · " + t[0]])];
-    main.innerHTML = '<div class="intro"><div class="over">110 units · 11 volumes</div><h1>Lesson library</h1>' +
+    main.innerHTML = '<div class="intro"><div class="over">120 units · 12 volumes</div><h1>Lesson library</h1>' +
       '<p>Look up a lesson to find its SkillPak or side quest. All lessons are open at every level.</p></div>' +
       '<div class="filters"><label>Search lessons<span>' + svg("search") +
       '<input type="search" id="search" placeholder="Number, title or topic" autocomplete="off" value="' + esc(query) +
@@ -550,7 +558,7 @@
     main.innerHTML = '<div class="section-head intro"><div><div class="over">TENSOR · SkillPaks character sheet</div><h1>' + esc(hero()) +
       '</h1><p>' + (state.name ? role + ' · ' : '') + short(here()) + ' · ' + tier(here()) + '</p>' +
       (earnedBlack() ? '<p class="seminar-rank">Black Belt earned at Level 20' +
-        (isDone() ? " · Seminar defended at Level 24" : "") + "</p>" : "") + '</div>' +
+        (defended() ? " · Seminar defended at Level 24" : "") + (isDone() ? " · Red IV at Level 28" : "") + "</p>" : "") + '</div>' +
       '<div class="actions">' + action("edit", "Edit character", "secondary") +
       action(isDone() ? "black" : "resume", (isDone() ? "Graduation" : "Resume") + svg("arrow"), "primary") +
       '</div></div><div class="profile"><div class="stats"><div class="avatar">' + svg(icon) + badge(current) +

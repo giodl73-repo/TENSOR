@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1152 · How can one number have three addresses? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1152 · A cubic as a finite Galois action</p>
+<h1>How can one number have three addresses?</h1>
+<p>A spreadsheet has columns labeled by three embeddings of a field. There is just one symbol α in the input, yet each column gives a different answer. We need to know whether a single permutation rearranges every row at once.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#cubic-embedding-action">The action on embeddings of a cubic field</a></p>
+<p>Let K = ℚ[X]/(f) for the <a href="concepts/book-cubic-action.html#cubic-family-sieve">selected cubic</a> f = X³ − X − 1, and let α be the class of X. In a splitting field L call the roots a, b, c. Every element of K has a unique expression u + vα + wα² with rational coefficients. Write σ(a) for evaluation at a and similarly for b and c.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last row uses α(α² − 1) = 1. Each column is an embedding. A symmetry acts on the entire column." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Evaluate the same input</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">α</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">b</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">α²</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">a²</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">b²</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">c²</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">α² − 1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1/a</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1/b</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1/c</text>
+</svg>
+<figcaption>The last row uses α(α² − 1) = 1. Each column is an embedding. A symmetry acts on the entire column.</figcaption>
+</figure>
+<h2>Can one row move independently of the others?</h2>
+<p class="math" data-tex-display="(g\cdot\sigma)(z)=g(\sigma(z))" style="--fit:10.93cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>g</mi><mo>⋅</mo><mi>σ</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(g\cdot\sigma)(z)=g(\sigma(z))</annotation></semantics></math></span></p>
+<p>First explain why evaluation at a root is well defined modulo f. Then suppose g sends a to c, c to b and b to a. What does g do to the column labeled a? Can the entry 1/a be sent to 1/b by that same g?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Two representatives differ by a multiple of f, which evaluates to zero at each root. Hence evaluation gives a field map, injective because it preserves 1. Conversely an embedding sends α to a root, and that choice determines every polynomial expression. This gives exactly three embeddings.</p>
+<p>Since g fixes the rational coefficients, g(σ(a)(z)) = σ(c)(z) for every z. In particular 1/a is carried to 1/c. Sending it to 1/b would force b = c, contradicting separability. Composition of automorphisms gives composition of the corresponding permutations.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="The images are c, a, b in the original column order. In the diagram a strand starts at the old column and ends at its new label." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same move on every row</text>
+<line x1="122" y1="89" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="268.01" y1="186.59" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="273.29" y1="178.18" x2="278" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="123.52" y1="177.12" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.29" y1="183.3" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="201.52" y1="177.12" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="209.29" y1="183.3" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+</svg>
+<figcaption>The images are c, a, b in the original column order. In the diagram a strand starts at the old column and ends at its new label.</figcaption>
+</figure>
+</details>
+<p class="reason">An automorphism of the splitting field fixing all three columns fixes their generators and hence the whole field. This faithful action embeds the Galois group into the six permutations.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Does β = α² determine the same three columns, or could squaring merge two of them? Exhibit a formula recovering α from β. Then give an input in K for which all columns agree.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use α(β − 1) = 1 to recover the generator.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have α = 1/(β − 1), with denominator nonzero because the product is 1. If two embeddings agree on β they agree on α and therefore coincide. By contrast every rational input, for instance α³ − α = 1, gives identical entries.</p>
+<p class="answer-note">The three embeddings have domain K and codomain L. Calling them three automorphisms of K would require a further argument that their images all lie inside K.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a></p>
+
+<div class="book-links">
+<a href="galois-actions.html">Review · 64 · Galois actions and arithmetic representations</a>
+<a href="choose-a-cubic-on-purpose.html">Previous · 1151 · How do we choose a cubic with enough symmetry?</a>
+<a href="no-fraction-escapes-parity.html">Next · 1153 · Can parity rule out every rational root?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

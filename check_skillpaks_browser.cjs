@@ -1,4 +1,4 @@
-/** Play all 24 levels in a fresh browser profile. Use the course Playwright installation. */
+/** Play all 28 levels in a fresh browser profile. Use the course Playwright installation. */
 "use strict";
 const assert = require("node:assert/strict");
 const {readFile} = require("node:fs/promises");
@@ -76,35 +76,37 @@ async function model(page) {
         expect(g.graduate(visited, n, answer+1, "solo", "") === visited, "wrong trial " + n);
         visited = g.graduate(visited, n, answer, "party", "Defense");
         expect(g.graduate(visited, n, answer, "party", "") === visited, "repeat trial " + n);
-        if (n >= 20) expect(g.belt(visited) === "Black", "permanent belt at " + n);
+        expect(g.earnedBlack(visited) === (n >= 20), "permanent belt at " + n);
+        if (n >= 20) expect(g.belt(visited) === (n < 24 ? "Black" : "Red"), "rank at " + n);
+        if (n >= 24) expect(g.stripes(visited, 5) === 4, "all Black stripes at " + n);
         expect(g.xp(visited) === n*100 && g.stripes(visited, g.region(n)) === (i%4)+1, "stripe " + n);
       }
-      expect(g.belt(visited) === "Black" && g.level(visited) === 24 && g.xp(visited) === 2400,
-             "Black IV complete");
-      expect(g.graduate(visited, 25, 0, "solo", "") === visited, "no extra trial");
+      expect(g.belt(visited) === "Red" && g.level(visited) === 28 && g.xp(visited) === 2800,
+             "Red IV complete");
+      expect(g.graduate(visited, 29, 0, "solo", "") === visited, "no extra trial");
       expect(g.pass(visited, "U12", key("U12")) === visited, "no extra credit");
     }
     const start = g.blank();
     expect(g.pass(start, "R8", key("R8")) === start, "practice in the future");
     expect(g.correct(-2, "−2") && !g.correct(0, " ") && !g.correct(1, "1e0"), "integer input");
     for (const data of [null, {}, {...start, paks:["F","F"]}, {...start, paks:["R8"]},
-      {...start, trials:[{check:"solo",note:""}]}, {...start, stamps:[111]}, {...start, paks:["U1"]}, {...start, name:3}]) {
+      {...start, trials:[{check:"solo",note:""}]}, {...start, stamps:[121]}, {...start, paks:["V1"]}, {...start, paks:["U1"]}, {...start, name:3}]) {
       let failed = false;
       try { g.restore(data); } catch { failed = true; }
       expect(failed, "invalid save");
     }
     let explorer = start;
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < 120; i++) {
       const {unit, face} = g.detour(explorer, 1, () => (i%20)/20+.01);
       expect(face === i%20+1 && !!g.die[face-1], "d20");
       explorer = g.stamp(explorer, unit);
       expect(g.stamp(explorer, unit) === explorer, "duplicate stamp");
     }
-    expect(explorer.stamps.length === 110 && g.xp(explorer) === 0, "side quests");
+    expect(explorer.stamps.length === 120 && g.xp(explorer) === 0, "side quests");
     return errors;
   });
   assert.deepEqual(result, []);
-  console.log("All class recommendations, gates, 110 stamps and invalid-save controls passed.");
+  console.log("All class recommendations, gates, 120 stamps and invalid-save controls passed.");
 }
 
 async function answer(page, key, {wrong = false, note = "", practice = false, party = false} = {}) {
@@ -139,8 +141,14 @@ async function journey(browser) {
     levels: course.levels, keys:Object.fromEntries(Object.entries(encounters).map(([id, c]) => [id, c[1]])),
     exams: trials.map(t => t[4])
   }));
-  assert.equal(levels.length, 24);
-  assert.equal(Object.keys(keys).length, 72);
+  assert.equal(levels.length, 28);
+  assert.equal(Object.keys(keys).length, 84);
+  await btn(page, "belt:6").click();
+  await btn(page, "level:28").click();
+  await btn(page, "pak:V12").click();
+  await btn(panel(page), "challenge:V12").click();
+  await answer(page, keys.V12, {practice:true});
+  assert.equal(await xp(page), 0);
   await btn(page, "belt:5").click();
   await btn(page, "level:24").click();
   await btn(page, "pak:U12").click();
@@ -166,6 +174,14 @@ async function journey(browser) {
     await layout(page);
     for (const id of ids) {
       await page.locator(".quests [data-action='pak:" + id + "']").click();
+      if (id === "V1") {
+        const first = panel(page).locator(".reading").first();
+        const [lesson] = await Promise.all([page.waitForEvent("popup"), first.click()]);
+        await lesson.waitForLoadState();
+        assert.equal(lesson.url(), new URL("the-second-input.html#recovery-track", root).href);
+        assert(await lesson.locator("header #recovery-track").isVisible());
+        await lesson.close();
+      }
       if (id === "U1") {
         const first = panel(page).locator(".reading").first();
         const [lesson] = await Promise.all([page.waitForEvent("popup"), first.click()]);
@@ -186,7 +202,7 @@ async function journey(browser) {
       await layout(page);
       await btn(panel(page), "challenge:" + id).press("Enter");
       await layout(page);
-      await answer(page, keys[id], {wrong:["F","T4","U7","U12"].includes(id), party:n%2 === 0});
+      await answer(page, keys[id], {wrong:["F","T4","U7","U12","V1","V12"].includes(id), party:n%2 === 0});
       await btn(panel(page), "resume").press("Enter");
       if (id === "F") {
         await page.reload();
@@ -202,7 +218,7 @@ async function journey(browser) {
     await page.locator(".next").click();
     await layout(page);
     const note = "Trial " + n + " · <b>evidence</b>";
-    await answer(page, exams[i], {wrong:n === 1 || n === 24, note, party:n%2 === 1});
+    await answer(page, exams[i], {wrong:[1,24,25,28].includes(n), note, party:n%2 === 1});
     const state = await saved(page);
     assert.equal(state.trials[i].note, note);
     assert.equal(state.trials[i].check, n%2 ? "party" : "solo");
@@ -219,41 +235,46 @@ async function journey(browser) {
     }
     if (n === 24) {
       assert.equal(await page.locator("#panel-title").textContent(), "Seminar defended!");
-      assert.equal(await panel(page).locator("a").getAttribute("href"), "../output/pdf/defend-the-probes.pdf");
+      assert.equal(await panel(page).locator("a").first().getAttribute("href"), "../output/pdf/defend-the-probes.pdf");
       assert.match(await panel(page).innerText(), /eclipse dial/);
+      assert.equal(await xp(page), 2400);
+    }
+    if (n === 28) {
+      assert.equal(await page.locator("#panel-title").textContent(), "Recovery defended!");
+      assert.match(await panel(page).innerText(), /ruby prism/);
+      assert.equal(await panel(page).locator("a").first().getAttribute("href"), "../output/pdf/defend-the-reconstruction.pdf");
       await btn(panel(page), "character").click();
     } else {
       await btn(panel(page), "resume").press("Enter");
       assert.equal(await page.locator(".pin.selected .marker").innerText(), String(n+1));
     }
   }
-  assert.equal(await page.locator(".journal-log details").count(), 24);
+  assert.equal(await page.locator(".journal-log details").count(), 28);
+  assert.match(await page.locator(".seminar-rank").innerText(), /Level 20.*Level 24.*Red IV at Level 28/);
   assert.equal(await page.locator(".note b").count(), 0, "Notes are text");
   assert.equal(await page.evaluate(key => localStorage.getItem(key), readKey), "1");
   await page.reload();
-  assert.equal(await xp(page), 2400);
-  assert.equal(await page.locator(".rank b").innerText(), "Black IV");
+  assert.equal(await xp(page), 2800);
+  assert.equal(await page.locator(".rank b").innerText(), "Red IV");
   await btn(page, "black").click();
-  assert.match(await panel(page).innerText(), /72 \/ 72 SkillPaks/);
+  assert.match(await panel(page).innerText(), /84 \/ 84 SkillPaks/);
   await page.keyboard.press("Escape");
-  for (const n of [24,20]) {
-    if (n === 20) {
-      await btn(page, "belt:4").click();
-      await btn(page, "level:20").click();
-    }
+  for (const n of [28,24,20]) {
+    await btn(page, "belt:" + (n/4-1)).click();
+    await btn(page, "level:" + n).click();
     await btn(page, "trial:" + n).click();
     await btn(panel(page), "replay:" + n).click();
     await answer(page, exams[n-1], {practice:true});
-    assert.equal(await xp(page), 2400);
+    assert.equal(await xp(page), 2800);
   }
-  console.log("24 trials, 72 SkillPaks and all four Black Belt stripes at 2,400 XP passed.");
+  console.log("28 trials, 84 SkillPaks and all four Red stripes at 2,800 XP passed.");
   await page.close();
 }
 
 async function explore(browser) {
   // Start on the invalid URL itself. Reloading immediately after a fragment
   // change can cancel Chrome's independent request for the tab icon.
-  const visitor = await fresh(browser, {hash:"#level-25"});
+  const visitor = await fresh(browser, {hash:"#level-29"});
   assert.equal(await visitor.locator(".pin.current.selected .marker").innerText(), "1");
   assert.equal(await saved(visitor), null);
   await visitor.goto(url + "#level-21");
@@ -276,7 +297,7 @@ async function explore(browser) {
     await page.setViewportSize({width, height: 890});
     await page.evaluate(n => document.documentElement.style.fontSize = (100*n)+"%", zoom);
     await go("map");
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       await go("belt:" + i);
       assert.equal(await page.locator(".pin").count(), 4);
       await layout(page);
@@ -300,7 +321,7 @@ async function explore(browser) {
   }
   await go("library");
   await page.locator(".paths summary").press("Enter");
-  for (const name of "FTPLAGSCRU") {
+  for (const name of "FTPLAGSCRUV") {
     await go("path:" + name);
     const ids = await page.evaluate(code => campaign.paks.filter(id => id[0] === code), name);
     const stops = await panel(page).locator(".path-stops button.text").evaluateAll(els => els.map(e => e.dataset.action));
@@ -320,12 +341,17 @@ async function explore(browser) {
   for (const [n, command, level] of [[1, "unit:1",1],[27,"pak:F",1],[400, "pak:P4",4],
       [401,"pak:L1",5],[999,"unit:100",20],[1000,"pak:R8",20],
       [1001,"pak:U1",21],[1032,"unit:104",22],[1058,"pak:U8",23],
-      [1099,"unit:110",24],[1100,"pak:U12",24]]) {
+      [1099,"unit:110",24],[1100,"pak:U12",24],[1101,"pak:V1",25],[1135,"pak:V5",26],
+      [1175,"unit:118",27],[1199,"pak:V12",28],[1200,"unit:120",28]]) {
     await search.fill("#" + n);
     assert.equal(await page.locator(".shelf li").count(), 1);
     assert(await btn(page.locator(".shelf"), command).isVisible());
     assert(await btn(page.locator(".shelf"), "jump:"+level).isVisible());
   }
+  await go("jump:28");
+  assert.equal(await page.locator(".pin.selected .marker").innerText(), "28");
+  await go("library");
+  await search.fill("#1100");
   await go("jump:24");
   assert.equal(await page.locator(".pin.selected .marker").innerText(), "24");
   await go("roll");
@@ -336,7 +362,7 @@ async function explore(browser) {
   assert.equal(await xp(page), 0);
   await go("close");
   await page.close();
-  console.log("Six maps, six viewports including 200% text, nine paths, First Class, search and side quest passed.");
+  console.log("Seven maps, six viewports including 200% text, ten paths, First Class, search and side quest passed.");
 }
 
 async function legacy(browser) {
@@ -374,7 +400,36 @@ async function legacy(browser) {
   assert.deepEqual(await saved(imported), original);
   assert.equal(await xp(imported), 2000);
   assert.equal(await imported.locator(".pin.current.selected .marker").innerText(), "21");
+  // A seminar graduate imports a version-one character without redoing a trial.
+  const graduate = {...original, stamps:[1,41,100,110],
+    paks:[...original.paks, ..."U1 U2 U3 U4 U5 U6 U7 U8 U9 U10 U11 U12".split(" ")],
+    trials:[...original.trials, ...[21,22,23,24].map(n => ({check:"solo", note:"Seminar " + n}))]};
+  await btn(imported.locator("nav"), "character").click();
+  await imported.locator("#save-file").setInputFiles({name:"seminar.json", mimeType:"application/json",
+    buffer:Buffer.from(JSON.stringify(graduate))});
+  assert.deepEqual(await saved(imported), original);
+  await btn(imported, "replace").click();
+  await imported.reload();
+  assert.deepEqual(await saved(imported), graduate);
+  assert.equal(await xp(imported), 2400);
+  assert.equal(await imported.locator(".pin.current.selected .marker").innerText(), "25");
+  assert.equal(await imported.locator(".rank b").innerText(), "Red I");
+  assert.equal(await imported.locator(".land-title h1").innerText(), "The Hall of Mirrors");
+  assert.match(await imported.locator(".landscape").getAttribute("alt"), /Vermilion Canyon/);
+  await btn(imported, "black").click();
+  assert.match(await panel(imported).innerText(), /eclipse dial/);
+  await btn(panel(imported), "character").click();
+  assert.match(await imported.locator(".seminar-rank").innerText(), /Level 20.*Level 24/);
+  await imported.locator(".journal-log summary").last().click();
+  assert.equal(await imported.locator(".journal-log .note").last().innerText(), "Seminar 24");
+  await btn(imported.locator("main"), "resume").click();
+  await btn(imported,"pak:V1").click();
+  await btn(panel(imported),"challenge:V1").click();
+  await answer(imported,-31);
+  assert.equal(await xp(imported), 2425);
+  assert.deepEqual(await saved(imported), {...graduate, paks:[...graduate.paks,"V1"]});
   await imported.close();
+  console.log("Level 24 save resumed at 25 with Black Belt, eclipse dial, XP, class, stamps and notes intact.");
   await btn(page.locator("main"),"resume").click();
   await btn(page,"pak:U1").click();
   await btn(panel(page),"challenge:U1").click();

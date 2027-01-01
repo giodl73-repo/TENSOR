@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1127 · Can every stable subspace be split off? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1127 · Averaging over a finite group</p>
+<h1>Can every stable subspace be split off?</h1>
+<p>A student has constructed an equivariant projection onto W. The theorem asks instead for a second invariant subspace and a unique decomposition of every vector. Recover both without choosing any more coordinates.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#maschke-stable-kernel">Maschke’s projection argument</a></p>
+<p>Assume V is finite dimensional, G is finite and the size m of G is invertible in the field. Choose a basis of W, extend it to V and discard the added coordinates to obtain P. The <a href="concepts/book-average-projection.html#projection-by-restriction">range test</a> and the <a href="concepts/book-average-projection.html#equivariance-by-reindexing">commutation argument</a> give an averaged projection Q onto W. Set K equal to its kernel.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The lower calculation tests membership in the kernel. It depends on the equation Q² = Q." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Cut one vector into parts</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Qv</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">keep</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">v − Qv</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">subtract Qv</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v − Qv</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">apply Q</text>
+</svg>
+<figcaption>The lower calculation tests membership in the kernel. It depends on the equation Q² = Q.</figcaption>
+</figure>
+<h2>What rules out a second decomposition?</h2>
+<p class="math" data-tex-display="v=Qv+(v-Qv)" style="--fit:11.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><mi>Q</mi><mi>v</mi><mo>+</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>Q</mi><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v=Qv+(v-Qv)</annotation></semantics></math></span></p>
+<p>Locate the two summands. Now suppose w belongs to both W and K. Give two values for Qw and use them to prove uniqueness.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first summand lies in W. Applying Q to the second gives Qv − Q²v = 0, so it lies in K. A vector w in the intersection satisfies Qw = w and Qw = 0, hence w = 0. If v = w + k = w′ + k′, the difference w − w′ = k′ − k is in the intersection, so the decompositions agree.</p>
+<p>Finally Q(gk) = g(Qk) = 0, making K invariant. This proves Maschke’s splitting theorem in the stated setting. An ordinary projection started the construction. Averaging supplied the compatibility with G.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every entry of the last column has coordinate sum zero. Check one row by adding the two components back together." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Split with Q(x,y) = (x+y,0)</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">v</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Qv</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">v − Qv</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(4, 2)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(6, 0)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(−2, 2)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(−1, 1)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, 0)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(3, 0)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">(0, 0)</text>
+</svg>
+<figcaption>Every entry of the last column has coordinate sum zero. Check one row by adding the two components back together.</figcaption>
+</figure>
+</details>
+<p class="reason">The proof applies to each smaller representation that appears. Repeating it will reduce a large action to a direct sum of simple actions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On rational triples let a cyclic group of order three rotate the coordinates. Split (4, 1, 7) into a constant vector and a vector of coordinate sum zero. Why is the second subspace stable? What denominator did you use?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Find c so that the sum of the coordinates of (4, 1, 7) − (c, c, c) vanishes.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The total is 12, so c = 12/3 = 4. The decomposition is (4, 4, 4) + (0, −3, 3). Rotation does not change the sum. The average requires the inverse of 3 in the coefficient field.</p>
+<p class="answer-note">The two subspaces are fixed by this choice of projection. The theorem guarantees existence of an invariant complement and uniqueness of the decomposition once a complement has been chosen. A different projection can give another complement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="average-a-choice.html">Review · 372 · Can we choose a complement that respects the symmetry?</a>
+<a href="the-list-must-come-back.html">Previous · 1126 · What exactly does a reindexing proof consume?</a>
+<a href="split-until-simple.html">Next · 1128 · Why does the splitting process stop?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

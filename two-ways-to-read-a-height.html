@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1116 · Can Lean check the quotient without constructing it? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1116 · Submodules and extensions</p>
+<h1>Can Lean check the quotient without constructing it?</h1>
+<p>The paper proof identified a row with one number. Building an abstract quotient in Lean might seem necessary. Decide which part of the argument can be checked with a projection and which part remains to be justified.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#height-intertwiner">An equivariant coordinate map</a></p>
+<p>In the <a href="concepts/book-triangular-extensions.html#lean-integer-action">integer action</a> on integer pairs let <code>height</code> take the second coordinate. The action on the target integers is trivial, meaning that every instruction leaves every integer unchanged. The square below says that the height measurement respects these instructions.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Reading height before or after the move leads to the same answer. Compare the bottom arrow with the effect of a move on actual points." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read height down each side</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(x, y)</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(x + ay, y)</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">move by a</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">y</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">do nothing</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Reading height before or after the move leads to the same answer. Compare the bottom arrow with the effect of a move on actual points.</figcaption>
+</figure>
+<h2>What can reduce by definition?</h2>
+<p class="math" data-tex-display="q(\rho(a)v)=q(v)" style="--fit:13.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q(\rho(a)v)=q(v)</annotation></semantics></math></span></p>
+<p>Expand the second projection of <code>move a v</code>. Predict whether the proof needs the addition law of the action. Then choose a lift of an arbitrary integer y, meaning a pair whose height is y.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The second projection of (x + ay, y) is y by the definition of a pair. Lean unfolds <code>height</code>, the run field and <code>move</code>, so <code>rfl</code> proves the equality by computation with variables. No cancellation is needed.</p>
+<p>To prove that every integer occurs, give the witness (0, y). The brackets in <code>⟨(0, y), rfl⟩</code> package that witness with the equality it must satisfy. This proves surjectivity. The <a href="concepts/book-triangular-extensions.html#row-class-action">row argument</a> separately identifies the fibers with classes modulo the horizontal subgroup.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each row provides a witness of height two. A proposed rule for lifting an entire action has another condition to satisfy." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same height, different lifts</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">lift</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">move by 3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">height</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 2)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(6, 2)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(−6, 2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(0, 2)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(7, 2)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(13, 2)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Each row provides a witness of height two. A proposed rule for lifting an entire action has another condition to satisfy.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def height (v : Vector) : Int := v.2
+
+theorem preserves_height (a : Int) (v : Vector) :
+    height (shearAction.run a v) = height v := by rfl
+
+theorem lifts_exist (y : Int) : ∃ v, height v = y := by
+  exact ⟨(0, y), rfl⟩</code></pre>
+</details>
+<p class="reason">A separate lift exists for each height. Next ask for a single linear choice of lifts whose values are preserved under every move.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On integer pairs replace height by h(x, y) = 2y. Does h respect the same actions? Does every integer have a lift? What happens to the second answer if the coordinates and target are rational?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test the target value 1 before trying to write a general witness.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The action leaves 2y unchanged, so h still respects it. Over the integers an equation 2y = 1 has no solution. Over the rationals the witness (0, t/2) has image t for every rational t.</p>
+<p class="answer-note">Invariance and surjectivity are independent checks in this example. State the coefficient domain before promising a lift.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="put-the-action-laws-in-the-type.html">Review · 1113 · What must a move button promise?</a>
+<a href="the-middle-of-a-triangle.html">Previous · 1115 · What does the middle term remember?</a>
+<a href="tilt-the-lift.html">Next · 1117 · Can tilting a line remove the shear?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1131 · Can a mirror reverse a quarter-turn? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-5">Recovery path · 17 of 48</a>
+<a aria-label="Previous on the Recovery path · 1130 · Can you rule out every possible repair?" href="workshop-three-lines-on-trial.html#recovery-track">Previous · 1130</a>
+<a aria-label="Next on the Recovery path · 1135 · Why does the input move backward?" href="passenger-or-coordinates.html#recovery-track">Next · 1135</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1131 · Schur’s lemma and character inner products</p>
+<h1>Can a mirror reverse a quarter-turn?</h1>
+<p>Two control panels disagree on which way is positive. Each sends a vector around a square. One turns left and one turns right. Find every linear adapter between them and determine which adapters could be used in both directions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#quarter-turn-intertwiner">Intertwining opposite rotations</a></p>
+<p>Use the real plane. Let J(x, y) = (−y, x), so J² = −I and J⁴ = I. The other panel uses J⁻¹ = −J. An <a href="concepts/book-symmetry-lab.html#intertwiner">intertwining map</a> T must satisfy TJ = −JT. It need not be invertible by definition. Call its first column u = (a, c).</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="The east vector determines the other three by successive turns. An adapter must send the north vector to the right turn of its chosen first output." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The left turn on four directions</text>
+<line x1="83" y1="89" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="151.71" y1="183.3" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="159.48" y1="177.12" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="161" y1="89" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="229.71" y1="183.3" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="237.48" y1="177.12" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="239" y1="89" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="307.71" y1="183.3" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="315.48" y1="177.12" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="317" y1="89" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="89.09" y1="179.06" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="92.92" y1="188.23" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<rect x="61" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<rect x="61" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<rect x="139" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">N</text>
+<rect x="139" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">N</text>
+<rect x="217" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">W</text>
+<rect x="217" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">W</text>
+<rect x="295" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">S</text>
+<rect x="295" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">S</text>
+</svg>
+<figcaption>The east vector determines the other three by successive turns. An adapter must send the north vector to the right turn of its chosen first output.</figcaption>
+</figure>
+<h2>How much freedom is left for the second column?</h2>
+<p class="math" data-tex-display="Te_2=TJe_1=-Ju" style="--fit:11.42cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mi>T</mi><mi>J</mi><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mo>−</mo><mi>J</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Te_2=TJe_1=-Ju</annotation></semantics></math></span></p>
+<p>Compute −Ju. Check the same equation on e₂, then decide when the determinant is nonzero. Try a = 1 and c = 0 before using variables.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The second column must be (c, −a). On e₂ the left side gives −u, and on the right we have (−J)²u = −u. Thus every pair a, c works. For a = 1 and c = 0 this gives the mirror in the horizontal axis.</p>
+<p>The determinant is −a² − c². Over the reals it vanishes only for a = c = 0. Every nonzero adapter here is invertible. Agreement for a generator propagates to each power by repeated substitution.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Two independent parameters describe all adapters. The determinant calculation uses the real coefficient field." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Choose the first image</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">u</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">det</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(0, −1)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(2, −1)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 0)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(0, 0)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>Two independent parameters describe all adapters. The determinant calculation uses the real coefficient field.</figcaption>
+</figure>
+<div class="lab">
+<h3>Can a square cancel another square?</h3>
+<p>Choose a real or purely imaginary second entry. Find a nonzero first column giving determinant zero. Read the bars as real values of the two squared entries and their negative sum.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Entry a<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Size of c<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Direction<select>
+<option value="0">Real</option><option value="1">Imaginary</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Determinant −2. Rank 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Determinant −2. Rank 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Separate the two squares</text>
+<line x1="269.6666666666667" y1="47" x2="269.6666666666667" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">a²</text>
+<line x1="269.6666666666667" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">c²</text>
+<line x1="269.6666666666667" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">det</text>
+<line x1="269.6666666666667" y1="205.33333333333334" x2="165" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="end">−2</text>
+</svg>
+<figcaption>If the direction is imaginary, the second entry is the chosen size times i. The determinant remains real for these choices.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A two-column calculation just exhibited a sharp alternative. The next argument explains when an intertwiner must vanish or be an isomorphism without computing a determinant.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the same equations but allow complex entries. Take a = 1 and c = i with i² = −1. Is the resulting T zero, invertible or neither? Give a relation between its columns.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply the first column by i and compare both entries with the second.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first column is (1, i). The second is (i, −1) = i(1, i). The map is nonzero and has rank one. The determinant formula gives −1 − i² = 0.</p>
+<p class="answer-note">The intertwining equations survived the field change. The implication from a sum of squares equal to zero to two vanishing components did not.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="what-an-intertwiner-can-lose.html">Review · 374 · How much can a symmetry-preserving map forget?</a>
+<a href="workshop-three-lines-on-trial.html">Previous · 1130 · Can you rule out every possible repair?</a>
+<a href="follow-a-kernel-through-the-action.html">Next · 1132 · Where does the missing direction go?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,c,d) {
+  const x=a*a,y=d?-c*c:c*c,det=-x-y;
+  return {message:"Determinant "+experiment.signed(det)+". Rank "+(det?2:a||c?1:0)+".",svg:experiment.bars("Separate the two squares",[["a²",x],["c²",y],["det",det]])};
+});
+</script>
+</body>
+</html>

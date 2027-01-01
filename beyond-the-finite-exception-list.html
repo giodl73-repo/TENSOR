@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1174 · Can the exceptions swallow a whole class? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1174 · Chebotarev and finite-image recovery</p>
+<h1>Can the exceptions swallow a whole class?</h1>
+<p>The comparison agreement excludes the very primes used in our first worked example. A reviewer crosses out 2, 5 and 59 and also forbids 23. Is the reconstruction lost, or can the comparison find other representatives even if the list grows?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#positive-density-after-deletion">Positive density survives finite deletion</a></p>
+<p>Let S be the set of good primes for a single conjugacy class in a fixed finite quotient. Its <a href="concepts/book-class-recovery.html#chebotarev-class-density">Dirichlet density</a> d is positive. Let E be any finite set of primes. Compare the two sums over S and over S with E removed, after dividing each by the same diverging normalizer.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Modulo 3 the cubic has no root. Modulo 7 it has just 5. Modulo 101 it has 20, 89 and 93. These replacements work for this particular exclusion list." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Replacing the first three probes</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">type</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">excluded</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fresh</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">turn</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">59</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">101</text>
+</svg>
+<figcaption>Modulo 3 the cubic has no root. Modulo 7 it has just 5. Modulo 101 it has 20, 89 and 93. These replacements work for this particular exclusion list.</figcaption>
+</figure>
+<h2>How large a change can four deleted terms make?</h2>
+<p class="math" data-tex-display="0\leq\sum_{p\in S\cap E}p^{-s}\leq |E|" style="--fit:10.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi>S</mi><mo>∩</mo><mi>E</mi></mrow></munder><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup><mo>≤</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">0\leq\sum_{p\in S\cap E}p^{-s}\leq |E|</annotation></semantics></math></span></p>
+<p>For real s greater than one bound every term by one. Divide by log(1/(s − 1)) for s close to one. What would be the density if all primes of S belonged to E?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The sum of the deleted terms is at most the finite constant |E|. The denominator tends to positive infinity. Thus the normalized difference tends to zero. The remaining set still has density d. If all eligible primes had been deleted, its density would instead be zero.</p>
+<p>This proves there is a representative outside E. It actually proves there are infinitely many. If there were only finitely many survivors we could add them to E and repeat the contradiction.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="No search bound appears. A finite change matters in a short table even when its normalized contribution disappears in the limit." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Use just the sign of the limit</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">d &gt; 0</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">d &gt; 0</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">delete finitely</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite set</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">normalized sum</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">survivors</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">infinite</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">must be</text>
+</svg>
+<figcaption>No search bound appears. A finite change matters in a short table even when its normalized contribution disappears in the limit.</figcaption>
+</figure>
+</details>
+<p class="reason">For character equality we need one surviving representative of each class. We can now justify the existential input to the finite comparison step.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose an agreement theorem has infinitely many possible exceptions, but their Dirichlet density is zero. Can the same existence conclusion still be proved? Then find an infinite exception set of positive density that destroys one cubic class.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the normalized sum over S intersected with the exceptions to the normalized sum over all exceptions.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The intersection contributes at most the full nonnegative exceptional sum. Its normalized contribution tends to zero, so the deletion argument still works. For a counterexample take all the primes giving a swap. They have density 1/2 and deleting them removes that whole class.</p>
+<p class="answer-note">Infinite and negligible are different conditions. The finite hypothesis is enough for our main theorem, but the proof identifies the more general estimate it uses.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6">Andrew Sutherland · Global class field theory, Theorem 28.9 on Chebotarev density</a></p>
+
+<div class="book-links">
+<a href="workshop-no-last-prime.html">Review · 1050 · Workshop · Can a residue class have a last prime?</a>
+<a href="a-class-reader-in-lean.html">Previous · 1173 · What should a function on the quotient ignore?</a>
+<a href="one-usable-prime-per-class.html">Next · 1175 · When can three primes settle a comparison?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

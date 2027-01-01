@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1196 · What does the short Lean proof actually consume? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-12">Recovery path · 46 of 48</a>
+<a aria-label="Previous on the Recovery path · 1195 · Which hypothesis does which job?" href="three-jobs-in-one-recovery-proof.html#recovery-track">Previous · 1195</a>
+<a aria-label="Next on the Recovery path · 1198 · Can a displacement measure an extension?" href="a-measurement-for-an-extension.html#recovery-track">Next · 1198</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1196 · A reconstruction theorem with limits</p>
+<h1>What does the short Lean proof actually consume?</h1>
+<p>A reader sees one line invoking a tactic and credits it with all of character theory. Reconstruct the chain of proof calls. Determine exactly where the prime theorem, the class computation and the meaning of a copy count enter.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#lean-count-from-cover">Recovering a multiplicity from class coverage</a></p>
+<p>Start with the <a href="concepts/book-class-recovery.html#lean-class-cover">class coverage theorem</a> and the <a href="concepts/book-triangle-character.html#lean-pairing-congruence">weighted sum theorem</a>. Both are already in the Lean file. The common list of classes, sizes and probe is arbitrary. Two extra equations relate the integer totals to candidate multiplicities m and n.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The first line uses class representatives. The second applies to the same enumeration and weights. Only the last line is integer arithmetic." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A proof assembled from parts</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">good data</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f = g</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">class recovery</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">f = g</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">totals</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">same probe</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">6m = 6n</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">m = n</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">cancel</text>
+</svg>
+<figcaption>The first line uses class representatives. The second applies to the same enumeration and weights. Only the last line is integer arithmetic.</figcaption>
+</figure>
+<h2>Which equalities are supplied from outside?</h2>
+<p class="math" data-tex-display="6m=\sum_k w_k p_k f_k=6n" style="--fit:9.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>6</mn><mi>m</mi><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><mn>6</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">6m=\sum_k w_k p_k f_k=6n</annotation></semantics></math></span></p>
+<p>Take f and g both giving (5, 1, −1) after class recovery. With probe (2, 0, −1) and sizes (1, 3, 2), find the numerator. Locate the exact inputs that let Lean change equality of two sums into 6m = 6n.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The numerator is 1·2·5 + 3·0·1 + 2·(−1)·(−1) = 12. Both counts would be two. In the code <code>class_recovery</code> consumes the cover and agreement. <code>pair_equal</code> transports the pointwise conclusion into a weighted sum.</p>
+<p>The hypotheses <code>left</code> and <code>right</code> perform the conversion into integer multiples of six. Rewriting by them gives the equality needed by <code>omega</code>. Neither Chebotarev nor the assertion that the counts are genuine multiplicities is proved by that tactic.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="If an arbitrary list repeats a class, the sum equality can still be true. The two external count equations then need fresh justification." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which statement is checked?</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">role</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cover</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="17" fill="#133830" text-anchor="middle">choose a good tag</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">agree</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="18" fill="#133830" text-anchor="middle">compare readings</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">left, right</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">relate counts</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">omega</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="19" fill="#133830" text-anchor="middle">cancel six</text>
+</svg>
+<figcaption>If an arbitrary list repeats a class, the sum equality can still be true. The two external count equations then need fresh justification.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem count_from_cover {P K : Type} (tag : P → K) (good : P → Prop)
+    (f g : K → Int) (cover : ∀ k, ∃ p, good p ∧ tag p = k)
+    (agree : ∀ p, good p → f (tag p) = g (tag p))
+    (classes : List K) (size probe : K → Int) (m n : Int)
+    (left : weighted classes size probe f = 6*m)
+    (right : weighted classes size probe g = 6*n) : m = n := by
+  have same := class_recovery tag good f g cover agree
+  have sums := pair_equal classes size probe f g same
+  rw [left, right] at sums
+  omega</code></pre>
+</details>
+<p class="reason">Combining small verified statements helps locate the unproved inputs precisely. Next we will test the gap between matching on a few restrictions and finding a single global isomorphism.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace six by an integer k. For which k does km = kn force m = n over the integers? Give a counterexample using 0 and 1 for the excluded value. Repeat the question for the scalar six in the field of three elements.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Distinguish an integer from its image under reduction. Cancellation needs a nonzero scalar in an integral domain.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Every nonzero integer k permits cancellation. With k = 0, m = 0 and n = 1 give identical products. In the field of three elements the image of six is zero and the same counterexample works. The exact integer step is lost on reduction.</p>
+<p class="answer-note">The equality is conditional on the supplied cover and count identities. A verification of how the counts were obtained belongs to a separate proof.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6">Andrew Sutherland · Global class field theory, Theorem 28.9 on Chebotarev density</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-representative-is-a-premise.html">Review · 1176 · Who supplies the representative?</a>
+<a href="three-jobs-in-one-recovery-proof.html">Previous · 1195 · Which hypothesis does which job?</a>
+<a href="different-maps-at-different-places.html">Next · 1197 · Can local changes of basis disagree?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

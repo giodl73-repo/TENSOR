@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1171 · Which finite group should receive both reports? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-9">Recovery path · 33 of 48</a>
+<a aria-label="Previous on the Recovery path · 1170 · Workshop · When two reduced roots collide" href="workshop-a-broken-orbit-at-twenty-three.html#recovery-track">Previous · 1170</a>
+<a aria-label="Next on the Recovery path · 1172 · Why should swaps appear half the time?" href="weight-a-class-of-primes.html#recovery-track">Next · 1172</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1171 · Chebotarev and finite-image recovery</p>
+<h1>Which finite group should receive both reports?</h1>
+<p>Two labs send tables from different finite quotients of the same group. Comparing the first row of one table with the first row of the other makes sense only after we know which pairs of inputs can occur. Find the smallest common stage for both actions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#common-finite-image">The simultaneous finite quotient</a></p>
+<p>A <a href="concepts/book-artin-products.html#finite-quotient-pullback">representation through a finite quotient</a> assigns the same matrix to any two inputs with the same quotient image. For actions A and B of Γ, send γ to the ordered pair (A(γ), B(γ)). Call the set of pairs that actually occur H. It forms a group under componentwise multiplication.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The pair (0, 1) can never appear. The two clocks have a common parity check even though they repeat at different times." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Paired residues of some integers</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 4</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 6</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The pair (0, 1) can never appear. The two clocks have a common parity check even though they repeat at different times.</figcaption>
+</figure>
+<h2>Why can the full product be too large?</h2>
+<p class="math" data-tex-display="\ker(A,B)=\ker A\cap\ker B" style="--fit:9.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ker</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ker</mi><mo>⁡</mo><mi>A</mi><mo>∩</mo><mi>ker</mi><mo>⁡</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\ker(A,B)=\ker A\cap\ker B</annotation></semantics></math></span></p>
+<p>In the clock example determine when two integers give the same pair. Count the attainable pairs. In general, what does it mean for γ to map to the identity of H? How can either matrix be recovered from its pair?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Integers give the same pair precisely when their difference is divisible by both four and six, hence by twelve. There are twelve pairs. Exactly twelve pairs in the full product have matching parity, so all of those and only those occur.</p>
+<p>The identity pair requires A(γ) = I and B(γ) = I, which gives the intersection formula. Each action on H is obtained by projecting to its own coordinate. Any quotient carrying both actions can only kill elements of that intersection, so it maps onto H.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="For continuous actions of the absolute Galois group with finite image, the common finite quotient is the Galois group of a finite Galois extension L." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">From actions to a field</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Γ</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">H</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">paired image</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">kernel</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">L</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">fixed field</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">H</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">A and B</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">two projections</text>
+</svg>
+<figcaption>For continuous actions of the absolute Galois group with finite image, the common finite quotient is the Galois group of a finite Galois extension L.</figcaption>
+</figure>
+</details>
+<p class="reason">For the absolute Galois group of ℚ, a continuous finite-image complex action has open kernel because its finite image is discrete. The intersection is open and normal. The Galois correspondence supplies a single finite Galois extension for both actions, exactly the setting for Chebotarev.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let Γ be the integers. The first character sends n to iⁿ and the second to (−1)ⁿ. Find H, describe the dependence between its coordinates and name a pair in the product of the two images that cannot occur.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Square the first coordinate.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Every pair is (z, z²) with z one of the four fourth roots of unity. There are four pairs, and the common kernel consists of multiples of four. The full product has eight pairs. For example (1, −1) is impossible.</p>
+<p class="answer-note">Class coverage must be checked in the simultaneous image. Requiring a prime for every pair in the unrestricted product could demand an impossible observation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0BML">The Stacks Project · Theorem 9.22.4, the Galois correspondence for open subgroups</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="pull-a-plane-through-a-quotient.html">Review · 949 · What would the global group have to see at 23?</a>
+<a href="workshop-a-broken-orbit-at-twenty-three.html">Previous · 1170 · Workshop · When two reduced roots collide</a>
+<a href="weight-a-class-of-primes.html">Next · 1172 · Why should swaps appear half the time?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

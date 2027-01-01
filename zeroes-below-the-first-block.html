@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1189 · Which zeroes remove the extra terms? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-119">Volume XII</a>
+<a href="curriculum.html#unit-119">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1189 · Changing the coefficient field</p>
+<h1>Which zeroes remove the extra terms?</h1>
+<p>A proof checker is handed a nine-entry determinant. Two entries encode an invariant subspace, another two keep track of the lifts. Which can be allowed to vary as arbitrary integers without changing the formula?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-modular-reflection.html#lean-upper-blocks">A checked block determinant with a one-dimensional subspace</a></p>
+<p>Use the <a href="concepts/book-modular-reflection.html#layer-polynomial-product">block product</a> with W the first coordinate line. Let the first row of T be (a, b, c), the second (0, e, f) and the third (0, h, i). Work with an arbitrary integer x. The Lean function <code>detThree</code> expands a determinant along the first row.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The two marked zeroes kill entire minors. The entries −b and −c can stay as variables in the statement." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Entries of xI − T</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">x − a</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−b</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−c</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">x − e</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−f</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">third</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−h</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">x − i</text>
+</svg>
+<figcaption>The two marked zeroes kill entire minors. The entries −b and −c can stay as variables in the statement.</figcaption>
+</figure>
+<h2>Which signs survive the surviving minor?</h2>
+<p class="math" data-tex-display="(x-a)\big((x-e)(x-i)-fh\big)" style="--fit:7.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mi>h</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">(x-a)\big((x-e)(x-i)-fh\big)</annotation></semantics></math></span></p>
+<p>Expand the two minors attached to −b and −c. Then check the sign of the product (−f)(−h). Try a = 2 and quotient rows (1, 2), (3, 4) at x = 5 before reading the simplification.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both discarded minors have a zero first column, so both are zero for every b and c. In the surviving minor the off-diagonal product is (−f)(−h) = fh, and the determinant subtracts it. For the numerical inputs we obtain 3·(4·1 − 2·3) = −6.</p>
+<p>Lean unfolds the cofactor expression and simplifies the zero products. The explicit rule <code>Int.neg_mul_neg</code> handles the two negatives. The result is an identity for every integer assignment, including every integer value of x. The preceding determinant argument explains why the block rule works over general fields.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="No value of b or c entered the calculation. Changing a lower-left zero can have a different effect." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Choose x equal to five</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">5 − 2</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">minor</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">4 − 6</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">product</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">3 times −2</text>
+</svg>
+<figcaption>No value of b or c entered the calculation. Changing a lower-left zero can have a different effect.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def detThree (a b c d e f g h i : Int) : Int :=
+  a * (e*i - f*h) - b * (d*i - f*g) + c * (d*h - e*g)
+
+theorem upper_blocks (x a b c e f h i : Int) :
+    detThree (x-a) (-b) (-c) 0 (x-e) (-f) 0 (-h) (x-i) =
+    (x-a) * ((x-e)*(x-i) - f*h) := by
+  simp [detThree, Int.neg_mul_neg]</code></pre>
+<div class="lab">
+<h3>Disturb a different block</h3>
+<p>In the numerical example keep a = 2 and the quotient entries fixed. Vary the first row and then insert z in position (2, 1). Which changes can break the proposed product at x = 5? Try b = 3, c = −1 and z = 1 for an accidental match.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Entry b<select>
+<option value="1">1</option><option value="0">0</option><option value="-1">−1</option><option value="2">2</option><option value="3">3</option><option value="-3">−3</option>
+</select></label>
+<label>Entry c<select>
+<option value="0">0</option><option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<label>Entry z<select>
+<option value="0">0</option><option value="1">1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Determinant −6. The line is invariant.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Determinant −6. The line is invariant." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">At x = 5</text>
+<line x1="322" y1="47" x2="322" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Actual</text>
+<line x1="322" y1="94.5" x2="165" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="100.5" fill="#08614e" font-size="17" text-anchor="end">−6</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Product</text>
+<line x1="322" y1="189.5" x2="165" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="195.5" fill="#a44320" font-size="17" text-anchor="end">−6</text>
+</svg>
+<figcaption>After inserting z the first line may no longer be invariant. A single numerical agreement is possible even without that hypothesis.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The structural hypothesis about the first column matters. The next workshop uses it to compare two integral models with identical factor lists.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Now take T with rows (2, 1, 0), (1, 1, 0), (0, 0, 4). At x = 2 evaluate det(xI − T) and compare with the attempted product using the first coordinate line. Which minor is responsible?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The first diagonal entry of xI − T vanishes at 2. Inspect the second cofactor.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 2 the rows are (0, −1, 0), (−1, 1, 0), (0, 0, −2). The determinant is 2. The second minor is 2 and the signed coefficient is −(−1) = 1. The proposed product would give zero. The first column of T sends the first vector outside its line, so the hypothesis fails.</p>
+<p class="answer-note">A successful simplification depends on a structural zero in the right block. A numerical zero on the diagonal at one input is a different condition.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="check-the-three-coefficients.html">Review · 1169 · Why compare coefficients instead of samples?</a>
+<a href="a-polynomial-that-keeps-the-layers.html">Previous · 1188 · What can be multiplied without a splitting?</a>
+<a href="workshop-same-factors-different-lattices.html">Next · 1190 · Workshop · Two reductions, one list of factors</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (b,c,z) {
+  const d=3*(4*1-6)+b*((-z)*1)-c*(3*z);
+  return {message:"Determinant "+experiment.signed(d)+". "+(z===0?"The line is invariant.":d===-6?"Coincidence at this input.":"Product fails."),svg:experiment.bars("At x = 5",[["Actual",d],["Product",-6]])};
+});
+</script>
+</body>
+</html>

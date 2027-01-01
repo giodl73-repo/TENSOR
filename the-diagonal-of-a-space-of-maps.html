@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1137 · Can four entries replace a sixteen-entry matrix? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1137 · Schur’s lemma and character inner products</p>
+<h1>Can four entries replace a sixteen-entry matrix?</h1>
+<p>To find the trace of an action on a four-dimensional space of maps you could build a four-by-four matrix. Try reading only the coefficients that return each one-entry map to its own slot.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#map-space-diagonal">The diagonal on matrix units</a></p>
+<p>Let V be the source and W the target, with chosen bases. Write C = A(g)⁻¹ for the input substitution and B = B(g) for the output action. In <a href="concepts/book-character-multiplicity.html#transport-of-maps">the transported map</a> BTC the matrix unit Eᵢⱼ sends input j to output i and kills the other basis vectors.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="C comes from inverting diag(i, 1). Each cell is the factor on one matrix unit. Add all four cells for the trace." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Diagonal actions on two lines each</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">B by C</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−i</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>C comes from inverting diag(i, 1). Each cell is the factor on one matrix unit. Add all four cells for the trace.</figcaption>
+</figure>
+<h2>Does the product rule survive off-diagonal entries?</h2>
+<p class="math" data-tex-display="(BE_{ij}C)_{ij}=B_{ii}C_{jj}" style="--fit:12.65cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>C</mi><msub><mo stretchy="false">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>B</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><msub><mi>C</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(BE_{ij}C)_{ij}=B_{ii}C_{jj}</annotation></semantics></math></span></p>
+<p>Feed basis vector j into C. Which coefficient survives Eᵢⱼ? Which component of B applied to the result returns to output i? Do this before assuming that either matrix is diagonal.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>C sends that vector to column j. Eᵢⱼ keeps only entry Cⱼⱼ and puts it on basis vector i. Applying B contributes Bᵢᵢ Cⱼⱼ at output i. The sum over i and j separates as tr(B) tr(C). In our table it gives (1 − 1)(1 − i) = 0.</p>
+<p>Equivalently the maps form W ⊗ V*, since w ⊗ f sends v to f(v)w. Precomposition sends the functional f to f ∘ C. The matrix on this dual factor is the transpose of C and has the same trace.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Other components of the final column belong to different matrix units. The trace ignores them." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One returning coefficient</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">input j</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Cⱼⱼ</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">column j</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Cⱼⱼ</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Cⱼⱼ eᵢ</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">Eᵢⱼ</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Cⱼⱼ eᵢ</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Bᵢᵢ Cⱼⱼ</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">row i of B</text>
+</svg>
+<figcaption>Other components of the final column belong to different matrix units. The trace ignores them.</figcaption>
+</figure>
+</details>
+<p class="reason">A trace on a potentially large space of maps is now a product of two small traces. We can compute an average without ever constructing the large matrices.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For an arbitrary operator T ↦ BTC, let B have rows (2, 3) and (1, 1). Let C have rows (0, 1) and (−1, 4). Compute the trace on maps. Verify the coefficient of E₁₂ by direct multiplication.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep position (1, 2) of B E₁₂ C. Its column number selects a diagonal entry of C.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two traces are 3 and 4, giving 12. E₁₂ C has rows (−1, 4) and (0, 0). Multiplying by B gives rows (−2, 8) and (−1, 4). Entry (1, 2) is 8, as predicted by 2 times 4.</p>
+<p class="answer-note">A trace of a product of two matrices on one space generally fails to factor. The product rule here is for left and right multiplication acting together on a space of matrices.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="trace-the-space-of-maps.html">Review · 377 · How can two small traces replace a large matrix?</a>
+<a href="two-swaps-at-the-input.html">Previous · 1136 · Which swap reaches the input first?</a>
+<a href="the-bar-in-the-character-pairing.html">Next · 1138 · Where did the complex conjugate come from?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

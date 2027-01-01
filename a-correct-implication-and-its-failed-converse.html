@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1199 · Which direction survives the proof checker? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-12">Recovery path · 48 of 48</a>
+<a aria-label="Previous on the Recovery path · 1198 · Can a displacement measure an extension?" href="a-measurement-for-an-extension.html#recovery-track">Previous · 1198</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1199 · A reconstruction theorem with limits</p>
+<h1>Which direction survives the proof checker?</h1>
+<p>Return to the two devices that opened the volume. One never moves a point and one slides each horizontal row. Prove why a genuine identification would pass a trace comparison, then certify that even an unlimited sequence of successful trace tests can miss the difference.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#lean-trace-counterexample">Cyclic trace and a failed converse</a></p>
+<p>Use the integer pairs and the <a href="concepts/book-identity-shear.html#lean-iterate-rewrite">formula for every shear iterate</a> from the first unit. The Lean function <code>productTrace</code> evaluates the composite on the two basis vectors and adds the returning coordinates. For linear maps with the given integer columns this is the usual matrix trace.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The last column means the image under the n-th power. One vector detects a difference at n = 1. The middle column never detects one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Start with a positive result</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operator</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace at n</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">at (0, 1)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(0, 1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">shear</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(n, 1)</text>
+</svg>
+<figcaption>The last column means the image under the n-th power. One vector detects a difference at n = 1. The middle column never detects one.</figcaption>
+</figure>
+<h2>What would a true change of basis force?</h2>
+<p class="math" data-tex-display="\operatorname{tr}(AB)=\operatorname{tr}(BA)" style="--fit:13.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>B</mi><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{tr}(AB)=\operatorname{tr}(BA)</annotation></semantics></math></span></p>
+<p>Expand the diagonal of AB and BA for two general two-by-two matrices. Use the equality with A = F and B = TF⁻¹. Then suppose an intertwining bijection from the identity device exists. What happens to a preimage of (0, 1)?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The same four scalar products occur on the two diagonals in a different order. Lean proves the identity for integer entries by expanding and rearranging the sums and products. Taking F and TF⁻¹ gives tr(FTF⁻¹) = tr(T). Applying that to each power gives the necessary condition for similarity.</p>
+<p>The earlier power formula gives (x + ny, y), so the diagonal contributions are always 1 and 1. The theorem <code>every_trace</code> covers every natural exponent. If F were a bijection preserving the operations, take the preimage of (0, 1) by <code>F.undo</code>. The stationary side fixes that preimage. The image would therefore be fixed by the shear, contradicting <code>moved</code> from the first unit.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last two rows disagree. Here 01 and 11 denote the integer pairs (0, 1) and (1, 1), with no reduction of coefficients." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Force a contradiction</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">preimage</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">unchanged</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">stationary</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">its image</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">01</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">would fix</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">actual</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">11</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">one shear</text>
+</svg>
+<figcaption>The last two rows disagree. Here 01 and 11 denote the integer pairs (0, 1) and (1, 1), with no reduction of coefficients.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def productTrace (A B : Vector → Vector) : Int :=
+  (A (B (1, 0))).1 + (A (B (0, 1))).2
+
+def lin (a b c d : Int) (v : Vector) : Vector :=
+  (a*v.1+b*v.2, c*v.1+d*v.2)
+
+theorem cyclic_two (a b c d e f g h : Int) :
+    productTrace (lin a b c d) (lin e f g h) =
+    productTrace (lin e f g h) (lin a b c d) := by
+  simp [productTrace, lin, Int.mul_comm]
+  ac_rfl
+
+def stationary (_ : Nat) : Vector → Vector := id
+def sliding (n : Nat) : Vector → Vector := steps shear n
+
+theorem every_trace (n : Nat) :
+    productTrace id (sliding n) = productTrace id (stationary n) := by
+  simp [productTrace, sliding, stationary, power_formula]
+
+theorem no_identification : ¬ Nonempty (IsoOps stationary sliding) := by
+  rintro ⟨F⟩
+  have h := F.respect 1 (F.undo (0, 1))
+  change F.toMap (F.undo (0, 1)) = shear (F.toMap (F.undo (0, 1))) at h
+  rw [F.right] at h
+  exact moved h.symm</code></pre>
+</details>
+<p class="reason">The negative statement rules out even an operation-preserving bijection on the integer pairs. The same fixed-vector argument works over the complex numbers. The final defense asks you to state exactly when a stronger conclusion becomes legitimate.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the unit shear by T(x, y) = (x − 3y, y). Give its n-th power, its trace and a moved vector. Then compare T with the unit shear over the complex numbers. Does the absence of a bijection with the identity also distinguish the two shears?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Try an invertible rescaling of the horizontal coordinate. Keep track of the field in which you invert the scaling factor.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The n-th power sends (x, y) to (x − 3ny, y) and has trace two. The point (0, 1) goes to (−3, 1). The map F(x, y) = (−3x, y) intertwines the unit shear with T and is invertible over the complex numbers. The two shears are isomorphic there despite both being distinguishable from the identity.</p>
+<p class="answer-note">A separating test for one pair need not classify every pair. The displayed rescaling is not a bijection of the integer lattice, so its inverse cannot be used there without further work.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="inducting-over-the-machine.html">Review · 1106 · What is Lean still waiting for?</a>
+<a href="a-measurement-for-an-extension.html">Previous · 1198 · Can a displacement measure an extension?</a>
+<a href="workshop-what-traces-determine.html">Next · 1200 · Workshop · Defend a reconstruction theorem</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

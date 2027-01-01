@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1143 · How can six words encode an action? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-115">Volume XII</a>
+<a href="curriculum.html#unit-115">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1143 · Reconstruction from characters</p>
+<h1>How can six words encode an action?</h1>
+<p>A turn and a mirror drive two small machines. The first machine moves a vertex. The second updates the name of an accumulated motion. They should agree even when a reflection is followed by a rotation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangle-character.html#lean-triangle-action">A finite action by word evaluation</a></p>
+<p>Lean’s <code>Tip</code> has constructors a, b, c. The type <code>Move</code> records the six normal forms from the <a href="concepts/book-triangle-character.html#triangle-class-count">triangle symmetry list</a>. A word such as <code>.rrs</code> means r²s. The function <code>word</code> can act on any type equipped with two chosen operations.</p>
+<figure>
+<svg viewBox="0 0 400 219" role="img" aria-label="For rs the mirror fixes a before r moves it to b’s position. For sr the turn moves it to b’s position and the mirror sends it on to c’s." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the order from label a</text>
+<line x1="70" y1="72" x2="28" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="112" y1="145" x2="70" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="28" y1="145" x2="112" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="70" cy="72" r="22" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="70" cy="72" r="18" fill="#08614e"/>
+<text x="70" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="112" cy="145" r="22" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="112" cy="145" r="18" fill="#58497e"/>
+<text x="112" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="28" cy="145" r="22" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="28" cy="145" r="18" fill="#a44320"/>
+<text x="28" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<text x="70" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">start</text>
+<line x1="200" y1="72" x2="158" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="242" y1="145" x2="200" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="158" y1="145" x2="242" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="200" cy="72" r="18" fill="#58497e"/>
+<text x="200" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="242" cy="145" r="18" fill="#08614e"/>
+<text x="242" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="158" cy="145" r="22" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="158" cy="145" r="18" fill="#a44320"/>
+<text x="158" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<text x="200" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">rs</text>
+<line x1="330" y1="72" x2="288" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="372" y1="145" x2="330" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="288" y1="145" x2="372" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="330" cy="72" r="18" fill="#a44320"/>
+<text x="330" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<circle cx="372" cy="145" r="22" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="372" cy="145" r="18" fill="#58497e"/>
+<text x="372" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="288" cy="145" r="18" fill="#08614e"/>
+<text x="288" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<text x="330" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">sr</text>
+</svg>
+<figcaption>For rs the mirror fixes a before r moves it to b’s position. For sr the turn moves it to b’s position and the mirror sends it on to c’s.</figcaption>
+</figure>
+<h2>Can an update table stand in for multiplication?</h2>
+<p class="math" data-tex-display="(gh)x=g(hx)" style="--fit:14.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>g</mi><mi>h</mi><mo stretchy="false">)</mo><mi>x</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>h</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(gh)x=g(hx)</annotation></semantics></math></span></p>
+<p>Predict <code>leftS .r</code> and <code>leftS .rs</code> from sr = r²s. Then trace what happens to a under each of rs and sr. Which vertex would detect a reversed reading of the word rs?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Left multiplication sends r to r²s and rs to r² because s² = e. On a the word rs gives b and sr gives c. The constructor <code>.rs</code> evaluates as <code>R ∘ S</code>, so reversing evaluation would already exchange the two observed outcomes.</p>
+<p>The two instantiations of <code>word</code> use <code>turn</code> and <code>mirror</code> on vertices, then <code>leftR</code> and <code>leftS</code> on moves. The identity equation reduces immediately. The product proof splits six choices of g, six of h and three of x. All 108 goals reduce to identical constructors.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="A single wrong update may pass the identity check. The product test compares its effect on all three vertices." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Left update by the mirror</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">r</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rs</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">r²s</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">output</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">r²s</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">r²</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">r</text>
+</svg>
+<figcaption>A single wrong update may pass the identity check. The product test compares its effect on all three vertices.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>inductive Tip where | a | b | c
+inductive Move where | e | r | rr | s | rs | rrs
+
+def word {X : Type} (R S : X → X) : Move → X → X
+  | .e =&gt; id
+  | .r =&gt; R
+  | .rr =&gt; R ∘ R
+  | .s =&gt; S
+  | .rs =&gt; R ∘ S
+  | .rrs =&gt; R ∘ R ∘ S
+
+def turn : Tip → Tip
+  | .a =&gt; .b | .b =&gt; .c | .c =&gt; .a
+
+def mirror : Tip → Tip
+  | .a =&gt; .a | .b =&gt; .c | .c =&gt; .b
+
+def act := word turn mirror
+
+def leftR : Move → Move
+  | .e =&gt; .r | .r =&gt; .rr | .rr =&gt; .e
+  | .s =&gt; .rs | .rs =&gt; .rrs | .rrs =&gt; .s
+
+def leftS : Move → Move
+  | .e =&gt; .s | .r =&gt; .rrs | .rr =&gt; .rs
+  | .s =&gt; .e | .rs =&gt; .rr | .rrs =&gt; .r
+
+def compose := word leftR leftS
+
+theorem act_identity (x : Tip) : act .e x = x := by rfl
+
+theorem act_product (g h : Move) (x : Tip) :
+    act (compose g h) x = act g (act h x) := by
+  cases g &lt;;&gt; cases h &lt;;&gt; cases x &lt;;&gt; rfl</code></pre>
+<div class="lab">
+<h3>Follow a letter across two moves</h3>
+<p>Pick a first move h and a second move g. Follow the strand from a and predict the product gh. Exchange the selections and compare its endpoint.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Outer g<select>
+<option value="3">s</option><option value="0">e</option><option value="1">r</option><option value="2">r²</option><option value="4">rs</option><option value="5">r²s</option>
+</select></label>
+<label>Inner h<select>
+<option value="1">r</option><option value="0">e</option><option value="2">r²</option><option value="3">s</option><option value="4">rs</option><option value="5">r²s</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Product r²s. Images c, b, a.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Product r²s. Images c, b, a." font-family="system-ui, sans-serif">
+<text x="200" y="22" fill="#133830" font-size="18" text-anchor="middle">First h, then g</text>
+<text x="98" y="49" fill="#133830" font-size="18" text-anchor="middle">a</text>
+<text x="210" y="49" fill="#133830" font-size="18" text-anchor="middle">b</text>
+<text x="322" y="49" fill="#133830" font-size="18" text-anchor="middle">c</text>
+<text x="98" y="141" fill="#133830" font-size="18" text-anchor="middle">a</text>
+<text x="210" y="141" fill="#133830" font-size="18" text-anchor="middle">b</text>
+<text x="322" y="141" fill="#133830" font-size="18" text-anchor="middle">c</text>
+<text x="98" y="237" fill="#133830" font-size="18" text-anchor="middle">a</text>
+<text x="210" y="237" fill="#133830" font-size="18" text-anchor="middle">b</text>
+<text x="322" y="237" fill="#133830" font-size="18" text-anchor="middle">c</text>
+<line x1="322" y1="57" x2="98" y2="120" stroke="#08614e" stroke-width="2"/>
+<line x1="98" y1="149" x2="98" y2="216" stroke="#08614e" stroke-width="2"/>
+<line x1="210" y1="57" x2="322" y2="120" stroke="#08614e" stroke-width="2"/>
+<line x1="322" y1="149" x2="210" y2="216" stroke="#08614e" stroke-width="2"/>
+<line x1="98" y1="57" x2="210" y2="120" stroke="#a44320" stroke-width="4"/>
+<line x1="210" y1="149" x2="322" y2="216" stroke="#a44320" stroke-width="4"/>
+</svg>
+<figcaption>Positions are a, b and c in every row. The highlighted path follows the original a through h and then g.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">These tests verify the identity and product action equations for the given operations. The geometric identification of the six words with six distinct permutations explains why this table models the symmetric group on three letters.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose one entry is changed to <code>leftS .r = .rs</code>. Give a triple (g, h, x) on which the product theorem would then fail. Does the identity theorem also fail?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use s on the outside and r on the inside. Start at the vertex fixed by the mirror.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take (s, r, a). The faulty product gives rs, which sends a to b. Applying r and then s gives c. These constructors are different. The identity check still succeeds because evaluating the empty word on vertices never consults the update table.</p>
+<p class="answer-note">The finite proof certifies exactly the programmed operations. An explanation of how each table was obtained makes a failed reduction a useful mathematical diagnostic.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/">Theorem Proving in Lean 4 · Induction and recursion</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-swaps-at-the-input.html">Review · 1136 · Which swap reaches the input first?</a>
+<a href="lift-the-mean-off-the-triangle.html">Previous · 1142 · What remains after removing the constant signal?</a>
+<a href="a-missing-row-in-three-slots.html">Next · 1144 · Can two rows force a third?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (g,h) {
+  const step=(k,x)=>(k%3+(k>=3?-x:x)+3)%3;
+  const dest=[0,1,2].map(i=>step(g,step(h,i)));
+  const result=[0,1,2,3,4,5].find(k=>dest.every((v,i)=>step(k,i)===v));
+  const px=i=>98+112*i;
+  let svg=experiment.label(200,22,"First h, then g",experiment.ink,18);
+  for(const [i,j] of [[0,43],[1,135],[2,231]]){
+    for(let x=0;x<3;x++)svg+=experiment.label(px(x),j+6,"abc"[x]);
+  }
+  for(const i of [2,1,0]){
+    const color=i===0?experiment.rust:experiment.green;
+    svg+=experiment.line(px(i),57,px(step(h,i)),120,color,i?2:4)+experiment.line(px(step(h,i)),149,px(dest[i]),216,color,i?2:4);
+  }
+  return {message:"Product "+["e","r","r²","s","rs","r²s"][result]+". Images "+"abc".split("").map((_,i)=>"abc"[dest[i]]).join(", ")+".",svg};
+});
+</script>
+</body>
+</html>

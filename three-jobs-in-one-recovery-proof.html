@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1195 · Which hypothesis does which job? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-12">Recovery path · 45 of 48</a>
+<a aria-label="Previous on the Recovery path · 1194 · What if the group has infinitely many elements?" href="characters-beyond-a-finite-group.html#recovery-track">Previous · 1194</a>
+<a aria-label="Next on the Recovery path · 1196 · What does the short Lean proof actually consume?" href="assemble-the-multiplicity-proof.html#recovery-track">Next · 1196</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1195 · A reconstruction theorem with limits</p>
+<h1>Which hypothesis does which job?</h1>
+<p>An abstract says that matching eigenvalues away from finitely many primes proves a global correspondence. As a referee, separate the steps that follow from that information from those needing an actual construction. The difference is visible in two Lean statements.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#trace-recovery-hypotheses">Separating the hypotheses in trace recovery</a></p>
+<p>Use our <a href="concepts/book-class-recovery.html#finite-image-recovery">finite-image comparison theorem</a> as a reference point. Read <code>HasFrobeniusEigenvalues</code> in the linked gln file and <code>strongArtin</code> in the linked openai/math file. A multiset keeps repeated roots. Summing its entries gives the trace of a complex matrix. Neither a root list nor its sum supplies a new global object by itself.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first row also needs agreement covering every class. A cofinite set of good primes supplies this in the fixed finite extension by Chebotarev." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the inputs by stage</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">stage</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">required input</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">prime to class</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="18" fill="#133830" text-anchor="middle">finite extension</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">trace to counts</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="18" fill="#133830" text-anchor="middle">character theory</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">counts to action</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">splitting</text>
+</svg>
+<figcaption>The first row also needs agreement covering every class. A cofinite set of good primes supplies this in the fixed finite extension by Chebotarev.</figcaption>
+</figure>
+<h2>What is actually quantified in the two files?</h2>
+<p class="math" data-tex-display="\{\lambda_i\}_{i=1}^n\longmapsto\sum_i\lambda_i" style="--fit:12.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>λ</mi><mi>i</mi></msub><msubsup><mo stretchy="false">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo>⟼</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\{\lambda_i\}_{i=1}^n\longmapsto\sum_i\lambda_i</annotation></semantics></math></span></p>
+<p>Locate the cofinite qualifier and degree condition in gln. Then identify the existence claim and the condition for comparing roots in StrongArtin. If both inputs instead were known continuous finite-image complex Galois actions, which three steps would recover an isomorphism from such matching?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The gln predicate at lines 9400–9401 concerns a given family and given multisets. Outside a finite set it asks for unramified data and the prescribed roots for every local element of degree −1. In StrongArtin, lines 325–339 ask for a setting and a cuspidal object attached to each eligible irreducible Galois action, with an exact unramified criterion and root matching at the unramified places.</p>
+<p>To compare two existing finite-image Galois actions, take a common finite quotient using continuity, sum the matched multisets at good primes in the same convention and use Chebotarev to reach all classes. Complex character independence recovers the simple counts. Averaging for the finite group ensures both actions already split, so the counts recover the actions.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Each row isolates a different obstacle. The second refers to lifting field-valued multiplicities back to integer counts without further information." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where a proposed proof can stop</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one sample</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">no cover</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">missing classes</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">mod p</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">no lift</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">lost counts</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">nonsplit</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">less data</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">same layers</text>
+</svg>
+<figcaption>Each row isolates a different obstacle. The second refers to lifting field-valued multiplicities back to integer counts without further information.</figcaption>
+</figure>
+</details>
+<p class="reason">Reading a target definition is part of mathematical work. The comparison argument neither constructs a cusp form nor verifies all the local and global conditions in those targets.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A proof uses all elements of a finite group of order two, coefficients in the field of three elements, and two actions of known dimension three. It says averaging is valid and hence equal ordinary traces force isomorphism. Accept or reject each step separately.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The group order is a unit. Test three trivial lines against three sign lines.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Averaging is valid because 2 has an inverse modulo three. Take three trivial lines for the first action and three sign lines for the second. Both are semisimple. Their traces agree at both elements since 3 and −3 both vanish in the field, yet no change of basis carries the scalar matrix I to −I. Equality of the residues cannot recover the ordinary multiplicities.</p>
+<p class="answer-note">Even if the trace comparison succeeded for two existing objects, a statement requiring an object on the other side of a correspondence would still need an existence proof.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9400-L9401">gln · HasFrobeniusEigenvalues, lines 9400–9401</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean#L321-L339">openai/math · StrongArtin, regularity, exact unramified locus and matching</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6">Andrew Sutherland · Global class field theory, Theorem 28.9 on Chebotarev density</a></p>
+
+<div class="book-links">
+<a href="from-prime-traces-to-one-isomorphism.html">Review · 1177 · Can prime traces recover a global action?</a>
+<a href="characters-beyond-a-finite-group.html">Previous · 1194 · What if the group has infinitely many elements?</a>
+<a href="assemble-the-multiplicity-proof.html">Next · 1196 · What does the short Lean proof actually consume?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

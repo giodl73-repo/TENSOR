@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1159 · Can the two trace programs disagree? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1159 · A cubic as a finite Galois action</p>
+<h1>Can the two trace programs disagree?</h1>
+<p>Two teams have written code for the cubic. One program knows how to move a letter and the other knows how to update a pair of integers. A shared list of six input words lets us compare outputs without feeding either program the answer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#lean-fixed-letter-identity">A finite certificate of the fixed-letter formula</a></p>
+<p>Reuse <code>word</code> to evaluate the <a href="concepts/book-cubic-action.html#cubic-plane-coordinates">plane operations</a> on <code>Vector</code>, a pair of integers. The function <code>sameTip</code> returns an integer indicator for equal vertices. The trace program evaluates the plane action twice, on (1, 0) and (0, 1). It reads one component from each result.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The second row lists diagonal entries, not the two complete columns. Check which components they came from." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two independent evaluations</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">r²</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 fixed</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">move a, b, c</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">r²</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 and −1</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">move basis</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">count</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">subtract 1</text>
+</svg>
+<figcaption>The second row lists diagonal entries, not the two complete columns. Check which components they came from.</figcaption>
+</figure>
+<h2>Why is the count an integer in Lean?</h2>
+<p class="math" data-tex-display="\operatorname{tr}(U(g))=\#\operatorname{Fix}(g)-1" style="--fit:9.29cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">#</mi><mi mathvariant="normal">Fix</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}(U(g))=\#\operatorname{Fix}(g)-1</annotation></semantics></math></span></p>
+<p>Calculate both programs at r² and at rs. Predict what would happen to the turn test if the indicator sum and subtraction used natural numbers throughout. Inspect the definition of <code>planeTrace</code> for the choice of diagonal entries.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>For r² the columns are (0, −1) and (1, −1), so the trace is 0 − 1 = −1. The permutation fixes no letter. For rs the columns (0, 1) and (1, 0) give trace zero. Its one fixed letter is c.</p>
+<p>Once the move is known, both results are concrete. <code>cases g</code> supplies the six inputs and <code>decide</code> checks equality. Natural subtraction would truncate 0 − 1 to zero, incorrectly turning both rotations into candidates for the swap trace. Signed arithmetic preserves the negative answer.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The theorem covers all six words even though the table displays one representative of each class." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check all three types</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">move</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fixed</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">diagonal</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1, 1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">rs</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0, 0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">r²</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0, −1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>The theorem covers all six words even though the table displays one representative of each class.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def sameTip : Tip → Tip → Int
+  | .a, .a | .b, .b | .c, .c =&gt; 1
+  | _, _ =&gt; 0
+
+def letterCount (g : Move) : Int :=
+  sameTip (act g .a) .a + sameTip (act g .b) .b + sameTip (act g .c) .c
+
+def onPlane := word (fun v : Vector =&gt; (-v.1-v.2, v.1))
+                    (fun v : Vector =&gt; (v.1, -v.1-v.2))
+
+def planeTrace (g : Move) : Int :=
+  (onPlane g (1, 0)).1 + (onPlane g (0, 1)).2
+
+theorem fixed_formula (g : Move) : planeTrace g = letterCount g - 1 := by
+  cases g &lt;;&gt; decide</code></pre>
+<div class="lab">
+<h3>Try the wrong turn</h3>
+<p>Keep the vertex direction fixed and reverse only the plane turn. Predict what changes for the turn and for the mirror, then compare all six words.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Move<select>
+<option value="1">r</option><option value="2">r²</option><option value="0">e</option><option value="3">s</option><option value="4">rs</option><option value="5">r²s</option>
+</select></label>
+<label>Plane turn<select>
+<option value="0">Original</option><option value="1">Reversed</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Trace −1. First column (−1, 1).</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Trace −1. First column (−1, 1)." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Read the diagonal</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Entry 11</text>
+<line x1="243.5" y1="78.66666666666667" x2="165" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Entry 21</text>
+<line x1="243.5" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Entry 22</text>
+<circle cx="243.5" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>Read the first column from the first two bars. The last bar gives the second diagonal entry, so the trace is the sum of the first and last bars.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This finite certificate does not identify which move belongs to a particular prime. That arithmetic question will require extra information, and some moves remain indistinguishable by trace.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Reverse the direction of r in the plane program but keep the vertex program unchanged. Will the displayed equality detect it for any of the six words? Give a separate test that will.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Replacing R by R² and keeping S fixed is conjugation by S. Look at an actual vector.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since SRS⁻¹ = R² and SSS⁻¹ = S, the change conjugates every matrix by S. Conjugation preserves trace, so every equality still holds. On (1, 0) the original R gives (−1, 1), while R² gives (0, −1). Testing that output distinguishes the chosen coordinates and direction.</p>
+<p class="answer-note">A trace identity can be correct for two different presentations. A test of a specific matrix entry or labeled image needs more information.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="six-signs-and-one-law.html">Review · 1156 · How do we certify a list of six signs?</a>
+<a href="a-twist-the-plane-cannot-detect.html">Previous · 1158 · What happens if all mirrors change sign?</a>
+<a href="workshop-replace-the-cubic.html">Next · 1160 · Workshop · Does the triangle plane stay simple?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (g,d) {
+  const run=(x,y)=>{
+   if(g>=3)y=-x-y;
+   for(let j=0;j<g%3;j++)[x,y]=d?[y,-x-y]:[-x-y,x];
+   return [x,y];
+  };
+  const [p,q]=run(1,0),b=run(0,1)[1];
+  return {message:"Trace "+experiment.signed(p+b)+". First column ("+experiment.signed(p)+", "+experiment.signed(q)+").",svg:experiment.bars("Read the diagonal",[["Entry 11",p],["Entry 21",q],["Entry 22",b]])};
+});
+</script>
+</body>
+</html>

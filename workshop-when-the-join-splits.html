@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1120 · Which members of the family split? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Workshop 1120 · Submodules and extensions</p>
+<h1>Which members of the family split?</h1>
+<p>A catalog groups machines by the action on a line and on its quotient. Inside one group of the catalog there can be machines that split and others that do not. Your job is to write a rule for the cataloger and specify the field on every label.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#triangular-split-family">Splitting in a triangular family</a></p>
+<p>Let Aₛ(x, y) = ((1 + s)x + 3y, y) over the rationals. Exclude s = −1 so the map generates an <a href="concepts/book-triangular-extensions.html#integer-generator-action">integer action</a>. Include the horizontal line and use the height map as quotient. A linear section has the form y ↦ (ty, y) for a single scalar t.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last row still defines a forward operator. Decide why it cannot be used in this catalog of reversible actions." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Try three settings</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">s</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">on line</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">on quotient</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last row still defines a forward operator. Decide why it cannot be used in this catalog of reversible actions.</figcaption>
+</figure>
+<h2>When is the chosen lift respected?</h2>
+<p class="math" data-tex-display="(1+s)t+3=t" style="--fit:13.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="false">)</mo><mi>t</mi><mo>+</mo><mn>3</mn><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">(1+s)t+3=t</annotation></semantics></math></span></p>
+<p>Test the section at height one. Classify every admissible s and determine the entire sequence of power traces. Does the trace sequence say whether the upper right entry was 3 or 0?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The <a href="concepts/book-triangular-extensions.html#complement-equation">complement equation</a> gives st = −3. For s different from 0 and −1 it has the unique solution t = −3/s. At s = 0 it has none. At s = −1 the determinant vanishes and the group action is unavailable.</p>
+<p>For every admissible s the power traces are (1 + s)ⁿ + 1, independently of the 3. At s = 0 replacing 3 by 0 changes a nonsplit action into a split one while leaving the entire trace sequence unchanged.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The section at s = 2 sends 1 to (−3/2, 1). Allow rational coordinates or the classification changes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate three outcomes</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">s</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">condition</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">decision</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2t = −3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">one lift</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0t = −3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">no lift</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">singular</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">exclude</text>
+</svg>
+<figcaption>The section at s = 2 sends 1 to (−3/2, 1). Allow rational coordinates or the classification changes.</figcaption>
+</figure>
+<div class="lab">
+<h3>Vary the catalog entry</h3>
+<p>Compare the original and changed families at r = 0. Then try r = −2. Why does a vanishing obstruction fail to guarantee a group action?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Parameter<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="-1">−1</option><option value="-2">−2</option>
+</select></label>
+<label>Upper right<select>
+<option value="0">Use r</option><option value="1">Always one</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Every lift works.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Every lift works." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Solve for the lift</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Factor r</text>
+<circle cx="165" cy="94.5" r="4" fill="#08614e"/>
+<text x="172" y="100.5" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Target b</text>
+<circle cx="165" cy="189.5" r="4" fill="#a44320"/>
+<text x="172" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The bars give coefficients of the equation rt = b. The singular case must be removed first.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">One obstruction has now survived arbitrarily many trace readings. The next level changes the acting group. For a finite group a suitable average can produce invariant complements.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Over the rationals classify the maps Bᵣ(x, y) = (2x + ry, (2 + r)y) as invalid, split with a unique invariant complement to the horizontal line, split with many such complements, or nonsplit. Check your rule at r = 0, 1 and −2. Now replace the upper right entry r by 1. Give one newly nonsplit case and the invariant that detects it even though all power traces are unchanged.</p>
+<p><strong>Scoring.</strong> Award 1 for the singular parameter, 2 for the equation and generic case, 1 for r = 0, 1 for the three checks, 1 for the modified obstruction, 1 for the dimension test and 1 for the power traces.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The fixed choice of complement must solve rt = r in the first family. Recompute the right side after changing the entry.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At r = −2 the map is singular. At r = 0 the first family is 2I and every complementary line works. For all other r the only solution is t = 1. In particular r = 1 has complement spanned by (1, 1). There are no nonsplit admissible cases.</p>
+<p>After the change, rt = 1. At r = 0 there is no solution. The 2-eigenspace now has dimension one instead of two. Both versions have power trace 2ⁿ + (2 + r)ⁿ, so their trace readings agree term by term.</p>
+<p class="answer-note">An isomorphism of the listed constituents alone cannot recover the middle term. The special value where the diagonal entries collide is exactly where the lost coefficient can matter.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="workshop-beyond-the-trace.html">Review · 1110 · Which measurement survives a hidden basis?</a>
+<a href="no-fixed-lift-of-one.html">Previous · 1119 · Can a single height refute every section?</a>
+<a href="the-reflection-moves-the-kernel.html">Next · 1121 · What is wrong with a perfectly good projection?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (r,mode) {
+  const b=mode?1:r;
+  const message=r===-2?"Singular.":r===0?(b?"No section.":"Every lift works."):"One section. Its slope parameter is "+experiment.signed(b/r)+".";
+  return {message,svg:experiment.bars("Solve for the lift",[["Factor r",r],["Target b",b]])};
+});
+</script>
+</body>
+</html>

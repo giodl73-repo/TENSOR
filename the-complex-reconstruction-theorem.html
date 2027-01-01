@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1148 · When do equal traces force the same action? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-6">Recovery path · 24 of 48</a>
+<a aria-label="Previous on the Recovery path · 1146 · What does equality of class functions buy us?" href="same-data-same-probes.html#recovery-track">Previous · 1146</a>
+<a aria-label="Next on the Recovery path · 1151 · How do we choose a cubic with enough symmetry?" href="choose-a-cubic-on-purpose.html#recovery-track">Next · 1151</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-115">Volume XII</a>
+<a href="curriculum.html#unit-115">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1148 · Reconstruction from characters</p>
+<h1>When do equal traces force the same action?</h1>
+<p>One lab stores a six-by-six permutation matrix for each symmetry. A second keeps only a collection of one- and two-dimensional blocks. Their traces agree on the identity, a mirror and a turn. Can one change of coordinates identify the two systems for every move?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangle-character.html#finite-character-reconstruction">Character determination for a finite group</a></p>
+<p>Let G be a finite group with two finite-dimensional complex representations V and W. An isomorphism is one invertible map F satisfying FA(g) = B(g)F simultaneously for all g. Recall the <a href="concepts/book-triangle-character.html#regular-copy-count">finite list of simple types</a> and complete reducibility by averaging.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Run the first step for every simple type U. The last step chooses actual identifications, which the traces alone do not specify." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What each step supplies</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">traces</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">counts</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">pair with U</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">counts</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">pieces</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">split both</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pieces</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one F</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">pair copies</text>
+</svg>
+<figcaption>Run the first step for every simple type U. The last step chooses actual identifications, which the traces alone do not specify.</figcaption>
+</figure>
+<h2>Can one proof handle all finite groups at once?</h2>
+<p class="math" data-tex-display="\chi_V=\chi_W\iff V\simeq_G W" style="--fit:9.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>χ</mi><mi>V</mi></msub><mo>=</mo><msub><mi>χ</mi><mi>W</mi></msub><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>V</mi><msub><mo>≃</mo><mi>G</mi></msub><mi>W</mi></mrow><annotation encoding="application/x-tex">\chi_V=\chi_W\iff V\simeq_G W</annotation></semantics></math></span></p>
+<p>Start with an isomorphism and take traces. Reverse the reasoning by pairing both characters with each simple character. Identify where you use splitting, where you use Schur’s lemma and where you use the assumption that all classes have been compared.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A single F makes B(g) = FA(g)F⁻¹ for each g, giving equal traces. Conversely, equality on one representative per class extends to all elements by conjugacy invariance. Pairing with any simple character now gives equal results. By the fixed-map formula and Schur’s lemma these results count the corresponding copies after splitting.</p>
+<p>Complete reducibility writes both representations as direct sums of their simple copies. Match the copies of each type and take the direct sum of their intertwiners. The resulting map is invertible and intertwines every g. For the two labs both rows are (6, 0, 0), so this argument supplies exactly the shared change of coordinates they need.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The two lines are trivial and sign. The last row agrees with the first, even though the two descriptions use different bases." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to present six dimensions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">model</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">e</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">s</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">r</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">regular</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">two lines</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">two planes</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>The two lines are trivial and sign. The last row agrees with the first, even though the two descriptions use different bases.</figcaption>
+</figure>
+</details>
+<p class="reason">We have proved existence. The next lab examines the information needed to assemble an isomorphism once multiplicities agree.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>An examiner has only the identity and swap values for a triangle action. Compare a single plane with a sum of the trivial and sign lines. Could the examiner certify isomorphism from these observations? Give the smallest additional class measurement that resolves this pair.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare traces on elements of order three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both have identity trace 2 and swap trace 0. The plane has cycle trace −1 while the two lines together have cycle trace 2. A single measurement on either three-cycle distinguishes them and completes the class list.</p>
+<p class="answer-note">The theorem assumes a common group and field. It produces an isomorphism, without choosing a preferred one or recovering a distinguished integral basis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="split-until-simple.html">Review · 1128 · Why does the splitting process stop?</a>
+<a href="a-chair-for-every-group-element.html">Previous · 1147 · Why does the plane appear twice?</a>
+<a href="the-common-model-in-the-middle.html">Next · 1149 · Where does the change of coordinates live?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
