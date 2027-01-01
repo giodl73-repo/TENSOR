@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conductors and local factors · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1300 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XIII · Unit 125</p>
+<h1>Conductors and local factors</h1>
+<p>A local Euler factor uses inertia invariants in the finite-inertia setting. Its conductor also records movement deeper in the filtration. These two kinds of data need separate calculations.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../reciprocity-book.html#unit-125">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="solve-inertia-equations">
+<h3>Finding the fixed vectors of inertia</h3>
+<p>For an action of inertia I on a vector space V, intersect the kernels of g − 1 for a generating set of I. The resulting space Vᴵ contains precisely the vectors fixed by every element.</p>
+<p class="illustration">If a generator sends (x,y,z) to (y,x,−z) over ℂ, then x = y and z = 0. The fixed space is the line spanned by (1,1,0).</p>
+<p><a href="../three-coordinates-one-survivor.html">Apply it · 1241 · Which linear combinations can keep an Euler factor?</a></p>
+</article>
+<article class="card" id="tame-codimension-readout">
+<h3>The index-zero conductor contribution</h3>
+<p>For a finite-image complex representation of a local Galois group, the first Artin conductor term is dim V − dim Vᴵ. The higher lower groups supply additional terms when wild inertia acts.</p>
+<p class="illustration">A three-dimensional action fixing one line contributes two at index zero. If wild inertia is trivial on the action, two is the full exponent.</p>
+<p><a href="../how-to-count-a-missing-line.html">Apply it · 1242 · What does the first conductor term count?</a></p>
+</article>
+<article class="card" id="lean-reflection-kernel">
+<h3>The field hypothesis in a reflection test</h3>
+<p>The reflection (x,y) ↦ (x,−y) fixes exactly the horizontal axis when y = −y implies y = 0. In a field this holds in characteristic different from two. At characteristic two the whole plane is fixed.</p>
+<p class="illustration">Modulo 5, y and its negative agree only at zero. Modulo 2 both residues agree with their negatives.</p>
+<p><a href="../when-the-minus-sign-vanishes.html">Apply it · 1243 · Can Lean tell when a reflection loses its mirror?</a></p>
+</article>
+<article class="card" id="swan-by-character">
+<h3>Weighting the higher fixed spaces</h3>
+<p>For a finite Galois extension and a complex representation, let cⱼ be the codimension of the Gⱼ-fixed vectors. The Swan term adds cⱼ times the ratio of the order of Gⱼ to the order of inertia for j ≥ 1.</p>
+<p class="illustration">Lower sizes 4, 4, 2, 2, 1 give positive-index weights 1, 1/2, 1/2, 1/4. The final trivial group has zero codimension. A sign still active at G₃ has Swan term two.</p>
+<p><a href="../two-characters-one-inertia-group.html">Apply it · 1244 · Why can identical first terms cost different amounts?</a></p>
+</article>
+<article class="card" id="add-conductor-layers">
+<h3>Additivity for direct sums</h3>
+<p>With a common finite Galois quotient, fixed spaces of a direct sum are the direct sums of the fixed spaces at each group. Both the index-zero and Swan contributions therefore add.</p>
+<p class="illustration">A line of exponent 2 and a line of exponent 3 give exponent 5 in direct sum. A trivial line adds zero to the conductor and one to the local polynomial’s degree when monodromy vanishes.</p>
+<p><a href="../two-ledgers-one-direct-sum.html">Apply it · 1245 · How much conductor can a silent line add?</a></p>
+</article>
+<article class="card" id="lean-weighted-swan">
+<h3>A common denominator for conductor data</h3>
+<p>Multiply a finite lower-group conductor sum by the order of inertia. Each row then contributes the product of its group order and its fixed-space codimension. Check the numerator against the proposed exponent times the denominator.</p>
+<p class="illustration">For (4,2), (4,2), (2,1), (2,1), the numerator is 20. The order of inertia is 4, so the exponent is 5.</p>
+<p><a href="../pay-with-one-denominator.html">Apply it · 1246 · Can an integer checker catch a missing half?</a></p>
+</article>
+<article class="card" id="fixed-factor-kernel">
+<h3>Choosing the space for a local determinant</h3>
+<p>For a finite-image complex representation the inverse Euler factor is the polynomial det(1 − TF) on inertia invariants, with a stated Frobenius convention. A Weil–Deligne pair also restricts to the kernel of its monodromy operator.</p>
+<p class="illustration">Inertia diag(1,−1,−1) keeps the first line. If F acts there by −1 the polynomial is 1 + T, regardless of its action on the lost directions.</p>
+<p><a href="../two-different-frobenius-lifts.html">Apply it · 1247 · How can two Frobenius lifts give one factor?</a></p>
+</article>
+<article class="card" id="inertia-mixed-tensors">
+<h3>The gap between two tensor constructions</h3>
+<p>The tensor product of two inertia-fixed subspaces maps into the fixed space of the tensor product. If a pair of nontrivial characters multiply to the trivial character, their tensor contributes additional invariants.</p>
+<p class="illustration">For two copies of a plane with signs + and −, the fixed spaces give one tensor. The product action fixes two basis tensors, one from each matching pair of signs.</p>
+<p><a href="../fuse-before-discarding.html">Apply it · 1248 · Can a missing direction come back in a tensor product?</a></p>
+</article>
+<article class="card" id="lean-sign-product">
+<h3>A coordinate model for the tensor of sign lines</h3>
+<p>After choosing bases of two one-dimensional spaces, a pure tensor has coordinate xy in the induced tensor basis. Simultaneous sign changes fix that coordinate. On each individual line the sign has no nonzero fixed vector in characteristic zero.</p>
+<p class="illustration">The tensor coordinate of (2,−3) is −6. After changing both signs, (−2,3) has the same tensor coordinate. Only the product is claimed to agree.</p>
+<p><a href="../two-minus-signs-in-lean.html">Apply it · 1249 · What does a proof of two minus signs establish?</a></p>
+</article>
+<article class="card" id="bad-place-defense">
+<h3>A complete local report in the finite-image case</h3>
+<p>Record the inertia action, its lower groups, fixed dimensions, conductor exponent, Frobenius convention and determinant on the surviving subspace. The conductor and polynomial summarize different measurements.</p>
+<p class="illustration">With lower orders 4,4,2,2,1 and codimensions 2,2,1,1,0 the exponent is five. A lone fixed line with geometric Frobenius −1 gives polynomial 1 + T.</p>
+<p><a href="../workshop-restore-the-local-report.html">Apply it · 1250 · Workshop · Rebuild the report at a wild prime</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

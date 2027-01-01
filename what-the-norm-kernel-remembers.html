@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1261 · Can a subgroup name a field extension? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-8">Reciprocity path · 30 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1260 · Workshop · Which unit is missing?" href="workshop-the-unit-that-fails.html#reciprocity-track">Previous · 1260</a>
+<a aria-label="Next on the Reciprocity path · 1262 · Which automorphism does a negative depth choose?" href="name-a-third-turn.html#reciprocity-track">Next · 1262</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1261 · Local class field theory</p>
+<h1>Can a subgroup name a field extension?</h1>
+<p>Two boxes each contain an index-two subgroup of ℚ₃×. Only the first subgroup contains the unit 2. Which box came from the unramified quadratic? Can you recover an automorphism from this one membership test?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#finite-local-reciprocity">Local reciprocity in a finite abelian extension</a></p>
+<p>For a given finite abelian L/K, local class field theory supplies a compatible family of homomorphisms, called local Artin maps. We take the arithmetic convention. Write rec for the map at L/K and H for its <a href="concepts/book-norm-depth.html#unramified-norm-subgroup">norm subgroup</a> when unramified, or the actual norm image in general. Two inputs x,y have the same image exactly when x/y belongs to H. This follows by applying rec to the ratio.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="An input outside an index-two kernel has only one possible nonidentity image. Which box came from adjoining √3?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two quadratic kernels over ℚ₃</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">box 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">box 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">in</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">out</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">out</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">out</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">out</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">in</text>
+</svg>
+<figcaption>An input outside an index-two kernel has only one possible nonidentity image. Which box came from adjoining √3?</figcaption>
+</figure>
+<h2>Which step is a theorem?</h2>
+<p class="math" data-tex-display="K^\times/N(L^\times)\simeq\operatorname{Gal}(L/K)" style="--fit:9.72cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>K</mi><mo>×</mo></msup><mi mathvariant="normal">/</mi><mi>N</mi><mo stretchy="false">(</mo><msup><mi>L</mi><mo>×</mo></msup><mo stretchy="false">)</mo><mo>≃</mo><mi mathvariant="normal">Gal</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>L</mi><mi mathvariant="normal">/</mi><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K^\times/N(L^\times)\simeq\operatorname{Gal}(L/K)</annotation></semantics></math></span></p>
+<p>Use the unit test and valuation test from the workshop to decode the boxes. Explain which part follows from elementary group theory and what is supplied by reciprocity. Find the norm test in gln’s <code>IsArt</code>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The unramified quadratic gives box 1 since its norms have even depth. Box 2 uses ℚ₃(√3) and tests the unit left after dividing by powers of −3. The image of 2 is identity in the first group and conjugation in the second. Surjectivity and the kernel description give the displayed isomorphism by the first isomorphism theorem.</p>
+<p>The existence of the compatible maps with those kernels is the deep input. In gln lines 8122–8126 an Artin family goes from a Weil group to the nonzero elements of the local field. For a finite abelian intermediate field, fixing it pointwise is related to being a norm. That statement uses a different arrow from our finite quotient map. Reading the definition supplies no proof of its existence.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="Different norm kernels give different answers even though both Galois groups have two elements." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the same unit</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">identity</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">unramified</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">conjugate</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">adjoin √3</text>
+</svg>
+<figcaption>Different norm kernels give different answers even though both Galois groups have two elements.</figcaption>
+</figure>
+</details>
+<p class="reason">In a quadratic group the nonidentity element is forced. A cyclic group of order three has two possible generators. We must state a convention to choose between them.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take the unramified and the √7 quadratics over ℚ₇. Determine both images of 3 and −7. Which general theorem says an open subgroup of finite index in K× determines a unique finite abelian extension inside a fixed separable closure?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The square residues modulo 7 are 1, 2 and 4. Test the two inputs separately and recall the existence part of local class field theory.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For 3 the maps give identity and conjugation. For −7 they give conjugation and identity. The local existence theorem identifies open finite-index subgroups with norm subgroups of unique finite abelian extensions in the chosen closure.</p>
+<p class="answer-note">The two examples show that different subgroups can have isomorphic quotients. Knowing the abstract quotient alone does not locate the extension.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8122-L8126">gln · Norm test for an Artin family · 8122–8126</a></p>
+
+<div class="book-links">
+
+<a href="workshop-the-unit-that-fails.html">Previous · 1260 · Workshop · Which unit is missing?</a>
+<a href="name-a-third-turn.html">Next · 1262 · Which automorphism does a negative depth choose?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

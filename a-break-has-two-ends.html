@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1239 · Did you count the last surviving index? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1239 · The inertia filtration</p>
+<h1>Did you count the last surviving index?</h1>
+<p>A report compresses G₂ and G₃ into “order two from two to three” and charges just one. Decide which of its numbers to repair. Then prove that the compression rule also works on an empty list.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#lean-constant-stretch">Compressing a constant stretch of lower groups</a></p>
+<p>Let n count rows and m be their common group order. The <a href="concepts/book-lower-breaks.html#hilbert-different-rows">different sum</a> removes the identity in each row. Define <code>stretch m n</code> to be zero for zero rows and to add m − 1 for every further row. For the counting model m is positive.</p>
+<figure>
+<svg viewBox="0 0 400 251" role="img" aria-label="The highlighted block has two occupied slots. Each contributes one. The identity row at the end has charge zero." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count every occupied slot</text>
+<text x="47" y="74" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">index</text>
+<rect x="95.5" y="47" width="47" height="42" rx="3" fill="#fcfbf2"/>
+<text x="119" y="74" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="145.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="195.5" y="47" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="219" y="74" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="245.5" y="47" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="269" y="74" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="295.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="319" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="47" y="145" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">size</text>
+<rect x="95.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="119" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="145.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="195.5" y="118" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="219" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="245.5" y="118" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="269" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="295.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="319" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="216" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">charge</text>
+<rect x="95.5" y="189" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="119" y="216" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="145.5" y="189" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="216" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="195.5" y="189" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="219" y="216" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="245.5" y="189" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="269" y="216" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="295.5" y="189" width="47" height="42" rx="3" fill="#fcfbf2"/>
+<text x="319" y="216" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>The highlighted block has two occupied slots. Each contributes one. The identity row at the end has charge zero.</figcaption>
+</figure>
+<h2>What does induction add at the right edge?</h2>
+<p class="math" data-tex-display="S(m,n+1)=S(m,n)+(m-1)" style="--fit:6.74cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><mi>n</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(m,n+1)=S(m,n)+(m-1)</annotation></semantics></math></span></p>
+<p>Predict which factor of the closed form changes in the successor case. Check the two blocks of the eighth-root example and then append five identity rows.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>With zero rows the product 0 · (m − 1) vanishes. If n rows contribute n(m − 1), a further row adds m − 1 and yields (n + 1)(m − 1). Lean uses the successor rule for multiplication.</p>
+<p>Two rows of size four give 6. Two of size two give 2. Five more rows of size one add zero. The total remains 8. Natural number subtraction is truncated in the code, and positive group sizes give its ordinary counting meaning.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="Width counts nonidentity appearances. The lower row merges equal successive sizes and preserves total width." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compress the nonidentity marks</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Eight individual charges</text>
+<rect x="18" y="70" width="132.75" height="39" rx="3" fill="#d5e9dc"/>
+<text x="84.38" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="153.75" y="70" width="132.75" height="39" rx="3" fill="#d5e9dc"/>
+<text x="220.12" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="289.5" y="70" width="42.25" height="39" rx="3" fill="#f9deca"/>
+<text x="310.62" y="96" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="334.75" y="70" width="42.25" height="39" rx="3" fill="#f9deca"/>
+<text x="355.88" y="96" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Two stretches</text>
+<rect x="18" y="152" width="268.5" height="39" rx="3" fill="#d5e9dc"/>
+<text x="152.25" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="289.5" y="152" width="87.5" height="39" rx="3" fill="#f9deca"/>
+<text x="333.25" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Width counts nonidentity appearances. The lower row merges equal successive sizes and preserves total width.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def stretch (m : Nat) : Nat → Nat
+  | 0 =&gt; 0
+  | n+1 =&gt; stretch m n + (m-1)
+
+theorem stretch_count (m n : Nat) : stretch m n = n*(m-1) := by
+  induction n with
+  | zero =&gt; simp [stretch]
+  | succ n ih =&gt; rw [stretch, ih, Nat.succ_mul]
+
+theorem four_layers : stretch 4 2 + stretch 2 2 + stretch 1 5 = 8 := by decide</code></pre>
+</details>
+<p class="reason">We have three independent ways to check a quadratic break. Compare a displacement, a derivative and this compressed sum in the workshop.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A sample table has order 5 for indices 0 through 4 inclusive and order 1 afterward. A student reports 16. Compute the correct value and give the Lean inputs for the nonzero part.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write down the five index labels before evaluating the product.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The block has five rows, each contributing four. The call <code>stretch 5 5</code> gives 20. The answer 16 counted the four gaps between rows.</p>
+<p class="answer-note">An integral over a real interval counts length. This discrete sum counts group indices. Even when integer endpoints agree, these measurements have different conventions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=29">Local Fields · §6.4, higher ramification groups</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="count-the-moving-automorphisms.html">Previous · 1238 · How can a staircase measure the different?</a>
+<a href="workshop-two-wild-signs.html">Next · 1240 · Workshop · Which sign moves first?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

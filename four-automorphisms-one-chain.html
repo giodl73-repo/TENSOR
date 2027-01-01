@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1236 · Can the survivors really form a subgroup? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-5">Reciprocity path · 18 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1231 · Which symmetries can enter a completion?" href="who-keeps-the-chosen-prime.html#reciprocity-track">Previous · 1231</a>
+<a aria-label="Next on the Reciprocity path · 1238 · How can a staircase measure the different?" href="count-the-moving-automorphisms.html#reciprocity-track">Next · 1238</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1236 · The inertia filtration</p>
+<h1>Can the survivors really form a subgroup?</h1>
+<p>A detector reports that two of four symmetries have survived. Its log lists exponents 3 and 7. Neither moves the label out of the four-element set. Can that log be correct? Reconstruct the list before checking it in Lean.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#lean-eight-filtration">A filtration of the units modulo eight</a></p>
+<p>Let ζ be a primitive eighth root of unity. Substituting 1 + X into X⁴ + 1 gives an Eisenstein polynomial at 2. Thus π = ζ − 1 is a uniformizer of a totally ramified extension of degree four. The four automorphisms σₐ send ζ to ζᵃ for a = 1, 3, 5, 7. They compose by multiplication of exponents modulo 8.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The gap is the displayed root minus 1. Here i = ζ². The middle row with −1 accounts for the longest nontrivial survival." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Measure ζ raised to a − 1</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ζ to a − 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">depth of gap</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">∞</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The gap is the displayed root minus 1. Here i = ζ². The middle row with −1 accounts for the longest nontrivial survival.</figcaption>
+</figure>
+<h2>Why do just two elements survive at G₂?</h2>
+<p class="math" data-tex-display="\sigma_a(\pi)-\pi=\zeta(\zeta^{a-1}-1)" style="--fit:8.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>−</mo><mi>π</mi><mo>=</mo><mi>ζ</mi><mo stretchy="false">(</mo><msup><mi>ζ</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma_a(\pi)-\pi=\zeta(\zeta^{a-1}-1)</annotation></semantics></math></span></p>
+<p>Use w(2) = 4 and (i − 1)² = −2i to verify the depths. Apply the <a href="concepts/book-lower-breaks.html#lower-break-coordinate">lower threshold</a>. Which multiplication test is enough for the surviving pair?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The gaps i − 1 and −i − 1 both have depth two because their squares are units times 2. The gap −2 has depth four. Thus G₀ and G₁ have all four elements, G₂ and G₃ have 1 and 5, and G₄ has just 1.</p>
+<p>The Lean excerpt checks multiplication on the restricted pairs and the inverse condition 5² ≡ 1. The top set is the group of odd units and the last is the trivial subgroup. They nest. The reported pair 3 and 7 lacks the identity and even the product of those two is 5.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Each drop removes precisely the elements whose displacement no longer reaches the threshold. The breaks are 1 and 3." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Group size at each lower index</text>
+<line x1="40" y1="224" x2="366" y2="224" stroke="#133830" stroke-width="1.6"/>
+<line x1="40" y1="60" x2="40" y2="224" stroke="#133830" stroke-width="1.6"/>
+<rect x="43" y="88" width="60" height="136" rx="1" fill="#d5e9dc"/>
+<line x1="43" y1="88" x2="103" y2="88" stroke="#08614e" stroke-width="3"/>
+<text x="74.5" y="78" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="74.5" y="250" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<rect x="106" y="88" width="60" height="136" rx="1" fill="#f9deca"/>
+<line x1="106" y1="88" x2="166" y2="88" stroke="#a44320" stroke-width="3"/>
+<text x="137.5" y="78" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<text x="137.5" y="250" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<rect x="169" y="156" width="60" height="68" rx="1" fill="#d5e9dc"/>
+<line x1="169" y1="156" x2="229" y2="156" stroke="#08614e" stroke-width="3"/>
+<text x="200.5" y="146" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="200.5" y="250" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<rect x="232" y="156" width="60" height="68" rx="1" fill="#f9deca"/>
+<line x1="232" y1="156" x2="292" y2="156" stroke="#a44320" stroke-width="3"/>
+<text x="263.5" y="146" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="263.5" y="250" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<rect x="295" y="190" width="60" height="34" rx="1" fill="#d5e9dc"/>
+<line x1="295" y1="190" x2="355" y2="190" stroke="#08614e" stroke-width="3"/>
+<text x="326.5" y="180" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="326.5" y="250" font-size="16" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>Each drop removes precisely the elements whose displacement no longer reaches the threshold. The breaks are 1 and 3.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>abbrev survives (a : Nat) := a = 1 ∨ a = 5
+
+theorem filter_product (a b : Nat) (ha : survives a) (hb : survives b) :
+    survives ((a*b)%8) := by
+  rcases ha with rfl | rfl &lt;;&gt; rcases hb with rfl | rfl &lt;;&gt; decide
+
+theorem filter_identity_inverse :
+    survives 1 ∧ (1*1)%8 = 1 ∧ (5*5)%8 = 1 := by decide</code></pre>
+</details>
+<p class="reason">The two steps at half size will count as only one step in the upper scale. That rescaling lets a quotient extension keep the same labels.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A second device reports {1, 3} as the pair at G₂. Test it as a subgroup and then against the displacement data. What did the first test fail to decide?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Check 3² modulo 8, then look at i − 1 again.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair is a subgroup since 3² ≡ 1 modulo 8. But the displacement for 3 has depth two and G₂ needs at least three. The true pair is {1, 5}. A subgroup test alone cannot identify it.</p>
+<p class="answer-note">A filtration of abstract subgroups needs a separate link to the local action. Here the uniformizer calculation supplies it.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=29">Local Fields · §6.4, higher ramification groups</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="how-long-a-sign-stays-hidden.html">Previous · 1235 · At what depth can you see a sign at two?</a>
+<a href="a-clock-for-quotient-fields.html">Next · 1237 · Which clock agrees with a quotient?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

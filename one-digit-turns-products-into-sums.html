@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253 · When does multiplication become addition? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-7">Reciprocity path · 26 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1251 · What does a local multiplicative group look like?" href="strip-off-the-power.html#reciprocity-track">Previous · 1251</a>
+<a aria-label="Next on the Reciprocity path · 1256 · How much of the lifting proof can you check with integers?" href="one-more-norm-digit.html#reciprocity-track">Next · 1256</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1253 · Local norm groups</p>
+<h1>When does multiplication become addition?</h1>
+<p>Look just one level below a principal unit. Products become sums, and the first nonzero correction can cancel. Why is the condition n ≥ 1 necessary? Ask Lean to keep the discarded term visible until the last line.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#lean-unit-quotient">The first visible digit of a principal unit</a></p>
+<p>Write u = 1 + ta and v = 1 + tb where t = πⁿ. The <a href="concepts/book-norm-depth.html#unit-depth-layers">next layer</a> knows the coefficient of t only modulo π. We can factor t from uv − 1 without dividing by a variable in the proof checker.</p>
+<figure>
+<svg viewBox="0 0 400 227" role="img" aria-label="The last entries represent a product in the top row and a sum modulo 3 in the bottom row." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Watch the first new digit</text>
+<text x="17" y="68" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Units before reduction</text>
+<rect x="15" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="154" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="293" y="78" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="105" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">28</text>
+<text x="130" y="105" font-size="19" fill="#133830" text-anchor="middle">×</text>
+<text x="270" y="105" font-size="19" fill="#133830" text-anchor="middle">=</text>
+<text x="17" y="157" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Digits modulo 3</text>
+<rect x="15" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="154" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="167" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="130" y="194" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<text x="270" y="194" font-size="19" fill="#133830" text-anchor="middle">≡</text>
+</svg>
+<figcaption>The last entries represent a product in the top row and a sum modulo 3 in the bottom row.</figcaption>
+</figure>
+<h2>Which term falls below the next digit?</h2>
+<p class="math" data-tex-display="uv-1=t(a+b+t ab)" style="--fit:9.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mi>v</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>t</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>t</mi><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">uv-1=t(a+b+t ab)</annotation></semantics></math></span></p>
+<p>Try t = 3 and (a,b) = (1,2). Verify the integer identity. Now explain why the coefficient on the right reduces to a + b for any positive level. Identify the kernel and find one preimage of every residue.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The coefficient is 1 + 2 + 3 · 1 · 2 = 9. Its residue modulo 3 is zero. In general π divides t so the cross term vanishes after reduction. A residue r has a lift a, and 1 + ta maps to r. A zero digit means a is divisible by π, precisely membership in Uⁿ⁺¹.</p>
+<p>The quotient Uⁿ/Uⁿ⁺¹ is therefore isomorphic to the additive residue group. The Lean calculation proves the polynomial expansion for integers and checks the remainder step at 3. The valuation argument gives the general field statement.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every principal unit at 3 has one of these residues modulo 9. Only the first row belongs to the kernel." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Select one coset at level one</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">unit mod 9</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">digit</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">coset</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">U²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4U²</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">7U²</text>
+</svg>
+<figcaption>Every principal unit at 3 has one of these residues modulo 9. Only the first row belongs to the kernel.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem unit_expand (t a b : Int) :
+    (1+t*a)*(1+t*b) - 1 = t*(a+b+t*a*b) := by grind
+
+theorem visible_digit (a b : Int) :
+    (a+b+3*a*b)%3 = (a+b)%3 := by
+  rw [Int.mul_assoc]
+  omega</code></pre>
+</details>
+<p class="reason">A multiplicative norm equation starts on residue units. At the deeper layers the correction problem will turn into an additive trace equation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use t = 5, a = 2 and b = 4. Give the two units and the product digit. Then try t = 1 and a = b = 1 at 5. Does the same digit law work on these units?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the attempted level-zero map compare uv − 1 with (u − 1) + (v − 1) modulo 5.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The units 11 and 21 multiply to 231. The gap 230 divided by 5 is 46, of residue 1. At t = 1 both units equal 2, and the product gap is 3 instead of the predicted 2. The extra ab survives.</p>
+<p class="answer-note">The residue units at the first reduction form a multiplicative group. The deeper quotients carry the additive law proved here.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=28">Local Fields · §6.3, structure of units</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="near-one-has-many-depths.html">Previous · 1252 · How can all units have depth zero and still form layers?</a>
+<a href="how-many-residue-preimages.html">Next · 1254 · Can a residue unit be missing from a norm table?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1217 · How can multiplication remember a square root? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-3">Reciprocity path · 11 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1216 · How many pairs survive a change of multiplication?" href="same-nine-different-products.html#reciprocity-track">Previous · 1216</a>
+<a aria-label="Next on the Reciprocity path · 1219 · Do two norm calculations meet at the bottom?" href="a-tower-with-two-staircases.html#reciprocity-track">Next · 1219</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1217 · Finite extensions of local fields</p>
+<h1>How can multiplication remember a square root?</h1>
+<p>Compare 2 + i with 2 + π, where i² = −1 and π² = 3 over ℚ₃. Both labels start with the same coefficients. One measurement will agree and another will remember the equation used to multiply. Which is which?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#quadratic-product-matrix">Trace and norm from a multiplication table</a></p>
+<p>Use the <a href="concepts/book-local-bases.html#lean-pair-count">bases</a> 1, θ. Multiplication by z = 2 + θ sends the first basis element to 2 + θ and the second to d + 2θ, with d = θ². Read these two outputs as columns. The drawings show coordinate arithmetic on an ordinary grid, with no metric claim about ℚ₃.</p>
+<figure>
+<svg viewBox="0 0 400 321" role="img" aria-label="For θ = i the columns are (2, 1) and (−1, 2). Use the signed area as a picture of the determinant." font-family="system-ui, sans-serif">
+<line x1="99.41" y1="24" x2="99.41" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="44.41" x2="321" y2="44.41" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="132.94" y1="24" x2="132.94" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="77.94" x2="321" y2="77.94" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="166.47" y1="24" x2="166.47" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="111.47" x2="321" y2="111.47" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="233.53" y1="24" x2="233.53" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="178.53" x2="321" y2="178.53" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="267.06" y1="24" x2="267.06" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="212.06" x2="321" y2="212.06" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="300.59" y1="24" x2="300.59" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="245.59" x2="321" y2="245.59" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 267.06,111.47 233.53,44.41 166.47,77.94" fill="#d5e9dc"/>
+<line x1="267.06" y1="111.47" x2="233.53" y2="44.41" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="166.47" y1="77.94" x2="233.53" y2="44.41" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="267.06" y2="111.47" stroke="#08614e" stroke-width="3"/>
+<line x1="261.52" y1="119.8" x2="267.06" y2="111.47" stroke="#08614e" stroke-width="3"/>
+<line x1="257.07" y1="110.91" x2="267.06" y2="111.47" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="166.47" y2="77.94" stroke="#a44320" stroke-width="3"/>
+<line x1="174.8" y1="83.48" x2="166.47" y2="77.94" stroke="#a44320" stroke-width="3"/>
+<line x1="165.91" y1="87.93" x2="166.47" y2="77.94" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2, 1)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(−1, 2)</text>
+</svg>
+<figcaption>For θ = i the columns are (2, 1) and (−1, 2). Use the signed area as a picture of the determinant.</figcaption>
+</figure>
+<h2>What changes when the top right entry changes?</h2>
+<p class="math" data-tex-display="M_z=\begin{pmatrix}2&amp;d\\1&amp;2\end{pmatrix}" style="--fit:13.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>z</mi></msub><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>d</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_z=\begin{pmatrix}2&amp;d\\1&amp;2\end{pmatrix}</annotation></semantics></math></span></p>
+<p>Find both traces and determinants. Check the determinant by multiplying z by its conjugate 2 − θ. Which of the two gives a product equal to one?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The diagonal sum is 4 for both. The <a href="concepts/linear-algebra-and-tensors.html#determinant">determinant</a> is 4 − d. The first value is 5 and the second is 1. Multiplying (2 + θ)(2 − θ) gives the same result. In particular the inverse of 2 + π is 2 − π.</p>
+<p>For a general pair (a,b) the trace is 2a and the norm is a² − db². A change of basis conjugates the matrix and leaves both readings fixed. A product of elements gives a product of multiplication matrices, so determinants show why norms multiply.</p>
+<figure>
+<svg viewBox="0 0 400 321" role="img" aria-label="For θ = π the second column moves to (3, 2). The signed area shrinks from five to one while the two diagonal entries stay put." font-family="system-ui, sans-serif">
+<line x1="94.44" y1="24" x2="94.44" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="39.44" x2="321" y2="39.44" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="115.56" y1="24" x2="115.56" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="60.56" x2="321" y2="60.56" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="136.67" y1="24" x2="136.67" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="81.67" x2="321" y2="81.67" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="157.78" y1="24" x2="157.78" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="102.78" x2="321" y2="102.78" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="178.89" y1="24" x2="178.89" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="123.89" x2="321" y2="123.89" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="221.11" y1="24" x2="221.11" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="166.11" x2="321" y2="166.11" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="242.22" y1="24" x2="242.22" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="187.22" x2="321" y2="187.22" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="263.33" y1="24" x2="263.33" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="208.33" x2="321" y2="208.33" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="284.44" y1="24" x2="284.44" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="229.44" x2="321" y2="229.44" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="305.56" y1="24" x2="305.56" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="250.56" x2="321" y2="250.56" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 242.22,123.89 305.56,81.67 263.33,102.78" fill="#d5e9dc"/>
+<line x1="242.22" y1="123.89" x2="305.56" y2="81.67" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="263.33" y1="102.78" x2="305.56" y2="81.67" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="242.22" y2="123.89" stroke="#08614e" stroke-width="3"/>
+<line x1="236.68" y1="132.21" x2="242.22" y2="123.89" stroke="#08614e" stroke-width="3"/>
+<line x1="232.24" y1="123.33" x2="242.22" y2="123.89" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="263.33" y2="102.78" stroke="#a44320" stroke-width="3"/>
+<line x1="258.87" y1="111.73" x2="263.33" y2="102.78" stroke="#a44320" stroke-width="3"/>
+<line x1="253.36" y1="103.46" x2="263.33" y2="102.78" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2, 1)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(3, 2)</text>
+</svg>
+<figcaption>For θ = π the second column moves to (3, 2). The signed area shrinks from five to one while the two diagonal entries stay put.</figcaption>
+</figure>
+<div class="lab">
+<h3>Move one matrix entry</h3>
+<p>Switch the relation while preserving the input pair. When does the trace stay still? When does the norm stay still too?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Relation<select>
+<option value="-1">i² = −1</option><option value="3">π² = 3</option>
+</select></label>
+<label>Constant<select>
+<option value="2">2</option><option value="1">1</option><option value="0">0</option><option value="-2">−2</option><option value="3">3</option>
+</select></label>
+<label>Other coordinate<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Trace 4, norm 5.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Trace 4, norm 5." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Two readings of one product</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Trace</text>
+<line x1="165" y1="94.5" x2="290.6" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="297.6" y="100.5" fill="#08614e" font-size="17" text-anchor="start">4</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Norm</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">5</text>
+</svg>
+<figcaption>Bars compare the diagonal sum with the signed determinant. A negative determinant is allowed.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The determinant uses exactly the multiplication rule missed by counting. Reducing its entries gives another way to measure the norm using only the residue alphabet.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare 1 + 2i and 1 + 2π. Find both matrices and norms. Verify multiplicativity by multiplying 1 + 2π by 2 + π before taking a norm.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the product, replace π² by 3 before reading the coordinates.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The columns are (1, 2) and (−2, 1) for i, and (1, 2) and (6, 1) for π. The norms are 5 and −11. The product in the second field is 8 + 5π, whose norm is 64 − 75 = −11 as predicted by (−11) · 1.</p>
+<p class="answer-note">The negative sign is meaningful in the base field. Replacing a determinant by its ordinary absolute value would erase it.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes4.pdf">Sutherland · MIT 18.785, Lecture 4 · Norm and trace</a></p>
+
+<div class="book-links">
+
+<a href="same-nine-different-products.html">Previous · 1216 · How many pairs survive a change of multiplication?</a>
+<a href="the-residue-norm-from-a-turn.html">Next · 1218 · Which part of a norm survives reduction?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,a,b) {
+  const t=2*a,n=a*a-d*b*b;
+  return {message:"Trace "+experiment.signed(t)+", norm "+experiment.signed(n)+".",svg:experiment.bars("Two readings of one product",[["Trace",t],["Norm",n]])};
+});
+</script>
+</body>
+</html>

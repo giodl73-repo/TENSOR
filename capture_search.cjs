@@ -44,7 +44,7 @@ async function main() {
       const page = await browser.newPage({viewport:{width:390,height:850}});
       page.on("pageerror", e => errors.push(e.message));
       await page.goto(pathToFileURL(join(__dirname, surface.file)).href);
-      assert.equal(await page.locator(surface.rows).count(), 1200);
+      assert.equal(await page.locator(surface.rows).count(), 1300);
       pages[name] = page;
     }
     for (const {id, query, filters} of plan.cases) {

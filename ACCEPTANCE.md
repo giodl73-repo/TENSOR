@@ -9,6 +9,27 @@ point count. An instructor can teach from the extracted folder. Use Python
 beyond a current web browser. The [license](LICENSE.md) distinguishes original
 course content, software and external readings.
 
+## Volume XIII local verification
+
+Start at the [Volume XII merge](https://github.com/giodl73-repo/TENSOR/commit/31c5e78575c9510acf8341d7320ca3680d6076da).
+The [Volume XIII wave](context/waves/2027-01-01-volume-xiii/WAVE.md) records the inputs, tests and
+release status for lessons 1201–1300. Use the original [rubric](lesson-rubric.md)
+for every new or changed lesson. Review unresolved evidence separately.
+
+| Reader task | Repeat the check | What to look for |
+| --- | --- | --- |
+| Decide which error is smaller | [Change the prime](which-error-is-smaller.html) and then switch the second guess. Repeat without scripts. | The original depths at five are 1 and 2. Reset returns to those values. |
+| Move from local data to a global rule | Run [the ten units](context/waves/2027-01-01-volume-xiii/pulses/02-reciprocity.md) in order and try [workshop 1300](workshop-defense-at-the-harbor.html). | Every unit has six math lessons, three Lean labs and one scored workshop. Include the infinite place in the product. |
+| Check a formal step | Compile [the labs](proofs/Reciprocity.lean) and [the instructor problems](proofs/checks/ReciprocityPractice.lean) with [the formal checker](check_formal.py). | Match all 30 excerpts and 89 new declaration reports. Reject both false claims. Check research source text separately. |
+| Earn Copper IV | [Play the campaign](context/waves/2027-01-01-volume-xiii/pulses/03-skillpaks.md) with new characters and earlier saves. | Resume at 21, 25 or 29. Keep the Black Belt, prior notes and stamps. Level 32 earns 3,200 XP and four of six Copper stripes. |
+| Work independently | [Extract the student ZIP](context/waves/2027-01-01-volume-xiii/pulses/04-edition.md) and try the [new defense](output/pdf/defend-the-splitting-rule.pdf). | Read offline with scripts on and off. Set aside pages 5–8 for the instructor. The game and oral supplement remain on the site. |
+| Find a specific lesson | Run [the search plan](docs/search/plan.json) on a clean revision. | The 28 checks include 1200, 1201, “1296 Lean”, 1300 and two new concepts. 1301 has no result. |
+| Resume a reader checklist | [Compare the two catalogs](context/waves/2027-01-01-volume-xiii/pulses/04-edition.md#portable-edition) and open the new works through the local adapter. | Keep 2,533 existing IDs and 133 route sequences. The new catalog contains 2,745 works across 1,300 lessons, 1,300 concepts and 145 checklists. |
+
+The local checks support an editorial release. They do not measure
+independent proof review, classroom retention or use on a physical phone.
+A mounted reader update requires a separate release.
+
 ## Volume XII local verification
 
 The [writing wave](context/waves/2027-01-01-volume-xii/WAVE.md)

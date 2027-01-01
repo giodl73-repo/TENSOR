@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1251 · What does a local multiplicative group look like? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-7">Reciprocity path · 25 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1248 · Can a missing direction come back in a tensor product?" href="fuse-before-discarding.html#reciprocity-track">Previous · 1248</a>
+<a aria-label="Next on the Reciprocity path · 1253 · When does multiplication become addition?" href="one-digit-turns-products-into-sums.html#reciprocity-track">Next · 1253</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1251 · Local norm groups</p>
+<h1>What does a local multiplicative group look like?</h1>
+<p>You can buy one of two tests for a proposed norm. One reads how many powers of 3 a number carries. The other reads the unit left after those powers are removed. Are these independent pieces of information? Start with a fraction whose power is negative.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#valuation-splitting">Choosing a splitting of the valuation</a></p>
+<p>Write K× for the nonzero elements of a local field under multiplication. The <a href="concepts/book-adic-distance.html#local-unit-gate">units</a> of the valuation ring O are exactly the elements of depth zero. Choose a uniformizer π of depth one. For x = 5/18 at 3, the numerator is a unit and the denominator has depth two.</p>
+<figure>
+<svg viewBox="0 0 400 252" role="img" aria-label="Moving two steps right multiplies by 3². The labels differ, but they all leave the same unit when 3 is the uniformizer." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three valuation shells</text>
+<text x="77" y="81" font-size="16" fill="#133830" text-anchor="end" font-weight="650">5 / 18</text>
+<line x1="87" y1="75" x2="379" y2="75" stroke="#48695d" stroke-width="1.6"/>
+<line x1="96" y1="69" x2="96" y2="81" stroke="#48695d" stroke-width="1.4"/>
+<circle cx="96" cy="75" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="96" y="105" font-size="16" fill="#a44320" text-anchor="middle">−2</text>
+<line x1="163.75" y1="69" x2="163.75" y2="81" stroke="#48695d" stroke-width="1.4"/>
+<line x1="231.5" y1="69" x2="231.5" y2="81" stroke="#48695d" stroke-width="1.4"/>
+<line x1="299.25" y1="69" x2="299.25" y2="81" stroke="#48695d" stroke-width="1.4"/>
+<line x1="367" y1="69" x2="367" y2="81" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="145" font-size="16" fill="#133830" text-anchor="end" font-weight="650">5 / 2</text>
+<line x1="87" y1="139" x2="379" y2="139" stroke="#48695d" stroke-width="1.6"/>
+<line x1="96" y1="133" x2="96" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<line x1="163.75" y1="133" x2="163.75" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<line x1="231.5" y1="133" x2="231.5" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<circle cx="231.5" cy="139" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="231.5" y="169" font-size="16" fill="#a44320" text-anchor="middle">0</text>
+<line x1="299.25" y1="133" x2="299.25" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<line x1="367" y1="133" x2="367" y2="145" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="209" font-size="16" fill="#133830" text-anchor="end" font-weight="650">45 / 2</text>
+<line x1="87" y1="203" x2="379" y2="203" stroke="#48695d" stroke-width="1.6"/>
+<line x1="96" y1="197" x2="96" y2="209" stroke="#48695d" stroke-width="1.4"/>
+<line x1="163.75" y1="197" x2="163.75" y2="209" stroke="#48695d" stroke-width="1.4"/>
+<line x1="231.5" y1="197" x2="231.5" y2="209" stroke="#48695d" stroke-width="1.4"/>
+<line x1="299.25" y1="197" x2="299.25" y2="209" stroke="#48695d" stroke-width="1.4"/>
+<line x1="367" y1="197" x2="367" y2="209" stroke="#48695d" stroke-width="1.4"/>
+<circle cx="367" cy="203" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="367" y="233" font-size="16" fill="#a44320" text-anchor="middle">2</text>
+</svg>
+<figcaption>Moving two steps right multiplies by 3². The labels differ, but they all leave the same unit when 3 is the uniformizer.</figcaption>
+</figure>
+<h2>How do you split off a negative exponent?</h2>
+<p class="math" data-tex-display="x=\pi^{v(x)}u,\quad v(u)=0" style="--fit:9.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>π</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mi>u</mi><mo separator="true">,</mo><mspace width="1em"/><mi>v</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=\pi^{v(x)}u,\quad v(u)=0</annotation></semantics></math></span></p>
+<p>Divide by the prescribed power to recover u. Then repeat with π = 6. Which coordinates of the pair depend on the choice? Test the rule on a product.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>With π = 3 we get u = 9 · 5/18 = 5/2. With π = 6 we get 36 · 5/18 = 10. In both cases v(x) = −2. The rule u = xπ⁻ⁿ gives depth zero, and applying v to any competing expression forces the same n and then the same u.</p>
+<p>Multiplication adds exponents and multiplies units. For instance (5/18)(45/2) has exponent zero and unit 25/4. In general the choice π gives an isomorphism K× ≅ ℤ × O×. The valuation map itself is independent of the choice.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The second unit differs by the square of 2. A new unit factor in the uniformizer has to be compensated in the other coordinate." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two decompositions</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">π = 3</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5 / 2</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">remove 3⁻²</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">π = 6</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">10</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">remove 6⁻²</text>
+</svg>
+<figcaption>The second unit differs by the square of 2. A new unit factor in the uniformizer has to be compensated in the other coordinate.</figcaption>
+</figure>
+</details>
+<p class="reason">The power coordinate is just an integer. A single unit still holds infinitely many digits. To test which units can occur as norms we need a way to inspect one layer at a time.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At 5 write 175/4 using the uniformizers 5 and 15. Under which choice would the bare power 25 have unit part one? Give the general conversion when π becomes cπ for a unit c.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Let n be the valuation and keep the equality πⁿu = (cπ)ⁿu′ in view.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The exponent is two. The units are 7/4 and 7/36 respectively. The power 25 has unit one with 5 and 1/9 with 15. In general the replacement is u′ = c⁻ⁿu.</p>
+<p class="answer-note">Choosing a different generator has no effect on the shells. Using the old unit with the new generator usually changes the element.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf">Sutherland · MIT 18.785, Lecture 8 · Complete fields and valuation rings</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=28">Local Fields · §6.3, structure of units</a></p>
+
+<div class="book-links">
+<a href="all-shells-the-same-size.html">Review · 561 · Can every valuation shell have mass one?</a>
+<a href="workshop-restore-the-local-report.html">Previous · 1250 · Workshop · Rebuild the report at a wild prime</a>
+<a href="near-one-has-many-depths.html">Next · 1252 · How can all units have depth zero and still form layers?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

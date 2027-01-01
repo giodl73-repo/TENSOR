@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1216 · How many pairs survive a change of multiplication? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-3">Reciprocity path · 10 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1214 · Is the depth of three one or two?" href="two-clocks-for-one-prime.html#reciprocity-track">Previous · 1214</a>
+<a aria-label="Next on the Reciprocity path · 1217 · How can multiplication remember a square root?" href="one-product-two-readings.html#reciprocity-track">Next · 1217</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1216 · Finite extensions of local fields</p>
+<h1>How many pairs survive a change of multiplication?</h1>
+<p>There are nine index cards marked 0 through 8. Use each card once to name the elements of two different quotient rings. Can Lean check that you have neither lost nor duplicated a card?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#lean-pair-count">A finite test for coordinates in a local basis</a></p>
+<p>Take the integral bases 1, i and 1, π from the two quadratic constructions, one <a href="concepts/book-local-bases.html#unramified-alphabet">unramified</a> and one <a href="concepts/book-local-bases.html#eisenstein-local-step">Eisenstein</a>, where i² = −1 and π² = 3. Reduce each coordinate modulo 3. The quotient by 3 has representatives a + bθ with a,b chosen from 0, 1 and 2. The names of the cards should be independent of θ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Card 4 names 1 + θ. The horizontal coordinate changes fastest." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One card per pair</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b ∖ a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">8</text>
+</svg>
+<figcaption>Card 4 names 1 + θ. The horizontal coordinate changes fastest.</figcaption>
+</figure>
+<h2>How do you recover the two digits?</h2>
+<p class="math" data-tex-display="k=a+3b,\qquad 0\le a,b&lt;3" style="--fit:7.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>=</mo><mi>a</mi><mo>+</mo><mn>3</mn><mi>b</mi><mo separator="true">,</mo><mspace width="2em"/><mn>0</mn><mo>≤</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=a+3b,\qquad 0\le a,b&lt;3</annotation></semantics></math></span></p>
+<p>Encode by the displayed index. Decode by remainder and integer division. Prove the two round trips on their stated ranges. Then square the element named by card 3 in each ring.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The remainder of k modulo 3 is a and the quotient is b. Conversely each k below 9 gives two coordinates below 3 which encode back to k. In both bases there are exactly nine possibilities. Compare e = 1, f = 2 with e = 2, f = 1. Both contribute 3².</p>
+<p>Card 3 means θ. Its square is card 2 in the first ring and card 0 in the second. The Lean test isolates the counting argument and these two reductions. The integral basis theorems justify using the pairs in the first place.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="Use the relation defining the generator before encoding the result. The product of two labels need not be their ordinary product." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One label, two squares</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">card 3</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">card 2</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">i² ≡ 2</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">card 3</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">card 0</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">π² ≡ 0</text>
+</svg>
+<figcaption>Use the relation defining the generator before encoding the result. The product of two labels need not be their ordinary product.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def label (a b : Nat) := a + 3*b
+
+theorem pair_roundtrip (a b : Nat) (ha : a &lt; 3) (hb : b &lt; 3) :
+    label a b &lt; 9 ∧ label a b % 3 = a ∧ label a b / 3 = b := by
+  unfold label
+  omega
+
+theorem card_roundtrip (k : Nat) (hk : k &lt; 9) :
+    k % 3 &lt; 3 ∧ k / 3 &lt; 3 ∧ label (k % 3) (k / 3) = k := by
+  unfold label
+  omega
+
+theorem generator_squares : (-1 : Int) % 3 = 2 ∧ (3 : Int) % 3 = 0 := by decide</code></pre>
+</details>
+<p class="reason">To track multiplication without such a numbering, record its effect on the two basis vectors. Their images will become the columns of a matrix.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Square the element named by card 4 in both rings. Give the new labels and get the coordinates back from each. What would ordinary squaring of 4 modulo 9 predict?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Expand 1 + 2θ + θ² first. Change only the last term.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For θ = i the constant vanishes and the pair is (0, 2), or card 6. For θ = π the pair is (1, 2), or card 7. Division by 3 recovers the second coordinate 2 in both. Ordinary squaring gives 4² = 16, whose remainder modulo 9 is 7.</p>
+<p class="answer-note">That accidental agreement in the second ring disappears for other inputs. For example card 2 squares to card 1 in both rings, whereas ordinary squaring gives 4.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf">Sutherland · MIT 18.785, Lecture 11 · Totally ramified extensions</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-ways-to-double-a-field.html">Review · 1212 · Does a double root mean a double residue field?</a>
+<a href="how-degree-pays-for-digits.html">Previous · 1215 · How can degree six hide only nine digits?</a>
+<a href="one-product-two-readings.html">Next · 1217 · How can multiplication remember a square root?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

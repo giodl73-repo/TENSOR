@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -384,6 +384,10 @@ def teaching_routes(curriculum, numbers):
             related.append("recovery-path")
         if 116 <= unit <= 120:
             related.append("recovery-defense")
+        if 121 <= unit <= 125:
+            related.append("reciprocity-path")
+        if 126 <= unit <= 130:
+            related.append("reciprocity-defense")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -443,6 +447,21 @@ def teaching_routes(curriculum, numbers):
                  "readings into a comparison theorem. Defend its assumptions under a change of field.",
         "stops": recovery["stops"][6:],
     }
+    reciprocity = units["reciprocity_path"]
+    if len(reciprocity["stops"]) != 12:
+        raise ValueError("Review the two FOLIO checklists for the Reciprocity path")
+    checklist["reciprocity_path"] = {
+        **reciprocity, "title": "The Reciprocity path I · Measure a prime",
+        "intro": "Stops 1–6. Lift a root, find the ramification groups and reconstruct the "
+                 "Euler factor that survives inertia. Follow The Reciprocity path II for stops 7–12.",
+        "stops": reciprocity["stops"][:6],
+    }
+    checklist["reciprocity_defense"] = {
+        **reciprocity, "id": "reciprocity-defense", "title": "The Reciprocity path II · Assemble the places",
+        "intro": "Stops 7–12. Use the local calculations from The Reciprocity path I to compare norm "
+                 "quotients. Diagnose a missing real sign and test a law in a tower of fields.",
+        "stops": reciprocity["stops"][6:],
+    }
     short_paths = [
         ("path", "tensor", 231,
          ("tensor", "tensor-rank-lab", "tensor-frames", "network-lab",
@@ -477,7 +496,13 @@ def teaching_routes(curriculum, numbers):
           "character-multiplicity", "triangle-character", "recovery-defense")),
         ("recovery_defense", "roots", 1151,
          ("recovery-path", "cubic-action", "frobenius-test", "class-recovery",
-          "modular-reflection", "semisimple-recovery")),
+          "modular-reflection", "semisimple-recovery", "reciprocity-path")),
+        ("reciprocity_path", "precision", 1201,
+         ("recovery-defense", "adic-distance", "local-bases", "index-trap",
+          "lower-breaks", "swan-terms", "reciprocity-defense")),
+        ("reciprocity_defense", "orbits", 1251,
+         ("reciprocity-path", "norm-depth", "artin-convention", "ray-condition",
+          "local-products", "tower-layers")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = checklist[key]

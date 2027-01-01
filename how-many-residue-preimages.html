@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1254 · Can a residue unit be missing from a norm table? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1254 · Local norm groups</p>
+<h1>Can a residue unit be missing from a norm table?</h1>
+<p>You need a preimage of a unit under the norm from ℚ₃(i). Before lifting a single digit, count how many choices there are in the residue field. Is it possible for one target to use up the entire table?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#norm-on-residue-units">Norm on a finite residue extension</a></p>
+<p>Return to i² = −1 in the field of nine elements. The <a href="concepts/book-local-bases.html#residue-norm-shadow">residue norm</a> multiplies a + bi by its cube a − bi. The product is a² + b². Test all nonzero pairs, then try to predict the counts for a larger alphabet without listing its elements.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Read the four corners of the nonzero-by-nonzero block. Each coordinate contributes one square. Exclude the origin when counting units." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Norm on the nine pairs</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b ∖ a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Read the four corners of the nonzero-by-nonzero block. Each coordinate contributes one square. Exclude the origin when counting units.</figcaption>
+</figure>
+<h2>Why are the fibers equally large?</h2>
+<p class="math" data-tex-display="N(z)=z^{1+q+\cdots+q^{f-1}}" style="--fit:9.22cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>z</mi><mrow><mn>1</mn><mo>+</mo><mi>q</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>q</mi><mrow><mi>f</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></msup></mrow><annotation encoding="application/x-tex">N(z)=z^{1+q+\cdots+q^{f-1}}</annotation></semantics></math></span></p>
+<p>Let g generate the cyclic multiplicative group of the larger finite field. What is the order of g raised to the displayed exponent? Which subgroup has exactly that size?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The exponent h = (qᶠ − 1)/(q − 1) divides the group order. Thus gʰ has order (qᶠ − 1)/h = q − 1. Its q-th power equals itself because g raised to qᶠ − 1 is 1. It therefore generates the full base unit group. The norm of g is gʰ since the successive conjugates are its q-power iterates.</p>
+<p>The kernel has size h, and multiplying one solution by its elements gives all solutions for that target. In our table the four axis pairs give 1 and the four pairs off both axes give 2.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="Choose any starting preimage in the required row. The next problem asks how to correct it without changing that residue." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fibers among the eight units</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">N = 1</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<circle cx="180" cy="66" r="10" fill="#08614e"/>
+<circle cx="209" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">N = 2</text>
+<circle cx="122" cy="108" r="10" fill="#a44320"/>
+<circle cx="151" cy="108" r="10" fill="#a44320"/>
+<circle cx="180" cy="108" r="10" fill="#a44320"/>
+<circle cx="209" cy="108" r="10" fill="#a44320"/>
+<text x="365" y="114" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Choose any starting preimage in the required row. The next problem asks how to correct it without changing that residue.</figcaption>
+</figure>
+</details>
+<p class="reason">Surjectivity of this first map is only the start. We still need a compatible choice at every precision to get a local norm.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>From 25 elements to 5, find the norm exponent and fiber size on units. Realize the field by θ² = 2 and find one preimage of 3 and one of 4.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Fifth powering sends θ to −θ. Look at elements on the two axes before trying general pairs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The exponent is 1 + 5 = 6. There are 24 units and four targets, with six choices each. The norm of θ is −2 ≡ 3 and the norm of the scalar 2 is 4.</p>
+<p class="answer-note">A base element is fixed by Frobenius, but its norm multiplies all f copies. Assuming the norm acts as the identity on base elements would already spoil this table.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes4.pdf">Sutherland · MIT 18.785, Lecture 4 · Norm and trace</a>
+<a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=107">Milne · Class Field Theory, III, Proposition 1.2 on norms of units</a></p>
+
+<div class="book-links">
+<a href="the-residue-norm-from-a-turn.html">Review · 1218 · Which part of a norm survives reduction?</a>
+<a href="one-digit-turns-products-into-sums.html">Previous · 1253 · When does multiplication become addition?</a>
+<a href="lift-a-norm-with-the-trace.html">Next · 1255 · Which trace corrects a norm?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

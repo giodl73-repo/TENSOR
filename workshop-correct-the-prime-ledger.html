@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1230 · Workshop · Audit a splitting table · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-4">Reciprocity path · 16 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1229 · Why does one missing row leave a square?" href="why-the-index-is-squared.html#reciprocity-track">Previous · 1229</a>
+<a aria-label="Next on the Reciprocity path · 1231 · Which symmetries can enter a completion?" href="who-keeps-the-chosen-prime.html#reciprocity-track">Next · 1231</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Workshop 1230 · Prime ideals and integral bases</p>
+<h1>Workshop · Audit a splitting table</h1>
+<p>A manuscript says that 2 and 13 ramify in ℚ(√13), and 3 splits. The author attached correct modular factorizations of X² − 13. Your task is to keep every valid row and explain exactly how the error entered.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#safe-splitting-ledger">Checking a prime table against the integral basis</a></p>
+<p>Let η = (1 + √13)/2. The <a href="concepts/book-index-trap.html#trace-norm-integers">denominator argument</a> for a squarefree radicand congruent to 1 modulo 4 proves that 1, η is integral and maximal. Its equation is X² − X − 3. The old generator is 2η − 1. Compute the index before deciding which polynomial to use.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every entry describes the old reduction correctly. Circle the row where the index blocks the inference to the field." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Claims in the manuscript</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">old factors</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">verdict</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(X+1)²</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">ramified</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">X±1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">split</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">X²</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">ramified</text>
+</svg>
+<figcaption>Every entry describes the old reduction correctly. Circle the row where the index blocks the inference to the field.</figcaption>
+</figure>
+<h2>Which rows survive a change of generator?</h2>
+<p class="math" data-tex-display="52=2^2\cdot13" style="--fit:18.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>52</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">52=2^2\cdot13</annotation></semantics></math></span></p>
+<p>Use η at the suspect prime and at one control prime. Check the repeated root at 13 and account for both dimensions at every prime.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The old order has index 2. Modulo 2 the new polynomial X² + X + 1 has no root, so 2 stays prime with (e,f) = (1,2). At 3 the new reduction X(X − 1) has two simple roots, each giving (1,1). At 13 it is (X − 7)², giving (2,1).</p>
+<p>The discriminant 52 of 1,√13 loses a factor of four on passing to the full ring. The surviving 13 agrees with the ramified row. All three local degree sums are two, even for the original erroneous table. The degree check alone could not catch it.</p>
+<figure>
+<svg viewBox="0 0 400 256" role="img" aria-label="The two entries over 3 name separate roots. The mark beside 7 records a double root." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The corrected report</text>
+<line x1="80.67" y1="188" x2="80.67" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="49.67" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="80.67" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">f=2</text>
+<rect x="52.67" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="80.67" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="80.67" y="238" font-size="17" fill="#133830" text-anchor="middle">inert</text>
+<line x1="200" y1="188" x2="172.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="141.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="172.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="200" y1="188" x2="227.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="196.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="227.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="172" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="200" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="200" y="238" font-size="17" fill="#133830" text-anchor="middle">split</text>
+<line x1="319.33" y1="188" x2="319.33" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="288.33" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="319.33" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7 ×2</text>
+<rect x="291.33" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="319.33" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<text x="319.33" y="238" font-size="17" fill="#133830" text-anchor="middle">ramified</text>
+</svg>
+<figcaption>The two entries over 3 name separate roots. The mark beside 7 records a double root.</figcaption>
+</figure>
+</details>
+<p class="reason">The next investigation follows a single prime through field symmetries. Which symmetries keep the prime in place, and which of those act invisibly on its residue field?</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Audit the report for ℚ(√21) listing 2 as ramified, 3 as ramified and 5 as split. Give the old and full discriminants, factor the safe polynomial at all three primes, and name the prime ideals above 5. Add a prediction at 7.</p>
+<p><strong>Scoring.</strong> Award two points for the basis and index calculation, two for the repairs at 2 and 3, two for the ideals over 5 and two for the prediction at 7 and its check.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Set ξ = (1 + √21)/2. Use ξ² − ξ = 5. A repeated root must also kill the derivative.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The discriminants are 84 and 21 with index two. Modulo 2, X² + X + 1 is irreducible, so 2 is inert. Modulo 3 the reduction is (X − 2)², so 3 ramifies. Modulo 5 it is X(X − 1), giving (5, ξ) and (5, ξ − 1). Modulo 7 it is (X − 4)², so 7 ramifies.</p>
+<p class="answer-note">An index prime tells you to recheck the computation. It does not automatically tell you the corrected splitting type. The repaired basis and the explicit reductions supply that evidence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf">Sutherland · MIT 18.785, Lecture 12 · The different and the discriminant</a></p>
+
+<div class="book-links">
+<a href="the-vanishing-generator.html">Review · 1225 · How can a fake double root fool a splitting table?</a>
+<a href="why-the-index-is-squared.html">Previous · 1229 · Why does one missing row leave a square?</a>
+<a href="who-keeps-the-chosen-prime.html">Next · 1231 · Which symmetries can enter a completion?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

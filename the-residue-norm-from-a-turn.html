@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1218 · Which part of a norm survives reduction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1218 · Finite extensions of local fields</p>
+<h1>Which part of a norm survives reduction?</h1>
+<p>Reduce 1 + i in the nine-element field. Multiplying by it rearranges the eight nonzero symbols. Can you reconstruct the determinant without listing the full permutation? What if the second coordinate disappears on reduction?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#residue-norm-shadow">Norm of a unit after reduction</a></p>
+<p>Put u = 1 + i, where i² = −1. Its <a href="concepts/book-local-bases.html#quadratic-product-matrix">multiplication matrix</a> has columns (1,1) and (−1,1). Reduce the columns modulo 3. The resulting matrix describes multiplication by the residue of u on the two-dimensional field over 𝔽₃.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Read the coordinate pairs as columns. The entry 2 in the second pair represents −1." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow two inputs</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pair</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1 + i</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1,1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">i</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1 + i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(2,1)</text>
+</svg>
+<figcaption>Read the coordinate pairs as columns. The entry 2 in the second pair represents −1.</figcaption>
+</figure>
+<h2>What else computes this determinant?</h2>
+<p class="math" data-tex-display="N_{\mathbf F_9/\mathbf F_3}(u)=u\,u^3" style="--fit:12.93cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mrow><msub><mi mathvariant="bold">F</mi><mn>9</mn></msub><mi mathvariant="normal">/</mi><msub><mi mathvariant="bold">F</mi><mn>3</mn></msub></mrow></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mtext> </mtext><msup><mi>u</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">N_{\mathbf F_9/\mathbf F_3}(u)=u\,u^3</annotation></semantics></math></span></p>
+<p>Compute the determinant in the residue field of the base. Then cube 1 + i in characteristic 3. Could you use precisely the same recipe after replacing i by π with π² = 3?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The determinant is 1 − 2 = −1, or 2 modulo 3. Cubing gives 1 − i, and the product is 2. The unramified integral basis reduces to a residue basis, so computing the determinant commutes with this reduction.</p>
+<p>For the ramified extension consider the unit 2. On each of the two layers modulo 3 it multiplies by 2. In a basis respecting the filtration the matrix is block triangular. Its determinant is the product of the two layer determinants, 2 · 2 ≡ 1. In general each layer is a copy of the residue field with the same unit action. There are e layers, giving the e-th power.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="Multiply the contributions within each row modulo 3. The first row consumes both dimensions at once." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A unit on each layer</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Unramified, multiply by 1 + i</text>
+<rect x="18" y="70" width="359" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">determinant 2</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Ramified, multiply by 2</text>
+<rect x="18" y="152" width="178" height="39" rx="3" fill="#d5e9dc"/>
+<text x="107" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">factor 2</text>
+<rect x="199" y="152" width="178" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">factor 2</text>
+</svg>
+<figcaption>Multiply the contributions within each row modulo 3. The first row consumes both dimensions at once.</figcaption>
+</figure>
+</details>
+<p class="reason">Counting the layers explains the extra power. What happens if the layers of the calculation come from two field extensions in sequence?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use 2 + i in the unramified extension and 2 + π in the ramified one. Compute each full norm and compare its reduction with the appropriate residue norm.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The residue of π is zero. Keep the ramification index alongside the residue of 2.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The norms are 5 and 1. The first reduces to 2, also (2 + i)(2 − i) modulo 3. The second residue is 2 with norm 2 in a degree-one residue extension. Squaring gives 1 modulo 3.</p>
+<p class="answer-note">The determinant on a single layer misses the other layers in a ramified quotient. The power comes from their number, even when the unit is a base scalar.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes4.pdf">Sutherland · MIT 18.785, Lecture 4 · Norm and trace</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a></p>
+
+<div class="book-links">
+<a href="a-ninth-residue.html">Review · 1211 · Where could a square root of minus one live?</a>
+<a href="one-product-two-readings.html">Previous · 1217 · How can multiplication remember a square root?</a>
+<a href="a-tower-with-two-staircases.html">Next · 1219 · Do two norm calculations meet at the bottom?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

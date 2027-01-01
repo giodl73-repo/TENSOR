@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1284 · Why count the one complex place twice? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-129">Volume XIII</a>
+<a href="curriculum.html#unit-129">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1284 · The Artin map on ideles</p>
+<h1>Why count the one complex place twice?</h1>
+<p>A spreadsheet multiplies one factor per place of ℚ(i) and reports a product smaller than one. It took the usual length at the only complex place. Rebuild the formula from the norm of an element so you can say exactly why that length is wrong.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-products.html#product-at-complex-place">Normalization of local sizes</a></p>
+<p>Let z = (2 + i)/(1 + i). In the <a href="concepts/book-reciprocity-lab.html#gaussian-integers">Gaussian integers</a> the numerator and denominator generate prime ideals because their norms are the rational primes 5 and 2. The valuations at these ideals are 1 and −1. Elsewhere at finite places they vanish.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The denominator places appear with positive powers of the prime norm in the finite product." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Contributions for z</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">valuation</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">size</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2 + i)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1 + i)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">complex</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5/2</text>
+</svg>
+<figcaption>The denominator places appear with positive powers of the prime norm in the finite product.</figcaption>
+</figure>
+<h2>Where does the extra factor of length come from?</h2>
+<p class="math" data-tex-display="\prod_{\mathfrak p}(N\mathfrak p)^{-v_{\mathfrak p}(z)}=|N_{K/\mathbb Q}(z)|^{-1}" style="--fit:7.41cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∏</mo><mi mathvariant="fraktur">p</mi></munder><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="fraktur">p</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><msub><mi>v</mi><mi mathvariant="fraktur">p</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>N</mi><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi mathvariant="double-struck">Q</mi></mrow></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\prod_{\mathfrak p}(N\mathfrak p)^{-v_{\mathfrak p}(z)}=|N_{K/\mathbb Q}(z)|^{-1}</annotation></semantics></math></span></p>
+<p>Justify this identity using principal ideals. Recover the missing reciprocal from the field embeddings, then predict the product if the spreadsheet uses length.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The norm of (z) is the product of prime ideal norms raised to their valuations. It also equals the absolute field norm, first for integral elements and then for fractions by division. This proves the identity.</p>
+<p>The field norm multiplies all conjugates. A pair of nonreal embeddings contributes w times its conjugate, exactly the squared length at that one place. The infinite product is therefore the absolute field norm. Here it is 5/2. Ordinary length would give a total of √(2/5).</p>
+<figure>
+<svg viewBox="0 0 400 227" role="img" aria-label="These equalities test the global normalization without rounding a square root." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Balance the norm</text>
+<text x="17" y="68" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Finite factors</text>
+<rect x="15" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/5</text>
+<rect x="154" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="78" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="105" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2/5</text>
+<text x="130" y="105" font-size="19" fill="#133830" text-anchor="middle">×</text>
+<text x="270" y="105" font-size="19" fill="#133830" text-anchor="middle">=</text>
+<text x="17" y="157" font-size="16" fill="#133830" text-anchor="start" font-weight="650">All places</text>
+<rect x="15" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2/5</text>
+<rect x="154" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5/2</text>
+<rect x="293" y="167" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="130" y="194" font-size="19" fill="#133830" text-anchor="middle">×</text>
+<text x="270" y="194" font-size="19" fill="#133830" text-anchor="middle">=</text>
+</svg>
+<figcaption>These equalities test the global normalization without rounding a square root.</figcaption>
+</figure>
+</details>
+<p class="reason">The product formula kills diagonal scalars for the size character. A much deeper law gives cancellation in Galois groups too.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over ℚ(i) take w = 3/(2 + i)². Determine the finite factors and the complex contribution. Explain why the place above 3 has norm nine.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test whether X² + 1 has a root over 𝔽₃. At the other prime the denominator has exponent two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The polynomial is irreducible since the squares are 0 and 1. Thus (3) has residue field of order nine. The finite contributions are 1/9 and 25. The complex one is 9/25. Their product is one.</p>
+<p class="answer-note">The squared complex size is a multiplicative normalization. It need not obey the triangle inequality. A complex place counts one pair of embeddings. Using both conjugates as separate places and squaring each factor would count that pair twice.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes13.pdf">Sutherland · MIT 18.785, Lecture 13 · Global fields and the product formula</a></p>
+
+<div class="book-links">
+<a href="a-product-equal-to-one.html">Review · 553 · What makes a global change of scale invisible?</a>
+<a href="compile-a-list-of-prime-powers.html">Previous · 1283 · Can a negative entry name an ideal?</a>
+<a href="from-local-arrows-to-one-product.html">Next · 1285 · When must all the local automorphisms cancel?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

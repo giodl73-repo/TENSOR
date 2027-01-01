@@ -9,7 +9,7 @@ assess a fresh case and trace what an answer relies on.
 
 ## Priorities
 
-1. **Protect all twelve volumes.** Keep the [1,200 lessons](curriculum.html),
+1. **Protect all thirteen volumes.** Keep the [1,300 lessons](curriculum.html),
    concept cards, paths, original exercises and reading identities usable from
    an independent clone. Require matching worked examples and an offline package.
 2. **Teach the [Grand Unified Seminar](synthesis-book.html).**
@@ -28,21 +28,30 @@ assess a fresh case and trace what an answer relies on.
    separate until each ten-lesson unit has worked examples, useful figures,
    a new case, feedback and reviewed scorecards. Keep the [lesson gate](lesson-rubric.md)
    and the target mean of 29/32 for a new volume.
-4. **Review research claims.** Recheck the finite-field and unitary conventions,
+4. **Teach [Local fields and reciprocity](reciprocity-book.html).** Ask a
+   returning student to lift a simple root and predict what will happen
+   when the derivative vanishes. After the unit on norms, ask for a cubic
+   test that distinguishes the two Frobenius conventions. A week after the
+   [splitting defense](workshop-defense-at-the-harbor.html), change the
+   discriminant and ask the student to locate the missing local factor.
+   Keep the written reasoning with the score.
+5. **Review research claims.** Recheck the finite-field and unitary conventions,
    the descent and the hypotheses of the transfer independently. Keep
    revisions for gln and openai/math explicit. Record any separate Lean build,
    comparator and axiom results with their exact inputs.
 
 ## Optional SkillPaks pilot
 
-Test [four levels per color](docs/skillpaks.md) with first-time and returning
+Test [the progression from Red to Copper](docs/skillpaks.md) with first-time and returning
 readers. Can a learner pick a next task, explain the difference between
 the two eights, and find an old lesson by its number? Compare the final
 defense with the first one. A learner should know when an example still
-needs a theorem. Keep all ten paths available independently. Ask returning
+needs a theorem. Keep all eleven paths available independently. Ask returning
 Black Belts to resume at Level 21, carry a prediction to Level 24 and
 explain when it fails. A Level 24 graduate can test the limits of trace
-recovery in four Red trials. Keep Level 20 as a complete graduation.
+recovery in four Red trials. A Level 28 graduate starts the six-stripe Copper belt.
+Check that four earned stripes at Level 32 leave two visibly open.
+Keep Level 20 as a complete graduation.
 
 ## Boundaries
 

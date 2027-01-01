@@ -11,6 +11,37 @@ The [source seminar](openai-math.html#seminar) builds on 70 lessons across Volum
 
 Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
 
+## Volume XIII and the Reciprocity path
+
+After [1201](which-error-is-smaller.html), ask the reader to change the prime
+and find a tie before opening an explanation. Return to the same habit
+at [1300](workshop-defense-at-the-harbor.html). Which factor would have
+been easiest to miss? How would you choose an input that reveals the error?
+
+The [100 editorial reviews](lesson-scores.json) average 29.87/32 and
+range from 28 to 31. For an independent reading, begin with the nine
+pages at 28. Each calls for a specific test of transfer.
+
+- **Valuation and integrality.** Ask for strict cancellation in [1203](turning-depth-around.html).
+  Change the constant term in [1213](a-constant-term-one-step-deep.html)
+  and the linear term in [1223](keep-the-pair-integral.html). Ask which
+  line of the previous proof still applies.
+- **Group actions.** Weaken the condition in [1233](why-inertia-survives-conjugation.html)
+  to fixing zero and check the conjugate. In [1234](listen-to-the-first-motion.html),
+  decide which residue fields could contain the ratios in the calculation.
+- **Lean and scope.** Remove one minus sign in [1249](two-minus-signs-in-lean.html)
+  and give a nonzero counterexample. In [1259](no-unit-repairs-an-odd-power.html)
+  supply a negative odd valuation and explain why units cannot fix it.
+- **Global assembly.** Ask why clearing denominators works in [1276](keep-the-generator-witness.html).
+  In [1283](compile-a-list-of-prime-powers.html), rebuild the support with
+  repeated prime labels and cancellations.
+
+Use [the path](reciprocity-path.html) and [the written defense](output/pdf/defend-the-splitting-rule.pdf)
+a week apart. Record the prediction, the first hint required and whether
+the student can explain the sign at infinity on a different input.
+The scores describe editorial review. Independent mathematics review,
+instructor agreement and retention still need observation.
+
 ## Volume XII and the Recovery path
 
 In [1101](the-second-input.html), first let the reader choose any vector.

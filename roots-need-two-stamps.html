@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1209 · Would you accept a perfectly good root on the wrong branch? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-2">Reciprocity path · 6 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1208 · Can a single division buy four correct digits?" href="pay-for-two-digits.html#reciprocity-track">Previous · 1208</a>
+<a aria-label="Next on the Reciprocity path · 1210 · Workshop · Can a branch die after splitting?" href="workshop-a-root-with-no-child.html#reciprocity-track">Next · 1210</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1209 · Precision and completion</p>
+<h1>Would you accept a perfectly good root on the wrong branch?</h1>
+<p>An examiner supplies 7 modulo 25. Your partner reports 68 modulo 125 and encloses a correct calculation. Can you reject the answer without challenging a single line of arithmetic?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#lean-lift-witness">A certificate for a root lift</a></p>
+<p>A <a href="concepts/book-adic-distance.html#linear-lift-correction">simple-root correction</a> preserves an old residue while improving the equation. For the polynomial X² + 1, encode those two requirements as a conjunction in Lean. The inputs here are natural numbers. The caller supplies the intended positive moduli, with the first dividing the second.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The equation accepts both. Put your finger on the missing column." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two applications for one place</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">claim</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">square + 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 125</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">57</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3250</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">68</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4625</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The equation accepts both. Put your finger on the missing column.</figcaption>
+</figure>
+<h2>Which remainder must match seven?</h2>
+<p class="math" data-tex-display="b\bmod 25=7,\quad 125\mid b^2+1" style="--fit:7.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>25</mn><mo>=</mo><mn>7</mn><mo separator="true">,</mo><mspace width="1em"/><mn>125</mn><mo>∣</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b\bmod 25=7,\quad 125\mid b^2+1</annotation></semantics></math></span></p>
+<p>Test 57, 68 and 32. Each passes at least one requirement. Before running <code>decide</code>, identify which conjunct fails for each rejected claim.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For 57 the low remainder is 7 and the error is 26 · 125. For 68 the low remainder is 18 and the error is 37 · 125. Finally 32 has low remainder 7 but 32² + 1 = 1025 leaves 25 modulo 125. The Lean definition stores both tests. A proof of their conjunction certifies a nominated lift.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Exactly one row has the required entry in both columns. Each rejected row diagnoses a different mistake." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two independent checks</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 25</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">error mod 125</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">57</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">68</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">18</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">32</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">25</text>
+</svg>
+<figcaption>Exactly one row has the required entry in both columns. Each rejected row diagnoses a different mistake.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>abbrev liftOK (m M a b : Nat) : Prop :=
+  b % m = a % m ∧ (b*b + 1) % M = 0
+
+theorem lift57 : liftOK 25 125 7 57 := by decide
+
+theorem reject_other :
+    ¬ liftOK 25 125 7 68 ∧ ¬ liftOK 25 125 7 32 := by decide</code></pre>
+</details>
+<p class="reason">A finite certificate works even if a derivative vanishes. It cannot tell us in advance how many children the next level will have.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the branch at 57 modulo 125, test 182, 443 and 57 modulo 625. Supply the three new remainders of X² + 1 and say which claims Lean should accept.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce the candidates to the old modulus before doing the larger products.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The low remainders are 57, 68 and 57. The new error remainders are 0, 0 and 125. Only 182 passes both. For 443 the square plus one equals 196250 = 314 · 625.</p>
+<p class="answer-note">Testing the old remainder against 7 modulo 25 would silently skip a level. The exact precision is part of the statement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes9.pdf">Sutherland · MIT 18.785, Lecture 9 · Local fields and Hensel’s lemmas</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-incompatible-middle.html">Review · 1206 · Can a correct first digit hide a bad second one?</a>
+<a href="pay-for-two-digits.html">Previous · 1208 · Can a single division buy four correct digits?</a>
+<a href="workshop-a-root-with-no-child.html">Next · 1210 · Workshop · Can a branch die after splitting?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

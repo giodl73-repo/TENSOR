@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1213 · Can two linear factors spend just one step? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1213 · Finite extensions of local fields</p>
+<h1>Can two linear factors spend just one step?</h1>
+<p>A factorization modulo 3 is easy. Just write X times X. Why can no pair of monic linear factors lift that factorization to ℤ₃, even with infinitely many digits?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#lean-eisenstein-budget">The quadratic constant-term obstruction</a></p>
+<p>Work with X² − 3. A root r in ℚ₃ would lie in ℤ₃ since 2v₃(r) = 1 forces v₃(r) ≥ 0. Hence any linear factor in the field can be taken monic with coefficient in the <a href="concepts/book-adic-distance.html#local-unit-gate">valuation ring</a>. Reducing such a factorization would give two copies of X.</p>
+<figure>
+<svg viewBox="0 0 400 273" role="img" aria-label="Each possible constant divisible by 3 has square zero modulo 9. Ask what happens to the product of any two of them." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The only first digit is zero</text>
+<rect x="154" y="51" width="92" height="42" rx="5" fill="#d5e9dc"/>
+<text x="200" y="79" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="200" y1="98" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="83.38" y1="165.18" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="88.66" y1="173.6" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="24.07" y="182" width="109.2" height="42" rx="5" fill="#d5e9dc"/>
+<text x="78.67" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="78.67" y="253" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+<line x1="200" y1="98" x2="200" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="195.03" y1="165.32" x2="200" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="204.97" y1="165.32" x2="200" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="145.4" y="182" width="109.2" height="42" rx="5" fill="#d5e9dc"/>
+<text x="200" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="200" y="253" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+<line x1="200" y1="98" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="311.34" y1="173.6" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="316.62" y1="165.18" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="266.73" y="182" width="109.2" height="42" rx="5" fill="#d5e9dc"/>
+<text x="321.33" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<text x="321.33" y="253" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+</svg>
+<figcaption>Each possible constant divisible by 3 has square zero modulo 9. Ask what happens to the product of any two of them.</figcaption>
+</figure>
+<h2>How much of Eisenstein can integers check?</h2>
+<p class="math" data-tex-display="(3u)(3v)=9uv" style="--fit:13.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mi>u</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3</mn><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">(3u)(3v)=9uv</annotation></semantics></math></span></p>
+<p>Imagine a product (X + a)(X + b) with a and b reducing to zero. Compare ab with −3 modulo 9. Can the Lean proof rule out all integer representatives at once?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Write a = 3u and b = 3v. Their product is a multiple of 9 while −3 leaves remainder 6. The excerpt proves the universal integer identity and uses it to refute equality to −3. The same contradiction works on reducing 3-adic integers modulo 9, since every such residue has an integer representative.</p>
+<p>A quadratic over a field is reducible exactly when it has a root. The earlier valuation check brings any putative root into the ring. Together these give the quadratic <a href="concepts/book-local-bases.html#eisenstein-local-step">Eisenstein argument</a>.</p>
+<figure>
+<svg viewBox="0 0 400 300" role="img" aria-label="All products lie at 0 on the residue circle. The desired constant lies at 6. Those labels cannot coincide." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Constant terms modulo 9</text>
+<circle cx="141" cy="164" r="87" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<circle cx="141" cy="77" r="5" fill="#08614e"/>
+<text x="141" y="61" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<circle cx="141" cy="77" r="8" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="196.92" cy="97.35" r="5" fill="#08614e"/>
+<text x="211.06" y="86.5" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<circle cx="226.68" cy="148.89" r="5" fill="#08614e"/>
+<text x="248.34" y="151.07" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<circle cx="216.34" cy="207.5" r="5" fill="#08614e"/>
+<text x="235.4" y="224.5" font-size="17" fill="#133830" text-anchor="middle">3</text>
+<circle cx="170.76" cy="245.75" r="5" fill="#08614e"/>
+<text x="178.28" y="272.43" font-size="17" fill="#133830" text-anchor="middle">4</text>
+<circle cx="111.24" cy="245.75" r="5" fill="#08614e"/>
+<text x="103.72" y="272.43" font-size="17" fill="#133830" text-anchor="middle">5</text>
+<circle cx="65.66" cy="207.5" r="5" fill="#08614e"/>
+<text x="46.6" y="224.5" font-size="17" fill="#133830" text-anchor="middle">6</text>
+<circle cx="65.66" cy="207.5" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="55.32" cy="148.89" r="5" fill="#08614e"/>
+<text x="33.66" y="151.07" font-size="17" fill="#133830" text-anchor="middle">7</text>
+<circle cx="85.08" cy="97.35" r="5" fill="#08614e"/>
+<text x="70.94" y="86.5" font-size="17" fill="#133830" text-anchor="middle">8</text>
+<circle cx="288" cy="110" r="7" fill="#08614e"/>
+<text x="306" y="116" font-size="17" fill="#08614e" text-anchor="start" font-weight="650">0 → 0</text>
+<circle cx="288" cy="156" r="7" fill="#a44320"/>
+<text x="306" y="162" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">−3 → 6</text>
+</svg>
+<figcaption>All products lie at 0 on the residue circle. The desired constant lies at 6. Those labels cannot coincide.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem product_at_three (u v : Int) :
+    (3*u)*(3*v) = 9*(u*v) := by
+  rw [Int.mul_assoc 3 u (3*v), Int.mul_left_comm u 3 v, ← Int.mul_assoc 3 3 (u*v)]
+  rfl
+
+theorem depth_one_impossible (u v : Int) :
+    (3*u)*(3*v) ≠ -3 := by
+  rw [product_at_three]
+  omega</code></pre>
+</details>
+<p class="reason">The missing depth is exactly half of one ordinary step. We can supply it by changing the normalization upstairs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For X² + 5X + 10, rule out a monic integral factorization at 5. Then change 10 to 0. Give a factorization and explain why the same Lean obstruction no longer applies.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A reduction to X² still forces both constants to be divisible by 5. Now compare their product with each proposed constant.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product would be divisible by 25, whereas 10 leaves remainder 10. A root of negative depth cannot cancel its squared term, so the integral test also rules out a root in ℚ₅. The revised polynomial factors as X(X + 5). Its constant 0 is divisible by 25.</p>
+<p class="answer-note">The statement requires exact depth one for the constant. Vanishing of every lower coefficient modulo the prime by itself allows both examples.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf">Sutherland · MIT 18.785, Lecture 11 · Totally ramified extensions</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="two-ways-to-double-a-field.html">Previous · 1212 · Does a double root mean a double residue field?</a>
+<a href="two-clocks-for-one-prime.html">Next · 1214 · Is the depth of three one or two?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

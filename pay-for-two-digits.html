@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1208 · Can a single division buy four correct digits? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-2">Reciprocity path · 5 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1207 · Which of five children solves the equation?" href="let-the-derivative-pick.html#reciprocity-track">Previous · 1207</a>
+<a aria-label="Next on the Reciprocity path · 1209 · Would you accept a perfectly good root on the wrong branch?" href="roots-need-two-stamps.html#reciprocity-track">Next · 1209</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1208 · Precision and completion</p>
+<h1>Can a single division buy four correct digits?</h1>
+<p>The root log reads 2, 7, 57. Another student claims to have reached four digits straight from 7 with a fraction. Can a fraction certify an integer answer modulo 625?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#newton-error-floor">A guaranteed precision after Newton correction</a></p>
+<p>Work at 5 with f(X) = X² + 1. Set h = −f(a)/f′(a). At a = 7 the derivative 14 is a <a href="concepts/book-adic-distance.html#local-unit-gate">unit</a>. The correction h = −25/7 has depth two. This time we keep the fraction instead of choosing just the next digit.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The two shallower terms have equal depth. Find their signs before estimating their sum." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Depth of the old terms</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">f(7)</text>
+<rect x="108" y="55" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">14h</text>
+<rect x="108" y="97" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">h²</text>
+<rect x="108" y="139" width="232" height="22" rx="3" fill="#a44320"/>
+<text x="348" y="156" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">4</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The two shallower terms have equal depth. Find their signs before estimating their sum.</figcaption>
+</figure>
+<h2>What survives exact cancellation?</h2>
+<p class="math" data-tex-display="f(a+h)=f(a)+2ah+h^2" style="--fit:7.84cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>a</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(a+h)=f(a)+2ah+h^2</annotation></semantics></math></span></p>
+<p>Predict the depth after the first two terms cancel. To turn a + h into an integer answer r, solve 7r ≡ 24 modulo 625. Try r = 57 + 125t.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first two terms sum to zero. The remaining error is 625/49 at a + h = 24/7. Now 7 · 57 − 24 = 375. Divide 375 + 875t by 125 and solve 3 + 7t ≡ 0 modulo 5. The digit 1 gives r = 182. Directly 182² + 1 = 33125 = 53 · 625.</p>
+<p>For an integral polynomial, expansion leaves h² times an integral expression after exact cancellation. With derivative a unit, the depth of h is at least n. Thus the new error has depth at least 2n. Rounding the result modulo p²ⁿ preserves that guarantee.</p>
+<figure>
+<svg viewBox="0 0 400 263" role="img" aria-label="The two low digits agree across all three rows. The fast calculation supplies both the 25 and 125 places." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the stored answers</text>
+<text x="118.6" y="60" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<text x="47" y="101" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">7</text>
+<rect x="91.96" y="75" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="118.6" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="47" y="149" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">57</text>
+<rect x="91.96" y="123" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="118.6" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="47" y="197" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">182</text>
+<rect x="91.96" y="171" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="118.6" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="177.8" y="60" font-size="16" fill="#48695d" text-anchor="middle">5</text>
+<rect x="151.16" y="75" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="177.8" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="151.16" y="123" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="177.8" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="151.16" y="171" width="53.28" height="38" rx="5" fill="#d5e9dc"/>
+<text x="177.8" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="237" y="60" font-size="16" fill="#48695d" text-anchor="middle">25</text>
+<rect x="210.36" y="75" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="237" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="210.36" y="123" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="237" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="210.36" y="171" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="237" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="296.2" y="60" font-size="16" fill="#48695d" text-anchor="middle">125</text>
+<rect x="269.56" y="75" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="296.2" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="269.56" y="123" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="296.2" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="269.56" y="171" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="296.2" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="355.4" y="60" font-size="16" fill="#48695d" text-anchor="middle">625</text>
+<rect x="328.76" y="75" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="355.4" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="328.76" y="123" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="355.4" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="328.76" y="171" width="53.28" height="38" rx="5" fill="#f9deca"/>
+<text x="355.4" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="200" y="244" font-size="16" fill="#133830" text-anchor="middle">Lowest place first  ·  base 5</text>
+</svg>
+<figcaption>The two low digits agree across all three rows. The fast calculation supplies both the 25 and 125 places.</figcaption>
+</figure>
+</details>
+<p class="reason">A bound tells you which precision to claim. Substitution and a reduction back to the original branch provide a short certificate someone else can check.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Start at 18 for the same polynomial. Find the exact corrected fraction and use the opposite branch to give an integer representative modulo 625. Verify it by one multiplication.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The numerator after simplifying a − (a² + 1)/(2a) is a² − 1 over the denominator 2a.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 18 the correction gives 323/36. The integer is 625 − 182 = 443. Indeed 36 · 443 − 323 = 15625 = 25 · 625. Also 443 reduces to 18 modulo 25. The negative of a root remains a root here.</p>
+<p class="answer-note">A derivative that costs precision changes the estimate. Doubling the target without checking divisibility by the derivative can fail even when a first digit exists.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes9.pdf">Sutherland · MIT 18.785, Lecture 9 · Local fields and Hensel’s lemmas</a></p>
+
+<div class="book-links">
+<a href="newton-doubles-the-digits.html">Review · 524 · Can one division buy twice the precision?</a>
+<a href="let-the-derivative-pick.html">Previous · 1207 · Which of five children solves the equation?</a>
+<a href="roots-need-two-stamps.html">Next · 1209 · Would you accept a perfectly good root on the wrong branch?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

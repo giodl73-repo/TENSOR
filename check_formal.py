@@ -68,25 +68,75 @@ RECOVERY_QUOT = {
 }
 
 
-def check_recovery_excerpts(source):
+RECIPROCITY = ROOT / "proofs" / "Reciprocity.lean"
+RECIPROCITY_PRACTICE = ROOT / "proofs" / "checks" / "ReciprocityPractice.lean"
+RECIPROCITY_SECTIONS = [10*u-k for u in range(121, 131) for k in (7, 4, 1)]
+RECIPROCITY_NAMES = (
+    "depth_to_distance", "drop_middle", "middle_matters", "lift57", "reject_other",
+    "product_at_three", "depth_one_impossible", "pair_roundtrip", "card_roundtrip",
+    "generator_squares", "norm_routes", "doubled_check", "omega_square", "mixed_products",
+    "recover_eleven", "index_square", "invisible_conjugate", "filter_product",
+    "filter_identity_inverse", "stretch_count", "four_layers", "reflection_axis",
+    "five_axis", "two_fails", "full_charge", "missed_half", "both_negative", "sign_fixed",
+    "one_negative", "unit_expand", "visible_digit", "norm_expand", "norm_digit",
+    "corrected_norm", "even_norm", "no_minus_five", "on_input", "unique_label",
+    "inverse_coset", "inverse_law", "bad_row", "second_layer", "first_witness", "cutoff",
+    "below_three", "budget_edge", "image_closed", "compress28", "fibers28", "ideal_total",
+    "outside_labels", "inspect_places", "principal98", "denominator_matters",
+    "compatible_ones", "twice_ones", "root_order", "norm_steps", "different_futures",
+)
+RECIPROCITY_PROPEXT = {
+    "depth_to_distance", "drop_middle", "product_at_three", "depth_one_impossible",
+    "pair_roundtrip", "card_roundtrip", "doubled_check", "index_square", "stretch_count",
+    "five_axis", "both_negative", "sign_fixed", "unit_expand", "visible_digit",
+    "norm_expand", "norm_digit", "even_norm", "no_minus_five", "inverse_coset",
+    "inverse_law", "compress28", "fibers28", "outside_labels", "inspect_places",
+    "compatible_ones", "twice_ones", "different_futures",
+}
+RECIPROCITY_CHOICE = {
+    "pair_roundtrip", "card_roundtrip", "doubled_check", "index_square", "both_negative",
+    "unit_expand", "norm_expand", "norm_digit", "inverse_law", "compress28", "fibers28",
+    "inspect_places",
+}
+RECIPROCITY_QUOT = {
+    "depth_to_distance", "drop_middle", "depth_one_impossible", "pair_roundtrip",
+    "card_roundtrip", "doubled_check", "index_square", "five_axis", "both_negative",
+    "sign_fixed", "unit_expand", "visible_digit", "norm_expand", "norm_digit", "even_norm",
+    "no_minus_five", "unique_label", "inverse_coset", "inverse_law", "compress28",
+    "fibers28", "outside_labels", "inspect_places", "twice_ones", "different_futures",
+}
+EXERCISE_PROPEXT = {
+    "try1213", "try1243", "try1259", "try1263", "try1266", "try1269", "try1276", "try1279",
+    "try1283", "try1286", "try1293", "try1299",
+}
+EXERCISE_CHOICE = {
+    "try1266", "try1276", "try1279", "try1293",
+}
+EXERCISE_QUOT = {
+    "try1213", "try1243", "try1259", "try1263", "try1266", "try1269", "try1276", "try1279",
+    "try1283", "try1286", "try1293", "try1299",
+}
+
+
+def check_volume(source, module, namespace, expected_sections, names):
     course = Curriculum()
     course.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     if re.search(r"\b(?:admit|sorry|axiom|unsafe|native_decide|sorryAx)\b", source):
-        raise ValueError("Unexpected proof shortcut or axiom declaration in Recovery.lean")
+        raise ValueError(f"Unexpected proof shortcut or axiom declaration in {module}.lean")
     sections = re.split(r"^-- (\d{4}) · [^\n]+\n", source, flags=re.M)
-    if list(map(int, sections[1::2])) != RECOVERY_SECTIONS:
-        raise ValueError("Check lesson numbers for the thirty Recovery labs")
-    if tuple(re.findall(r"^(?:theorem|lemma) (\w+)", source, re.M)) != RECOVERY_NAMES:
-        raise ValueError("Review the theorem inventory for Recovery.lean")
-    excerpts = dict(zip(RECOVERY_SECTIONS, sections[2::2], strict=True))
-    for n in range(1101, 1201):
+    if list(map(int, sections[1::2])) != expected_sections:
+        raise ValueError(f"Check lesson numbers for the thirty {module} labs")
+    if tuple(re.findall(r"^(?:theorem|lemma) (\w+)", source, re.M)) != names:
+        raise ValueError(f"Review the theorem inventory for {module}.lean")
+    excerpts = dict(zip(expected_sections, sections[2::2], strict=True))
+    for n in range(expected_sections[0]-2, expected_sections[-1]+2):
         html = (ROOT / course.lessons[n-1]).read_text(encoding="utf-8-sig")
         snippets = re.findall(r'<pre class="seminar-lean"><code>(.*?)</code></pre>', html, re.S)
-        expected = [excerpts[n].removesuffix("end TraceRecovery\n").strip()] if n in excerpts else []
+        expected = [excerpts[n].removesuffix(f"end {namespace}\n").strip()] if n in excerpts else []
         if (list(map(unescape, snippets)) != expected or
-                html.count('href="proofs/Recovery.lean" download') != len(expected)):
-            raise ValueError(f"Check Recovery excerpt and download in lesson {n}")
-    print("All 30 lab excerpts and downloads match proofs/Recovery.lean.")
+                html.count(f'href="proofs/{module}.lean" download') != len(expected)):
+            raise ValueError(f"Check {module} excerpt and download in lesson {n}")
+    print(f"All 30 lab excerpts and downloads match proofs/{module}.lean.")
 
 
 PRACTICE = ROOT / "proofs" / "checks" / "RecoveryPractice.lean"
@@ -97,21 +147,21 @@ PRACTICE_PROPEXT = {
 PRACTICE_QUOT = {1106, 1113, 1116, 1119, 1149, 1173}
 
 
-def check_practice(source):
+def check_practice(source, module, expected_sections):
     """Keep the instructor's fresh examples separate from the student excerpts."""
-    if (re.findall(r"^import (.+)$", source, re.M) != ["Recovery"] or
+    if (re.findall(r"^import (.+)$", source, re.M) != [module] or
             re.search(r"\b(?:admit|sorry|axiom|unsafe|native_decide|sorryAx)\b", source)):
-        raise ValueError("Review imports and proof methods in RecoveryPractice.lean")
+        raise ValueError(f"Review imports and proof methods in {module}Practice.lean")
     sections = re.split(r"^-- (\d{4}) · [^\n]+\n", source, flags=re.M)
-    if list(map(int, sections[1::2])) != RECOVERY_SECTIONS:
+    if list(map(int, sections[1::2])) != expected_sections:
         raise ValueError("Missing, extra or out-of-order practice check")
-    for n, text in zip(RECOVERY_SECTIONS, sections[2::2], strict=True):
+    for n, text in zip(expected_sections, sections[2::2], strict=True):
         if re.findall(r"^(?:theorem|lemma) (\w+)", text, re.M) != [f"try{n}"]:
             raise ValueError(f"Review practice check for lesson {n}")
     print("One instructor check is present for each of the 30 fresh lab problems.")
 
 
-def audit_module(run, test, source, namespace, names, propext, quot, export=False):
+def audit_module(run, test, source, namespace, names, propext, quot, *, choice=(), export=False):
     """Compile an isolated copy and compare dependency reports declaration by declaration."""
     commands = "".join(f"\n#print axioms {namespace}.{name}" for name in names)
     test.write_text(source + commands + "\n", encoding="utf-8")
@@ -123,6 +173,8 @@ def audit_module(run, test, source, namespace, names, propext, quot, export=Fals
         deps = []
         if name in propext:
             deps.append("propext")
+        if name in choice:
+            deps.append("Classical.choice")
         if name in quot:
             deps.append("Quot.sound")
         report = ("depends on axioms: [" + ", ".join(deps) + "]" if deps
@@ -139,10 +191,26 @@ def audit_recovery(run, folder, source, practice):
                  [f"try{n}" for n in RECOVERY_SECTIONS], {f"try{n}" for n in PRACTICE_PROPEXT},
                  {f"try{n}" for n in PRACTICE_QUOT})
     print("Lean checked 30 instructor witnesses and their individual axiom reports.")
-    # A first projection and a sample missing the turns both conceal errors.
+    reject_claims(run, folder, "Recovery", "TraceRecovery",
+                  ("shear (-5, 2) = (-3, -5)", "readClass twoLines Move.r = readClass plane Move.r"))
+
+
+def audit_reciprocity(run, folder, source, practice):
+    audit_module(run, folder / RECIPROCITY.name, source, "LocalReciprocity", RECIPROCITY_NAMES,
+                 RECIPROCITY_PROPEXT, RECIPROCITY_QUOT, choice=RECIPROCITY_CHOICE, export=True)
+    audit_module(run, folder / RECIPROCITY_PRACTICE.name, practice, "ReciprocityPractice",
+                 [f"try{n}" for n in RECIPROCITY_SECTIONS], EXERCISE_PROPEXT, EXERCISE_QUOT,
+                 choice=EXERCISE_CHOICE)
+    print("Lean checked 59 Reciprocity theorems, 30 instructor exercises and their axiom reports.")
+    # One bad sign and a cube substituted for a product of conjugates.
+    reject_claims(run, folder, "Reciprocity", "LocalReciprocity",
+                  ("sign7 3 = 1", "triple163 41 = 59"))
+
+
+def reject_claims(run, folder, module, namespace, claims):
     control = folder / "FalseConclusion.lean"
-    for claim in ("shear (-5, 2) = (-3, -5)", "readClass twoLines Move.r = readClass plane Move.r"):
-        control.write_text("import Recovery\nopen TraceRecovery\n"
+    for claim in claims:
+        control.write_text(f"import {module}\nopen {namespace}\n"
                            f"example : {claim} := by decide +kernel\n", encoding="utf-8")
         failure = run(control.name, cwd=folder)
         if (failure.returncode != 1 or failure.stdout.count("error:") != 1 or
@@ -151,7 +219,7 @@ def audit_recovery(run, folder, source, practice):
         print(f"Lean rejected {claim}.")
 
 
-def audit(lean, source, recovery, practice):
+def audit(lean, source, recovery, practice, reciprocity, exercises):
     if Path(lean).is_file():
         lean = str(Path(lean).absolute())
 
@@ -179,6 +247,7 @@ example : TensorSeminar.observed 13 11 = -6 := by decide +kernel
                 "is false" not in failure.stdout):
             raise ValueError(f"Wrong-sign control failed unexpectedly\n{failure.stdout}")
         audit_recovery(run, Path(scratch), recovery, practice)
+        audit_reciprocity(run, Path(scratch), reciprocity, exercises)
     print("Lean rejected the false observation −6 at p = 13, d = 11.")
     print("Audit covers the student proofs and instructor exercises. Neither research development was compiled.")
 
@@ -190,10 +259,14 @@ if __name__ == "__main__":
     content = SOURCE.read_text(encoding="utf-8-sig")
     check_excerpts(content)
     recovery = RECOVERY.read_text(encoding="utf-8-sig")
-    check_recovery_excerpts(recovery)
+    check_volume(recovery, "Recovery", "TraceRecovery", RECOVERY_SECTIONS, RECOVERY_NAMES)
     practice = PRACTICE.read_text(encoding="utf-8-sig")
-    check_practice(practice)
+    check_practice(practice, "Recovery", RECOVERY_SECTIONS)
+    reciprocity = RECIPROCITY.read_text(encoding="utf-8-sig")
+    exercises = RECIPROCITY_PRACTICE.read_text(encoding="utf-8-sig")
+    check_volume(reciprocity, "Reciprocity", "LocalReciprocity", RECIPROCITY_SECTIONS, RECIPROCITY_NAMES)
+    check_practice(exercises, "Reciprocity", RECIPROCITY_SECTIONS)
     if args.lean:
-        audit(args.lean, content, recovery, practice)
+        audit(args.lean, content, recovery, practice, reciprocity, exercises)
     else:
         print("Source comparison only. For compilation and axiom reports, pass --lean PATH.")

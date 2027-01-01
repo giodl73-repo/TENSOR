@@ -4,7 +4,7 @@ Choose the last workshop you finished. Try the question at the top of the
 next book before revisiting earlier lessons. Each section includes a short
 path, a teaching plan and a fresh case with a separate key.
 
-[400](#returning-from-lesson-400) · [500](#returning-from-lesson-500) · [600](#returning-from-lesson-600) · [700](#returning-from-lesson-700) · [800](#returning-from-lesson-800) · [900](#returning-from-lesson-900) · [1000](#returning-from-lesson-1000) · [1100](#returning-from-lesson-1100) · [1200](#returning-from-lesson-1200)
+[400](#returning-from-lesson-400) · [500](#returning-from-lesson-500) · [600](#returning-from-lesson-600) · [700](#returning-from-lesson-700) · [800](#returning-from-lesson-800) · [900](#returning-from-lesson-900) · [1000](#returning-from-lesson-1000) · [1100](#returning-from-lesson-1100) · [1200](#returning-from-lesson-1200) · [1300](#returning-from-lesson-1300)
 
 ## Returning from lesson 400
 
@@ -106,7 +106,30 @@ and explain why changing fields can break the argument even with full coverage.
 For a new case, give a partner pages 5–8 of
 [Defend the reconstruction](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-reconstruction.pdf).
 Work through pages 1–4, then use [the workshop notes](https://giodl73-repo.github.io/TENSOR/instructor.html#recovery-workshops)
-to choose a step to teach back. The [Copper sequence](proposals/graduate/index.html#level-29)
-is a preview. It awards no XP.
+to choose a step to teach back.
+
+Now [compare two errors at one prime](https://giodl73-repo.github.io/TENSOR/which-error-is-smaller.html).
+How many powers of five divide each one? Switch to the prime two and
+predict the result before touching the controls. Follow the
+[Reciprocity path](https://giodl73-repo.github.io/TENSOR/reciprocity-path.html) or read
+[all ten units](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html). A Level 28 save
+opens at [Copper I](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-29).
+
+## Returning from lesson 1300
+
+Try [the last defense](https://giodl73-repo.github.io/TENSOR/workshop-defense-at-the-harbor.html) with
+a different principal input, −14/3. Which primes contribute a sign?
+What happens if you drop the real place? Check your reasoning against
+[the product formula for the character](https://giodl73-repo.github.io/TENSOR/when-seven-needs-infinity.html).
+The unit at seven is −2/3, a square modulo seven. The factors at two
+and three are +1 and −1. The real sign restores the product to +1.
+
+Take [the written defense](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-splitting-rule.pdf)
+with pages 5–8 set aside. Explain which conclusion needs an argument
+about every prime and which depends on a stated starting point for a
+growth law. Compare with [the instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#reciprocity-workshops).
+[Level 32](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-32) earns Copper IV. The
+[preview of Copper V](proposals/graduate/index.html#level-33) leaves
+your progress unchanged.
 
 [Course home](https://giodl73-repo.github.io/TENSOR/) · [Choose a book](../README.md#choose-a-book)

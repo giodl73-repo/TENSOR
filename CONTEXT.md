@@ -1,7 +1,7 @@
 # TENSOR context
 
 A reader starts with a curve over a small field, predicts a modular coefficient
-and uses the same information to compute new point counts. Across twelve books the
+and uses the same information to compute new point counts. Across thirteen books the
 question stays the same. What information survives a change of description,
 and what argument permits the change?
 
@@ -21,11 +21,11 @@ The offline edition has no dependency on a second repository.
 
 ## Invariants
 
-The course has 120 ten-lesson units and ten shorter paths. Ordered curriculum
+The course has 130 ten-lesson units and eleven shorter paths. Ordered curriculum
 links, filenames and concept IDs determine navigation and reading identities.
 Each lesson has a reviewed text hash in `lesson-scores.json`. Browser progress
 is local to an origin. FOLIO tracks reading routes separately. Preserve the
-nine handouts and the original RADIX credits on the first seven.
+ten handouts and the original RADIX credits on the first seven.
 
 Keep mathematical hypotheses visible. A source inspection, a finite computation,
 a formal proof check and an observed classroom outcome answer different questions.
@@ -33,10 +33,12 @@ The [Grand Unified Seminar](synthesis-book.html) occupies lessons 1001–1100.
 Its [oral guide](docs/proposals/grand-unified-seminar.html) for 1001–1010
 and the [optional SkillPaks pilot](docs/skillpaks.md) stay outside the ZIP.
 [What traces determine](recovery-book.html) occupies lessons 1101–1200.
-The student package includes both written defenses and the Lean sources.
+[Local fields and reciprocity](reciprocity-book.html) occupies lessons 1201–1300.
+The student package includes the written defenses and the three Lean sources.
 Keep the original Level 20 Black Belt and all four seminar stripes at
 Level 24. The [Red sequence](docs/skillpaks.md#the-four-red-stripes) adds
-Levels 25–28 in Volume XII. The remaining graduate sequence is a
+Levels 25–28 in Volume XII. [Copper I–IV](docs/skillpaks.md#the-first-four-copper-stripes)
+add Levels 29–32. The next two Copper stripes and later colors remain a
 [proposal](docs/proposals/graduate/README.md). See the active wave for
 which editions have reached readers.
 

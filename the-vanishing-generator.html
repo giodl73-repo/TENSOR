@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1225 · How can a fake double root fool a splitting table? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1225 · Prime ideals and integral bases</p>
+<h1>How can a fake double root fool a splitting table?</h1>
+<p>The polynomial X² − 5 has a repeated root modulo 2. A report claims 2 ramifies in ℚ(√5). Test the report by following the alleged square-zero class into the full ring of integers.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#index-kernel-at-two">Failure of reduction at an index prime</a></p>
+<p>Put A = ℤ[√5] and O = ℤ[ω], with ω = (1 + √5)/2. The <a href="concepts/book-index-trap.html#order-half-step">index</a> is 2. In A/2A the class h = 1 + √5 is nonzero because both coefficients are odd. Its square 6 + 2√5 lies in 2A. Look closely at the target of the inclusion after reduction.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="All four entries in the first column are distinct modulo 2A. The second column has only two values modulo 2O." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Images in the full quotient</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">class in A</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image in O</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">√5</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 + √5</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#f9deca"/>
+<text x="292" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>All four entries in the first column are distinct modulo 2A. The second column has only two values modulo 2O.</figcaption>
+</figure>
+<h2>Where did the other symbols go?</h2>
+<p class="math" data-tex-display="\omega^2+\omega+1=0\quad(\bmod\,2)" style="--fit:8.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mspace width="1em"/><mo stretchy="false">(</mo><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mtext> </mtext><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\omega^2+\omega+1=0\quad(\bmod\,2)</annotation></semantics></math></span></p>
+<p>Count the roots of this reduced polynomial in 𝔽₂. Compare the sizes, kernels and multiplication rules of the two quotients. Does the inclusion of orders stay injective after reduction?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The values at 0 and 1 are both 1. Thus O/2O is the field with four elements. In it √5 = 2ω − 1 has image 1 and h = 2ω maps to zero. The kernel consists of 0 and h. The image omits the residues ω and 1 + ω. The map fails both injectivity and surjectivity.</p>
+<p>The <a href="concepts/book-index-trap.html#index-safe-factorization">index condition</a> failed for A. With the full basis, 2 stays prime and has residue degree two. The old double root recorded a defect of the chosen order.</p>
+<figure>
+<svg viewBox="0 0 400 256" role="img" aria-label="On the left h is a nonzero class. On the right there is no such class. Both rings have four elements." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One prime, two different rings</text>
+<line x1="110.5" y1="188" x2="110.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="79.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="110.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">h²=0</text>
+<rect x="82.5" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="110.5" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="110.5" y="238" font-size="17" fill="#133830" text-anchor="middle">A / 2A</text>
+<line x1="289.5" y1="188" x2="289.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="258.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="289.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">𝔽₄</text>
+<rect x="261.5" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="289.5" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="289.5" y="238" font-size="17" fill="#133830" text-anchor="middle">O / 2O</text>
+</svg>
+<figcaption>On the left h is a nonzero class. On the right there is no such class. Both rings have four elements.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare two generators</h3>
+<p>At 2, try the five radicands and compare the number of distinct roots. Then try an odd prime. A zero count means there is no linear factor over the residue field.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Radicand<select>
+<option value="5">5</option><option value="13">13</option><option value="17">17</option><option value="21">21</option><option value="29">29</option>
+</select></label>
+<label>Prime<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Distinct roots 1 and 0. Use the full basis at 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Distinct roots 1 and 0. Use the full basis at 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Distinct roots modulo 2</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Old generator</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Full basis</text>
+<circle cx="165" cy="189.5" r="4" fill="#a44320"/>
+<text x="172" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The first polynomial is X² − d. The second is X² − X + (1 − d)/4. A root count alone does not validate a bad generator.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">To check an ideal factorization independently of labels, multiply the proposed ideals as lattices. The next proof must account for both containments.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat at 2 in ℚ(√17). The integer basis uses η = (1 + √17)/2. What does the old polynomial predict, and what actually occurs?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce η² − η − 4 modulo 2 and compare it with X² − 17.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The old reduction is (X + 1)² again. In the full basis the polynomial becomes X(X + 1). Thus 2 splits into (2, η) and (2, η − 1). Each has residue field of size two. Here the full quotient is a product of fields.</p>
+<p class="answer-note">The same erroneous signal hid an inert prime in the first field and a split prime in the second. A repeated factor at an index prime does not tell you which repair to make.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a></p>
+
+<div class="book-links">
+<a href="the-missing-half-row.html">Review · 1221 · What if the basis misses half the integers?</a>
+<a href="the-index-before-the-roots.html">Previous · 1224 · Which polynomial factors the prime eleven?</a>
+<a href="multiply-the-prime-lattices.html">Next · 1226 · How do you certify equality of two ideals?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,p) {
+  let a=0,b=0;
+  for(let i=0;i<p;i++){
+    if((i*i-d)%p===0)a++;
+    if((i*i-i+(1-d)/4)%p===0)b++;
+  }
+  return {message:"Distinct roots "+a+" and "+b+". "+(p===2?"Use the full basis at 2.":"The index is a unit here."),svg:experiment.bars("Distinct roots modulo "+p,[["Old generator",a],["Full basis",b]])};
+});
+</script>
+</body>
+</html>

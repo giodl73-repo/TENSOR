@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1255 · Which trace corrects a norm? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1255 · Local norm groups</p>
+<h1>Which trace corrects a norm?</h1>
+<p>The target is 5 in ℤ₃. A residue calculation hands you an element of norm 2. Multiplying by a nearby unit can make the next digit correct. Why must the instruction use a ratio rather than the raw difference 5 − 2?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#trace-corrects-norm">Lifting a unit norm in an unramified extension</a></p>
+<p>Write N for the norm in ℚ₃(i) and start with x = 1 + i. Its norm 2 agrees with 5 modulo 3. We seek N(xy) = 5, so we want the norm of y close to 5/2. Modulo 9 the inverse of 2 is 5. The required ratio is 25 ≡ 7 = 1 + 3 · 2.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="The second row offers the trace of the base scalar 1 in a quadratic extension. Try the correction 1 + 3 · 1." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Turn a ratio into a digit</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Target divided by old norm, mod 9</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5 / 2</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + 3·2</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Required trace modulo 3</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 + 1</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="195" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The second row offers the trace of the base scalar 1 in a quadratic extension. Try the correction 1 + 3 · 1.</figcaption>
+</figure>
+<h2>Which terms matter one digit deeper?</h2>
+<p class="math" data-tex-display="N(1+3z)\equiv1+3\operatorname{Tr}(z)\pmod9" style="--fit:6.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>z</mi><mo stretchy="false">)</mo><mo>≡</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi mathvariant="normal">Tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(1+3z)\equiv1+3\operatorname{Tr}(z)\pmod9</annotation></semantics></math></span></p>
+<p>Multiply the two conjugates. Where is the omitted term? After taking z = 1, verify the corrected value to the next two precisions. Does the second success follow automatically?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The product is 1 + 3(z + z̄) + 9zz̄. The last term vanishes modulo 9. The trace of 1 is 2. Thus y = 4 works and N(4x) = 32. Its error 27 even vanishes modulo 27, a bonus beyond the required digit.</p>
+<p>In an unramified extension the conjugates of a correction give the same expansion modulo πⁿ⁺¹ because terms using two copies of πⁿ have depth at least 2n. The trace on the residue field is onto. Indeed the finite-field trace polynomial is additive and base-linear, nonzero of degree below the field size, so its image is the whole one-dimensional base field.</p>
+<p>Start from a <a href="concepts/book-norm-depth.html#norm-on-residue-units">residue preimage</a>. At each stage multiply by 1 + πⁿz with the needed trace. The successive factors tend to 1 and later changes preserve earlier digits. Completeness gives a unit limit. Continuity of the determinant gives its exact target norm.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="One required place and one extra place are gained. The argument guarantees at least the required one at each stage." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What the correction changes</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">norm 2</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">32</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">multiply by 16</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">target 5</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">27</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">subtract from 32</text>
+</svg>
+<figcaption>One required place and one extra place are gained. The argument guarantees at least the required one at each stage.</figcaption>
+</figure>
+<div class="lab">
+<h3>Repair the norm of 1 + i</h3>
+<p>Pick a unit target congruent to 2 at 3. Choose z to make 2 times the norm of 1 + 3z hit the target modulo 9. Watch how many places actually agree.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Target<select>
+<option value="5">5</option><option value="8">8</option><option value="11">11</option><option value="14">14</option><option value="17">17</option>
+</select></label>
+<label>Scalar z<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Corrected norm 32. Matching places through depth 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Corrected norm 32. Matching places through depth 3." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Pay for one more digit</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Target mod 9</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Norm mod 9</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">5</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Depth (≤5)</text>
+<line x1="165" y1="205.33333333333334" x2="259.2" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="266.2" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">3</text>
+</svg>
+<figcaption>The first two bars give remainders modulo 9. The last bar counts already correct ternary digits, capped at five.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A single congruence is enough for a formal lab. The separate limiting argument tells us what repeated success means.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Retain 1 + i but set the target to 8. Find the needed ratio modulo 9 and a scalar correction 1 + 3z. Test whether you also hit the target modulo 27.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce 8/2 and solve 2z ≡ 1 modulo 3.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The ratio is 4 = 1 + 3. Taking z = 2 gives correction 7. The new norm 2 · 49 = 98 leaves 8 modulo 9 but 17 modulo 27. Its error 90 has depth two.</p>
+<p class="answer-note">The previous bonus digit was accidental. Surjectivity of trace supplies a correction at every step, without promising any particular shortcut.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=107">Milne · Class Field Theory, III, Proposition 1.2 on norms of units</a></p>
+
+<div class="book-links">
+<a href="let-the-derivative-pick.html">Review · 1207 · Which of five children solves the equation?</a>
+<a href="how-many-residue-preimages.html">Previous · 1254 · Can a residue unit be missing from a norm table?</a>
+<a href="one-more-norm-digit.html">Next · 1256 · How much of the lifting proof can you check with integers?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (v,a) {
+  const n=2*(1+3*a)**2;
+  let d=0;
+  while(d<5&&(n-v)%3**(d+1)===0)d++;
+  return {message:"Corrected norm "+n+". Matching places through depth "+d+".",svg:experiment.bars("Pay for one more digit",[["Target mod 9",v%9],["Norm mod 9",n%9],["Depth (≤5)",d]])};
+});
+</script>
+</body>
+</html>

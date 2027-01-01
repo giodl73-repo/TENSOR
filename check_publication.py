@@ -73,7 +73,7 @@ def check_lesson(work, doc, rendition, md, figures, is_new):
         if excerpt:
             code = excerpt.get_text()
             proof = source_doc.select_one('a[download][href^="proofs/"]')
-            if (not proof or proof["href"] not in {"proofs/Seminar.lean", "proofs/Recovery.lean"}
+            if (not proof or proof["href"] not in {"proofs/Seminar.lean", "proofs/Recovery.lean", "proofs/Reciprocity.lean"}
                     or code not in md or proof["href"] not in md):
                 raise ValueError(f"Missing Lean proof or source in the text edition of {work}")
             for main in (live, still):
@@ -148,7 +148,7 @@ def main():
     counts = Counter(row["section"] for row in rows)
     # Each 48-lesson path needs two checklists under the 40-link cap.
     if catalog["schema"] != "folio.drive-markdown.v1" or counts != {
-            "Lessons": LESSONS, "Concepts": LESSONS, "Routes": UNITS + 1 + len(PATHS) + 2}:
+            "Lessons": LESSONS, "Concepts": LESSONS, "Routes": UNITS + 1 + len(PATHS) + 3}:
         raise ValueError(f"Unexpected schema or counts: {counts}")
     known = {row["work_id"] for row in rows}
     if len(known) != len(rows):
@@ -169,7 +169,7 @@ def main():
     for key, _, _ in PATHS:
         path = route_data[key]
         steps = [lesson_ids[n-1] for stop in path["stops"] for n in stop["lessons"]]
-        if key in ("synthesis_path", "recovery_path"):
+        if key in ("synthesis_path", "recovery_path", "reciprocity_path"):
             if len(steps) != 48 or len(set(steps)) != 48:
                 raise ValueError(f"Expected twelve distinct groups of four on {key}")
             sequences["tensor.route." + key.removesuffix("_path") + "-defense"] = steps[24:]
@@ -231,7 +231,7 @@ def main():
                 raise ValueError(f"Route order disagrees with the study guide in {work}")
             actual.update(links)
     routes = {r["work_id"]: r["portable_html"] for r in rows if r["section"] == "Routes"}
-    for pair in ("synthesis", "recovery"):
+    for pair in ("synthesis", "recovery", "reciprocity"):
         first, second = f"tensor.route.{pair}-path", f"tensor.route.{pair}-defense"
         for name, other in ((first, second), (second, first)):
             if other not in routes[name].get("related", []):

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1272 · How can one short vector bound every class? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-128">Volume XIII</a>
+<a href="curriculum.html#unit-128">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1272 · From ideals to ray classes</p>
+<h1>How can one short vector bound every class?</h1>
+<p>A bound on the length of one element inside an ideal seems to point the wrong way. The principal ideal it generates can have much larger index. The trick is to divide out the original ideal and keep track of which class survives.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-ray-condition.html#minkowski-representative">A small representative of an ideal class</a></p>
+<p>Choose an integral ideal I representing the inverse of your desired <a href="concepts/book-ray-condition.html#ideal-class-scaling">ideal class</a> C. Clear a denominator if necessary. Write B for the field bound on the card. Minkowski’s theorem gives a nonzero a in I with absolute field norm at most B times the ideal norm of I.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The class of the starting ideal gets inverted once more. This is why we started with C⁻¹." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Extract the residual ideal</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">I</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">C⁻¹</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">class</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(a)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">class</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(a)I⁻¹</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">C</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">class</text>
+</svg>
+<figcaption>The class of the starting ideal gets inverted once more. This is why we started with C⁻¹.</figcaption>
+</figure>
+<h2>Why is the quotient integral?</h2>
+<p class="math" data-tex-display="J=(a)I^{-1},\qquad N(J)=|N(a)|/N(I)" style="--fit:6.18cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><msup><mi>I</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>N</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∣</mi><mi>N</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><mi>N</mi><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">J=(a)I^{-1},\qquad N(J)=|N(a)|/N(I)</annotation></semantics></math></span></p>
+<p>Which containment follows from a belonging to I? Apply the result to ℚ(√−5), then account for every possible ideal of index two.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The containment (a) ⊆ I gives J ⊆ O. The norm inequality now gives N(J) ≤ B. Here n = 2, s = 1 and D = −20 from the basis 1, √−5. The bound is below three since 80 &lt; 81 and π &gt; 3.</p>
+<p>Index one forces O. Index two gives a quotient ring of order two, hence 𝔽₂. The image of √−5 must square to 1, so it is 1. This forces the kernel P from the previous lesson. Since P is nonprincipal, the class number is exactly two.</p>
+<figure>
+<svg viewBox="0 0 400 273" role="img" aria-label="Only two indices survive. The uniqueness argument at index two is what turns the bound into a count." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Candidates at discriminant −20</text>
+<rect x="154" y="51" width="92" height="42" rx="5" fill="#d5e9dc"/>
+<text x="200" y="79" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">N &lt; 3</text>
+<line x1="200" y1="98" x2="109" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="112.48" y1="164.62" x2="109" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="118.85" y1="172.25" x2="109" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="27.1" y="182" width="163.8" height="42" rx="5" fill="#d5e9dc"/>
+<text x="109" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="109" y="253" font-size="16" fill="#08614e" text-anchor="middle">O</text>
+<line x1="200" y1="98" x2="291" y2="174" stroke="#a44320" stroke-width="3"/>
+<line x1="281.15" y1="172.25" x2="291" y2="174" stroke="#a44320" stroke-width="3"/>
+<line x1="287.52" y1="164.62" x2="291" y2="174" stroke="#a44320" stroke-width="3"/>
+<rect x="209.1" y="182" width="163.8" height="42" rx="5" fill="#f9deca"/>
+<text x="291" y="210" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="291" y="253" font-size="16" fill="#a44320" text-anchor="middle">P</text>
+</svg>
+<figcaption>Only two indices survive. The uniqueness argument at index two is what turns the bound into a count.</figcaption>
+</figure>
+</details>
+<p class="reason">The same bound becomes more useful when a proof assistant can check the rounding. We can avoid computing a decimal approximation to π altogether.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For ℚ(√−6) use D = −24. Show the bound lies between three and four using 3 &lt; π &lt; 22/7. List the ring maps onto fields of the remaining prime orders. Does this settle the class number?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Square positive quantities. Write s² = −6 in each field. Every index equal to a prime gives a field quotient.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The comparisons 9(22/7)² &lt; 96 &lt; 16 · 3² put the bound strictly between three and four. At 2 and 3 the only possible image of s is zero. The candidate ideals are O, (2,s) and (3,s). Two candidates may still represent the same class.</p>
+<p class="answer-note">The norm bound promises at least one small representative per class. It gives no uniqueness statement. Even two different prime norms can occur in one class.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf">Sutherland · MIT 18.785, Lecture 14 · The geometry of numbers</a></p>
+
+<div class="book-links">
+<a href="three-classes-from-a-small-bound.html">Review · 933 · How can a bound of 3.06 classify every ideal?</a>
+<a href="an-ideal-with-a-denominator.html">Previous · 1271 · Can half an ideal represent the same class?</a>
+<a href="certify-a-small-norm.html">Next · 1273 · Can an integer inequality replace π in a proof?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

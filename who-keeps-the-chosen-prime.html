@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1231 · Which symmetries can enter a completion? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-5">Reciprocity path · 17 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1230 · Workshop · Audit a splitting table" href="workshop-correct-the-prime-ledger.html#reciprocity-track">Previous · 1230</a>
+<a aria-label="Next on the Reciprocity path · 1236 · Can the survivors really form a subgroup?" href="four-automorphisms-one-chain.html#reciprocity-track">Next · 1236</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1231 · The inertia filtration</p>
+<h1>Which symmetries can enter a completion?</h1>
+<p>Four global sign changes are available, yet only two can act on the completion you have chosen. Use the label of a prime above 3 to decide which two may stay.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#prime-stabilizer-test">Stabilizing a chosen prime</a></p>
+<p>In K = ℚ(i,√5) the two signs change independently. The four basis elements 1, i, √5, i√5 have diagonal trace matrix with entries 4, −4, 20, −20. Its determinant 6400 is prime to 3, so the <a href="concepts/book-index-trap.html#lean-index-square">index test</a> allows this order at 3. Modulo 3 both i and √5 square to −1. Adjoin i first to obtain the field of nine elements. There √5 has the distinct choices i and −i.</p>
+<figure>
+<svg viewBox="0 0 400 256" role="img" aria-label="Name P by i√5 ≡ 1 and Q by i√5 ≡ −1. Both have residue degree two. Follow the label under a sign change." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two branches above three</text>
+<line x1="200" y1="188" x2="117.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="86.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="117.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">P</text>
+<line x1="200" y1="188" x2="282.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="251.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="282.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">Q</text>
+<rect x="172" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="200" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="200" y="238" font-size="17" fill="#133830" text-anchor="middle">i√5 ≡ ±1</text>
+</svg>
+<figcaption>Name P by i√5 ≡ 1 and Q by i√5 ≡ −1. Both have residue degree two. Follow the label under a sign change.</figcaption>
+</figure>
+<h2>Which signs preserve the label?</h2>
+<p class="math" data-tex-display="D_P=\{\sigma:\sigma P=P\}" style="--fit:12.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>P</mi></msub><mo>=</mo><mo stretchy="false">{</mo><mi>σ</mi><mo>:</mo><mi>σ</mi><mi>P</mi><mo>=</mo><mi>P</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">D_P=\{\sigma:\sigma P=P\}</annotation></semantics></math></span></p>
+<p>Let s negate i and t negate √5. Apply 1, s, t and st to the expression i√5 − 1. Distinguish fixing the prime from fixing the chosen generators.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A single sign change sends i√5 − 1 to −i√5 − 1, which vanishes at Q. Two changes restore the expression. Thus D consists of 1 and st. The orbit has two primes and the stabilizer has order two, accounting for all four elements of the <a href="concepts/number-fields-and-representations.html#galois-group">Galois group</a>.</p>
+<p>An element preserving P preserves its valuation and therefore extends continuously to the completion there. An element exchanging primes instead transports between completions. The local Galois theorem gives the identification in the card.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The two highlighted symmetries can act at P. They need not agree on a residue digit." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where does P go?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">element</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">sign on i√5</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">P</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">s</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">Q</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">t</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">Q</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">st</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">P</text>
+</svg>
+<figcaption>The two highlighted symmetries can act at P. They need not agree on a residue digit.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep the prime, move a digit</h3>
+<p>Switch a sign at the prime above 3. First keep the branch fixed, then ask whether i has moved. Can you repeat that trick at 5?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Base prime<select>
+<option value="3">3</option><option value="5">5</option>
+</select></label>
+<label>Sign of i<select>
+<option value="1">Keep</option><option value="-1">Reverse</option>
+</select></label>
+<label>Sign of √5<select>
+<option value="1">Keep</option><option value="-1">Reverse</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Every digit fixed. Test the sign change at 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Every digit fixed. Test the sign change at 3." font-family="system-ui, sans-serif">
+<text x="200" y="35" fill="#133830" font-size="19" text-anchor="middle">Label  i√5 = 1</text>
+<text x="200" y="88" fill="#08614e" font-size="19" text-anchor="middle">The label stays</text>
+<text x="200" y="139" fill="#133830" font-size="24" text-anchor="middle">i  →  i</text>
+<text x="200" y="207" fill="#08614e" font-size="18" text-anchor="middle">Every digit fixed</text>
+</svg>
+<figcaption>The first row checks the defining prime label. The second compares i before and after the change. When the prime moves, the comparison does not define an action at that one prime.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Knowing who stays at the prime is only the first test. We can now ask who also leaves the entire residue field alone.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In the same field at 5, the two roots of X² + 1 are 2 and −2 modulo 5. Above either branch, adjoining √5 is Eisenstein. Describe the stabilizer of the prime labeled i ≡ 2 and find e and f.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The first step splits and the second is totally ramified. Which sign appears in the label?</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Changing the sign of i exchanges the two primes. Changing only √5 leaves the label alone. The stabilizer is {1, t}, with e = 2 and f = 1 from the Eisenstein step over ℚ₅.</p>
+<p class="answer-note">A group of the same order as the one at 3 can act quite differently on the residue field. The order alone cannot distinguish the two situations.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf">Sutherland · MIT 18.785, Lecture 7 · Frobenius elements and the Artin map</a></p>
+
+<div class="book-links">
+
+<a href="workshop-correct-the-prime-ledger.html">Previous · 1230 · Workshop · Audit a splitting table</a>
+<a href="the-symmetries-below-one-digit.html">Next · 1232 · Who fixes every first digit?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,s,t) {
+  const same=(p===3?s*t:s)===1;
+  const state=!same?"Different prime":s===1?"Every digit fixed":"Same prime, new digit";
+  let svg=experiment.label(200,35,p===3?"Label  i√5 = 1":"Label  i = 2",experiment.ink,19);
+  svg+=experiment.label(200,88,same?"The label stays":"The label changes",same?experiment.green:experiment.rust,19);
+  svg+=experiment.label(200,139,s===1?"i  →  i":"i  →  −i",experiment.ink,24);
+  svg+=experiment.label(200,207,state,experiment.green,18);
+  return {message:state+". Test the sign change at "+p+".",svg};
+});
+</script>
+</body>
+</html>

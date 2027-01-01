@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1263 · What must a function forget to descend? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-8">Reciprocity path · 32 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1262 · Which automorphism does a negative depth choose?" href="name-a-third-turn.html#reciprocity-track">Previous · 1262</a>
+<a aria-label="Next on the Reciprocity path · 1264 · Can a quadratic test detect a reversed Artin map?" href="which-way-does-the-prime-turn.html#reciprocity-track">Next · 1264</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1263 · Local class field theory</p>
+<h1>What must a function forget to descend?</h1>
+<p>A database stores cosets but offers to display the exact valuation of a chosen representative. A user reloads and sees a different number. Which display can survive a reload? Translate the answer into a proof obligation for Lean.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#lean-norm-descent">Descending a function to norm cosets</a></p>
+<p>In the <a href="concepts/book-artin-convention.html#cyclic-norm-label">cubic example</a> let R(x,y) mean that x/y is a norm. This is an equivalence relation since norms form a subgroup. To define a label on a class, choose a representative only for the calculation. You must prove changing it leaves the answer unchanged. Lean’s <code>Quot.lift</code> asks for precisely that proof.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Only one numeric column stays constant on the displayed class. A table alone cannot certify all classes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three representatives</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">valuation</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 3</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/25</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">15</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">625</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Only one numeric column stays constant on the displayed class. A table alone cannot certify all classes.</figcaption>
+</figure>
+<h2>Which order of quantifiers matters?</h2>
+<p class="math" data-tex-display="R(x,y)\ \Longrightarrow\ f(x)=f(y)" style="--fit:9.16cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(x,y)\ \Longrightarrow\ f(x)=f(y)</annotation></semantics></math></span></p>
+<p>In the excerpt A is the type of inputs, B the type of labels and R the relation. Identify the input to <code>liftLabel</code> that rules out a bad choice. How can two candidate displays be shown equal?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The argument <code>same</code> must work for every pair and every proof of R. The resulting map on the quotient sends the class represented by x to f(x). This agrees by definition on representatives. For uniqueness, take any quotient element and argue on a representative. Both maps give the same value there.</p>
+<p>With H the cubic norm subgroup, equal classes mean the depth difference is divisible by three. This proves equality of remainders on every such pair. The exact depths can differ, as −2 and 1 do in the table.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="The left arrow forgets the representative and the right one keeps its label. Compare the two ways round the square." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The descent check</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f(x)</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">take label</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">class of x</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f(x)</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">induced map</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>The left arrow forgets the representative and the right one keeps its label. Compare the two ways round the square.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def liftLabel {A B : Type} (R : A → A → Prop) (f : A → B)
+    (same : ∀ a b, R a b → f a = f b) : Quot R → B :=
+  Quot.lift f same
+
+theorem on_input {A B : Type} (R : A → A → Prop) (f : A → B)
+    (same : ∀ a b, R a b → f a = f b) (a : A) :
+    liftLabel R f same (Quot.mk R a) = f a := rfl
+
+theorem unique_label {A B : Type} (R : A → A → Prop) (f : A → B)
+    (same : ∀ a b, R a b → f a = f b) (g : Quot R → B)
+    (values : ∀ a, g (Quot.mk R a) = f a) : g = liftLabel R f same := by
+  funext q
+  exact Quot.inductionOn q values</code></pre>
+</details>
+<p class="reason">A convention change can invert every group label while preserving this descent property. To detect that change we must choose a generator of order greater than two.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On integer depths modulo 4, decide whether parity, depth modulo 3 and the exact integer descend. Prove the positive case and supply one pair that defeats both others.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write a depth difference as 4k and factor out 2. Try depths 0 and 4 for the negative cases.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>A difference of 4k is a multiple of 2, so parity descends. Depths 0 and 4 name the same class but have distinct remainders modulo 3 and are unequal as integers.</p>
+<p class="answer-note">This argument constructs a function. To claim a group homomorphism as well, prove the value on a product is the product of the values.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-incompatible-middle.html">Review · 1206 · Can a correct first digit hide a bad second one?</a>
+<a href="name-a-third-turn.html">Previous · 1262 · Which automorphism does a negative depth choose?</a>
+<a href="which-way-does-the-prime-turn.html">Next · 1264 · Can a quadratic test detect a reversed Artin map?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

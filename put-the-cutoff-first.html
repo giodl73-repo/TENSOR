@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1299 · Can every finite window be fooled? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-130">Volume XIII</a>
+<a href="curriculum.html#unit-130">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1299 · Compatible layers of a number field</p>
+<h1>Can every finite window be fooled?</h1>
+<p>A proposed verifier asks for ten rows. When shown an ambiguous pair it asks for a thousand. Construct a response that works after the verifier announces any finite cutoff, with a different eventual slope on each side.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tower-layers.html#lean-shared-prefix">A finite prefix with two eventual slopes</a></p>
+<p>Use natural numbers in Lean so n − N truncates at zero. Define the second sequence by adding this term to the first one. The distinction from the <a href="concepts/book-tower-layers.html#eventual-window">certified range</a> is that we allow the eventual formula to begin after the observations.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The difference remains zero up to and including four. It then grows by one for each new layer." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Cutoff at four</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">layer</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">8</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">10</text>
+</svg>
+<figcaption>The difference remains zero up to and including four. It then grows by one for each new layer.</figcaption>
+</figure>
+<h2>Why does the order of quantifiers matter?</h2>
+<p class="math" data-tex-display="\forall N\ \exists a,b\ \forall n\le N,\ a_n=b_n" style="--fit:8.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>N</mi><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>n</mi><mo>≤</mo><mi>N</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\forall N\ \exists a,b\ \forall n\le N,\ a_n=b_n</annotation></semantics></math></span></p>
+<p>Add disagreement at the next layer and the two eventual laws to the displayed goal. Show how to state the second law without subtracting N on the right side in natural numbers.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For n ≤ N the added term vanishes. At N + 1 it equals one. Beyond the cutoff the identity bₙ + N = 2n + 2 exhibits slope two and integer intercept 2 − N, whereas a has slope one. The proof uses the same witnesses for all n after fixing N.</p>
+<p>Requiring a single pair to agree through every N would force agreement at every index by choosing N = n. The cutoff must come first. This is why a worked example with one large fixed N is weaker than the Lean statement.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="In the lower row a pair agreeing on all prefixes is equal point by point." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two orders of choice</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Possible</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pick N</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">build b</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">test n</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Impossible to differ</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fix a,b</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all N</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all n</text>
+</svg>
+<figcaption>In the lower row a pair agreeing on all prefixes is equal point by point.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem different_futures (N : Nat) :
+    ∃ a b : Nat → Nat, (∀ n, n ≤ N → a n = b n) ∧
+    b (N+1) = a (N+1) + 1 ∧ (∀ n, a n = n + 2) ∧
+    (∀ n, N ≤ n → b n + N = 2*n + 2) := by
+  refine ⟨fun n =&gt; n+2, fun n =&gt; n+2+(n-N), ?_, ?_, ?_, ?_⟩
+  · intro n hn
+    dsimp only
+    omega
+  · dsimp only
+    omega
+  · intro n
+    rfl
+  · intro n hn
+    dsimp only
+    omega</code></pre>
+</details>
+<p class="reason">Before defending an infinite conclusion, separate a theorem valid throughout a tower from a computation that has inspected only a finite prefix.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the same first sequence and change the added term to twice the truncated difference. Prove the first disagreement has size two and identify the eventual slope and intercept. Does the result exhibit actual class groups?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At n ≥ N move 2N to the left side of the claimed affine identity. Use the natural number order before rewriting subtraction.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At N + 1 the gap is two. For n ≥ N the new sequence satisfies bₙ + 2N = 3n + 2, so its slope is three and its integer intercept is 2 − 2N. No fields or class groups have been constructed.</p>
+<p class="answer-note">The result only limits what follows from the shape of a law and a finite prefix. Extra arithmetic hypotheses about a particular extension can force much more.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch03.html">Sharifi · Iwasawa Theory, Chapter 3</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-character-beyond-every-finite-list.html">Review · 1178 · Can any fixed list of primes settle every future comparison?</a>
+<a href="when-three-rows-are-enough.html">Previous · 1298 · Can three rows determine an eventual law?</a>
+<a href="workshop-defense-at-the-harbor.html">Next · 1300 · Workshop · Defend a global splitting rule</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

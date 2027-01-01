@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1257 · Which degree multiplies the depth of a norm? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1257 · Local norm groups</p>
+<h1>Which degree multiplies the depth of a norm?</h1>
+<p>A uniformizer always has depth one in its own field. You norm it down from two extensions of degree two. One output has depth one and the other depth two. Which piece of the degree tells you what to expect?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#norm-depth-by-residue">The depth of a local norm</a></p>
+<p>Let π be a uniformizer upstairs. As an operator on the integral basis, multiplication by π maps O upstairs onto πO. Its determinant is N(π). The index of the image is the size of the upstairs residue field, qᶠ if the base residue field has q elements. Compare this with the <a href="concepts/book-local-bases.html#degree-by-layers">layer count</a> for a base determinant.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Take π as the element in the second row. Its conjugate is −π. The two fields have different residue alphabets." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Uniformizers over ℚ₃</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">element</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ℚ₃(i)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ℚ₃(π)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">π² = 3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+</svg>
+<figcaption>Take π as the element in the second row. Its conjugate is −π. The two fields have different residue alphabets.</figcaption>
+</figure>
+<h2>Why does the ramification index drop out?</h2>
+<p class="math" data-tex-display="v_K(Nx)=f\,v_L(x)" style="--fit:12.36cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>K</mi></msub><mo stretchy="false">(</mo><mi>N</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mtext> </mtext><msub><mi>v</mi><mi>L</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_K(Nx)=f\,v_L(x)</annotation></semantics></math></span></p>
+<p>A nonsingular integral matrix over the base valuation ring has image index q raised to the valuation of its determinant. Justify this using a diagonal form, then extend from π to an arbitrary nonzero x.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Integral row and column operations with invertible matrices preserve index and change determinants only by units. The elementary divisor theorem over a discrete valuation ring leaves diagonal powers of the base uniformizer. Their exponents add for the determinant and their quotient sizes multiply for the index. Thus vₖ(Nπ) = f.</p>
+<p>A unit and its inverse act by inverse integral matrices, hence have unit norms. Write x as πʳ times a unit. Norm multiplicativity, including inverses, now gives the displayed formula. For a base uniformizer the input upstairs has depth e, recovering the full exponent ef.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="One base step contains e upstairs steps. Every upstairs step contributes f to the norm depth." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinguish the two inputs</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Upstairs uniformizer</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Base uniformizer when e = 3</text>
+<rect x="18" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<rect x="138.67" y="152" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="197.5" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">f</text>
+<rect x="259.33" y="152" width="117.67" height="39" rx="3" fill="#f9deca"/>
+<text x="318.17" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">f</text>
+</svg>
+<figcaption>One base step contains e upstairs steps. Every upstairs step contributes f to the norm depth.</figcaption>
+</figure>
+</details>
+<p class="reason">The formula forces a divisibility test. In the unramified case we already know that every unit can be supplied, so the same test becomes sufficient.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take e = 3 and f = 2. Find the depths of N(π⁻²u) for a unit u and N(ϖ) for a base uniformizer ϖ. Could a base element of depth −3 be a norm?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the same rule to negative powers. Remember the depth of ϖ changes upstairs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first norm has depth −4. The second has depth 2 · 3 = 6. Every norm has even depth, so depth −3 is impossible.</p>
+<p class="answer-note">Even depth here is a necessary condition. This is a ramified extension and we have yet to identify which units can be supplied.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a></p>
+
+<div class="book-links">
+<a href="a-discriminant-downstairs.html">Review · 1228 · How far does a ramification mark travel?</a>
+<a href="one-more-norm-digit.html">Previous · 1256 · How much of the lifting proof can you check with integers?</a>
+<a href="the-norm-subgroup-at-one-place.html">Next · 1258 · Can divisibility alone solve a norm equation?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

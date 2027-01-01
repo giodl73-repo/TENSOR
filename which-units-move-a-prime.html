@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1265 · How much of reciprocity is carried by units? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1265 · Local class field theory</p>
+<h1>How much of reciprocity is carried by units?</h1>
+<p>Two uniformizers differ by a unit. Their actions on the residue field agree. Must their actions upstairs agree? Try 3 and −3 in a field where the residue extension is trivial.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#units-map-to-inertia">Units and the inertia subgroup</a></p>
+<p>Work with finite abelian L/K. Write E for its maximal unramified subextension. Restricting the <a href="concepts/book-artin-convention.html#finite-local-reciprocity">Artin map</a> to E sends an input of depth j to Fʲ. The kernel of restriction from Gal(L/K) to Gal(E/K) is inertia. This proves that all units map into inertia. Surjectivity onto inertia requires an extra step.</p>
+<figure>
+<svg viewBox="0 0 400 203" role="img" aria-label="The left vertical arrow keeps valuation modulo f. The right one forgets the ramified action. Compare their kernels." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Restrict to the unramified part</text>
+<rect x="14" y="53" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">K×</text>
+<rect x="250" y="53" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="80" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Gal(L/K)</text>
+<text x="200" y="80" font-size="16" fill="#133830" text-anchor="middle">rec</text>
+<line x1="82" y1="99" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="77.03" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="86.97" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="318" y1="99" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="313.03" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="322.97" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<rect x="14" y="140" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="167" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v mod f</text>
+<rect x="250" y="140" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="167" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Gal(E/K)</text>
+<text x="200" y="167" font-size="16" fill="#133830" text-anchor="middle">rec</text>
+</svg>
+<figcaption>The left vertical arrow keeps valuation modulo f. The right one forgets the ramified action. Compare their kernels.</figcaption>
+</figure>
+<h2>Can you turn any inertia preimage into a unit?</h2>
+<p class="math" data-tex-display="v_K(N_{L/K}\Pi)=f" style="--fit:14.26cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>K</mi></msub><mo stretchy="false">(</mo><msub><mi>N</mi><mrow><mi>L</mi><mi mathvariant="normal">/</mi><mi>K</mi></mrow></msub><mi mathvariant="normal">Π</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">v_K(N_{L/K}\Pi)=f</annotation></semantics></math></span></p>
+<p>Choose a preimage x of a given inertia element by surjectivity. Explain why vₖ(x) is a multiple of f. In the displayed identity Π is a uniformizer upstairs. Use it to change x without changing its image.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Restriction is trivial exactly when f divides the valuation of x. Write that valuation as fk. By the <a href="concepts/book-norm-depth.html#norm-depth-by-residue">depth formula</a>, dividing x by the k-th power of N(Π) leaves a unit. This change is by a norm, hence leaves the image unchanged. Thus every inertia element has a unit preimage.</p>
+<p>In ℚ₃(√3), −3 is a norm and 3 is not. Their ratio −1 has nonsquare residue. It represents the nontrivial inertia element. Both uniformizers still agree on the residue field.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The final row is the ratio. Its image explains the difference between the first two rows." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare two uniformizers</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">depth</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">Artin image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">conjugate</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">identity</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">conjugate</text>
+</svg>
+<figcaption>The final row is the ratio. Its image explains the difference between the first two rows.</figcaption>
+</figure>
+</details>
+<p class="reason">Switching a convention inverts this unit action too. An exponent calculation on a cyclic group will let us track every such inversion at once.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For a finite abelian extension with e = 3 and f = 4, an input has depth −8. Give a unit with the same Artin image using one upstairs uniformizer. How many possible images can all units produce?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Find a norm of depth +8. The size of inertia is e.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Multiply the input by N(Π)². The depth becomes −8 + 2 · 4 = 0 and the image stays the same. All units together give exactly three images, one for each inertia element.</p>
+<p class="answer-note">A general element of depth −7 could not be corrected to a unit by multiplying by a norm. Its residue action would still be nontrivial.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a></p>
+
+<div class="book-links">
+<a href="the-symmetries-below-one-digit.html">Review · 1232 · Who fixes every first digit?</a>
+<a href="which-way-does-the-prime-turn.html">Previous · 1264 · Can a quadratic test detect a reversed Artin map?</a>
+<a href="reverse-every-exponent.html">Next · 1266 · Does inverting a generator change the kernel?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

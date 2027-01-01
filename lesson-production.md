@@ -1,8 +1,8 @@
 # TENSOR lesson production
 
-The [1,200-lesson curriculum](curriculum.html) sets the reading order. Each of the 120 units ends with a workshop or capstone. Ten shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps, the [proof path](proof-path.html) has 16, and the [Langlands](langlands-path.html), [local to global](local-global-path.html), [geometry](geometry-path.html), [spectra](spectra-path.html), [tensors and geometry](convolution-path.html) and [Research](research-path.html) paths have 32 each. The [Synthesis](synthesis-path.html) and [Recovery](recovery-path.html) paths each have 48. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
+The [1,300-lesson curriculum](curriculum.html) sets the reading order. Each of the 130 units ends with a workshop or capstone. Eleven shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps, the [proof path](proof-path.html) has 16, and the [Langlands](langlands-path.html), [local to global](local-global-path.html), [geometry](geometry-path.html), [spectra](spectra-path.html), [tensors and geometry](convolution-path.html) and [Research](research-path.html) paths have 32 each. The [Synthesis](synthesis-path.html), [Recovery](recovery-path.html) and [Reciprocity](reciprocity-path.html) paths each have 48. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
 
-[Study routes](study-routes.json) records the order and teaching notes for units 11–120, the seven stages of the tensor path, the four stages of the proof path, the eight stages per path from Langlands through Research and the twelve stops each in Synthesis and Recovery. Keep the eleven book guides, the curriculum, all ten path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
+[Study routes](study-routes.json) records the order and teaching notes for units 11–130, the seven stages of the tensor path, the four stages of the proof path, the eight stages per path from Langlands through Research and the twelve stops each in Synthesis, Recovery and Reciprocity. Keep the twelve book guides, the curriculum, all eleven path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
 
 ## Completed primes batch
 
@@ -32,7 +32,7 @@ Run the following checks from the TENSOR root with Python 3.12. The three core c
     node check_tensor_labs.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
     node check_study_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 
-The score check looks for all 1,200 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 1,200 lessons. The first browser check exercises 246 experiments, including their initial script-free state. The second walks all ten paths with and without scripts, checks marks against the curriculum and inspects the 900 lessons of Volumes IV–XII at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
+The score check looks for all 1,300 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 1,300 lessons. The first browser check exercises 279 experiments, including their initial script-free state. The second walks all eleven paths with and without scripts, checks marks against the curriculum and inspects the 1,000 lessons of Volumes IV–XIII at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
 
 For an independent arithmetic check, run `python check_twists.py`. It compares direct counts with a product expansion on 61 twists and evaluates a truncated central sum against a separate count of signed triples. Its last figure is a numerical diagnostic. Lessons 592–596 give the error bounds and the theorem needed for an exact conclusion.
 
@@ -46,20 +46,21 @@ For the quartic comparison, run `python check_research.py`. It counts points ove
 
 For the [Grand Unified Seminar](synthesis-book.html), `python verify_examples.py` includes [100 seminar cases and the exam](check_synthesis.py). The checks count points, project prime classes, test tensor cuts and enumerate small witness choices. Run `python check_seminar.py` separately to test the oral guide for the first ten lessons.
 
-For a single unit of Volume XII, use the first command below with a unit number from 111 to 120. It reads the ten published-format lesson files and checks their review hashes, activity types, workshop scoring and example results. The complete example run also checks the 29/32 volume target and exam calculations.
+Test one unit by choosing 111–120 for Recovery or 121–130 for Reciprocity. Each unit check reads the ten published-format lesson files and checks their review hashes, activity types, workshop scoring and example results. The complete example run also checks the 29/32 volume target and exam calculations.
 
     python -X utf8 verify_examples.py --recovery-unit 111
+    python -X utf8 verify_examples.py --reciprocity-unit 121
     python -X utf8 verify_examples.py
 
-Run `python -X utf8 check_formal.py` to compare the twenty [Seminar excerpts](proofs/Seminar.lean) and thirty [Recovery labs](proofs/Recovery.lean) with their source files. The checker also matches the [instructor exercises](proofs/checks/RecoveryPractice.lean) to their 30 lesson numbers. To compile the files and inspect all 69 student and 30 instructor axiom reports, supply a Lean 4.34.1 executable.
+Run `python -X utf8 check_formal.py` to compare the twenty [Seminar excerpts](proofs/Seminar.lean), thirty [Recovery labs](proofs/Recovery.lean) and thirty [Reciprocity labs](proofs/Reciprocity.lean) with their source files. The checker matches the [Recovery](proofs/checks/RecoveryPractice.lean) and [Reciprocity](proofs/checks/ReciprocityPractice.lean) instructor exercises to their lesson numbers. To compile the files and inspect all 128 student and 60 instructor axiom reports, supply a Lean 4.34.1 executable.
 
     python -X utf8 check_formal.py --lean /path/to/lean
 
-The checker compiles a temporary copy of the student module before importing it into the instructor file. Each instructor theorem, such as `try1103`, tests a key calculation or implication from the fresh problem. Read its type for the exact scope. For instance, the fiber example in 1133 checks the integer instance of a real argument. The instructor file stays out of the student download.
+The checker compiles a temporary copy of the student module before importing it into the instructor file. Each instructor theorem, such as `try1103`, tests a key calculation or implication from the fresh problem. Read its type for the exact scope. For instance, the fiber example in 1133 checks the integer instance of a real argument. Both instructor files stay out of the student download.
 
-The compiler must reject three false claims in temporary copies. These change the sign at 13, change the height of a sheared vector and assume agreement on an unobserved class. The research repositories have separate declarations, proofs and comparators.
+The compiler must reject five false claims in temporary copies. These change the sign at 13, change the height of a sheared vector, assume agreement on an unobserved class, flip a quadratic sign and give a false cyclotomic product. The research repositories have separate declarations, proofs and comparators.
 
-The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf) and [Defend the twist](output/pdf/defend-the-twist.pdf) ship with the source. The [Volume VI exam](output/pdf/defend-the-center.pdf), [Volume VII exam](output/pdf/defend-the-family.pdf), [Volume VIII exam](output/pdf/defend-the-spectrum.pdf), [Volume IX exam](output/pdf/defend-the-three-legs.pdf), [Volume X exam](output/pdf/defend-the-quartic.pdf), [Volume XI exam](output/pdf/defend-the-probes.pdf) and [Volume XII exam](output/pdf/defend-the-reconstruction.pdf) each have four student sheets and four pages of worked answers. Rebuild them on Windows using ReportLab and the specified local fonts. Print each learner sheet separately from its key.
+The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf) and [Defend the twist](output/pdf/defend-the-twist.pdf) ship with the source. The [Volume VI exam](output/pdf/defend-the-center.pdf), [Volume VII exam](output/pdf/defend-the-family.pdf), [Volume VIII exam](output/pdf/defend-the-spectrum.pdf), [Volume IX exam](output/pdf/defend-the-three-legs.pdf), [Volume X exam](output/pdf/defend-the-quartic.pdf), [Volume XI exam](output/pdf/defend-the-probes.pdf), [Volume XII exam](output/pdf/defend-the-reconstruction.pdf) and [Volume XIII exam](output/pdf/defend-the-splitting-rule.pdf) each have four student sheets and four pages of worked answers. Rebuild them on Windows using ReportLab and the specified local fonts. Print each learner sheet separately from its key.
 
     python proof_handout.py --fonts C:/Windows/Fonts
     python twist_handout.py --fonts C:/Windows/Fonts
@@ -70,8 +71,9 @@ The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf
     python quartic_handout.py --fonts C:/Windows/Fonts
     python synthesis_handout.py --fonts C:/Windows/Fonts
     python recovery_handout.py --fonts C:/Windows/Fonts
+    python reciprocity_handout.py --fonts C:/Windows/Fonts
 
-The ordinary checks run offline. For the separate source review centered on [Unit 49](correspondence-book.html#unit-49), [lesson 599](a-local-claim-in-the-source.html), [unit 66](geometry-book.html#unit-66), [unit 79](spectra-book.html#unit-79), the [Research comparisons](research-book.html#unit-96) and [the Recovery comparison](three-jobs-in-one-recovery-proof.html), use a local clone of [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) containing the pinned commit and its parent.
+The ordinary checks run offline. For the separate source review centered on [Unit 49](correspondence-book.html#unit-49), [lesson 599](a-local-claim-in-the-source.html), [unit 66](geometry-book.html#unit-66), [unit 79](spectra-book.html#unit-79), the [Research comparisons](research-book.html#unit-96), [the Recovery comparison](three-jobs-in-one-recovery-proof.html) and [the reciprocity conventions](which-way-does-the-prime-turn.html), use a local clone of [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) containing the pinned commit and its parent.
 
     python check_gln_sources.py --checkout C:/src/gln
 
@@ -84,7 +86,7 @@ An independent [openai/math reading check](check_openai_sources.py) uses the [re
 
 The two additional inputs are optional. The packet contains the two local December tensor PDFs. The gln comparison reads Git objects for the compiler and mathlib pins and three links on the [reading page](openai-math.html). Lesson numbers come from the curriculum. The checker verifies reading addresses, recorded PDF page ranges, the family 389 paper list, eleven pairs of theorem headers and the registered comparator settings. Refresh the page counts from the exact PDFs if changing editions. Treat these checks as source comparisons. Report any compiler, verifier or axiom evidence separately.
 
-Run `python package_course.py` to make the standalone browser edition in `TENSOR-1200.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. The ZIP uses LF for text so Git checkout line endings do not change its fingerprint. It includes the license text and preserves the original bytes of the PDFs. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
+Run `python package_course.py` to make the standalone browser edition in `TENSOR-1300.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. The ZIP uses LF for text so Git checkout line endings do not change its fingerprint. It includes the license text and preserves the original bytes of the PDFs. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
 
 ## Publish the browser edition
 
@@ -94,13 +96,14 @@ directory. Serve that directory locally and open the course, download and
 the files from the checked student ZIP, the ZIP, its SHA-256 checksum,
 the oral guide and [SkillPaks](docs/skillpaks.md). The two optional browser
 companions stay outside the student archive. The site adds a relative download link. The extracted edition
-needs no server or new download. All twelve books, nine handouts
-and both Lean sources travel with the student.
+needs no server or new download. All thirteen books, ten handouts
+and three Lean sources travel with the student.
 
 [Course verification](.github/workflows/course.yml) repeats this on a clean
 Linux runner. It rebuilds `TENSOR-1000.zip` from
-`53e1d8cba1a35333e1f2e036d27817cb66359612` and `TENSOR-1100.zip` from
-`14e322535c06ef0ebbb0c04cb4d6715706c8732d`. It verifies all three digests
+`53e1d8cba1a35333e1f2e036d27817cb66359612`, `TENSOR-1100.zip` from
+`14e322535c06ef0ebbb0c04cb4d6715706c8732d` and `TENSOR-1200.zip` from
+`31c5e78575c9510acf8341d7320ca3680d6076da`. It verifies all four digests
 to preserve existing download links. Only a successful push to this repository's main branch can
 deploy the staged files to GitHub Pages. Inspect the live home, a lesson,
 a concept link, the seminar and the downloaded ZIP before sharing a new edition. For a local preview, serve
@@ -142,7 +145,7 @@ Install Playwright and KaTeX as above and install beautifulsoup4, markdownify an
     python check_publication.py --drive-folder .local/tensor-drive/TENSOR --catalog .local/catalog/tensor/reading.json
     node check_folio_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" .local/tensor-drive/TENSOR .local/catalog/tensor/reading.json
 
-Both 48-step paths exceed the reader's limit of 40 items per checklist. Each stays whole in the browser. In FOLIO, follow two linked lists of 24. At stop 6 in Synthesis, move from **Recover the sign** to **Defend the probes**. At stop 6 in Recovery, move from **What traces forget** to **What primes reveal**. The second list in each pair starts at stop 7.
+All three 48-step paths exceed the reader's limit of 40 items per checklist. Each stays whole in the browser. In FOLIO, follow two linked lists of 24. At stop 6 in Synthesis, move from **Recover the sign** to **Defend the probes**. At stop 6 in Recovery, move from **What traces forget** to **What primes reveal**. In Reciprocity, continue from **Measure a prime** to **Assemble the places**. The second list in each pair starts at stop 7.
 
 When extending the course, save the preceding reading catalog first. Pass `--previous-catalog PATH` to `check_publication.py` to compare work IDs, lesson order and earlier checklists.
 
@@ -150,6 +153,6 @@ The final browser command opens the staged HTML files in isolated frames without
 
 The publication check also compares the worked research paragraphs from the earlier lessons with both portable HTML versions and the Markdown edition. Portable pages keep the citation titles. The text edition carries the full reading addresses. The check uses only the lesson source and staged files.
 
-The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 1,200 lessons, 1,200 concepts and 133 routes open and that previous and next follow the selected route.
+The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 1,300 lessons, 1,300 concepts and 145 routes open and that previous and next follow the selected route.
 
 The staging folder mirrors the eventual Google Drive TENSOR folder. Verify the staged files at the same relative paths under the mounted Drive folder before publishing OCTAVO metadata. Keep earlier digest-qualified files around while their editions are retained. PDF can be a separate print edition.

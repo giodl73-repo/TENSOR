@@ -74,8 +74,9 @@ nav button[aria-current]::after { content: ""; position: absolute; inset: auto 0
 .top nav button[aria-current], .top nav button:hover, .how:hover { color: var(--honey) }
 .how { justify-self: end; font-size: .9rem; font-weight: 500; padding: .65rem 0 .65rem .4rem }
 #notice { background: #ffe6b7; color: #5d421b; border-radius: 10px; padding: .8rem 1rem; margin-top: 1rem }
-.belt-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 1.15rem 0; gap: .45rem }
+.belt-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 1.15rem 0; gap: .45rem }
 .belt-row button { border-radius: 10px; min-height: 50px; gap: .55rem; font-weight: 650; padding-inline: .2rem; border: 1px solid transparent }
+.belt-row span, .belt-row small { white-space: nowrap }
 .belt-row small { color: var(--soft); font-size: .83rem; font-weight: 500 }
 .belt-row button:hover { background: #ffffffa6 }
 .belt-row button[aria-pressed="true"] { background: var(--paper); border: 1px solid #b8bda8; box-shadow: var(--shadow) }
@@ -99,6 +100,7 @@ nav button[aria-current]::after { content: ""; position: absolute; inset: auto 0
 .b4 { --fabric: #8651b3 }
 .b5 { --fabric: #212726 }
 .b6 { --fabric: #cc323a }
+.b7 { --fabric: #c07639 }
 .rank .b5, .rank .b5::after, .avatar .b5, .avatar .b5::after { border-color: #f5d58f }
 
 /* Adventure */
@@ -288,6 +290,16 @@ footer { border-top: 1px solid var(--edge); display: flex; align-items: center; 
 footer span + span { display: flex; flex-wrap: wrap; gap: 1.2rem }
 footer a { color: inherit; text-decoration: none }
 
+/* Keep a name and its level range intact, including after a belt earns its checkmark. */
+@container game (width > 68.75em) {
+  .belt-row button { display: grid; gap: 0 .4rem; align-content: center; justify-items: start }
+  .belt-row .belt { grid-row: 1 / 3 }
+  .belt-row small { grid-area: 2 / 2 }
+  .belt-row .icon { grid-area: 1 / 3 / 3 }
+}
+@container game (max-width: 67em) {
+  .belt-row .icon { display: none }
+}
 @container game (max-width: 68.75em) {
   .shell { width: 94% }
   .land { aspect-ratio: 3.1 }
@@ -296,6 +308,7 @@ footer a { color: inherit; text-decoration: none }
   .journey { gap: 2rem }
   .pin { font-size: .91rem }
   .belt-row { gap: .25rem }
+  .belt-row small { display: none }
   .belt-row button { gap: .4rem }
 }
 @container game (max-width: 57.5em) {
@@ -304,7 +317,7 @@ footer a { color: inherit; text-decoration: none }
   .top nav button { font-size: .9rem }
   .how span { display: none }
   .how { font-size: 1.1rem; width: 44px; padding-inline: .2rem }
-  .belt-row small { display: none }
+  .belt-row button { font-size: .86rem; padding-inline: .05rem; gap: .29rem }
   .quests { grid-template-columns: 1fr 1fr }
   .quest { min-height: 173px }
   .quest strong { font-size: 1.29rem }
@@ -327,8 +340,8 @@ footer a { color: inherit; text-decoration: none }
   .how span { display: inline }
   nav { grid-column: 1 / -1; width: 100%; justify-content: space-between; min-height: 47px; gap: .35rem }
   .top nav button { gap: .4rem; padding: .02rem .15rem 0 }
-  .belt-row { margin-block: .68rem; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .18rem }
-  .belt-row button { min-height: 3.14rem; flex-direction: column; gap: .45rem; font-size: .79rem; padding-inline: .05rem }
+  .belt-row { margin-block: .68rem; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .18rem }
+  .belt-row button { min-height: 2.85rem; gap: .35rem; font-size: .81rem; padding-inline: .05rem }
   .belt-row .icon { display: none }
   .belt-row .belt { font-size: .96rem }
   .atlas { border-radius: 15px }
@@ -409,8 +422,7 @@ footer a { color: inherit; text-decoration: none }
 }
 @container game (max-width: 23.0625em) {
   .top nav button { font-size: .8rem; gap: .19rem }
-  .belt-row { grid-template-columns: repeat(4, 1fr) }
-  .belt-row button { font-size: .78rem; gap: .33rem }
+  .belt-row button { flex-direction: column; font-size: .78rem; gap: .32rem }
   .pin { font-size: .77rem }
   .land-title h1 { font-size: 1.54rem }
   .journey { gap: .85rem .5rem; padding-inline: .77rem }

@@ -504,5 +504,85 @@ const encounters = {
     ["Their semisimplifications are isomorphic.","Their original fixed spaces have equal dimension.","Every extension in either action splits."],
     "Try the identity and a nonzero shear for the infinite cyclic group.",
     "Trace adds across a filtration, and the characteristic-zero character criterion applies to the semisimple sums. A shear and the identity have the same two trivial pieces and different fixed dimensions."
+  ],
+  "W1": [
+    "The tide gauge gives 376. How many base-five places agree with 1 before the first disagreement?",
+    3,
+    "Test the depth of the difference, starting with the units digit.",
+    "The gap is 375 = 3 · 125. It is divisible by 5³ and fails divisibility by 5⁴. Three places agree."
+  ],
+  "W2": [
+    "The lock accepts a root of X² = 11 modulo 25 that reduces to 1 modulo 5. Enter the least nonnegative root on that branch.",
+    6,
+    "Write the input as 1 + 5t. What equation for t remains after division by five?",
+    "The gap is −10 + 10t + 25t². We need −2 + 2t ≡ 0 modulo five, giving t = 1. The input 6 has square 36."
+  ],
+  "W3": [
+    "At the tide house π² = 5. In the quadratic extension obtained by adjoining π to the 5-adic numbers, what is the norm of 2 + 3π?",
+    -41,
+    "Multiply by the conjugate with π replaced by −π.",
+    "The product is 4 − 9 · 5 = −41. The sign survives even though its valuation alone would say only that this is a unit."
+  ],
+  "W4": [
+    "The foundry owns an order of index three in the full ring of integers. Its discriminant is −207. What is the field discriminant?",
+    -23,
+    "Count the change of basis on the two sides of the trace matrix.",
+    "The determinant of the trace pairing changes by the square of the index. Dividing −207 by nine gives −23. At three, factorization in the smaller order could mislead."
+  ],
+  "W5": [
+    "A local Galois extension has lower group orders 6, 3, 3, 1 starting at index zero. What is the different exponent upstairs?",
+    9,
+    "Sum the group orders minus one. Include both occurrences of the group of order three.",
+    "The nonzero terms are 5, 2 and 2. The trivial group contributes zero and every later group remains trivial."
+  ],
+  "W6": [
+    "A line and its inverse character are both nontrivial on inertia. What survives in their tensor product?",
+    [
+      "One fixed line.",
+      "No fixed vector except zero.",
+      "Two independent fixed lines."
+    ],
+    "Multiply the two character values on the same inertia element.",
+    "The two scalars multiply to one, so the entire one-dimensional tensor product survives. Tensoring the original fixed spaces would give zero."
+  ],
+  "W7": [
+    "The bell sounds on the first visible digit. For u = 15 and v = 22, what is the least nonnegative residue of (uv − 1)/7 modulo 7?",
+    5,
+    "Both units equal 1 modulo 7. Add the coefficients on the next digit.",
+    "The coefficients are 2 and 3. Their sum is 5. Directly, 15 · 22 − 1 = 329 and 329/7 = 47 ≡ 5 modulo seven."
+  ],
+  "W8": [
+    "An unramified cubic at five uses arithmetic Frobenius F. What exponent in {0,1,2} represents the image of 3/625?",
+    2,
+    "Write the denominator as a power of five, then reduce the signed valuation.",
+    "The depth is −4, so the exponent is 2 modulo three. Multiplying the input by 5³ preserves this class."
+  ],
+  "W9": [
+    "In an unramified extension of degree five the arithmetic generator is F. The map sends a uniformizer to F⁻¹. What exponent of F from 0 through 4 labels an input of depth −3?",
+    3,
+    "Apply the change of generator to the signed valuation before reducing.",
+    "Negating −3 gives 3. The arithmetic convention would give 2. These labels disagree even though the kernels coincide."
+  ],
+  "W10": [
+    "Evaluate the square sign modulo seven on the positive generator 19/2 of a rational fractional ideal. Enter 1 or −1.",
+    -1,
+    "Use the inverse of 2 modulo seven. The nonzero squares are 1, 2 and 4.",
+    "The residue is 5 · 4 ≡ 6, which is a nonsquare. Forgetting the real condition would merge that residue with 1 and lose this sign."
+  ],
+  "W11": [
+    "For the character of discriminant −7 a program gives −1 on the diagonal −1. Which follow-up best distinguishes a missing real sign from a missing rule at seven?",
+    [
+      "Try the positive diagonal 3.",
+      "Repeat the diagonal −1.",
+      "Try the positive diagonal 2."
+    ],
+    "Choose a positive input whose residue at seven is a nonsquare.",
+    "At 3 the real sign is +1 and the factor at seven is −1, so a missing rule at seven gives −1 while a missing real sign gives +1. At 2 both factors are positive."
+  ],
+  "W12": [
+    "Follow powers of the generator 4 in the growing three-adic subgroup. A generator exponent is 7 modulo 9. What is its lift modulo 27 with new ternary digit one?",
+    16,
+    "Change the exponent by one copy of the previous modulus.",
+    "The lifts are 7, 16 and 25. Choose 7 + 9. These numbers describe powers of a fixed generator. Its action on a root is another power calculation."
   ]
 };

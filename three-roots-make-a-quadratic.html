@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1288 · Which three roots of unity detect splitting? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-129">Volume XIII</a>
+<a href="curriculum.html#unit-129">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1288 · The Artin map on ideles</p>
+<h1>Which three roots of unity detect splitting?</h1>
+<p>An extension of degree six contains more information than our two signs. To find the exact part they detect, group the six nonidentity seventh roots into two sums and compute the polynomial of one sum by hand.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-products.html#seventh-periods">Quadratic periods of order seven</a></p>
+<p>The automorphism indexed by a nonzero residue r sends ζ to ζʳ. Multiplication by a square permutes the three squares and the three nonsquares separately. By the <a href="concepts/book-local-products.html#quadratic-seven-idele">local sign rule</a>, that is the action we expect to read at a split prime.</p>
+<figure>
+<svg viewBox="0 0 400 308" role="img" aria-label="Take the three positive positions for A and the negative positions for B. None of the terms is the identity root." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Exponents of the two periods</text>
+<line x1="200" y1="167" x2="200" y2="58" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="200" cy="58" r="17" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<text x="200" y="64" font-size="16" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<line x1="200" y1="167" x2="285.22" y2="99.04" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="285.22" cy="99.04" r="17" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="285.22" y="105.04" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="257.95" y="125.79" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<line x1="200" y1="167" x2="306.27" y2="191.25" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="306.27" cy="191.25" r="17" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="306.27" y="197.25" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="272.26" y="188.49" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<line x1="200" y1="167" x2="247.29" y2="265.21" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="247.29" cy="265.21" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="247.29" y="271.21" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="232.16" y="238.78" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="152.71" y2="265.21" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="152.71" cy="265.21" r="17" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="152.71" y="271.21" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="167.84" y="238.78" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<line x1="200" y1="167" x2="93.73" y2="191.25" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="93.73" cy="191.25" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="93.73" y="197.25" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<text x="127.74" y="188.49" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="114.78" y2="99.04" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="114.78" cy="99.04" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="114.78" y="105.04" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<text x="142.05" y="125.79" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<circle cx="200" cy="167" r="29" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="200" y="173" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">/7</text>
+</svg>
+<figcaption>Take the three positive positions for A and the negative positions for B. None of the terms is the identity root.</figcaption>
+</figure>
+<h2>Can the two sums secretly be equal?</h2>
+<p class="math" data-tex-display="A+B=-1,\qquad AB=2" style="--fit:8.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><mi>B</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A+B=-1,\qquad AB=2</annotation></semantics></math></span></p>
+<p>The sum follows from the geometric series. Multiply the two periods and collect exponents modulo seven. Use the result to identify the field and predict the splitting of 2, 3 and 7.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>In the product the exponent sums are 4, 6, 0 from the first square, 5, 0, 1 from the second, and 0, 2, 3 from the last. Thus AB = 3 + (−1) = 2. Their polynomial has discriminant −7. In particular they differ and generate ℚ(√−7).</p>
+<p>For a prime p other than seven, arithmetic Frobenius sends ζ to ζᵖ. Restricting to A gives identity for a square residue and the other automorphism for a nonsquare. Consequently 2 splits and 3 is inert. The field discriminant is −7, so 7 ramifies.</p>
+<figure>
+<svg viewBox="0 0 400 352" role="img" aria-label="The three copies of exponent zero each give one. The six other terms add to minus one." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Counts of exponents in AB</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">0</text>
+<circle cx="122" cy="66" r="10" fill="#a44320"/>
+<circle cx="151" cy="66" r="10" fill="#a44320"/>
+<circle cx="180" cy="66" r="10" fill="#a44320"/>
+<text x="365" y="72" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">1</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">2</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">3</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">4</text>
+<circle cx="122" cy="234" r="10" fill="#08614e"/>
+<text x="365" y="240" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="282" font-size="17" fill="#133830" text-anchor="end">5</text>
+<circle cx="122" cy="276" r="10" fill="#08614e"/>
+<text x="365" y="282" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="324" font-size="17" fill="#133830" text-anchor="end">6</text>
+<circle cx="122" cy="318" r="10" fill="#08614e"/>
+<text x="365" y="324" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The three copies of exponent zero each give one. The six other terms add to minus one.</figcaption>
+</figure>
+<div class="lab">
+<h3>How far does Frobenius travel?</h3>
+<p>Choose an unramified prime. Find two primes giving the same quadratic behavior but different residue degrees in the field of seventh roots.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="11">11</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="13">13</option><option value="17">17</option><option value="19">19</option><option value="23">23</option><option value="29">29</option><option value="31">31</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Degree 3 upstairs, 1 below. Split below.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Degree 3 upstairs, 1 below. Split below." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Residue degrees</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Cyclotomic</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Quadratic</text>
+<line x1="165" y1="189.5" x2="217.33333333333334" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="224.33333333333334" y="195.5" fill="#a44320" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The full degree counts multiplications by p until the residue returns to one. The quadratic degree asks only for a return to the subgroup of squares.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can now check the global sign calculation using a field whose local actions we know. A direct product test will also detect a forgotten place.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare 11 and 13 in the full cyclotomic field and the quadratic subfield. Find the two residue degrees for each prime. Does splitting in the quadratic field imply complete splitting upstairs?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The full residue degree is the multiplicative order modulo seven. The quadratic degree is the order of the induced permutation of A and B.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 11 the residue 4 has order three but fixes A, giving degrees three and one. At 13 the residue 6 has order two and swaps A and B, giving degrees two and two. The first prime disproves the proposed implication.</p>
+<p class="answer-note">The prime 7 has no unit residue modulo seven. One cannot give it an unramified Frobenius by declaring the character value zero.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes20.pdf">Sutherland · MIT 18.785, Lecture 20 · The Kronecker–Weber theorem</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf">Sutherland · MIT 18.785, Lecture 21 · Ray classes and ray class fields</a></p>
+
+<div class="book-links">
+<a href="a-sign-on-six-ideals.html">Review · 1278 · Does a square detector respect the ideal class?</a>
+<a href="when-seven-needs-infinity.html">Previous · 1287 · Can the prime seven hear the sign?</a>
+<a href="a-principal-sign-certificate.html">Next · 1289 · Will Lean catch a missing denominator?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p) {
+  let a=1,f=0;
+  do{a=a*p%7;f++;}while(a!==1);
+  const g=[1,2,4].includes(p%7)?1:2;
+  return {message:"Degree "+f+" upstairs, "+g+" below. "+(g===1?"Split below.":"Inert below."),svg:experiment.bars("Residue degrees",[["Cyclotomic",f],["Quadratic",g]])};
+});
+</script>
+</body>
+</html>

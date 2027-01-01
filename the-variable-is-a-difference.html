@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1295 · Why subtract one from a generator? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-130">Volume XIII</a>
+<a href="curriculum.html#unit-130">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1295 · Compatible layers of a number field</p>
+<h1>Why subtract one from a generator?</h1>
+<p>A formal series has infinitely many powers. Substituting a group element of order three seems disastrous since its powers repeat forever. Try substituting its difference from the identity and watch the high powers change.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tower-layers.html#iwasawa-coordinate">A coordinate for the Iwasawa algebra</a></p>
+<p>Use the <a href="concepts/book-tower-layers.html#completed-cyclic-ring">completed ring</a> with p = 3. At group order three, γ³ = 1. Write T = γ − 1 and expand the relation. In the basis 1, γ, γ² this is an exact identity in every coefficient ring.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Sending γ to 1 annihilates T. The augmentation of a finite sum is the sum of its coefficients." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Evaluate at the identity</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">term</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T form</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">constant</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">γ</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1 + T</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">γ − 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">T</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">γ²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="17" fill="#133830" text-anchor="middle">1 + 2T + T²</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Sending γ to 1 annihilates T. The augmentation of a finite sum is the sum of its coefficients.</figcaption>
+</figure>
+<h2>When is T³ already zero?</h2>
+<p class="math" data-tex-display="T^3=-3T-3T^2" style="--fit:12.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>T</mi><mn>3</mn></msup><mo>=</mo><mo>−</mo><mn>3</mn><mi>T</mi><mo>−</mo><mn>3</mn><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T^3=-3T-3T^2</annotation></semantics></math></span></p>
+<p>Compare coefficients modulo 3 and modulo 9. Give a power guaranteed to vanish in the second case. Then compute the power series coordinates of 2 − γ + 4γ².</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Over 𝔽₃ the right side vanishes. Modulo nine the expression equals 3γ − 3γ² and is nonzero since the group elements form a basis. Squaring shows T⁶ = 0 there. Thus sufficiently high terms disappear in this finite ring even though γ keeps cycling.</p>
+<p>Substituting 1 + T gives 5 + 7T + 4T². Its constant 5 is the augmentation 2 − 1 + 4. The full topological isomorphism for all layers is a theorem. Our finite calculation illustrates why completion with this choice of variable works.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These entries all use the same group of order three. Changing the precision of coefficients alone changes which powers vanish." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two coefficient rings</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 9</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">live</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">live</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T³</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">zero</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">live</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T⁶</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">zero</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">zero</text>
+</svg>
+<figcaption>These entries all use the same group of order three. Changing the precision of coefficients alone changes which powers vanish.</figcaption>
+</figure>
+</details>
+<p class="reason">A compatible element can also come from arithmetic at every layer. The transition rule for field elements uses a norm, in place of the additive folding used for the group ring.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Choose γ′ = γ² in Γ ≅ ℤ₃. Show that it still generates topologically. Express T′ = γ′ − 1 in T, calculate its linear coefficient and decide whether the substitution by T′ could work equally well at p = 2.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiplication by an integer gives an automorphism of ℤₚ precisely when it is a p-adic unit. Expand the square without reducing coefficients first.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Doubling permutes exponents at every power of three, so γ² is again a generator. We get T′ = 2T + T² with unit linear coefficient 2. In ℤ₂ doubling misses every odd exponent. Its image is a proper closed subgroup and this choice fails.</p>
+<p class="answer-note">The relation (1 + T)³ = 1 belongs to a particular finite group quotient. Enforcing it on the entire power series ring would erase all higher layers.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch02.html">Sharifi · Iwasawa Theory, §2.3 on completed group rings</a></p>
+
+<div class="book-links">
+
+<a href="collect-the-coefficients.html">Previous · 1294 · Where does a coefficient go when two actions merge?</a>
+<a href="check-three-cyclotomic-norms.html">Next · 1296 · Can three norm equations fit in one finite field?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

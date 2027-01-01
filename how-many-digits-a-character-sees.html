@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1268 · What is the last digit a character can hear? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-9">Reciprocity path · 36 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1267 · Why do two different arrows both involve norms?" href="restricting-a-turn.html#reciprocity-track">Previous · 1267</a>
+<a aria-label="Next on the Reciprocity path · 1271 · Can half an ideal represent the same class?" href="an-ideal-with-a-denominator.html#reciprocity-track">Next · 1271</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1268 · Local class field theory</p>
+<h1>What is the last digit a character can hear?</h1>
+<p>A character file lists a modulus of 27. Its author suspects nine symbols suffice. Show that two digits work and one fails. A single nontrivial input can prove minimality, but only after you prove sufficiency.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#multiplicative-conductor-depth">The conductor exponent of a local character</a></p>
+<p>Strip off the power of 3 and send it to 1. On units, let ζ be a primitive complex cube root of unity. The powers of 2 cycle through every unit modulo 9. Declare χ(2ʲ) = ζʲ. Since 2 has order six there and ζ⁶ = 1, this gives a well-defined character. Use the <a href="concepts/book-norm-depth.html#unit-depth-layers">unit filtration</a> to locate its kernel.</p>
+<figure>
+<svg viewBox="0 0 400 251" role="img" aria-label="A label j means the value ζʲ. Compare the labels on 1 and 4, then reduce those inputs modulo 3." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Powers of two modulo nine</text>
+<text x="47" y="74" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">power</text>
+<rect x="95.43" y="47" width="44.81" height="42" rx="3" fill="#fcfbf2"/>
+<text x="117.83" y="74" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="143.1" y="47" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="165.5" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="190.76" y="47" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="213.17" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="238.43" y="47" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="260.83" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="286.1" y="47" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="308.5" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="333.76" y="47" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="356.17" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<text x="47" y="145" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">unit</text>
+<rect x="95.43" y="118" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="117.83" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="143.1" y="118" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="165.5" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="190.76" y="118" width="44.81" height="42" rx="3" fill="#f9deca"/>
+<text x="213.17" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="238.43" y="118" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="260.83" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="286.1" y="118" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="308.5" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="333.76" y="118" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="356.17" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<text x="47" y="216" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">label</text>
+<rect x="95.43" y="189" width="44.81" height="42" rx="3" fill="#fcfbf2"/>
+<text x="117.83" y="216" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="143.1" y="189" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="165.5" y="216" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="190.76" y="189" width="44.81" height="42" rx="3" fill="#f9deca"/>
+<text x="213.17" y="216" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="238.43" y="189" width="44.81" height="42" rx="3" fill="#fcfbf2"/>
+<text x="260.83" y="216" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="286.1" y="189" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="308.5" y="216" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="333.76" y="189" width="44.81" height="42" rx="3" fill="#d5e9dc"/>
+<text x="356.17" y="216" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>A label j means the value ζʲ. Compare the labels on 1 and 4, then reduce those inputs modulo 3.</figcaption>
+</figure>
+<h2>What proves that two digits are necessary?</h2>
+<p class="math" data-tex-display="a(\chi)=\min\{n\ge0:\chi(U^n)=1\}" style="--fit:7.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>χ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>n</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mi>χ</mi><mo stretchy="false">(</mo><msup><mi>U</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">a(\chi)=\min\{n\ge0:\chi(U^n)=1\}</annotation></semantics></math></span></p>
+<p>Which entries belong to U¹? Which class represents U² after reducing everything modulo 9? Could a different value at the uniformizer change either test?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The three principal residues at the first level are 1, 4 and 7. The value at 4 is ζ², so the character is nontrivial on U¹. Every member of U² reduces to 1 modulo 9 and maps to 1. The least trivial level is exactly two. A choice of value on 3 leaves the unit tests unchanged.</p>
+<p>Under local reciprocity for a finite abelian extension the unit filtration corresponds to ramification groups in upper numbering at integer indices. This is why one-dimensional conductor depth can be read on local units. The correspondence is a theorem, beyond the table check.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Only the last row is entirely in the character kernel. One nonidentity value suffices to disqualify a row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Find the first trivial restriction</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">subgroup</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">unit residues</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">all trivial</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">U⁰</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">six</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">U¹</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1,4,7</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">U²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+</svg>
+<figcaption>Only the last row is entirely in the character kernel. One nonidentity value suffices to disqualify a row.</figcaption>
+</figure>
+<div class="lab">
+<h3>When does a unit character disappear?</h3>
+<p>On the cyclic units modulo 9 send 2 to the j-th power of a primitive sixth root of unity. Find the largest layer still containing a witness against triviality.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Exponent j<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Unit depth<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">1 of 3 in the kernel. Witness found.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="1 of 3 in the kernel. Witness found." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Triviality on the layer</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Residues</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Kernel</text>
+<line x1="165" y1="189.5" x2="217.33333333333334" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="224.33333333333334" y="195.5" fill="#a44320" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The first bar counts residues in the layer. The second counts the ones mapping to the identity. When the counts agree, every deeper layer passes as well.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The next proof separates the two quantifiers. It tests every representative at the claimed depth and exhibits one counterexample at the preceding depth.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the rule by ψ(2ʲ) = (−1)ʲ on the same six units. Keep ψ(3) = 1. Find its minimal exponent. What is the exponent of χ³?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The powers with even exponents have residues 1, 4 and 7.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The character ψ is trivial on U¹ but ψ(2) = −1, so it has exponent one. Cubing χ gives the trivial character, hence exponent zero.</p>
+<p class="answer-note">The modulus printed on a table gives an upper bound. Its size says nothing about which lower level first kills the character.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html">Sharifi · Algebraic Number Theory, §9.6 on ramification and units</a></p>
+
+<div class="book-links">
+<a href="near-one-has-many-depths.html">Review · 1252 · How can all units have depth zero and still form layers?</a>
+<a href="restricting-a-turn.html">Previous · 1267 · Why do two different arrows both involve norms?</a>
+<a href="a-witness-at-the-previous-depth.html">Next · 1269 · Can Lean certify a least exponent?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (j,m) {
+  const exps=[0,1,2,3,4,5].filter(k=>m===0||2**k%3**m===1);
+  const yes=exps.filter(k=>(k*j)%6===0).length;
+  return {message:yes+" of "+exps.length+" in the kernel. "+(yes===exps.length?"Trivial here.":"Witness found."),svg:experiment.bars("Triviality on the layer",[["Residues",exps.length],["Kernel",yes]])};
+});
+</script>
+</body>
+</html>

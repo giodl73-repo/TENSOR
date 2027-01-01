@@ -1254,7 +1254,149 @@ const recoveryChecks = {
   "workshop-what-traces-determine": ([k,p])=>p===0?(k===2?"Refuted. The sign lines remain nontrivial.":"Supported. Both layers are trivial in each action."):"Refuted. The fixed dimensions differ.",
 };
 
+const reciprocityChecks = {
+  "which-error-is-smaller": ([p,x]) => {
+    const order = n => [p,p**2,p**3,p**4,p**5].filter(q=>(n*n+1)%q===0).length;
+    return "Depths "+order(2)+" and "+order(x)+".";
+  },
+  "let-the-derivative-pick": ([a,t]) => {
+    const m=a<5?5:25, y=a+m*t;
+    return "Child "+y+" leaves scaled remainder "+((y*y+1)%(5*m))/m+".";
+  },
+  "workshop-a-root-with-no-child": ([c,m]) => {
+    let answers=[0];
+    for(let q=1;q<=m;q*=3){
+      const next=answers.flatMap(x=>[x,x+q,x+2*q]).filter(x=>(x*x-c)%(3*q)===0);
+      if(q===m) return answers.length+" roots modulo "+q+" and "+next.length+" modulo "+3*q+".";
+      answers=next;
+    }
+  },
+  "a-ninth-residue": ([a,b]) => {
+    const c=(a*a+b*b)%3;
+    for(let u=0;u<3;u++)for(let v=0;v<3;v++){
+      if((a*u-b*v+9)%3===1 && (a*v+b*u)%3===0) return "Constant "+c+". Inverse pair ("+u+", "+v+").";
+    }
+    return "Constant 0. The zero pair has no inverse.";
+  },
+  "one-product-two-readings": ([d,a,b]) => {
+    const cols=[[a,b],[d*b,a]];
+    return "Trace "+signs(cols[0][0]+cols[1][1])+", norm "+signs(cols[0][0]*cols[1][1]-cols[0][1]*cols[1][0])+".";
+  },
+  "a-tower-with-two-staircases": ([r,s]) => "Via "+(s?"π":"i")+" the norm is "+(r**4-4*r*r+16)+".",
+  "workshop-two-quadratic-ports": ([p,d]) => {
+    const roots=Array.from({length:p},(_,j)=>j).filter(x=>(x*x-d)%p===0).length;
+    const units=[p*p-1,p*(p-1),(p-1)**2][roots];
+    return units+" units among "+p*p+" pairs.";
+  },
+  "no-more-hidden-halves": ([d,m,b]) =>
+    "Remainder "+(m%2-(d%4)*(b%2)+8)%4+" modulo 4.",
+  "the-vanishing-generator": ([d,p]) => {
+    if(p===2) return "Distinct roots 1 and "+(d%8===1?2:0)+".";
+    const size=d%p===0?1:Array.from({length:p},(_,j)=>j*j%p).includes(d%p)?2:0;
+    return "Distinct roots "+size+" and "+size+".";
+  },
+  "why-the-index-is-squared": ([c,k]) =>
+    "Discriminants "+(4*c+1)+" and "+((4*c+1)*k*k)+". Ratio "+k*k+".",
+  "who-keeps-the-chosen-prime": ([p,s,t]) => {
+    const key=(s===1?"":"s")+(t===1?"":"t");
+    return ((p===3?["","st"]:["","t"]).includes(key)
+      ? key==="st"?"Same prime, new digit":"Every digit fixed":"Different prime")+".";
+  },
+  "a-clock-for-quotient-fields": ([k]) => {
+    const total=[4,2,2,1,1,1].slice(0,k).reduce((a,b)=>a+b,0);
+    return "Upper time "+total/4+". Image order "+(total>8?1:2)+".";
+  },
+  "workshop-two-wild-signs": ([j,d]) => {
+    const size=n=>1+Number(n%2**(j+1)===0);
+    return "At precision "+(j+1)+" the orders are "+size(d?12:4)+" and "+size(d?24:8)+".";
+  },
+  "three-coordinates-one-survivor": ([x,y,z]) => {
+    const a=[x,y,z].map((q,j)=>(q+[y,x,-z][j])/2);
+    return "Projection ("+a.map(signs).join(", ")+").";
+  },
+  "two-characters-one-inertia-group": ([a,b]) => {
+    const [f,w,e]=[[0,0,0],[1,1,2],[1,2,3],[1,2,3]][a%2+2*(b%2)];
+    return "First "+f+", Swan "+w+", exponent "+e+".";
+  },
+  "fuse-before-discarding": ([v,w]) => v===w?"Tensor coefficients −2 and 1.":"Tensor coefficients 0 and −1.",
+  "workshop-restore-the-local-report": ([a,b]) => {
+    const [d,e]=[[1,5],[1,5],[1,6],[0,8]][a+2*b];
+    return "Degree "+d+", exponent "+e+".";
+  },
+  "near-one-has-many-depths": ([u,v]) => {
+    const n=[3,9,27,81,243,729].filter(q=>u*v%q===1).length;
+    return "Product "+u*v+" has gap depth "+n+".";
+  },
+  "lift-a-norm-with-the-trace": ([v,a]) => {
+    const n=2+12*a+18*a*a;
+    const d=[3,9,27,81,243].filter(q=>n%q===v%q).length;
+    return "Corrected norm "+n+". Matching places through depth "+d+".";
+  },
+  "workshop-the-unit-that-fails": ([p,k,u]) => {
+    const sign=k%2?-1:1;
+    const ok=((sign*u)**((p-1)/2)-1)%p===0;
+    return "Unramified "+(sign<0?"no":"yes")+", ramified "+(ok?"yes":"no")+".";
+  },
+  "which-way-does-the-prime-turn": ([f,n]) => {
+    const pos=Array.from({length:f},(_,j)=>j).find(j=>(n-j)%f===0);
+    const neg=Array.from({length:f},(_,j)=>j).find(j=>(n+j)%f===0);
+    return "Arithmetic "+pos+", geometric "+neg+". "+(2*n%f===0?"Same action.":"Different actions.");
+  },
+  "restricting-a-turn": ([d,k]) => {
+    const red=(n,m)=>n-m*Math.floor(n/m);
+    return "Restriction "+red(k,d)+". Included exponent "+red(k*d,12)+", norm exponent "+red(k*d,12)+".";
+  },
+  "how-many-digits-a-character-sees": ([j,m]) => {
+    const rows=[[1,2,4,5,7,8],[1,4,7],[1]][m];
+    const yes=rows.filter(a=>a**j%9===1).length;
+    return yes+" of "+rows.length+" in the kernel. "+(yes===rows.length?"Trivial here.":"Witness found.");
+  },
+  "certify-a-small-norm": ([d,k]) => {
+    const top=Math.floor(Math.sqrt(4*d)/3);
+    return "Cost "+(3*k)**2+", budget "+4*d+". "+(k>top?"Excluded.":"Still possible by this test.");
+  },
+  "six-classes-from-one": ([m,n]) => {
+    const rows=Array.from({length:m},(_,j)=>n**(j+1)%m);
+    return "Order with infinity "+(1+rows.indexOf(1))+", finite only "+(1+rows.findIndex(r=>r===1||r===m-1))+".";
+  },
+  "workshop-primes-in-two-moduli": ([p,q,m]) => {
+    const same=(p-q)%m===0;
+    return "With infinity "+(same?"same":"apart")+", finite only "+(same||(p+q)%m===0?"same":"apart")+".";
+  },
+  "compile-a-list-of-prime-powers": ([a,b,c]) => {
+    const totals=[a,b,c].reduce((s,x,i)=>s.map((n,j)=>i%2===j?n+x:n),[0,0]);
+    return "Final exponents "+totals.join(" and ")+". Support size "+totals.filter(Boolean).length+".";
+  },
+  "three-roots-make-a-quadratic": ([p]) => {
+    const f=[0,1,3,6,3,6,2][p%7],g=f%2?1:2;
+    return "Degree "+f+" upstairs, "+g+" below. "+(g===1?"Split below.":"Inert below.");
+  },
+  "workshop-who-lost-a-place": ([x,w]) => {
+    const a=[3,15].includes(Math.abs(x))?-1:1,c=(x**3-1)%7===0?1:-1,d=x>0?1:-1;
+    const out=({3:a,7:c,0:d,30:a*d,1:1})[w];
+    return "Reported product "+out+". "+(out===1?"Pass.":"Failure.");
+  },
+  "separate-the-sign-at-three": ([n,a]) => {
+    const ord=a===-1?2:(a===2?2:1)*3**Math.max(0,n-(a===10?1:0));
+    return "Order "+ord+" at root order "+3*3**n+". "+([2,-1].includes(a)?"Swaps cube roots.":"Fixes cube roots.");
+  },
+  "collect-the-coefficients": ([b,m]) => "Folded weights "+[9%m,(5+b)%m,1].join(", ")+".",
+  "check-three-cyclotomic-norms": ([t]) => {
+    const r=x=>x-163*Math.floor(x/163);
+    const n=r(1-t*t*t);
+    return "Product "+n+", next difference "+n+", single cube "+r(1-3*t+3*t*t-t*t*t)+".";
+  },
+  "when-three-rows-are-enough": ([a,b]) => {
+    for(let u=0;u<=2;u++)for(let l=0;l<=22;l++){
+      const v=12-9*u-2*l;
+      if(a===27*u+3*l+v&&b===81*u+4*l+v)return "Possible with μ = "+u+" and λ = "+l+".";
+    }
+    return "No law from layer two.";
+  },
+};
+
 const checks = {
+  ...reciprocityChecks,
   ...recoveryChecks,
   ...synthesisChecks,
   ...researchChecks,
@@ -1330,7 +1472,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in recoveryChecks || id in synthesisChecks || id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in reciprocityChecks || id in recoveryChecks || id in synthesisChecks || id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

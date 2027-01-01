@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1248 · Can a missing direction come back in a tensor product? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-6">Reciprocity path · 24 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1246 · Can an integer checker catch a missing half?" href="pay-with-one-denominator.html#reciprocity-track">Previous · 1246</a>
+<a aria-label="Next on the Reciprocity path · 1251 · What does a local multiplicative group look like?" href="strip-off-the-power.html#reciprocity-track">Next · 1251</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1248 · Conductors and local factors</p>
+<h1>Can a missing direction come back in a tensor product?</h1>
+<p>Two local reports each contain a linear polynomial. Combining only their surviving lines predicts degree one. A direct calculation on the tensor product gives degree two. Find the lost factor and decide whether the reports could have predicted it.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#inertia-mixed-tensors">The gap between two tensor constructions</a></p>
+<p>Let inertia have order two. In V and W choose one positive and one negative basis vector, in that order. On a <a href="concepts/linear-algebra-and-tensors.html#tensor-product">tensor product</a> the same element acts on both inputs. On a basis tensor the two signs multiply. For monodromy zero the <a href="concepts/book-swan-terms.html#fixed-factor-kernel">local polynomial</a> keeps exactly the positive products.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each highlighted cell survives. The top left cell alone comes from the tensor product of the two fixed lines." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Inertia on four tensors</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">V ∖ W</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">+</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+</text>
+</svg>
+<figcaption>Each highlighted cell survives. The top left cell alone comes from the tensor product of the two fixed lines.</figcaption>
+</figure>
+<h2>Can the two input reports determine the answer?</h2>
+<p class="math" data-tex-display="V^I\otimes W^I\subseteq(V\otimes W)^I" style="--fit:10.52cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>V</mi><mi>I</mi></msup><mo>⊗</mo><msup><mi>W</mi><mi>I</mi></msup><mo>⊆</mo><mo stretchy="false">(</mo><mi>V</mi><mo>⊗</mo><mi>W</mi><msup><mo stretchy="false">)</mo><mi>I</mi></msup></mrow><annotation encoding="application/x-tex">V^I\otimes W^I\subseteq(V\otimes W)^I</annotation></semantics></math></span></p>
+<p>Let geometric Frobenius have diagonal entries (1,−1) on V and (1,1) on W. Compute the two separate polynomials and the polynomial on the tensor. Then change only the second entry on W to −1.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both reports give 1 − T. The surviving tensor eigenvalues are 1 · 1 and (−1) · 1, giving 1 − T². Changing W leaves both reports intact but replaces the second product by 1. The tensor polynomial becomes (1 − T)².</p>
+<p>The inclusion follows by acting on pure tensors and using linearity. Independence of the two diagonal tensors follows from the tensor basis. The changed entry belonged to a lost input direction, so the separate polynomials could never decide between the answers.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="Only the lower right tensor changes its Frobenius value. The fixed lines of the inputs never see that entry." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same two input reports</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">W₂ = 1</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 − T²</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">keep ++, −−</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">W₂ = −1</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1 − T)²</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">keep ++, −−</text>
+</svg>
+<figcaption>Only the lower right tensor changes its Frobenius value. The fixed lines of the inputs never see that entry.</figcaption>
+</figure>
+<div class="lab">
+<h3>Recover a hidden pair</h3>
+<p>Each input has inertia signs + and −. Change the Frobenius sign only on a lost direction. Both separate polynomials remain 1 − T. Watch the two coefficients of the tensor polynomial.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Second value on V<select>
+<option value="-1">−1</option><option value="1">1</option>
+</select></label>
+<label>Second value on W<select>
+<option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Tensor coefficients 0 and −1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Tensor coefficients 0 and −1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Surviving coefficients</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Constant</text>
+<line x1="243.5" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Linear</text>
+<circle cx="243.5" cy="142" r="4" fill="#a44320"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Quadratic</text>
+<line x1="243.5" y1="205.33333333333334" x2="165" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>The polynomial is 1 + c₁T + c₂T². Only the two diagonal pairs contribute. Negative values extend left.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This failure already occurs for two single sign lines. A small Lean example will isolate which multiplication restores a direction and which parts still require linear algebra.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take inertia signs (+,−,−) on V and (−,−) on W. Compute both dimensions in the inclusion. With tame inertia, what is the conductor exponent of the six-dimensional tensor product?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A basis pair survives when its signs match. Count the negative rows and the negative columns separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The left side has dimension 1 · 0 = 0. The right side has 2 · 2 = 4 matching pairs. Thus the tame conductor exponent is 6 − 4 = 2.</p>
+<p class="answer-note">The dimension of the tensor is six before restriction. Replacing either factor by its zero fixed space too early would lose all four surviving directions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a></p>
+
+<div class="book-links">
+<a href="invariants-after-tensoring.html">Review · 539 · What can a second twist recover?</a>
+<a href="two-different-frobenius-lifts.html">Previous · 1247 · How can two Frobenius lifts give one factor?</a>
+<a href="two-minus-signs-in-lean.html">Next · 1249 · What does a proof of two minus signs establish?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (v,w) {
+  const m=v*w;
+  return {message:"Tensor coefficients "+experiment.signed(-1-m)+" and "+experiment.signed(m)+".",svg:experiment.bars("Surviving coefficients",[["Constant",1],["Linear",-1-m],["Quadratic",m]])};
+});
+</script>
+</body>
+</html>

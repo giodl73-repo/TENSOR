@@ -39,6 +39,13 @@ async function desktop(browser) {
   const p = await fresh(browser,1280);
   await results(p,900);
   assert.equal(await p.locator(".revisit a").count(),36);
+  const live = p.locator("a.live-lesson");
+  const urls = await live.evaluateAll(els => els.map(el => el.href));
+  assert.equal(urls.length,200);
+  assert.equal(new Set(urls).size,200);
+  assert.ok(urls[100].endsWith("/which-error-is-smaller.html"));
+  assert.ok(urls[199].endsWith("/workshop-defense-at-the-harbor.html"));
+  assert.equal(await p.locator("#lesson-1301 .live-lesson").count(),0);
   assert.equal(await p.locator(".primer p a").count(),27);
   await p.focus("#slider");
   await p.keyboard.press("Home");

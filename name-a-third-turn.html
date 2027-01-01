@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1262 · Which automorphism does a negative depth choose? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-8">Reciprocity path · 31 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1261 · Can a subgroup name a field extension?" href="what-the-norm-kernel-remembers.html#reciprocity-track">Previous · 1261</a>
+<a aria-label="Next on the Reciprocity path · 1263 · What must a function forget to descend?" href="labels-that-survive-the-quotient.html#reciprocity-track">Next · 1263</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1262 · Local class field theory</p>
+<h1>Which automorphism does a negative depth choose?</h1>
+<p>The unramified cubic over ℚ₅ has 125 residue symbols. Multiplying a local input by 5 turns the label one step around a three-cycle. What should division by 5 do? Use the norm quotient to predict the action on a residue outside 𝔽₅.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#cyclic-norm-label">The unramified Artin symbol</a></p>
+<p>Let L be this cubic and F its arithmetic Frobenius, acting on residues by fifth powering. The <a href="concepts/book-artin-convention.html#finite-local-reciprocity">Artin map</a> sends the uniformizer 5 to F. Every unit is a norm. Thus only the power of 5 in the input can affect its image. Since F³ = 1, reduce exponents modulo 3.</p>
+<figure>
+<svg viewBox="0 0 400 300" role="img" aria-label="The negative valuation −1 lands on the same point as 2. An exponent of 4 gives a different turn. The labels record exponents." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Valuations modulo 3</text>
+<circle cx="141" cy="164" r="87" fill="none" stroke="#bdcfc0" stroke-width="1.6"/>
+<circle cx="141" cy="77" r="5" fill="#08614e"/>
+<text x="141" y="61" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<circle cx="216.34" cy="207.5" r="5" fill="#08614e"/>
+<text x="235.4" y="224.5" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<circle cx="216.34" cy="207.5" r="8" fill="#58497e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="65.66" cy="207.5" r="5" fill="#08614e"/>
+<text x="46.6" y="224.5" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<circle cx="65.66" cy="207.5" r="8" fill="#08614e" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="80.38" cy="199" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<circle cx="288" cy="110" r="7" fill="#08614e"/>
+<text x="306" y="116" font-size="17" fill="#08614e" text-anchor="start" font-weight="650">−1 → 2</text>
+<circle cx="288" cy="156" r="7" fill="#a44320"/>
+<text x="306" y="162" font-size="17" fill="#a44320" text-anchor="start" font-weight="650">2 → 2</text>
+<circle cx="288" cy="202" r="7" fill="#58497e"/>
+<text x="306" y="208" font-size="17" fill="#58497e" text-anchor="start" font-weight="650">4 → 1</text>
+</svg>
+<figcaption>The negative valuation −1 lands on the same point as 2. An exponent of 4 gives a different turn. The labels record exponents.</figcaption>
+</figure>
+<h2>What will a quotient of two inputs do?</h2>
+<p class="math" data-tex-display="\operatorname{rec}(x)=F^{v_5(x)}" style="--fit:14.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">rec</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>F</mi><mrow><msub><mi>v</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\operatorname{rec}(x)=F^{v_5(x)}</annotation></semantics></math></span></p>
+<p>Compare 7/5 with 50. Compute the ratio and decide whether it is a norm without producing a preimage. To distinguish F from F², take α outside the base residue field.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The depths are −1 and 2, so both give F². Their ratio 7/250 has depth −3 and is therefore a norm. On α the answer is α²⁵. If α²⁵ were equal to α⁵, applying inverse Frobenius would give α⁵ = α. That would put α back in 𝔽₅.</p>
+<p>The three cosets are represented by 1, 5 and 25. Multiplication adds exponents. This is the concrete isomorphism of the norm quotient with the cyclic Galois group.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="Each column keeps one name for an entire coset. An extra full turn has no effect on any residue." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Label the three cosets</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Valuation modulo three</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Images in the same order</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">F</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">F²</text>
+</svg>
+<figcaption>Each column keeps one name for an entire coset. An extra full turn has no effect on any residue.</figcaption>
+</figure>
+</details>
+<p class="reason">The multiplication law is only part of the job. A label assigned to a quotient must give the same answer on every representative. Next, make Lean insist on that premise.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare 1/25, 15 and 625 in the same extension. Give the common action if there is one. Can you distinguish the three inputs by applying their automorphisms to additional elements of L?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce the depths rather than the visible numerators modulo 3.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The depths are −2, 1 and 4. All are congruent to 1 modulo 3, so the three images equal F. Their ratios are norms. No further test in this same extension can separate identical automorphisms.</p>
+<p class="answer-note">Reducing the numbers themselves modulo 3 would mix the residue characteristic 5 with the order 3 of the quotient.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a></p>
+
+<div class="book-links">
+<a href="the-norm-subgroup-at-one-place.html">Review · 1258 · Can divisibility alone solve a norm equation?</a>
+<a href="what-the-norm-kernel-remembers.html">Previous · 1261 · Can a subgroup name a field extension?</a>
+<a href="labels-that-survive-the-quotient.html">Next · 1263 · What must a function forget to descend?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

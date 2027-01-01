@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precision and completion · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1300 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XIII · Unit 121</p>
+<h1>Precision and completion</h1>
+<p>Completing the rationals at a prime changes the geometry of closeness. A calculation modulo a prime power is one stage of a possible infinite object. The word possible matters when a branch can die.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../reciprocity-book.html#unit-121">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="signed-precision">
+<h3>The depth of a rational error</h3>
+<p>For a prime p, write a nonzero rational as pⁿ times a fraction whose numerator and denominator are prime to p. Its depth vₚ is n. Set vₚ(0) = ∞.</p>
+<p class="illustration">The error 75/2 has depth two at 5 and depth −1 at 2. The same error earns two different reports.</p>
+<p><a href="../which-error-is-smaller.html">Apply it · 1201 · Which approximation to a root wins?</a></p>
+</article>
+<article class="card" id="shared-digit-ball">
+<h3>A closed p-adic ball</h3>
+<p>The ball of radius p⁻ⁿ about a consists of the points x with vₚ(x − a) at least n. For integral inputs it is one residue class modulo pⁿ.</p>
+<p class="illustration">At 3, both 4 and 13 describe the ball 4 modulo 9. Passing to modulo 27 separates them.</p>
+<p><a href="../a-ball-made-of-digits.html">Apply it · 1202 · Can a ball have two centers?</a></p>
+</article>
+<article class="card" id="lean-depth-order">
+<h3>Reversing the order of precision</h3>
+<p>A distance scale reverses depth order. A lower bound by the smaller depth becomes an upper bound by the larger distance. The Lean model records this order with integer scores.</p>
+<p class="illustration">Depths 2 and 3 have scores −2 and −3. Any depth at least 2 has score at most −2.</p>
+<p><a href="../turning-depth-around.html">Apply it · 1203 · Why does a lower bound become an upper bound?</a></p>
+</article>
+<article class="card" id="cauchy-ledger">
+<h3>Stabilization at every precision</h3>
+<p>A sequence of integers is p-adically Cauchy if for every positive n there is a tail on which all terms have the same residue modulo pⁿ. The tail may depend on n.</p>
+<p class="illustration">The partial sums of 1 + 5 + 25 + … are eventually 6 modulo 25 and eventually 31 modulo 125.</p>
+<p><a href="../an-infinite-receipt.html">Apply it · 1204 · What is the last digit of an endless sum?</a></p>
+</article>
+<article class="card" id="local-unit-gate">
+<h3>The valuation ring of a completion</h3>
+<p>In the completed field ℚₚ the elements with nonnegative valuation form ℤₚ. Its units have valuation zero. Those of positive valuation, together with zero, form the unique maximal ideal pℤₚ.</p>
+<p class="illustration">At 5 the number 1/4 lies in the ring. The number 1/5 has valuation −1, so it lies outside.</p>
+<p><a href="../who-can-be-divided-out.html">Apply it · 1205 · Why can 4 divide 1 when 5 cannot?</a></p>
+</article>
+<article class="card" id="lean-three-reductions">
+<h3>Checking a chain of reductions</h3>
+<p>At three moduli p, p² and p³, the middle representative must agree with the lowest one modulo p and the highest one modulo p². Comparing the two ends alone misses a condition.</p>
+<p class="illustration">At 5, the list 2, 12, 57 has matching endpoints but 57 reduces to 7 modulo 25.</p>
+<p><a href="../the-incompatible-middle.html">Apply it · 1206 · Can a correct first digit hide a bad second one?</a></p>
+</article>
+<article class="card" id="linear-lift-correction">
+<h3>The simple-root correction</h3>
+<p>For f in ℤₚ[X], a root a modulo pⁿ with n ≥ 1 and f′(a) a unit has one lift modulo pⁿ⁺¹. The new digit t solves f(a)/pⁿ + tf′(a) ≡ 0 modulo p.</p>
+<p class="illustration">With f(X) = X² + 1 and a = 2 at 5 the digit solves 1 + 4t ≡ 0. It is 1, giving 7.</p>
+<p><a href="../let-the-derivative-pick.html">Apply it · 1207 · Which of five children solves the equation?</a></p>
+</article>
+<article class="card" id="newton-error-floor">
+<h3>A guaranteed precision after Newton correction</h3>
+<p>If f has integral coefficients, f(a) is divisible by pⁿ and f′(a) is a unit, the exact Newton correction has new error divisible by p²ⁿ. This is a lower bound on depth.</p>
+<p class="illustration">At a = 7 for X² + 1, subtract 50/14. The error of 24/7 is 625/49, of depth four at 5.</p>
+<p><a href="../pay-for-two-digits.html">Apply it · 1208 · Can a single division buy four correct digits?</a></p>
+</article>
+<article class="card" id="lean-lift-witness">
+<h3>A certificate for a root lift</h3>
+<p>To certify b as a lift of a root a from m to a multiple M, check b ≡ a modulo m and f(b) ≡ 0 modulo M. A stronger claim of uniqueness needs an argument.</p>
+<p class="illustration">Both 57 and 68 solve X² + 1 modulo 125. Only 57 reduces to 7 modulo 25.</p>
+<p><a href="../roots-need-two-stamps.html">Apply it · 1209 · Would you accept a perfectly good root on the wrong branch?</a></p>
+</article>
+<article class="card" id="singular-child-test">
+<h3>The next digit at a multiple root</h3>
+<p>For n ≥ 1, if f(a) ≡ 0 modulo pⁿ and p divides f′(a), all p candidate children have the same error modulo pⁿ⁺¹. At that step either all survive or none do.</p>
+<p class="illustration">For X² − 9 at 3, zero has three children modulo 9. The child zero has no child modulo 27.</p>
+<p><a href="../workshop-a-root-with-no-child.html">Apply it · 1210 · Workshop · Can a branch die after splitting?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

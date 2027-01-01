@@ -14,9 +14,10 @@ by lesson filename and origin. Opening the course on another origin may start a
 fresh progress store. Keep the original address when testing an upgrade.
 The FOLIO collection stays `tensor`. Preserve existing work IDs and the
 directory structure beneath the selected asset folder. Compare actual bytes
-with the staged catalog before relying on an export. The Synthesis and Recovery paths each have
+with the staged catalog before relying on an export. The Synthesis, Recovery and Reciprocity paths each have
 48 lessons. Follow each pair of linked 24-lesson checklists in the reader to stay
-within the 40-item limit. Check the handoff from stop 6 to stop 7.
+within the 40-item limit. Check the handoff from stop 6 to stop 7. For Reciprocity, verify that
+`reciprocity-path` leads to `reciprocity-defense` at lesson 1251.
 
 TENSOR is a single course with a root entry point. RADIX retains its own
 historical copy and earlier acceptance evidence. This repository does not

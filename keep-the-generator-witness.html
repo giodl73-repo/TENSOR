@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1276 · How do two witnesses multiply? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-10">Reciprocity path · 39 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1273 · Can an integer inequality replace π in a proof?" href="certify-a-small-norm.html#reciprocity-track">Previous · 1273</a>
+<a aria-label="Next on the Reciprocity path · 1278 · Does a square detector respect the ideal class?" href="a-sign-on-six-ideals.html#reciprocity-track">Next · 1278</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-128">Volume XIII</a>
+<a href="curriculum.html#unit-128">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1276 · From ideals to ray classes</p>
+<h1>How do two witnesses multiply?</h1>
+<p>You have proofs that two ideals are ray principal, but neither proof mentions the preferred generator in a database. To verify closure you need only extract their witnesses. Translate that argument into a theorem about images and a calculation with fractions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-ray-condition.html#lean-ray-image">Subgroup closure by witnesses</a></p>
+<p>Let A be the field’s nonzero elements and G the group of ideals away from the finite modulus, restricting A to elements of valuation zero there. Let f send a scalar to its principal ideal. Let good mean the <a href="concepts/book-ray-condition.html#ray-principal">generator conditions</a> hold. The Lean statement takes the map laws and the local closure laws as inputs.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="The two vertical arrows apply f. A proof of membership below carries a witness from the top." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Multiply the witnesses</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a,b</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ab</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">product</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">f(a), f(b)</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f(ab)</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">product</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>The two vertical arrows apply f. A proof of membership below carries a witness from the top.</figcaption>
+</figure>
+<h2>Which local identity supplies the closure law?</h2>
+<p class="math" data-tex-display="ab-1=(a-1)b+(b-1)" style="--fit:7.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mi>b</mi><mo>−</mo><mn>1</mn><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>b</mi><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ab-1=(a-1)b+(b-1)</annotation></semantics></math></span></p>
+<p>Explain why the right side remains in 𝔭ʳ locally. Give the corresponding identity for a⁻¹. How does the image argument avoid needing a canonical generator?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each allowed b is a local unit, so multiplication preserves the ideal 𝔭ʳ. For inversion use a⁻¹ − 1 = −(a − 1)/a and use that a is a unit. Products and inverses of positive real numbers are positive. The element 1 passes every test.</p>
+<p>Unpack the two existence proofs, multiply the witnesses and use the map law. The same move with one witness treats inversion. Nothing requires all generators of the resulting ideal to pass.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The gap is numerator minus denominator after reduction. Each is a multiple of five and both denominators are units." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Allowed rational generators</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">result</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">gap</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">11/6 · 16/11</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">8/3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">11/6 ÷ 16/11</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">121/96</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">25</text>
+</svg>
+<figcaption>The gap is numerator minus denominator after reduction. Each is a multiple of five and both denominators are units.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def represented {A G : Type} (f : A → G) (good : A → Prop) (x : G) :=
+  ∃ a, good a ∧ f a = x
+
+theorem image_closed {A G : Type} (f : A → G) (good : A → Prop)
+    (e : A) (mul : A → A → A) (inv : A → A)
+    (one : G) (prod : G → G → G) (rev : G → G)
+    (idLaw : f e = one) (prodLaw : ∀ a b, f (mul a b) = prod (f a) (f b))
+    (invLaw : ∀ a, f (inv a) = rev (f a)) (idOk : good e)
+    (mulOk : ∀ a b, good a → good b → good (mul a b))
+    (invOk : ∀ a, good a → good (inv a)) :
+    represented f good one ∧
+    (∀ x y, represented f good x → represented f good y →
+      represented f good (prod x y)) ∧
+    (∀ x, represented f good x → represented f good (rev x)) := by
+  refine ⟨⟨e, idOk, idLaw⟩, ?_, ?_⟩
+  · rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+    exact ⟨mul a b, mulOk a b ha hb, prodLaw a b⟩
+  · rintro _ ⟨a, ha, rfl⟩
+    exact ⟨inv a, invOk a ha, invLaw a⟩</code></pre>
+</details>
+<p class="reason">Once the subgroup is justified we can count the cosets by a map to a small residue group. The sign condition decides which units still act.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take positive fractions a/b and c/d with all entries prime to m. Assume a − b = mr and c − d = ms. Supply an integer witness for ac − bd and for b − a. Check the quotient of 11/6 by 16/11 at m = 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Add and subtract bc in the product difference. Swapping numerator and denominator reverses the first difference.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The witnesses are rc + bs and −r. For the quotient, 11 · 11 − 6 · 16 = 25 = 5 · 5. The denominator 96 is prime to 5 and the ratio is positive.</p>
+<p class="answer-note">The abstract proof checks closure of an image given the generator laws. The integer identity alone cannot enforce invertible denominators or the real signs.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf">Sutherland · MIT 18.785, Lecture 21 · Ray classes and ray class fields</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="labels-that-survive-the-quotient.html">Review · 1263 · What must a function forget to descend?</a>
+<a href="a-condition-on-the-generator.html">Previous · 1275 · Which generator survives a modulus?</a>
+<a href="six-classes-from-one.html">Next · 1277 · How can ℚ have six classes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

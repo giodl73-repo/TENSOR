@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1206 · Can a correct first digit hide a bad second one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1206 · Precision and completion</p>
+<h1>Can a correct first digit hide a bad second one?</h1>
+<p>A note carries three proposed residues, 2, 7 and 57. Someone edits the middle number to 12. The first-digit alarm stays silent. Write the Lean test that catches the edit.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#lean-three-reductions">Checking a chain of reductions</a></p>
+<p>Read the entries a, b and c modulo 5, 25 and 125. A <a href="concepts/book-adic-distance.html#cauchy-ledger">compatible list</a> satisfies b ≡ a modulo 5 and c ≡ b modulo 25. Work with integer representatives so the test also accepts negative labels. In Lean <code>%</code> with a positive divisor gives the nonnegative remainder.</p>
+<figure>
+<svg viewBox="0 0 400 203" role="img" aria-label="The first column carries two consecutive inputs. Compare the upper right entry to the lower left one before proceeding." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the adjacent edges</text>
+<rect x="14" y="53" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">57</text>
+<rect x="250" y="53" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="80" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<text x="200" y="80" font-size="16" fill="#133830" text-anchor="middle">mod 25</text>
+<line x1="82" y1="99" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="77.03" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="86.97" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="318" y1="99" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="313.03" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="322.97" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<rect x="14" y="140" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="167" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="250" y="140" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="167" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="200" y="167" font-size="16" fill="#133830" text-anchor="middle">mod 5</text>
+</svg>
+<figcaption>The first column carries two consecutive inputs. Compare the upper right entry to the lower left one before proceeding.</figcaption>
+</figure>
+<h2>Which comparison is redundant?</h2>
+<p class="math" data-tex-display="c-b=25k,\quad b-a=5j" style="--fit:8.52cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>−</mo><mi>b</mi><mo>=</mo><mn>25</mn><mi>k</mi><mo separator="true">,</mo><mspace width="1em"/><mi>b</mi><mo>−</mo><mi>a</mi><mo>=</mo><mn>5</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">c-b=25k,\quad b-a=5j</annotation></semantics></math></span></p>
+<p>Predict the result of comparing c and a modulo 5. Does passing that test guarantee both equations? Ask Lean to derive the endpoint comparison and then check the two middle labels.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Add the equations. The gap c − a is 5(5k + j), hence the remainder of c agrees with that of a. The excerpt uses the equivalent remainder conditions and integer arithmetic. For 57, 7 and 2 the gaps are 50 and 5. Both fit.</p>
+<p>The edit gives 57 − 12 = 45, which is divisible by 5 but leaves 20 modulo 25. Both 7 and 12 reduce to 2. Only 7 matches the high entry.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The low test reads the middle modulo 5. The high test compares it with the top entry modulo 25." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two logs for the same endpoints</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">middle</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">low test</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">high test</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2 = 2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">7 = 7</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2 = 2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">7 ≠ 12</text>
+</svg>
+<figcaption>The low test reads the middle modulo 5. The high test compares it with the top entry modulo 25.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem drop_middle (a b c : Int)
+    (low : b % 5 = a % 5) (high : c % 25 = b % 25) :
+    c % 5 = a % 5 := by
+  omega
+
+theorem middle_matters : (57 : Int) % 5 = 2 ∧
+    (12 : Int) % 5 = 2 ∧ (57 : Int) % 25 ≠ 12 := by decide</code></pre>
+</details>
+<p class="reason">Compatibility keeps earlier digits but says nothing about the equation. Next build a digit using a derivative and check both requirements separately.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Fix the low entry at −2 and the high entry at 68. Choose between 13 and −7 for the middle. Give a replacement for 68 that represents exactly the same high entry.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute the nonnegative remainder of −7 modulo 25.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both choices give 3 modulo 5. Since 68 leaves 18 modulo 25, choose −7, whose remainder is 18. Subtract 125 to write the same top entry as −57.</p>
+<p class="answer-note">Subtracting only 25 preserves the two reductions while changing the top residue. A correct log through three levels is still a finite check.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf">Sutherland · MIT 18.785, Lecture 8 · Complete fields and valuation rings</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="an-infinite-receipt.html">Review · 1204 · What is the last digit of an endless sum?</a>
+<a href="who-can-be-divided-out.html">Previous · 1205 · Why can 4 divide 1 when 5 cannot?</a>
+<a href="let-the-derivative-pick.html">Next · 1207 · Which of five children solves the equation?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

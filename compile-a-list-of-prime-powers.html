@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1283 · Can a negative entry name an ideal? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-129">Volume XIII</a>
+<a href="curriculum.html#unit-129">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1283 · The Artin map on ideles</p>
+<h1>Can a negative entry name an ideal?</h1>
+<p>A program receives three individual corrections to the depth of an idele. One is negative and the other two refer to the same prime. Certify that the program produces a fractional ideal before simplifying the list.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-products.html#lean-prime-power-list">Realizing a list of valuations</a></p>
+<p>Use integer labels to index distinct prime ideals. In Lean use a type I for fractional ideals and functions for the identity, multiplication and a single prime power. Supply the valuation of each operation at a selected label q. These laws are the inputs from <a href="concepts/book-local-products.html#idele-ideal-projection">ideal factorization</a>.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The two instructions at 2 add. Sorting the list would be optional and overwriting a label would lose information." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Instructions in list order</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">2 first</text>
+<rect x="222" y="55" width="132" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">5</text>
+<rect x="134" y="97" width="88" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="114" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−2</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">2 again</text>
+<rect x="178" y="139" width="44" height="22" rx="3" fill="#a44320"/>
+<text x="170" y="156" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<line x1="222" y1="45" x2="222" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The two instructions at 2 add. Sorting the list would be optional and overwriting a label would lose information.</figcaption>
+</figure>
+<h2>What does an induction on the list have to maintain?</h2>
+<p class="math" data-tex-display="v_q\left(\prod_i P_i^{n_i}\right)=\sum_{i:P_i=q} n_i" style="--fit:8.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>q</mi></msub><mrow><mo fence="true">(</mo><munder><mo>∏</mo><mi>i</mi></munder><msubsup><mi>P</mi><mi>i</mi><msub><mi>n</mi><mi>i</mi></msub></msubsup><mo fence="true">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi>q</mi></mrow></munder><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_q\left(\prod_i P_i^{n_i}\right)=\sum_{i:P_i=q} n_i</annotation></semantics></math></span></p>
+<p>At q = 2, predict the contributions while reading the list from the right. How can one argument prove both the formula for every q and the zero value away from the list?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The empty product is the unit ideal with valuation zero. Prepending a prime power adds its exponent if its label is q and adds zero otherwise. This coincides with the recursion for the sum. When q is absent every addition contributes zero.</p>
+<p>From the right the running totals at 2 are 0, −1, −1 and 2. At 5 the result is −2. In ℚ this gives (4/25). Multiplication by 25 clears the denominator. In any number field the negative powers are legitimate since nonzero ideals in the ring of integers are invertible.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="Each row starts at the empty product and takes one step for each instruction from the right." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two running totals</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Depth at 2</text>
+<rect x="39.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="70.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="103.12" y1="99" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="103.97" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="94.03" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="125.61" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="156.75" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<line x1="189.62" y1="99" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="103.97" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="94.03" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="212.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="243.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<line x1="276.12" y1="99" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="103.97" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="94.03" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="298.61" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="329.75" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Depth at 5</text>
+<rect x="39.11" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="70.25" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="103.12" y1="188" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="192.97" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="183.03" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="125.61" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="156.75" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="189.62" y1="188" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="192.97" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="183.03" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="212.11" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="243.25" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<line x1="276.12" y1="188" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="192.97" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="183.03" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="298.61" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="329.75" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+</svg>
+<figcaption>Each row starts at the empty product and takes one step for each instruction from the right.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>abbrev Instructions := List (Nat × Int)
+
+def labelTotal (q : Nat) : Instructions → Int
+  | [] =&gt; 0
+  | (p,n) :: xs =&gt; (if p = q then n else 0) + labelTotal q xs
+
+def realize {I : Type} (one : I) (mul : I → I → I)
+    (power : Nat → Int → I) : Instructions → I
+  | [] =&gt; one
+  | (p,n) :: xs =&gt; mul (power p n) (realize one mul power xs)
+
+theorem ideal_total {I : Type} (one : I) (mul : I → I → I)
+    (power : Nat → Int → I) (q : Nat) (v : I → Int)
+    (start : v one = 0) (prod : ∀ a b, v (mul a b) = v a + v b)
+    (single : ∀ p n, v (power p n) = if p = q then n else 0)
+    (xs : Instructions) : v (realize one mul power xs) = labelTotal q xs := by
+  induction xs with
+  | nil =&gt; exact start
+  | cons item xs ih =&gt;
+    obtain ⟨p,n⟩ := item
+    rw [realize, prod, single, ih, labelTotal]
+
+theorem outside_labels (q : Nat) (xs : Instructions)
+    (h : q ∉ xs.map Prod.fst) : labelTotal q xs = 0 := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons item xs ih =&gt;
+    obtain ⟨p,n⟩ := item
+    have zero : p ≠ q := by
+      intro eq
+      exact h (by simp [eq])
+    have tail : q ∉ xs.map Prod.fst := fun he =&gt; h (List.mem_cons_of_mem _ he)
+    simp [labelTotal, zero, ih tail]</code></pre>
+<div class="lab">
+<h3>Accumulate the prime instructions</h3>
+<p>Give p an exponent, issue a separate instruction at q, and adjust p again. Can the first prime disappear completely while q remains in the denominator?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First p<select>
+<option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<label>At q<select>
+<option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Second p<select>
+<option value="-1">−1</option><option value="-2">−2</option><option value="-3">−3</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Final exponents 2 and -2. Support size 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Final exponents 2 and -2. Support size 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Signed prime powers</text>
+<line x1="227.8" y1="47" x2="227.8" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">First p</text>
+<line x1="227.8" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Update p</text>
+<line x1="227.8" y1="118.25" x2="196.4" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="189.4" y="124.25" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Total p</text>
+<line x1="227.8" y1="165.75" x2="290.6" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="297.6" y="171.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Total q</text>
+<line x1="227.8" y1="213.25" x2="165" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="219.25" fill="#a44320" font-size="17" text-anchor="end">−2</text>
+</svg>
+<figcaption>Positive exponents go in the numerator and negative ones in the denominator. A zero total removes a prime from the support.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The norm of the fractional ideal records these exponents in one rational number. To recover the product formula, we also need the sizes at infinity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Prove that inserting two adjacent instructions (p,n) and (p,−n) at the beginning leaves every total unchanged. Test the list (3,−2), (2,1), (3,2) and give its exact support.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Split on whether the queried label equals p. Then compute the total at each label appearing in the test list.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>A matching label contributes n − n = 0. All other labels receive two zeros. The test list has net exponent zero at 3 and one at 2, so only 2 is in its support. It gives the ideal (2).</p>
+<p class="answer-note">A natural number in the code is a label for a supplied prime ideal. The code does not assert that every natural number is prime or construct the ideal factorization theorem.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes26.pdf">Sutherland · MIT 18.785, Lecture 26 · Ideles and profinite groups</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="forget-the-local-units.html">Previous · 1282 · How much does an ideal forget?</a>
+<a href="one-place-two-embeddings.html">Next · 1284 · Why count the one complex place twice?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b,c) {
+  const d=a+c,n=Number(d!==0)+Number(b!==0);
+  return {message:"Final exponents "+d+" and "+b+". Support size "+n+".",svg:experiment.bars("Signed prime powers",[["First p",a],["Update p",c],["Total p",d],["Total q",b]])};
+});
+</script>
+</body>
+</html>
