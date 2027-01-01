@@ -94,7 +94,7 @@ Take two routes through the later volumes. Follow the original curve from the co
 - Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
 - Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
 - Refine the [1,000 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
-- Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](../acceptance/tensor.md) and make a local checkpoint before starting the next hundred.
+- Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](ACCEPTANCE.md) and make a local checkpoint before starting the next hundred.
 
 ## The core sequence
 

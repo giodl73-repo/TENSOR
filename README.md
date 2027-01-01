@@ -1,8 +1,45 @@
 # TENSOR
 
-[Open the browser course](index.html) for [1,000 illustrated lessons](curriculum.html) and [1,000 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download all 1,000 lessons](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) · [Try the seminar](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html)
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-1000.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+How can eight points on a curve predict a coefficient in a modular form?
+Take the curve y² = x³ − x. It has eight points over both the field of five
+elements and the field of seven elements. Over the two quadratic extensions,
+the counts are 32 and 64. Work out what changed in
+[One curve](https://giodl73-repo.github.io/TENSOR/one-curve.html), [Two routes](https://giodl73-repo.github.io/TENSOR/euler-factor.html) and
+[Frobenius](https://giodl73-repo.github.io/TENSOR/frobenius.html).
+
+## Open the course
+
+[Start in your browser](https://giodl73-repo.github.io/TENSOR/) or extract the [offline ZIP](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) and open `TENSOR/index.html`.
+From a source checkout, open [index.html](index.html).
+The [curriculum](curriculum.html) includes 1,000 illustrated lessons in ten
+volumes. Use the [eight study paths](index.html#study-paths) for a shorter
+route or search the [1,000 concept cards](index.html#concepts).
+
+For progress shared across guides, serve the checkout from one address.
+Run these commands at the repository root with Python 3.12 or later.
+
+    python count_points.py 5 7
+    python -m http.server 8858 --bind 127.0.0.1
+
+The first command prints eight points twice, with traces −2 and 0.
+The second serves [the course locally](http://127.0.0.1:8858/).
+Stop it with Ctrl+C. FOLIO keeps its own record for each route.
+
+To give someone just the course, run `python package_course.py`. Extract
+`TENSOR-1000.zip` and open `TENSOR/index.html`. The exercises, guides and
+printable exams work offline. External readings need a connection.
+
+## The Grand Unified Seminar
+
+[Try the proposed seminar](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html) or open its [local copy](docs/proposals/grand-unified-seminar.html).
+Two curves agree over the quadratic extension at 17. Find a measurement that
+separates them. The draft pairs twenty readings with ten proposed meetings,
+three on geometry, and a printable oral exam. It is separate from the 1,000
+reviewed lessons and the course ZIP.
+
+## Choose a book
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -98,7 +135,7 @@ See the [teaching roadmap](roadmap.md) for the sequence from primes and zeta zer
 
 ## Run the example
 
-From the RADIX root, run `python projects/tensor/count_points.py 5 7` with Python 3. The program prints 8 points and trace −2 at 5, and 8 points and trace 0 at 7. Run it with `2` to see why this model requires an odd prime, then return to the original command.
+From the TENSOR root, run `python count_points.py 5 7` with Python 3. The program prints 8 points and trace −2 at 5, and 8 points and trace 0 at 7. Run it with `2` to see why this model requires an odd prime, then return to the original command.
 
 ## Teach the illustrated lessons
 
@@ -118,4 +155,20 @@ For the next step, read the introductions to OpenAI’s [Arithmetic tensor geome
 
 [Lessons 191–200](place-the-label.html) lead from one placed label to [an oral defense of a tensor bound](research-oral-exam.html). For the Lean dossier, start with the [pinned gln comparator](https://github.com/constantterm/gln/blob/9924a353b/comparator.json) and [read a declaration closely](a-declaration-is-a-claim.html). [Lessons 481–490](one-name-two-files.html) follow the declarations into the existence, matching and uniqueness fields. [Lessons 599–600](a-local-claim-in-the-source.html) test what a cofinite comparison says about missing factors. [Lesson 489](a-verdict-has-an-address.html) distinguishes the [dated MIT verification report](https://math.mit.edu/~drew/gln/) from a local build and the separate question of mathematical interpretation. The [optional source check](check_gln_sources.py) compares pinned Git objects, declarations and links. Record compiler and axiom checks separately from reading the source.
 
-[License](../../LICENSE.md) · [Acceptance](../acceptance/tensor.md) · [Lesson production and score gate](lesson-production.md) · [Lesson rubric](lesson-rubric.md) · [TENSOR review roles](.roles/ROLE.md) · [Current material review](review.md) · [Curriculum role review](curriculum-review.md) · [Instructor guide](instructor.html)
+## Verify a change
+
+Run `python -X utf8 check_repository.py` for the offline course checks and the
+seminar examples. The standard library is sufficient. For the browser checks,
+source comparisons, PDFs and FOLIO export, follow the
+[production instructions](lesson-production.md). See the [acceptance record](ACCEPTANCE.md)
+for the exact inputs and results. The scores describe editorial review.
+Classroom testing and independent proof review remain open.
+
+[Course history](docs/course-history.md) · [Product plan](PRODUCT_PLAN.md) · [How to contribute](CONTRIBUTING.md) · [Working agreements](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md)
+
+## License
+
+TENSOR by Gio Della-Libera began in [RADIX](https://github.com/giodl73-repo/RADIX).
+The software uses the MIT License. Original course content uses CC BY-NC 4.0.
+Commercial use of the content requires separate written permission. External works
+and dependencies keep their own terms. See the [scoped license](LICENSE.md).

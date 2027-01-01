@@ -1,0 +1,50 @@
+name: Course
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Verify course and offline edition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify lessons, examples, documentation, seminar and download
+        run: python3 -X utf8 check_repository.py --site .local/site
+      - name: Check the staged download and tracked files
+        run: |
+          (cd .local/site && sha256sum -c TENSOR-1000.zip.sha256)
+          git diff --check
+          git diff --exit-code
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name == 'push' && github.repository == 'giodl73-repo/TENSOR'
+        with:
+          path: .local/site
+
+  deploy:
+    name: Publish course
+    needs: check
+    if: github.event_name == 'push' && github.repository == 'giodl73-repo/TENSOR' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

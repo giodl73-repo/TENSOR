@@ -55,7 +55,7 @@ def sources(directory):
         elif directory:
             data = (directory / path).read_bytes()
         else:
-            request = Request(RAW + path, headers={"User-Agent": "RADIX-TENSOR-reading-check"})
+            request = Request(RAW + path, headers={"User-Agent": "TENSOR-reading-check"})
             with urlopen(request, timeout=60) as response:
                 data = response.read(24 * 1024 * 1024)
         require(hashlib.sha256(data).hexdigest() == FILES[path]["sha256"], f"Review the bytes of {path}")

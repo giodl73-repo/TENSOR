@@ -15,9 +15,9 @@ These are editorial review lenses for TENSOR. The named inspirations point to pu
 
 Use the [lesson production workflow](../lesson-production.md) to record scores and run the curriculum check.
 
-1. Record the RADIX base, the lesson and fixture, and any source revision.
+1. Record the TENSOR revision, the lesson and fixture, and any source revision.
 2. Score the page with the [lesson rubric](../lesson-rubric.md). Apply the relevant teaching lenses to its example, visual, and exercise. Apply both evidence and browser checks when those surfaces change.
 3. Record each finding with a page or section, a proposed edit, and a way to tell whether it worked.
 4. Resolve mathematical errors and broken lesson paths before using the lesson. Record classroom timing and advanced proof review as pending until observed.
 
-See the [original material review](../review.md), [curriculum review](../curriculum-review.md), [instructor guide](../instructor.html), [teaching roadmap](../roadmap.md), and [RADIX review panel](../../../.roles/ROLE.md).
+See the [original material review](../review.md), [curriculum review](../curriculum-review.md), [instructor guide](../instructor.html), [teaching roadmap](../roadmap.md), and [acceptance record](../ACCEPTANCE.md).

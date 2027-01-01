@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Grand Unified Seminar · TENSOR</title>
+<style>:root{--paper:#f7f4ea;--white:#fffef9;--ink:#143830;--muted:#405c53;--line:#c0cdc3;--green:#006651;--russet:#9c4324;--cream:#fbf8eb;--pale:#e5efe5;--serif:Georgia,serif}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);font:1.045rem/1.57 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}p{margin:.58rem 0 .95rem}a{color:var(--green);text-underline-offset:.18em;text-decoration-thickness:.07em}a:hover{text-decoration-thickness:.14em}em{font-weight:400}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #bd681a;outline-offset:4px}
+[hidden]{display:none!important}.skip{position:absolute;top:-10rem;background:var(--white);color:var(--ink);padding:1rem}.skip:focus{top:0;left:1rem;z-index:4}.shell{max-width:66rem;padding-inline:clamp(1rem,4.8vw,3.8rem);margin:auto}header,footer{background:#103b32;color:var(--cream)}
+nav,.intro,.sectiontop,.exam-caption,.byline,footer .shell,.controls,.exam-equations,.numbers,.reads{display:flex;align-items:center;justify-content:space-between;gap:.65rem 1.2rem;flex-wrap:wrap}
+nav{padding-block:1rem;border-bottom:1px solid #97b6a455;font-size:.89rem}header a,footer a{color:inherit}.brand{margin-right:auto;font-weight:730;letter-spacing:.14em;text-decoration:none}.brand span{font:1.38rem Georgia;vertical-align:-.05em;color:#f3c584}
+.intro{padding:clamp(2rem,5.2vw,4.2rem) 0;display:grid;grid-template-columns:1.55fr 1fr;gap:2rem}.eyebrow,.flag{letter-spacing:.12em;font-size:.74rem;text-transform:uppercase;font-weight:730;color:var(--russet);margin:0 0 .65rem}header .eyebrow{color:#f2c989}.flag{color:var(--green);padding:.22rem .65rem;border:1px solid #85aa95;border-radius:4rem;margin:0}
+h1,h2,h3,.thread p{font:normal 2rem/1.08 var(--serif);margin:0;letter-spacing:-.023em}h1{font-size:clamp(3rem,6vw,5rem);max-width:14ch;line-height:1.02}h2{font-size:clamp(2rem,4.4vw,2.85rem)}h3{font-size:clamp(1.5rem,2.7vw,1.96rem);line-height:1.14}.thread{border-left:1px solid #658879;padding-left:1.7rem;color:#dfebdf}.thread p{font-size:1.65rem;color:var(--cream);margin-bottom:.88rem;line-height:1.18}.thread em{display:block;color:#f3c584}
+section{padding-block:clamp(2.1rem,4.5vw,3.6rem);border-top:1px solid #96ab9f;scroll-margin:0}section:first-child{border:0}.lede{font:1.27rem/1.5 var(--serif);max-width:67ch;margin:1.08rem 0 1.45rem}.lab{background:var(--white);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}.controls{background:#ebefe5;padding:.75rem clamp(.7rem,2.8vw,1.65rem);border-bottom:1px solid var(--line)}
+fieldset{padding:0;display:flex;flex-wrap:wrap;align-items:center;border:0;margin:0;gap:.46rem;min-width:0}
+legend{float:left;font-size:.94rem;font-weight:650;padding:0 1rem 0 0}label{position:relative}label input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span,button{font:inherit;font-weight:630;border-radius:.38rem;border:1px solid #9eb8ab;color:var(--ink);background:var(--white);min-height:2.65rem;min-width:2.85rem;display:inline-flex;align-items:center;justify-content:center}
+input:checked+span{color:#fffef6;background:var(--green);border-color:var(--green)}input:hover+span{border-color:var(--ink)}button{cursor:pointer;font-size:.91rem;padding:.48rem .88rem}button:hover{background:#deecdc}.secondary{border-color:#769689}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:1.45rem 1rem .5rem}figure{margin:0;text-align:center;min-width:0}figcaption,.formula,.exam-equations{font:1.4rem/1.3 var(--serif)}figcaption span{display:inline-flex;justify-content:center;align-items:center;vertical-align:middle;width:1.75rem;height:1.75rem;font:700 .93rem system-ui;color:#fff;border-radius:50%;margin-right:.41rem;background:var(--green)}
+.c0{color:var(--green)}.c1{color:var(--russet);border-left:1px solid var(--line)}.c1 figcaption span{border-radius:.18rem;background:var(--russet)}figure svg{display:block;width:100%;max-width:19.1rem;margin:.65rem auto .3rem;overflow:visible}.numbers{justify-content:center;gap:0 1rem;font-variant-numeric:tabular-nums}.numbers b{font-size:1.18rem}.numbers span{color:var(--ink)}.legend,.byline,.source,.more{font-size:.92rem;color:var(--muted)}
+.legend{margin:.7rem 1rem 1.16rem;text-align:center}.finding,.give{margin:0;padding:.95rem 1.4rem;background:var(--pale)}.finding{font-weight:550}.extension{margin:0 1.4rem}summary{cursor:pointer;color:var(--green);padding:.8rem 0;font-weight:620;line-height:1.4}summary:hover{text-decoration:underline;text-underline-offset:.22rem}details[open]>summary{color:var(--ink)}.paper{padding-inline:.1rem}details>div{padding-bottom:.8rem}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;max-width:39rem;background:var(--white)}caption{text-align:left;font-weight:650;padding-bottom:.55rem}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.43rem .76rem}th:first-child{text-align:left}thead{background:var(--pale)}
+.byline{display:block;max-width:72ch;margin-bottom:1.9rem}.meeting{display:grid;grid-template-columns:5.6rem 1fr;border-top:1px solid var(--line);padding:1.85rem 0 1rem;gap:.9rem}.meeting:last-child{padding-bottom:0}.number{font:3.1rem/1 Georgia,serif;font-variant-numeric:lining-nums;color:var(--green)}.copy{min-width:0}.copy>p{max-width:72ch}.reads{justify-content:flex-start;align-items:baseline;gap:.3rem 1.1rem;font-size:.93rem}
+.reads strong{color:var(--muted)}.reads a{max-width:40ch}.task{margin-top:.5rem}.task>p{max-width:72ch}.give{border-left:3px solid var(--green);padding:.8rem 1rem}.key{background:var(--white);border:1px solid var(--line);padding:0 1.1rem;border-radius:.56rem;margin:.9rem 0}.key p{margin:.6rem 0}.key summary{color:#884022}.more{margin-top:.9rem}.exam-caption{margin-bottom:.77rem}.exam-equations{max-width:33rem;gap:.85rem}.exam-equations p{margin:.2rem 0 1rem}.exam-equations strong{color:var(--russet)}.questions{padding-left:1.4rem;max-width:73ch}.questions li{margin:0 0 .95rem;padding-left:.7rem}.questions li::marker{color:var(--russet);font-weight:bold}.clue{margin-top:.72rem}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.9rem;margin-top:1.65rem}.notes h3{font-size:1.37rem;line-height:1.2}.notes p{font-size:.97rem}.source{border-top:1px solid var(--line);padding-top:.8rem}footer .shell{padding-block:1.5rem;font-size:.95rem}
+@media(max-width:48rem){
+.intro,.notes{grid-template-columns:1fr;gap:1rem}.intro{padding-block:2rem}.thread{padding:0;border:0}.thread p{font-size:1.45rem}.thread em{display:inline}.meeting{grid-template-columns:1fr;gap:.47rem}.number{display:none}.notes{gap:.5rem}nav{font-size:.85rem;gap:.52rem .9rem;justify-content:flex-start}.brand{width:100%;margin:0}.reads{display:grid}.legend{font-size:.88rem}}
+@media(max-width:39rem){
+.plots{grid-template-columns:1fr;gap:1.3rem}.c1{border-left:0;border-top:1px solid var(--line);padding-top:1.24rem}legend{width:100%;padding:0 0 .35rem}figure svg{max-width:16rem}.flag{display:none}.lab{border-radius:.66rem}th,td{padding:.4rem .22rem;font-size:.92rem}.extension{margin:0 1rem}.finding{padding:.85rem 1rem}h1{font-size:clamp(2.4rem,10vw,3.65rem)}.formula{font-size:1.18rem}.controls{gap:.6rem}label span{min-width:2.46rem}.exam-equations{font-size:1.23rem}}
+@page{size:A4;margin:17mm}
+@media print{
+*{color:black!important;background:white!important;box-shadow:none!important}body{font:11pt/1.36 Georgia,serif}.shell{max-width:none;padding:0}
+nav,button,.skip,.controls,footer,.flag,.number,.key,.clue,.task,.extension,.paper,.thread,.source,.byline{display:none!important}
+section{padding:1rem 0}.intro{display:block;padding:0}h1{font-size:28pt;max-width:100%}h2{font-size:22pt}h3{font-size:15pt}.eyebrow{font:700 9pt system-ui;margin:0 0 .2rem}.lede{font-size:12pt;margin:.7rem 0}.meeting{display:block;padding:.72rem 0;break-inside:avoid}.copy>p{margin:.5rem 0}.reads,.legend{font-size:10pt}.reads a{max-width:none}.plots{grid-template-columns:1fr 1fr}.c1{border-left:1px solid #777;border-top:0;padding-top:0}figure svg{max-width:14rem}.lab{break-inside:avoid}.lab figcaption span{display:inline}.finding{padding:1rem;border-top:1px solid #777}.give{padding:.6rem}
+#plan,#exam{break-before:page}#exam{border-top:0;padding-top:0}#exam:after{display:block;content:"Ask the examiner for the observed tensor trace after question 2.   ·   TENSOR   /   Seminar proposal   /   CC BY-NC 4.0   /   Gio Della-Libera";font-size:9pt;margin-top:1cm}#exam .give{font-size:10pt}#teach{break-inside:avoid}.notes{grid-template-columns:1fr;gap:.42rem;margin-top:.8rem}.notes p{font-size:10.7pt;margin:.3rem 0}.student header,.student main>section:not(#exam){display:none}.student #exam{break-before:auto}.student #exam p,.student #exam li{line-height:1.46}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to the experiment</a>
+<header>
+<div class="shell">
+<nav aria-label="Seminar sections"><a class="brand" href="#main"><span aria-hidden="true">⊗</span> TENSOR</a><a href="#lab">Experiment</a><a href="#plan">Ten meetings</a><a href="#exam">Oral exam</a><a href="#teach">Teaching notes</a></nav>
+<div class="intro"><div><p class="eyebrow">Syllabus proposal &nbsp; / &nbsp; Lessons 1001–1010</p>
+<h1>The Grand Unified Seminar</h1></div>
+<div class="thread"><p>Two curves agree. <em>What do we really know?</em></p>
+<div>Follow one missing sign through geometry, Fourier coefficients and tensor products. Then put a research claim to the test.</div></div></div>
+</div></header>
+<main id="main" class="shell">
+<section id="lab">
+<div class="sectiontop"><div><div class="eyebrow">An experiment for the first meeting</div><h2>Eight points on each curve</h2></div><span class="flag">Try it &nbsp; · &nbsp; 5 min</span></div>
+<p class="lede">At five, both curves have eight points. Try seven. Before trying seventeen, predict whether you expect another tie. Then find out what happens when you enlarge the field.</p>
+<div class="lab">
+<div class="controls" hidden id="controls"><fieldset><legend>Choose a prime</legend>
+<label><input type="radio" name="prime" value="5" checked><span>5</span></label>
+<label><input type="radio" name="prime" value="7"><span>7</span></label>
+<label><input type="radio" name="prime" value="17"><span>17</span></label>
+<label><input type="radio" name="prime" value="13"><span>13</span></label></fieldset>
+<button type="button" id="reset">Start over</button></div>
+<noscript><p class="give">The first diagram uses five. Open the paper exercise below to compare all four primes.</p></noscript>
+<div id="plots" class="plots"><figure class="c0"><figcaption><span>A</span> y² = x³ − x</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curve A has 7 affine points over the field with 5 elements." viewBox="0 0 260 218"><g stroke="#c8d4cb" fill="none" stroke-width="0.9"><path d="M45.0 17V190M45 190.0H218"/><path d="M88.25 17V190M45 146.75H218"/><path d="M131.5 17V190M45 103.5H218"/><path d="M174.75 17V190M45 60.25H218"/><path d="M218.0 17V190M45 17.0H218"/></g><g text-anchor="middle" font-size="12" fill="#435951"><text x="45.0" y="210">0</text><text x="28" y="194.0">0</text><text x="131.5" y="210">2</text><text x="28" y="107.5">2</text><text x="218.0" y="210">4</text><text x="28" y="21.0">4</text><text x="46" y="10" font-style="italic">y</text><text x="234" y="194" font-style="italic">x</text></g><g fill="currentColor" stroke="white" stroke-width=".85"><circle cx="45.0" cy="190.0" r="5.7"/><circle cx="88.25" cy="190.0" r="5.7"/><circle cx="131.5" cy="146.75" r="5.7"/><circle cx="131.5" cy="17.0" r="5.7"/><circle cx="174.75" cy="103.5" r="5.7"/><circle cx="174.75" cy="60.25" r="5.7"/><circle cx="218.0" cy="190.0" r="5.7"/></g></svg><div class="numbers"><b>8 points</b><span>Trace −2</span></div></figure><figure class="c1"><figcaption><span>B</span> y² = x³ − 121x</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curve B has 7 affine points over the field with 5 elements." viewBox="0 0 260 218"><g stroke="#c8d4cb" fill="none" stroke-width="0.9"><path d="M45.0 17V190M45 190.0H218"/><path d="M88.25 17V190M45 146.75H218"/><path d="M131.5 17V190M45 103.5H218"/><path d="M174.75 17V190M45 60.25H218"/><path d="M218.0 17V190M45 17.0H218"/></g><g text-anchor="middle" font-size="12" fill="#435951"><text x="45.0" y="210">0</text><text x="28" y="194.0">0</text><text x="131.5" y="210">2</text><text x="28" y="107.5">2</text><text x="218.0" y="210">4</text><text x="28" y="21.0">4</text><text x="46" y="10" font-style="italic">y</text><text x="234" y="194" font-style="italic">x</text></g><g fill="currentColor" stroke="white" stroke-width=".85"><rect x="39.3" y="184.3" width="11.4" height="11.4" rx="0.7"/><rect x="82.55" y="184.3" width="11.4" height="11.4" rx="0.7"/><rect x="125.8" y="141.05" width="11.4" height="11.4" rx="0.7"/><rect x="125.8" y="11.3" width="11.4" height="11.4" rx="0.7"/><rect x="169.05" y="97.8" width="11.4" height="11.4" rx="0.7"/><rect x="169.05" y="54.55" width="11.4" height="11.4" rx="0.7"/><rect x="212.3" y="184.3" width="11.4" height="11.4" rx="0.7"/></g></svg><div class="numbers"><b>8 points</b><span>Trace −2</span></div></figure></div>
+<p class="legend" id="legend">Each mark is a solution modulo 5. Both totals include one additional point at infinity.</p>
+<p role="status" class="finding" id="finding">At 5, the two equations reduce to the same equation. The count alone hides this reason for agreement.</p>
+<details class="extension" id="reveal"><summary>Test the same curves over larger fields</summary>
+<div><p>Take the trace a = p + 1 − N₁. Calculate the next trace by t₂ = a² − 2p, then t₃ = a³ − 3pa. At degree r the count is Nᵣ = pʳ + 1 − tᵣ.</p>
+<div class="tablebox"><table><caption id="extend">Point counts at 5</caption><thead><tr><th scope="col">Field size</th><th scope="col">A</th><th scope="col">B</th><th scope="col">A − B</th></tr></thead>
+<tbody id="counts"><tr><th scope="row">5</th><td>8</td><td>8</td><td>0</td></tr><tr><th scope="row">25</th><td>32</td><td>32</td><td>0</td></tr><tr><th scope="row">125</th><td>104</td><td>104</td><td>0</td></tr></tbody></table></div>
+<p id="takeaway">The common trace is −2. Its first three power sums are −2, −6 and 22. Every later count agrees as well.</p></div></details>
+</div>
+<details class="paper"><summary>Do it on paper with all four primes</summary>
+<div><p>For each input x count zero, one or two outputs y. Remember infinity. Each pair below lists curve A first. Cover the last two columns and predict which differences will disappear.</p>
+<div class="tablebox"><table><caption>Counts over the first three extensions</caption>
+<thead><tr><th scope="col">p</th><th scope="col">N₁</th><th scope="col">N₂</th><th scope="col">N₃</th></tr></thead>
+<tbody><tr><th scope="row">5</th><td>8, 8</td><td>32, 32</td><td>104, 104</td></tr>
+<tr><th scope="row">7</th><td>8, 8</td><td>64, 64</td><td>344, 344</td></tr>
+<tr><th scope="row">17</th><td>16, 20</td><td>320, 320</td><td>5,008, 4,820</td></tr>
+<tr><th scope="row">13</th><td>8, 20</td><td>160, 160</td><td>2,216, 2,180</td></tr></tbody></table></div>
+<p>At 17, the traces are 2 and −2. Squaring loses a sign. The third power restores it. At seven the zero trace already hid the twist.</p></div></details>
+</section>
+<section id="plan">
+<div class="sectiontop"><div><p class="eyebrow">Proposed teaching sequence</p><h2>One case across ten meetings</h2></div><button class="secondary" id="expand" type="button" hidden>Show all challenges</button></div>
+<p class="lede">This is a review for learners who have already worked with curves, linear maps, modular forms and local factors. Revisit two lessons before each meeting. Use the extra links where a proof or a definition needs a second look.</p>
+<p class="byline">The twenty readings already exist. Each proposed lesson adds a question that needs more than one subject to answer. The numbers are provisional.</p>
+<article id="s1" class="meeting">
+<div class="number" aria-hidden="true">01</div><div class="copy">
+<div class="eyebrow">Arithmetic &nbsp; / &nbsp; Proposed 1001</div>
+<h3>How many observations would convince you?</h3>
+<p>Two curves give eight points at five and eight at seven. A colleague says they must give the same count at every good prime. Pick a test that could change your mind.</p>
+<div class="reads"><strong>Before class</strong><a href="../../one-curve.html">27 · One curve over several fields</a><a href="../../trace-of-a-square.html">105 · Two meanings of the second coefficient</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Count each curve at 17 by hand in pairs. One partner counts the dots, the other predicts the second extension from the trace. An archivist gives you only the count 320 over the field of size 289. Recover every possible base trace and ask for one extra measurement.</p><p class="give"><strong>Bring back</strong> A pair of possible counts, with one question that separates them.</p>
+<div class="more">For help &nbsp; <a href="../../frobenius.html">33 · Frobenius counts by fixing points</a> &nbsp; · &nbsp; <a href="../../two-eights.html">101 · Eight points, two different traces</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>Write a = 18 − N₁. Since N₂ = 18² − a², the archive gives a² = 4. Both 16 and 20 work as base counts. The trace of the third power is a³ − 51a. It changes sign, giving counts 5,008 and 4,820. A count at degree one or three settles which record you have.</p></div></details></details></div></article><article id="s2" class="meeting">
+<div class="number" aria-hidden="true">02</div><div class="copy">
+<div class="eyebrow">Analysis &nbsp; / &nbsp; Proposed 1002</div>
+<h3>Can a wave remember a sign?</h3>
+<p>At 17 the two traces differ by a sign. Follow the traces through successive field extensions. Then look at an oscillation coming from a pair of zeta zeros.</p>
+<div class="reads"><strong>Before class</strong><a href="../../zeta-waves.html">19 · Waves in the primes</a><a href="../../an-exact-wave.html">458 · Can a single angle predict every extension?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Plot the first four normalized traces for both curves. Your partner sees only even steps. Can they tell the plots apart? Next put one zeta-zero term on a log axis. Label the horizontal variable on each plot and specify which prediction is exact.</p><p class="give"><strong>Bring back</strong> Two labeled plots and an explanation of why one pair of zeros cannot reconstruct a prime-counting staircase.</p>
+<div class="more">For help &nbsp; <a href="../../one-zero-pair.html">18 · One pair of zeros as a wave</a> &nbsp; · &nbsp; <a href="../../three-spectra.html">89 · Compare three meanings of spectrum</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>For the first curve, t₀ = 2, t₁ = 2 and tᵣ = 2tᵣ₋₁ − 17tᵣ₋₂. The next three traces are −30, −94 and 322. Divide each tᵣ by 17<sup>r/2</sup>. For the second curve each normalized value gains the factor (−1)<sup>r</sup>. Even observations hide the change.</p><p>The first axis counts whole extensions. The second axis is log x. A zero β + iγ gives an oscillating term with frequency γ in that variable. A finite selection illustrates only part of the explicit formula. The curve recurrence gives all the counts for this good prime.</p></div></details></details></div></article><article id="s3" class="meeting">
+<div class="number" aria-hidden="true">03</div><div class="copy">
+<div class="eyebrow">Modularity &nbsp; / &nbsp; Proposed 1003</div>
+<h3>Can a modular form predict the first disagreement?</h3>
+<p>Give the point counters and the modular-form readers different sheets. One team works with the curve equations. The other works with Fourier coefficients and a quadratic character.</p>
+<div class="reads"><strong>Before class</strong><a href="../../workshop-all-odd-primes.html">430 · Defend the match at every odd prime</a><a href="../../workshop-a-family-of-matches.html">500 · Defend a family of twisted matches</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>For the second curve use the signed twist d = −11. In the first team substitute x = d·u. In the second, multiply the coefficient of η(4z)²η(8z)² at p by the square character of p modulo 11. Test 5, 7 and 17. Exchange the prediction at 13 before counting.</p><p class="give"><strong>Bring back</strong> Two independent derivations of the same sign rule and a list of the primes this argument leaves aside.</p>
+<div class="more">For help &nbsp; <a href="../../euler-factor.html">47 · Two routes to one Euler factor</a> &nbsp; · &nbsp; <a href="../../workshop-prove-the-prime-match.html">400 · Teach the match at infinitely many primes</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>Substitution scales u³ − u by d³. Its square character is the character of d. Quadratic reciprocity gives (−11/p) = (p/11) for odd p other than 11. At five the sign is positive. At seven it is negative but the trace is zero. At seventeen it reverses 2. At thirteen it reverses 6, so the expected counts are 8 and 20.</p><p>The general argument uses the original curve’s modular match and the twist formula. The checks alone would leave infinitely many primes untested. Two and eleven need separate local analysis.</p></div></details></details></div></article><article id="s4" class="meeting">
+<div class="number" aria-hidden="true">04</div><div class="copy">
+<div class="eyebrow">Local to global &nbsp; / &nbsp; Proposed 1004</div>
+<h3>Can one deleted prime change a conclusion about zeros?</h3>
+<p>Delete the factor at seven from the first curve’s L-function. A reader says the resulting product has exactly the same zeros. Another says the deletion could force a new zero at the center.</p>
+<div class="reads"><strong>Before class</strong><a href="../../the-weight-two-reflection.html">580 · Defend the completed function</a><a href="../../workshop-defend-the-missing-factor.html">920 · Audit a product with one prime omitted</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Use the unitary variable u = s − ½. At seven the trace is zero. Write the polynomial by which deletion multiplies the original function. Locate its zeros by taking absolute values. Separately, state what a negative reflection sign would force for a completed function regular at the center.</p><p class="give"><strong>Bring back</strong> A sketch showing the center, the possible new zeros and one conclusion that requires a global theorem.</p>
+<div class="more">For help &nbsp; <a href="../../a-central-value-defense.html">600 · Can one curve tell the whole story?</a> &nbsp; · &nbsp; <a href="../../workshop-two-proofs-of-one.html">980 · What exactly did we prove twice?</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>Removing the reciprocal factor multiplies the function by 1 + 7<sup>−2u</sup>. A zero requires |7<sup>−2u</sup>| = 1, so Re u = 0. At u = ½ the multiplier is 8/7. Vanishing orders inside Re u &gt; 0 are unchanged. The comparison uses the continued function wherever the original product no longer converges.</p><p>A negative sign forces a central zero in a regular self-dual example. It does not fix its order. The reflection sign comes from the completed function. A finite table of local matches supplies neither that sign nor the continuation.</p></div></details></details></div></article><article id="s5" class="meeting">
+<div class="number" aria-hidden="true">05</div><div class="copy">
+<div class="eyebrow">Geometry I · Hecke and Frobenius &nbsp; / &nbsp; Proposed 1005</div>
+<h3>When does a number become a line?</h3>
+<p>The sign that disappeared over a quadratic extension is useful again. On the projective line over a finite field, label a line bundle by its degree n. Compare the functions 1 and (−1)ⁿ.</p>
+<div class="reads"><strong>Before class</strong><a href="../../geometric-langlands-question.html">83 · The geometric Langlands question</a><a href="../../a-moving-line-on-the-curve.html">465 · How can Frobenius close a path with different endpoints?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Choose the convention L ↦ L(x). At a closed point x of degree r this sends n to n + r. Compute the two eigenvalues for shifts by one and two. Give a one-dimensional space U an action by −1. Use its powers to model the second rule. What prevents a lone positive modification from closing a shtuka?</p><p class="give"><strong>Bring back</strong> A diagram with two consecutive modifications and a separate arrow for parameter Frobenius. Mark where the model stops.</p>
+<div class="more">For help &nbsp; <a href="../../geometric-hecke-duality.html">82 · Dual groups and geometric Hecke data</a> &nbsp; · &nbsp; <a href="../../workshop-a-return-is-extra-data.html">470 · Connect a Hecke step to a return</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>The constant function always has eigenvalue 1. The sign function acquires (−1)<sup>r</sup>, so even shifts cannot distinguish them. Assign U<sup>⊗n</sup> to degree n, using duals for negative powers. A shift by r adds the factor U<sup>⊗r</sup>. Two shifts give the same factor as one shift by their sum.</p><p>Parameter Frobenius preserves degree, so one positive change cannot close the chain. Balancing the degree removes only that obstruction. A closing isomorphism is still data. Our indexed lines illustrate a tensor rule. An actual Hecke eigensheaf needs a sheaf on the moduli of bundles and compatible identifications as the modification points vary.</p></div></details></details></div></article><article id="s6" class="meeting">
+<div class="number" aria-hidden="true">06</div><div class="copy">
+<div class="eyebrow">Geometry II · Geometric Satake &nbsp; / &nbsp; Proposed 1006</div>
+<h3>Why do eighteen paths produce one determinant line?</h3>
+<p>A two-step lattice change over a field of size 17 can return to the scalar endpoint in 18 ways. In the geometric calculation a single determinant summand appears. Reconcile the numbers.</p>
+<div class="reads"><strong>Before class</strong><a href="../../square-workshop.html">230 · Recover the missing mixed term</a><a href="../../which-group-receives-the-sheaf.html">818 · Why does a lattice modification produce a representation of the dual group?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Count the possible intermediate lines in a two-dimensional space. Then use the supplied geometric Satake correspondence over the complex numbers to read the two-step convolution. Take the curve trace 2 and determinant 17. Sort the four ordered root products into the two representation summands.</p><p class="give"><strong>Bring back</strong> A table separating a count of points, a multiplicity, a vector-space dimension and a trace. Circle every value unchanged by the twist.</p>
+<div class="more">For help &nbsp; <a href="../../put-weights-on-the-four-classes.html">817 · Can four cohomology classes carry a tensor square?</a> &nbsp; · &nbsp; <a href="../../workshop-where-the-extra-q-goes.html">820 · Recover a tensor square from a path count</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>There are (17² − 1)/16 = 18 lines. The corresponding complex projective line has a single top-dimensional component. In this example geometric Satake gives V ⊗ V = Sym²V ⊕ ∧²V, of dimensions 3 and 1. The determinant occurs once. Counting finite points alone cannot establish the correspondence.</p><p>With α + β = 2 and αβ = 17, the symmetric trace is α² + αβ + β² = −13. The exterior trace is 17. Together they give 4, while the trace of the squared action is −30. Changing both root signs preserves every product. The multiplicity statement uses geometric Satake. A global Hecke eigensheaf requires additional work.</p></div></details></details></div></article><article id="s7" class="meeting">
+<div class="number" aria-hidden="true">07</div><div class="copy">
+<div class="eyebrow">Geometry III · Hitchin &nbsp; / &nbsp; Proposed 1007</div>
+<h3>What can a spectral curve forget?</h3>
+<p>Fix a local coordinate t over the complex numbers and suppress the common differential dt. Compare two Higgs fields with the same spectral equation λ² = t².</p>
+<div class="reads"><strong>Before class</strong><a href="../../same-fiber-different-action.html">187 · Zero matrix or hidden motion?</a><a href="../../line-bundle-on-cover.html">189 · What is still free after fixing the curve?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Take A = diag(t, −t) and B with rows (0, t²) and (1, 0). At t ≠ 0, build a change of basis using eigenvectors of B. Move to t = 0. Would recording the two eigenvalues everywhere have warned you exactly how the matrices differ?</p><p class="give"><strong>Bring back</strong> A sketch of the two sheets, an explicit basis away from their crossing and an explanation of what data a smooth spectral cover would still need.</p>
+<div class="more">For help &nbsp; <a href="../../hitchin-map-coefficients.html">86 · The Hitchin map</a> &nbsp; · &nbsp; <a href="../../spectral-report.html">190 · Diagnose a spectral cover</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>The columns (t, 1) and (−t, 1) diagonalize B for t ≠ 0. Their determinant is 2t. At the crossing, A has rank zero and B has rank one. No invertible change of basis works there. Both characteristic polynomials still read λ².</p><p>Here the sheets λ = t and λ = −t cross. The smooth spectral-cover description cannot be applied directly at that singularity. In the smooth integral GL₂ case a line bundle of the right degree on the cover carries extra gluing data. The local Higgs calculation is a different question from the Hecke eigencondition in meeting 5.</p></div></details></details></div></article><article id="s8" class="meeting">
+<div class="number" aria-hidden="true">08</div><div class="copy">
+<div class="eyebrow">Tensors and arithmetic &nbsp; / &nbsp; Proposed 1008</div>
+<h3>Can a larger representation tell us less?</h3>
+<p>At 17 the two curve traces are 2 and −2. Combine each with a second action whose eigenvalues are 1 and −1. Decide whether all four tensor roots together can distinguish the curves.</p>
+<div class="reads"><strong>Before class</strong><a href="../../shared-bit.html">92 · Where does a shared bit live?</a><a href="../../multiply-roots-or-coefficients.html">994 · Why does multiplication fail at index twenty-five?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Take the second action on the plane of triples with sum zero, permuted like the roots of X³ − X − 1. At 17 the permutation swaps two letters. Form the four products. Now take a shared binary label on three sites at 0, 1 and 2. Move the last site to 4 and reprice that label in bits times distance. Which inputs entered the two calculations?</p><p class="give"><strong>Bring back</strong> One unchanged polynomial and one changed cost. Label the two meanings of tensor and the evidence each requires.</p>
+<div class="more">For help &nbsp; <a href="../../the-line-with-six-terms.html">829 · Can a one-dimensional summand have tensor rank above one?</a> &nbsp; · &nbsp; <a href="../../workshop-defend-the-three-legs.html">900 · Defend a comparison on three legs</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>The four products form the multiset {α, −α, β, −β}. Changing the two curve signs just permutes it. Both denominators are (1 − α²T²)(1 − β²T²) = 1 + 30T² + 289T⁴. This also explains the shared quadratic count.</p><p>The binary label has the same coefficient array after moving the site. With base-two units its price is the half-perimeter, which rises from 2 to 4. A placed tensor uses distances and permitted operations. The representation tensor uses two actions. A result about one does not automatically apply to the other.</p></div></details></details></div></article><article id="s9" class="meeting">
+<div class="number" aria-hidden="true">09</div><div class="copy">
+<div class="eyebrow">Read the research &nbsp; / &nbsp; Proposed 1009</div>
+<h3>Which sentence can we actually defend?</h3>
+<p>Give one reader the gln statement and another the corresponding openai/math target. Ask them to mark every choice made once for the whole family and every test repeated at each place.</p>
+<div class="reads"><strong>Before class</strong><a href="../../workshop-two-dictionaries.html">960 · Which comparisons survive a change of dictionary?</a><a href="../../report-only-the-clause-you-checked.html">999 · Where does a true transfer stop short of the research claim?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Read the two matching clauses in <a href="../../openai-math.html#compare">the source guide</a>. Can a comparison outside a finite set certify the place 17 if it was excluded? Can the classical continuation result settle a claim about zeros? Can we apply the non-CM hypothesis in Paper I to either of our two curves?</p><p class="give"><strong>Bring back</strong> A paragraph with a calculation, a named theorem, a hypothesis restated in your own words and one claim still awaiting evidence.</p>
+<div class="more">For help &nbsp; <a href="../../a-verdict-has-an-address.html">489 · Which checks actually ran?</a> &nbsp; · &nbsp; <a href="../../a-curve-the-theorem-excludes.html">986 · Which of our curves may enter Theorem 1.1?</a> &nbsp; · &nbsp; <a href="../../two-bodies-after-one-header.html">989 · What has a matching theorem header actually checked?</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>A cofinite test can omit 17. A statement at that place needs more information. An entire function need not have its zeros on a specified line. The automorphism (x,y) ↦ (−x,iy) over the complex numbers preserves both curve equations and squares to negation, giving extra endomorphisms. Both fail the non-CM condition.</p><p>One matching local factor is evidence about that factor. Reading formal statements identifies their obligations. A proof audit also needs the exact build, dependencies and axioms. Identify these distinctions even when a finite example succeeds.</p></div></details></details></div></article><article id="s10" class="meeting">
+<div class="number" aria-hidden="true">10</div><div class="copy">
+<div class="eyebrow">Oral examination &nbsp; / &nbsp; Proposed 1010</div>
+<h3>Can you design a test that separates the curves?</h3>
+<p>At a new combination of inputs, only the count over a quadratic extension is available. The examiner supplies a second representation. Decide whether this extra measurement recovers the missing sign.</p>
+<div class="reads"><strong>Before class</strong><a href="../../a-quartic-from-eight-and-thirty-two.html">991 · How can the same two counts produce a quartic?</a><a href="../../workshop-defend-the-quartic.html">1000 · Can you defend the same quartic in three languages?</a></div>
+<details class="task"><summary>Class challenge and what to submit</summary>
+<p>Use the <a href="#exam">oral examination below</a>. Work in pairs. After the first defense, swap roles and change one assumption. Record what survives when the second representation changes.</p><p class="give"><strong>Bring back</strong> A one-page diagram from a point count to the tensor factor, plus a spoken defense that marks where each theorem is used.</p>
+<div class="more">For help &nbsp; <a href="../../workshop-defend-the-second-match.html">940 · Defend the weight-one correspondence</a> &nbsp; · &nbsp; <a href="../../workshop-defend-an-artin-square.html">950 · Defend the tensor product at a bad prime</a> &nbsp; · &nbsp; <a href="../../a-twist-that-cannot-fix-the-output.html">998 · Can we prove the rank-four transfer is cuspidal?</a></div>
+<details class="key"><summary>Check the reasoning</summary><div><p>The deciding feature is the trace of the second action. The change from a swap to a three-cycle restores the sign in the linear term of the tensor polynomial. The full marking guide follows the student sheet.</p></div></details></details></div></article>
+</section>
+<section id="exam">
+<div class="exam-caption"><div class="eyebrow">Meeting 10 &nbsp; / &nbsp; Student sheet</div><button class="secondary" id="print" type="button" hidden>Print student sheet</button></div>
+<h2>One more measurement at 29</h2>
+<p class="lede">A label has fallen off a curve. You know it is one of the two below and that it has 800 points over the field with 29² elements. Your task is to identify it and explain what made that possible.</p>
+<div class="exam-equations"><p><strong>A</strong> &nbsp; y² = x³ − x</p><p><strong>B</strong> &nbsp; y² = x³ − 121x</p></div>
+<p>Use the matched modular coefficient −10 for A at 29. The twist by −11 has character −1 there. Both curves have determinant 29. The cubic X³ − X − 1 has no root modulo 29. Frobenius acts by a three-cycle on its three roots.</p>
+<ol class="questions">
+<li><strong>Recover what you can.</strong> From the count alone, find the two possible traces and base counts. Use the modular inputs to assign the counts to A and B. Can you identify the unlabeled curve yet?</li>
+<li><strong>Design a measurement.</strong> Let V be the plane of complex triples summing to zero, with coordinates permuted as the cubic roots. Deduce its trace and determinant. Tensor V with the two-dimensional curve action. Explain why its trace could settle the question.</li>
+<li><strong>Open the observation.</strong> The examiner now gives you one number. Identify the curve and recover the entire tensor polynomial ∏(1 − zT), using the four products of roots z. Explain whether multiplying the two modular coefficients at index 29² gives the reciprocal coefficient there.</li>
+<li><strong>Change the premise.</strong> Suppose the second action came from a swap instead. Would even knowing the entire new polynomial identify the curve? Give an example from the geometry meetings of a different measurement that loses information. State one global conclusion that your calculation cannot certify.</li>
+</ol>
+<p class="give"><strong>Format</strong> &nbsp; Five minutes on paper, eight minutes at the board, five minutes of questions. Draw an arrow for each inference. Say whether you calculated it, used a theorem or tested a claim.</p>
+<details class="clue"><summary>Examiner’s observation · open after question 2</summary><p>The trace of the four-dimensional tensor action is <strong>+10</strong>.</p></details>
+<details class="key marking"><summary>Instructor key and suggested marking · 8 points</summary><div>
+<p><strong>1 · Two points.</strong> From 800 = 30² − a² we get a = ±10. The modular coefficient identifies A with trace −10 and 40 points. B has trace 10 and 20 points. Either could be the unlabeled curve so far.</p>
+<p><strong>2 · Two points.</strong> The permutation trace is zero. Remove the fixed constant line to get b = −1 on V, with determinant 1. Tensor trace is ab = −a. The additional observation identifies A.</p>
+<p><strong>3 · Two points.</strong> For a curve root α, the cubic plane gives 1 + αT + α²T². Multiply by its partner for β. Use α + β = −10 and αβ = 29. The middle coefficient is a² − 29 = 71, and the cubic coefficient is 29a = −290.</p>
+<p class="formula">1 − 10T + 71T² − 290T³ + 841T⁴</p>
+<p>The reciprocal coefficient at T² is 100 − 71 = 29. The product of individual reciprocal coefficients gives (100 − 29)(1 − 1) = 0. Tensoring multiplies roots in all pairs.</p>
+<p><strong>4 · Two points.</strong> A swap gives the pair 1, −1. The four products are invariant under changing both curve signs. The common polynomial is 1 − 42T² + 841T⁴. In meeting 7 the characteristic polynomial could not see the two different ranks at a crossing. A single local calculation cannot establish global functoriality or the location of all zeros.</p>
+<p><strong>Pilot criterion.</strong> Look for at least six points, including a defensible explanation in question 4. Accept correct reasoning carried forward after a numerical slip. If the reader cannot design a distinguishing test without hints, record the point where they needed help. This is a proposed benchmark.</p></div></details>
+</section>
+<section id="teach">
+<div class="eyebrow">Instructor notes</div>
+<h2>What would count as learning?</h2>
+<p>Ask for a prediction before revealing a calculation. Then change the input. A student who can say which information was lost, invent a way to recover it and name the theorem behind the comparison has learned something a memorized equality cannot show.</p>
+<div class="notes">
+<div><h3>Run a 90-minute meeting</h3><p>Allow 10 minutes for a prediction, 25 for two independent approaches, 20 to exchange work, 20 to change a premise and 15 for a student explanation. At the final meeting use pairs and the oral format above.</p></div>
+<div><h3>Pilot three meetings first</h3><p>Use meetings 1, 5 and 10 with returning readers. Provide the tensor product rule for the pilot. Record where a hint was needed and whether a second examiner agrees. A week later change the cubic action and repeat without the notes.</p></div>
+<div><h3>Decide what to publish</h3><p>Keep the existing pages where they already teach the calculation. Promote a proposed lesson when its new example helps a learner cross between subjects. Use TENSOR’s eight rubric dimensions, an independent check and a fresh exercise before numbering it.</p></div>
+</div>
+<p class="source">This proposal accompanies the 1,000 lessons imported at TENSOR <code>efb031c</code>. Its examples are calculated teaching cases. The seminar has yet to be classroom tested. The links use the surrounding course files. The experiment and exam are self-contained.</p>
+</section>
+</main>
+<footer><div class="shell"><strong>TENSOR</strong><span>By Gio Della-Libera · <a href="../../LICENSE.md">CC BY-NC 4.0 content · MIT software</a></span><div><a href="../../index.html">TENSOR home</a> · <a href="../../curriculum.html">All 1,000 lessons</a> · <a href="../../openai-math.html#return">Research guide</a> · <a href="../../instructor.html#diagnostic">Placement questions</a></div><a href="#main">Back to the experiment ↑</a></div></footer>
+<script>(()=>{
+  const $=s=>document.querySelector(s);
+  const pair=(p,k)=>{
+    const points=[];
+    for(let x=0;x<p;x++)for(let y=0;y<p;y++){
+      if((y*y-x**3+k*x)%p===0)points.push([x,y]);
+    }
+    const a=p-points.length;
+    return {points,a,counts:[points.length+1,(p+1)**2-a*a,p**3+1-a**3+3*p*a]};
+  };
+  const num=n=>n.toLocaleString("en-US").replace("-","−");
+  const words={
+    5:["At 5, the two equations reduce to the same equation. The count alone hides this reason for agreement.","The common trace is −2. Its first three power sums are −2, −6 and 22. Every later count agrees as well."],
+    7:["At 7, the pictures differ. Both traces are zero, so a sign change has no effect on the counts.","The traces at degrees one, two and three are 0, −14 and 0. A shared count need not come from an identical grid."],
+    17:["At 17, the counts split. One trace is 2, the other −2. Will the quadratic extension still tell them apart?","Both counts reach 320 at degree two. At degree three the traces are −94 and 94. The counts separate again. What information was erased by squaring?"],
+    13:["At 13, the same sign change turns 6 into −6. Predict which of the next two extensions will expose it.","At degree two the count is 160 for both. At degree three the traces are −18 and 18. Try to give an argument that works for every even degree."]
+  };
+  const frame=(p,info,side)=>{
+    const n=p-1,step=173/n, dots=info.points, radius=p<10?5.7:3.85, letter=side===0?"A":"B",k=side===0?"":"121";
+    let grid="",marks="",ticks="";
+    for(let i=0;i<p;i++){
+      const x=(45+i*step).toFixed(3),y=(190-i*step).toFixed(3);
+      grid+='<path d="M'+x+' 17V190M45 '+y+'H218"/>';
+      if(i===0||i===n||(p<10&&i%2===0)||(p>10&&i%4===0)){
+        ticks+='<text x="'+x+'" y="210">'+i+'</text><text x="28" y="'+(+y+4)+'">'+i+'</text>';
+      }
+    }
+    for(const [x,y] of dots){
+      const X=45+x*step,Y=190-y*step;
+      marks+=side===0 ? '<circle cx="'+X+'" cy="'+Y+'" r="'+radius+'"/>' :
+        '<rect x="'+(X-radius)+'" y="'+(Y-radius)+'" width="'+radius*2+'" height="'+radius*2+'" rx="0.7"/>';
+    }
+    return '<figure class="c'+side+'"><figcaption><span>'+letter+'</span> y² = x³ − '+k+'x</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curve '+letter+' has '+dots.length+' affine points over the field with '+p+' elements." viewBox="0 0 260 218"><g stroke="#c8d4cb" fill="none" stroke-width="0.9">'+grid+'</g><g text-anchor="middle" font-size="12" fill="#435951">'+ticks+'<text x="46" y="10" font-style="italic">y</text><text x="234" y="194" font-style="italic">x</text></g><g fill="currentColor" stroke="white" stroke-width=".85">'+marks+'</g></svg><div class="numbers"><b>'+info.counts[0]+' points</b><span>Trace '+num(info.a)+'</span></div></figure>';
+  };
+  function compute(p){
+    const A=pair(p,1),B=pair(p,121);
+    $("#plots").innerHTML=frame(p,A,0)+frame(p,B,1);
+    $("#legend").textContent="Each mark is a solution modulo "+p+". Both totals include one additional point at infinity.";
+    $("#finding").textContent=words[p][0];
+    $("#reveal").open=false;
+    $("#extend").textContent="Point counts at "+p;
+    $("#counts").innerHTML=A.counts.map((v,i)=>'<tr><th scope="row">'+num(p**(i+1))+'</th><td>'+num(v)+'</td><td>'+num(B.counts[i])+'</td><td>'+num(v-B.counts[i])+'</td></tr>').join("");
+    $("#takeaway").textContent=words[p][1];
+  }
+  const choices=[...document.querySelectorAll('input[name=prime]')];
+  choices.forEach(opt=>opt.addEventListener("change",()=>compute(+opt.value)));
+  $("#reset").onclick=()=>{ choices[0].checked=true;compute(5);choices[0].focus();};
+  compute(+choices.find(r=>r.checked).value);
+  $("#controls").hidden=false;
+  const tasks=[...document.querySelectorAll(".task")];
+  const label=()=>$("#expand").textContent=tasks.every(t=>t.open)?"Close all challenges":"Show all challenges";
+  $("#expand").onclick=()=>{const want=!tasks.every(t=>t.open);tasks.forEach(t=>{t.open=want;if(!want)t.querySelector(".key").open=false;});label()};
+  tasks.forEach(t=>t.addEventListener("toggle",label));
+  $("#expand").hidden=false;
+  $("#print").onclick=()=>{document.body.classList.add("student");window.print()};
+  window.addEventListener("afterprint",()=>document.body.classList.remove("student"));
+  $("#print").hidden=false;
+})();
+</script>
+</body></html>

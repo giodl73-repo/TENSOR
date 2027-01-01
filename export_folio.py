@@ -19,7 +19,7 @@ from check_lessons import UNITS
 
 
 ROOT = Path(__file__).resolve().parent
-PAGES = "https://github.com/giodl73-repo/RADIX/tree/main/projects/tensor"
+PAGES = "https://giodl73-repo.github.io/TENSOR"
 ROUTES = [
     ("first-class", "First class: one polynomial from two routes",
      ["one-curve", "euler-factor", "frobenius"],
@@ -634,7 +634,7 @@ def lesson_text(path, registered, figures, drive_folder, concepts):
     body = markdownify(str(main), heading_style="ATX", bullets="-").strip()
     for key, tex in equations.items():
         body = body.replace(key, tex)
-    return title, lead, inline_images, f"# {title}\n\n{lead}\n\n{body}\n\n[Interactive browser lesson source]({PAGES}/{path.name})\n"
+    return title, lead, inline_images, f"# {title}\n\n{lead}\n\n{body}\n\n[Open the interactive lesson]({PAGES}/{path.name})\n"
 
 
 def lesson_reference(href, registered, concepts):
@@ -804,7 +804,7 @@ def main():
             example = args.figures / stem / "0.png" if args.figures and number > 100 else None
             titles[stem] = f"{number} · {title}" if number > 100 else title
             rows.append(dict(work_id=identity, title=titles[stem], section="Lessons", category=category,
-                             description=lead, byline="TENSOR / RADIX",
+                             description=lead, byline="TENSOR",
                              cover_images=cover(args.drive_folder, stem, title, fonts,
                                                 number=number if number > 100 else None, example=example),
                              **({"inline_images": images} if images else {}),
@@ -845,7 +845,7 @@ def main():
             related = applications or group_links
             title = card.h3.get_text(" ", strip=True)
             description = card.p.get_text(" ", strip=True)
-            text = f"# {title}\n\n{description}\n\n[Concept in the course source]({PAGES}/{path.relative_to(ROOT).as_posix()}#{card['id']})\n"
+            text = f"# {title}\n\n{description}\n\n[Open the concept card]({PAGES}/{path.relative_to(ROOT).as_posix()}#{card['id']})\n"
             examples_for_card = [("Example", p.get_text(" ", strip=True))
                                  for p in card.select("p.illustration")]
             for heading, example in examples_for_card:

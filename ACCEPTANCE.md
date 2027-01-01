@@ -1,0 +1,25 @@
+# TENSOR acceptance record
+
+## Promise and scope
+
+Gio Della-Libera maintains TENSOR. A reader with undergraduate algebra can
+[open a first lesson](one-curve.html), change the field and predict a new
+point count. An instructor can teach from the extracted folder. Use Python
+3.12 or later for the offline checks. Browser use requires no installation
+beyond a current web browser. The [license](LICENSE.md) distinguishes original
+course content, software and external readings.
+
+## Verification
+
+| Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
+| --- | --- | --- | --- |
+| One useful task | Run `python count_points.py 5 7` and compare with [the curve](one-curve.html). | Eight points at each prime. The traces differ. | Eight twice, traces −2 and 0. [Course evidence](context/waves/2027-01-01-standalone-course/pulses/pulse-01.md). |
+| One failure and recovery | Run `python count_points.py 9`, repeat with 2, then retry with 5 and 7. | Each invalid field order exits 2 with the odd-prime diagnostic. Valid inputs succeed. | Both refused correctly. The retry returned the expected counts with exit 0. The [offline check](check_repository.py) repeats this test. |
+| Independent distribution | Run `python package_course.py` twice outside RADIX. Compare the ZIP entries and digest. | The course opens from one folder. The bundle includes its license and seven handouts. | The initial build reached outside the checkout. With the [local license](LICENSE.md) both builds read back 1,137 identical entries, 5,428,854 bytes. |
+| Browser and reader | Use the [browser and staged edition commands](context/waves/2027-01-01-standalone-course/pulses/pulse-02.md). | The eight paths and 1,000 concepts work in both script modes. Preserve reader identities. | Path checks and 15,476 lab states passed. All 2,109 earlier IDs and 109 route sequences survived. |
+| Pilot separation | Run `python check_seminar.py` and the [seminar browser test](context/waves/2027-01-01-standalone-course/pulses/pulse-03.md). | The preview links to the assigned readings and prints a question without its key. | Twenty readings, thirty counts and six views passed. The student print proof occupied one sheet. |
+
+Tested revision: TENSOR `efb031c8a99f700fcba40beb0551a598a5cba51e` plus the standalone changes in [the active wave](context/waves/2027-01-01-standalone-course/WAVE.md).
+Environment and tool versions: Windows, Python 3.12.10, Node 24.16, Playwright 1.66.0, Edge 159.0.4402.78.
+Reviewer and review date: Codex, automated checks and rendered-page inspection, 2027-01-01 UTC.
+Decision and open evidence: The local course and staged reader passed. [Public delivery](context/waves/2027-01-01-standalone-course/pulses/pulse-04.md) is checked separately. A mounted library, physical Android use, independent mathematical review, Lean verification, an axiom audit and a classroom trial remain open.

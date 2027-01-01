@@ -1,6 +1,8 @@
 """Build the standalone browser course for local reading, without the Folio library."""
 
+import argparse
 import io
+from pathlib import Path
 import subprocess
 import sys
 from hashlib import sha256
@@ -12,7 +14,8 @@ from check_study import Page
 
 
 START = """TENSOR · 1000 lessons in ten volumes
-RADIX, by Gio Della-Libera · https://github.com/giodl73-repo/RADIX
+TENSOR, by Gio Della-Libera · https://github.com/giodl73-repo/TENSOR
+Originally developed in RADIX · https://github.com/giodl73-repo/RADIX
 See LICENSE.md for content, software and attribution terms.
 
 Extract this whole folder before opening index.html in your browser.
@@ -69,7 +72,7 @@ def course_files():
         if key in files:
             continue
         if path.suffix not in {".html", ".css", ".js"} and key not in {
-                "output/pdf/two-ways-to-get-zero.pdf", "output/pdf/defend-the-twist.pdf",
+                "LICENSE.md", "output/pdf/two-ways-to-get-zero.pdf", "output/pdf/defend-the-twist.pdf",
                 "output/pdf/defend-the-center.pdf",
                 "output/pdf/defend-the-family.pdf",
                 "output/pdf/defend-the-spectrum.pdf",
@@ -89,7 +92,8 @@ def course_files():
     if missing:
         raise ValueError(f"Pages unreachable from the home page: {sorted(missing)}")
     files["START-HERE.txt"] = START.encode("utf-8")
-    files["LICENSE.md"] = (ROOT.parents[1] / "LICENSE.md").read_bytes()
+    if "LICENSE.md" not in files:
+        raise ValueError("Link the TENSOR license from the course home before packaging")
     return files
 
 
@@ -100,7 +104,28 @@ def archive_bytes(name, data):
     return data
 
 
+def stage_site(directory, files, archive, data):
+    """Publish only the checked student files, download and separate seminar preview."""
+    directory.mkdir(parents=True, exist_ok=False)
+    for name, content in files.items():
+        path = directory / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    preview = "docs/proposals/grand-unified-seminar.html"
+    (directory / preview).parent.mkdir(parents=True)
+    (directory / preview).write_bytes(archive_bytes(preview, (ROOT / preview).read_bytes()))
+    (directory / archive).write_bytes(data)
+    (directory / (archive + ".sha256")).write_text(
+        f"{sha256(data).hexdigest()}  {archive}\n", encoding="ascii", newline="\n")
+    print(f"Staged {len(files)} course files, seminar, download and checksum in {directory}.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, help="Also stage the browser edition in a new directory")
+    args = parser.parse_args()
+    if args.site and args.site.exists():
+        parser.error("--site requires a new directory")
     for script in ("check_lessons.py", "check_study.py", "verify_examples.py"):
         subprocess.run([sys.executable, "-X", "utf8", str(ROOT / script)], check=True)
     files = {name: archive_bytes(name, data) for name, data in course_files().items()}
@@ -118,6 +143,8 @@ def main():
     data = stream.getvalue()
     target = ROOT / f"TENSOR-{LESSONS}.zip"
     target.write_bytes(data)
+    if args.site:
+        stage_site(args.site, files, target.name, data)
     print(f"{target.name} · {len(files)} files · {len(data)} bytes · SHA-256 {sha256(data).hexdigest()}")
 
 
