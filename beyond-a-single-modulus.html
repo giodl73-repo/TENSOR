@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>939 · Could a larger modulus replace the modular form? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-4">Research path · 15 of 32</a>
+<a aria-label="Previous on the Research path · 936 · Why does a split prime contribute four pairs or only two?" href="count-ideals-before-generators.html#research-track">Previous · 936</a>
+<a aria-label="Next on the Research path · 940 · Workshop · Defend the weight-one correspondence" href="workshop-defend-the-second-match.html#research-track">Next · 940</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-94">Volume X</a>
+<a href="curriculum.html#unit-94">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 939 · Prove a second modular match at every prime</p>
+<h1>Could a larger modulus replace the modular form?</h1>
+<p>Thirteen and 59 are congruent modulo 23 and have different root counts. A critic proposes trying a much larger modulus. Instead of checking moduli forever, let the critic choose any one first and build the obstruction inside a Galois group.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-at-twenty-three.html#nonabelian-residue-obstruction">A cubic root count beyond congruence classes</a></p>
+<p>Fix m ≥ 2. Let L be our splitting field and C = ℚ(ζₘ) the field obtained by adjoining a primitive mth root of unity. Their compositum LC is the smallest field containing both. It is Galois over ℚ. Its group G maps onto each of the two Galois groups by restriction, since automorphisms extend in a normal closure.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The two rows of restrictions use the very same group elements. An abelian quotient loses every commutator, even when its order is very large." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the same commutator</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">on L</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">three-cycle</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">two swaps</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">on C</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">identity</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">commute</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">on primes</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">p ≡ 1 mod m</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">seek</text>
+</svg>
+<figcaption>The two rows of restrictions use the very same group elements. An abelian quotient loses every commutator, even when its order is very large.</figcaption>
+</figure>
+<h2>Which group element hides from the modulus?</h2>
+<p class="math" data-tex-display="[a,b]=aba^{-1}b^{-1}" style="--fit:12.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">]</mo><mo>=</mo><mi>a</mi><mi>b</mi><msup><mi>a</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>b</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">[a,b]=aba^{-1}b^{-1}</annotation></semantics></math></span></p>
+<p>Choose a and b restricting to (12) and (23) in S₃. Evaluate their commutator on L and C. Use Chebotarev’s theorem that each conjugacy class of a finite Galois group occurs as Frobenius at infinitely many unramified primes. Compare with the identity class.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On L the swaps are involutions and their product has order three. The commutator is the square of that product, a three-cycle. On C every automorphism sends ζₘ to a unit power. Those powers commute, so the commutator is trivial there.</p>
+<p>Primes away from m with trivial cyclotomic Frobenius satisfy p ≡ 1 modulo m by the p-power action. Chebotarev gives infinitely many for the commutator class, each with zero fixed cubic roots. It also gives infinitely many for the identity class, each with three. This contradicts any <a href="concepts/integers-and-algebra.html#congruence">congruence rule</a> even after deleting finitely many primes.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Conjugating the commutator can reverse the cycle. It cannot change the fixed count or its trivial action on the cyclotomic field." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two infinite sets</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle" font-weight="650">action on C</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">action on L</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Rₚ</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">identity</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="17" fill="#133830" text-anchor="middle">three-cycle</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>Conjugating the commutator can reverse the cycle. It cannot change the fixed count or its trivial action on the cyclotomic field.</figcaption>
+</figure>
+</details>
+<p class="reason">We have a coefficient rule with a proved advantage over any fixed modulus. The workshop asks you to defend the theorem inputs as well as the numerical output.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Why does this proof fail for the quadratic equation X² + 1? Give an explicit modulus that works for odd primes and explain the fate of the commutator in its splitting field.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The splitting field is generated by a fourth root of unity. Ask whether it has noncommuting automorphisms.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The field is ℚ(i), with group of order two. Every commutator restricts trivially. Modulo four, primes congruent to one give two roots and primes congruent to three give none. This follows from the existence of an element of order four in the cyclic multiplicative group.</p>
+<p class="answer-note">The conclusion rules out using a fixed residue class of p as the whole answer. A congruence can still identify the odd permutations or filter the primes for further study.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6">Andrew Sutherland · Global class field theory, Theorem 28.9 on Chebotarev density</a>
+<a href="https://math.mit.edu/classes/18.785/2015fa/LectureNotes20.pdf#page=2">Andrew Sutherland · The Artin map, §20.2, cyclotomic Frobenius over the rationals</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=16">Jean-Pierre Serre · Lectures on N_X(p), §2.1.2 on the cubic and its quadratic forms</a></p>
+<div class="book-links">
+<a href="send-an-ideal-class-to-a-cycle.html">Review · 935 · Which split primes leave all three roots visible?</a>
+<a href="two-coefficients-after-modularity.html">Previous · 938 · When can two coefficients prove an infinite identity?</a>
+<a href="workshop-defend-the-second-match.html">Next · 940 · Workshop · Defend the weight-one correspondence</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

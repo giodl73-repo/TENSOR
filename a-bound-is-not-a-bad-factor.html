@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>967 · Does the weight bound select the factor at eleven? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 967 · Recover data that a local polynomial forgets</p>
+<h1>Does the weight bound select the factor at eleven?</h1>
+<p>Change one polynomial at eleven. A surprisingly long part of the formal statement can survive this edit when no model is available there. Find exactly where the local numerical tests stop.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#hasse-weil-factor-scope">Scope of the polynomial clauses in HasseWeil</a></p>
+<p>In <code>hasseWeil</code> take a smooth proper curve over the rationals and degrees zero through two. At a good place the <code>LocalZeta</code> identity has odd factors upstairs and even ones downstairs. The degree m determines the geometric size q to the power m/2. These three radii are distinct.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The radii refer to the parameters in factors 1 − αT. Zeros of the polynomials occur at reciprocal radii." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate the degrees at five</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">radius</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">side</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">polynomial</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">below</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1 − T</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">√5</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">above</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="14" fill="#a44320" text-anchor="middle" font-weight="650">1 + 2T + 5T²</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">below</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − 5T</text>
+</svg>
+<figcaption>The radii refer to the parameters in factors 1 − αT. Zeros of the polynomials occur at reciprocal radii.</figcaption>
+</figure>
+<h2>Why can the local product be separated here?</h2>
+<p class="math" data-tex-display="\lvert\alpha_m\rvert=q^{m/2}\quad(q&gt;1)" style="--fit:8.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>α</mi><mi>m</mi></msub><mo stretchy="false">∣</mo><mo>=</mo><msup><mi>q</mi><mrow><mi>m</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mspace width="1em"/><mo stretchy="false">(</mo><mi>q</mi><mo>&gt;</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lvert\alpha_m\rvert=q^{m/2}\quad(q&gt;1)</annotation></semantics></math></span></p>
+<p>Use uniqueness of polynomial factorization and the <a href="concepts/book-bad-place-data.html#local-zeta-stabilization">formal coefficient identity</a> to recover the three constant-term-one polynomials. Now try to do that using only the all-place numerical tests at eleven for the curve with a split node.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Two rational expressions equal as series at zero are equal after clearing their unit denominators. With the exact sizes, no factor can cancel across degrees. The radius distinguishes even the two denominator pieces, and the constant terms remove scalar ambiguity.</p>
+<p>At eleven the split curve has bad reduction. Each of 1, 1 − T and 1 + T has rational coefficients and no zero parameter. Every parameter present has size at most √11. So the numerical tests alone leave all three. The <a href="concepts/book-bad-place-data.html#arithmetic-monodromy-relation">split calculation</a> selects 1 − T independently.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Changing finitely many rows can change analytic continuation data such as the functional equation. No alternative global witness has been produced." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the nested clauses</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">model</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">exact sizes</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">identity</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">every place</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">rationality</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">upper bound</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all factors</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">analytic law</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">assemble</text>
+</svg>
+<figcaption>Changing finitely many rows can change analytic continuation data such as the functional equation. No alternative global witness has been produced.</figcaption>
+</figure>
+</details>
+<p class="reason">One more finite exception matters when reading the formal sources. At a coefficient prime, allowing ramification or forbidding it can change the predicted size of an entire Galois image.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Read AnalyticLaw with m = 1. Find the open half-plane of the product, the reflected argument, the two specified orders of the completed function and the real part required of every zero of that completion.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Odd m forces the parameter t in those two orders to vanish. Pay attention to the function marked Λ.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product is required for real part greater than 3/2. The reflection sends s to 2 − s. At 1/2 and 3/2 the completed orders are both zero. Every zero of Λ must have real part one. These are requests of the target.</p>
+<p class="answer-note">The last condition is a Riemann hypothesis in this normalization. No finite comparison of polynomials proves it, even when both local derivations agree.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/HasseWeil.lean#L387-L401">openai/math · HasseWeil, model, weight and rationality conditions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/HasseWeil.lean#L368-L385">openai/math · HasseWeil, analytic and zero conditions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/HasseWeil.lean#L336-L366">openai/math · HasseWeil, Frobenius orbits and coefficient stabilization</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=105">Berkeley · Number Theory, elliptic curves, reduction and the dual of Sp(2)</a></p>
+<div class="book-links">
+
+<a href="a-coefficient-that-stops-changing.html">Previous · 966 · When can a finite list of closed points be declared complete?</a>
+<a href="the-exception-you-cannot-list.html">Next · 968 · Why can five not go in the exceptional set?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

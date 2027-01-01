@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -374,6 +374,8 @@ def teaching_routes(curriculum, numbers):
             related.append("spectra-path")
         if 80 <= unit <= 90:
             related.append("convolution-path")
+        if 90 <= unit <= 100:
+            related.append("research-path")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -420,7 +422,10 @@ def teaching_routes(curriculum, numbers):
           "whittaker-values", "adelic-lift", "level-eleven", "old-vectors", "satake-source", "symmetric-lift", "convolution-path")),
         ("convolution_path", "tensor", 801,
          ("spectra-path", "two-modifications", "geometric-satake", "three-modifications", "secant-tangents",
-          "determinant-rank", "placed-geometry", "two-errors", "prime-loss", "simultaneous-comparison", "three-leg-audit")),
+          "determinant-rank", "placed-geometry", "two-errors", "prime-loss", "simultaneous-comparison", "three-leg-audit", "research-path")),
+        ("research_path", "curve", 901,
+         ("convolution-path", "closed-orbits", "local-frequencies", "cubic-primes", "theta-at-twenty-three",
+          "artin-products", "comparing-statements", "bad-place-data", "central-order", "reading-claims", "cubic-curve")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = units[key]

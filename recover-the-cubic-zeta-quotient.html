@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>929 · Can ideal counting recover the matrix polynomial? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-93">Volume X</a>
+<a href="curriculum.html#unit-93">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 929 · Find a representation in a cubic equation</p>
+<h1>Can ideal counting recover the matrix polynomial?</h1>
+<p>A cubic field that is not itself Galois still knows the trace of a representation of its splitting field. Divide two zeta functions and find the plane from the previous lessons, including the missing direction at 23.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-primes.html#cubic-zeta-quotient">The zeta quotient of a nonnormal cubic field</a></p>
+<p>Let M be the cubic field. In its <a href="concepts/book-reciprocity-lab.html#dedekind-zeta">Dedekind zeta function</a> each distinct prime ideal contributes one geometric series in its norm to power −s. Fix p and put T = p⁻ˢ. At residue degree f the norm is pᶠ. The exponent with which that prime divides pO does not repeat the series.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Count the prime ideals in the last row before looking at ramification indices. The product has two factors even though the ideal of 23 uses one of them twice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First form the cubic denominator</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degrees</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">59</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1,1,1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1 − T)³</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1,2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="14" fill="#133830" text-anchor="middle">(1 − T)(1 − T²)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − T³</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">23</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1,1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">(1 − T)²</text>
+</svg>
+<figcaption>Count the prime ideals in the last row before looking at ramification indices. The product has two factors even though the ideal of 23 uses one of them twice.</figcaption>
+</figure>
+<h2>Which factor remains after division?</h2>
+<p class="math" data-tex-display="D_p(T)=\frac{\prod_{w\mid p}(1-T^{f_w})}{1-T}" style="--fit:8.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∏</mo><mrow><mi>w</mi><mo>∣</mo><mi>p</mi></mrow></munder><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>T</mi><msub><mi>f</mi><mi>w</mi></msub></msup><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">D_p(T)=\frac{\prod_{w\mid p}(1-T^{f_w})}{1-T}</annotation></semantics></math></span></p>
+<p>Compute all four rows. Compare them with det(I − Tρ(g)) from the <a href="concepts/book-cubic-primes.html#standard-cubic-plane">plane</a> at unramified primes and with the <a href="concepts/book-cubic-primes.html#cubic-ramified-line">fixed line</a> at 23. Give a half-plane where the local equalities can be multiplied.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At 59 the quotient is (1 − T)². At five it is 1 − T². At two divide 1 − T³ to get 1 + T + T². The corresponding eigenvalue pairs are (1,1), (1,−1) and the two nontrivial cube roots. These three types exhaust the unramified primes. At 23 cancellation leaves 1 − T, as required.</p>
+<p>All these parameters have modulus one, and there are at most two in the quotient at each p. For Re s greater than one the sum of p to power −Re s converges. Absolute convergence therefore permits the product identity L(s,ρ) = ζₘ(s)/ζ(s), writing ζₘ for the zeta function of M.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="In the last row cancellation uses polynomial division. It does not require an actual degree-one prime in M." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Remove one common direction</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">three singles</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two singles</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">cancel</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one and two</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one pair</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">cancel</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one triple</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + T + T²</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide</text>
+</svg>
+<figcaption>In the last row cancellation uses polynomial division. It does not require an actual degree-one prime in M.</figcaption>
+</figure>
+</details>
+<p class="reason">We have reached an identity at every finite place without writing an automorphic form. The next question is whether that is enough to satisfy the formal statement.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At an unramified three-cycle expand the reciprocal of 1 + T + T² through degree five. Compare the coefficient at three with the trace of the cube on the plane. Why are they different?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use (1 − T)/(1 − T³). A power series coefficient collects all monomials of that total degree.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The series starts 1 − T + T³ − T⁴, with the coefficients of T² and T⁵ zero. The third coefficient is one. Cubing the cycle gives the identity with trace two. The coefficient also counts the two mixed products of the two eigenvalues, whose sum is −1.</p>
+<p class="answer-note">Agreement in the region of convergence does not show the quotient is entire. Possible cancellations at zeros of the denominator require another argument.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=4">Adam Block · Artin L-Functions, §3 on the local action on inertia invariants</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=17">Jean-Pierre Serre · Lectures on N_X(p), the modular coefficient and the local numerator</a></p>
+<div class="book-links">
+<a href="why-the-power-basis-suffices.html">Review · 926 · Why can a polynomial factor an ideal even at 23?</a>
+<a href="the-one-line-at-twenty-three.html">Previous · 928 · Why is the factor at 23 exactly linear?</a>
+<a href="workshop-audit-the-artin-target.html">Next · 930 · Workshop · What is still missing from Strong Artin?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

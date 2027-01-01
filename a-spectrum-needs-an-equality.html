@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>915 · Can a perfect list of eigenvalues still miss a zero? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-2">Research path · 6 of 32</a>
+<a aria-label="Previous on the Research path · 912 · Can two primes sound exactly the same frequency?" href="when-local-poles-collide.html#research-track">Previous · 912</a>
+<a aria-label="Next on the Research path · 918 · Which cube root belongs in the Euler factor?" href="which-way-round-at-seven.html#research-track">Next · 918</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-92">Volume X</a>
+<a href="curriculum.html#unit-92">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 915 · Hear the repetitions in an Euler factor</p>
+<h1>Can a perfect list of eigenvalues still miss a zero?</h1>
+<p>An author exhibits a self-adjoint matrix and shows that every shifted eigenvalue is a zero. Could a zero off the line survive? Construct one and use it to read the two separate assertions in Paper II.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-frequencies.html#spectral-divisor-test">Comparing a spectrum with a divisor</a></p>
+<p>Take D diagonal with entries −2, 2, 2 on a complex inner product space. Self-adjoint means D equals its conjugate transpose here. Put A = I/2 + iD. For a meromorphic function its divisor records each <a href="concepts/book-analytic-proofs.html#isolated-zero">zero</a> with positive order and each pole with negative order.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="There are only two different locations. Replacing the right column by a set would lose the second copy of the positive frequency." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count before shifting</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">D value</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">dimension</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A value</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2 − 2i</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2 + 2i</text>
+</svg>
+<figcaption>There are only two different locations. Replacing the right column by a set would lose the second copy of the positive frequency.</figcaption>
+</figure>
+<h2>Which direction of implication is missing?</h2>
+<p class="math" data-tex-display="P(s)=\det(sI-A),\quad R(s)=(s-2)P(s)" style="--fit:5.33cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(s)=\det(sI-A),\quad R(s)=(s-2)P(s)</annotation></semantics></math></span></p>
+<p>Show why every <a href="concepts/linear-algebra-and-tensors.html#eigenvalue">eigenvalue</a> of a self-adjoint matrix is real using a nonzero eigenvector. Compare the shifted eigenvalues against P and R. In Paper II read the divisor equation (1.2) and list the two degrees that are subtracted.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For Dv = tv, the two ways of moving D across the inner product show t times the squared norm equals its conjugate times that norm. Hence t is real. The characteristic polynomial P has a simple root at 1/2 − 2i and a double root at 1/2 + 2i. All three roots counted with multiplicity are present in R, which also vanishes at two.</p>
+<p>A proof needs coverage in the reverse direction. Equation (1.2) in the preprint claims equality of orders for a completed Hecke function with the dimension in degree one minus those in degrees zero and two. Identifying this claim is distinct from proving it.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The implication from the spectrum to roots holds throughout. Going back from the roots of R fails at one explicitly named point." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What has been tested?</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">real spectrum</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one line</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">shift</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">roots of P</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">roots of R</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">extra factor</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero at 2</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">inspect</text>
+</svg>
+<figcaption>The implication from the spectrum to roots holds throughout. Going back from the roots of R fails at one explicitly named point.</figcaption>
+</figure>
+</details>
+<p class="reason">Deleting an Euler factor also multiplies a function by something. To decide whether this matters, locate every zero of that multiplier.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At one exponent suppose the dimensions in degrees zero, one and two are 1, 3 and 1. At another they are 0, 0 and 2. Compute both signed orders in the model of (1.2). What would counting only degree one predict incorrectly?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A positive order m means a zero of multiplicity m. Record a negative result as a pole.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The orders are 3 − 1 − 1 = 1 and 0 − 0 − 2 = −2. A degree-one-only count would report a triple zero and miss the double pole.</p>
+<p class="answer-note">This is a finite test of the logic. For an unbounded operator one must also specify its domain and justify spectral completeness. The illustrative dimensions are free inputs, without a claim that a given character realizes them.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf#page=2">OpenAI · The arithmetic tensor curve, Paper II, Theorems 1.1 and 1.2 on exponents and divisors</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.pdf#page=2">OpenAI · The arithmetic tensor curve, Paper IV, orders in a completed product and the signed determinant</a></p>
+<div class="book-links">
+
+<a href="a-tent-over-the-returns.html">Previous · 914 · Can three sampled returns determine an infinite sum?</a>
+<a href="removing-a-tempered-factor.html">Next · 916 · Which zeros can appear when a prime is omitted?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

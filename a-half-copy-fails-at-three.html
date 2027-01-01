@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>985 · Why would a multiplicity of three halves fail on three copies? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-7">Research path · 27 of 32</a>
+<a aria-label="Previous on the Research path · 980 · Workshop · What exactly did we prove twice?" href="workshop-two-proofs-of-one.html#research-track">Previous · 980</a>
+<a aria-label="Next on the Research path · 990 · Workshop · Is this really the theorem we need?" href="workshop-defend-a-source-comparison.html#research-track">Next · 990</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-99">Volume X</a>
+<a href="curriculum.html#unit-99">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 985 · Audit the steps from a model to a research claim</p>
+<h1>Why would a multiplicity of three halves fail on three copies?</h1>
+<p>A spectral coefficient is positive. Can we treat it as a zero multiplicity yet? The introduction to Paper I suggests testing more than one copy. We can prove the numerical implication and identify exactly what would still need a geometric construction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reading-claims.html#falling-product-integrality">An integrality test by falling products</a></p>
+<p>Start with a set of m distinct labels, m a nonnegative integer. Assign different labels to k ordered positions. There are m choices for the first slot and one fewer for each subsequent slot. Denote the resulting polynomial by Fₖ(m), extending the expression to real m. The polynomial makes sense even when a set of that size does not.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last row shows why a fixed three-copy test is insufficient. A larger noninteger can postpone the contradiction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">An ordered assignment test</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F₁</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F₂</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F₃</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3/2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">3/4</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−3/8</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5/2</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">5/2</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">15/4</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">15/8</text>
+</svg>
+<figcaption>The last row shows why a fixed three-copy test is insufficient. A larger noninteger can postpone the contradiction.</figcaption>
+</figure>
+<h2>Where is the first negative factor?</h2>
+<p class="math" data-tex-display="F_k(m)=\prod_{j=0}^{k-1}(m-j)" style="--fit:10.11cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F_k(m)=\prod_{j=0}^{k-1}(m-j)</annotation></semantics></math></span></p>
+<p>For nonintegral m ≥ 0 put b = floor(m). Prove the integrality test. Then explain why a logarithmic derivative of a meromorphic function cannot have residue 3/2 at an isolated zero.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>All factors up through j = b are positive. The next factor is negative. Thus F at b + 2 is negative. For integral m all longer products contain zero once k exceeds m. The conclusion follows if every such product is known to be nonnegative.</p>
+<p>For a meromorphic function write it locally as (s − z)ʳ times a holomorphic unit. Its logarithmic derivative has residue the <a href="concepts/book-local-frequencies.html#integer-order-germ">integer order</a> r. This second proof of integrality already assumes a meromorphic function and the identification of its logarithmic derivative. It cannot be used to manufacture that identification.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last line starts from a function of known local type. The middle line starts from a whole sequence of inequalities." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinguish the inputs</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">positive mass</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">can be 1.5</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">one copy</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all products</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">integer</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">nonnegative</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">residue</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">integer</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">order known</text>
+</svg>
+<figcaption>The last line starts from a function of known local type. The middle line starts from a whole sequence of inequalities.</figcaption>
+</figure>
+<div class="lab">
+<h3>Wait for the first negative rank</h3>
+<p>Test a proposed multiplicity m written in half units. Check all falling products through k copies. Find a positive noninteger that passes every displayed check at one cutoff, then increase the cutoff.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Multiplicity<select>
+<option value="3">1.5</option><option value="0">0</option><option value="1">0.5</option><option value="2">1</option><option value="4">2</option><option value="5">2.5</option><option value="6">3</option><option value="7">3.5</option><option value="8">4</option><option value="9">4.5</option><option value="10">5</option>
+</select></label>
+<label>Last k<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">First negative at 3. Last product −0.375.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="First negative at 3. Last product −0.375." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Signs through 3</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">F1</text>
+<line x1="243.5" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">F2</text>
+<line x1="243.5" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">F3</text>
+<line x1="243.5" y1="205.33333333333334" x2="165" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>Bars record signs as minus one, zero and one. The text gives the first failure even when the last product has returned to positive. The test uses the polynomial, with no assertion of a realized spectral mass.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The <a href="concepts/book-local-frequencies.html#spectral-divisor-test">comparison with zeros</a> is one claim. Another is that a specific input lies in the scope of a named theorem. A familiar elliptic curve will force us to change examples.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose the inequalities are known only up to k = 6. Classify every nonintegral m ≥ 0 that survives. Give the first negative value for m = 5/2.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The earliest failure occurs two past the integer part. A noninteger between five and six still has six positive factors.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Exactly the nonintegers greater than five survive. At 5/2 the first negative product is F₄ = (15/8)(−1/2) = −15/16.</p>
+<p class="answer-note">The source sketches a route through limits of ranks at nonzero frequencies. We have proved the falling-product implication, leaving the existence, isolation and evaluation of those limits to the source argument.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=5">OpenAI · The arithmetic tensor curve, Paper I, Theorem 1.2, profile cost and divisor</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=6">OpenAI · The arithmetic tensor curve, Paper I, integrality and the symmetric power input</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf#page=2">OpenAI · The arithmetic tensor curve, Paper II, Theorems 1.1 and 1.2 on exponents and divisors</a></p>
+<div class="book-links">
+
+<a href="a-translation-that-silences-one-frequency.html">Previous · 984 · Can two positive profiles cancel a spectral term?</a>
+<a href="a-curve-the-theorem-excludes.html">Next · 986 · Which of our curves may enter Theorem 1.1?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (u,k) {
+  let z=1,h=0;const signs=[];
+  for(let j=1;j<=k;j++){
+   z*=u/2-j+1;
+   signs.push(["F"+j,Math.sign(z)]);
+   if(z<0&&!h)h=j;
+  }
+  return {message:(h?"First negative at "+h+".":"No negative yet.")+" Last product "+experiment.signed(z)+".",
+   svg:experiment.bars("Signs through "+k,signs)};
+});
+</script>
+</body>
+</html>

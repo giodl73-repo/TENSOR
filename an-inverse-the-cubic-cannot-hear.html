@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>925 · Can the right polynomial conceal the wrong Frobenius? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-93">Volume X</a>
+<a href="curriculum.html#unit-93">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 925 · Find a representation in a cubic equation</p>
+<h1>Can the right polynomial conceal the wrong Frobenius?</h1>
+<p>A script reverses the direction of every Frobenius in our example and still gets all the local polynomials right. Diagnose the blind spot before using that script to interpret the Strong Artin challenge.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-primes.html#inverse-stable-cubic-roots">An inverse-stable multiset of eigenvalues</a></p>
+<p>Read <code>Geometric</code> at lines 316–318 in the linked Lean target. It requires the inverse of σ to act by the residue-field power on every integral element. Thus σ is a geometric lift. At our unramified primes it is the inverse of the unique <a href="concepts/book-cubic-primes.html#cubic-frobenius-class">arithmetic lift</a>. Write ω = exp(2πi/3).</p>
+<figure>
+<svg viewBox="0 0 400 283" role="img" aria-label="Each moving label in the first column takes the opposite path in the second. Both have zero fixed labels. The swap already equals its inverse." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reverse the oriented cycle</text>
+<text x="74" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">forward</text>
+<text x="34" y="93" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="34" y1="102" x2="74" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="66.12" y1="193.84" x2="74" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="75.32" y1="190.09" x2="74" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="34" y="225" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<text x="74" y="93" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="74" y1="102" x2="114" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="106.12" y1="193.84" x2="114" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="115.32" y1="190.09" x2="114" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="74" y="225" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<text x="114" y="93" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<line x1="114" y1="102" x2="34" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="35.64" y1="190.14" x2="34" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="43.34" y1="196.42" x2="34" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="114" y="225" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<text x="74" y="261" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">fixed 0</text>
+<text x="200" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">inverse</text>
+<text x="160" y="93" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="160" y1="102" x2="240" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="230.66" y1="196.42" x2="240" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="238.36" y1="190.14" x2="240" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="160" y="225" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<text x="200" y="93" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="200" y1="102" x2="160" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="158.68" y1="190.09" x2="160" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="167.88" y1="193.84" x2="160" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="200" y="225" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<text x="240" y="93" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<line x1="240" y1="102" x2="200" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="198.68" y1="190.09" x2="200" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="207.88" y1="193.84" x2="200" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="240" y="225" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<text x="200" y="261" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">fixed 0</text>
+<text x="326" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">swap</text>
+<text x="286" y="93" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="286" y1="102" x2="326" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="318.12" y1="193.84" x2="326" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="327.32" y1="190.09" x2="326" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="286" y="225" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<text x="326" y="93" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="326" y1="102" x2="286" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="284.68" y1="190.09" x2="286" y2="200" stroke="#08614e" stroke-width="2"/>
+<line x1="293.88" y1="193.84" x2="286" y2="200" stroke="#08614e" stroke-width="2"/>
+<text x="326" y="225" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<text x="366" y="93" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<line x1="366" y1="102" x2="366" y2="200" stroke="#a44320" stroke-width="2"/>
+<line x1="361.03" y1="191.32" x2="366" y2="200" stroke="#a44320" stroke-width="2"/>
+<line x1="370.97" y1="191.32" x2="366" y2="200" stroke="#a44320" stroke-width="2"/>
+<text x="366" y="225" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<text x="326" y="261" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">fixed 1</text>
+</svg>
+<figcaption>Each moving label in the first column takes the opposite path in the second. Both have zero fixed labels. The swap already equals its inverse.</figcaption>
+</figure>
+<h2>What does the target compare at two?</h2>
+<p class="math" data-tex-display="\{\,\omega^{-1},\omega^{-2}\,\}=\{\,\omega,\omega^2\,\}" style="--fit:9.77cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><mtext> </mtext><msup><mi>ω</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><msup><mi>ω</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mtext> </mtext><mo stretchy="false">}</mo><mo>=</mo><mo stretchy="false">{</mo><mtext> </mtext><mi>ω</mi><mo separator="true">,</mo><msup><mi>ω</mi><mn>2</mn></msup><mtext> </mtext><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\,\omega^{-1},\omega^{-2}\,\}=\{\,\omega,\omega^2\,\}</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-cubic-primes.html#standard-cubic-plane">two-dimensional plane</a> to obtain the multiset for each of the three classes. Distinguish the characteristic polynomial from the Euler denominator. Which column of data is read by <code>roots</code>?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At the identity the roots are 1,1. A swap has roots 1,−1. At two the three-cycle gives ω,ω². Inversion fixes the first two lists term by term and exchanges the last pair. Each class is closed under inversion.</p>
+<p>The Lean definition takes roots of a characteristic polynomial, det(XI − A). To form the local denominator take det(I − TA), multiplying 1 − λT for each root λ including repeats. At two the result happens to read 1 + T + T² in either direction. At five the characteristic polynomial is X² − 1 and the denominator is 1 − T².</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The cycle eigenlines are stable under the cyclic subgroup. The full group exchanges them, so selecting one would change the representation being tested." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep an oriented line</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">space</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">forward</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inverse</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ω line</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">ω</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">ω²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ω² line</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">ω²</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">ω</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">whole trace</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>The cycle eigenlines are stable under the cyclic subgroup. The full group exchanges them, so selecting one would change the representation being tested.</figcaption>
+</figure>
+</details>
+<p class="reason">The polynomial is only one description. Prime ideals give an independent route to the same factor, including a way to treat 23.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take a one-dimensional character sending the chosen three-cycle to ω. Write its two possible Euler denominators under the opposite conventions, and the coefficient of T² in each reciprocal. Why can this character live on A₃ but not extend to S₃?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A scalar-valued character is unchanged under conjugation. In S₃ a swap conjugates the cycle to its inverse.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The denominators are 1 − ωT and 1 − ω²T. Their reciprocals have second coefficients ω² and ω. Extending would require ω = ω² by conjugacy, which fails.</p>
+<p class="answer-note">A successful test with a self-dual example cannot establish that a program implements the intended convention for every representation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean#L294-L319">openai/math · StrongArtin, irreducibility, inertia and geometric lifts</a></p>
+<div class="book-links">
+
+<a href="subtract-the-constant-line.html">Previous · 924 · Why is one subtracted from the root count?</a>
+<a href="why-the-power-basis-suffices.html">Next · 926 · Why can a polynomial factor an ideal even at 23?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

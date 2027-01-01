@@ -896,7 +896,210 @@ const convolutionChecks = {
   },
 };
 
+// Volume X uses independent expectations for each control setting.
+const researchChecks = {
+  "twelve-pairs-over-five": ([a,b])=>{
+    const roots=[];
+    const times=([x,y],[u,v])=>[(x*u+2*y*v)%5,(x*v+y*u)%5];
+    const x=[a,b],cube=times(times(x,x),x);
+    for(let c=0;c<5;c++)for(let d=0;d<5;d++){
+      const y=[c,d],z=times(y,y);
+      if(cube.every((n,i)=>(z[i]+x[i])%5===n))roots.push("("+c+", "+d+")");
+    }
+    return "Conjugate cell ("+a+", "+(5-b)%5+"). Roots "+(roots.join(" and ")||"none")+".";
+  },
+  "change-the-clock-field": ([f,r])=>{
+    let k=f;
+    while(f%k || r%k)k--;
+    return "Circles "+k+". Labels each "+f/k+". Length each "+f*r/k+" ln q.";
+  },
+  "test-a-trace-by-intersections": ([q,n])=>{
+    const a=q+1-n,d=a*a-4*q;
+    return ("Trace "+a+". Divisor square "+2*d+". "+(d===0?"Equality.":d>0?"Impossible.":"Inside bound.")).replace(/-/g,"−");
+  },
+  "when-local-poles-collide": ([a,b,u,v])=>{
+    let shared=0;
+    for(let i=0;i<a;i++)for(let j=0;j<b;j++)if(b*(2*i+u)===a*(2*j+v))shared++;
+    return "Distinct heights "+(a+b-shared)+". Shared "+shared+".";
+  },
+  "a-tent-over-the-returns": ([d,n])=>{
+    const m=Math.floor(d/2);
+    let y=d/2;
+    if(d%2)for(let i=1;i<=n;i+=2)y+=4/(Math.PI**2*d*i*i);
+    return "Samples "+(1+2*m-2*m*(m+1)/d).toFixed(5)+". Frequencies "+y.toFixed(5)+".";
+  },
+  "which-way-round-at-seven": ([p,e])=>{
+    const a=[null,0,2,1,1,2,0][p%7]*e%3;
+    return "Residue "+p**e%7+". Exponents "+a+" and "+[0,2,1][a]+". Product exponent 0.";
+  },
+  "three-residues-for-a-cubic": ([p])=>{
+    const roots={5:"2",7:"5",11:"6",17:"5",19:"6",23:"3, 10",37:"13",43:"10",53:"37",59:"4, 13, 42",101:"20, 89, 93"};
+    return "Roots "+(roots[p]||"none")+". Repeated "+Number(p===23)+".";
+  },
+  "subtract-the-constant-line": ([g,m])=>{
+    const tr=g===0?2:g===1?(m%2?0:2):m%3?-1:2;
+    return "Fixed "+(1+tr)+". Plane trace "+(tr<0?"−1":tr)+". Determinant "+(g===1&&m%2?"−1":"1")+".";
+  },
+  "one-root-stops-after-one-digit": ([r,k])=>{
+    const a=r===3?(1+3*k)%23:20;
+    return "Candidate "+(r+23*k)+". Residual "+a+". "+(a===0?"Lifts.":"Fails.");
+  },
+  "count-two-ellipses": ([n,k])=>{
+    function count(m,d){
+      let total=0;
+      for(let y=-3;y<=3;y++)for(let x=-4;x<=4;x++)if((d*x+y)**2+23*y*y===m*n)total++;
+      return total;
+    }
+    const a=count(4,2),b=count(8,4);
+    return ("Counts "+a+" and "+b+". Coefficient "+(a-b)/2+".").replace(/-/g,"−");
+  },
+  "send-an-ideal-class-to-a-cycle": ([p,m])=>{
+    let r=0;
+    for(let i=0;i<p;i++)if((i**3-i-1)%p===0)r++;
+    const lens=r===0?[3]:r===3?[1,1,1]:[1,2];
+    const f=lens.filter(a=>m%a===0).reduce((u,v)=>u+v,0);
+    return "Initial count "+r+". Cycle order "+Math.max(...lens)+". After extension "+f+".";
+  },
+  "two-coefficients-after-modularity": ([n,k])=>{
+    let coeff=[1];
+    for(let j=1;j<=k;j++){
+      const prev=coeff;
+      coeff=Array.from({length:n},(_,i)=>(prev[i]||0)-(prev[i-j]||0));
+    }
+    const p=(coeff[n-1]||0)-(k>0?coeff[n-24]||0:0);
+    const b=[0,1,-1,-1,0,0,1,0,1,0,0,0,0,-1,0,0,-1,0,0,0,0,0,0,1,-1,1,1][n];
+    return ("Product "+p+". Theta "+b+". "+(k>=n-1?"Cutoff sufficient.":"Check later factors.")).replace(/-/g,"−");
+  },
+  "count-the-pieces-of-the-square": ([m])=>{
+    let positive=0,rotation=0;
+    for(let k=0;k<2**m;k++){
+      const j=k.toString(2).replace(/0/g,"").length;
+      if(j%2===0)positive++;
+      if((m+j)%3===0)rotation++;
+    }
+    return "Swap "+positive+". Cycle "+rotation+". Whole group "+rotation/2+".";
+  },
+  "recover-a-lost-diagonal-direction": ([m,e])=>{
+    const n=2**(m-1);
+    return "True degree "+n+". Early degree "+(e?0:1)+". Lost "+(n-1+e)+".";
+  },
+  "workshop-defend-an-artin-square": ([p,k])=>{
+    if(p===7&&k!==0)return "Degree 0. No retained roots.";
+    let a=0;
+    if(p!==7)while(3**a%7!==p**k%7)a++;
+    return "Degree "+(p===23?2:4)+". Twist exponent "+a%3+".";
+  },
+  "angles-from-filtration-dimensions": ([m,n,a])=>{
+    if(m<n)return "Impossible filtration. Step two is larger than step one.";
+    const v=[...Array(n).fill(a-4),...Array(m-n).fill(a-2),...Array(3-m).fill(a)];
+    const paired=v.every(x=>v.filter(y=>y===x).length===v.filter(y=>y===-x).length);
+    return ("Angles "+v.join(", ")+". "+(paired?"Real shape possible.":"Unpaired angle.")).replace(/-/g,"−");
+  },
+  "an-index-or-a-multiset": ([n,k,s])=>{
+    if(k>n)return "Too many minus signs for this rank.";
+    const b=Array(n+1).fill(0);
+    for(let i=0;i<2**n;i++){
+      const bits=i.toString(2).padStart(n,"0"),r=bits.split("1").length-1;
+      const sign=(-1)**(bits.slice(0,k).split("1").length-1);
+      b[r]+=sign*s**(r*(n-r)/2);
+    }
+    return ("Scaled values "+b.join(", ")+".").replace(/-/g,"−");
+  },
+  "a-strip-in-the-determinant": ([n,j,d])=>{
+    let k=0;
+    while(j>=n*d){k--;j-=n*d;}
+    return ("Step "+n*d+". Use power "+k+". Final exponent "+j+".").replace(/-/g,"−");
+  },
+  "the-arrow-at-eleven": ([s,b,d])=>{
+    let values=[2*s-1];
+    if(b===0)values.push(11*(2*s-1));
+    const z=values.reduce((x,y)=>x+y**d,0);
+    return ("Degree "+values.length+". Geometric trace "+z+".").replace(/-/g,"−");
+  },
+  "a-longer-string-at-eleven": ([m,j])=>{
+    let terms=Array.from({length:m+1},(_,k)=>[k,1]);
+    for(let t=0;t<j;t++)terms=terms.filter(([k])=>k>0).map(([k,c])=>[k-1,k*c]);
+    const top=terms.length?terms[terms.length-1][1]:0;
+    return "Rank "+terms.length+". Top coefficient "+top+". Kernel dimension "+(m+1-terms.length)+".";
+  },
+  "a-coefficient-that-stops-changing": ([n,d])=>{
+    const N=[0,8,32,104,640,3208,15392],c=[0],b=[1];
+    for(let i=1;i<=n;i++){
+      c[i]=N[i];
+      for(let r=1;r<i;r++)if(i%r===0)c[i]-=r*c[r];
+      c[i]/=i;
+    }
+    for(let i=1;i<=n;i++){
+      let z=0;
+      for(let k=1;k<=i;k++)for(let r=1;r<=Math.min(d,k);r++)if(k%r===0)z+=r*c[r]*b[i-k];
+      b[i]=z/i;
+    }
+    const f=j=>j<0?0:(5**(j+1)-1)/4;
+    const full=f(n)+2*f(n-1)+5*f(n-2);
+    return "Product "+b[n]+". Rational series "+full+". Missing "+(full-b[n])+".";
+  },
+  "certify-a-nonzero-slope": ([k])=>{
+    const r=81/100,c=22/100;
+    let a=0;
+    for(const [n,b] of [[9,3],[13,6],[17,2]])if(n<k)a+=Math.ceil(1000*b*r**n/(c*n*n));
+    const u=Math.ceil(2000*r**k/(k*c*(1-r**4)));
+    return ("Earlier cost "+a+". Tail cost "+u+". Margin "+(626-a-u)+" thousandths.").replace(/-/g,"−");
+  },
+  "sixteen-possible-pairs": ([a,b,r])=>{
+    const x=r%2?-a:a,y=r>=2?-b:b;
+    const m=Number(x*y>0),n=Number(m&&[-5,-1,1,5].includes(x));
+    const v=Number(n&&(a===5?[2,10]:[1,5]).includes(b));
+    return "After signs "+m+". After two "+n+". After five "+v+".";
+  },
+  "workshop-two-proofs-of-one": ([e,b,k])=>{
+    const diff=i=>e?2*b:2*(b-i);
+    const nonzero=[0,1,2,3,4,5,6].every(i=>diff(i)!==0);
+    return ("Twice the image "+(k+diff(k))+". "+(diff(k)?"Moved.":"Fixed.")+" "+(nonzero?"No fixed lift.":"A lift exists.")).replace(/-/g,"−");
+  },
+  "a-short-residue-of-a-long-wire": ([m,a])=>{
+    const q=2**a,r=[1,m,m,m*m].map(x=>x-q*Math.round(x/q));
+    const z=r.reduce((s,t)=>s+t*t,0),d=r[0]*r[3]===r[1]*r[2]?1:2;
+    return "Rank "+d+". Squared norm "+z+". "+(Math.sqrt(z)<q/2?"Test applies.":"Test silent.");
+  },
+  "a-translation-that-silences-one-frequency": ([a,t])=>{
+    const [r,i]=[[1,0],[0,1],[-1,0],[0,-1]][a*t%4];
+    return ("Phase ("+r+", "+i+"). Squared factor "+(2+2*r)+".").replace(/-/g,"−");
+  },
+  "a-half-copy-fails-at-three": ([u,k])=>{
+    const f=Math.floor(u/2)+2;
+    const t=Array.from({length:k},(_,i)=>u-2*i).reduce((a,b)=>a*b,1)/2**k;
+    return ((u%2&&f<=k?"First negative at "+f+".":"No negative yet.")+" Last product "+t+".").replace(/-/g,"−");
+  },
+  "a-quartic-from-eight-and-thirty-two": ([p,f])=>{
+    const a=({3:0,5:-2,7:0,11:0,13:6,17:2,19:0,23:0,29:-10,31:0})[p];
+    const z=[2,a,a*a-2*p,a**3-3*a*p][f];
+    return ("Base count "+(p+1-a)+". Extension count "+(p**f+1-z)+". Trace "+z+" at power "+f+".").replace(/-/g,"−");
+  },
+  "multiply-roots-or-coefficients": ([p,r])=>{
+    const [a,b]=({3:[0,-1],5:[-2,0],7:[0,0],11:[0,0],13:[6,-1],17:[2,0],29:[-10,-1],59:[0,2],101:[-2,2]})[p],e=b?1:-1;
+    const q=[1,-a*b,e*(a*a-2*p)+p*b*b,-e*p*a*b,p*p];
+    let z=[1];
+    for(let j=1;j<=r;j++)z.push(-z.reduce((u,v,k)=>u+v*q[j-k],0));
+    const h=(a,p)=>[1,a,a*a-p,a**3-2*a*p,a**4-3*a*a*p+p*p][r];
+    const d=h(a,p)*h(b,e);
+    return ("Diagonal "+d+". Adjustment "+(z[r]-d)+". Tensor "+z[r]+".").replace(/-/g,"−");
+  },
+  "workshop-defend-the-quartic": ([p])=>{
+    const [a,b]=({2:[0,-1],3:[0,-1],5:[-2,0],7:[0,0],11:[0,0],13:[6,-1],17:[2,0],23:[0,1],
+                 29:[-10,-1],31:[0,-1],37:[-2,0],41:[10,-1],53:[14,0],59:[0,2],101:[-2,2]})[p];
+    const z=[1],u=[2,a],v=[2,b],l=b===2?[1,1,1]:b===0?[1,2]:[3];
+    for(let j=1;j<=4;j++){
+      if(j>=2)u[j]=u[j-1]*a-u[j-2]*p;
+      v[j]=l.reduce((s,x)=>s+(j%x?0:x),-1);
+      z[j]=-z.reduce((s,c,k)=>s+c*u[j-k]*v[j-k],0)/j;
+    }
+    const r=p===2?[1]:p===23?[1,0,23]:z;
+    return ("Degree "+(r.length-1)+". Coefficients "+r.join(", ")+". All agree.").replace(/-/g,"−");
+  },
+};
+
 const checks = {
+  ...researchChecks,
   ...convolutionChecks,
   ...spectraChecks,
   ...geometryChecks,
@@ -969,7 +1172,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>940 · Workshop · Defend the weight-one correspondence · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-4">Research path · 16 of 32</a>
+<a aria-label="Previous on the Research path · 939 · Could a larger modulus replace the modular form?" href="beyond-a-single-modulus.html#research-track">Previous · 939</a>
+<a aria-label="Next on the Research path · 944 · Which fixed tensor disappears if we take invariants early?" href="recover-a-lost-diagonal-direction.html#research-track">Next · 944</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-94">Volume X</a>
+<a href="curriculum.html#unit-94">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Workshop 940 · Prove a second modular match at every prime</p>
+<h1>Workshop · Defend the weight-one correspondence</h1>
+<p>Two primes pass the same quadratic test and give different integer traces. A third prime breaks the degree-two rule. Defend all three with one series and explain why the resulting match cannot come from a table of residues.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-at-twenty-three.html#weight-one-cubic-match">A modular coefficient for a nonabelian cubic</a></p>
+<p>Write bₙ for the coefficients of the weight-one form G = η(z)η(23z). At p other than 23, let ε(p) be the sign of Frobenius on the roots. It is the quadratic character of K, equivalently the Legendre symbol of p modulo 23 by quadratic reciprocity, including the check at two. Set ε(23) = 0.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first two determinants agree because both permutations are even. The last zero records the missing parameter. The original permutation still has nonzero determinant." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The three difficult entries</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bₚ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ε(p)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">denominator</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="14" fill="#133830" text-anchor="middle">1 + T + T²</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">59</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="18" fill="#133830" text-anchor="middle">(1 − T)²</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">23</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="154" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − T</text>
+</svg>
+<figcaption>The first two determinants agree because both permutations are even. The last zero records the missing parameter. The original permutation still has nonzero determinant.</figcaption>
+</figure>
+<h2>Can we also recover the coefficient at p²?</h2>
+<p class="math" data-tex-display="b_{p^2}=b_p^2-\varepsilon(p)" style="--fit:14.04cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><msup><mi>p</mi><mn>2</mn></msup></msub><mo>=</mo><msubsup><mi>b</mi><mi>p</mi><mn>2</mn></msubsup><mo>−</mo><mi>ε</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b_{p^2}=b_p^2-\varepsilon(p)</annotation></semantics></math></span></p>
+<p>Prove the complete denominator using the <a href="concepts/book-theta-at-twenty-three.html#cubic-class-character-series">class character</a> for all splitting types, then multiply by the reciprocal series through degree two. Explain the inputs that turn that calculation into an identity with the eta product.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At a split prime the two class weights are 1,1 or ω,ω² and their product is one. At an inert prime the sole norm p² gives 1 − T². At the ramified prime the one principal ideal gives 1 − T. Multiply each denominator by 1 + bₚT + cT². Vanishing of the quadratic term forces c = bₚ² − ε(p), the displayed recurrence.</p>
+<p>The Hilbert class field theorem identifies the characters of the even subgroup with the class data. Counting generators turns the series into the theta difference. The <a href="concepts/book-theta-at-twenty-three.html#weight-one-sturm-comparison">modular comparison</a> transfers every coefficient to the eta product. No finite root table alone could supply these steps.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The finite computations near the end use the modular space as an input. The first row uses the ramification argument from the tower." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep track of the inputs</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">class field</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">permutation</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">translate</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ideal sum</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">theta series</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">count</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">same space</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">eta product</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">compare</text>
+</svg>
+<figcaption>The finite computations near the end use the modular space as an input. The first row uses the ramification argument from the tower.</figcaption>
+</figure>
+</details>
+<p class="reason">The two-dimensional plane now has matching modular data. Tensor it with itself. The next unit asks whether irreducibility, cuspidality and the rule at 23 survive that step.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Use 31, 101, 5 and 23. For each give a norm or inertness witness, Rₚ, the denominator and b at p squared. Then explain why a single fixed modulus cannot give all Rₚ even with a finite exception list.</p>
+<p><strong>Scoring.</strong> Give two points each for the split witnesses with counts, the inert and ramified explanations, the four polynomials with their square coefficients, and a general argument against the modulus rule.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use −8 + τ, −5 + 4τ, the nonsquare −23 modulo five and 2τ − 1. Compare a commutator in the compositum with the identity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first norm is 62 and division by A gives a nonprincipal prime at 31. Thus R = 0, D = 1 + T + T² and b at the square is zero. Norm 101 gives a principal prime, R = 3, D = (1 − T)² and square coefficient three. Five is inert, so R = 1, D = 1 − T² and the square coefficient is one. Norm 23 gives the unique principal ramified prime, R = 2, D = 1 − T and square coefficient one. Chebotarev realizes identity and a three-cycle with identical trivial cyclotomic action infinitely often.</p>
+<p class="answer-note">The degree-one local factor at 23 is a calculation on the inertia-fixed line. The value ε(23) = 0 encodes the polynomial’s degree drop, without defining a group element of determinant zero.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=17">Jean-Pierre Serre · Lectures on N_X(p), the modular coefficient and the local numerator</a>
+<a href="https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf#page=43">Don Zagier · Elliptic modular forms and their applications, Proposition 14 and the weight-one product</a>
+<a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/23/1/b/a/">LMFDB · Newform 23.1.b.a, coefficients and Artin image</a></p>
+<div class="book-links">
+<a href="count-ideals-before-generators.html">Review · 936 · Why does a split prime contribute four pairs or only two?</a>
+<a href="beyond-a-single-modulus.html">Previous · 939 · Could a larger modulus replace the modular form?</a>
+<a href="the-sign-twist-comes-back.html">Next · 941 · How can a nontrivial twist give the same plane?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

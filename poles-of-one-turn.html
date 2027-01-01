@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911 · Can one Euler factor have infinitely many poles? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-92">Volume X</a>
+<a href="curriculum.html#unit-92">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 911 · Hear the repetitions in an Euler factor</p>
+<h1>Can one Euler factor have infinitely many poles?</h1>
+<p>A single prime offers one local root. The logarithm of the norm turns that root into infinitely many singularities. Locate them and predict what happens to the nearest one when a character changes sign.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-frequencies.html#local-pole-progression">The poles of one local reciprocal</a></p>
+<p>Write s = σ + it with σ,t real. Let Q be a prime power, L = ln Q and a = r exp(iθ) with r positive. A pole occurs when a exp(−sL) is exactly one. Use the <a href="concepts/primes-zeta-and-oscillation.html#logarithmic-frequency">logarithmic frequency</a> to separate size from angle.</p>
+<figure>
+<svg viewBox="0 0 400 328" role="img" aria-label="Read height in units of 2π/L. Each column shows a different phase at the same real part. The dashed line marks zero frequency. Look for which column contains it." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three offsets in the same scale</text>
+<text x="90" y="55" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="90" y1="286" x2="90" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="94.97" y1="82.68" x2="90" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="85.03" y1="82.68" x2="90" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="90" cy="255" r="6.4" fill="#08614e"/>
+<circle cx="90" cy="219" r="6.4" fill="#08614e"/>
+<circle cx="90" cy="183" r="6.4" fill="#08614e"/>
+<circle cx="90" cy="147" r="6.4" fill="#08614e"/>
+<circle cx="90" cy="111" r="6.4" fill="#08614e"/>
+<text x="200" y="55" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<line x1="200" y1="286" x2="200" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="204.97" y1="82.68" x2="200" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="195.03" y1="82.68" x2="200" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="200" cy="273" r="6.4" fill="#a44320"/>
+<circle cx="200" cy="237" r="6.4" fill="#a44320"/>
+<circle cx="200" cy="201" r="6.4" fill="#a44320"/>
+<circle cx="200" cy="165" r="6.4" fill="#a44320"/>
+<circle cx="200" cy="129" r="6.4" fill="#a44320"/>
+<circle cx="200" cy="93" r="6.4" fill="#a44320"/>
+<text x="310" y="55" font-size="17" fill="#58497e" text-anchor="middle" font-weight="650">i</text>
+<line x1="310" y1="286" x2="310" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="314.97" y1="82.68" x2="310" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<line x1="305.03" y1="82.68" x2="310" y2="74" stroke="#48695d" stroke-width="1.5"/>
+<circle cx="310" cy="282" r="6.4" fill="#58497e"/>
+<circle cx="310" cy="246" r="6.4" fill="#58497e"/>
+<circle cx="310" cy="210" r="6.4" fill="#58497e"/>
+<circle cx="310" cy="174" r="6.4" fill="#58497e"/>
+<circle cx="310" cy="138" r="6.4" fill="#58497e"/>
+<circle cx="310" cy="102" r="6.4" fill="#58497e"/>
+<line x1="22" y1="183" x2="377" y2="183" stroke="#48695d" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="19" y="173" font-size="16" fill="#48695d" text-anchor="middle">0</text>
+<text x="200" y="312" font-size="17" fill="#48695d" text-anchor="middle">Vertical direction is frequency</text>
+</svg>
+<figcaption>Read height in units of 2π/L. Each column shows a different phase at the same real part. The dashed line marks zero frequency. Look for which column contains it.</figcaption>
+</figure>
+<h2>Where do the size and angle tests meet?</h2>
+<p class="math" data-tex-display="s_k=\frac{\ln r+i(\theta+2\pi k)}{L}" style="--fit:10.0cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mi>r</mi><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>k</mi><mo stretchy="false">)</mo></mrow><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">s_k=\frac{\ln r+i(\theta+2\pi k)}{L}</annotation></semantics></math></span></p>
+<p>Let k run through the integers. Check the sign of θ by substituting a = i at k = 0. Prove simplicity and compute the residue, meaning the coefficient of 1/(s − sₖ) in the local expansion.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The modulus equation is r exp(−σL) = 1, hence σL = ln r. The angle θ − tL must be an integral multiple of 2π, giving the displayed list. At θ = π/2 the second exponential gives −i when k = 0, which cancels the phase i.</p>
+<p>Differentiating the denominator gives La exp(−sL), equal to L at every listed point. The leading linear term is L times s − sₖ, giving residue 1/L. Increasing θ by a full turn just shifts the index. The <a href="concepts/book-closed-orbits.html#primitive-lap-weight">lap length</a> and the frequency spacing have product 2π.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Changing only the angle slides the entire progression vertically. A change in size moves it sideways." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What can move the poles?</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">size r</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">real part</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">ln r / L</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">angle θ</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">offset</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">θ / L</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">length L</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">spacing</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">2π / L</text>
+</svg>
+<figcaption>Changing only the angle slides the entire progression vertically. A change in size moves it sideways.</figcaption>
+</figure>
+</details>
+<p class="reason">With two primes we can now ask when these lists intersect. The answer explains why a plot of poles of finite products is so different from a list of global zeros.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For Q = 9 and a = −3, find the real coordinate, the nearest two heights and the residue. Repeat after dividing a by three. Does the spacing change?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use ln 9 = 2 ln 3. Both negative numbers have argument π.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first coordinate is 1/2 and the nearest heights are ±π/ln 9. All residues are 1/ln 9. After division the real coordinate is zero. The heights, spacing 2π/ln 9 and residues all stay fixed.</p>
+<p class="answer-note">These are poles of the reciprocal at a single place. A global L-function may have a value there even when its Euler product cannot be evaluated there.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=2">OpenAI · The arithmetic tensor curve, Paper I, why logarithms enter the analogy</a>
+<a href="https://math.mit.edu/~poonen/786/notes.pdf#page=19">Bjorn Poonen · Tate’s thesis, local L-factors and zeta integrals</a></p>
+<div class="book-links">
+<a href="weigh-the-repeat-by-one-lap.html">Review · 909 · Which length belongs on the third return?</a>
+<a href="workshop-count-the-primitive-returns.html">Previous · 910 · Workshop · Reconstruct a curve’s return record</a>
+<a href="when-local-poles-collide.html">Next · 912 · Can two primes sound exactly the same frequency?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

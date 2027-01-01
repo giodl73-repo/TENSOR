@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>957 · Does checking a function at every point check every vector? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-96">Volume X</a>
+<a href="curriculum.html#unit-96">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 957 · Translate a matching condition across two repositories</p>
+<h1>Does checking a function at every point check every vector?</h1>
+<p>Suppose an operator on functions passes an eigenvalue test at every input. Someone concludes that it must be a scalar on the space of functions. Three points are enough to find the missing quantifier.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-comparing-statements.html#fixed-vector-quantifiers">Pointwise equations and the fixed subspace</a></p>
+<p>In gln the function φ is fixed and the equation is imposed at every g, for the indicated uniformizers and indices. In the second target, for a local component σ, the equation holds on all vectors fixed by K. The <a href="concepts/book-comparing-statements.html#satake-index-comparison">coefficient</a> can agree in both formulas. Write R(h)φ(g) = φ(gh).</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Evaluating a vector equation at each g detects equality of the two functions. It never changes which input function was chosen." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow a right translate</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">vector φ</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">new vector</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">apply R(h)</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">evaluate g</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one number</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">read φ(gh)</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all g</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">vector again</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">assemble</text>
+</svg>
+<figcaption>Evaluating a vector equation at each g detects equality of the two functions. It never changes which input function was chosen.</figcaption>
+</figure>
+<h2>Which extra fact would let one vector suffice?</h2>
+<p class="math" data-tex-display="\sum_{hK}R(h)\phi=\lambda\phi" style="--fit:13.69cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>h</mi><mi>K</mi></mrow></munder><mi>R</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mi>ϕ</mi><mo>=</mo><mi>λ</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\sum_{hK}R(h)\phi=\lambda\phi</annotation></semantics></math></span></p>
+<p>Use representatives h for the classes hK in one double coset Kh₀K. Right K-invariance makes the choice harmless. Explain why the result is K-fixed. Then test the conclusion on the cyclic group of order three with trivial K and the sum of both nonidentity translations.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Multiplying the representatives on the left by k in K permutes their classes hK. Changing h to hk′ leaves R(h)φ unchanged. So the sum is K-fixed. If the fixed space in the chosen representation is one-dimensional and φ is nonzero, linearity extends the equality to the entire line.</p>
+<p>In the cyclic example all functions are fixed. Each value is replaced by the sum of the other two. The constant function one gives two everywhere. For (1,−1,0) the output is (−1,1,0), so the same scalar cannot work on all vectors. This sum uses two singleton double cosets.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two inputs span the plane of zero sum. The full three-dimensional example is deliberately reducible." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One space, two eigenvalues</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">output</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">scalar</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1,1,1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2,2,2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1,−1,0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1,1,0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0,1,−1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0,−1,1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>The last two inputs span the plane of zero sum. The full three-dimensional example is deliberately reducible.</figcaption>
+</figure>
+</details>
+<p class="reason">The <a href="concepts/book-spherical-algebra.html#spherical-line-theorem">fixed-line theorem</a> explains the force of irreducibility in the spherical setting. An analytic estimate has another layer of quantifiers, even away from spherical places.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the same triangle take T to be the sum of both translations. Find all a,b such that aI + bT acts as the identity on constants and kills the plane of zero sum. Interpret the result on (4,1,−2).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The two scalars are a + 2b and a − b.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Solving a + 2b = 1 and a − b = 0 gives a = b = 1/3. Each output is the average. The vector becomes (1,1,1). On constants this averaging operator and the identity agree everywhere.</p>
+<p class="answer-note">A local component must still be realized and related to the global function. A dimension count in one model alone gives no equivalence of the repository statements.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L61-L65">gln · Statement.lean 61–65, the Satake equations</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GeneralizedRamanujan.lean#L211-L225">openai/math · GeneralizedRamanujan, fixed vectors, Hecke equations and components</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L52-L59">gln · Statement.lean 52–59, compact invariance and the diagonal</a></p>
+<div class="book-links">
+
+<a href="an-index-or-a-multiset.html">Previous · 956 · Does a repeated Satake root count twice?</a>
+<a href="a-strip-in-the-determinant.html">Next · 958 · Why stop one determinant shell short of the center?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

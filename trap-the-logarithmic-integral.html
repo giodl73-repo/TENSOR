@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>972 · Can a tangent line bound an infinite integral? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-98">Volume X</a>
+<a href="curriculum.html#unit-98">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 972 · Prove a simple central zero and find a point</p>
+<h1>Can a tangent line bound an infinite integral?</h1>
+<p>The first derivative term is positive. Every remaining term could fight it. Draw a lower bound just for the first term and an upper bound that is cheap to sum for all the others.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-order.html#exponential-integral-sandwich">Two elementary bounds for E₁</a></p>
+<p>Use the <a href="concepts/book-central-order.html#odd-central-derivative">kernel</a> E₁(x) = ∫ exp(−xt)dt/t for t from one to infinity. Put u = x(t − 1). Then exp(x)E₁(x) is the integral of exp(−u)/(x + u) for u from zero to infinity. The weight exp(−u) has mass one and mean one by integration by parts.</p>
+<figure>
+<svg viewBox="0 0 400 279" role="img" aria-label="For x = 1 the green curve stays above its tangent at the mean, even where the tangent is negative. The constant one is an upper bound." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Above the tangent at u = 1</text>
+<line x1="48" y1="42" x2="48" y2="244" stroke="#48695d" stroke-width="1.4"/>
+<line x1="40" y1="203" x2="366" y2="203" stroke="#48695d" stroke-width="1.4"/>
+<line x1="48" y1="65" x2="48" y2="203" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="48" y="227" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<line x1="131" y1="65" x2="131" y2="203" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="131" y="227" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<line x1="214" y1="65" x2="214" y2="203" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="214" y="227" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="297" y1="65" x2="297" y2="203" stroke="#bdcfc0" stroke-width="1.4"/>
+<text x="297" y="227" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<line x1="48" y1="69" x2="346.8" y2="69" stroke="#58497e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="27" y="75" font-size="16" fill="#58497e" text-anchor="middle">1</text>
+<line x1="48" y1="102.5" x2="346.8" y2="223.1" stroke="#a44320" stroke-width="2.4"/>
+<polyline points="48,69 52.15,75.38 56.3,81.18 60.45,86.48 64.6,91.33 68.75,95.8 72.9,99.92 77.05,103.74 81.2,107.29 85.35,110.59 89.5,113.67 93.65,116.55 97.8,119.25 101.95,121.79 106.1,124.18 110.25,126.43 114.4,128.56 118.55,130.57 122.7,132.47 126.85,134.28 131,136 135.15,137.63 139.3,139.19 143.45,140.67 147.6,142.09 151.75,143.44 155.9,144.74 160.05,145.98 164.2,147.17 168.35,148.31 172.5,149.4 176.65,150.45 180.8,151.46 184.95,152.43 189.1,153.37 193.25,154.27 197.4,155.14 201.55,155.98 205.7,156.79 209.85,157.58 214,158.33 218.15,159.07 222.3,159.77 226.45,160.46 230.6,161.12 234.75,161.77 238.9,162.39 243.05,163 247.2,163.59 251.35,164.16 255.5,164.71 259.65,165.25 263.8,165.78 267.95,166.29 272.1,166.78 276.25,167.27 280.4,167.74 284.55,168.19 288.7,168.64 292.85,169.08 297,169.5 301.15,169.91 305.3,170.32 309.45,170.71 313.6,171.1 317.75,171.47 321.9,171.84 326.05,172.2 330.2,172.55 334.35,172.89 338.5,173.22 342.65,173.55 346.8,173.87" stroke="#08614e" stroke-width="3" fill="none"/>
+<circle cx="131" cy="136" r="6" fill="#a44320"/>
+<text x="240" y="115" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1 / (1 + u)</text>
+<text x="375" y="209" font-size="17" fill="#133830" text-anchor="middle">u</text>
+<text x="198" y="262" font-size="16" fill="#a44320" text-anchor="middle">constant above, tangent below</text>
+</svg>
+<figcaption>For x = 1 the green curve stays above its tangent at the mean, even where the tangent is negative. The constant one is an upper bound.</figcaption>
+</figure>
+<h2>What can be averaged exactly?</h2>
+<p class="math" data-tex-display="\frac1{x+u}\ge\frac1{x+1}-\frac{u-1}{(x+1)^2}" style="--fit:8.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mi>u</mi></mrow></mfrac><mo>≥</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>u</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac1{x+u}\ge\frac1{x+1}-\frac{u-1}{(x+1)^2}</annotation></semantics></math></span></p>
+<p>Prove the tangent inequality by subtraction. Use the mean to evaluate the lower bound and u ≥ 0 for the upper one. Then make both estimates rational when c = 2π/√800.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The difference is (u − 1)² divided by (x + u)(x + 1)². Its integral against the positive weight is positive. The linear term on the right integrates to zero. The constant 1/x bounds the reciprocal above. Multiplication by exp(−x) gives the stated bounds.</p>
+<p>Using 3.14 &lt; π &lt; 22/7 and 28 &lt; √800 &lt; 28.4 gives 0.22 &lt; c &lt; 0.23. Then exp(−c) exceeds 1 − c, hence 0.77. Also exp(c) exceeds 1 + 0.22 + 0.22²/2, greater than 100/81. Thus E₁(c) exceeds 77/123 and E₁(cn) is below 0.81ⁿ/(0.22n) for every positive integer n.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="For the last two rows raise 0.81 to the full index before dividing. Both upper bounds still have to be multiplied by the appropriate absolute coefficient over n." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Different bounds for different jobs</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bound</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">purpose</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">c</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="16" fill="#133830" text-anchor="middle">above 77/123</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">lower</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9c</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="17" fill="#133830" text-anchor="middle">below 0.077</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">upper</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13c</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="17" fill="#133830" text-anchor="middle">below 0.023</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">upper</text>
+</svg>
+<figcaption>For the last two rows raise 0.81 to the full index before dividing. Both upper bounds still have to be multiplied by the appropriate absolute coefficient over n.</figcaption>
+</figure>
+</details>
+<p class="reason">Combine this with the <a href="concepts/book-every-prime.html#divisor-coefficient-bound">linear coefficient bound</a>. A gap in the sequence of nonzero terms will make the tail even smaller.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose x = 2. Find rational bounds for exp(2)E₁(2). Try the tangent at u = 0 instead of u = 1. Show why the tangent at the mean is better.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the tangent at zero use 1/2 − u/4. Compare its average with 1/3.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The bounds are 1/3 and 1/2. The tangent at zero averages to 1/4. Its lower bound loses 1/12 compared with the tangent at the mean.</p>
+<p class="answer-note">A pointwise tangent can be negative on part of the domain. Its integral is still a lower bound because the weight is nonnegative and the linear function is integrable against it.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://dlmf.nist.gov/6.2#i">NIST DLMF · Definition of the exponential integral</a>
+<a href="https://dlmf.nist.gov/6.8">NIST DLMF · Inequalities for the exponential integral</a>
+<a href="https://dlmf.nist.gov/4.2#E19">NIST Digital Library of Mathematical Functions · Exponential series</a></p>
+<div class="book-links">
+
+<a href="when-the-two-halves-add.html">Previous · 971 · Why do the derivatives add when the values cancel?</a>
+<a href="certify-a-nonzero-slope.html">Next · 973 · Can four coefficients certify a simple zero?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

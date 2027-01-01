@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>952 · Which trace belongs beside the normalized Satake pair? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-6">Research path · 21 of 32</a>
+<a aria-label="Previous on the Research path · 950 · Workshop · Defend the tensor product at a bad prime" href="workshop-defend-an-artin-square.html#research-track">Previous · 950</a>
+<a aria-label="Next on the Research path · 956 · Does a repeated Satake root count twice?" href="an-index-or-a-multiset.html#research-track">Next · 956</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-96">Volume X</a>
+<a href="curriculum.html#unit-96">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 952 · Translate a matching condition across two repositories</p>
+<h1>Which trace belongs beside the normalized Satake pair?</h1>
+<p>The original curve gives eight points at five and trace −2. A comparison reports a number between minus one and zero. Is it a disagreement? Restore the normalization using the determinant as a second check.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-comparing-statements.html#atprime-weight-scaling">Weight scaling in AtPrime</a></p>
+<p>Start with the roots λ,μ on the geometric side after the <a href="concepts/book-comparing-statements.html#two-inverse-conventions">direction check</a> and coefficient identification. Their sum is −2 and product five, so the roots are −1 ± 2i. These are the input for a model of <code>AtPrime</code> with a = 1. The gln <code>Eigenvalues</code> line itself maps a characteristic polynomial by ι and applies no explicit power of q there.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Square each normalized root for the bottom row. The square of the normalized sum alone would be positive and would miss both cross terms." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare both coordinates</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">geometric</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">unitary</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2/√5</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">unitary squared</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−6/5</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Square each normalized root for the bottom row. The square of the normalized sum alone would be positive and would miss both cross terms.</figcaption>
+</figure>
+<h2>Where does the degree of a coefficient enter?</h2>
+<p class="math" data-tex-display="e_j(q^{-a/2}\lambda)=q^{-aj/2}e_j(\lambda)" style="--fit:8.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">(</mo><msup><mi>q</mi><mrow><mo>−</mo><mi>a</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>q</mi><mrow><mo>−</mo><mi>a</mi><mi>j</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e_j(q^{-a/2}\lambda)=q^{-aj/2}e_j(\lambda)</annotation></semantics></math></span></p>
+<p>Here eⱼ denotes the sum of all products of j distinct positions in the list. Prove the scaling rule. Use q = 25 after extending by degree two, and show that the <a href="concepts/book-langlands-capstone.html#unitary-normalization">normalization</a> commutes with taking this extension.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every product of j roots picks up j copies of the common scalar. For j = 1 this gives −2/√5, and for j = 2 it gives 5/5 = 1. The squared roots have sum 4 − 10 = −6 and product 25. Using q = 25 gives sum −6/5 and product one.</p>
+<p>Taking powers of the normalized roots first gives exactly the same pair since (√5)² = √25. More generally the positive scalar for qᶠ is the fth power of the scalar for q. To recover the point count at the second step, undo the division by five and obtain 26 − (−6) = 32.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The two routes use the same weight but different residue sizes. Reusing √5 at the second step would mix the conventions." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check both routes</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">geometric</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sum −6</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">square</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">normalize</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sum −6/5</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">square</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">extension</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sum −6/5</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">normalize</text>
+</svg>
+<figcaption>The two routes use the same weight but different residue sizes. Reusing √5 at the second step would mix the conventions.</figcaption>
+</figure>
+</details>
+<p class="reason">The integer a also appears in the angular labels at infinity. A finite trace cannot check this next constraint.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At 13 the curve has trace six and determinant thirteen. Find the normalized first and second traces. Then tensor this pair with an unscaled pair 1,−1. What are the new trace and determinant in unitary normalization?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The determinant of the four products is the square of each input determinant multiplied together. The trace of a tensor product multiplies the traces.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first trace is 6/√13. The second is (36 − 26)/13 = 10/13. The four products have trace zero and determinant 1²·(−1)² = 1. Before normalization their determinant was 169.</p>
+<p class="answer-note">Looking at the absence of a scalar in a single definition cannot settle the normalization of the entire automorphic family. Follow the definitions supplying each side before declaring the statements equivalent.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicDefs.lean#L10-L18">gln · Geometric and Eigenvalues, lines 10–18</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GaloisReciprocity.lean#L1101-L1117">openai/math · GaloisReciprocity, AtPrime, Match and FiniteMatch</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf#page=3">OpenAI · The arithmetic tensor curve, Paper VIII, Theorem 1.3 on functoriality and output lists</a></p>
+<div class="book-links">
+
+<a href="follow-the-inverse-through-both-files.html">Previous · 951 · Which arrow is inverted in each repository?</a>
+<a href="angles-from-filtration-dimensions.html">Next · 953 · Can three filtration dimensions predict an angle?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

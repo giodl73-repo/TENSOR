@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>924 · Why is one subtracted from the root count? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-3">Research path · 10 of 32</a>
+<a aria-label="Previous on the Research path · 921 · Can a cubic have exactly two roots?" href="three-residues-for-a-cubic.html#research-track">Previous · 921</a>
+<a aria-label="Next on the Research path · 928 · Why is the factor at 23 exactly linear?" href="the-one-line-at-twenty-three.html#research-track">Next · 928</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-93">Volume X</a>
+<a href="curriculum.html#unit-93">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 924 · Find a representation in a cubic equation</p>
+<h1>Why is one subtracted from the root count?</h1>
+<p>A two-dimensional trace can be negative even though the data came from counting roots. Construct the actual plane and its matrices. We will need both the trace and the determinant to recover the full local factor.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-primes.html#standard-cubic-plane">The standard plane for three roots</a></p>
+<p>Let a permutation g act by sending eᵢ to e with subscript g(i) in ℂ³. The <a href="concepts/book-symmetry-lab.html#permutation-module">permutation module</a> contains the constant vector (1,1,1). Its complementary plane V has coordinate sum zero. Use u = e₁ − e₃ and v = e₂ − e₃ as a basis of V. Write ρ(g) for the action on V.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Count the diagonal ones before removing the common line. Each column tells you where a basis vector goes. Both matrices preserve the sum of coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Permutation matrices before restriction</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">swap 1,2</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">cycle 1,2,3</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Count the diagonal ones before removing the common line. Each column tells you where a basis vector goes. Both matrices preserve the sum of coordinates.</figcaption>
+</figure>
+<h2>What is left after removing the fixed line?</h2>
+<p class="math" data-tex-display="\operatorname{tr}\rho(g)=\#\operatorname{Fix}(g)-1" style="--fit:10.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">#</mi><mi mathvariant="normal">Fix</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}\rho(g)=\#\operatorname{Fix}(g)-1</annotation></semantics></math></span></p>
+<p>Compute both displayed actions on u and v. Confirm the trace formula and the determinant rule. Then prove <a href="concepts/book-symmetry-lab.html#irreducible-representation">irreducibility</a> of the plane over ℂ by looking at the two eigenspaces of the cycle.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The swap interchanges u and v. The cycle sends u to v − u and v to −u. Its columns are (−1,1) and (−1,0). These give trace −1 and determinant one. On the full space the trace counts fixed labels. Splitting off the constant line removes one from the trace and a factor one from the determinant.</p>
+<p>The cycle has polynomial X² + X + 1. Its two complex eigenlines are distinct. A swap conjugates the cycle to its inverse, exchanging those lines. No line is stable under both. In dimension two that proves irreducibility.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The negative entry is forced by the constant vector. Even the cycle has a fixed line in three dimensions, with the other two eigenvalues adding to −1." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Restrict to the two-dimensional plane</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">class</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fixed</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">det</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cycle</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The negative entry is forced by the constant vector. Even the cycle has a fixed line in three dimensions, with the other two eigenvalues adding to −1.</figcaption>
+</figure>
+<div class="lab">
+<h3>Read a power on both spaces</h3>
+<p>Choose the permutation before taking its power. Compare the fixed labels with the trace on the plane. Predict when the determinant changes sign on passing to the next power.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Permutation<select>
+<option value="2">Three-cycle</option><option value="1">Swap</option><option value="0">Identity</option>
+</select></label>
+<label>Power<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Fixed 0. Plane trace −1. Determinant 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Fixed 0. Plane trace −1. Determinant 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Power 1</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Fixed</text>
+<circle cx="243.5" cy="78.66666666666667" r="4" fill="#08614e"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Trace</text>
+<line x1="243.5" y1="142" x2="165" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="148" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Determinant</text>
+<line x1="243.5" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The first two bars always differ by one because the constant vector survives every power. The determinant records the sign of the resulting permutation.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Away from 23 the trace is Rₚ − 1. To compare with a formal target we still need the convention for Frobenius and a multiset of eigenvalues.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For g = (13) compute the images of u and v, the two eigenvalues and the polynomial det(I − Tρ(g)). Explain how the same polynomial can arise from the different swap (12).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The swap sends e₃ to e₁. Subtract the new third vector in each basis expression.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The images are −u and v − u. The matrix is triangular with diagonal −1, 1, giving polynomial 1 − T². All swaps are conjugate, so their matrices differ by a change of basis.</p>
+<p class="answer-note">The decomposed permutation representation and its irreducible plane are different inputs. The three-dimensional permutation action fails the irreducibility hypothesis of the Strong Artin target.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=16">Jean-Pierre Serre · Lectures on N_X(p), §2.1.2 on the cubic and its quadratic forms</a></p>
+<div class="book-links">
+
+<a href="let-a-prime-permute-the-roots.html">Previous · 923 · How does a prime choose a permutation?</a>
+<a href="an-inverse-the-cubic-cannot-hear.html">Next · 925 · Can the right polynomial conceal the wrong Frobenius?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (g,m) {
+  const p=[[0,1,2],[1,0,2],[1,2,0]][g];
+  let a=[0,1,2];
+  for(let i=0;i<m;i++)a=a.map(x=>p[x]);
+  let fixed=a.filter((x,i)=>x===i).length,d=1;
+  for(let i=0;i<3;i++)for(let j=0;j<i;j++)if(a[j]>a[i])d=-d;
+  return {message:"Fixed "+fixed+". Plane trace "+experiment.signed(fixed-1)+". Determinant "+experiment.signed(d)+".",
+   svg:experiment.bars("Power "+m,[["Fixed",fixed],["Trace",fixed-1],["Determinant",d]])};
+});
+</script>
+</body>
+</html>

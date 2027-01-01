@@ -166,7 +166,11 @@ def check(checkout):
         require(sum(body.count(signature) for body in solutions) == 1, f"Check source text for {qualified}")
 
     # Earlier books also cite other revisions. Require every lesson on this pin.
-    expected = {53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660, *range(781, 791), 792, 793, 794, 795, 799}
+    expected = {
+        53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660,
+        *range(781, 791), 792, 793, 794, 795, 799, *range(951, 961),
+        988, 989, 990, 999, 1000,
+    }
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")
     prefix = "https://github.com/constantterm/gln/blob/" + PIN + "/"

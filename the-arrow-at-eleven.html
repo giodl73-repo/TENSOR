@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>961 · Can the same Frobenius matrix give two local degrees? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-6">Research path · 23 of 32</a>
+<a aria-label="Previous on the Research path · 956 · Does a repeated Satake root count twice?" href="an-index-or-a-multiset.html#research-track">Previous · 956</a>
+<a aria-label="Next on the Research path · 970 · Workshop · What can two surviving roots certify?" href="workshop-the-invisible-end-of-a-string.html#research-track">Next · 970</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 961 · Recover data that a local polynomial forgets</p>
+<h1>Can the same Frobenius matrix give two local degrees?</h1>
+<p>Our curve of conductor eleven has a split node at eleven. A two-dimensional local space should somehow return just one root. We can see exactly where the second root disappears while keeping the entire Frobenius matrix fixed.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#arithmetic-monodromy-relation">The arithmetic relation between Frobenius and monodromy</a></p>
+<p>Use the <a href="concepts/book-level-eleven.html#level-eleven-model">curve</a> y² + y = x³ − x² − 10x − 20. At (5,5) modulo eleven the tangent equation in displacements is v² = 3u², with slopes ±5. Use the split multiplicative case of Tate’s theorem in the reading, dualized for H¹. At a coefficient prime different from eleven this gives the following local model.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The labels above the two lines will be derived next. The arrow is N, with Nf = e and Ne = 0. The Weil part has trivial inertia." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Dual of the split local block</text>
+<text x="61" y="70" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">j = −1</text>
+<rect x="32" y="90" width="58" height="44" rx="5" fill="#ffe2cc"/>
+<text x="61" y="118" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">e</text>
+<text x="61" y="165" font-size="17" fill="#a44320" text-anchor="middle">1</text>
+<text x="339" y="70" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">j = 1</text>
+<line x1="305" y1="112" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="104.68" y1="107.03" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="104.68" y1="116.97" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<text x="200" y="99" font-size="16" fill="#08614e" text-anchor="middle">N</text>
+<rect x="310" y="90" width="58" height="44" rx="5" fill="#d4e9de"/>
+<text x="339" y="118" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<text x="339" y="165" font-size="17" fill="#08614e" text-anchor="middle">1/11</text>
+<text x="200" y="205" font-size="16" fill="#133830" text-anchor="middle">arithmetic eigenvalue below</text>
+</svg>
+<figcaption>The labels above the two lines will be derived next. The arrow is N, with Nf = e and Ne = 0. The Weil part has trivial inertia.</figcaption>
+</figure>
+<h2>Which entries of N are even allowed?</h2>
+<p class="math" data-tex-display="A=\operatorname{diag}(1,q^{-1}),\qquad AN=qNA" style="--fit:6.72cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msup><mi>q</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><mi>N</mi><mo>=</mo><mi>q</mi><mi>N</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">A=\operatorname{diag}(1,q^{-1}),\qquad AN=qNA</annotation></semantics></math></span></p>
+<p>Take q = 11. Use <code>Pair.Valid</code> at degree one to find all possible N. Compare the two <a href="concepts/book-tensor-transfer.html#monodromy-kernel">kernel determinants</a> with geometric Frobenius F = A⁻¹. Which agrees with the observed split factor?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>An eigenvector v with Av = λv satisfies A(Nv) = qλNv. There is no eigenvalue eleven, so Ne = 0. A multiple of e is permitted for Nf. Each such N has square zero. For the zero choice both vectors survive. The denominator is (1 − T)(1 − 11T).</p>
+<p>For any nonzero multiple the kernel is the first line and F acts there by one. This gives 1 − T. The nonzero arrow comes from the split multiplicative description. The relation alone allows both answers. Inverting A reverses the power of q in the relation, giving FN = q⁻¹NF.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A rescaling of f changes a nonzero coefficient into one. No basis change can turn the zero map into the nonzero map." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Hold A fixed</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Nf</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">rank of N</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">factor</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">both</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1 − T</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7e</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1 − T</text>
+</svg>
+<figcaption>A rescaling of f changes a nonzero coefficient into one. No basis change can turn the zero map into the nonzero map.</figcaption>
+</figure>
+<div class="lab">
+<h3>Switch on the arrow at eleven</h3>
+<p>Choose the sign of the arithmetic operator, the coefficient of the arrow Nf and an unramified extension degree. Which changes move the trace, which change the degree and which are invisible?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Sign<select>
+<option value="1">Split</option><option value="0">Negative</option>
+</select></label>
+<label>Coefficient of e<select>
+<option value="1">1</option><option value="0">0</option><option value="7">7</option><option value="11">11</option>
+</select></label>
+<label>Extension degree<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Degree 1. Geometric trace 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Degree 1. Geometric trace 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Keep the kernel</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Space</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Rank of N</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Kernel</text>
+<line x1="165" y1="205.33333333333334" x2="243.5" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The bars show dimensions. The trace in the answer is the geometric trace on the surviving kernel. The zero-arrow experiment is an alternative local pair with the same Weil part.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The surviving line has geometric weight zero, despite coming from degree-one cohomology. A filtration keeps track of where the weights went.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Negate A, keeping q = 11 and the same nonzero N. Check the relation, compute the local denominator before and after passing to the unramified quadratic extension, and interpret the change in tangent directions for the nonsplit model.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both sides of the relation are linear in A. Over the extension the arithmetic operator is squared.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The negated operator still satisfies the relation. Its inverse acts by −1 on the kernel, giving 1 + T. Squaring restores 1 − T in the new variable. A pair exchanged by Frobenius becomes two fixed directions over the quadratic field.</p>
+<p class="answer-note">Trivial inertia of the Weil part r does not mean that the original Galois representation is unramified. The nonzero monodromy records unipotent inertia.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=105">Berkeley · Number Theory, elliptic curves, reduction and the dual of Sp(2)</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L495-L509">openai/math · WeightMonodromy, Pair.Valid and the maps of graded pieces</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/11/a/2">LMFDB · Elliptic curve 11.a2</a></p>
+<div class="book-links">
+
+<a href="workshop-two-dictionaries.html">Previous · 960 · Workshop · Which comparisons survive a change of dictionary?</a>
+<a href="give-the-arrow-two-steps.html">Next · 962 · Why must a single arrow skip the middle grade?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (s,b,d) {
+  const rank=b?1:0,n=2-rank,v=(s?1:(-1)**d)*(1+(b?0:11**d));
+  return {message:"Degree "+n+". Geometric trace "+experiment.signed(v)+".",
+   svg:experiment.bars("Keep the kernel",[["Space",2],["Rank of N",rank],["Kernel",n]])};
+});
+</script>
+</body>
+</html>

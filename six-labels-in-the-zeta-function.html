@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>945 · Which zeta function sees every permutation? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-95">Volume X</a>
+<a href="curriculum.html#unit-95">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 945 · Test what a tensor product does to inertia</p>
+<h1>Which zeta function sees every permutation?</h1>
+<p>We have seen a cubic field, a quadratic field and a splitting field. Their local factors ought to fit together. Check the six-label version from residue degrees and find the missing exponent without assuming an induction theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-products.html#regular-cubic-factorization">The zeta function of the full splitting field</a></p>
+<p>Write Z_L and Z_K for the Dedekind zeta functions of the fields of degrees six and two. Let A(s) denote the Artin function of the <a href="concepts/book-cubic-primes.html#standard-cubic-plane">plane</a>. At an unramified prime the residue degree in the Galois extension L equals the order f of Frobenius. There are 6/f primes, all of that degree.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The quadratic subfield sees only the sign. Each outside exponent in the middle column counts distinct primes. Each exponent on T gives the degree of one prime." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Denominators at unramified primes</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">action</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in L</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in K</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1 − T)⁶</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1 − T)²</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1 − T²)³</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1 − T²</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cycle</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(1 − T³)²</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">(1 − T)²</text>
+</svg>
+<figcaption>The quadratic subfield sees only the sign. Each outside exponent in the middle column counts distinct primes. Each exponent on T gives the degree of one prime.</figcaption>
+</figure>
+<h2>Which identity fits all four place types?</h2>
+<p class="math" data-tex-display="Z_L(s)=Z_K(s)A(s)^2" style="--fit:11.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>L</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>Z</mi><mi>K</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>A</mi><mo stretchy="false">(</mo><mi>s</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Z_L(s)=Z_K(s)A(s)^2</annotation></semantics></math></span></p>
+<p>Divide the two denominator columns and check that the remaining polynomial is the square of the <a href="concepts/book-cubic-primes.html#cubic-zeta-quotient">plane denominator</a>. At 23 use the decomposition group directly. Explain the extra copy of the plane from the trace of a regular permutation.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the first row division leaves (1 − T)⁴ and in the second it leaves (1 − T²)². In the third, division by (1 − T)² leaves (1 + T + T²)². At 23 the splitting field has three distinct primes of degree one, the quadratic field just one. The residue is (1 − T)² as required.</p>
+<p>On the six group elements left multiplication has trace six at the identity and zero elsewhere. The ordinary character inner product therefore returns each irreducible’s dimension as multiplicity. Those dimensions are 1,1,2. The local calculations justify the identity where the Euler products converge absolutely.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first two lines together give the regular action on the two cosets of the even subgroup. The remaining dimension four consists of two copies of one plane." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the six-dimensional action</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">trivial</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dimension 1</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">one copy</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">sign</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dimension 1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">one copy</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">plane</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dimension 4</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">two copies</text>
+</svg>
+<figcaption>The first two lines together give the regular action on the two cosets of the even subgroup. The remaining dimension four consists of two copies of one plane.</figcaption>
+</figure>
+</details>
+<p class="reason">The identity lets us use known properties of Dedekind zeta functions at one. We can settle an order of vanishing for our tensor example without assuming any general conjecture about zeros.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let M be the cubic field. Eliminate A to express Z_L entirely in terms of Z_K, Z_M and the rational zeta function. At a swap prime check the identity after multiplying out the local denominators on both sides.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Remember A = Z_M/ζ. Clear the quotient before testing the result.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The equality is Z_L ζ² = Z_K Z_M². At a swap prime both denominator products are (1 − T²)³(1 − T)². The two factors from M each contain one degree-one and one degree-two prime.</p>
+<p class="answer-note">The square A(s)² here is the product of two copies of a function. The tensor-square L-function has pairwise products of parameters and a different decomposition.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=4">Adam Block · Artin L-Functions, §3 on the local action on inertia invariants</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=17">Jean-Pierre Serre · Lectures on N_X(p), the modular coefficient and the local numerator</a></p>
+<div class="book-links">
+<a href="recover-the-cubic-zeta-quotient.html">Review · 929 · Can ideal counting recover the matrix polynomial?</a>
+<a href="recover-a-lost-diagonal-direction.html">Previous · 944 · Which fixed tensor disappears if we take invariants early?</a>
+<a href="a-pole-from-one-common-vector.html">Next · 946 · Does the tensor square have a pole at one?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

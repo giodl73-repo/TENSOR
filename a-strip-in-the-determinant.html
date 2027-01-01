@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>958 · Why stop one determinant shell short of the center? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-96">Volume X</a>
+<a href="curriculum.html#unit-96">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 958 · Translate a matching condition across two repositories</p>
+<h1>Why stop one determinant shell short of the center?</h1>
+<p>Every spherical root in a computation has modulus one. Now move to a component for which no spherical vector was supplied. What could the target still ask us to measure?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-comparing-statements.html#determinant-shell-estimate">The determinant shell in AlmostL2</a></p>
+<p>Compare <code>RamanujanBeyondDegreeOne</code> and <code>Ramanujan</code> in gln. The former imposes a nonprime ideal norm hypothesis. The latter drops it. Both take cusp and Satake data. In openai/math the final target also asks for <code>AlmostL2</code> at each component. To see its logic, follow a <a href="concepts/book-edge-vectors.html#spherical-matrix-coefficient">matrix coefficient</a> under scalar translation.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Multiplying a two by two matrix by z multiplies its determinant norm by 1/9. Including both endpoints would count one central orbit twice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Scale by z with norm 1/3</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">det norm</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">in (1/9,1]?</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">action</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">stay</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">stay</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/9</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">divide</text>
+</svg>
+<figcaption>Multiplying a two by two matrix by z multiplies its determinant norm by 1/9. Including both endpoints would count one central orbit twice.</figcaption>
+</figure>
+<h2>What changes if we raise a coefficient to a slightly larger power?</h2>
+<p class="math" data-tex-display="q^k(q^{-k/2})^p=q^{k(1-p/2)}" style="--fit:9.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>q</mi><mi>k</mi></msup><mo stretchy="false">(</mo><msup><mi>q</mi><mrow><mo>−</mo><mi>k</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><msup><mo stretchy="false">)</mo><mi>p</mi></msup><mo>=</mo><msup><mi>q</mi><mrow><mi>k</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">q^k(q^{-k/2})^p=q^{k(1-p/2)}</annotation></semantics></math></span></p>
+<p>Suppose layers within a domain have mass qᵏ and the coefficient has magnitude q to the power −k/2 there, for k ≥ 0. Find the exact threshold for summability. Explain why repeating even a convergent positive integral over every central translate would fail.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The layer integrals form a geometric series with ratio q to the power 1 − p/2. For q greater than one this is below one exactly when p exceeds two. At two every term is one. This model isolates the exponent threshold.</p>
+<p>For a unitary central action by scalars, the absolute coefficient is unchanged along a scalar orbit. Haar translation preserves the integral. The half-open determinant interval takes one representative band under powers of z, avoiding infinitely many equal copies. The target also specifies a dense set, all pairs in it, Haar measures and the central law itself.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The ideal norm condition and the availability of a spherical line are independent questions. The analytic clause even reaches the infinite places." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two tests</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">norm 3</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">outside</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">gln beyond</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">norm 9</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">eligible</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">gln beyond</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">no K line</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">still asked</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">AlmostL2</text>
+</svg>
+<figcaption>The ideal norm condition and the availability of a spherical line are independent questions. The analytic clause even reaches the infinite places.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find one representative of a central orbit</h3>
+<p>Take the determinant norm to be 3 to the power −j. Let the scalar z have norm 3 to the power −d. How many applications of z are needed to enter the required determinant interval? Negative powers divide.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Rank<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Exponent j<select>
+<option value="2">2</option><option value="1">1</option><option value="0">0</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+</select></label>
+<label>Scalar exponent d<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Step 2. Use power −1. Final exponent 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Step 2. Use power −1. Final exponent 0." font-family="system-ui, sans-serif">
+<text x="200" y="34" fill="#133830" font-size="18" text-anchor="middle">Exponents in the shell</text>
+<line x1="50" y1="116" x2="350" y2="116" stroke="#08614e" stroke-width="5"/>
+<circle cx="50" cy="116" r="5" fill="#08614e"/>
+<circle cx="350" cy="116" r="6" fill="#08614e"/>
+<circle cx="350" cy="116" r="4" fill="white"/>
+<text x="50" y="153" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="350" y="153" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<circle cx="50" cy="116" r="8" fill="#a44320"/>
+<text x="50" y="86" fill="#133830" font-size="18" text-anchor="middle">0</text>
+</svg>
+<figcaption>An application adds dn to j. The green interval in exponent coordinates includes zero and excludes dn. The small circle marks the new exponent.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The same care with domains matters in reciprocity. One file permits a semisimple sum as input. The other starts with a simple object.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Double the layer mass exponent to 2k, retaining the old decay. Find the new threshold and test p = 3. Then give the determinant exponents j admitted for norm 3 to the power −j in rank three with the same z.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The geometric ratio now has exponent 2 − p/2. Remember the open lower endpoint of the interval.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The threshold is p &gt; 4. At three the layer integrals grow by √q. In rank three j = 0,1,2 are admitted. The excluded endpoint j = 3 translates to j = 0.</p>
+<p class="answer-note">The layer model is a calculation of integrability for stipulated data. Establishing the required decay for genuine representations is a further theorem.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Ramanujan/Statement.lean#L67-L73">gln · Statement.lean 67–73, two Ramanujan propositions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GeneralizedRamanujan.lean#L297-L309">openai/math · GeneralizedRamanujan, integrability on a determinant shell</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GeneralizedRamanujan.lean#L311-L322">openai/math · GeneralizedRamanujan, the final Ramanujan quantifiers</a></p>
+<div class="book-links">
+
+<a href="testing-a-vector-at-every-point.html">Previous · 957 · Does checking a function at every point check every vector?</a>
+<a href="which-object-is-unique.html">Next · 959 · Can the sum of two good inputs still be submitted?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,j,d) {
+  const h=n*d,k=-Math.floor(j/h),v=j+k*h;
+  let svg=experiment.label(200,34,"Exponents in the shell");
+  svg+=experiment.line(50,116,350,116,experiment.green,5)+experiment.point(50,116,5,experiment.green)+experiment.point(350,116,6,experiment.green)+experiment.point(350,116,4,"white");
+  svg+=experiment.label(50,153,"0")+experiment.label(350,153,String(h));
+  svg+=experiment.point(50+300*v/h,116,8,experiment.rust)+experiment.label(50+300*v/h,86,String(v));
+  return {message:"Step "+h+". Use power "+experiment.signed(k)+". Final exponent "+v+".",svg};
+});
+</script>
+</body>
+</html>

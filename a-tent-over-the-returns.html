@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>914 · Can three sampled returns determine an infinite sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-92">Volume X</a>
+<a href="curriculum.html#unit-92">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 914 · Hear the repetitions in an Euler factor</p>
+<h1>Can three sampled returns determine an infinite sum?</h1>
+<p>A time window catches just three integer returns. All the odd frequencies contribute to the same answer. Turn this observation into an exact evaluation of the sum of the reciprocal odd squares.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-frequencies.html#periodized-triangle">Periodizing a triangular test</a></p>
+<p>Measure time in units of one lap. Set f(x) = max(1 − ∣x∣/h, 0). Its periodization P(x) is the sum of f(x + k) over all integers k. Each bounded interval meets only finitely many nonzero translates. Use the <a href="concepts/modular-forms-and-l-functions.html#fourier-coefficient">Fourier coefficient</a> convention with exponential exp(−2πinx).</p>
+<figure>
+<svg viewBox="0 0 400 371" role="img" aria-label="At the upper width three integer samples contribute. Below, the outer two of those samples fall at zeros. The central sample stays one in both pictures." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Sample at integer times</text>
+<text x="200" y="63" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Half-width 3/2</text>
+<line x1="26" y1="169" x2="374" y2="169" stroke="#48695d" stroke-width="1.4"/>
+<line x1="102" y1="169" x2="198" y2="86" stroke="#08614e" stroke-width="2.2"/>
+<line x1="294" y1="169" x2="198" y2="86" stroke="#08614e" stroke-width="2.2"/>
+<text x="70" y="194" font-size="16" fill="#48695d" text-anchor="middle">−2</text>
+<circle cx="70" cy="169" r="5" fill="#bdcfc0"/>
+<text x="134" y="194" font-size="16" fill="#48695d" text-anchor="middle">−1</text>
+<line x1="134" y1="169" x2="134" y2="141.33" stroke="#08614e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="134" cy="141.33" r="5" fill="#a44320"/>
+<text x="198" y="194" font-size="16" fill="#48695d" text-anchor="middle">0</text>
+<line x1="198" y1="169" x2="198" y2="86" stroke="#08614e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="198" cy="86" r="5" fill="#a44320"/>
+<text x="262" y="194" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<line x1="262" y1="169" x2="262" y2="141.33" stroke="#08614e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="262" cy="141.33" r="5" fill="#a44320"/>
+<text x="326" y="194" font-size="16" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="326" cy="169" r="5" fill="#bdcfc0"/>
+<text x="200" y="221" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Half-width 1</text>
+<line x1="26" y1="327" x2="374" y2="327" stroke="#48695d" stroke-width="1.4"/>
+<line x1="134" y1="327" x2="198" y2="244" stroke="#08614e" stroke-width="2.2"/>
+<line x1="262" y1="327" x2="198" y2="244" stroke="#08614e" stroke-width="2.2"/>
+<text x="70" y="352" font-size="16" fill="#48695d" text-anchor="middle">−2</text>
+<circle cx="70" cy="327" r="5" fill="#bdcfc0"/>
+<text x="134" y="352" font-size="16" fill="#48695d" text-anchor="middle">−1</text>
+<circle cx="134" cy="327" r="5" fill="#bdcfc0"/>
+<text x="198" y="352" font-size="16" fill="#48695d" text-anchor="middle">0</text>
+<line x1="198" y1="327" x2="198" y2="244" stroke="#08614e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="198" cy="244" r="5" fill="#a44320"/>
+<text x="262" y="352" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="262" cy="327" r="5" fill="#bdcfc0"/>
+<text x="326" y="352" font-size="16" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="326" cy="327" r="5" fill="#bdcfc0"/>
+</svg>
+<figcaption>At the upper width three integer samples contribute. Below, the outer two of those samples fall at zeros. The central sample stays one in both pictures.</figcaption>
+</figure>
+<h2>Which frequencies recover the sampled total?</h2>
+<p class="math" data-tex-display="P(0)=h+\sum_{n\ne0}\frac{\sin^2(\pi n h)}{h\pi^2 n^2}" style="--fit:8.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>h</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy="false">(</mo><mi>π</mi><mi>n</mi><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mi>h</mi><msup><mi>π</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(0)=h+\sum_{n\ne0}\frac{\sin^2(\pi n h)}{h\pi^2 n^2}</annotation></semantics></math></span></p>
+<p>Integrate over one period and shift each piece back to the real line. Use symmetry and one integration by parts. Apply the supplied Fourier convergence theorem for continuous piecewise smooth periodic functions. At h = 3/2 find the sum over positive odd n of 1/n².</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Integer shifts leave the phase unchanged, so the coefficient is the integral of f times that phase on the whole line. Its value at zero frequency is the triangle’s area h. For n nonzero the cosine integral is twice the integral from 0 to h of (1 − x/h)cos(2πnx). Integration by parts gives (1 − cos(2πnh))/(2hπ²n²), the displayed coefficient.</p>
+<p>The coefficients are absolutely summable, and the convergence theorem identifies the series with P at zero. For h = 3/2 only odd nonconstant frequencies survive. The difference 5/3 − 3/2 = 1/6 equals 4/(3π²) times the positive odd sum, so that sum is π²/8.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each row gives 5/3. The zero time and zero frequency contributions differ. Discarding either one changes the equality." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two readings of the excess</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">side</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">zero term</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">other terms</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">time</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2/3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">frequency</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/6</text>
+</svg>
+<figcaption>Each row gives 5/3. The zero time and zero frequency contributions differ. Discarding either one changes the equality.</figcaption>
+</figure>
+<div class="lab">
+<h3>Recover a sampled tent from frequencies</h3>
+<p>Choose the half-width and the last positive frequency. Compare the exact sample total with a finite sum including both signs. Predict which widths give immediate agreement for every cutoff.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Half-width<select>
+<option value="3">1.5</option><option value="1">0.5</option><option value="2">1</option><option value="4">2</option><option value="5">2.5</option><option value="6">3</option>
+</select></label>
+<label>Cutoff<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="7">7</option><option value="16">16</option><option value="64">64</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Samples 1.66667. Frequencies 1.63509.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Samples 1.66667. Frequencies 1.63509." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Two ways to sum the tent</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Samples</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1.667</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Area</text>
+<line x1="165" y1="142" x2="306.27174565086983" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="313.27174565086983" y="148" fill="#a44320" font-size="17" text-anchor="start">1.5</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Frequencies</text>
+<line x1="165" y1="205.33333333333334" x2="318.98620275944813" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="325.98620275944813" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1.635</text>
+</svg>
+<figcaption>The frequency sum starts with the area. The samples are evaluated independently at the integer positions. Rounding is only for display.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This is a two-sided Fourier identity for one circle. The Euler derivative gave only positive repeats. Next we ask what else would be needed to read zeros of a global function as a spectrum.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take h = 1/2 and h = 2. For each, compute the samples and the constant term. In which case does every nonzero Fourier coefficient vanish? Check the other total using the odd sum.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A sample at the tent endpoint contributes zero. Count both signs of the nonzero frequencies.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At width parameter one half only zero contributes, giving one. The constant term is 1/2 and the other terms give (4/π²)(π²/8) = 1/2. At h = 2 the values 1/2,1,1/2 sum to two, equal to the constant term. Every sine factor vanishes.</p>
+<p class="answer-note">The signed times include negative laps and time zero. A formula for positive prime powers alone would require an explicit adjustment of these terms.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://sites.millersville.edu/rbuchanan/PDEbook/2nd/Chapter03FourierSeries/DirichletConvergenceTheorem/Dirichlet-handout4up.pdf#page=1">J. Robert Buchanan · Dirichlet convergence theorem, periodic piecewise smooth functions</a>
+<a href="https://math.mit.edu/classes/18.785/2025/LectureNotes17.pdf#page=2">Andrew Sutherland · Fourier transform, Poisson summation and the Gaussian</a></p>
+<div class="book-links">
+
+<a href="a-sign-on-the-last-arrow.html">Previous · 913 · What can the trace hear before a complete lap?</a>
+<a href="a-spectrum-needs-an-equality.html">Next · 915 · Can a perfect list of eigenvalues still miss a zero?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,n) {
+  const h=d/2;
+  let y=h,z=0;
+  for(let k=-3;k<=3;k++)z+=Math.max(0,1-Math.abs(k)/h);
+  for(let k=1;k<=n;k++)y+=2*Math.sin(Math.PI*h*k)**2/(h*Math.PI**2*k*k);
+  return {message:"Samples "+z.toFixed(5)+". Frequencies "+y.toFixed(5)+".",
+   svg:experiment.bars("Two ways to sum the tent",[["Samples",+z.toFixed(3)],["Area",h],["Frequencies",+y.toFixed(3)]])};
+});
+</script>
+</body>
+</html>

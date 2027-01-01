@@ -3005,6 +3005,317 @@ def three_leg_examples(check):
           math.hypot(2, 3) < math.hypot(4, 3) == 5 < 6, "57·8 = 456")
 
 
+def return_inventory_examples(check):
+    def mul25(x, y):
+        a, b = x
+        c, d = y
+        return ((a*c+2*b*d) % 5, (a*d+b*c) % 5)
+
+    elements = list(product(range(5), repeat=2))
+    squares = Counter(mul25(y, y) for y in elements)
+    rows = Counter()
+    for x in elements:
+        cube = mul25(mul25(x, x), x)
+        rhs = tuple((u-v) % 5 for u, v in zip(cube, x, strict=True))
+        rows[x[1]] += squares[rhs]
+    check(901, [rows[b] for b in range(5)] == [7, 8, 4, 4, 8] and
+          (rows.total()-rows[0])//2 == 12, "24 points make twelve circles")
+    traces = [2, -2]
+    for _ in range(5):
+        traces.append(-2*traces[-1]-5*traces[-2])
+    counts = [5**n+1-t for n, t in enumerate(traces)]
+    check(902, counts[6]-counts[3]-counts[2]+counts[1] == 2544*6, "15264 = 6·2544")
+    check(903, math.isclose(3*math.log(4), math.log(2**6)), "Each circumference is 6 ln 2")
+    check(904, [(math.gcd(6, r), math.lcm(6, r)) for r in (4, 3)] == [(2, 12), (3, 6)] and
+          all(math.lcm(2, r)*math.gcd(2, r) == 2*r for r in range(1, 9)), "72 ln 5 and 96 ln 5")
+    check(905, [next(i for i, c in enumerate([0, a-1, 0, 1]) if c % 3) for a in (1, 2)]
+          == [3, 1], "giving length three")
+    check(906, counts[2] == 32 and 7**2+1-((-4)**2-14) == 48, "18 new pairs")
+    check(907, [2*(10-n)**2-8*9 for n in [16, 17]] == [0, 26], "square is 26")
+    check(908, mv([[1, 0, 0, 0], [0, 1, 1, 0]], [0, 1, -1, 0]) == [0, 0] and
+          mv([[1, 0, 0, 0], [0, 1, 1, 0]], [0, 0, 0, 1]) == [0, 0], "basis x − y, xy")
+    check(909, Q(4, 4)+Q(7, 2)+20 == Q(49, 2) and dot([1, 2, 3, 6], [8, 12, 32, 2544])
+          == counts[6], "98 ln 3")
+    check(910, 3**6+1+2*3**3 == 4+2*6+3*8+6*124 == 784, "6·124) ln 3 = 784 ln 3")
+
+
+def local_frequency_examples(check):
+    height = math.pi / math.log(9)
+    check(911, abs(1+3*9**(-.5-1j*height)) < 1e-13 and abs(1+9**(1j*height)) < 1e-13,
+          "±π/ln 9")
+    check(912, [k for k in range(1, 10) if abs(1+2**(-1j*k*math.pi/math.log(2))) < 1e-12
+                and abs(1-4**(-1j*k*math.pi/math.log(2))) < 1e-12] == [1, 3, 5, 7, 9],
+          "odd heights have order two")
+    roots = [cmath.exp(1j*(math.pi/2+2*k*math.pi)/6) for k in range(6)]
+    check(913, all(abs(sum(z**n for z in roots)-tr) < 1e-12
+                   for n, tr in [(3, 0), (6, 6j), (12, -6), (24, 6)]), "0, 6i, −6 and 6")
+    check(914, sum(max(0, 1-Q(2*abs(i), 3)) for i in range(-3, 4))-Q(3, 2) == Q(1, 6)
+          and math.isclose(sum(1/j**2 for j in range(1, 20000, 2)), math.pi**2/8, abs_tol=.00003),
+          "that sum is π²/8")
+    check(915, dot([-1, 1, -1], [1, 3, 1]) == 1 and dot([-1, 1, -1], [0, 0, 2]) == -2,
+          "0 − 0 − 2 = −2")
+    check(916, multiply([1, -1], [1, 1]) == [1, 0, -1] and
+          abs(49**(1j*math.pi/math.log(7))-1) < 1e-13, "1 − 49⁻ˢ")
+    sign = lambda n: 1 if n % 4 == 1 else -1
+    check(917, (-21*pow(5, -1, 4)) % 4 == 3 and
+          -sign(3)*sign(7)*sign(5)*sign(-21*pow(5, -1, 4)) == 1, "−21/5 is three")
+    check(918, [3**k % 7 for k in range(6)] == [1, 3, 2, 6, 4, 5] and 3**4 % 7 == 11 % 7,
+          "coefficients are ω and ω²")
+    r = lambda h: (2+h) / h**2
+    check(919, math.isclose(r(5e-8)/r(1e-7), 4, abs_tol=.000001) and -2+1 == -1,
+          "ratio tends to four")
+    check(920, multiply([1, -2, 1], [1, 1, 1]) == multiply([1, -1], [1, 0, 0, -1]) and
+          -1+2 == 1, "order −1 becomes +1")
+
+
+def cubic_plane_examples(check):
+    def roots(n):
+        return [x for x in range(n) if (x**3-x-1) % n == 0]
+
+    check(921, roots(59) == [4, 13, 42] and roots(7) == [5] and
+          4*13+4*42+13*42 == 766, "766 = 13·59 − 1")
+    check(922, -4*(-3)**3-27 == 81 and all(n**3-3*n+1 != 0 for n in (-1, 1)),
+          "108 − 27 = 81")
+    powers = [2]
+    for _ in range(3):
+        # Bit i is the coefficient of X^i. Reduce by X^3 + X + 1.
+        z = sum(1 << (2*i) for i in range(3) if powers[-1] & (1 << i))
+        while z >= 8:
+            z ^= 0b1011 << (z.bit_length()-4)
+        powers.append(z)
+    check(923, not roots(2) and powers == [2, 4, 6, 2], "a², a² + a and a")
+    r = [[-1, -1], [1, 0]]
+    s = [[0, 1], [1, 0]]
+    check(924, mm(r, mm(r, r)) == mm(s, s) == [[1, 0], [0, 1]] and
+          mm(s, mm(r, s)) == mm(r, r), "trace −1 and determinant one")
+    w = cmath.exp(2j*math.pi/3)
+    check(925, abs(w**-1-w**2) < 1e-12 and abs(w-w**-1) > 1, "ω² and ω")
+    check(926, 23**3 == 23*23**2 and 20 == 2**2*5 and
+          all((n*n-n-1) % 2 for n in (0, 1)), "field discriminant is five")
+    check(927, roots(23) == [3, 10] and roots(529) == [348] and
+          sum(x*x % 529 == 0 for x in range(529)) == 23, "3 + 23·15 = 348")
+    check(928, mv(s, [1, 1]) == [1, 1] and mv(s, [1, -1]) == [-1, 1]
+          and multiply([1, -1], [1, -1]) == [1, -2, 1], "fixed plane has dimension two")
+    check(929, multiply([1, 1, 1], [1, -1, 0, 1, -1, 0], 6) == [1, 0, 0, 0, 0, 0],
+          "1 − T + T³ − T⁴")
+    check(930, [len(roots(p)) for p in (7, 59, 23)] == [1, 3, 2] and
+          [x % 23 for x in multiply([-3, 1], multiply([-10, 1], [-10, 1]))] == [22, 22, 0, 1],
+          "1 − T and ramified")
+
+
+def weight_one_examples(check):
+    def counts(n):
+        return [sum((d*x+y)**2+23*y*y == s*n for x in range(-12, 13)
+                    for y in range(-6, 7)) for d, s in [(2, 4), (4, 8)]]
+
+    def norm(x, y):
+        return x*x+x*y+6*y*y
+
+    check(931, counts(13) == [0, 2] and counts(6) == [4, 2], "b₆ = (4 − 2)/2 = 1")
+    check(932, norm(4, 1) == 26 and counts(4)[0] == 2 and
+          counts(2)[0] == counts(3)[0] == 0, "4 + τ the norm is 26")
+    check(933, math.floor(2*math.sqrt(23)/math.pi) == 3 and norm(2, -1) == 8 and
+          (2-4) % 3 == 1 and 4*3**4 == 324, "A³ = (2 − τ)")
+    check(934, norm(-1, 2) == 23 and math.prod([2, 3, 1]) == math.prod([3, 1, 2]) == 6,
+          "3·2·1 = 6")
+    check(935, norm(-5, 4) == 101 and norm(-8, 1) == 62 and counts(31) == [0, 2] and
+          counts(59) == [4, 0], "49 − 14 + 24 = 59")
+    check(936, counts(23) == counts(25) == [2, 0] and counts(59) == [4, 0],
+          "two solutions are (−1,2) and (1,−2)")
+    check(937, counts(12) == [4, 4] and counts(26) == [4, 2] and
+          [dot([1, -1], counts(i))//2 for i in [2, 4, 8, 16]] == [-1, 0, 1, -1], "b₂₆ = 1")
+    check(938, [(p+1)//12 for p in [23, 47]] == [2, 4] and
+          [counts(i) for i in (1, 2)] == [[2, 0], [0, 2]], "bound is four")
+    check(939, 59 % 23 == 13 and [sum((x**3-x-1) % p == 0 for x in range(p))
+                                   for p in (13, 59)] == [0, 3], "different root counts")
+    a = [dot([1, -1], counts(p))//2 for p in (31, 101, 5, 23)]
+    check(940, a == [-1, 2, 0, 1] and
+          [b*b-e for b, e in zip(a, [1, 1, -1, 0], strict=True)] == [0, 3, 1, 1],
+          "square coefficient three")
+
+
+def cubic_tensor_examples(check):
+    j = [[-1, -2], [2, 1]]
+    s = [[0, 1], [1, 0]]
+    check(941, mm(j, j) == [[-3, 0], [0, -3]] and
+          mm(s, mm(j, s)) == [[1, 2], [-2, -1]], "J(u + v) = −3u + 3v")
+    check(942, [sum((sum(g[i] == i for i in range(3))-1)**m for g in permutations(range(3)))//6
+                for m in (2, 3, 4)] == [1, 1, 3], "(16 + 2)/6 = 3")
+    x, y = [1, 1, -2], [1, -1, 0]
+    check(943, dot(x, y) == 0 and [a*b for a, b in zip(x, y)] == y and
+          x[0]*y[1]-x[1]*y[0] == -2, "B = 0, W = −2")
+    check(944, [sum(math.prod(t) == 1 for t in product((1, -1), repeat=m))
+                for m in range(2, 5)] == [2, 4, 8], "1 + 6 + 1 = 8")
+    check(945, multiply([1, -1], [1, 1, 1]) == [1, 0, 0, -1] and
+          [6//math.lcm(*t) for t in [(1, 1, 1), (1, 2), (3,)]] == [6, 3, 2],
+          "Z_L ζ² = Z_K Z_M²")
+    # Write the functions as exponent vectors in the order zeta_Q, Z_K, Z_M.
+    check(946, [dot(v, [-1]*3) for v in [(-1, 0, 1), (-1, 1, 1), (-2, 1, 2), (-2, 0, 2)]]
+          == [0, -1, -1, 0], "regular and nonzero at one with value 1/b")
+    check(947, dot([1, 3, 2], [3, -1, 0]) == 0 and dot([1, 3, 2], [3, 1, 0]) == 6,
+          "swap traces are 1 and −1")
+    check(948, all(sorted((a+b) % 6 for a, b in product(cs, repeat=2)) == sorted([0, sign]+cs)
+                   for cs, sign in [([0, 0], 0), ([0, 3], 3), ([2, 4], 0)]), "ω²,1,1,ω")
+    check(949, [sum(i == g[i] for i in range(3)) for g in [(1, 2, 0), (2, 0, 1)]] == [0, 0]
+          and len(set(permutations(range(3)))) == 6, "two invariant eigenlines")
+    check(950, [(-next(i for i in range(6) if 3**i % 7 == p % 7)) % 3 for p in (5, 23)] == [1, 1]
+          and all(math.comb(7, j) % 7 == 0 for j in range(1, 7)), "four roots are ω,ω,−ω,−ω")
+
+
+def dictionary_examples(check):
+    w = cmath.exp(2j*math.pi/3)
+    powers = [pow(3, j, 7) for j in range(6)]
+    check(951, abs(w**(-powers.index(5))-w) < 1e-12 and abs(w**(-powers.index(3))-w**2) < 1e-12,
+          "twisting the original by sign gives −ω")
+    check(952, Q(6**2-2*13, 13) == Q(10, 13) and (-1+2j)**2+(-1-2j)**2 == -6, "10/13")
+    weights = [0, -2, -2]
+    ranks = [sum(i <= -j for i in weights) for j in range(4)]
+    check(953, ranks == [3, 2, 2, 0] and [2+2*i for i in weights] == [2, -2, -2], "drops are 1,0,2")
+    check(954, (1j**2*(0+1+1-1), (5-1)//2) == (-1, 2), "two positive and three negative")
+    # Each row gives N=0, trivial degree-zero action, and proposed sphericity.
+    cases = [(False, True, True), (True, False, False), (True, True, True)]
+    check(955, [(a and b) == c for a, b, c in cases] == [False, True, True] and
+          [a and b for a, b, c in cases] == [False, False, True], "Five fails the equivalence")
+    check(956, multiply([1, 1j], multiply([1, 1j], [1, -1j])) == [1, 1j, 1, 1j] and
+          multiply([1, 0, -1], [1, 0, -1])[2] * 2**4 == -32, "1,0,−32,0,1")
+    adj = [[int(i != j) for i in range(3)] for j in range(3)]
+    x = [4, 1, -2]
+    check(957, [Q(a+b, 3) for a, b in zip(x, mv(adj, x))] == [1]*3 and
+          mv(adj, [1, -1, 0]) == [-1, 1, 0], "vector becomes (1,1,1)")
+    check(958, [j for j in range(-5, 6) if Q(1, 3)**3 < Q(1, 3)**j <= 1] == [0, 1, 2] and
+          2-Q(3, 2) == Q(1, 2), "j = 0,1,2 are admitted")
+    check(959, all(mv([[1, 0], [0, 1]], t) == list(t) for t in product(range(3), repeat=2)) and
+          {tuple(mv([[0, 1], [0, 0]], t)) for t in product(range(2), repeat=2)}
+          == {(0, 0), (1, 0)}, "nilpotent ranks differ")
+    check(960, Q(-6, 5)*5 == -6 and (4-2*5, 5**2) == (-6, 25) and
+          not [k for k in range(13) if (k**3-k-1) % 13 == 0], "giving −6 and one")
+
+
+def monodromy_examples(check):
+    a = [[1, 0], [0, Q(1, 11)]]
+    n = [[0, 1], [0, 0]]
+    check(961, mm(a, n) == [[11*v for v in row] for row in mm(n, a)] and
+          sorted(i for i in range(11) if (i*i-3) % 11 == 0) == [5, 6], "slopes ±5")
+    # Add the trivial line, then compute the dimensions by counting vectors over F3.
+    x = list(product(range(3), repeat=3))
+    check(962, len({(j, 0, 0) for i, j, k in x}) == 3 and sum(j == 0 for i, j, k in x) == 9,
+          "kernel spanned by e and h")
+    check(963, [Q(11)**(3*(-1-j)//2) for j in (-1, 1)] == [1, Q(1, 1331)] and
+          [Q(11)**(-3-j) for j in (-1, 1)] == [Q(1, 121), Q(1, 14641)], "1 and 1/1331")
+    top = [0, 0, 0, 0, 1]
+    for _ in range(4):
+        top = [i*v for i, v in enumerate(top) if i]
+    check(964, top == [24] and [(-1)**j for j in (3, 4)] == [-1, 1], "4! = 24")
+    check(965, [3+1-2*s for s in (0, 1)] == [4, 2] and sum(h-1 for h in [4, 2]) == 4,
+          "total rank four")
+    check(966, math.comb(11, 4)+math.comb(9, 2)*12+math.comb(13, 2)+8*32+(640-32)//4 == 1248 and
+          multiply([1, -6, 5], [1, 8, 48, 248, 1248], 5) == [1, 2, 5, 0, 0], "155 = 1248")
+    check(967, (Q(1, 2)+1, 2-Q(1, 2), (1+1)//2) == (Q(3, 2), Q(3, 2), 1) and
+          all(abs(z)**2 <= 11 for z in (1, -1)), "reflection sends s to 2 − s")
+    check(968, sum(math.gcd(k, 7) == 1 for k in range(7)) == 6 and math.gcd(5, 7) == 1,
+          "inertia action of order six")
+    phi = [math.comb(6, i)+math.comb(3, i)+int(i == 0) for i in range(7)]
+    check(969, phi[0] == 3 and [k % 3 for k in phi] == [0]*6+[1] and
+          sum(math.gcd(k, 9) == 1 for k in range(9)) == 6, "reduction is Y⁶")
+    check(970, [i for i in range(11) if (i**3-i-1) % 11 == 0] == [6] and
+          [v**2 for v in (1, -1, Q(1, 11), Q(-1, 11))] == [1, 1, Q(1, 121), Q(1, 121)],
+          "1,1,1/121,1/121")
+
+
+def central_order_examples(check):
+    # Constant, linear and quadratic terms in the coordinate s - 1.
+    a = [3, 7, -4]
+    check(971, [v-(-1)**i*v for i, v in enumerate(a)] == [0, 14, 0] and
+          [v+(-1)**i*v for i, v in enumerate(a)] == [6, 0, -8], "completed derivative is zero")
+    c, r = Q(22, 100), Q(81, 100)
+    check(972, 1+c+c*c/2 > 1/r and Q(77, 123) > Q(626, 1000) and
+          Q(1, 3)-Q(1, 4) == Q(1, 12), "lower bound loses 1/12")
+    tail = lambda n: 2*r**n/(c*n*(1-r**4))
+    a = [math.ceil(1000*b*r**n/(c*n*n)) for n, b in ((9, 3), (13, 6), (17, 2))]
+    check(973, sum(a)+math.ceil(1000*tail(21)) == 48 and tail(5) > 1 and tail(9) < Q(267, 1000)
+          and 2*(626-48) > 1150, "half the derivative exceeds 0.578")
+    x, y = Q(-4), Q(6)
+    check(974, (-25/x, 25*y/x**2) == (Q(25, 4), Q(75, 8)) and
+          Q(-100, 27)**2 == Q(-5, 9)**3-25*Q(-5, 9), "y = −100/27")
+    # Sign, parity of the factor 2, parity of the factor 5 in each square class.
+    rows = [(4, 5), (1, 2), (4, 4)]
+    pairs = set()
+    for i, j, k in product(range(2), repeat=3):
+        pairs.add(tuple(i*z[0] ^ j*z[1] ^ k*z[2] for z in zip(*rows)))
+    check(975, len(pairs) == 8 and (5, 6) in pairs and (0, 1) in pairs, "Only the empty product")
+    filtered = {(a, b) for a, b in product(range(8), repeat=2) if not (a & 2) and a//4 == b//4}
+    check(976, len(filtered) == 16 and {(4, 6), (1, 3)} <= filtered, "rank at most two")
+    check(977, pairs == {(a, b) for a, b in filtered if a % 2 == b//2 % 2} and
+          (1, 3) in pairs, "realized by P + W")
+    check(978, 2**(1+2)*4 == 32 and 32//4//4 == 2, "8·4 = 32")
+    check(979, Q(2, 17)**2-2*Q(1, 17) == Q(-30, 289) and Q(13, 13**2) == Q(1, 13),
+          "−30/289")
+    check(980, all(mm([[s, (s-1)*u], [0, 1]], [[t, (t-1)*u], [0, 1]]) ==
+                   [[s*t, (s*t-1)*u], [0, 1]] for s, t, u in product([-1, 1, 3], repeat=3)),
+          "Set u = −v")
+
+
+def reading_examples(check):
+    check(981, det([[1, 1], [-2, 3]]) == 5 and (1+2**2)*(1+3**2) == 50 and
+          [k for k in range(1, 4) if (3+2) % 5**k == 0] == [1], "−log √50")
+    def residue(m, a):
+        h = 2**(a-1)
+        return [(x+h) % (2*h)-h for x in (1, m, m, m*m)]
+    r, s = residue(5, 5), residue(3, 3)
+    check(982, r == [1, 5, 5, -7] and dot(r, r) == 100 and r[3]-r[1]*r[2] == -32 and
+          dot(s, s) == 20, "determinant is −32")
+    check(983, all(math.gcd(*(math.prod(x) - math.prod(64 if z == 0 else z for z in x)
+                                for x in product((1, 8, 0), repeat=k))) == 64 for k in range(1, 7)),
+          "difference of exactly −64")
+    check(984, [round(abs(1+(1j)**j)**2) for j in [1, 2, 4]] == [2, 0, 4] and
+          abs(sum(cmath.exp(2j*math.pi*k/3) for k in range(3))) < 1e-10, "factors are 2,0,4")
+    check(985, math.prod(Q(5, 2)-i for i in range(4)) == Q(-15, 16) and
+          math.prod(Q(3, 2)-i for i in range(3)) == Q(-3, 8), "−15/16")
+    b2, b4, b6, b8 = -4, -20, -79, -21
+    delta = -b2*b2*b8-8*b4**3-27*b6**2+9*b2*b4*b6
+    check(986, delta == -11**5 and Q((b2*b2-24*b4)**3, delta) == Q(-122023936, 161051)
+          and 48**3//64 == 1728, "−122023936/161051")
+    def trace(p):
+        return p-sum((y*y+y-x**3+x*x+10*x+20) % p == 0 for x, y in product(range(p), repeat=2))
+    check(987, (trace(5), trace(2)) == (1, -2) and 2*((Q(1, 5)-2)**2-1) == Q(112, 25),
+          "112/25")
+    check(988, math.factorial(11) == 39916800 and (29+10)-11 == 28, "39,916,800")
+    labels = range(2)
+    check(989, all(any(x == y for y in labels) for x in labels) and
+          not any(all(x == y for x in labels) for y in labels), "empty intersection")
+    check(990, [Q(trace(p)**2, p)-1 for p in (3, 7)] == [Q(-2, 3), Q(-3, 7)] and
+          [sum((i**3-i-1) % p == 0 for i in range(p)) for p in (3, 7)] == [0, 1], "−3/7")
+
+
+def quartic_examples(check):
+    check(991, multiply([1, 0, 3], [1, 0, -3, 0, 9]) == [1, 0, 0, 0, 0, 0, 27] and
+          (26-32, 25) == (-6, 5**2), "count over 27 is 28")
+    g = (1, 0, 3, 4, 2)
+    dim = len({min(i, g[i], g[g[i]]) for i in range(5)})
+    check(992, dim == 2 and 2*(len(g)-1) == 8, "leaves degree eight")
+    check(993, multiply([1, 2, 101], [1, 2, 101]) == [1, 4, 206, 404, 10201] and
+          multiply([1, 10, 29], [1, -10, 71, -290, 841]) == [1, 0, 0, 130, 0, 0, 29**3], "10201T⁴")
+    check(994, multiply([1, 0, 3, 0, 0], [1, 0, -3], 5) == [1, 0, 0, 0, -9] and
+          (-2)**2-5-5 == -6, "product −9")
+    check(995, sum((y*y-x**3+x) % 23 == 0 for x, y in product(range(23), repeat=2)) == 23 and
+          [i for i in range(23) if (i**3-i-1) % 23 == 0] == [3, 10], "1 + 23T²")
+    base = [1, -1]
+    pair = multiply(base, base)
+    triple = multiply(pair, base)
+    check(996, order_at(triple, 1)-order_at(pair, 1) == 1, "order is 3 − 2 = 1")
+    check(997, Q(-290, 29) == -10 and Q(841, 29**2) == 1 and
+          Q(6, 5)*5 == 6, "−10/√29, 71/29, −10/√29")
+    check(998, pow(5, 11, 23) == 22 and 5-sum((y*y-x**3+x) % 5 == 0 for x, y in product(range(5), repeat=2)) == -2 and
+          (-2) % 3 == 1 and (-4) % 3 == 2, "order three")
+    z = complex(-1, 2)/math.sqrt(5)
+    check(999, abs(abs(z)-1) < 1e-14 and abs(z*5**(-Q(1, 2))) < 1 and
+          Q(1, 2)+Q(1, 2) == 1, "lies on real part zero")
+    q = [1, 6, 23, 78, 169]
+    check(1000, multiply([1, -6, 13], q) == [1, 0, 0, 18, 0, 0, 2197] and
+          q[1]**2-q[2] == 13 and not any((x**3-x-1) % 13 == 0 for x in range(13)),
+          "36 − 23 = 13")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -3092,7 +3403,17 @@ def verify():
     prime_order_examples(check)
     simultaneous_law_examples(check)
     three_leg_examples(check)
-    missing = set(range(1, 901)) - findings.keys()
+    return_inventory_examples(check)
+    local_frequency_examples(check)
+    cubic_plane_examples(check)
+    weight_one_examples(check)
+    cubic_tensor_examples(check)
+    dictionary_examples(check)
+    monodromy_examples(check)
+    central_order_examples(check)
+    reading_examples(check)
+    quartic_examples(check)
+    missing = set(range(1, 1001)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

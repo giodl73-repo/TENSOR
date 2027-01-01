@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>982 · Can a rank-one matrix leave a short rank-two residue? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-99">Volume X</a>
+<a href="curriculum.html#unit-99">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 982 · Audit the steps from a model to a research claim</p>
+<h1>Can a rank-one matrix leave a short rank-two residue?</h1>
+<p>Rank normally drops under reduction to a field. This time rank rises. Find which operation changed before treating the calculation as a counterexample to the stated test.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reading-claims.html#short-residue-price-test">The short-residue condition in Paper I</a></p>
+<p>Work at two sites a unit apart. The price of a nonzero matrix of rank r here is log r, in natural units, so the exponential φ is r. A <a href="concepts/tensor-methods-and-reading-research.html#wire">wire</a> of dimension r gives this value after independent invertible basis changes. In Paper I, Definition 2.1, take the rank-one matrix D from the outer square of (1,8).</p>
+<figure>
+<svg viewBox="0 0 400 221" role="img" aria-label="The lower corner changes by exactly the modulus. The new determinant is −64, zero modulo 64 but nonzero over the rationals." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Center the entries modulo 64</text>
+<text x="98" y="69" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">integer D</text>
+<rect x="28" y="87" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="61" y="122" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="100" y="87" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="133" y="122" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="28" y="147" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="61" y="182" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="100" y="147" width="67" height="55" rx="5" fill="#f9deca"/>
+<text x="133" y="182" font-size="21" fill="#a44320" text-anchor="middle" font-weight="650">64</text>
+<text x="300" y="69" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">integer R</text>
+<rect x="230" y="87" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="263" y="122" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="302" y="87" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="335" y="122" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="230" y="147" width="67" height="55" rx="5" fill="#d5e9dc"/>
+<text x="263" y="182" font-size="21" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="302" y="147" width="67" height="55" rx="5" fill="#f9deca"/>
+<text x="335" y="182" font-size="21" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="180" y1="143" x2="219" y2="143" stroke="#a44320" stroke-width="2.5"/>
+<line x1="210.32" y1="147.97" x2="219" y2="143" stroke="#a44320" stroke-width="2.5"/>
+<line x1="210.32" y1="138.03" x2="219" y2="143" stroke="#a44320" stroke-width="2.5"/>
+</svg>
+<figcaption>The lower corner changes by exactly the modulus. The new determinant is −64, zero modulo 64 but nonzero over the rationals.</figcaption>
+</figure>
+<h2>Does a larger rational rank violate admissibility?</h2>
+<p class="math" data-tex-display="0&lt;\|R_aD\|_2&lt;2^{a-1}" style="--fit:10.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi mathvariant="normal">∥</mi><msub><mi>R</mi><mi>a</mi></msub><mi>D</mi><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">0&lt;\|R_aD\|_2&lt;2^{a-1}</annotation></semantics></math></span></p>
+<p>At a = 6 test the norm of the whole array, then the price inequality. At a = 4 try both signs for a tied entry. At a = 7 apply the test again. Which comparisons are silent?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At six the squared norm is 1 + 64 + 64 = 129 below 32². The determinant is nonzero, so the value rises from one to two, within the allowed factor 24. At four each of the two entries equal to eight lies at a tie. Either choice makes the whole norm at least eight, so the strict test is silent.</p>
+<p>At seven the last entry is 64 at the new tie. The norm again fails. For a = 8 the matrix returns unchanged with norm 65 below 128. Both prices now vanish and the exponential values equal one.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="A single tied entry reaches the strict threshold. Even without ties, a collection of individually small entries can exceed it." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the tests</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm²</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">limit²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">test</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">129</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">64</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">silent</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">129</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1024</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">applies</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4225</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">4096</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">silent</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">4225</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">16384</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">applies</text>
+</svg>
+<figcaption>A single tied entry reaches the strict threshold. Even without ties, a collection of individually small entries can exceed it.</figcaption>
+</figure>
+<div class="lab">
+<h3>Center the outer square</h3>
+<p>Use the outer square of (1,m). Choose the number a of binary digits. When does the rational rank rise? Does the norm test always allow you to use the stated comparison when this happens?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coordinate m<select>
+<option value="8">8</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="9">9</option><option value="10">10</option><option value="12">12</option><option value="16">16</option>
+</select></label>
+<label>Bits a<select>
+<option value="6">6</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Rank 2. Squared norm 129. Test applies.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Rank 2. Squared norm 129. Test applies." font-family="system-ui, sans-serif">
+<text x="200" y="23" fill="#133830" font-size="18" text-anchor="middle">Rank one before reduction</text>
+<line x1="143" y1="63" x2="197" y2="63" stroke="#d5e9dc" stroke-width="36"/>
+<text x="170" y="69" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<line x1="200" y1="63" x2="254" y2="63" stroke="#d5e9dc" stroke-width="36"/>
+<text x="227" y="69" fill="#133830" font-size="18" text-anchor="middle">8</text>
+<line x1="143" y1="103" x2="197" y2="103" stroke="#d5e9dc" stroke-width="36"/>
+<text x="170" y="109" fill="#133830" font-size="18" text-anchor="middle">8</text>
+<line x1="200" y1="103" x2="254" y2="103" stroke="#ffe2cc" stroke-width="36"/>
+<text x="227" y="109" fill="#133830" font-size="18" text-anchor="middle">64</text>
+<text x="70" y="90" fill="#133830" font-size="18" text-anchor="middle">Input</text>
+<line x1="143" y1="173" x2="197" y2="173" stroke="#d5e9dc" stroke-width="36"/>
+<text x="170" y="179" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<line x1="200" y1="173" x2="254" y2="173" stroke="#d5e9dc" stroke-width="36"/>
+<text x="227" y="179" fill="#133830" font-size="18" text-anchor="middle">8</text>
+<line x1="143" y1="213" x2="197" y2="213" stroke="#d5e9dc" stroke-width="36"/>
+<text x="170" y="219" fill="#133830" font-size="18" text-anchor="middle">8</text>
+<line x1="200" y1="213" x2="254" y2="213" stroke="#ffe2cc" stroke-width="36"/>
+<text x="227" y="219" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="70" y="200" fill="#133830" font-size="18" text-anchor="middle">Residue</text>
+</svg>
+<figcaption>The lower matrix is formed entry by entry, using the negative sign at ties. The strict norm test is checked before reporting whether the implication applies.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A short congruence at one scale is very different from a sequence of approximations in growing tensor powers. We need to track the price and the accuracy separately.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the outer square of (1,5) and a = 5. Find the new determinant and norm. Also test the outer square of (1,3) at a = 3, where every centered entry has absolute value strictly below four.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the second matrix, nine becomes one. Test the sum of squares against sixteen.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first residue has rows (1,5) and (5,−7). Its determinant is −32 and its norm is ten, below sixteen, giving 2 ≤ 20. The second has squared norm twenty, so the promised comparison does not apply despite each entry being short.</p>
+<p class="answer-note">This tests the numerical condition for individual matrices. Admissibility quantifies over integer arrays and every placement of positive width. The congruence is not an invertible change of basis over the rationals.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=13">OpenAI · The arithmetic tensor curve, Paper I, the short matrix example and placements</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=14">OpenAI · The arithmetic tensor curve, Paper I, Definition 2.1 and projective height</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">OpenAI · Arithmetic tensor geometry, shared labels and placements</a></p>
+<div class="book-links">
+
+<a href="rank-two-with-a-missing-row.html">Previous · 981 · Can two primitive lines leave a gap of any size?</a>
+<a href="the-digit-that-never-improves.html">Next · 983 · Why do six matching bits stay six in every tensor power?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,a) {
+  const q=2**a,r=v=>(v+q/2)%q-q/2,x=r(m),y=r(m*m),d=y-x*x;
+  const t=1+2*x*x+y*y;
+  let svg=experiment.label(200,23,"Rank one before reduction");
+  for(const [i,row] of [[0,[1,m,m,m*m]],[1,[1,x,x,y]]]){
+   const v=45+110*i;
+   for(let j=0;j<4;j++){
+    const u=143+57*(j%2),z=v+40*Math.floor(j/2);
+    svg+=experiment.line(u,z+18,u+54,z+18,j===3?"#ffe2cc":"#d5e9dc",36);
+    svg+=experiment.label(u+27,z+24,experiment.signed(row[j]));
+   }
+   svg+=experiment.label(70,v+45,i?"Residue":"Input");
+  }
+  return {message:"Rank "+(d?2:1)+". Squared norm "+t+". "+(t<q*q/4?"Test applies.":"Test silent."),svg};
+});
+</script>
+</body>
+</html>

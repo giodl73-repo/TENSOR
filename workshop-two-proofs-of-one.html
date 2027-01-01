@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>980 · Workshop · What exactly did we prove twice? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-7">Research path · 26 of 32</a>
+<a aria-label="Previous on the Research path · 973 · Can four coefficients certify a simple zero?" href="certify-a-nonzero-slope.html#research-track">Previous · 973</a>
+<a aria-label="Next on the Research path · 985 · Why would a multiplicity of three halves fail on three copies?" href="a-half-copy-fails-at-three.html#research-track">Next · 985</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-98">Volume X</a>
+<a href="curriculum.html#unit-98">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Workshop 980 · Prove a simple central zero and find a point</p>
+<h1>Workshop · What exactly did we prove twice?</h1>
+<p>An abstract claims that two calculations of one verify an entire research statement. You must defend the equality and identify an extra assertion in exactly the same source. Start with a change of basis in an extension.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-order.html#one-curve-order-comparison">An order and a dimension for one elliptic curve</a></p>
+<p>In the <a href="concepts/book-central-order.html#bloch-kato-coordinate">shifted comparison</a> let X be a vector space with action ρ. On X plus a scalar line define g(x,t) = (ρ(g)x + t c(g),t). The term c is a continuous function of g with values in X. In <code>BlochKato</code> locate the definitions of cocycles, boundaries and extension.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The action law on the scalar lift is exactly the cocycle condition. On X the representation law is already supplied." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Act on a lifted scalar</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(0,1)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(c(h),1)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">first h</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">then g</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ρ(g)c(h)+c(g)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">first slot</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one step</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(c(gh),1)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">apply gh</text>
+</svg>
+<figcaption>The action law on the scalar lift is exactly the cocycle condition. On X the representation law is already supplied.</figcaption>
+</figure>
+<h2>When is there a fixed lift of one?</h2>
+<p class="math" data-tex-display="c(gh)=c(g)+\rho(g)c(h)" style="--fit:8.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>g</mi><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>c</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>c</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(gh)=c(g)+\rho(g)c(h)</annotation></semantics></math></span></p>
+<p>Prove the displayed identity is the missing group law. Check that a fixed lift exists precisely for a coboundary. Why can local triviality after changing coefficients fail to provide such a global lift?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Composing the two actions gives the first slot ρ(gh)x + t(ρ(g)c(h) + c(g)). So equality for all inputs is equivalent to the formula, which also forces c(1) = 0. A fixed (v,1) requires c(g) = v − ρ(g)v. Set u = −v to obtain the boundary formula.</p>
+<p>The local requirements allow different witnesses at different places, and above the coefficient prime even enlarge the scalars. They never exhibit one v over the original space for all g. The finite part of H¹ can therefore still contain the <a href="concepts/book-central-order.html#rational-two-adic-selmer">nonzero direction</a> we computed.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first number is a dimension including torsion. The last number is the one compared with the order in the target." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Report three distinct numbers</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle" font-weight="650">calculation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">answer</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">field</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two-descent</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="16" fill="#133830" text-anchor="middle">two elements</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">free rank</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">rationals</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">rational finite H¹</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">two-adics</text>
+</svg>
+<figcaption>The first number is a dimension including torsion. The last number is the one compared with the order in the target.</figcaption>
+</figure>
+<div class="lab">
+<h3>Look for a fixed lift</h3>
+<p>Use the infinite cyclic group with generator g acting by a sign on a rational line. Set c(g) = b. Any b extends to a cocycle by the group law. Choose a proposed lift with first coordinate k/2. Can it be fixed? When can the class be nonzero?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Action<select>
+<option value="0">Minus</option><option value="1">Plus</option>
+</select></label>
+<label>Value b<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Numerator k<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Twice the image 3. Fixed. A lift exists.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Twice the image 3. Fixed. A lift exists." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">First coordinate doubled</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Source</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Image</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Change</text>
+<circle cx="165" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="172" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The bars show twice the first coordinate, before and after applying the generator. Equality means this lift works. The final sentence tests if any rational lift works. This is a discrete group example.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The next unit follows a claim back through a paper, a theorem statement and a comparison configuration. The assumptions will decide which of our curves may enter.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Write an eight-point defense for E₅. Give a numerical reason the central zero is simple. Show how the local descent and known points fix the rank. Move to the rational Selmer space and the shifted coordinate. End with one specific source claim left open by this calculation.</p>
+<p><strong>Scoring.</strong> Give two points each for the strict slope estimate, the rank calculation with both bounds, the rational dimension and correct center, and a precise extra clause beyond the equality of numbers.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the lower bound for half the derivative, the upper and lower counts of pairs, the two-primary part of Ш and the field of the cocycle extension.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Reflection forces a zero and half the derivative exceeds 0.578. The eight rational pairs fill the eight locally permitted pairs, giving rank one after removing the torsion factor four and Ш[2] = 0. Thus the two-primary part vanishes. The Kummer comparison gives rational finite dimension one. The Tate twist gives L(E₅,s + 1) of order one at zero. Identifying finite classes with geometric extensions in the stated formal world would require a separate argument.</p>
+<p class="answer-note">The result does not compute the full leading coefficient, settle Ш at odd primes or check a formal proof. A general theorem over all number fields needs more than this single example.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.mathe2.uni-bayreuth.de/stoll/talks/short-course-descent.pdf#page=4">Michael Stoll · Descent on elliptic curves, the local restrictions and exact sequence</a>
+<a href="https://math.stanford.edu/~conrad/BSDseminar/refs/BKintro.pdf#page=33">Joël Bellaïche · An introduction to the Bloch–Kato conjecture, Proposition 2.13 on the rational Selmer group</a>
+<a href="https://math.stanford.edu/~conrad/BSDseminar/refs/BKintro.pdf#page=38">Joël Bellaïche · An introduction to the Bloch–Kato conjecture, the shift in the elliptic example</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/BlochKato.lean#L526-L585">openai/math · BlochKato, cocycles, boundaries and extensions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/BlochKato.lean#L621-L642">openai/math · BlochKato, two local conditions and CentralOrder</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/BlochKato.lean#L646-L658">openai/math · BlochKato, the geometric hypothesis and the center at zero</a></p>
+<div class="book-links">
+
+<a href="move-the-center-to-zero.html">Previous · 979 · Which twist moves the order from one to zero?</a>
+<a href="rank-two-with-a-missing-row.html">Next · 981 · Can two primitive lines leave a gap of any size?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (e,b,k) {
+  const y=(2*e-1)*k+2*b,ok=y===k,split=!e||!b;
+  return {message:"Twice the image "+experiment.signed(y)+". "+(ok?"Fixed.":"Moved.")+" "+(split?"A lift exists.":"No fixed lift."),
+   svg:experiment.bars("First coordinate doubled",[["Source",k],["Image",y],["Change",y-k]])};
+});
+</script>
+</body>
+</html>

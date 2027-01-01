@@ -28,16 +28,46 @@ def check_markdown(work, section, md, rendition, applied):
             raise ValueError(f"Markdown and portable reading links disagree in {work}")
 
 
+def check_comparison(work, source, md, live, still):
+    """Keep the earlier worked comparisons available in every reading format."""
+    def plain(node):
+        return " ".join(node.get_text(" ", strip=True).split())
+
+    def cases(node):
+        return [plain(p) for p in node.select(".source-case")]
+
+    expected = cases(source)
+    readings = source.select('a[href*="/openai/math/"]')
+    if not expected or not readings:
+        raise ValueError(f"Missing source comparison or reading in {work}")
+    text = " ".join(md.replace("**", "").split())
+    if any(case not in text for case in expected):
+        raise ValueError(f"Missing comparison in the text edition of {work}")
+    if any(f"]({a['href']})" not in md for a in readings):
+        raise ValueError(f"Missing comparison citation in the text edition of {work}")
+    # Portable HTML keeps the citation titles. The Markdown edition carries the URLs.
+    for name, main in (("interactive", live), ("script-free", still)):
+        body = plain(main)
+        if cases(main) != expected or any(plain(a) not in body for a in readings):
+            raise ValueError(f"Changed comparison or citation in the {name} edition of {work}")
+
+
 def check_lesson(work, doc, rendition, md, figures, is_new):
     source = ROOT / (work.removeprefix("tensor.lesson.") + ".html")
-    digest = sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    original = source.read_bytes().replace(b"\r\n", b"\n")
+    digest = sha256(original).hexdigest()
     if digest != rendition["source_sha256"]:
         raise ValueError(f"Stale edition for {work}")
     live, still = doc.select_one("main[data-folio-live]"), doc.select_one("noscript main")
     if not live or not still:
         raise ValueError(f"Missing interactive or script-free edition in {work}")
-    if "correspondence" in live.get("class", []):
-        source_doc = BeautifulSoup(source.read_text(encoding="utf-8-sig"), "html.parser")
+    comparison = b'class="source-case"' in original
+    correspondence = "correspondence" in live.get("class", [])
+    if comparison or correspondence:
+        source_doc = BeautifulSoup(original.decode("utf-8-sig"), "html.parser")
+    if comparison:
+        check_comparison(work, source_doc, md, live, still)
+    if correspondence:
         sources = source_doc.select("main footer > p a[href]")
         titles = [a.get_text(" ", strip=True) for a in sources]
         if not titles or any(a["href"] not in md for a in sources):
@@ -49,7 +79,7 @@ def check_lesson(work, doc, rendition, md, figures, is_new):
     inline = {a["data-folio-link"] for a in live.select("a[data-folio-link]")}
     if inline != set(rendition["links"]):
         raise ValueError(f"HTML and catalog links disagree in {work}")
-    if 'class="second-case"' in source.read_text(encoding="utf-8-sig"):
+    if b'class="second-case"' in original:
         for main in (live, still):
             if (len(main.select("svg")) != 2 or not main.select_one(".second-case figcaption")
                     or not main.select_one(".second-case details.explain p")

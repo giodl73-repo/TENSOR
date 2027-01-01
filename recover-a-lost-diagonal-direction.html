@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>944 · Which fixed tensor disappears if we take invariants early? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-5">Research path · 17 of 32</a>
+<a aria-label="Previous on the Research path · 940 · Workshop · Defend the weight-one correspondence" href="workshop-defend-the-second-match.html#research-track">Previous · 940</a>
+<a aria-label="Next on the Research path · 947 · Can every local matrix have one as a root with no pole?" href="a-root-everywhere-no-common-line.html#research-track">Next · 947</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-95">Volume X</a>
+<a href="curriculum.html#unit-95">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 944 · Test what a tensor product does to inertia</p>
+<h1>Which fixed tensor disappears if we take invariants early?</h1>
+<p>At 23 each copy of the cusp’s arithmetic plane leaves one usable parameter. Forming all products of the two surviving lists predicts one parameter again. Recover the missing one and identify exactly which calculation discarded it.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-products.html#double-inertia-recovery">The extra invariant at 23</a></p>
+<p>Choose the labels so the inertia generator exchanges the first two coordinates. Then x = (1,1,−2) is fixed and y = (1,−1,0) is negated. The <a href="concepts/book-cubic-primes.html#cubic-ramified-line">local group</a> has D = I of order two. On a tensor product the same inertia element acts on both factors at once.</p>
+<figure>
+<svg viewBox="0 0 400 247" role="img" aria-label="The two highlighted entries are fixed. In particular the lower-right entry survives because the negatives cancel. Taking only the first row and column loses this entry." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Signs on the four basis tensors</text>
+<text x="177" y="65" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x (+)</text>
+<text x="68" y="122" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x (+)</text>
+<rect x="121" y="81" width="112" height="70" rx="5" fill="#f9deca"/>
+<text x="177" y="123" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+1</text>
+<text x="68" y="202" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">y (−)</text>
+<rect x="121" y="161" width="112" height="70" rx="5" fill="#d5e9dc"/>
+<text x="177" y="203" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">−1</text>
+<text x="296" y="65" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">y (−)</text>
+<rect x="240" y="81" width="112" height="70" rx="5" fill="#d5e9dc"/>
+<text x="296" y="123" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">−1</text>
+<rect x="240" y="161" width="112" height="70" rx="5" fill="#f9deca"/>
+<text x="296" y="203" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+1</text>
+</svg>
+<figcaption>The two highlighted entries are fixed. In particular the lower-right entry survives because the negatives cancel. Taking only the first row and column loses this entry.</figcaption>
+</figure>
+<h2>Which inclusion is strict?</h2>
+<p class="math" data-tex-display="V^I\otimes V^I\subsetneq (V\otimes V)^I" style="--fit:11.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>V</mi><mi>I</mi></msup><mo>⊗</mo><msup><mi>V</mi><mi>I</mi></msup><mo>⊊</mo><mo stretchy="false">(</mo><mi>V</mi><mo>⊗</mo><mi>V</mi><msup><mo stretchy="false">)</mo><mi>I</mi></msup></mrow><annotation encoding="application/x-tex">V^I\otimes V^I\subsetneq (V\otimes V)^I</annotation></semantics></math></span></p>
+<p>Compute the two dimensions and the local denominator. Then use the <a href="concepts/book-artin-products.html#coordinate-product-projection">three explicit maps</a> to locate the two fixed vectors among the symmetric and alternating components.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The tensor of the two fixed lines is spanned by x ⊗ x. The full fixed space also includes y ⊗ y. The two mixed tensors change sign, so the dimensions are one and two. Since D/I is trivial both parameters are one, giving (1 − T)².</p>
+<p>Both fixed tensors are symmetric. For x² the outputs are B = 6 and C = (−1,−1,2). For y² they are B = 2 and C = (1,1,−2)/3. The scalar and plane outputs are independent as pairs. W vanishes, as it must because the alternating line transforms by sign.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The initial operation of taking fixed spaces discards the sign direction. It is exactly the direction that can return when it appears twice." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two orders of operations</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fix first</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one product</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">one by one</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">tensor first</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two products</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">then fix</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">y ⊗ y</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">locate</text>
+</svg>
+<figcaption>The initial operation of taking fixed spaces discards the sign direction. It is exactly the direction that can return when it appears twice.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep both signs until the end</h3>
+<p>List the words in x and y in the chosen tensor power at 23. Optionally twist the finished tensor by the sign character. Predict the number retained when restricting each original input separately, including the sign if selected.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Tensor power<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+</select></label>
+<label>Sign twist<select>
+<option value="0">Absent</option><option value="1">Present</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">True degree 2. Early degree 1. Lost 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="True degree 2. Early degree 1. Lost 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Take fixed vectors at 23</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Full product</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Early</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Missing</text>
+<line x1="165" y1="205.33333333333334" x2="243.5" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The first bar counts words fixed after the complete operation. The second retains the fixed space in each factor first. The third shows the number of valid directions lost by that shortcut.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">There is an independent way to recover the corrected denominator. The full splitting field has a zeta function that remembers all six permutations at once.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the third tensor power at 23 list the invariant sign words. Find the correct local denominator and compare with taking fixed vectors first. Repeat the dimension calculation in the fourth power.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A word is fixed if it contains an even number of copies of y. The decomposition group equals inertia for every tensor power.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The words are xxx, xyy, yxy and yyx. The denominator is (1 − T)⁴. Taking fixed vectors first gives 1 − T. In degree four there are 1 + 6 + 1 = 8 fixed words, still only one by the premature rule.</p>
+<p class="answer-note">The inclusion becomes equality at an unramified place because inertia is trivial on both inputs. Losing a parameter here does not discredit the unramified product rule.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=4">Adam Block · Artin L-Functions, §3 on the local action on inertia invariants</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=4">Andrew Sutherland · Galois extensions and the Artin map, decomposition and inertia</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf#page=3">OpenAI · The arithmetic tensor curve, Paper VIII, Theorem 1.3 on functoriality and output lists</a></p>
+<div class="book-links">
+<a href="the-one-line-at-twenty-three.html">Review · 928 · Why is the factor at 23 exactly linear?</a>
+<a href="three-maps-out-of-a-square.html">Previous · 943 · Can we exhibit all three pieces without a character table?</a>
+<a href="six-labels-in-the-zeta-function.html">Next · 945 · Which zeta function sees every permutation?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,e) {
+  let count=0;
+  for(let j=0;j<2**m;j++){
+    const odd=j.toString(2).split("").filter(a=>a==="1").length%2;
+    if(odd===e)count++;
+  }
+  const early=1-e;
+  return {message:"True degree "+count+". Early degree "+early+". Lost "+(count-early)+".",
+   svg:experiment.bars("Take fixed vectors at 23",[["Full product",count],["Early",early],["Missing",count-early]])};
+});
+</script>
+</body>
+</html>

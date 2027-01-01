@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>943 · Can we exhibit all three pieces without a character table? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-95">Volume X</a>
+<a href="curriculum.html#unit-95">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 943 · Test what a tensor product does to inertia</p>
+<h1>Can we exhibit all three pieces without a character table?</h1>
+<p>A table says the tensor has three pieces. Hand it an actual pair of vectors. Which numbers and which vector are the three outputs? Construct one map and prove that it loses no information on the four-dimensional tensor space.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-products.html#coordinate-product-projection">Three explicit maps on the plane tensor square</a></p>
+<p>Use the plane V of zero-sum triples with basis u = (1,0,−1), v = (0,1,−1). For x,y in V put B(x,y) equal to the sum of xᵢyᵢ without conjugation. Let W(x,y) be the determinant of the two columns of coordinates in u,v. Define C by subtracting the mean from their coordinatewise product.</p>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="Every output is bilinear in the two inputs. Hence each defines a linear map on the tensor product, including the last output with two independent coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="22" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three outputs from a pure tensor</text>
+<rect x="18" y="155" width="91" height="61" rx="5" fill="#f9deca"/>
+<text x="63.5" y="192" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">B</text>
+<line x1="200" y1="84" x2="63.5" y2="143" stroke="#a44320" stroke-width="2"/>
+<line x1="69.49" y1="135" x2="63.5" y2="143" stroke="#a44320" stroke-width="2"/>
+<line x1="73.44" y1="144.12" x2="63.5" y2="143" stroke="#a44320" stroke-width="2"/>
+<text x="63.5" y="248" font-size="17" fill="#48695d" text-anchor="middle">scalar</text>
+<rect x="116" y="155" width="91" height="61" rx="5" fill="#d5e9dc"/>
+<text x="161.5" y="192" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">W</text>
+<line x1="200" y1="84" x2="161.5" y2="143" stroke="#08614e" stroke-width="2"/>
+<line x1="162.08" y1="133.02" x2="161.5" y2="143" stroke="#08614e" stroke-width="2"/>
+<line x1="170.4" y1="138.45" x2="161.5" y2="143" stroke="#08614e" stroke-width="2"/>
+<text x="161.5" y="248" font-size="17" fill="#48695d" text-anchor="middle">sign</text>
+<rect x="214" y="155" width="168" height="61" rx="5" fill="#e8e2f5"/>
+<text x="298" y="192" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">C</text>
+<line x1="200" y1="84" x2="298" y2="143" stroke="#58497e" stroke-width="2"/>
+<line x1="288" y1="142.78" x2="298" y2="143" stroke="#58497e" stroke-width="2"/>
+<line x1="293.13" y1="134.27" x2="298" y2="143" stroke="#58497e" stroke-width="2"/>
+<text x="298" y="248" font-size="17" fill="#48695d" text-anchor="middle">zero-sum triple</text>
+<rect x="117" y="42" width="166" height="36" rx="5" fill="#fcfbf2"/>
+<text x="200" y="66" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">x ⊗ y</text>
+</svg>
+<figcaption>Every output is bilinear in the two inputs. Hence each defines a linear map on the tensor product, including the last output with two independent coordinates.</figcaption>
+</figure>
+<h2>Which correction keeps the third output in V?</h2>
+<p class="math" data-tex-display="C_i(x,y)=x_i y_i-\tfrac13B(x,y)" style="--fit:8.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mi>B</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_i(x,y)=x_i y_i-\tfrac13B(x,y)</annotation></semantics></math></span></p>
+<p>Show how all three outputs transform under a simultaneous permutation. Compute 3C on the three symmetric inputs u², v² and u ⊙ v, where x² = x ⊗ x and u ⊙ v is half the sum in both orders. Isolate the scalar line by a combination.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The dot product is unchanged. W picks up the determinant on V, which is sign. The corrected products permute and their sum vanishes. The vectors 3C are (1,−2,1), (−2,1,1) and (−1,−1,2). The first two are independent and add to the third.</p>
+<p>Thus u² + v² − u ⊙ v gives C = 0 and B = 2 + 2 − 1 = 3. All three inputs kill W. The antisymmetric difference u ⊗ v − v ⊗ u gives W = 2 and both other outputs zero. Surjectivity onto four dimensions proves the <a href="concepts/book-artin-products.html#cubic-tensor-square">whole decomposition</a>.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The first coordinate alone cannot recover a plane vector. Use the full triples in the calculation to check independence before counting dimensions." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A basis test</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">W</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">first of 3C</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u²</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">v²</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">u ⊙ v</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The first coordinate alone cannot recover a plane vector. Use the full triples in the calculation to check independence before counting dimensions.</figcaption>
+</figure>
+</details>
+<p class="reason">The symmetric part has a line and a plane. At the ramified prime even a direction that is negated on the plane can produce a new fixed tensor in that symmetric part.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take x = u + v and y = u − v. Find B,W and C. Verify the transformation under the swap of the first two coordinates by applying it to both inputs.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In the basis u,v the columns are (1,1) and (1,−1). In the three-coordinate picture the inputs are (1,1,−2) and (1,−1,0).</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The outputs are B = 0, W = −2 and C = (1,−1,0). The swap fixes x and negates y. It negates the determinant and permutes C to its negative, exactly as required.</p>
+<p class="answer-note">The bilinear dot product is used to get a complex-linear tensor map. Inserting complex conjugation in one argument would change the domain.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://www.numdam.org/item/ASENS_1978_4_11_4_471_0.pdf#page=3">Stephen Gelbart and Hervé Jacquet · A relation between automorphic representations of GL(2) and GL(3), the adjoint parameters</a></p>
+<div class="book-links">
+
+<a href="count-the-pieces-of-the-square.html">Previous · 942 · How many global lines fit inside a tensor square?</a>
+<a href="recover-a-lost-diagonal-direction.html">Next · 944 · Which fixed tensor disappears if we take invariants early?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

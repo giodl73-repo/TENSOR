@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>983 · Why do six matching bits stay six in every tensor power? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-99">Volume X</a>
+<a href="curriculum.html#unit-99">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 983 · Audit the steps from a model to a research claim</p>
+<h1>Why do six matching bits stay six in every tensor power?</h1>
+<p>Our rank-two residue agrees modulo 64 with a cheaper rank-one matrix. Its logarithmic height is less than the apparent six-bit gain. Does this refute the height bound? Keep one entry in view while the tensor power grows.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-reading-claims.html#precision-per-copy">Precision per copy in the prescribed-price bound</a></p>
+<p>Take T with rows (1,8),(8,0) and D with rows (1,8),(8,64) from the <a href="concepts/book-reading-claims.html#short-residue-price-test">short-residue example</a>. Group equal sites after each product. Compare their kth tensor powers. For this calculation use bits, dividing every natural logarithm by log 2. The unit entry makes every finite maximum norm of T one, so the projective height is log₂ √129.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The price drop grows with k. A single changed corner prevents a similar gain in the precision." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Whole-power data and rates</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">price drop</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bits</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">bits/copy</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1.5</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0.5</text>
+</svg>
+<figcaption>The price drop grows with k. A single changed corner prevents a similar gain in the precision.</figcaption>
+</figure>
+<h2>What entry keeps the error from shrinking faster?</h2>
+<p class="math" data-tex-display="\min_{i,j} v_2((T^{\otimes k}-D^{\otimes k})_{ij})=6" style="--fit:7.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msup><mi>T</mi><mrow><mo>⊗</mo><mi>k</mi></mrow></msup><mo>−</mo><msup><mi>D</mi><mrow><mo>⊗</mo><mi>k</mi></mrow></msup><msub><mo stretchy="false">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\min_{i,j} v_2((T^{\otimes k}-D^{\otimes k})_{ij})=6</annotation></semantics></math></span></p>
+<p>Set v₂(0) to positive infinity. Prove both inequalities for the minimum. Compare the <a href="concepts/book-tensor-rank-lab.html#rank-certificate">ranks</a> in the two powers and locate the failed quantifier in (2.3) of the source.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every entry is a product of k entries, and congruence modulo 64 is preserved under multiplication. Taking the bottom corner once and the top left entry every other time gives a difference of exactly −64. The ranks are 2ᵏ and one, so the price drops by k bits.</p>
+<p>A fixed positive precision gain b per copy would need kb ≤ 6 for arbitrarily large k. This is impossible. Although six exceeds log₂ √129, this example supplies only a vanishing rate. The actual height implication also considers approximation by other tensors and multiple places at the same powers.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The approximating tensor can depend on the place. The powers used to test all the places must agree." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Quantifiers in the hypothesis</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pick rates</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">fixed first</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">positive</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">choose k</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">common k</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">unbounded</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">at each v</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">both bounds</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">choose D</text>
+</svg>
+<figcaption>The approximating tensor can depend on the place. The powers used to test all the places must agree.</figcaption>
+</figure>
+</details>
+<p class="reason">The paper makes another passage from several copies to a limiting statement about multiplicities. To understand it we first need to know how a frequency contributes to the cost of a translated profile.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose one place has witnesses with the required fixed gains at every even k and another at every multiple of three. Does this supply arbitrarily large common powers? What if the second set is the odd integers instead?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the intersections of the two sets of admissible indices. Work only with the information stated.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Multiples of six work in the first case. Even and odd sets have empty intersection. In the second case the supplied indices establish no simultaneous witnesses. This alone cannot exclude additional witnesses at other indices.</p>
+<p class="answer-note">A failed family of approximations supplies no proof of the general implication and no counterexample to it. Both the negative gap in price and the positive precision rates belong to the premise.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=14">OpenAI · The arithmetic tensor curve, Paper I, Definition 2.1 and projective height</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=15">OpenAI · The arithmetic tensor curve, Paper I, Theorem 2.2, simultaneous approximation in powers</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=3">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Theorem 1.3 and its quantifiers</a></p>
+<div class="book-links">
+
+<a href="a-short-residue-of-a-long-wire.html">Previous · 982 · Can a rank-one matrix leave a short rank-two residue?</a>
+<a href="a-translation-that-silences-one-frequency.html">Next · 984 · Can two positive profiles cancel a spectral term?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

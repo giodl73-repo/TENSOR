@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>920 · Workshop · Audit a product with one prime omitted · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-2">Research path · 8 of 32</a>
+<a aria-label="Previous on the Research path · 918 · Which cube root belongs in the Euler factor?" href="which-way-round-at-seven.html#research-track">Previous · 918</a>
+<a aria-label="Next on the Research path · 921 · Can a cubic have exactly two roots?" href="three-residues-for-a-cubic.html#research-track">Next · 921</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-92">Volume X</a>
+<a href="curriculum.html#unit-92">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Workshop 920 · Hear the repetitions in an Euler factor</p>
+<h1>Workshop · Audit a product with one prime omitted</h1>
+<p>A proposed verification replaces the four pairwise products by two distinct numbers, then treats every value zero as a zero of the same order. Repair both operations. Decide how much the resulting calculation actually tests.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-frequencies.html#rankin-order-audit">Testing orders for a product of parameter lists</a></p>
+<p>Write A and B for two local parameter lists at the same unramified place. <code>SatakeAway</code> in the reading requires a match at each place outside S, the specified finite set. The paired conclusion uses a multiset, a list in which repeats count and order is immaterial. Start with A = B = (1,−1).</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both diagonal entries equal one. Each one supplies its own simple zero in the omission multiplier at s = 0. The two negative entries matter at half a frequency step." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One cell per pair</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">A and B</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Both diagonal entries equal one. Each one supplies its own simple zero in the omission multiplier at s = 0. The two negative entries matter at half a frequency step.</figcaption>
+</figure>
+<h2>Which polynomial multiplies the product upon omission?</h2>
+<p class="math" data-tex-display="D(T)=\prod_{a\in A,\,b\in B}(1-abT)" style="--fit:7.85cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo separator="true">,</mo><mtext> </mtext><mi>b</mi><mo>∈</mo><mi>B</mi></mrow></munder><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mi>b</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(T)=\prod_{a\in A,\,b\in B}(1-abT)</annotation></semantics></math></span></p>
+<p>Take T = p⁻ˢ. Factor D, find the <a href="concepts/book-local-frequencies.html#integer-order-germ">order change</a> at zero and prove it is zero everywhere with positive real part. Then say which two global descriptions the Hecke and grand challenges require beyond these computations.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Here D(T) = (1 − T)²(1 + T)² = (1 − T²)². At zero in s, T equals one and its derivative is −ln p, so the multiplier has order two. Using distinct products would give only one. Positive real part gives ∣T∣ below one. Each factor is nonzero there by the <a href="concepts/book-local-frequencies.html#tempered-omission">unit-size test</a>.</p>
+<p>The Hecke statement starts with a continuous unitary idele character trivial on the diagonal and asks for a meromorphic Euler product analytic in the open strip with a condition on its zeros. The grand target uses common local data for cuspidal inputs, a continuation with signed orders, and both individual and paired conclusions.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first two calculations need only the displayed roots. Merely calling the lists Satake data does not exhibit the required global inputs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">How much is verified?</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one place</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">polynomial</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">pair roots</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite S</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">local orders</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">change</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all places</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">global inputs</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">need</text>
+</svg>
+<figcaption>The first two calculations need only the displayed roots. Merely calling the lists Satake data does not exhibit the required global inputs.</figcaption>
+</figure>
+</details>
+<p class="reason">To supply an actual family of local matrices, begin with something you can compute at every prime. The next ten lessons use the three roots of one cubic equation.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Let A = B = (ω,ω²) where ω is a primitive cube root. Give all products and factor D over the integers. List the order changes at heights zero and 2π/(3 ln p) on the imaginary axis. If the original order at zero was −1, what would the assigned value and new order be there? Explain why this does not prove either global challenge.</p>
+<p><strong>Scoring.</strong> Give two points each for the four products, the polynomial with its two order changes, the prior and new orders with assigned values, and the missing global evidence.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use (1 − ωT)(1 − ω²T) = 1 + T + T². At the second height T = ω². Remember that the global order clauses restrict positive real part.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The products are ω², 1, 1, ω. The multiplier is (1 − T)²(1 + T + T²) = (1 − T)(1 − T³). The changes are two at zero and one at the other height. At zero order −1 becomes +1. Both assigned values are zero. No compatible cuspidal inputs or global character, convergent infinite product or continuation has been established.</p>
+<p class="answer-note">This is a conditional local calculation. Even an exact identity of multipliers leaves the global analytic claims to be justified.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GrandRiemannHypothesis.lean#L311-L325">openai/math · GrandRiemannHypothesis, SatakeAway and the two conclusions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/HeckeRiemannHypothesis.lean#L24-L38">openai/math · HeckeRiemannHypothesis, character, Euler factors, continuation and open strip</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf#page=2">OpenAI · The arithmetic tensor curve, Paper II, Theorems 1.1 and 1.2 on exponents and divisors</a></p>
+<div class="book-links">
+<a href="which-way-round-at-seven.html">Review · 918 · Which cube root belongs in the Euler factor?</a>
+<a href="zero-as-a-value-at-a-pole.html">Previous · 919 · When does the value zero encode a pole?</a>
+<a href="three-residues-for-a-cubic.html">Next · 921 · Can a cubic have exactly two roots?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

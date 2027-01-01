@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>907 · Which proposed count makes a square positive? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-91">Volume X</a>
+<a href="curriculum.html#unit-91">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 907 · Turn point counts into a trace over closed orbits</p>
+<h1>Which proposed count makes a square positive?</h1>
+<p>Someone reports eleven points on an elliptic curve over five. Before enumerating any points, use the surface in the guide to reject that count. Two subtractions will put us in the part of the intersection pairing where a sign is known.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-closed-orbits.html#centered-graph-pairing">Removing the two fiber directions</a></p>
+<p>On E × E over an algebraic closure set V = {O} × E and H = E × {O}, with O the origin. Let Δ be the diagonal and G the graph of q-power Frobenius for a curve over q. Use the <a href="concepts/book-closed-orbits.html#frobenius-graph-intersection">count</a> N = G·Δ. A dot denotes intersection number. In the table, graph intersections with the fibers are degrees of the two projections, including multiplicity.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Fibers have disjoint translates. For either graph its normal bundle is the pullback of the tangent line of the target. This line is trivial on an elliptic curve, so its degree and the graph’s self-intersection are zero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Intersect with a column</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">class</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">V</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">H</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">itself</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">H</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Δ</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">G</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">q</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Fibers have disjoint translates. For either graph its normal bundle is the pullback of the tangent line of the target. This line is trivial on an elliptic curve, so its degree and the graph’s self-intersection are zero.</figcaption>
+</figure>
+<h2>How can the Hodge index theorem bound a count?</h2>
+<p class="math" data-tex-display="(1+q-N)^2\le 4q" style="--fit:11.91cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>q</mi><mo>−</mo><mi>N</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>≤</mo><mn>4</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">(1+q-N)^2\le 4q</annotation></semantics></math></span></p>
+<p>Set D = Δ − V − H and B = G − qV − H. Check that both meet each fiber with number zero. The supplied Hodge index theorem says every divisor orthogonal to the ample class V + H has nonpositive square. Use it on 2B − tD with t = 1 + q − N.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Subtracting qV removes q from G·H and subtracting H removes one from G·V. The same argument with q replaced by one handles Δ. Bilinearity gives D² = −2, B² = −2q and B·D = N − q − 1 = −t.</p>
+<p>Expanding gives (2B − tD)² = 2t² − 8q. The sign theorem forces the display. Here V + H is ample because it comes from positive-degree line bundles on both factors. At five, eleven points would give t = −5 and square 10, impossible. The actual count eight gives square −32.</p>
+<figure>
+<svg viewBox="0 0 400 311" role="img" aria-label="The plotted value is x² + tx + 5. A negative value at integer x already contradicts the sign theorem. The right curve drops below zero at both two and three." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Half the negative square of B + xD</text>
+<text x="101" y="61" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">trace −2</text>
+<line x1="17" y1="206" x2="187.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="178.72" y1="210.97" x2="187.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="178.72" y1="201.03" x2="187.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="65" y1="237" x2="65" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="69.97" y1="93.78" x2="65" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="60.03" y1="93.78" x2="65" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="41" y1="202" x2="41" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="41" y="260" font-size="15" fill="#48695d" text-anchor="middle">−1</text>
+<circle cx="41" cy="156.4" r="5" fill="#08614e"/>
+<line x1="65" y1="202" x2="65" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="65" y="260" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="65" cy="175" r="5" fill="#08614e"/>
+<line x1="89" y1="202" x2="89" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="89" y="260" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="89" cy="181.2" r="5" fill="#08614e"/>
+<line x1="113" y1="202" x2="113" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="113" y="260" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="113" cy="175" r="5" fill="#08614e"/>
+<line x1="137" y1="202" x2="137" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="137" y="260" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<circle cx="137" cy="156.4" r="5" fill="#08614e"/>
+<line x1="161" y1="202" x2="161" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="161" y="260" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<circle cx="161" cy="125.4" r="5" fill="#08614e"/>
+<line x1="36.2" y1="151.19" x2="38.6" y2="153.86" stroke="#08614e" stroke-width="2"/>
+<line x1="38.6" y1="153.86" x2="41" y2="156.4" stroke="#08614e" stroke-width="2"/>
+<line x1="41" y1="156.4" x2="43.4" y2="158.82" stroke="#08614e" stroke-width="2"/>
+<line x1="43.4" y1="158.82" x2="45.8" y2="161.11" stroke="#08614e" stroke-width="2"/>
+<line x1="45.8" y1="161.11" x2="48.2" y2="163.28" stroke="#08614e" stroke-width="2"/>
+<line x1="48.2" y1="163.28" x2="50.6" y2="165.33" stroke="#08614e" stroke-width="2"/>
+<line x1="50.6" y1="165.33" x2="53" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="53" y1="167.25" x2="55.4" y2="169.05" stroke="#08614e" stroke-width="2"/>
+<line x1="55.4" y1="169.05" x2="57.8" y2="170.72" stroke="#08614e" stroke-width="2"/>
+<line x1="57.8" y1="170.72" x2="60.2" y2="172.27" stroke="#08614e" stroke-width="2"/>
+<line x1="60.2" y1="172.27" x2="62.6" y2="173.7" stroke="#08614e" stroke-width="2"/>
+<line x1="62.6" y1="173.7" x2="65" y2="175" stroke="#08614e" stroke-width="2"/>
+<line x1="65" y1="175" x2="67.4" y2="176.18" stroke="#08614e" stroke-width="2"/>
+<line x1="67.4" y1="176.18" x2="69.8" y2="177.23" stroke="#08614e" stroke-width="2"/>
+<line x1="69.8" y1="177.23" x2="72.2" y2="178.16" stroke="#08614e" stroke-width="2"/>
+<line x1="72.2" y1="178.16" x2="74.6" y2="178.97" stroke="#08614e" stroke-width="2"/>
+<line x1="74.6" y1="178.97" x2="77" y2="179.65" stroke="#08614e" stroke-width="2"/>
+<line x1="77" y1="179.65" x2="79.4" y2="180.21" stroke="#08614e" stroke-width="2"/>
+<line x1="79.4" y1="180.21" x2="81.8" y2="180.64" stroke="#08614e" stroke-width="2"/>
+<line x1="81.8" y1="180.64" x2="84.2" y2="180.95" stroke="#08614e" stroke-width="2"/>
+<line x1="84.2" y1="180.95" x2="86.6" y2="181.14" stroke="#08614e" stroke-width="2"/>
+<line x1="86.6" y1="181.14" x2="89" y2="181.2" stroke="#08614e" stroke-width="2"/>
+<line x1="89" y1="181.2" x2="91.4" y2="181.14" stroke="#08614e" stroke-width="2"/>
+<line x1="91.4" y1="181.14" x2="93.8" y2="180.95" stroke="#08614e" stroke-width="2"/>
+<line x1="93.8" y1="180.95" x2="96.2" y2="180.64" stroke="#08614e" stroke-width="2"/>
+<line x1="96.2" y1="180.64" x2="98.6" y2="180.21" stroke="#08614e" stroke-width="2"/>
+<line x1="98.6" y1="180.21" x2="101" y2="179.65" stroke="#08614e" stroke-width="2"/>
+<line x1="101" y1="179.65" x2="103.4" y2="178.97" stroke="#08614e" stroke-width="2"/>
+<line x1="103.4" y1="178.97" x2="105.8" y2="178.16" stroke="#08614e" stroke-width="2"/>
+<line x1="105.8" y1="178.16" x2="108.2" y2="177.23" stroke="#08614e" stroke-width="2"/>
+<line x1="108.2" y1="177.23" x2="110.6" y2="176.18" stroke="#08614e" stroke-width="2"/>
+<line x1="110.6" y1="176.18" x2="113" y2="175" stroke="#08614e" stroke-width="2"/>
+<line x1="113" y1="175" x2="115.4" y2="173.7" stroke="#08614e" stroke-width="2"/>
+<line x1="115.4" y1="173.7" x2="117.8" y2="172.27" stroke="#08614e" stroke-width="2"/>
+<line x1="117.8" y1="172.27" x2="120.2" y2="170.72" stroke="#08614e" stroke-width="2"/>
+<line x1="120.2" y1="170.72" x2="122.6" y2="169.05" stroke="#08614e" stroke-width="2"/>
+<line x1="122.6" y1="169.05" x2="125" y2="167.25" stroke="#08614e" stroke-width="2"/>
+<line x1="125" y1="167.25" x2="127.4" y2="165.33" stroke="#08614e" stroke-width="2"/>
+<line x1="127.4" y1="165.33" x2="129.8" y2="163.28" stroke="#08614e" stroke-width="2"/>
+<line x1="129.8" y1="163.28" x2="132.2" y2="161.11" stroke="#08614e" stroke-width="2"/>
+<line x1="132.2" y1="161.11" x2="134.6" y2="158.82" stroke="#08614e" stroke-width="2"/>
+<line x1="134.6" y1="158.82" x2="137" y2="156.4" stroke="#08614e" stroke-width="2"/>
+<line x1="137" y1="156.4" x2="139.4" y2="153.86" stroke="#08614e" stroke-width="2"/>
+<line x1="139.4" y1="153.86" x2="141.8" y2="151.19" stroke="#08614e" stroke-width="2"/>
+<line x1="141.8" y1="151.19" x2="144.2" y2="148.4" stroke="#08614e" stroke-width="2"/>
+<line x1="144.2" y1="148.4" x2="146.6" y2="145.49" stroke="#08614e" stroke-width="2"/>
+<line x1="146.6" y1="145.49" x2="149" y2="142.45" stroke="#08614e" stroke-width="2"/>
+<line x1="149" y1="142.45" x2="151.4" y2="139.29" stroke="#08614e" stroke-width="2"/>
+<line x1="151.4" y1="139.29" x2="153.8" y2="136" stroke="#08614e" stroke-width="2"/>
+<line x1="153.8" y1="136" x2="156.2" y2="132.59" stroke="#08614e" stroke-width="2"/>
+<line x1="156.2" y1="132.59" x2="158.6" y2="129.06" stroke="#08614e" stroke-width="2"/>
+<line x1="158.6" y1="129.06" x2="161" y2="125.4" stroke="#08614e" stroke-width="2"/>
+<line x1="161" y1="125.4" x2="163.4" y2="121.62" stroke="#08614e" stroke-width="2"/>
+<line x1="163.4" y1="121.62" x2="165.8" y2="117.71" stroke="#08614e" stroke-width="2"/>
+<line x1="165.8" y1="117.71" x2="168.2" y2="113.68" stroke="#08614e" stroke-width="2"/>
+<line x1="168.2" y1="113.68" x2="170.6" y2="109.53" stroke="#08614e" stroke-width="2"/>
+<text x="296" y="61" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">trace −5</text>
+<line x1="212" y1="206" x2="382.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="373.72" y1="210.97" x2="382.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="373.72" y1="201.03" x2="382.4" y2="206" stroke="#48695d" stroke-width="1.6"/>
+<line x1="260" y1="237" x2="260" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="264.97" y1="93.78" x2="260" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="255.03" y1="93.78" x2="260" y2="85.1" stroke="#48695d" stroke-width="1.6"/>
+<line x1="236" y1="202" x2="236" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="236" y="260" font-size="15" fill="#48695d" text-anchor="middle">−1</text>
+<circle cx="236" cy="137.8" r="5" fill="#08614e"/>
+<line x1="260" y1="202" x2="260" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="260" y="260" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="260" cy="175" r="5" fill="#08614e"/>
+<line x1="284" y1="202" x2="284" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="284" y="260" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="284" cy="199.8" r="5" fill="#08614e"/>
+<line x1="308" y1="202" x2="308" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="308" y="260" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="308" cy="212.2" r="5" fill="#a44320"/>
+<line x1="332" y1="202" x2="332" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="332" y="260" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<circle cx="332" cy="212.2" r="5" fill="#a44320"/>
+<line x1="356" y1="202" x2="356" y2="210" stroke="#48695d" stroke-width="1.4"/>
+<text x="356" y="260" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<circle cx="356" cy="199.8" r="5" fill="#08614e"/>
+<line x1="231.2" y1="128.87" x2="233.6" y2="133.4" stroke="#a44320" stroke-width="2"/>
+<line x1="233.6" y1="133.4" x2="236" y2="137.8" stroke="#a44320" stroke-width="2"/>
+<line x1="236" y1="137.8" x2="238.4" y2="142.08" stroke="#a44320" stroke-width="2"/>
+<line x1="238.4" y1="142.08" x2="240.8" y2="146.23" stroke="#a44320" stroke-width="2"/>
+<line x1="240.8" y1="146.23" x2="243.2" y2="150.26" stroke="#a44320" stroke-width="2"/>
+<line x1="243.2" y1="150.26" x2="245.6" y2="154.17" stroke="#a44320" stroke-width="2"/>
+<line x1="245.6" y1="154.17" x2="248" y2="157.95" stroke="#a44320" stroke-width="2"/>
+<line x1="248" y1="157.95" x2="250.4" y2="161.61" stroke="#a44320" stroke-width="2"/>
+<line x1="250.4" y1="161.61" x2="252.8" y2="165.14" stroke="#a44320" stroke-width="2"/>
+<line x1="252.8" y1="165.14" x2="255.2" y2="168.55" stroke="#a44320" stroke-width="2"/>
+<line x1="255.2" y1="168.55" x2="257.6" y2="171.84" stroke="#a44320" stroke-width="2"/>
+<line x1="257.6" y1="171.84" x2="260" y2="175" stroke="#a44320" stroke-width="2"/>
+<line x1="260" y1="175" x2="262.4" y2="178.04" stroke="#a44320" stroke-width="2"/>
+<line x1="262.4" y1="178.04" x2="264.8" y2="180.95" stroke="#a44320" stroke-width="2"/>
+<line x1="264.8" y1="180.95" x2="267.2" y2="183.74" stroke="#a44320" stroke-width="2"/>
+<line x1="267.2" y1="183.74" x2="269.6" y2="186.41" stroke="#a44320" stroke-width="2"/>
+<line x1="269.6" y1="186.41" x2="272" y2="188.95" stroke="#a44320" stroke-width="2"/>
+<line x1="272" y1="188.95" x2="274.4" y2="191.37" stroke="#a44320" stroke-width="2"/>
+<line x1="274.4" y1="191.37" x2="276.8" y2="193.66" stroke="#a44320" stroke-width="2"/>
+<line x1="276.8" y1="193.66" x2="279.2" y2="195.83" stroke="#a44320" stroke-width="2"/>
+<line x1="279.2" y1="195.83" x2="281.6" y2="197.88" stroke="#a44320" stroke-width="2"/>
+<line x1="281.6" y1="197.88" x2="284" y2="199.8" stroke="#a44320" stroke-width="2"/>
+<line x1="284" y1="199.8" x2="286.4" y2="201.6" stroke="#a44320" stroke-width="2"/>
+<line x1="286.4" y1="201.6" x2="288.8" y2="203.27" stroke="#a44320" stroke-width="2"/>
+<line x1="288.8" y1="203.27" x2="291.2" y2="204.82" stroke="#a44320" stroke-width="2"/>
+<line x1="291.2" y1="204.82" x2="293.6" y2="206.25" stroke="#a44320" stroke-width="2"/>
+<line x1="293.6" y1="206.25" x2="296" y2="207.55" stroke="#a44320" stroke-width="2"/>
+<line x1="296" y1="207.55" x2="298.4" y2="208.73" stroke="#a44320" stroke-width="2"/>
+<line x1="298.4" y1="208.73" x2="300.8" y2="209.78" stroke="#a44320" stroke-width="2"/>
+<line x1="300.8" y1="209.78" x2="303.2" y2="210.71" stroke="#a44320" stroke-width="2"/>
+<line x1="303.2" y1="210.71" x2="305.6" y2="211.52" stroke="#a44320" stroke-width="2"/>
+<line x1="305.6" y1="211.52" x2="308" y2="212.2" stroke="#a44320" stroke-width="2"/>
+<line x1="308" y1="212.2" x2="310.4" y2="212.76" stroke="#a44320" stroke-width="2"/>
+<line x1="310.4" y1="212.76" x2="312.8" y2="213.19" stroke="#a44320" stroke-width="2"/>
+<line x1="312.8" y1="213.19" x2="315.2" y2="213.5" stroke="#a44320" stroke-width="2"/>
+<line x1="315.2" y1="213.5" x2="317.6" y2="213.69" stroke="#a44320" stroke-width="2"/>
+<line x1="317.6" y1="213.69" x2="320" y2="213.75" stroke="#a44320" stroke-width="2"/>
+<line x1="320" y1="213.75" x2="322.4" y2="213.69" stroke="#a44320" stroke-width="2"/>
+<line x1="322.4" y1="213.69" x2="324.8" y2="213.5" stroke="#a44320" stroke-width="2"/>
+<line x1="324.8" y1="213.5" x2="327.2" y2="213.19" stroke="#a44320" stroke-width="2"/>
+<line x1="327.2" y1="213.19" x2="329.6" y2="212.76" stroke="#a44320" stroke-width="2"/>
+<line x1="329.6" y1="212.76" x2="332" y2="212.2" stroke="#a44320" stroke-width="2"/>
+<line x1="332" y1="212.2" x2="334.4" y2="211.52" stroke="#a44320" stroke-width="2"/>
+<line x1="334.4" y1="211.52" x2="336.8" y2="210.71" stroke="#a44320" stroke-width="2"/>
+<line x1="336.8" y1="210.71" x2="339.2" y2="209.78" stroke="#a44320" stroke-width="2"/>
+<line x1="339.2" y1="209.78" x2="341.6" y2="208.73" stroke="#a44320" stroke-width="2"/>
+<line x1="341.6" y1="208.73" x2="344" y2="207.55" stroke="#a44320" stroke-width="2"/>
+<line x1="344" y1="207.55" x2="346.4" y2="206.25" stroke="#a44320" stroke-width="2"/>
+<line x1="346.4" y1="206.25" x2="348.8" y2="204.82" stroke="#a44320" stroke-width="2"/>
+<line x1="348.8" y1="204.82" x2="351.2" y2="203.27" stroke="#a44320" stroke-width="2"/>
+<line x1="351.2" y1="203.27" x2="353.6" y2="201.6" stroke="#a44320" stroke-width="2"/>
+<line x1="353.6" y1="201.6" x2="356" y2="199.8" stroke="#a44320" stroke-width="2"/>
+<line x1="356" y1="199.8" x2="358.4" y2="197.88" stroke="#a44320" stroke-width="2"/>
+<line x1="358.4" y1="197.88" x2="360.8" y2="195.83" stroke="#a44320" stroke-width="2"/>
+<line x1="360.8" y1="195.83" x2="363.2" y2="193.66" stroke="#a44320" stroke-width="2"/>
+<line x1="363.2" y1="193.66" x2="365.6" y2="191.37" stroke="#a44320" stroke-width="2"/>
+<text x="200" y="293" font-size="16" fill="#48695d" text-anchor="middle">Horizontal input is the coefficient of D</text>
+</svg>
+<figcaption>The plotted value is x² + tx + 5. A negative value at integer x already contradicts the sign theorem. The right curve drops below zero at both two and three.</figcaption>
+</figure>
+<div class="lab">
+<h3>Rule out a point count</h3>
+<p>Change the reported count N, then change the field. Find a boundary case at nine and a forbidden count one step farther from the center.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Field size<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option><option value="9">9</option>
+</select></label>
+<label>Reported count<select>
+<option value="11">11</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="12">12</option><option value="13">13</option><option value="15">15</option><option value="16">16</option><option value="17">17</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Trace −5. Divisor square 10. Impossible.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Trace −5. Divisor square 10. Impossible." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">A necessary inequality</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Trace²</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">25</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">4q</text>
+<line x1="165" y1="189.5" x2="290.6" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="297.6" y="195.5" fill="#a44320" font-size="17" text-anchor="start">20</text>
+</svg>
+<figcaption>Compare the squared trace with four times the field size. The test accepts equality. Passing this test leaves the existence question open.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This proof uses two independent coordinates on a surface. What if the proposed arithmetic substitute for the surface has just one?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For q = 9 compare N = 16 with N = 17. Compute the two squares. If the first is allowed, what would the two roots of the Frobenius polynomial have to be?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The center is ten. Equality in the bound forces zero discriminant in the quadratic for the two roots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At 16 the trace is −6 and the square is zero. Both roots must be −3. At 17 the trace is −7 and the square is 26, ruling out that count.</p>
+<p class="answer-note">The argument supplied a necessary inequality. Constructing a curve realizing a proposed count would be another step.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=2">OpenAI · The arithmetic tensor curve, guide, the curve, the tensor price and admissibility</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-7.html">Kiran Kedlaya · Weil cohomology, §5.2, intersection theory and the Hodge index theorem</a></p>
+<div class="book-links">
+<a href="two-directions-on-a-curve-square.html">Review · 905 · Why does each meeting with the diagonal count once?</a>
+<a href="signs-in-a-return-table.html">Previous · 906 · Which missing trace turns 26 into 32?</a>
+<a href="when-two-projections-agree.html">Next · 908 · Why can’t we move just one copy of the integers?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (q,N) {
+  const t=q+1-N, square=-8*q+4*t*t-2*t*t;
+  return {message:"Trace "+experiment.signed(t)+". Divisor square "+experiment.signed(square)+". "+(square>0?"Impossible.":square===0?"Equality.":"Inside bound."),
+   svg:experiment.bars("A necessary inequality",[["Trace²",t*t],["4q",4*q]])};
+});
+</script>
+</body>
+</html>

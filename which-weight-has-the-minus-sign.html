@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>963 · Why is the middle weight negative in the source? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 963 · Recover data that a local polynomial forgets</p>
+<h1>Why is the middle weight negative in the source?</h1>
+<p>A degree-one curve supplies the exponent one in a familiar point-count bound. The formal target puts a minus sign before that weight. Run the definition on the two grades at eleven and an omitted inverse becomes easy to spot.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#arithmetic-graded-weights">Arithmetic weights on the monodromy grades</a></p>
+<p>At a good prime with size q, a geometric root of H¹ has absolute value √q. Its arithmetic inverse has absolute value 1/√q. Read the second implication of <code>weightMonodromy</code>. Its cofinite hypothesis uses geometric roots, while <code>GradedWeights</code> uses elements of positive degree. Return to the <a href="concepts/book-bad-place-data.html#centered-monodromy-steps">two grades</a> of the split example.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="At a good place all directions are in the middle row. At the split multiplicative place the middle row has dimension zero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Degree one and a = −1</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">j</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a − j</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">arithmetic</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">geometric</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1/√q</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">√q</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/q</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">q</text>
+</svg>
+<figcaption>At a good place all directions are in the middle row. At the split multiplicative place the middle row has dimension zero.</figcaption>
+</figure>
+<h2>How does a power of the operator change the size?</h2>
+<p class="math" data-tex-display="\lvert\gamma(\alpha)\rvert=q^{d(a-j)/2}" style="--fit:10.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><mi>γ</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">)</mo><mo stretchy="false">∣</mo><mo>=</mo><msup><mi>q</mi><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lvert\gamma(\alpha)\rvert=q^{d(a-j)/2}</annotation></semantics></math></span></p>
+<p>Test d = 2 and d = 3 at q = 11. Explain the universal condition on the embedding γ for this example. Which graded sizes would the incorrect a = 1 demand at degree one?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Trivial inertia of r makes every element of degree d act through the dth power of A. At degree two the sizes are 1 and 1/121. At three they are 1 and 1/1331. These eigenvalues are rational, so every embedding of the generated number field gives those same sizes.</p>
+<p>For a = 1 at degree one the prediction at the lower grade would be eleven and at the upper grade one. This multiplies both true answers by eleven. A useful second check is that lowering by two increases the predicted size by a factor qᵈ, exactly the factor in the arithmetic relation.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Each row begins after the common geometric hypothesis. The last row concerns the operators of the Weil part. It leaves room for nonzero N." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three assertions in the target</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">simple</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">all places</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">some a</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pure almost</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">all places</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">m to −m</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">semisimple</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">semisimple</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">Weil maps</text>
+</svg>
+<figcaption>Each row begins after the common geometric hypothesis. The last row concerns the operators of the Weil part. It leaves room for nonzero N.</figcaption>
+</figure>
+</details>
+<p class="reason">Taking symmetric powers makes more grades visible and provides a longer string on which to check the sign and the center.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For a two-dimensional block multiply A by 1/q. Keep N and the same inertia. Find the new a, list the geometric kernel root and test degree two on both grades. Is the nilpotent itself semisimple?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A factor of 1/q subtracts two from an arithmetic weight. Check the kernel before multiplying any roots together.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The new a is −3. The kernel has geometric root q. At degree two the arithmetic sizes are q⁻² and q⁻⁴. A nonzero square-zero operator cannot be semisimple because its only possible eigenvalue is zero.</p>
+<p class="answer-note">These local computations match a required formula. The existence of one integral weight valid over every finite place is a separate global assertion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L540-L549">openai/math · WeightMonodromy, the arithmetic weights a − j</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L555-L570">openai/math · WeightMonodromy, three conclusions under different assumptions</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a></p>
+<div class="book-links">
+
+<a href="give-the-arrow-two-steps.html">Previous · 962 · Why must a single arrow skip the middle grade?</a>
+<a href="a-longer-string-at-eleven.html">Next · 964 · Why can a symmetric cube still have just one Euler root?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

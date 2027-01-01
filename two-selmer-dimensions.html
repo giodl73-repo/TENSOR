@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>978 · How can the Selmer dimension drop from three to one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-98">Volume X</a>
+<a href="curriculum.html#unit-98">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 978 · Prove a simple central zero and find a point</p>
+<h1>How can the Selmer dimension drop from three to one?</h1>
+<p>A student writes three in the margin beside the order-one zero. Another writes one. Both have computed Selmer dimensions for the same curve. Separate the two coefficient systems and locate the missing directions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-order.html#rational-two-adic-selmer">Finite and rational two-adic Selmer groups</a></p>
+<p>From the <a href="concepts/book-central-order.html#rank-one-by-descent">descent</a> the rational group has one free direction and two independent points of order two. Its quotient by doubles has dimension three and exhausts Sel₂. The group Ш has no element killed by any power of two except zero. Let X = V₂(E₅) denote the <a href="concepts/book-inertia-action.html#rational-tate-space">rational two-adic Tate module</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="In the first row dimensions are over the field of two elements. In the second they are over ℚ₂. The rows concern rational points before using either Selmer comparison." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two coefficient systems</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">torsion</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">free</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">total</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">mod doubles</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">tensor ℚ₂</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>In the first row dimensions are over the field of two elements. In the second they are over ℚ₂. The rows concern rational points before using either Selmer comparison.</figcaption>
+</figure>
+<h2>Which additional theorem carries the second row into cohomology?</h2>
+<p class="math" data-tex-display="E_5(\mathbb Q)\otimes\mathbb Q_2\simeq H^1_f(\mathbb Q,X)" style="--fit:9.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi mathvariant="double-struck">Q</mi><mo stretchy="false">)</mo><mo>⊗</mo><msub><mi mathvariant="double-struck">Q</mi><mn>2</mn></msub><mo>≃</mo><msubsup><mi>H</mi><mi>f</mi><mn>1</mn></msubsup><mo stretchy="false">(</mo><mi mathvariant="double-struck">Q</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E_5(\mathbb Q)\otimes\mathbb Q_2\simeq H^1_f(\mathbb Q,X)</annotation></semantics></math></span></p>
+<p>Apply the elliptic Kummer comparison in Bellaïche, Proposition 2.13. Locate its finiteness condition. Read <code>FiniteLocal</code> in the formal target and identify what changes at a place above two.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If 2T = 0, then T tensor a equals 2T tensor a/2 and is zero. The free summand gives one copy of ℚ₂. Proposition 2.13 identifies this space with the finite part of continuous first cohomology because the two-primary part of Ш is finite, here zero. Its local input at two uses the general reduction result cited with Proposition 2.10, important since E₅ has bad reduction there.</p>
+<p>The formal target asks a cocycle to be a coboundary on inertia away from two. At two it asks for a coboundary after extension by crystalline periods. These are conditions on a class. Neither means the original representation must be unramified at two.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The comparison is an imported theorem about the usual elliptic representation. Identifying a specific formal construction with that representation is a separate task." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Identify the hypotheses</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Ш[2] zero</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">all powers</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">local maps</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">finite part</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">comparison</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">rank one</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">dimension 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">Kummer</text>
+</svg>
+<figcaption>The comparison is an imported theorem about the usual elliptic representation. Identifying a specific formal construction with that representation is a separate task.</figcaption>
+</figure>
+</details>
+<p class="reason">The last comparison needs the correct L-function for this rational Tate module. Its center in the target is zero, while we differentiated at one.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In a hypothetical example with the same rational group and Ш[2] of order four, what is the size of Sel₂? If the full two-primary Ш were also finite, what would the rational dimension be?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use exactness to multiply finite orders. Finite two-primary Ш need not be zero for Proposition 2.13.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The order is 8·4 = 32, giving dimension five over the field of two elements. Under the additional finiteness premise the rational dimension is still one. The finite two-torsion data alone would not give that premise in this hypothetical case.</p>
+<p class="answer-note">Tensoring the finite group Sel₂ itself with ℚ₂ would give zero. The rational Selmer construction uses compatible division data and continuous cohomology.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/BlochKato.lean#L526-L585">openai/math · BlochKato, cocycles, boundaries and extensions</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/BlochKato.lean#L621-L642">openai/math · BlochKato, two local conditions and CentralOrder</a>
+<a href="https://math.stanford.edu/~conrad/BSDseminar/refs/BKintro.pdf#page=27">Joël Bellaïche · An introduction to the Bloch–Kato conjecture, Proposition 2.10 and the reference for general reduction</a>
+<a href="https://math.stanford.edu/~conrad/BSDseminar/refs/BKintro.pdf#page=33">Joël Bellaïche · An introduction to the Bloch–Kato conjecture, Proposition 2.13 on the rational Selmer group</a></p>
+<div class="book-links">
+
+<a href="the-last-bit-is-fixed-at-five.html">Previous · 977 · Can the prime five decide whether two divides an entry?</a>
+<a href="move-the-center-to-zero.html">Next · 979 · Which twist moves the order from one to zero?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -50,10 +50,12 @@ async function followPath(page, path, js) {
     assert.equal(await list.locator("input:checked").count(), numbers.length);
     // Check that the main course recognizes a completion made on this shorter path.
     await page.goto(origin + "curriculum.html");
-    await page.locator("#lesson-find").fill(String(numbers[0]));
-    const match = page.locator("[data-lessons] li:visible");
-    assert.equal(await match.count(), 1);
-    assert(await match.locator("input").isChecked());
+    for (const n of [numbers[0], numbers.at(-1)]) {
+      await page.locator("#lesson-find").fill(String(n));
+      const match = page.locator("[data-lessons] li:visible");
+      assert.equal(await match.count(), 1);
+      assert(await match.locator("input").isChecked());
+    }
   }
 }
 
@@ -124,7 +126,8 @@ async function main() {
   const books = ["proof-book.html", "correspondence-book.html", "local-global-book.html",
                  "geometry-book.html",
                  "spectra-book.html",
-                 "convolution-book.html"];
+                 "convolution-book.html",
+                 "research-book.html"];
   const size = 100 + metadata.units.length * 10;
   assert.equal(books.length * 100, size - 300);
   try {
@@ -142,6 +145,12 @@ async function main() {
       await page.locator('#five a[href="frobenius.html"]').click();
       await page.locator('main a[href="openai-math.html#five"]').click();
       assert.equal(page.url(), origin + "openai-math.html#five");
+      await page.locator('a[href="#return"]').click();
+      const returns = page.locator("#return details");
+      assert.equal(await returns.count(), 5);
+      await returns.last().locator("summary").press("Enter");
+      await returns.last().locator('a[href="workshop-defend-the-quartic.html"]').click();
+      assert.equal(page.url(), origin + "workshop-defend-the-quartic.html");
       await page.goto(origin + "teach-the-dictionary.html");
       await page.locator('main a[href="seven-columns.html"]').click();
       assert.equal(page.url(), origin + "seven-columns.html");
@@ -160,6 +169,9 @@ async function main() {
       await page.goto(origin + "workshop-defend-the-spectrum.html");
       await page.locator('main a[href="a-line-of-intermediate-lattices.html"]').click();
       assert.equal(page.url(), origin + "a-line-of-intermediate-lattices.html");
+      await page.goto(origin + "workshop-defend-the-three-legs.html");
+      await page.locator('main a[href="twelve-pairs-over-five.html"]').click();
+      assert.equal(page.url(), origin + "twelve-pairs-over-five.html");
       await page.goto(origin + "index.html#concepts");
       assert.equal(await page.locator("[data-concept]").count(), size);
       if (js) {

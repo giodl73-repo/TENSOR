@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>909 · Which length belongs on the third return? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-91">Volume X</a>
+<a href="curriculum.html#unit-91">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 909 · Turn point counts into a trace over closed orbits</p>
+<h1>Which length belongs on the third return?</h1>
+<p>The clock reads six steps. One circle may have gone round six times, another twice and another once. If we pay them all for six steps the trace comes out wrong. Recover the correct payment from the Euler product.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-closed-orbits.html#primitive-lap-weight">Primitive length in the logarithmic derivative</a></p>
+<p>For a <a href="concepts/function-fields-and-shtukas.html#closed-point">closed point</a> v of degree f write Q = qᶠ and ℓ = ln Q. The local factor is Zᵥ(s) = 1/(1 − Q⁻ˢ). For real s positive, first expand its logarithm. Later we will add the terms from different points by their times.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The right column records the coefficient before differentiation. Multiplying the time column by that weight leaves the same answer on every line." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One circle of degree two</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">repeat</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">time / ln q</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">log term weight</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+</svg>
+<figcaption>The right column records the coefficient before differentiation. Multiplying the time column by that weight leaves the same answer on every line.</figcaption>
+</figure>
+<h2>What survives differentiation?</h2>
+<p class="math" data-tex-display="-\frac{Z_v&#x27;(s)}{Z_v(s)}=\sum_{k\ge1}\ell e^{-sk\ell}" style="--fit:10.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mfrac><mrow><msubsup><mi>Z</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>Z</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi mathvariant="normal">ℓ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>k</mi><mi mathvariant="normal">ℓ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-\frac{Z_v&#x27;(s)}{Z_v(s)}=\sum_{k\ge1}\ell e^{-sk\ell}</annotation></semantics></math></span></p>
+<p>Derive this <a href="concepts/book-zeta-lab.html#logarithmic-derivative">logarithmic derivative</a>. For the original curve at five, add all terms occurring at 6 ln 5 using the counts of closed points from the <a href="concepts/book-closed-orbits.html#sixth-return-overlap">sixth-return calculation</a>. Explain why the answer knows N₆.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Expanding −ln(1 − Q⁻ˢ) gives exp(−skℓ)/k for each k ≥ 1. Differentiating with a minus sign supplies kℓ, cancelling k. Termwise differentiation holds locally for real s positive by geometric convergence.</p>
+<p>At time 6 ln 5 each f dividing six occurs once, at repeat 6/f. The counts of closed points are 8, 12, 32 and 2544. In units of ln 5 the weights sum to 8 + 24 + 96 + 15264 = 15392. This equals N₆ because each degree-f orbit contributes its f labels at precisely those steps.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Only the location uses the elapsed time in the differentiated series. A fixed coefficient involves finitely many closed points even when the whole product is infinite." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three faces of one return</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree f</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">time kf ln q</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">repeat k</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">log series</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">weight 1/k</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">factor 1/k</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">differentiate</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">weight f ln q</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+</svg>
+<figcaption>Only the location uses the elapsed time in the differentiated series. A fixed coefficient involves finitely many closed points even when the whole product is infinite.</figcaption>
+</figure>
+</details>
+<p class="reason">The account can now be checked in both directions. A point count predicts a return coefficient, and the list of coefficients lets us recover the primitive circles.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose a curve has four degree-one points, seven degree-two points and twenty degree-four points over three. Find the coefficient at time 4 ln 3 in the logarithm, then in its negative derivative. Which new count would affect time 5 ln 3?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use repeats four, two and one. Only periods dividing five can appear at step five.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The logarithm gives 4/4 + 7/2 + 20 = 49/2. Multiplication by 4 ln 3 gives 98 ln 3. At step five only the degree-five count is new. The four fixed points return as well.</p>
+<p class="answer-note">The practice numbers specify formal counts. No existence claim for a curve with those counts is needed for the coefficient calculation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=1">OpenAI · The arithmetic tensor curve, guide, the analogy with closed points</a>
+<a href="https://swc-math.github.io/dls/DLSDeninger.pdf#page=10">Christopher Deninger · Arithmetic Geometry and Analysis on Foliated Spaces, the prime-power side of the explicit formula</a>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a></p>
+<div class="book-links">
+<a href="subtract-the-overlap-once.html">Review · 902 · Can two correct subtractions spoil the sixth count?</a>
+<a href="when-two-projections-agree.html">Previous · 908 · Why can’t we move just one copy of the integers?</a>
+<a href="workshop-count-the-primitive-returns.html">Next · 910 · Workshop · Reconstruct a curve’s return record</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

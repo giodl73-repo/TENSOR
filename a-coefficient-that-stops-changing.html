@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>966 · When can a finite list of closed points be declared complete? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 966 · Recover data that a local polynomial forgets</p>
+<h1>When can a finite list of closed points be declared complete?</h1>
+<p>An infinite Euler product is waiting to be checked. Instead of summing numerical values, decide when a finite calculation has already fixed its answer forever. Return to the eight points that opened this book.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#local-zeta-stabilization">The coefficient test in LocalZeta</a></p>
+<p>For C given by y² = x³ − x over the field of five elements the first three extension counts are 8,32,104. Recover the orbit numbers using <a href="concepts/book-zeta-lab.html#orbit-count-inversion">period inversion</a>. In the <code>HasseWeil</code> target read <code>LocalZeta</code>. The index is a finite set of closed points ordered by inclusion, with no preferred listing.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last column groups terms by the largest orbit size used. Each pair used at degree three needs one of the eight singleton factors too." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which orbits can enter a term?</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">number</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">at T²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">at T³</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">120</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">12</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">96</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">32</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">32</text>
+</svg>
+<figcaption>The last column groups terms by the largest orbit size used. Each pair used at degree three needs one of the eight singleton factors too.</figcaption>
+</figure>
+<h2>Which rational function gives the same coefficients?</h2>
+<p class="math" data-tex-display="Z(T)=\frac{1+2T+5T^2}{(1-T)(1-5T)}" style="--fit:9.12cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>T</mi><mo>+</mo><mn>5</mn><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>5</mn><mi>T</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z(T)=\frac{1+2T+5T^2}{(1-T)(1-5T)}</annotation></semantics></math></span></p>
+<p>Show that the coefficient of degree three is 248 by two independent computations. Explain why an arbitrary sample with enough points in total need not work.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>There are (32 − 8)/2 = 12 double orbits and (104 − 8)/3 = 32 triple orbits. Choosing three singletons with repetition gives 120. A singleton and a double contribute 8 times 12, and a triple contributes 32. This gives 248.</p>
+<p>In the rational expression the reciprocal denominator starts 1,6,31,156. The numerator gives 156 + 2·31 + 5·6 = 248. There are finitely many points of any bounded degree, since each occurs over one of finitely many finite fields here. All longer factors start with one and no term through the requested degree. A large set missing one triple can still give 247.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Each degree may require a new finite set. No one finite set is asserted to give every coefficient at once." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the order of quantifiers</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fix n</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">up to n</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">all degrees</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite set</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sufficient</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">contain them</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">larger set</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">unchanged</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">add factors</text>
+</svg>
+<figcaption>Each degree may require a new finite set. No one finite set is asserted to give every coefficient at once.</figcaption>
+</figure>
+<div class="lab">
+<h3>Build a zeta coefficient by orbit size</h3>
+<p>Use all closed points through degree d of the curve over five. Predict which coefficient n first changes when d increases by one. Compare with the answer from the rational function.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient n<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Last degree d<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Product 216. Rational series 248. Missing 32.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Product 216. Rational series 248. Missing 32." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Coefficient at degree 3</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Product</text>
+<line x1="165" y1="78.66666666666667" x2="301.741935483871" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="308.741935483871" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">216</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Rational</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">248</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Missing</text>
+<line x1="165" y1="205.33333333333334" x2="185.25806451612902" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="192.25806451612902" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">32</text>
+</svg>
+<figcaption>The first bar uses a finite Euler product. The second uses the quotient with numerator 1 + 2T + 5T². A larger cutoff cannot change a coefficient whose index has already been reached.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The identity pins down an alternating product at a place admitting a model. A different clause separates its factors and a further one asks for a global analytic law.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the fourth extension count 640. Find the number of degree-four points and the coefficient of T⁴. Explain the term from using two degree-two points, including repetition.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Subtract the full count at degree two before dividing by four. Group partitions of four as 1+1+1+1, 2+1+1, 2+2, 3+1 and 4.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are (640 − 32)/4 = 152 new orbits. Two doubles contribute 12·13/2 = 78, including twelve repeated choices. The total is 330 + 432 + 78 + 256 + 152 = 1248. The rational expression gives 781 + 312 + 155 = 1248.</p>
+<p class="answer-note">The argument justifies a coefficient identity in formal series for the supplied curve. It gives no convergence estimate in a variable s over the primes of a number field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/HasseWeil.lean#L336-L366">openai/math · HasseWeil, Frobenius orbits and coefficient stabilization</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=1">OpenAI · The arithmetic tensor curve, guide, the analogy with closed points</a></p>
+<div class="book-links">
+
+<a href="measure-the-length-from-one-end.html">Previous · 965 · How much of the lost block can a single root reveal?</a>
+<a href="a-bound-is-not-a-bad-factor.html">Next · 967 · Does the weight bound select the factor at eleven?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,d) {
+  const t=[2,-2],c=[0],v=[1],a=Array(n+1).fill(0);a[0]=1;
+  for(let i=1;i<=Math.max(n,d);i++){
+   if(i>=2)t[i]=-2*t[i-1]-5*t[i-2];
+   c[i]=1+5**i-t[i];
+   for(let k=1;k<i;k++)if(i%k===0)c[i]-=k*c[k];
+   c[i]/=i;
+   v[i]=6*v[i-1]-5*(v[i-2]||0)+(i===1?2:i===2?5:0);
+   if(i<=d)for(let j=0;j<c[i];j++)for(let k=i;k<=n;k++)a[k]+=a[k-i];
+  }
+  return {message:"Product "+a[n]+". Rational series "+v[n]+". Missing "+(v[n]-a[n])+".",
+   svg:experiment.bars("Coefficient at degree "+n,[["Product",a[n]],["Rational",v[n]],["Missing",v[n]-a[n]]])};
+});
+</script>
+</body>
+</html>

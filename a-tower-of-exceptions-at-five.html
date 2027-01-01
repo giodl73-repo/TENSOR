@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>969 · Can finite inertia images grow without bound? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 969 · Recover data that a local polynomial forgets</p>
+<h1>Can finite inertia images grow without bound?</h1>
+<p>Finite image at every finite resolution sounds reassuring. Build the compatible tower and test that inference with just one polynomial identity at each level.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#cyclotomic-inertia-tower">Cyclotomic inertia at the coefficient prime</a></p>
+<p>At level n ≥ 1 put b = 5 to the power n − 1. For a primitive root ζ of order 5b use Φ(X) = 1 + Xᵇ + X²ᵇ + X³ᵇ + X⁴ᵇ. We will use the Eisenstein criterion over ℚ₅ and the theorem that a root of such a polynomial generates a totally ramified extension of its degree.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="The arrows are reduction. Each unit at one of the lower levels has five unit lifts one level up." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Actions on five-power roots</text>
+<rect x="133" y="174" width="134" height="42" rx="5" fill="#d4e9de"/>
+<text x="200" y="202" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">mod 5</text>
+<text x="285" y="202" font-size="16" fill="#a44320" text-anchor="start">4 units</text>
+<rect x="133" y="107" width="134" height="42" rx="5" fill="#d4e9de"/>
+<text x="200" y="135" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">mod 25</text>
+<line x1="200" y1="150" x2="200" y2="173" stroke="#a44320" stroke-width="2"/>
+<line x1="195.03" y1="164.32" x2="200" y2="173" stroke="#a44320" stroke-width="2"/>
+<line x1="204.97" y1="164.32" x2="200" y2="173" stroke="#a44320" stroke-width="2"/>
+<text x="285" y="135" font-size="16" fill="#a44320" text-anchor="start">20 units</text>
+<rect x="133" y="40" width="134" height="42" rx="5" fill="#d4e9de"/>
+<text x="200" y="68" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">mod 125</text>
+<line x1="200" y1="83" x2="200" y2="106" stroke="#a44320" stroke-width="2"/>
+<line x1="195.03" y1="97.32" x2="200" y2="106" stroke="#a44320" stroke-width="2"/>
+<line x1="204.97" y1="97.32" x2="200" y2="106" stroke="#a44320" stroke-width="2"/>
+<text x="285" y="68" font-size="16" fill="#a44320" text-anchor="start">100 units</text>
+</svg>
+<figcaption>The arrows are reduction. Each unit at one of the lower levels has five unit lifts one level up.</figcaption>
+</figure>
+<h2>What does translation by one reveal?</h2>
+<p class="math" data-tex-display="\Phi(1+Y)\equiv Y^{4b}\pmod 5" style="--fit:8.26cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>≡</mo><msup><mi>Y</mi><mrow><mn>4</mn><mi>b</mi></mrow></msup><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Phi(1+Y)\equiv Y^{4b}\pmod 5</annotation></semantics></math></span></p>
+<p>Multiply by (1 + Y)ᵇ − 1 and reduce. Check the constant term over the integers. Use this to determine the image of inertia on ζ and then on the <a href="concepts/book-adic-cohomology.html#geometric-tate-twist">compatible tower</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In characteristic five the multiplier is Yᵇ and the product is Y to the power 5b. Cancel to get the displayed monomial. Before reducing, the constant term is five, divisible by five exactly once. The translated polynomial is monic Eisenstein of degree 4b. Its root ζ − 1 thus generates a totally ramified extension.</p>
+<p>This extension contains all the powers of ζ. Its Galois group embeds in the units modulo 5b and has their full order 4b. Total ramification means the whole group comes from inertia. The compatible scalar action on all levels is continuous, since each projection has open kernel, and its image cannot be finite.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Away from five the unit argument for roots of unity works at every level. The single excluded prime is exactly where the obstruction occurs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the quantifiers</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">each n</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4b values</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">finite</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all n</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">infinite</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">unbounded</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">place 5</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">nontrivial</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">inertia</text>
+</svg>
+<figcaption>Away from five the unit argument for roots of unity works at every level. The single excluded prime is exactly where the obstruction occurs.</figcaption>
+</figure>
+</details>
+<p class="reason">A place above p also appears explicitly in the geometric input of WeightMonodromy. Its local requirement is a different condition from the <a href="concepts/book-bad-place-data.html#unramified-at-coefficients">inertia restriction</a> just tested.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Specialize the same proof to n = 2 and p = 3. Write the translated polynomial modulo three, give its integer constant term, the image size and the number of possible lifts of a specified unit modulo three. Is checking only the first level enough to see infinite image?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use Φ₉(X) = X⁶ + X³ + 1. The group acts faithfully on one chosen primitive root.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The reduction is Y⁶, the constant is three and the image has order six. Each unit modulo three has three unit lifts. The first level alone gives an image of order two and no unboundedness.</p>
+<p class="answer-note">The infinite character fails hu at the coefficient prime. Its existence therefore answers the proposed objection without deciding the general finite-image theorem.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/UnramifiedFontaineMazur.lean#L11-L23">openai/math · UnramifiedFontaineMazur, the finite exceptional set and the valuation test</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes20.pdf#page=3">Andrew Sutherland · The Kronecker–Weber theorem, the totally ramified cyclotomic tower</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L525-L538">openai/math · WeightMonodromy, geometric input and the places above p</a></p>
+<div class="book-links">
+
+<a href="the-exception-you-cannot-list.html">Previous · 968 · Why can five not go in the exceptional set?</a>
+<a href="workshop-the-invisible-end-of-a-string.html">Next · 970 · Workshop · What can two surviving roots certify?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>904 · When does a single circle split into several? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-91">Volume X</a>
+<a href="curriculum.html#unit-91">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 904 · Turn point counts into a trace over closed orbits</p>
+<h1>When does a single circle split into several?</h1>
+<p>Keep six labels in cyclic order. Replace the one-step move by a four-step move. There are fewer labels on the circle through zero. Will its circumference shrink? This test will tell us which norm to use after extending a field.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-closed-orbits.html#orbit-clock-change">Changing the base field of a suspension</a></p>
+<p>Enlarging the field from q to qʳ elements replaces F by Fʳ on the same geometric points. Number the labels modulo f so F adds one. Work in the <a href="concepts/book-closed-orbits.html#frobenius-suspension">suspension</a> and remember that each new interval takes r times as long.</p>
+<figure>
+<svg viewBox="0 0 400 291" role="img" aria-label="Follow the numbers clockwise within one ring. Even labels never meet odd ones under addition by four. The rings record order, with each arc taking four old time steps." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Step 4 on 6 positions</text>
+<circle cx="105" cy="145" r="67" fill="none" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="105" cy="78" r="15" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="105" y="84" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="160.02" y1="106.3" x2="166.02" y2="116.7" stroke="#08614e" stroke-width="1.8"/>
+<line x1="157.38" y1="111.67" x2="166.02" y2="116.7" stroke="#08614e" stroke-width="1.8"/>
+<line x1="165.99" y1="106.7" x2="166.02" y2="116.7" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="163.02" cy="178.5" r="15" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="163.02" y="184.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="111" y1="212" x2="99" y2="212" stroke="#08614e" stroke-width="1.8"/>
+<line x1="107.68" y1="207.03" x2="99" y2="212" stroke="#08614e" stroke-width="1.8"/>
+<line x1="107.68" y1="216.97" x2="99" y2="212" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="46.98" cy="178.5" r="15" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="46.98" y="184.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="43.98" y1="116.7" x2="49.98" y2="106.3" stroke="#08614e" stroke-width="1.8"/>
+<line x1="49.94" y1="116.3" x2="49.98" y2="106.3" stroke="#08614e" stroke-width="1.8"/>
+<line x1="41.33" y1="111.33" x2="49.98" y2="106.3" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="295" cy="145" r="67" fill="none" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="295" cy="78" r="15" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="295" y="84" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="350.02" y1="106.3" x2="356.02" y2="116.7" stroke="#a44320" stroke-width="1.8"/>
+<line x1="347.38" y1="111.67" x2="356.02" y2="116.7" stroke="#a44320" stroke-width="1.8"/>
+<line x1="355.99" y1="106.7" x2="356.02" y2="116.7" stroke="#a44320" stroke-width="1.8"/>
+<circle cx="353.02" cy="178.5" r="15" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="353.02" y="184.5" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="301" y1="212" x2="289" y2="212" stroke="#a44320" stroke-width="1.8"/>
+<line x1="297.68" y1="207.03" x2="289" y2="212" stroke="#a44320" stroke-width="1.8"/>
+<line x1="297.68" y1="216.97" x2="289" y2="212" stroke="#a44320" stroke-width="1.8"/>
+<circle cx="236.98" cy="178.5" r="15" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="236.98" y="184.5" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<line x1="233.98" y1="116.7" x2="239.98" y2="106.3" stroke="#a44320" stroke-width="1.8"/>
+<line x1="239.94" y1="116.3" x2="239.98" y2="106.3" stroke="#a44320" stroke-width="1.8"/>
+<line x1="231.33" y1="111.33" x2="239.98" y2="106.3" stroke="#a44320" stroke-width="1.8"/>
+<text x="200" y="274" font-size="18" fill="#48695d" text-anchor="middle">2 orbits of length 3</text>
+</svg>
+<figcaption>Follow the numbers clockwise within one ring. Even labels never meet odd ones under addition by four. The rings record order, with each arc taking four old time steps.</figcaption>
+</figure>
+<h2>Which multiple of the old time gives one new lap?</h2>
+<p class="math" data-tex-display="\ell&#x27;=\frac{fr}{\gcd(f,r)}\ln q" style="--fit:12.98cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="normal">ℓ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mfrac><mrow><mi>f</mi><mi>r</mi></mrow><mrow><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>f</mi><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></mfrac><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\ell&#x27;=\frac{fr}{\gcd(f,r)}\ln q</annotation></semantics></math></span></p>
+<p>Find the first positive j with jr divisible by f. Deduce how many new circles there are and compare their total length to the old length. Then account for the result with <a href="concepts/book-local-fields.html#residue-degree">residue degrees</a>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Write f = dg and r = dh where d is the greatest common divisor and g,h are coprime. The condition becomes g dividing jh. Its first solution is j = g. All f labels split into d sets of g. Each new residue field has (qʳ)ᵍ elements, so each lap takes rg ln q. Adding all d lengths gives fr ln q.</p>
+<p>For f = 6 and r = 4 the cycles are (0,4,2) and (1,5,3). Three new steps make 12 old time units. In contrast r = 3 gives three cycles of length two and the old circumference on each.</p>
+<figure>
+<svg viewBox="0 0 400 291" role="img" aria-label="The new step is now half of the old lap. Three disjoint pairs of opposite labels each complete a lap in two new steps." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Step 3 on 6 positions</text>
+<circle cx="73.33" cy="145" r="35.33" fill="none" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="73.33" cy="109.67" r="15" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="73.33" y="115.67" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="108.67" y1="139" x2="108.67" y2="151" stroke="#08614e" stroke-width="1.8"/>
+<line x1="103.7" y1="142.32" x2="108.67" y2="151" stroke="#08614e" stroke-width="1.8"/>
+<line x1="113.64" y1="142.32" x2="108.67" y2="151" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="73.33" cy="180.33" r="15" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="73.33" y="186.33" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<line x1="38" y1="151" x2="38" y2="139" stroke="#08614e" stroke-width="1.8"/>
+<line x1="42.97" y1="147.68" x2="38" y2="139" stroke="#08614e" stroke-width="1.8"/>
+<line x1="33.03" y1="147.68" x2="38" y2="139" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="200" cy="145" r="35.33" fill="none" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="200" cy="109.67" r="15" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="200" y="115.67" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="235.33" y1="139" x2="235.33" y2="151" stroke="#a44320" stroke-width="1.8"/>
+<line x1="230.36" y1="142.32" x2="235.33" y2="151" stroke="#a44320" stroke-width="1.8"/>
+<line x1="240.3" y1="142.32" x2="235.33" y2="151" stroke="#a44320" stroke-width="1.8"/>
+<circle cx="200" cy="180.33" r="15" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<text x="200" y="186.33" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<line x1="164.67" y1="151" x2="164.67" y2="139" stroke="#a44320" stroke-width="1.8"/>
+<line x1="169.64" y1="147.68" x2="164.67" y2="139" stroke="#a44320" stroke-width="1.8"/>
+<line x1="159.7" y1="147.68" x2="164.67" y2="139" stroke="#a44320" stroke-width="1.8"/>
+<circle cx="326.67" cy="145" r="35.33" fill="none" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="326.67" cy="109.67" r="15" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<text x="326.67" y="115.67" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">2</text>
+<line x1="362" y1="139" x2="362" y2="151" stroke="#58497e" stroke-width="1.8"/>
+<line x1="357.03" y1="142.32" x2="362" y2="151" stroke="#58497e" stroke-width="1.8"/>
+<line x1="366.97" y1="142.32" x2="362" y2="151" stroke="#58497e" stroke-width="1.8"/>
+<circle cx="326.67" cy="180.33" r="15" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<text x="326.67" y="186.33" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">5</text>
+<line x1="291.33" y1="151" x2="291.33" y2="139" stroke="#58497e" stroke-width="1.8"/>
+<line x1="296.3" y1="147.68" x2="291.33" y2="139" stroke="#58497e" stroke-width="1.8"/>
+<line x1="286.36" y1="147.68" x2="291.33" y2="139" stroke="#58497e" stroke-width="1.8"/>
+<text x="200" y="274" font-size="18" fill="#48695d" text-anchor="middle">3 orbits of length 2</text>
+</svg>
+<figcaption>The new step is now half of the old lap. Three disjoint pairs of opposite labels each complete a lap in two new steps.</figcaption>
+</figure>
+<div class="lab">
+<h3>Change both the jump and the clock</h3>
+<p>Select an old period and a field extension. Predict when the number of circles doubles but each circumference stays the same. Then find an example in which both increase.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Old period<select>
+<option value="6">6</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="7">7</option><option value="8">8</option>
+</select></label>
+<label>Extension degree<select>
+<option value="4">4</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Circles 2. Labels each 3. Length each 12 ln q.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Circles 2. Labels each 3. Length each 12 ln q." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">A step of 4 on 6 labels</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Circles</text>
+<line x1="165" y1="70.75" x2="191.16666666666666" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="198.16666666666666" y="76.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Labels</text>
+<line x1="165" y1="118.25" x2="204.25" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="211.25" y="124.25" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Old length</text>
+<line x1="165" y1="165.75" x2="243.5" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="171.75" fill="#08614e" font-size="17" text-anchor="start">6</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">New length</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">12</text>
+</svg>
+<figcaption>The first two rows count new circles and labels on one circle. The last two give old and new circumferences per circle in units of ln q.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Changing the return map changes the fixed points as well. There is another way to see them, as intersections in a product of two curves.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the twelve degree-two closed points found over five, count their descendants after extending by degrees three and four separately. Give each new degree over the enlarged field and the circumference in units of ln 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Count circles separately from labels. The degree refers to one orbit under the new map.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At r = 3 the twelve pairs stay intact. Each has degree two and length 6 ln 5. At r = 4 the pairs split into 24 singles. Each has degree one and length 4 ln 5. Combined lengths are 72 ln 5 and 96 ln 5.</p>
+<p class="answer-note">The example compares different suspensions on the same geometric labels. Keeping the old time step after changing the labels would produce a different motion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=1">OpenAI · The arithmetic tensor curve, guide, the analogy with closed points</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf#page=3">OpenAI · The arithmetic tensor curve, Paper I, Theorem 1.1 and its normalization</a></p>
+<div class="book-links">
+
+<a href="turn-an-orbit-into-a-circle.html">Previous · 903 · How long is a lap at a closed point?</a>
+<a href="two-directions-on-a-curve-square.html">Next · 905 · Why does each meeting with the diagonal count once?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (f,r) {
+  const seen=new Set();let count=0,j=0;
+  for(let i=0;i<f;i++){
+    if(seen.has(i))continue;
+    count++;
+    j=0;
+    for(let k=i;!seen.has(k);k=(k+r)%f){seen.add(k);j++}
+  }
+  return {message:"Circles "+count+". Labels each "+j+". Length each "+r*j+" ln q.",
+   svg:experiment.bars("A step of "+r+" on "+f+" labels",[["Circles",count],["Labels",j],["Old length",f],["New length",r*j]])};
+});
+</script>
+</body>
+</html>

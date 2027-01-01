@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [900 illustrated lessons](curriculum.html) and [900 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [1,000 illustrated lessons](curriculum.html) and [1,000 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-900.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-1000.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -17,6 +17,17 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [VII · Geometry of arithmetic, 601–700](geometry-book.html) | Recover a curve from two charts, turn a cover into a trace function and calculate the determinant for a whole family. |
 | [VIII · Symmetry and spectra, 701–800](spectra-book.html) | Count paths between lattices, recover a Fourier coefficient and decide whether two symmetric-square lifts are cuspidal. |
 | [IX · Tensors and geometry, 801–900](convolution-book.html) | Resolve a space of lattice choices. Find a generator of the determinant line and test its rank and its value over several places. |
+| [X · Research, 901–1000](research-book.html) | Combine a curve and a cubic field. Recover a quartic from two modular forms and defend the global transfer. |
+
+## Returning from lesson 900
+
+[Count the new pairs over five](twelve-pairs-over-five.html). Why does the trace −6 in the [second coefficient problem](trace-of-a-square.html) give a term of a degree-four polynomial?
+
+- Follow the [32-lesson Research path](research-path.html) or work through [all ten units](research-book.html). Bring a list of the arithmetic and geometric Frobenius conventions in each source to [workshop 960](workshop-two-dictionaries.html).
+- Prove a simple central zero in [973](certify-a-nonzero-slope.html) and establish rank one in [977](the-last-bit-is-fixed-at-five.html). Ask what the shifted comparison in [980](workshop-two-proofs-of-one.html) would need in a formal setting.
+- [Return to a familiar question](openai-math.html#return) before using an openai/math paper. Find the curve excluded in [986](a-curve-the-theorem-excludes.html). Use a classical transfer in [998](a-twist-that-cannot-fix-the-output.html) and explain why its continuation result leaves a further claim about zeros unsettled.
+
+Try [workshop 1000](workshop-defend-the-quartic.html) at thirteen. Then use the [teacher prompts](instructor.html#research-workshops) and [Defend the quartic](output/pdf/defend-the-quartic.pdf) at 37 and 41. Print sheets 1–4 for students and reserve sheets 5–8 for marking.
 
 ## Returning from lesson 800
 
@@ -56,7 +67,7 @@ Use the [ten instructor prompts](instructor.html#geometry-workshops) and print [
 - In [lesson 597](an-even-zero-at-forty-one.html), vary the cutoff for a count of triples. Try changing 41 to 17. Explain how the two curves can have the same reflection sign when only one central value vanishes.
 - In [lesson 599](a-local-claim-in-the-source.html), compare the exact local calculation with the quantifier in the pinned `gln` definition. Decide what a change at one omitted prime could affect.
 
-The [instructor guide](instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](roadmap.md#ten-volumes-and-the-question-that-joins-them) distinguishes the completed course from the later volumes planned.
+The [instructor guide](instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](roadmap.md#ten-volumes-and-the-question-that-joins-them) shows how this question returns in the final book.
 
 ## Returning from lesson 400
 

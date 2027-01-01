@@ -11,6 +11,26 @@ The [seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–
 
 Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
 
+## Volume X and the research path
+
+Give the class [Defend the quartic](output/pdf/defend-the-quartic.pdf), sheets 1–4. Keep sheets 5–8 for marking. For a first reading use the [32-lesson path](research-path.html). For the proofs of the two modular matches, use [Volume V](correspondence-book.html) and [unit 94](research-book.html#unit-94) as well.
+
+- **Independence.** Let one pair multiply the fields’ local factors, and another expand the two modular forms. Exchange only the prime and the variable before comparing the two answers. Require an explanation of the copy to divide out even when the cubic has no root.
+- **Invariants.** Ask for an actual vector lost by taking invariants before tensoring. Have a second reader draw the arrow in [961](the-arrow-at-eleven.html) and identify the kernel on which the factor is computed.
+- **Two proofs.** Have different students prove the central zero is simple and the rational rank is one. In [980](workshop-two-proofs-of-one.html) ask for the twist, the local conditions and the comparison theorem before accepting any assertion about the finite Selmer space.
+- **Source reading.** Start with one of the [five earlier questions](openai-math.html#return). In [986](a-curve-the-theorem-excludes.html) ask why the running curve fails a hypothesis. In [999](report-only-the-clause-you-checked.html) ask what the classical transfer proves and which extra zero claim would require separate evidence.
+- **Independent examples.** Run `python projects/tensor/check_research.py`. The count over each extension field through 43 is direct. The longer test compares eta coefficients, theta representations and cubic splitting through 2,048. The descent uses rational coordinates. The slope estimate uses rational bounds. These checks test examples.
+- **Reader evidence needed.** Time the four sections with full-volume and short-path readers. Ask a specialist to review the local conventions, the descent at two and five and the use of quadratic induction. Have a second marker score the limits of the statements in D3.
+
+The 100 editorial scores average 30.25/32 with a minimum of 29. The volume has 230 illustrations, 30 experiments and ten eight-point workshops. The ten pages at 29 need the following reader checks. The individual prompts appear in the [scorecards](lesson-scores.json).
+
+| Lessons | What to listen for |
+| --- | --- |
+| [902](subtract-the-overlap-once.html), [908](when-two-projections-agree.html) | Remove the overlap once, then distinguish equality of maps from equality just on points. |
+| [917](the-sign-at-infinity.html), [923](let-a-prime-permute-the-roots.html), [926](why-the-power-basis-suffices.html) | Give a neighborhood of constancy, identify the conjugacy ambiguity and write the inclusion matrix. |
+| [934](the-unramified-side-of-the-tower.html), [949](pull-a-plane-through-a-quotient.html) | Identify a field using the hypotheses of the theorem and locate the source of a comparison at a specified prime. |
+| [959](which-object-is-unique.html), [968](the-exception-you-cannot-list.html), [988](count-the-files-before-the-claims.html) | Keep the integer fixed, locate the quantifier on inertia and follow the register to a named declaration. |
+
 ## Volume IX and the tensors and geometry path
 
 Use [Defend the three legs](output/pdf/defend-the-three-legs.pdf) with the [32-lesson path](convolution-path.html) or the [full volume](convolution-book.html). Give the four student sheets without the key. Ask for a calculation and an explanation of why the calculation is relevant, particularly at the transition from B to D.

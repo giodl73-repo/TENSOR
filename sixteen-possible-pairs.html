@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>976 · Can local points cut an infinite search down to sixteen? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-98">Volume X</a>
+<a href="curriculum.html#unit-98">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 976 · Prove a simple central zero and find a point</p>
+<h1>Can local points cut an infinite search down to sixteen?</h1>
+<p>We have eight different global pairs. We want a ceiling on their number without searching for any more rational points. Relax the problem by allowing the point that realizes one pair to change from place to place.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-order.html#five-selmer-candidates">A first bound for the two-Selmer group of E₅</a></p>
+<p>Use the <a href="concepts/book-central-order.html#five-kummer-pairs">Kummer pair</a> (d,e) = ([x],[x − 5]) over ℚ and every completion, with third class de. The two-Selmer group Sel₂ consists of rational pairs realized locally everywhere, including at infinity. Every rational point supplies such a pair. Represent each rational class by a signed squarefree integer.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="After the sign test, the four second entries available depend on the sign of the first entry. The final count still includes four independent bits." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count the remaining choices</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">first slot</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pairs</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">support</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">64</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">real sign</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">4 each</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">32</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">at two</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">4 each</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">16</text>
+</svg>
+<figcaption>After the sign test, the four second entries available depend on the sign of the first entry. The final count still includes four independent bits.</figcaption>
+</figure>
+<h2>What does an odd valuation of a difference cost?</h2>
+<p class="math" data-tex-display="2v_\ell(y)=v_\ell(x)+v_\ell(x-5)+v_\ell(x+5)" style="--fit:5.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mi>v</mi><mi mathvariant="normal">ℓ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">ℓ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>v</mi><mi mathvariant="normal">ℓ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>+</mo><msub><mi>v</mi><mi mathvariant="normal">ℓ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2v_\ell(y)=v_\ell(x)+v_\ell(x-5)+v_\ell(x+5)</annotation></semantics></math></span></p>
+<p>For a prime ℓ other than two or five, prove that all three <a href="concepts/number-fields-and-representations.html#p-adic-valuation">valuations</a> are even. Handle negative valuation of x first. Then treat the real place and prove the first valuation even at two. Check exceptional points separately.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>If x has negative valuation, the other two have the same valuation. Its triple is even, so it is even. Otherwise at ℓ outside two and five the three roots remain distinct modulo ℓ. At most one valuation can be positive, and the sum is even. Thus only the signs and the primes two and five remain.</p>
+<p>Over the reals an ordinary point has −5 &lt; x &lt; 0 or x &gt; 5, so x and x − 5 have the same sign. At two an integral x either has valuation zero or makes both x ± 5 odd, forcing its own valuation even. The exceptional rows for O,U,V,W satisfy the same restrictions directly.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The local conditions are necessary even if the chosen x differs in every field. No simultaneous choice was imposed." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One extra bit remains</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">64 pairs</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">32</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">same signs</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">32 pairs</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">16</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">first odd</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">global rows</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">8</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">so far</text>
+</svg>
+<figcaption>The local conditions are necessary even if the chosen x differs in every field. No simultaneous choice was imposed.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which pairs survive three local filters?</h3>
+<p>Select signed squarefree entries supported at two and five. Decide if the two signs agree, if the first entry is odd and, after those tests, whether the two bits at five agree as required in the next lesson. Can changing both signs rescue a failed pair?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First magnitude<select>
+<option value="1">1</option><option value="2">2</option><option value="5">5</option><option value="10">10</option>
+</select></label>
+<label>Second magnitude<select>
+<option value="2">2</option><option value="1">1</option><option value="5">5</option><option value="10">10</option>
+</select></label>
+<label>Signs<select>
+<option value="3">Both negative</option><option value="0">Both positive</option><option value="1">First negative</option><option value="2">Second negative</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">After signs 1. After two 1. After five 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="After signs 1. After two 1. After five 0." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Does the pair remain?</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Start</text>
+<line x1="165" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Real</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">At two</text>
+<line x1="165" y1="165.75" x2="322" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="171.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">At five</text>
+<circle cx="165" cy="213.25" r="4" fill="#a44320"/>
+<text x="172" y="219.25" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>Each bar counts the selected pair as one if it survives every test so far, zero otherwise. At the last step compare the power of five in the first entry with the power of two in the second.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The bit for two in the second slot looks like a two-adic question. The place five will determine it instead.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Among (−2,−10), (5,−2), (3,3), (−1,−2) and (5,10), which survive these tests? Explain why even a list of sixteen explicit pairs still gives a rank bound only after accounting for torsion.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Check prime support before signs. Then look only at the first entry for the factor two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The last two survive. The others fail at two, at infinity and at three respectively. For a finitely generated group with our four torsion points the quotient by doubles has size four times two to the free rank. A bound of sixteen gives rank at most two.</p>
+<p class="answer-note">Membership in a list of necessary candidates is weaker than local solubility everywhere. Even genuine Selmer membership in general need not imply realization by a rational point.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~poonen/f01/weakmw.pdf#page=8">Bjorn Poonen · The Selmer group, the Shafarevich–Tate group, and the weak Mordell–Weil theorem, two-torsion and the bad primes</a>
+<a href="https://math.mit.edu/~poonen/f01/weakmw.pdf#page=9">Bjorn Poonen · The Selmer group, the Shafarevich–Tate group, and the weak Mordell–Weil theorem, the triple of square classes at ordinary and exceptional points</a>
+<a href="https://www.mathe2.uni-bayreuth.de/stoll/talks/short-course-descent.pdf#page=4">Michael Stoll · Descent on elliptic curves, the local restrictions and exact sequence</a></p>
+<div class="book-links">
+
+<a href="two-squares-record-a-point.html">Previous · 975 · Can a pair of square classes see a missing generator?</a>
+<a href="the-last-bit-is-fixed-at-five.html">Next · 977 · Can the prime five decide whether two divides an entry?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b,r) {
+  const h=Number(r===0||r===3),u=h*Number(a%2===1),v=u*Number((a%5===0)===(b%2===0));
+  return {message:"After signs "+h+". After two "+u+". After five "+v+".",
+   svg:experiment.bars("Does the pair remain?",[["Start",1],["Real",h],["At two",u],["At five",v]])};
+});
+</script>
+</body>
+</html>

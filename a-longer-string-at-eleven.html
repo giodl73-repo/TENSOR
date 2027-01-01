@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>964 · Why can a symmetric cube still have just one Euler root? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-97">Volume X</a>
+<a href="curriculum.html#unit-97">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 964 · Recover data that a local polynomial forgets</p>
+<h1>Why can a symmetric cube still have just one Euler root?</h1>
+<p>Take the symmetric cube of the local model at eleven. Four eigenvalues are available. Nevertheless the local polynomial will still have degree one. Predict which line will survive before writing down the matrix.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-bad-place-data.html#symmetric-monodromy-string">A symmetric power of the split block</a></p>
+<p>Work in characteristic zero. Let uₖ be the monomial e to power m − k times f to power k in the <a href="concepts/book-tensor-powers.html#symmetric-power">symmetric power</a>. Put Ae = e and Af = f/q. The action of N on a tensor is the sum of its actions in each slot. This descends through the relations that identify permuted slots.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The leftward arrows have coefficients one, two and three when read from left to right. Each lowers the grade by two." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Four lines in the symmetric cube</text>
+<text x="61" y="70" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">j = −3</text>
+<rect x="32" y="90" width="58" height="44" rx="5" fill="#ffe2cc"/>
+<text x="61" y="118" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">e³</text>
+<text x="61" y="165" font-size="17" fill="#a44320" text-anchor="middle">1</text>
+<text x="153.67" y="70" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">j = −1</text>
+<line x1="119.67" y1="112" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="104.68" y1="107.03" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="104.68" y1="116.97" x2="96" y2="112" stroke="#08614e" stroke-width="2"/>
+<text x="107.33" y="99" font-size="16" fill="#08614e" text-anchor="middle">N</text>
+<rect x="124.67" y="90" width="58" height="44" rx="5" fill="#d4e9de"/>
+<text x="153.67" y="118" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">e²f</text>
+<text x="153.67" y="165" font-size="17" fill="#08614e" text-anchor="middle">1/q</text>
+<text x="246.33" y="70" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">j = 1</text>
+<line x1="212.33" y1="112" x2="188.67" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="197.34" y1="107.03" x2="188.67" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="197.34" y1="116.97" x2="188.67" y2="112" stroke="#08614e" stroke-width="2"/>
+<text x="200" y="99" font-size="16" fill="#08614e" text-anchor="middle">N</text>
+<rect x="217.33" y="90" width="58" height="44" rx="5" fill="#d4e9de"/>
+<text x="246.33" y="118" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">ef²</text>
+<text x="246.33" y="165" font-size="17" fill="#08614e" text-anchor="middle">1/q²</text>
+<text x="339" y="70" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">j = 3</text>
+<line x1="305" y1="112" x2="281.33" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="290.01" y1="107.03" x2="281.33" y2="112" stroke="#08614e" stroke-width="2"/>
+<line x1="290.01" y1="116.97" x2="281.33" y2="112" stroke="#08614e" stroke-width="2"/>
+<text x="292.67" y="99" font-size="16" fill="#08614e" text-anchor="middle">N</text>
+<rect x="310" y="90" width="58" height="44" rx="5" fill="#d4e9de"/>
+<text x="339" y="118" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">f³</text>
+<text x="339" y="165" font-size="17" fill="#08614e" text-anchor="middle">1/q³</text>
+<text x="200" y="205" font-size="16" fill="#133830" text-anchor="middle">arithmetic eigenvalue below</text>
+</svg>
+<figcaption>The leftward arrows have coefficients one, two and three when read from left to right. Each lowers the grade by two.</figcaption>
+</figure>
+<h2>How can all four directions have weight center −3?</h2>
+<p class="math" data-tex-display="Nu_k=k u_{k-1},\qquad Au_k=q^{-k}u_k" style="--fit:6.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><msup><mi>q</mi><mrow><mo>−</mo><mi>k</mi></mrow></msup><msub><mi>u</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">Nu_k=k u_{k-1},\qquad Au_k=q^{-k}u_k</annotation></semantics></math></span></p>
+<p>At k = 0 set the first expression to zero. Show that the grading gives a <a href="concepts/book-bad-place-data.html#centered-monodromy-steps">centered filtration</a> for any m by taking cumulative spans. Verify the graded sizes and find the kernel determinant.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Only the k copies of f contribute to the sum. All give the same lower monomial. Distinct positive k give distinct outputs with nonzero coefficients, leaving just u₀ in the kernel. A power Nʲ from grade j reaches grade −j with a product of j positive integers whenever those grades occur. Otherwise the two graded spaces are zero.</p>
+<p>The exponent from the arithmetic formula is (−m − (2k − m))/2 = −k. This is exactly the exponent in Auₖ. Inertia of the Weil part is trivial and the geometric root on u₀ is one, giving 1 − T at every symmetric degree.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The growing dimension can be read from the length of the string. The local degree counts its single surviving endpoint." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare dimension and local degree</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">dimension</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank N</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The growing dimension can be read from the length of the string. The local degree counts its single surviving endpoint.</figcaption>
+</figure>
+<div class="lab">
+<h3>Apply the lowering map repeatedly</h3>
+<p>Take degree m in e and f. Apply the jth power of N to the whole space. Predict its rank and the coefficient of the remaining monomial in the image of the top vector. Which power first gives zero?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Degree m<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+</select></label>
+<label>Power j<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Rank 1. Top coefficient 6. Kernel dimension 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Rank 1. Top coefficient 6. Kernel dimension 3." font-family="system-ui, sans-serif">
+<text x="200" y="34" fill="#133830" font-size="18" text-anchor="middle">Image of the whole space</text>
+<circle cx="50" cy="112" r="15" fill="#a44320"/>
+<circle cx="50" cy="112" r="12" fill="white"/>
+<circle cx="50" cy="112" r="9" fill="#08614e"/>
+<text x="50" y="151" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<circle cx="150" cy="112" r="9" fill="#cedbd5"/>
+<text x="150" y="151" fill="#133830" font-size="18" text-anchor="middle">1</text>
+<circle cx="250" cy="112" r="9" fill="#cedbd5"/>
+<text x="250" y="151" fill="#133830" font-size="18" text-anchor="middle">2</text>
+<circle cx="350" cy="112" r="9" fill="#cedbd5"/>
+<text x="350" y="151" fill="#133830" font-size="18" text-anchor="middle">3</text>
+<text x="200" y="201" fill="#133830" font-size="18" text-anchor="middle">Exponent of f</text>
+</svg>
+<figcaption>Each column marks one monomial, with the exponent of f below it. The green dots mark basis elements in the image. The image of the top vector has a ring when nonzero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">With the central weight known, a surviving endpoint carries a clue to the length of its string. We can try running the construction backwards.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the negative of A in the original block and take symmetric degrees three and four. Find both kernel denominators and the coefficient of e⁴ in N⁴f⁴. What breaks in characteristic two?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The scalar −1 enters once per tensor slot. The repeated derivative produces a factorial.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The denominators are 1 + T and 1 − T. The coefficient is 4! = 24. In characteristic two Nf² = 2ef = 0, so the argument for a one-dimensional kernel already fails at degree two.</p>
+<p class="answer-note">Symmetric powers use the sum of slot operators for N and the product of slot actions for A. Applying the ordinary symmetric power functor to the linear map N itself would give a different answer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L540-L549">openai/math · WeightMonodromy, the arithmetic weights a − j</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/WeightMonodromy.lean#L495-L509">openai/math · WeightMonodromy, Pair.Valid and the maps of graded pieces</a></p>
+<div class="book-links">
+
+<a href="which-weight-has-the-minus-sign.html">Previous · 963 · Why is the middle weight negative in the source?</a>
+<a href="measure-the-length-from-one-end.html">Next · 965 · How much of the lost block can a single root reveal?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,j) {
+  let a=1;for(let t=0;t<j;t++)a*=m-t;
+  const r=Math.max(0,m-j+1);
+  let svg=experiment.label(200,34,"Image of the whole space");
+  for(let k=0;k<=m;k++){
+   const x=50+300*k/m;
+   if(k===r-1)svg+=experiment.point(x,112,15,experiment.rust)+experiment.point(x,112,12,"white");
+   svg+=experiment.point(x,112,9,k<r?experiment.green:"#cedbd5");
+   svg+=experiment.label(x,151,String(k));
+  }
+  return {message:"Rank "+r+". Top coefficient "+a+". Kernel dimension "+(m+1-r)+".",svg:svg+experiment.label(200,201,"Exponent of f")};
+});
+</script>
+</body>
+</html>

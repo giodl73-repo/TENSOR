@@ -43,6 +43,14 @@ flowchart TD
     Z --> AA["Prove a family of good-prime twist identities"]
     N --> AB["Identify what a formal match requires"]
     AA --> AB
+    H --> AC["Count closed orbits on a curve"]
+    G --> AD["Match a cubic field with a weight-one form"]
+    Y --> AE["Derive one quartic by two routes"]
+    AC --> AE
+    AD --> AE
+    AE --> AF["Defend the transfer and test its scope"]
+    AB --> AF
+    O --> AF
 ~~~
 
 ## The unifying theory
@@ -63,7 +71,7 @@ The course’s recurring question is **what data can travel between two descript
 
 ## Ten volumes and the question that joins them
 
-Aim for 1,000 lessons. Judge each step by what a reader can now do with unfamiliar data. The [curriculum](curriculum.html) lists the lessons that are ready. This table includes future work. A lesson number in the plan is a destination, and each new page still needs its own [review](lesson-rubric.md).
+The [curriculum](curriculum.html) contains 1,000 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
 
 | Volume | Starting question | Cumulative task |
 | --- | --- | --- |
@@ -76,7 +84,7 @@ Aim for 1,000 lessons. Judge each step by what a reader can now do with unfamili
 | VII · Geometry of arithmetic, 601–700 | Why does a point count contain an alternating trace? | Reconstruct a curve from affine charts, follow a sheaf and recover a count from the Frobenius action in each degree. |
 | VIII · Symmetry and spectra, 701–800 | Where can the two sets of eigenvalues live? | Work through a local representation and a global automorphic example. Check the normalization and identify the theorem needed for a proposed transfer. |
 | IX · Tensors and geometry, 801–900 | Which features survive changes of basis, position or place? | Defend a rank obstruction, test a comparison of local losses and follow a geometric Hecke operation. State the separate hypotheses of each argument. |
-| X · Research, 901–1000 | How would you verify a claim that joins several languages? | Present a source-based comparison, an independent worked case and a failed generalization. Locate the corresponding formal statement when one exists and account for its assumptions. |
+| X · Research, 901–1000 | How would you verify a claim that joins several languages? | Recover a quartic from counts and modular forms, prove cuspidality using classical results and account for the extra assumptions of a research claim. |
 
 Take two routes through the later volumes. Follow the original curve from the count at five to a representation and its L-function. Follow a shared index from a rank test to a placed tensor and a comparison across completions. At each meeting point give the actual operation, its input and the precise conclusion it supports. In particular, distinguish tensoring representations from placing tensor legs in a metric space.
 
@@ -85,7 +93,7 @@ Take two routes through the later volumes. Follow the original curve from the co
 - Start at an unresolved question from the previous hundred. Keep a short route for a returning reader and a full sequence for someone working through the proofs.
 - Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
 - Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
-- Grow toward 1,000 worked concepts in response to real questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
+- Refine the [1,000 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
 - Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](../acceptance/tensor.md) and make a local checkpoint before starting the next hundred.
 
 ## The core sequence
@@ -129,9 +137,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the nine volumes
+## How to teach the ten volumes
 
-The [complete curriculum](curriculum.html) contains 90 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 100 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -257,6 +265,25 @@ In [Volume IX](convolution-book.html) start with the paths at a fixed lattice en
 | [891–900 · A three-leg defense](same-cuts-different-lengths.html) | Can a finite obstruction coexist with a sharp rate? | A large contraction obtained from the action on pivots, a lift of a unit minor and the exact collinear value. |
 
 Give the [cumulative exam](output/pdf/defend-the-three-legs.pdf) at eleven. Have the group state when the coefficient field changes. In the [research readings](openai-math.html) compare the price specified for a matrix with the extra assumptions used to construct an arithmetic tensor curve. Which part of that construction is analogous to an ordinary finite-field point count?
+
+## From two traces to a global transfer
+
+In [Volume X](research-book.html) start with eight points at five. Ask where the additional points over a field of size 25 came from. The answer returns in a quartic polynomial. A cubic equation and a second modular form supply the new ingredient.
+
+| Unit | Question for the group | What the reader carries forward |
+| --- | --- | --- |
+| [901–910 · First returns](twelve-pairs-over-five.html) | Why do 24 new points give twelve circles? | Orbit lengths, repetitions, graph intersections and a test of the analogy over the integers. |
+| [911–920 · Local frequencies](poles-of-one-turn.html) | What does one place contribute to a sum over zeros? | Local pole strings, a finite Fourier comparison and a record of the factors left out. |
+| [921–930 · A cubic field](three-residues-for-a-cubic.html) | What can a permutation of three letters tell us at a prime? | A two-dimensional representation, its sign and the inertia exception at 23. |
+| [931–940 · Two ellipses](count-two-ellipses.html) | Can a theta series recover a cubic splitting type? | A class character, an eta product and a second all-prime comparison. |
+| [941–950 · Artin products](the-sign-twist-comes-back.html) | Which fixed tensor disappears if we take invariants early? | A decomposition, a pole test and a comparison with a twisted plane. |
+| [951–960 · Matching conventions](follow-the-inverse-through-both-files.html) | Can two different definitions describe the same match? | A test for arithmetic and geometric inverses, the weight shift and the order of the choices in two formal statements. |
+| [961–970 · Local data](the-arrow-at-eleven.html) | Can a polynomial forget a nilpotent arrow? | A monodromy string, an action on its kernel and a reason to ask for more than eigenvalues. |
+| [971–980 · The central order](when-the-two-halves-add.html) | Does a simple zero alone prove rank one? | A positive lower bound for a derivative and an independent descent on the twist by five. |
+| [981–990 · Reading claims](rank-two-with-a-missing-row.html) | Which elliptic curves qualify for Paper I? | A short residue, a failed input, a valid six-root example and a comparison of proof obligations. |
+| [991–1000 · A quartic](a-quartic-from-eight-and-thirty-two.html) | How do two modular forms know the count over a cubic field? | Two local computations, a correction at the prime square, two exceptional factors and a cuspidal transfer. |
+
+Use the [exam](output/pdf/defend-the-quartic.pdf) to test the two calculations on fresh primes. Then [return to an earlier question](openai-math.html#return). A student who can find the missing term at a prime square should also be able to say why an identity of local polynomials by itself gives no theorem on the zeros of the global function.
 
 ## Where more study would help
 

@@ -1,8 +1,8 @@
 # TENSOR lesson production
 
-The [900-lesson curriculum](curriculum.html) sets the reading order. Each of the 90 units ends with a workshop or capstone. Seven shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps, the [proof path](proof-path.html) has 16, and the [Langlands](langlands-path.html), [local to global](local-global-path.html), [geometry](geometry-path.html), [spectra](spectra-path.html) and [tensors and geometry](convolution-path.html) paths have 32 each. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
+The [1,000-lesson curriculum](curriculum.html) sets the reading order. Each of the 100 units ends with a workshop or capstone. Eight shorter sequences select existing lessons. The [tensor path](tensor-path.html) has 28 steps, the [proof path](proof-path.html) has 16, and the [Langlands](langlands-path.html), [local to global](local-global-path.html), [geometry](geometry-path.html), [spectra](spectra-path.html), [tensors and geometry](convolution-path.html) and [Research](research-path.html) paths have 32 each. Preserve lesson filenames and concept anchors when revising a unit. They supply the stable work IDs for FOLIO.
 
-[Study routes](study-routes.json) records the order and teaching notes for units 11–90, the seven stages of the tensor path, the four stages of the proof path and the eight stages of each later path. Keep the eight book guides, the curriculum, all seven path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
+[Study routes](study-routes.json) records the order and teaching notes for units 11–100, the seven stages of the tensor path, the four stages of the proof path and the eight stages of each later path. Keep the nine book guides, the curriculum, all eight path pages and the in-lesson path links consistent with those records. The browser’s study checkmarks use lesson filenames. FOLIO keeps route-specific marks independently.
 
 ## Completed primes batch
 
@@ -32,7 +32,7 @@ Run the following checks from the RADIX root with Python 3.12. The browser check
     node projects/tensor/check_tensor_labs.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
     node projects/tensor/check_study_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 
-The score check looks for all 900 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 900 lessons. The first browser check exercises 164 experiments, including their initial script-free state. The second walks all seven paths with and without scripts, checks marks against the curriculum and inspects the 600 lessons of Volumes IV–IX at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
+The score check looks for all 1,000 lessons and flags missing scorecards, scores below threshold, open blockers and edits made after scoring. The study check follows local links, checks route order and pairs new concept cards with their lessons. The example checks reproduce a selected result or counterexample and look for corresponding text in each of the 1,000 lessons. The first browser check exercises 194 experiments, including their initial script-free state. The second walks all eight paths with and without scripts, checks marks against the curriculum and inspects the 700 lessons of Volumes IV–X at phone and desktop widths. These checks support editorial review. Mathematical proof and the eight rubric scores still require judgment.
 
 For an independent arithmetic check, run `python projects/tensor/check_twists.py`. It compares direct counts with a product expansion on 61 twists and evaluates a truncated central sum against a separate count of signed triples. Its last figure is a numerical diagnostic. Lessons 592–596 give the error bounds and the theorem needed for an exact conclusion.
 
@@ -42,7 +42,9 @@ For eigenvalues, run `python projects/tensor/check_spectra.py`. It checks paths 
 
 For lattice fibers, tensor ranks and prime losses, run `python projects/tensor/check_convolution.py`. It enumerates the small flags and compares the maximal minor, the equal-weight condition and the binary four-copy construction with direct calculations. The three-leg exam samples these checks before printing.
 
-The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf) and [Defend the twist](output/pdf/defend-the-twist.pdf) ship with the source. The [Volume VI exam](output/pdf/defend-the-center.pdf), [Volume VII exam](output/pdf/defend-the-family.pdf), [Volume VIII exam](output/pdf/defend-the-spectrum.pdf) and [Volume IX exam](output/pdf/defend-the-three-legs.pdf) each have four student sheets and four pages of worked answers. Rebuild them on Windows using ReportLab and the specified local fonts. Print each learner sheet separately from its key.
+For the final comparison, run `python projects/tensor/check_research.py`. It counts points over extension fields and checks the two eta products against independent data. The tests also cover the descent, the tail of the derivative series and the fixed precision in the tensor example. The quartic exam checks the two larger fields from its own question before printing.
+
+The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf) and [Defend the twist](output/pdf/defend-the-twist.pdf) ship with the source. The [Volume VI exam](output/pdf/defend-the-center.pdf), [Volume VII exam](output/pdf/defend-the-family.pdf), [Volume VIII exam](output/pdf/defend-the-spectrum.pdf), [Volume IX exam](output/pdf/defend-the-three-legs.pdf) and [Volume X exam](output/pdf/defend-the-quartic.pdf) each have four student sheets and four pages of worked answers. Rebuild them on Windows using ReportLab and the specified local fonts. Print each learner sheet separately from its key.
 
     python projects/tensor/proof_handout.py --fonts C:/Windows/Fonts
     python projects/tensor/twist_handout.py --fonts C:/Windows/Fonts
@@ -50,8 +52,9 @@ The two-page handouts [Two ways to get zero](output/pdf/two-ways-to-get-zero.pdf
     python projects/tensor/family_handout.py --fonts C:/Windows/Fonts
     python projects/tensor/spectrum_handout.py --fonts C:/Windows/Fonts
     python projects/tensor/three_legs_handout.py --fonts C:/Windows/Fonts
+    python projects/tensor/quartic_handout.py --fonts C:/Windows/Fonts
 
-The ordinary checks run offline. For the separate source review centered on [Unit 49](correspondence-book.html#unit-49), [lesson 599](a-local-claim-in-the-source.html), [unit 66](geometry-book.html#unit-66) and [unit 79](spectra-book.html#unit-79), use a local clone of [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) containing the pinned commit and its parent.
+The ordinary checks run offline. For the separate source review centered on [Unit 49](correspondence-book.html#unit-49), [lesson 599](a-local-claim-in-the-source.html), [unit 66](geometry-book.html#unit-66), [unit 79](spectra-book.html#unit-79) and the [Research comparisons](research-book.html#unit-96), use a local clone of [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) containing the pinned commit and its parent.
 
     python projects/tensor/check_gln_sources.py --checkout C:/src/gln
 
@@ -64,7 +67,7 @@ An independent [openai/math reading check](check_openai_sources.py) uses the [re
 
 The two additional inputs are optional. The packet contains the two local December tensor PDFs. The gln comparison reads Git objects for the compiler and mathlib pins and three links on the [reading page](openai-math.html). Lesson numbers come from the curriculum. The checker verifies reading addresses, recorded PDF page ranges, the family 389 paper list, eleven pairs of theorem headers and the registered comparator settings. Refresh the page counts from the exact PDFs if changing editions. Treat these checks as source comparisons. Report any compiler, verifier or axiom evidence separately.
 
-Run `python projects/tensor/package_course.py` to make the standalone browser edition in `projects/tensor/TENSOR-900.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
+Run `python projects/tensor/package_course.py` to make the standalone browser edition in `projects/tensor/TENSOR-1000.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. The ZIP uses LF for text so Git checkout line endings do not change its fingerprint. It includes the license text and preserves the original bytes of the PDFs. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
 
 ## Record the reviewed revision
 
@@ -91,6 +94,8 @@ When extending the course, save the preceding reading catalog first. Pass `--pre
 
 The final browser command opens the staged HTML files in isolated frames without a server. It tests each item at phone width with scripts on and off, then in two columns at 80% text size. Use the FOLIO app itself to check reading controls, saved route progress and the text edition.
 
-The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 900 lessons, 900 concepts and 98 routes open and that previous and next follow the selected route.
+The publication check also compares the worked research paragraphs from the earlier lessons with both portable HTML versions and the Markdown edition. Portable pages keep the citation titles. The text edition carries the full reading addresses. The check uses only the lesson source and staged files.
+
+The score gate runs before export. Re-capture after editing a lesson and updating its review. To refresh only the affected illustrations, append the source filenames to the capture command. Use data-tex for inline math or data-tex-display on a formula paragraph. Review the rendered math against the browser source. Verify the regular view, the script-free view and the Markdown fallback. Check that all 1,000 lessons, 1,000 concepts and 109 routes open and that previous and next follow the selected route.
 
 The staging folder mirrors the eventual Google Drive TENSOR folder. Verify the staged files at the same relative paths under the mounted Drive folder before publishing OCTAVO metadata. Keep earlier digest-qualified files around while their editions are retained. PDF can be a separate print edition.

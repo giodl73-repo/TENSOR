@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>971 · Why do the derivatives add when the values cancel? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-98">Volume X</a>
+<a href="curriculum.html#unit-98">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 971 · Prove a simple central zero and find a point</p>
+<h1>Why do the derivatives add when the values cancel?</h1>
+<p>Return to E₅ given by y² = x³ − 25x. The negative sign forced a central zero in the twists book. An odd function can start with a cubic term. To prove the zero simple we need an actual derivative.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-central-order.html#odd-central-derivative">A derivative from two reflected integrals</a></p>
+<p>Use the modularity and <a href="concepts/book-mellin.html#weight-two-reflection">split Mellin formula</a> from that book. The conductor is N = 800 and the <a href="concepts/book-reflection.html#odd-root-number">sign</a> is −1. Write c = 2π/√N, g(t) = f(it/√N) for the associated form, and A(s) for the integral of g(t)tˢ dt/t from one to infinity. Then Λ(s) = c to the power −s times Γ(s)L(s).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The sign from the reflection and the sign from subtraction multiply. For the value there was just one minus sign." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two halves at the center</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">expression</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">derivative</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A(s)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">A(1)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">A′(1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−A(2 − s)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−A(1)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">A′(1)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2A′(1)</text>
+</svg>
+<figcaption>The sign from the reflection and the sign from subtraction multiply. For the value there was just one minus sign.</figcaption>
+</figure>
+<h2>Which factor is left when differentiating the completion?</h2>
+<p class="math" data-tex-display="L&#x27;(1)=2c\int_1^\infty g(t)\log t\,dt" style="--fit:8.58cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>c</mi><msubsup><mo>∫</mo><mn>1</mn><mi mathvariant="normal">∞</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi>t</mi><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">L&#x27;(1)=2c\int_1^\infty g(t)\log t\,dt</annotation></semantics></math></span></p>
+<p>Differentiate both expressions for Λ. Explain why there is no need to evaluate Γ′(1). Then integrate one Fourier term by parts to find the new kernel. For positive x write E₁(x) for the integral of exp(−xt)dt/t from one to infinity.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The derivative of the prefactor multiplies L(1) = 0. Its value is 1/c since Γ(1) = 1. On the split side both derivatives equal A′(1). Differentiation brings down log t and the measure cancels the factor t at one. Exponential decay controls these operations on compact sets of s.</p>
+<p>For the term exp(−cnt) integrate the exponential and differentiate log t. Both boundary terms vanish, at one because log 1 = 0 and at infinity by decay. The resulting integral is E₁(cn)/(cn). Multiplying by 2c gives the kernel 2E₁(cn)/n before the Fourier coefficient.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first term is positive. The remaining coefficients need not be, so even the sign of the full derivative still needs proof." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The first term changes</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">value halves</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">subtract</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">derivatives</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2A′</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">add</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first term</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2E₁(c)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">parts</text>
+</svg>
+<figcaption>The first term is positive. The remaining coefficients need not be, so even the sign of the full derivative still needs proof.</figcaption>
+</figure>
+</details>
+<p class="reason">The derivative kernel decays at least as fast as the old one, with an extra useful factor. We can bound it without a table of special functions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace the negative sign by a positive sign. Find the completed derivative at one and express the ordinary derivative in terms of L(1), c and Γ′(1). Does it have to vanish?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For this exercise the derivative of the prefactor can contribute. Differentiate c to the power −s using the real logarithm.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The completed derivative is zero. The ordinary derivative is (log c − Γ′(1))L(1). Symmetry alone does not make this zero.</p>
+<p class="answer-note">The ordinary and completed functions have the same order at one because their ratio there is holomorphic and nonvanishing. Their first derivatives need not coincide.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kimballmartin.github.io/mfs/mfs.pdf#page=125">Kimball Martin · Modular forms, Fricke involution and Mellin transform, §7.3</a>
+<a href="https://www.lmfdb.org/EllipticCurve/Q/CongruentNumbers">LMFDB · Congruent number curves and their conductors</a>
+<a href="https://dlmf.nist.gov/6.2#i">NIST DLMF · Definition of the exponential integral</a></p>
+<div class="book-links">
+
+<a href="workshop-the-invisible-end-of-a-string.html">Previous · 970 · Workshop · What can two surviving roots certify?</a>
+<a href="trap-the-logarithmic-integral.html">Next · 972 · Can a tangent line bound an infinite integral?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

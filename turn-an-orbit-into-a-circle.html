@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>903 · How long is a lap at a closed point? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-1">Research path · 2 of 32</a>
+<a aria-label="Previous on the Research path · 901 · Why do 24 new points give only twelve circles?" href="twelve-pairs-over-five.html#research-track">Previous · 901</a>
+<a aria-label="Next on the Research path · 908 · Why can’t we move just one copy of the integers?" href="when-two-projections-agree.html#research-track">Next · 908</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-91">Volume X</a>
+<a href="curriculum.html#unit-91">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 903 · Turn point counts into a trace over closed orbits</p>
+<h1>How long is a lap at a closed point?</h1>
+<p>The point (1 + u, 2 + u) returns after two fifth powers. What happens after just half a fifth power? That question makes sense in a new space. Construct it and see why logarithms put all the residue fields on a common scale.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-closed-orbits.html#frobenius-suspension">Suspending a Frobenius orbit</a></p>
+<p>Fix a <a href="concepts/local-arithmetic-and-frobenius.html#frobenius-orbit">Frobenius orbit</a> of length f over the field with q elements. For each label z take pairs (z,t) with 0 ≤ t ≤ ln q. Identify (z,ln q) with (Fz,0). Time adds to the second coordinate, carrying us to the next interval each time we reach its end.</p>
+<figure>
+<svg viewBox="0 0 400 261" role="img" aria-label="Each dot starts an interval. At the common speed the larger circle takes three steps to traverse. Starting halfway between dots is also allowed." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same time per step</text>
+<circle cx="105" cy="134" r="44" fill="none" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="105" cy="90" r="7" fill="#a44320"/>
+<line x1="149" y1="128" x2="149" y2="140" stroke="#08614e" stroke-width="1.8"/>
+<line x1="144.03" y1="131.32" x2="149" y2="140" stroke="#08614e" stroke-width="1.8"/>
+<line x1="153.97" y1="131.32" x2="149" y2="140" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="105" cy="178" r="7" fill="#08614e"/>
+<line x1="61" y1="140" x2="61" y2="128" stroke="#08614e" stroke-width="1.8"/>
+<line x1="65.97" y1="136.68" x2="61" y2="128" stroke="#08614e" stroke-width="1.8"/>
+<line x1="56.03" y1="136.68" x2="61" y2="128" stroke="#08614e" stroke-width="1.8"/>
+<text x="105" y="238" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">two steps</text>
+<circle cx="295" cy="134" r="66" fill="none" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="295" cy="68" r="7" fill="#a44320"/>
+<line x1="349.16" y1="95.8" x2="355.16" y2="106.2" stroke="#08614e" stroke-width="1.8"/>
+<line x1="346.52" y1="101.17" x2="355.16" y2="106.2" stroke="#08614e" stroke-width="1.8"/>
+<line x1="355.12" y1="96.2" x2="355.16" y2="106.2" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="352.16" cy="167" r="7" fill="#08614e"/>
+<line x1="301" y1="200" x2="289" y2="200" stroke="#08614e" stroke-width="1.8"/>
+<line x1="297.68" y1="195.03" x2="289" y2="200" stroke="#08614e" stroke-width="1.8"/>
+<line x1="297.68" y1="204.97" x2="289" y2="200" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="237.84" cy="167" r="7" fill="#08614e"/>
+<line x1="234.84" y1="106.2" x2="240.84" y2="95.8" stroke="#08614e" stroke-width="1.8"/>
+<line x1="240.81" y1="105.8" x2="240.84" y2="95.8" stroke="#08614e" stroke-width="1.8"/>
+<line x1="232.2" y1="100.83" x2="240.84" y2="95.8" stroke="#08614e" stroke-width="1.8"/>
+<text x="295" y="238" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">three steps</text>
+</svg>
+<figcaption>Each dot starts an interval. At the common speed the larger circle takes three steps to traverse. Starting halfway between dots is also allowed.</figcaption>
+</figure>
+<h2>What is the least positive return time?</h2>
+<p class="math" data-tex-display="\ell_v=f\ln q=\ln\#\kappa(v)" style="--fit:10.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>v</mi></msub><mo>=</mo><mi>f</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mi mathvariant="normal">#</mi><mi>κ</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ell_v=f\ln q=\ln\#\kappa(v)</annotation></semantics></math></span></p>
+<p>Here κ(v) is the <a href="concepts/book-scheme-fibers.html#residue-field-point">residue field</a> of the closed point v. Explain both equalities. For a degree-two orbit give the positions at times one half, two and five times ln q, starting at the beginning of the first interval.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Time (ln q)/2 lands in the first interval, away from the labels. Time 2 ln q returns to the start. Time 5 ln q ends at the second label. Returning to a starting offset anywhere on the circle requires an integer number of intervals, then a multiple of f so the label agrees. The least positive choice is f intervals.</p>
+<p>The residue field has qᶠ elements because it is f-dimensional over the ground field. Taking its logarithm converts a tower of degrees to the elapsed time along this lap. A second traversal has length 2ℓᵥ. It leaves the primitive circumference unchanged.</p>
+<figure>
+<svg viewBox="0 0 400 214" role="img" aria-label="A returns at the even marks. The bottom row counts completed laps from A. The odd marks land at B even after two whole laps." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where does the pair land?</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">steps</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="155.4" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="206.8" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="258.2" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="309.6" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">5</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">label</text>
+<circle cx="104" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">A</text>
+<circle cx="155.4" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="129" font-size="16" fill="#133830" text-anchor="middle">B</text>
+<circle cx="206.8" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="206.8" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">A</text>
+<circle cx="258.2" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="129" font-size="16" fill="#133830" text-anchor="middle">B</text>
+<circle cx="309.6" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="309.6" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">A</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">B</text>
+<line x1="104" y1="177" x2="361" y2="177" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="183" font-size="18" fill="#133830" text-anchor="end">laps</text>
+<circle cx="104" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="155.4" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="155.4" y="183" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="206.8" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="206.8" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="258.2" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="258.2" y="183" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="309.6" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="309.6" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="361" cy="177" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="183" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>A returns at the even marks. The bottom row counts completed laps from A. The odd marks land at B even after two whole laps.</figcaption>
+</figure>
+</details>
+<p class="reason">The circle in this construction uses the ground field to set both the label change and the time step. Enlarge that field and predict which feature of the drawing will survive.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over four take a point of degree three. Over two take a point of degree six. Compare the circumferences, the number of marked labels and the times of the first visit to another label.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Express each logarithm as a multiple of ln 2. A mark is an interval endpoint.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Each circumference is 6 ln 2. The first circle has three labels and the next one is at 2 ln 2. The second has six labels and reaches its next one at ln 2.</p>
+<p class="answer-note">An intermediate time is a point in the suspension. This construction does not define a fractional power operation on the original field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=1">OpenAI · The arithmetic tensor curve, guide, the analogy with closed points</a>
+<a href="https://swc-math.github.io/dls/DLSDeninger.pdf#page=10">Christopher Deninger · Arithmetic Geometry and Analysis on Foliated Spaces, the prime-power side of the explicit formula</a></p>
+<div class="book-links">
+<a href="twelve-pairs-over-five.html">Review · 901 · Why do 24 new points give only twelve circles?</a>
+<a href="subtract-the-overlap-once.html">Previous · 902 · Can two correct subtractions spoil the sixth count?</a>
+<a href="change-the-clock-field.html">Next · 904 · When does a single circle split into several?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

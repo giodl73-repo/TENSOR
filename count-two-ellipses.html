@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>931 · Can two ellipses predict a negative trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-94">Volume X</a>
+<a href="curriculum.html#unit-94">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 931 · Prove a second modular match at every prime</p>
+<h1>Can two ellipses predict a negative trace?</h1>
+<p>Put away the cubic equation. Count lattice points on two ellipses instead. At 13 the answer will be negative after one subtraction. At 59 it will be positive. Can the resulting numbers predict what the three roots did?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-at-twenty-three.html#difference-of-two-theta-counts">A difference of representation counts</a></p>
+<p>Use Q₀(x,y) = x² + xy + 6y² and Q₁(x,y) = 2x² + xy + 3y². Both have <a href="concepts/local-arithmetic-and-frobenius.html#discriminant">binary discriminant</a> b² − 4ac equal to −23, where a,b,c are the three coefficients in order. Let rⱼ(n) count all integer pairs representing n under Qⱼ. Define bₙ = (r₀(n) − r₁(n))/2.</p>
+<figure>
+<svg viewBox="0 0 400 317" role="img" aria-label="The highlighted dots on the right are negatives of one another. Each counts once. Empty grid positions are not evidence of completeness until we bound both coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Integer pairs giving 13</text>
+<text x="104" y="58" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Q₀</text>
+<line x1="26" y1="77" x2="182" y2="77" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="27" y1="76" x2="27" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="96.25" x2="182" y2="96.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="46.25" y1="76" x2="46.25" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="115.5" x2="182" y2="115.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65.5" y1="76" x2="65.5" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="134.75" x2="182" y2="134.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="84.75" y1="76" x2="84.75" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="154" x2="182" y2="154" stroke="#08614e" stroke-width="1.3"/>
+<line x1="104" y1="76" x2="104" y2="232" stroke="#08614e" stroke-width="1.3"/>
+<line x1="26" y1="173.25" x2="182" y2="173.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="123.25" y1="76" x2="123.25" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="192.5" x2="182" y2="192.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="142.5" y1="76" x2="142.5" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="211.75" x2="182" y2="211.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="161.75" y1="76" x2="161.75" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="231" x2="182" y2="231" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="181" y1="76" x2="181" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<text x="104" y="264" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 solutions</text>
+<text x="296" y="58" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Q₁</text>
+<line x1="218" y1="77" x2="374" y2="77" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="219" y1="76" x2="219" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="96.25" x2="374" y2="96.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="238.25" y1="76" x2="238.25" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="115.5" x2="374" y2="115.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="257.5" y1="76" x2="257.5" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="134.75" x2="374" y2="134.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="276.75" y1="76" x2="276.75" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="154" x2="374" y2="154" stroke="#08614e" stroke-width="1.3"/>
+<line x1="296" y1="76" x2="296" y2="232" stroke="#08614e" stroke-width="1.3"/>
+<line x1="218" y1="173.25" x2="374" y2="173.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="315.25" y1="76" x2="315.25" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="192.5" x2="374" y2="192.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="334.5" y1="76" x2="334.5" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="211.75" x2="374" y2="211.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="353.75" y1="76" x2="353.75" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="231" x2="374" y2="231" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="373" y1="76" x2="373" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<circle cx="257.5" cy="173.25" r="5.6" fill="#a44320"/>
+<circle cx="334.5" cy="134.75" r="5.6" fill="#a44320"/>
+<text x="296" y="264" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 solutions</text>
+<text x="200" y="297" font-size="16" fill="#48695d" text-anchor="middle">Both axes run from −4 to 4</text>
+</svg>
+<figcaption>The highlighted dots on the right are negatives of one another. Each counts once. Empty grid positions are not evidence of completeness until we bound both coordinates.</figcaption>
+</figure>
+<h2>How far do we have to look?</h2>
+<p class="math" data-tex-display="4Q_0=(2x+y)^2+23y^2" style="--fit:9.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>Q</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>23</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4Q_0=(2x+y)^2+23y^2</annotation></semantics></math></span></p>
+<p>Find the corresponding identity for 8Q₁. At n = 13 list the possible values of y for each form, then test the remaining squares. Show that bₙ is an integer for every positive n.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The second identity is 8Q₁ = (4x + y)² + 23y². For Q₀ the possible absolute y values are zero and one. The remaining numbers 52 and 29 are nonsquares. For Q₁ the possibilities are zero, one and two. The remainders are 104, 81 and 12.</p>
+<p>For y = 1 we need 4x + 1 = ±9. Only the plus sign gives an integer, x = 2. Negating gives the other solution. Thus b₁₃ = −1. Negation always pairs solutions without a fixed point when n is positive, making both counts even.</p>
+<figure>
+<svg viewBox="0 0 400 317" role="img" aria-label="For four the two forms have different solutions but the same count. The first uses the x-axis. The second uses a pair on the line y = −x." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Integer pairs giving 4</text>
+<text x="104" y="58" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Q₀</text>
+<line x1="26" y1="77" x2="182" y2="77" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="27" y1="76" x2="27" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="102.67" x2="182" y2="102.67" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="52.67" y1="76" x2="52.67" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="128.33" x2="182" y2="128.33" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="78.33" y1="76" x2="78.33" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="154" x2="182" y2="154" stroke="#08614e" stroke-width="1.3"/>
+<line x1="104" y1="76" x2="104" y2="232" stroke="#08614e" stroke-width="1.3"/>
+<line x1="26" y1="179.67" x2="182" y2="179.67" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="129.67" y1="76" x2="129.67" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="205.33" x2="182" y2="205.33" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="155.33" y1="76" x2="155.33" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="26" y1="231" x2="182" y2="231" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="181" y1="76" x2="181" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<circle cx="52.67" cy="154" r="5.6" fill="#a44320"/>
+<circle cx="155.33" cy="154" r="5.6" fill="#a44320"/>
+<text x="104" y="264" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 solutions</text>
+<text x="296" y="58" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Q₁</text>
+<line x1="218" y1="77" x2="374" y2="77" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="219" y1="76" x2="219" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="102.67" x2="374" y2="102.67" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="244.67" y1="76" x2="244.67" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="128.33" x2="374" y2="128.33" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="270.33" y1="76" x2="270.33" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="154" x2="374" y2="154" stroke="#08614e" stroke-width="1.3"/>
+<line x1="296" y1="76" x2="296" y2="232" stroke="#08614e" stroke-width="1.3"/>
+<line x1="218" y1="179.67" x2="374" y2="179.67" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="321.67" y1="76" x2="321.67" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="205.33" x2="374" y2="205.33" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="347.33" y1="76" x2="347.33" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="218" y1="231" x2="374" y2="231" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="373" y1="76" x2="373" y2="232" stroke="#bdcfc0" stroke-width="1"/>
+<circle cx="270.33" cy="128.33" r="5.6" fill="#a44320"/>
+<circle cx="321.67" cy="179.67" r="5.6" fill="#a44320"/>
+<text x="296" y="264" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 solutions</text>
+<text x="200" y="297" font-size="16" fill="#48695d" text-anchor="middle">Both axes run from −3 to 3</text>
+</svg>
+<figcaption>For four the two forms have different solutions but the same count. The first uses the x-axis. The second uses a pair on the line y = −x.</figcaption>
+</figure>
+<div class="lab">
+<h3>Move between two ellipses</h3>
+<p>Choose an index, then switch forms and predict the signed half-difference. Find an index at which both forms have points but the coefficient vanishes. Can a nonzero index have solutions on just the vertical axis?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Index<select>
+<option value="13">13</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="14">14</option><option value="15">15</option><option value="16">16</option>
+</select></label>
+<label>Form<select>
+<option value="1">Second</option><option value="0">First</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Counts 0 and 2. Coefficient −1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Counts 0 and 2. Coefficient −1." font-family="system-ui, sans-serif">
+<text x="200" y="24" fill="#133830" font-size="18" text-anchor="middle">Index 13</text>
+<line x1="112" y1="45" x2="112" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="45" x2="288" y2="45" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="134" y1="45" x2="134" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="67" x2="288" y2="67" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="156" y1="45" x2="156" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="89" x2="288" y2="89" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="178" y1="45" x2="178" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="111" x2="288" y2="111" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="200" y1="45" x2="200" y2="221" stroke="#08614e" stroke-width="1.5"/>
+<line x1="112" y1="133" x2="288" y2="133" stroke="#08614e" stroke-width="1.5"/>
+<line x1="222" y1="45" x2="222" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="155" x2="288" y2="155" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="244" y1="45" x2="244" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="177" x2="288" y2="177" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="266" y1="45" x2="266" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="199" x2="288" y2="199" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="288" y1="45" x2="288" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<line x1="112" y1="221" x2="288" y2="221" stroke="#c8d5ce" stroke-width="1.5"/>
+<circle cx="156" cy="155" r="6" fill="#a44320"/>
+<circle cx="244" cy="111" r="6" fill="#a44320"/>
+<text x="311" y="139" fill="#133830" font-size="18" text-anchor="middle">x</text>
+<text x="95" y="51" fill="#133830" font-size="18" text-anchor="middle">y</text>
+</svg>
+<figcaption>The axes run from −4 to 4. Each dot is a solution of the chosen equation. The completed squares bound the possible y values here, and completing in y gives x² at most 24n/23 for the first and 12n/23 for the second.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Why should these particular ellipses be used? The first measures a field norm and the second measures the norm on an ideal after dividing by its index.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compute b₆ by listing all pairs. Compare it with b₂b₃ and the values b₂,b₃ individually. Why is this more than a test of which integers are represented?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For Q₀ at six, y = 1 gives x(x + 1) = 0. For Q₁ use the square 8·6 − 23.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first pairs are (0,1), (−1,1) and their negatives. The second are (1,1) and its negative. Hence b₆ = (4 − 2)/2 = 1. At two and three only the second form contributes, once up to sign at each input. Thus b₂ = b₃ = −1 and their product is one.</p>
+<p class="answer-note">Mere representation by both forms cannot distinguish the outcomes at four and six. Agreement at these indices is also too little to prove a multiplicative law.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf#page=42">Don Zagier · Elliptic modular forms and their applications, the three forms of discriminant −23</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=16">Jean-Pierre Serre · Lectures on N_X(p), §2.1.2 on the cubic and its quadratic forms</a></p>
+<div class="book-links">
+
+<a href="workshop-audit-the-artin-target.html">Previous · 930 · Workshop · What is still missing from Strong Artin?</a>
+<a href="a-norm-on-an-index-two-ideal.html">Next · 932 · Why divide the second norm by two?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,k) {
+  const dots=[[],[]];let svg=experiment.label(200,24,"Index "+n);
+  for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){
+    const v=[a*a+a*b+6*b*b,2*a*a+a*b+3*b*b];
+    v.forEach((m,i)=>{if(m===n)dots[i].push([a,b])});
+  }
+  for(let a=-4;a<=4;a++){
+    const col=a?"#c8d5ce":experiment.green;
+    svg+=experiment.line(200+22*a,45,200+22*a,221,col);
+    svg+=experiment.line(112,133+22*a,288,133+22*a,col);
+  }
+  dots[k].forEach(([x,y])=>{svg+=experiment.point(200+22*x,133-22*y,6,experiment.rust)});
+  return {message:"Counts "+dots[0].length+" and "+dots[1].length+". Coefficient "+experiment.signed((dots[0].length-dots[1].length)/2)+".",
+   svg:svg+experiment.label(311,139,"x")+experiment.label(95,51,"y")};
+});
+</script>
+</body>
+</html>

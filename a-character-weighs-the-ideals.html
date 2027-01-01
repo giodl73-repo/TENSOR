@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>937 · Why do the coefficients multiply only at coprime inputs? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-94">Volume X</a>
+<a href="curriculum.html#unit-94">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Lesson 937 · Prove a second modular match at every prime</p>
+<h1>Why do the coefficients multiply only at coprime inputs?</h1>
+<p>Two negative coefficients at two and three produced a positive one at six. Yet using the coefficient at two twice would mispredict four. Recover the rule from a sum that appears complex but actually takes integer values.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-theta-at-twenty-three.html#cubic-class-character-series">The ideal series of a cubic class character</a></p>
+<p>Choose ω = exp(2πi/3) and the character χ sending [A] to ω on the <a href="concepts/book-theta-at-twenty-three.html#minus-twenty-three-class-group">three classes</a>. Let c₀,c₁,c₂ count ideals of a given positive norm n in classes 1,[A],[A]². Ideals factor uniquely into prime ideals in O. Use the <a href="concepts/book-theta-at-twenty-three.html#two-generators-per-ideal">two-generator count</a> from the preceding lesson.</p>
+<figure>
+<svg viewBox="0 0 400 298" role="img" aria-label="The lower weights add to −1. The numbers of ideals carrying these weights agree, since conjugation preserves the norm and inverts the class." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Character of the ideal class</text>
+<circle cx="200" cy="75" r="36" fill="#f9deca"/>
+<text x="200" y="81" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="299" cy="209" r="36" fill="#d5e9dc"/>
+<text x="299" y="215" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ω</text>
+<circle cx="101" cy="209" r="36" fill="#d5e9dc"/>
+<text x="101" y="215" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ω²</text>
+<line x1="228" y1="110" x2="272" y2="170" stroke="#08614e" stroke-width="2.4"/>
+<line x1="262.86" y1="165.94" x2="272" y2="170" stroke="#08614e" stroke-width="2.4"/>
+<line x1="270.87" y1="160.06" x2="272" y2="170" stroke="#08614e" stroke-width="2.4"/>
+<line x1="256" y1="209" x2="144" y2="209" stroke="#08614e" stroke-width="2.4"/>
+<line x1="152.68" y1="204.03" x2="144" y2="209" stroke="#08614e" stroke-width="2.4"/>
+<line x1="152.68" y1="213.97" x2="144" y2="209" stroke="#08614e" stroke-width="2.4"/>
+<line x1="127" y1="170" x2="170" y2="110" stroke="#08614e" stroke-width="2.4"/>
+<line x1="168.98" y1="119.95" x2="170" y2="110" stroke="#08614e" stroke-width="2.4"/>
+<line x1="160.91" y1="114.16" x2="170" y2="110" stroke="#08614e" stroke-width="2.4"/>
+<text x="200" y="280" font-size="17" fill="#48695d" text-anchor="middle">Conjugation exchanges the lower weights</text>
+</svg>
+<figcaption>The lower weights add to −1. The numbers of ideals carrying these weights agree, since conjugation preserves the norm and inverts the class.</figcaption>
+</figure>
+<h2>Why is the character sum an integer?</h2>
+<p class="math" data-tex-display="c_0+\omega c_1+\omega^2 c_2=c_0-c_2=b_n" style="--fit:6.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><mi>ω</mi><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">c_0+\omega c_1+\omega^2 c_2=c_0-c_2=b_n</annotation></semantics></math></span></p>
+<p>Prove coprime multiplicativity by splitting the prime ideals into two groups. At a split nonprincipal prime p, list every ideal of norm p² and explain why squaring bₚ gives the wrong answer.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Conjugation gives c₁ = c₂. The counts r₀ and r₁ equal 2c₀ and 2c₂, proving the equality. For coprime m,n each ideal of norm mn factors uniquely into an ideal of norm m times one of norm n. Group its prime ideals by the rational primes dividing m or n. Since the weights multiply, summing gives b(mn) = b(m)b(n), writing b(n) for bₙ.</p>
+<p>If p splits as P and its conjugate with weights ω,ω², the ideals of norm p² use the exponent pairs (2,0),(1,1),(0,2). The weights add to zero. Squaring the first sum counts the middle ideal twice and gives one instead.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Increasing the exponent by three repeats the coefficient here. The number of ideals keeps growing, while their phase sum can cancel." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At powers of two</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">index</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ideals</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">sum of weights</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">16</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>Increasing the exponent by three repeats the coefficient here. The number of ideals keeps growing, while their phase sum can cancel.</figcaption>
+</figure>
+</details>
+<p class="reason">The coefficients are now fixed at every index. It remains to recognize their generating series as an actual modular form with a short product expansion.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Group the ideal factors above an inert p and above 23. Write the two reciprocal local factors in T = p⁻ˢ. Compute b₁₂ and b₂₆ without listing solutions of either form.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The inert prime ideal (p) is principal and has norm p². At 23 the sole prime is principal of norm 23.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The inert factor is 1/(1 − T²) and the ramified factor is 1/(1 − T). Since four and three are coprime, b₁₂ = b₄b₃ = 0. Since b₂ = b₁₃ = −1, b₂₆ = 1.</p>
+<p class="answer-note">Coprimality applies to rational indices. A square can have more than one ideal above it even though the rational index has just one prime divisor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf#page=41">Don Zagier · Elliptic modular forms and their applications, theta series and ideal classes</a>
+<a href="https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf#page=43">Don Zagier · Elliptic modular forms and their applications, Proposition 14 and the weight-one product</a></p>
+<div class="book-links">
+
+<a href="count-ideals-before-generators.html">Previous · 936 · Why does a split prime contribute four pairs or only two?</a>
+<a href="two-coefficients-after-modularity.html">Next · 938 · When can two coefficients prove an infinite identity?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

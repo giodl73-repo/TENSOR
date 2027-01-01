@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>910 · Workshop · Reconstruct a curve’s return record · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="research-track" class="tensor-track" aria-label="Research path" data-standalone>
+<a href="research-path.html#stage-1">Research path · 4 of 32</a>
+<a aria-label="Previous on the Research path · 908 · Why can’t we move just one copy of the integers?" href="when-two-projections-agree.html#research-track">Previous · 908</a>
+<a aria-label="Next on the Research path · 912 · Can two primes sound exactly the same frequency?" href="when-local-poles-collide.html#research-track">Next · 912</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="research-book.html#unit-91">Volume X</a>
+<a href="curriculum.html#unit-91">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume X · Workshop 910 · Turn point counts into a trace over closed orbits</p>
+<h1>Workshop · Reconstruct a curve’s return record</h1>
+<p>A paper reports 32 circles of length three steps on our curve at five. An assistant adds eight more circles at the same length for the fixed points. Decide which numbers belong in the inventory and which belong in the trace.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-closed-orbits.html#closed-return-audit">Testing a return record against geometry</a></p>
+<p>Use N₁ = 8 and N₃ = 104. An inventory lists primitive circles once, with their least positive period. A return record lists every lap, with the <a href="concepts/book-closed-orbits.html#primitive-lap-weight">weight of one lap</a>. The guide’s first two pages give a finite-field model to compare with a proposal over number fields.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle entries count distinct circles returning at this time. Only the second row is new at step three. Each label contributes one unit to the weight." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">At time three in units of ln 5</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">source</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">circles</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">lap</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">degree 1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">degree 3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">32</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">96</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">total</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">40</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">mixed</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">104</text>
+</svg>
+<figcaption>The middle entries count distinct circles returning at this time. Only the second row is new at step three. Each label contributes one unit to the weight.</figcaption>
+</figure>
+<h2>How does a count determine the inventory?</h2>
+<p class="math" data-tex-display="N_m=\sum_{f\mid m} fB_f" style="--fit:14.77cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>m</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>f</mi><mo>∣</mo><mi>m</mi></mrow></munder><mi>f</mi><msub><mi>B</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">N_m=\sum_{f\mid m} fB_f</annotation></semantics></math></span></p>
+<p>Defend the 32 and correct the assistant’s inventory. Give an independent prediction of N₃ from trace −2 and determinant five. State which theorem relates this prediction to the <a href="concepts/book-closed-orbits.html#frobenius-graph-intersection">intersection calculation</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At a prime step three the only shorter contributors are the fixed points. Thus (104 − 8)/3 = 32 circles have least period 3 ln 5. The eight shorter circles make a third pass. They add eight units of weight without creating new circles.</p>
+<p>For the two roots, the sum of cubes is (−2)³ − 3·5·(−2) = 22. Thus 126 − 22 = 104. The Lefschetz trace formula and the simple intersections of the Frobenius graph with the diagonal identify that graded trace with the ordinary count.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The agreement uses an elliptic curve, a known determinant and a theorem about the trace. Circles alone do not supply these inputs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Rebuild the report</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two roots</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">trace 22</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">cube</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">graph</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">104 points</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">intersect</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">inventory</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">104 units</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">8 + 3·32</text>
+</svg>
+<figcaption>The agreement uses an elliptic curve, a known determinant and a theorem about the trace. Circles alone do not supply these inputs.</figcaption>
+</figure>
+</details>
+<p class="reason">Carry the calculation to a single rational prime. Its multiples of ln p still suggest a spectral description. The challenge is to say how much of a global spectrum that one factor can reveal.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Take y² = x³ − x over three. Count its points including infinity. Using determinant three, find N₂, N₃ and N₆. Recover B₆ and the coefficient at time 6 ln 3 from all contributing degrees. Explain the effect of extending the base by degree two on one degree-six circle. Finally name one missing ingredient in applying the graph argument to the usual square of Spec ℤ.</p>
+<p><strong>Scoring.</strong> Give two points each for the initial count and three traces, the inventory with the weighted coefficient, the changed circles with their lengths, and the precise obstruction to the proposed extension.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each possible x gives zero on the right. The two roots sum to zero, so their odd power sums vanish. Square the third powers to reach the sixth.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are three affine points and infinity, so the trace is zero. The traces at steps 2, 3, 6 are −6, 0, −54. The counts are 16, 28, 784. Thus B₆ = (784 − 28 − 16 + 4)/6 = 124. The coefficient is (4 + 2·6 + 3·8 + 6·124) ln 3 = 784 ln 3. The circle splits into two three-label circles, each still of length 6 ln 3. On the ordinary integer square over ℤ the two projections coincide, so we lack independent factors to move.</p>
+<p class="answer-note">The finite-field derivation cannot by itself establish a trace formula on a proposed arithmetic space. Write the geometric input explicitly before claiming the same conclusion there.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=1">OpenAI · The arithmetic tensor curve, guide, the analogy with closed points</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf#page=2">OpenAI · The arithmetic tensor curve, guide, the curve, the tensor price and admissibility</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=149">J. S. Milne · Lectures on Étale Cohomology, the differential of Frobenius and Proposition 27.3</a></p>
+<div class="book-links">
+<a href="signs-in-a-return-table.html">Review · 906 · Which missing trace turns 26 into 32?</a>
+<a href="weigh-the-repeat-by-one-lap.html">Previous · 909 · Which length belongs on the third return?</a>
+<a href="poles-of-one-turn.html">Next · 911 · Can one Euler factor have infinitely many poles?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
