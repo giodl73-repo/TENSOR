@@ -54,6 +54,13 @@ The ordinary checks run offline. For the separate source review centered on [Uni
 
 This reads Git objects without switching branches. It checks the two hashes in the [MIT report](https://math.mit.edu/~drew/gln/), the revision difference, configured names and axioms, the 29 Results signatures as text and the lesson links. It does not compile Lean, inspect actual axiom dependencies or establish the mathematical meaning of the predicates.
 
+An independent [openai/math reading check](check_openai_sources.py) uses the [reviewed files and SHA-256 fingerprints](openai-source-files.json). Run it with a Git checkout containing the pin or a directory of original raw files in repository order. For a read-only fetch of the listed files, use `--online` in place of `--source-dir`.
+
+    python projects/tensor/check_openai_sources.py --source-dir C:/src/math
+    python projects/tensor/check_openai_sources.py --online --gln-checkout C:/src/gln --packet C:/src/TENSOR-sources
+
+The two additional inputs are optional. The packet contains the two local December tensor PDFs. The gln comparison reads Git objects for the compiler and mathlib pins and three links on the [reading page](openai-math.html). Lesson numbers come from the curriculum. The checker verifies reading addresses, recorded PDF page ranges, the family 389 paper list, eleven pairs of theorem headers and the registered comparator settings. Refresh the page counts from the exact PDFs if changing editions. Treat these checks as source comparisons. Report any compiler, verifier or axiom evidence separately.
+
 Run `python projects/tensor/package_course.py` to make the standalone browser edition in `projects/tensor/TENSOR-800.zip`. It runs the three Python checks, follows the local links from the home page and verifies the bytes of each archived file. Keep the generated ZIP outside version control. This package is separate from the FOLIO export.
 
 ## Record the reviewed revision

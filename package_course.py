@@ -30,6 +30,7 @@ Where to begin
   output/pdf/defend-the-center.pdf       Cumulative exam and separate teacher key
   output/pdf/defend-the-family.pdf       Cumulative exam and separate teacher key
   output/pdf/defend-the-spectrum.pdf       Cumulative exam and separate teacher key
+  openai-math.html     compare research claims, calculations and formal statements
   instructor.html      ten placement questions, worked answers and teaching plans
   curriculum.html      search every lesson by number, topic or title
   problem-book.html    Volume II, worked problems and workshops

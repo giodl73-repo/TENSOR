@@ -1,5 +1,16 @@
 # TENSOR curriculum review
 
+## Earlier lessons and the research comparison
+
+The [seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–VIII. Each addition sits inside an existing answer. Start with the independent question on the page and open the source comparison after the calculation. The reading itself is optional.
+
+- In [33](frobenius.html), [34](frobenius-orbits.html) and [105](trace-of-a-square.html), identify the degree of a returning orbit and the extra mixed term in a symmetric square. Ask why the trace changes when the point count stays at eight.
+- In [92](shared-bit.html), [192](a-wire-across-a-cut.html) and [480](workshop-two-local-questions.html), change the placement, the cut or the unit of cost one at a time. Listen for the base of the logarithm and the kind of quantity being bounded.
+- In [299](a-declaration-is-a-claim.html), [400](workshop-prove-the-prime-match.html) and [485](all-but-finitely-many.html), change a dimension, a progression and an exception list. Ask which hypothesis fails in each case.
+- In [599](a-local-claim-in-the-source.html), [656](why-the-one-twist-divides.html) and [789](from-an-indexed-list-to-a-system.html), trace the coefficient prime, the weight and the degree-zero test across files. For [798](two-forms-two-global-outcomes.html), identify the input that forces a single cuspidal output when it exists.
+
+Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
+
 ## Volume VIII and the spectra path
 
 Give the four student sheets of [Defend the spectrum](output/pdf/defend-the-spectrum.pdf) after the [spectra path](spectra-path.html) or [the full volume](spectra-book.html). Keep a copy of the first diagram the student draws for the two-step question. Compare their explanation of the central term with the marker's answer before looking at numerical slips.

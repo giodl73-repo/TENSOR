@@ -130,6 +130,17 @@ async function main() {
     for (const js of [true,false]) {
       const page = await freshPage(browser, 375, js, errors);
       for (const path of paths) await followPath(page, path, js);
+      await page.goto(origin + "index.html#unifying-theory");
+      await page.locator('#unifying-theory a[href="openai-math.html"]').click();
+      assert.equal(await page.locator("#scope .row").count(), 11);
+      const example = page.locator("#five details").first();
+      await example.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      assert((await example.innerText()).includes("predict 27"));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.locator('#five a[href="frobenius.html"]').click();
+      await page.locator('main a[href="openai-math.html#five"]').click();
+      assert.equal(page.url(), origin + "openai-math.html#five");
       await page.goto(origin + "teach-the-dictionary.html");
       await page.locator('main a[href="seven-columns.html"]').click();
       assert.equal(page.url(), origin + "seven-columns.html");
