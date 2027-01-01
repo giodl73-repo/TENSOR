@@ -1,6 +1,6 @@
 # TENSOR
 
-[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download all 1,000 lessons](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) · [Try the seminar](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html)
+[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download all 1,000 lessons](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Try the seminar](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html)
 
 How can eight points on a curve predict a coefficient in a modular form?
 Take the curve y² = x³ − x. It has eight points over both the field of five
@@ -38,6 +38,24 @@ To give someone just the course, run `python package_course.py`. Extract
 `TENSOR-1000.zip` and open `TENSOR/index.html`. The exercises, guides and
 printable exams work offline. External readings need a connection.
 For a downloaded copy, compare the ZIP with its [published SHA-256](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip.sha256).
+
+## SkillPaks
+
+[Play the optional pilot](https://giodl73-repo.github.io/TENSOR/skillpaks/) or open
+[the map in a checkout](skillpaks/index.html). Start at White I. Pick a
+SkillPak, solve a fresh problem and explain your reasoning. Three SkillPaks
+open a trial. Each trial earns a stripe. White, Gold, Green, Blue and Purple
+each span four levels. Completing Level 20 earns Black Belt.
+
+The main adventure uses First Class and all 59 stops on the eight paths.
+Search the library for any lesson or roll a side quest in a ten-lesson unit.
+Your class changes the suggested starting point. Rolls select optional
+practice. The pilot checks short answers. You or a partner check the
+explanations. Export your character to keep a copy of your progress and
+notes. The course ZIP and FOLIO reading records stay separate.
+
+See the [player and teaching guide](docs/skillpaks.md) for the level plan,
+party exercises, save format and checks.
 
 ## The Grand Unified Seminar
 

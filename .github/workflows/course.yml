@@ -56,6 +56,9 @@ jobs:
           npm install --no-save --no-audit --ignore-scripts --prefix .local/browser playwright@1.66.0
           node capture_search.cjs .local/browser "$(command -v google-chrome)"
           cp docs/search/plan.json .local/search/results.json ../evidence/
+      - name: Play the SkillPaks pilot through Black Belt
+        working-directory: tensor
+        run: node check_skillpaks_browser.cjs .local/browser "$(command -v google-chrome)"
       - name: Check visible results against the search plan
         shell: bash
         run: |

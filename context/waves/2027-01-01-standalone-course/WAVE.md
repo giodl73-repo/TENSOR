@@ -26,6 +26,7 @@ The maintainer selected public distribution of all 1,000 lessons.
 | [03 · Grand Unified Seminar](pulses/pulse-03.md) | Try the missing comparison before deciding whether to write another unit. | Preview checked, teaching trial open |
 | [04 · Public delivery](pulses/pulse-04.md) | Verify a fresh public clone, browser and download. | Public clone and updated deployment passed |
 | [05 · Finding a lesson](pulses/pulse-05.md) | Check 14 visible lesson and concept searches with CHARTER. | Replay and negative controls passed |
+| [06 · SkillPaks](pulses/pulse-06.md) | Navigate 60 SkillPaks by level, with four levels per belt. | Local playthrough passed, teaching trial open |
 
 ## Boundaries
 
