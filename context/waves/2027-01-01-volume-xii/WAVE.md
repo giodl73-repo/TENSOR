@@ -49,6 +49,9 @@ and [license](../../../LICENSE.md).
    downloads, the 2,321 earlier FOLIO identities and the 121 existing
    ordered checklists. The 212 additional works belong to the TENSOR
    exporter. They require no FOLIO or OCTAVO code change.
+5. [Check the committed revision](pulses/05-checkpoint.md). Course commit
+   `bbcf89fa4f6831e53d522eb8a9e46dc98cb6e3b6` passed the offline, browser,
+   search and clean archive checks. The follow-up record changes documentation only.
 
 ## Evidence still needed
 

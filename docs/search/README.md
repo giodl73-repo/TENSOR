@@ -32,6 +32,15 @@ query. The observations carry the tested Git revision. The adapter reads
 no expected IDs when collecting hits. The [course workflow](../../.github/workflows/course.yml)
 retains the plan, results and checker reports in its `charter-evidence` artifact.
 
+## Volume XII local results
+
+At `bbcf89fa4f6831e53d522eb8a9e46dc98cb6e3b6`, all 23 cases passed.
+Searching for 1101, “1196 Lean” and 1200 found the first Recovery
+lesson, the multiplicity proof and the defense first. The shear and
+reconstruction concept cards also came first. All 19 ranked results
+were in range, 17 at rank one. The search for 1201 returned zero.
+See the [two captures and failure cases](../../context/waves/2027-01-01-volume-xii/pulses/05-checkpoint.md#search-and-recovery).
+
 ## Volume XI results
 
 On [the 1,100-lesson revision](https://github.com/giodl73-repo/TENSOR/commit/394ea5bb21e84da9dae52b7fa06480ff3f06198f), all 18 cases passed. Lesson 1000 still opens the quartic workshop. Lesson 1001 starts the seminar. “1098 calibration” and “1100” both find the requested lesson first. “Nonzero calibration” places the two arithmetic tests fourth. Twelve of fourteen ranked targets come first. All ranked targets fall within their windows. The two cofinite cards have different titles and links. All three empty searches return zero. The [release check](../../context/waves/2027-01-01-volume-xi/pulses/04-release.md) records both negative tests.
