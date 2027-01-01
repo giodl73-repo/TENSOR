@@ -10,4 +10,5 @@
 | The public course matches the student package. | [Delivery checks](../../check_delivery_browser.cjs) and [readback](../../context/waves/2027-01-01-standalone-course/pulses/pulse-04.md) cover the download, checksum, three browser views and seminar. |
 | Existing FOLIO identities and related links survive. | [Catalog check](../../check_publication.py) with the previous reading catalog. A mounted library check is separate. |
 | Additional teaching proposals stay outside the current course count. | [Seminar examples](../../check_seminar.py) and [pilot plan](../../context/waves/2027-01-01-standalone-course/pulses/pulse-03.md). |
+| A reader graduates through four levels per color and can resume an earlier path. | [SkillPaks checks](../../check_skillpaks_browser.cjs) and [pilot evidence](../../context/waves/2027-01-01-standalone-course/pulses/pulse-06.md) cover all levels, stamps, text size, replay and save recovery. |
 | Pinned reading claims distinguish finite tests from theorem verification. | [gln](../../check_gln_sources.py) and [openai/math](../../check_openai_sources.py) compare source material. Proof and axiom reviews remain open. |

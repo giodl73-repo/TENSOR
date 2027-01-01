@@ -28,6 +28,14 @@ assess a fresh case and trace what an answer relies on.
    revisions for gln and openai/math explicit. Record any separate Lean build,
    comparator and axiom results with their exact inputs.
 
+## Optional SkillPaks pilot
+
+Test [four levels per color](docs/skillpaks.md) with first-time and returning
+readers. Can a learner pick a next task, explain the difference between
+the two eights, and find an old lesson by its number? Compare the final
+defense with the first one. A learner should know when an example still
+needs a theorem. Keep the original eight paths available independently.
+
 ## Boundaries
 
 The existing curriculum is a guided introduction to advanced reading.

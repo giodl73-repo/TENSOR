@@ -1,0 +1,184 @@
+// Place, trial, mission, question, key, hint, defense and self-check.
+// A correct short answer opens the defense. Only the learner can attest to it.
+const trials = [
+  [
+    "Mill village", "The two eights",
+    "Find the number hidden in a point count. Then test a rule on pairs of inputs.",
+    "The miller reports eight points at 13, just as at 5. What is the trace at 13?",
+    6,
+    "Trace means p + 1 minus the complete point count. Which part of that formula changed?",
+    "Explain why eight points can give two traces. A merchant offers a bilinear price on two lists with a fixed fee of 6. Give one input that exposes the error.",
+    "At 13 the trace is 14 − 8 = 6. At 5 it is 6 − 8 = −2. The field size changed. Set either order to zero. A bilinear price must vanish there, but the fee still charges 6."
+  ],
+  [
+    "Stone bridge", "A change of frame",
+    "Carry a measurement across a change of basis and find a sign that really changes.",
+    "A row (2, 5) measures (9, 2). Triple the first basis vector. What first entry must the new row have?",
+    6,
+    "The first coordinate of the same vector becomes 3. Preserve the original reading.",
+    "Give the new column and check the reading. Why does a change of basis preserve matrix rank, while negating a nonzero target at seven flips its square status?",
+    "The new column is (3, 2). Both readings are 28. Invertible coordinate changes preserve independence. In contrast, −1 is a nonsquare at seven, so multiplication by it exchanges nonzero squares and nonsquares."
+  ],
+  [
+    "The astrolabe", "The missing term",
+    "Use a cut to limit complexity. Distinguish a limiting value from an exact count.",
+    "Two hidden labels of sizes 3 and 5 cross a cut. A ledger claims 16 independent columns. What is the largest number this cut permits?",
+    15,
+    "Index the intermediate matrix by pairs of hidden labels.",
+    "Name the obstruction to 16 columns. Contrast a rank-three tensor approached by rank-two fits with the exact count of points on y² = x³ − x at 23.",
+    "A factorization through 15 slots has rank at most 15. A sequence of errors tending to zero need not attain zero. At 23 the eleven opposite pairs give 22 heights, and zero and infinity add two. The count 24 is exact."
+  ],
+  [
+    "High observatory", "Keeper of the proof",
+    "Defend a match by two independent routes and state exactly where the proof applies.",
+    "At 47, how many points are on the completed curve y² = x³ − x?",
+    48,
+    "There are 23 nonzero pairs. Each pair supplies two heights.",
+    "Defend the trace and the product coefficient separately for primes 3 modulo 4. Test your claim at five. Would a proof requiring subexponentially many terms allow 2ⁿ terms?",
+    "The nonsquare −1 makes opposite columns total two, including root pairs. Zero and infinity complete p + 1 points, giving trace zero. Independently the product has powers only 1 modulo 4. At five both readings are −2, so equality survives and vanishing fails. For 2ⁿ the normalized logarithm is 1, outside the allowance."
+  ],
+  [
+    "Beacon isle", "Three readings",
+    "Choose the trace sign and learn why three second steps can give three answers.",
+    "At 13 the trace is 6. What value does the sphere operator give at the root of the normalized eigenfunction after two steps, excluding all immediate returns?",
+    22,
+    "Square the eigenvalue and remove one return for each of the fourteen neighbors.",
+    "Give the prime-square coefficient and the second power trace too. Account for each subtraction and explain why the norm 13 = 3² + 2² alone leaves the trace sign open.",
+    "The sphere gives 36 − 14 = 22. The coefficient is 36 − 13 = 23 and the power trace is 36 − 26 = 10. They remove all returns, one product, and two products respectively. The norm permits either sign of 3. Eight points select +6."
+  ],
+  [
+    "The archives", "Two lost signs",
+    "Recover what a short polynomial forgot, then follow Frobenius around a loop.",
+    "Each of two planes has scalar negative inertia and zero monodromy. How many fixed directions remain if each plane is restricted to its invariants before tensoring?",
+    0,
+    "Work in characteristic zero. What vector equals its own negative?",
+    "Reverse the order of the operations. Explain what information the two separate local factors lost. Where does Frobenius enter a closed modification itinerary?",
+    "Each separate fixed space is zero. In the tensor product every pair of negative signs gives a plus, so all four directions survive. The factors 1 forgot the inertia action. Frobenius enters the comparison of the endpoint with the initial bundle pulled back by parameter Frobenius."
+  ],
+  [
+    "The sun wheel", "A missing prime",
+    "Track an exceptional prime before you extend a family comparison.",
+    "For m = 5 compare the cuspidal fiber at five and the smooth trace-zero fiber at seven. What is the degree of the denominator at five?",
+    0,
+    "At the cusp the local denominator is the constant polynomial 1.",
+    "Give both denominators and explain why the family calculation away from 2m leaves a gap. What kind of matching witness would a global statement need?",
+    "The cusp gives 1, while the smooth fiber gives 1 + 7T². Equality of the two subtractions at zero misses the lost directions. Five divides 2m. It needs its own analysis, and one common witness must meet all the stated local tests."
+  ],
+  [
+    "Amber citadel", "The conductor’s seal",
+    "Restore the missing factors and defend a coefficient built at several places.",
+    "For m = 15, what is the curve conductor if the factor at two is 32 and each odd divisor prime costs exponent two?",
+    7200,
+    "The odd ramified primes are three and five.",
+    "Choose d = ±15 congruent to 1 modulo 4. Recover the coefficient at 7² × 13² when the squared traces are 0 and 36. What extra theorem identifies a newform?",
+    "d = −15 leaves the twist unramified at two. The conductor is 32 × 3² × 5² = 7200. At the good squares use −7 and 36 − 13 = 23. Multiplicativity gives −161. The modularity theorem supplies the normalized newform at the curve conductor."
+  ],
+  [
+    "Canopy town", "The mirror test",
+    "Locate the center and decide which signs force a central zero.",
+    "The family has positive sign for 1 and 3 modulo eight and negative sign for 5 and 7. What sign does m = 77 give?",
+    -1,
+    "Find the remainder of 77 on division by eight.",
+    "Explain the forced value at the fixed point of s ↦ 2 − s. Contrast m = 35 and give the selected frequencies for one residue class modulo six.",
+    "77 leaves 5, so reflection negates the value at s = 1 and it must be zero. 35 leaves 3, so positive sign allows either zero or a nonzero value. For one residue class modulo six the frequencies are j/6, each of amplitude 1/6 with its residue phase."
+  ],
+  [
+    "Waterfall bridge", "Beyond the chart",
+    "Restore points at infinity and separate the sign of an equation from a value.",
+    "Over five the infinity chart of y² = 2x⁴ + 1 has equation v² = 2 at t = 0. How many rational points does it add?",
+    0,
+    "List the square residues 0, 1 and 4.",
+    "Reconcile your answer with a degree-two fiber. Then explain why the positive functional-equation sign of E₆₅ is compatible with vanishing when the count gives D = 0.",
+    "The algebra has dimension two over the base field even though v² = 2 has no root there. For E₆₅ a positive sign allows even orders of vanishing. The count forces value zero, so the order is at least two. This alone gives no exact rank."
+  ],
+  [
+    "Glass gardens", "The false twin",
+    "Distinguish an action from its trace and test predictions on a second return.",
+    "At 13 a smooth elliptic curve has Frobenius trace 6 and determinant 13. How many points does it have over the quadratic extension?",
+    160,
+    "Compute the second power sum, then subtract it from 13² + 1.",
+    "Explain why this answer cannot detect a transposed matrix. Propose a test for unequal off-diagonal entries. Compare a two-label swap on its second return.",
+    "The second trace is 36 − 26 = 10, giving 170 − 10 = 160. Transposition keeps all power traces. Compare the actual image of a basis class with the proposed column. A swap fixes no labels on the first return and both on the second, with sign traces −1 and +1."
+  ],
+  [
+    "Hanging temple", "The fourth root",
+    "Rebuild a polynomial from two counts, a pairing and a boundary correction.",
+    "At three a genus-two curve has counts 7 and 15 over the first two fields. What is the coefficient of T² in its degree-four numerator?",
+    7,
+    "The two power sums are 4 − 7 and 10 − 15. Subtract the second from the square of the first and halve.",
+    "Give all five coefficients. Name the extra input for the cubic term. Explain how deleting one rational stalk of sign −1 changes the middle determinant in the punctured sign-line example.",
+    "The traces are −3 and −5, giving (9 + 5)/2 = 7. The pairing with multiplier three forces 1 + 3T + 7T² + 9T³ + 9T⁴. In the separate open-curve calculation, excision supplies the factor 1 + T. One stalk sum alone would leave the whole return sequence undetermined."
+  ],
+  [
+    "Fjord harbor", "The returning boat",
+    "Count paths and endpoints, then recover the spectral data they can see.",
+    "At three, how many distinct index-nine sublattices are there in rank two, including the scalar lattice?",
+    13,
+    "There are four first moves and three nonreturning continuations each. Add the scalar once.",
+    "Account for the excess of paths over endpoints. For τ = 0 and d = −1, compare the second cyclic and all-index values. Can these order the two spherical parameters?",
+    "Sixteen paths reach thirteen endpoints because four paths share the scalar return. The cyclic reading is 0 − 4(−1) = 4 and the all-index reading is 0 − 3(−1) = 3. Symmetric measurements recover only an unordered pair."
+  ],
+  [
+    "The bell tower", "The first echo",
+    "Repair a boundary normalization before assembling a mixed Fourier coefficient.",
+    "At five take τ = −2. The normalized first Whittaker value equals τ divided by how many forward neighbors?",
+    5,
+    "The backward neighbor contributes zero at the boundary.",
+    "Contrast the compact and Whittaker first values. In the separate level-eleven example, use a₂ = −2 and a₅ = 1 to compute a₂₀ and its finite ratio.",
+    "The compact value is −2/6 and the Whittaker value is −2/5. At level eleven a₄ = 4 − 2 = 2. Coprimality gives a₂₀ = 2 × 1 = 2 and the finite ratio is 2/20 = 1/10."
+  ],
+  [
+    "Ice vault", "A forgotten path",
+    "Catch two ways that a measurement can erase information.",
+    "Over a field of size nine, rank-two paths of length two number 100. How many different endpoints remain?",
+    91,
+    "The scalar endpoint replaces ten intermediate choices by a single record.",
+    "Locate the lost multiplicity. Compare it to the loss of a common sign in a symmetric square. Does matching one lifted measurement settle cuspidality?",
+    "The projective line at the scalar return accounts for the nine extra paths, so 91 endpoints remain. A common sign disappears in α², αβ and β². The same lifted measurement can occur for different global outcomes. The self-twist analysis is separate."
+  ],
+  [
+    "Crystal keep", "The rank sentinel",
+    "Separate a geometric multiplicity, a finite count and a lower bound on tensor rank.",
+    "A wedge matrix has rank eight and each product contributes at most two. What minimum number of products does this observation force?",
+    4,
+    "Use subadditivity of rank. Ask which inequality it gives.",
+    "Could the true rank be five? Explain the stronger test at wedge rank nine. For a fiber of two projective lines meeting once over five, compare its point count with its number of top components.",
+    "Rank eight only forces at least four products. Five remains possible. Rank nine excludes four products even in the closure by the closed matrix-rank condition. The fiber has 6 + 6 − 1 = 11 rational points and two top components. Neither number supplies a product decomposition."
+  ],
+  [
+    "Skyport", "The moving wire",
+    "Compare the effect of changing a distance with the effect of taking a tensor square.",
+    "A four-choice wire moves from length 1 to length 4. What is the increase in its value in bits?",
+    6,
+    "Distance grows by three and log₂(4) is two.",
+    "Explain the wire construction. If a prime-two reading is 3/4 before the negative logarithm, give the new reading and describe the loss after tensor squaring.",
+    "The value goes from 2 to 8 bits. Add a four-choice wire of length three and contract at the old endpoint. Squaring the other example gives 9/16. Its loss doubles from ln(4/3) to ln(16/9)."
+  ],
+  [
+    "Orbital hall", "The second clock",
+    "Group returning points into orbits and account for a change of multiplicity.",
+    "At seven a curve has 8 points over the base field and 64 over the quadratic extension. How many new degree-two orbits appear?",
+    28,
+    "Subtract the eight fixed points before dividing into pairs.",
+    "Give their combined length when each orbit contributes 2 ln 7. Then remove two reciprocal factors at a pole of order three, each contributing a simple zero. What remains?",
+    "The 56 new points form 28 orbits, for length 56 ln 7. The edit moves the signed order from −3 to −1, leaving a simple pole. Both calculations require tracking exactly what one copy counts."
+  ],
+  [
+    "Star library", "The concealed plane",
+    "Compare a cubic permutation with a modular trace before restricting to invariants.",
+    "At 13 the cubic has no root in the residue field. What is its Frobenius trace on the sum-zero plane?",
+    -1,
+    "The permutation representation has trace equal to the number of fixed roots. Remove the constant line.",
+    "Use the two representation counts 0 and 2 to check the same trace. Give the prime-square coefficient. Why can restricting to positive lines too early lose a tensor invariant?",
+    "A three-cycle gives 0 − 1 = −1 on the plane, also (0 − 2)/2. Its determinant is +1, so the square coefficient is 1 − 1 = 0. Two negative lines tensor to a positive one, which early restriction discards."
+  ],
+  [
+    "The final gate", "One curve, three languages",
+    "Return to the first eight points and defend a degree-four comparison without overstating it.",
+    "At five the curve has 8 points, and 32 over the quadratic extension. The cubic has one linear and one quadratic place. After canceling the base factor, what is the coefficient of T² in the remaining denominator?",
+    6,
+    "The quadratic place contributes 1 − tT² + 25T⁴. Find t as 25 + 1 − 32.",
+    "Recover the same quartic from curve roots with sum −2 and product 5, paired with +1 and −1. Compare its reciprocal at T² with the product of the two prime-square coefficients. Name a global claim that still needs proof.",
+    "The degree-two trace is −6. The quartic is 1 + 6T² + 25T⁴. The tensor roots ±α, ±β give (1 − α²T²)(1 − β²T²) with α² + β² = 4 − 10. The reciprocal gives −6, while the diagonal gives (4 − 5) × 1 = −1. A local check cannot establish the global transfer or a line of zeros. The missing primes 2 and 23 also need separate arguments."
+  ]
+];

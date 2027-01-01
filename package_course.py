@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from check_lessons import LESSONS, ROOT
 from check_study import Page
+from skillpaks import stage_pilot
 
 
 START = """TENSOR · 1000 lessons in ten volumes
@@ -105,7 +106,7 @@ def archive_bytes(name, data):
 
 
 def stage_site(directory, files, archive, data):
-    """Publish only the checked student files, download and separate seminar preview."""
+    """Publish the checked course and download alongside the optional teaching pilots."""
     directory.mkdir(parents=True, exist_ok=False)
     for name, content in files.items():
         path = directory / name
@@ -114,6 +115,7 @@ def stage_site(directory, files, archive, data):
     preview = "docs/proposals/grand-unified-seminar.html"
     (directory / preview).parent.mkdir(parents=True)
     (directory / preview).write_bytes(archive_bytes(preview, (ROOT / preview).read_bytes()))
+    stage_pilot(directory)
     (directory / archive).write_bytes(data)
     (directory / (archive + ".sha256")).write_text(
         f"{sha256(data).hexdigest()}  {archive}\n", encoding="ascii", newline="\n")

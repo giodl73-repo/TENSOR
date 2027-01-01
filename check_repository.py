@@ -78,6 +78,8 @@ def main():
     # package_course runs the same three core checks before writing an archive.
     scripts = ["check_twists", "check_geometry", "check_spectra", "check_convolution",
                "check_research", "check_seminar"]
+    if not args.site:  # A site build checks the pilot during staging.
+        scripts.append("skillpaks")
     scripts.extend(["package_course"] if args.package or args.site else ["check_lessons", "check_study", "verify_examples"])
     for script in scripts:
         print(f"Running {script}.py", flush=True)
