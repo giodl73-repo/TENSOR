@@ -31,6 +31,10 @@ query. The observations carry the tested Git revision. The adapter reads
 no expected IDs when collecting hits. The [course workflow](../../.github/workflows/course.yml)
 retains the plan, results and checker reports in its `charter-evidence` artifact.
 
+## Volume XI results
+
+On [the 1,100-lesson revision](https://github.com/giodl73-repo/TENSOR/commit/394ea5bb21e84da9dae52b7fa06480ff3f06198f), all 18 cases passed. Lesson 1000 still opens the quartic workshop. Lesson 1001 starts the seminar. “1098 calibration” and “1100” both find the requested lesson first. “Nonzero calibration” places the two arithmetic tests fourth. Twelve of fourteen ranked targets come first. All ranked targets fall within their windows. The two cofinite cards have different titles and links. All three empty searches return zero. The [release check](../../context/waves/2027-01-01-volume-xi/pulses/04-release.md) records both negative tests.
+
 ## Previous edition
 
 For [the tested course revision](https://github.com/giodl73-repo/TENSOR/commit/b2c097866cfc60cdfaceaca308399d35eed4dbd4),

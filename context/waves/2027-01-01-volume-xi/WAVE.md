@@ -29,11 +29,11 @@ tests the entire staged reader catalog.
 
 ## Active pulse
 
-Check the release from `codex/volume-xi`. On 2027-01-01 UTC, a fresh
+[04 · Search and release](pulses/04-release.md) records the release from
+`codex/volume-xi`. On 2027-01-01 UTC, a fresh
 `git fetch origin main` and `git rev-parse HEAD origin/main` still agreed
-on the input above. The site checks passed twice. Run the following at the
-checkpoint, capture the searches against the committed browser inputs,
-then verify the pull request and public delivery.
+on the input above. The site checks passed twice. The following passed for the
+course checkpoint `394ea5bb21e84da9dae52b7fa06480ff3f06198f`.
 
     py -3.12 -X utf8 check_repository.py
     E:/src/tensor-coordination/cli-build/debug/charter-repo.exe check . --json
@@ -43,6 +43,7 @@ then verify the pull request and public delivery.
 CHARTER initially warned about a renamed signals heading. Restoring
 the required Proposed change section cleared the warning. The first
 `node capture_search.cjs` attempt refused uncommitted course pages as
-designed. Wait for the recorded revision to collect search evidence.
+designed. The committed course passed all 18 queries and both rejection
+tests. Follow the PR and Pages run for public delivery.
 Independent mathematical review, learner trials, physical Android and
 a mounted reading library remain separate.
