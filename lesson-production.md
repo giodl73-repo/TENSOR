@@ -88,6 +88,15 @@ Run these checks in a second terminal. Replace the last argument with
     node check_delivery_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" http://127.0.0.1:8858/
     node check_seminar_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" http://127.0.0.1:8858/
 
+## Verify repository and search changes
+
+Follow the [SEARCH replay](docs/search/README.md) when editing the concept
+or lesson filters, list structure or link destinations. Check the first
+unavailable number when the course count changes. The public workflow pins
+CHARTER for both the search check and the repository acceptance check.
+
+    cargo run --locked --manifest-path ../charter/tools/charter-repo/Cargo.toml -- check . --json
+
 ## Record the reviewed revision
 
 From the TENSOR root, use Python to print the page fingerprint. Replace `LESSON.html` with the file being reviewed:

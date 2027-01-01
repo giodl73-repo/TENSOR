@@ -1,0 +1,20 @@
+{
+  "schema": "charter.search-plan.v1",
+  "window": 5,
+  "cases": [
+    {"id":"lesson-first","query":"1","forbidden_ids":["two-eights.html"],"expect":{"kind":"ranked","ids":["euler-product.html"],"within":1}},
+    {"id":"lesson-grid","query":"One curve over several fields","expect":{"kind":"ranked","ids":["one-curve.html"],"within":1}},
+    {"id":"lesson-grid-words","query":"several fields curve","expect":{"kind":"ranked","ids":["one-curve.html"],"within":3}},
+    {"id":"lesson-original-end","query":"400","forbidden_ids":["five-breaks-the-pair.html"],"expect":{"kind":"ranked","ids":["workshop-prove-the-prime-match.html"],"within":1}},
+    {"id":"lesson-resume","query":"401","forbidden_ids":["workshop-prove-the-prime-match.html"],"expect":{"kind":"ranked","ids":["five-breaks-the-pair.html"],"within":1}},
+    {"id":"lesson-qualified","query":"401 four dots","expect":{"kind":"ranked","ids":["five-breaks-the-pair.html"],"within":1}},
+    {"id":"lesson-twist","query":"500","expect":{"kind":"ranked","ids":["workshop-a-family-of-matches.html"],"within":1}},
+    {"id":"lesson-unknown","query":"1001","expect":{"kind":"empty"}},
+    {"id":"lesson-incompatible","query":"401 500","expect":{"kind":"empty"}},
+    {"id":"lesson-final","query":"1000","expect":{"kind":"ranked","ids":["workshop-defend-the-quartic.html"],"within":1}},
+    {"id":"concept-rank","query":"tensor rank","expect":{"kind":"ranked","ids":["concepts/linear-algebra-and-tensors.html#tensor-rank"],"within":4}},
+    {"id":"concept-frobenius","query":"Frobenius map","expect":{"kind":"ranked","ids":["concepts/local-arithmetic-and-frobenius.html#frobenius-map"],"within":4}},
+    {"id":"concept-unknown","query":"xylophone coefficient","expect":{"kind":"empty"}},
+    {"id":"concept-cofinite","query":"cofinite","expect":{"kind":"distinct","ids":["concepts/book-reciprocity-source.html#cofinite-matching","concepts/book-central-value.html#cofinite-versus-complete"],"within":5}}
+  ]
+}

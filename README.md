@@ -117,8 +117,8 @@ a stale scorecard, but it takes a reader to find a misleading explanation.
 
 Run `python -X utf8 check_repository.py` for the offline course checks and the
 seminar examples. The standard library is sufficient. For the browser checks,
-source comparisons, PDFs and FOLIO export, follow the
-[production instructions](lesson-production.md). See the [acceptance record](ACCEPTANCE.md)
+search cases, source comparisons, PDFs and FOLIO export, follow the
+[production instructions](lesson-production.md) and [search plan](docs/search/README.md). See the [acceptance record](ACCEPTANCE.md)
 for the exact inputs and results. The scores describe editorial review.
 Classroom testing and independent proof review remain open.
 

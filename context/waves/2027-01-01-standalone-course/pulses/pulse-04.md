@@ -61,7 +61,18 @@ The new home is the only changed archive member compared with the first deployme
     node check_seminar_browser.cjs C:/src/FOLIO $edge https://giodl73-repo.github.io/TENSOR/
     git diff --check
 
-The local HTTP preview passed the three course views and six seminar views.
-Repeat both against the new deployment before recording the updated handoff.
-Keep the [open teaching and proof questions](../../../../ACCEPTANCE.md)
+The local preview and the [updated public deployment](https://github.com/giodl73-repo/TENSOR/actions/runs/53102380182)
+at `b2c097866cfc60cdfaceaca308399d35eed4dbd4` passed the three course
+views and six seminar views. Both scripts used Edge 159.0.4402.78. All
+1,137 ZIP members and the served checksum matched. The course, first curve,
+lesson 401, final workshop, concept page, handout, license and proposal
+all returned HTTP 200. A repeat build targeting the existing output directory
+exited 2 without overwriting that directory. The later package run reproduced
+the updated digest.
+
+The [RADIX handoff](https://github.com/giodl73-repo/RADIX/pull/21),
+[launcher registration](https://github.com/giodl73-repo/NETWORK/pull/87)
+and [profile link](https://github.com/giodl73-repo/giodl73-repo/pull/30)
+merged with their reviewed files. The original source remains available.
+The [open teaching and proof questions](../../../../ACCEPTANCE.md) remain
 separate from delivery.

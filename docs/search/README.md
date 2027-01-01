@@ -1,0 +1,45 @@
+# Checking what a reader finds
+
+A reader finishing the RADIX edition should be able to find lesson 401 in
+the larger course. A reader checking a source should be able to tell the
+two cofinite comparisons apart. A search for lesson 1001 should return no
+course page while the seminar is a proposal.
+
+The [plan](plan.json) records fourteen questions for the lesson and concept
+lists. The ID prefix selects a visible search box. A number is a lesson
+number, so asking for 401 and 500 together has no match. Within a list,
+matching results retain teaching order. A ranked check limits how far a
+reader has to look. A distinct check requires both cards and different
+visible titles. Empty checks use the full count.
+
+## Reproduce the check
+
+Use an unmodified checkout for the two search pages, study script and styles.
+The course itself can be read without Node or Rust. To repeat this review,
+use Node 24 with Playwright, a Chromium browser and a Rust toolchain. The
+commands assume a sibling [CHARTER checkout](https://github.com/giodl73-repo/CHARTER/tree/fde6a330c0ea7bb57b070b1046087ed0fa24ed22)
+at `fde6a330c0ea7bb57b070b1046087ed0fa24ed22`. Substitute the local browser executable.
+
+    npm install --no-save --no-audit --ignore-scripts --prefix .local/browser playwright@1.66.0
+    node capture_search.cjs .local/browser "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+    cargo run --locked --manifest-path ../charter/projects/search/Cargo.toml -- docs/search/plan.json .local/search/results.json
+
+The [browser adapter](../../capture_search.cjs) submits the exact queries at
+390 px. It reads visible link destinations and titles, compares the full
+visible count with the on-screen total, and records up to five hits per
+query. The observations carry the tested Git revision. The adapter reads
+no expected IDs when collecting hits. The [course workflow](../../.github/workflows/course.yml)
+retains the plan, results and checker reports in its `charter-evidence` artifact.
+
+## What passed
+
+For [the tested course revision](https://github.com/giodl73-repo/TENSOR/commit/b2c097866cfc60cdfaceaca308399d35eed4dbd4),
+all ten ranked cases fell within their limits and nine landed first. Searching
+for “tensor rank” showed “Pure tensor” followed by “Tensor rank”. The two
+cofinite cards had distinguishable titles. All three empty cases returned zero.
+See the [failure and recovery checks](../../context/waves/2027-01-01-standalone-course/pulses/pulse-05.md).
+
+The checks cover these queries and visible results. New topics, natural
+language questions and learner success need separate evidence. When admitting
+a new lesson, replace any obsolete empty case with a new out-of-range number
+and test the new destination separately.

@@ -30,9 +30,47 @@ jobs:
         with:
           path: .local/site
 
+  charter:
+    name: Check repository and reader search
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: tensor
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: giodl73-repo/CHARTER
+          ref: fde6a330c0ea7bb57b070b1046087ed0fa24ed22
+          path: charter
+          persist-credentials: false
+      - name: Check review roles and acceptance evidence
+        run: |
+          mkdir evidence
+          cargo run --quiet --locked --manifest-path charter/tools/charter-repo/Cargo.toml -- check tensor --json | tee evidence/repository.json
+        shell: bash
+      - name: Capture searches in the browser
+        working-directory: tensor
+        run: |
+          npm install --no-save --no-audit --ignore-scripts --prefix .local/browser playwright@1.66.0
+          node capture_search.cjs .local/browser "$(command -v google-chrome)"
+          cp docs/search/plan.json .local/search/results.json ../evidence/
+      - name: Check visible results against the search plan
+        shell: bash
+        run: |
+          cargo run --quiet --locked --manifest-path charter/projects/search/Cargo.toml -- evidence/plan.json evidence/results.json | tee evidence/search-report.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: charter-evidence
+          path: evidence/*.json
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish course
-    needs: check
+    needs: [check, charter]
     if: github.event_name == 'push' && github.repository == 'giodl73-repo/TENSOR' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
