@@ -13,14 +13,23 @@ const panel = page => page.locator("#panel");
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem(campaign.key)));
 const xp = page => page.evaluate(() => campaign.xp(JSON.parse(localStorage.getItem(campaign.key)) || campaign.blank()));
 
-async function fresh(browser, options = {}, prepare) {
+async function checkIcon(page) {
+  await page.locator('link[rel="icon"]').evaluate(async link => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+  });
+}
+
+async function fresh(browser, {hash = "", ...options} = {}, prepare) {
   const page = await browser.newPage({viewport: {width: 1280, height: 900}, reducedMotion: "reduce", ...options});
   page.setDefaultTimeout(7000);
   page.on("pageerror", e => errors.push(e.message));
-  page.on("requestfailed", request => errors.push(request.url()));
+  page.on("requestfailed", request => errors.push([page.url(), request.url(), request.failure()?.errorText]));
   page.on("response", response => { if (response.status() >= 400) errors.push(response.url()); });
   if (prepare) await page.addInitScript(prepare);
-  await page.goto(url);
+  await page.goto(url + hash);
+  await checkIcon(page);
   return page;
 }
 
@@ -125,12 +134,6 @@ async function answer(page, key, {wrong = false, note = "", practice = false, pa
 
 async function journey(browser) {
   const page = await fresh(browser);
-  const icon = page.locator('link[rel="icon"]');
-  await icon.evaluate(async link => {
-    const image = new Image();
-    image.src = link.href;
-    await image.decode();
-  });
   await model(page);
   const {levels, keys, exams} = await page.evaluate(() => ({
     levels: course.levels, keys:Object.fromEntries(Object.entries(encounters).map(([id, c]) => [id, c[1]])),
@@ -248,17 +251,25 @@ async function journey(browser) {
 }
 
 async function explore(browser) {
-  const page = await fresh(browser);
+  // Start on the invalid URL itself. Reloading immediately after a fragment
+  // change can cancel Chrome's independent request for the tab icon.
+  const visitor = await fresh(browser, {hash:"#level-25"});
+  assert.equal(await visitor.locator(".pin.current.selected .marker").innerText(), "1");
+  assert.equal(await saved(visitor), null);
+  await visitor.goto(url + "#level-21");
+  await visitor.locator('[data-action="level:21"].selected').waitFor();
+  await checkIcon(visitor);
+  assert.equal(await saved(visitor), null);
+  await visitor.close();
+
+  const page = await fresh(browser, {hash:"#level-21"});
   const go = name => btn(page, name).first().press("Enter");
-  await page.goto(url + "#level-21");
   await page.locator('[data-action="level:21"].selected').waitFor();
   assert.equal(await page.locator(".rank b").innerText(), "Black I");
   assert.match(await page.locator(".next").innerText(), /Resume Level 1/);
   assert.equal(await saved(page), null);
   await page.locator(".next").click();
   assert.equal(new URL(page.url()).hash, "#level-1");
-  await page.goto(url + "#level-25");
-  await page.reload();
   assert.equal(await page.locator(".pin.current.selected .marker").innerText(), "1");
   assert.equal(await saved(page), null);
   for (const [width, zoom] of [[320,1],[390,1],[720,2],[768,2],[1024,1],[1440,1]]) {
@@ -359,6 +370,7 @@ async function legacy(browser) {
   assert.equal(await saved(imported), null);
   await btn(imported, "replace").click();
   await imported.reload();
+  await checkIcon(imported);
   assert.deepEqual(await saved(imported), original);
   assert.equal(await xp(imported), 2000);
   assert.equal(await imported.locator(".pin.current.selected .marker").innerText(), "21");

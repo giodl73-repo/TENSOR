@@ -62,9 +62,39 @@ returned 2 for the query mismatch. The original results passed again.
 This measures the visible order for these queries. A classroom trial
 can test how people actually look for the topic.
 
+## Pull request and browser recovery
+
+[PR 3](https://github.com/giodl73-repo/TENSOR/pull/3) first ran against
+`2b7befea7cd4866d95c9b2c52c234076be6421d7`. The [course job](https://github.com/giodl73-repo/TENSOR/actions/runs/53166222533/job/164637780209)
+reproduced both expected digests on Ubuntu, including 818 documentation
+links in this revision. The [browser job](https://github.com/giodl73-repo/TENSOR/actions/runs/53166222533/job/164637779649)
+finished the 24 trials but reported a failed request for `die.svg`.
+The merge remained pending.
+
+On Chrome 159.0.8154.113, run a local copy of the clean site with a 210 ms
+delay on just the response for `skillpaks/die.svg`. The scratch server
+listened on 59854. A separate copy responded 404 for that asset on 60139.
+
+    $chrome = "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"
+    node .local/volume-xi/clean_course-source/check_skillpaks_browser.cjs E:/src/tensor/.local/browser $chrome http://127.0.0.1:59854/
+    node check_skillpaks_browser.cjs .local/browser $chrome http://127.0.0.1:59854/
+    node check_skillpaks_browser.cjs .local/browser $chrome http://127.0.0.1:60139/
+    node check_skillpaks_browser.cjs .local/browser $chrome
+    node check_skillpaks_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" http://127.0.0.1:49645/
+
+The original test reproduced the failure. A local request trace showed an
+aborted icon request when the test reloaded immediately after navigating
+to a fragment. Start a visitor directly at the invalid Level 25 URL, visit
+21 on the same document and also test a fresh arrival at 21. Decode the
+icon on every fresh profile. Preserve the failed-request assertions and
+include the browser error text. The new test passed with the delay, failed
+to decode the missing icon as expected and passed both regular runs.
+These changes affect only browser tests and this record. The staged product
+and both archive hashes remain unchanged.
+
 ## Release procedure
 
-Open a PR targeting main. Check the current head and both jobs in the
+Check the current head and both jobs in the
 [course workflow](../../../../.github/workflows/course.yml) before merging.
 Match the merge to that revision. The push run repeats the checks before
 deployment. Use the published course URL in place of the local server in

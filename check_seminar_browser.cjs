@@ -1,4 +1,4 @@
-/** Exercise the proposed seminar separately from the reviewed curriculum. */
+/** Exercise the oral companion to lessons 1001–1010, including the student print view. */
 const assert = require("node:assert/strict");
 const {join, resolve} = require("node:path");
 const {pathToFileURL} = require("node:url");
