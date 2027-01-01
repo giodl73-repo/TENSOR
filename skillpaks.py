@@ -17,7 +17,7 @@ from check_study import Page, PATHS
 HERE = ROOT / "skillpaks"
 CATALOG = HERE / "catalog.js"
 MAPS = ("valley", "coast", "grove", "ice", "stars")
-ASSETS = ("index.html", "style.css", "catalog.js", "campaign.js", "encounters.js",
+ASSETS = ("index.html", "die.svg", "style.css", "catalog.js", "campaign.js", "encounters.js",
           "trials.js", "game.js") + tuple(f"maps/{name}.webp" for name in MAPS)
 CODES = "TPLAGSCR"
 LABELS = ("Tensors", "Proof", "Langlands", "Local to global", "Geometry",

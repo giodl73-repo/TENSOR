@@ -121,6 +121,12 @@ async function answer(page, key, {wrong = false, note = "", practice = false, pa
 
 async function journey(browser) {
   const page = await fresh(browser);
+  const icon = page.locator('link[rel="icon"]');
+  await icon.evaluate(async link => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+  });
   await model(page);
   const {levels, keys, exams} = await page.evaluate(() => ({
     levels: course.levels, keys:Object.fromEntries(Object.entries(encounters).map(([id, c]) => [id, c[1]])),
@@ -347,7 +353,11 @@ async function entry(browser) {
     assert(await link.isVisible());
     await link.click();
     assert.equal(home.url(), new URL("skillpaks/", root).href);
-    assert(await home.locator(".landscape").isVisible());
+    // The click can finish while the deferred catalog and game are still loading.
+    const map = home.locator(".landscape");
+    await map.waitFor({state:"visible"});
+    await map.evaluate(img => img.decode());
+    assert.equal(await home.locator(".pin").count(), 4);
     await home.close();
   }
 }

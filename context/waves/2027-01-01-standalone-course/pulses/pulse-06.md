@@ -71,9 +71,35 @@ retained SHA-256
 `3412fc8efc06f98825963d6b447aaca7e8b6d601f3d4bedd7c99954988fce155`.
 Only the hosted home gains the pilot link.
 
+## Public readback
+
+[PR 1](https://github.com/giodl73-repo/TENSOR/pull/1) merged as
+`eb3395a2c69ffade83670d3f5b5370e6b21b7f97`. The
+[deployment](https://github.com/giodl73-repo/TENSOR/actions/runs/53110836759)
+passed. All 1,152 staged files had the same bytes before and after the
+merge. The public home, directory URL, 12 pilot files, seminar, ZIP and
+checksum matched the merged build. The existing browser delivery checks
+also passed on the public site.
+
+    $site = "https://giodl73-repo.github.io/TENSOR/"
+    node check_delivery_browser.cjs .local/browser $edge $site
+    node check_skillpaks_browser.cjs .local/browser $edge $site
+
+The first live run reached the pilot with the document still interactive
+and its deferred scripts downloading. An immediate visibility assertion
+ran too early. Waiting for the map to appear let the public playthrough
+finish at 2,000 XP. Check the decoded map and its four controls on entry.
+Give the pilot its own die icon to avoid an unsuccessful request to the
+host's default icon. The follow-up check decodes the new icon separately.
+A second local stage built with the same site command in a new directory,
+`.local/skillpak-lab/site-03`, served 13 assets. A loopback server delayed
+each request for `game.js` by 650 ms. The revised browser command passed
+the map entry and the entire campaign under that delay. Both the original
+site and this follow-up retained the course ZIP digest above.
+
 ## Remaining evidence
 
-Recheck the public site after deployment. Classroom use, a second
+Classroom use, a second
 instructor's judgment on the defenses, physical touch devices and retention
 a week later remain open. A solved short answer is not a proof check.
 No change to a reviewed lesson, reader ID or stored course flag is intended.
