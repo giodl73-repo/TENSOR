@@ -25,6 +25,8 @@ assess a fresh case and trace what an answer relies on.
    scorecard. Keep the [lesson gate](lesson-rubric.md) and the 29/32 target
    mean for a new volume. Use the pilot to decide whether simpler links,
    a revised explanation or a new lesson serves the reader best.
+   Start with the [graduate proposal](docs/proposals/graduate/README.md)
+   and test the first ten objectives before admitting another unit.
 4. **Review research claims.** Recheck the finite-field and unitary conventions,
    the descent and the hypotheses of the transfer independently. Keep
    revisions for gln and openai/math explicit. Record any separate Lean build,

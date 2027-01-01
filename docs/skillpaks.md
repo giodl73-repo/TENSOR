@@ -66,6 +66,14 @@ eclipse dial joins your five keepsakes. For a fresh defense, ask a partner
 to hold pages 5–8 of [Defend the probes](../output/pdf/defend-the-probes.pdf)
 until you have written down the prediction and the reason for it.
 
+### Preview after Black IV
+
+The [graduate proposal](proposals/graduate/README.md) sketches Levels 25–60.
+Try [the stripe preview](proposals/graduate/index.html) or mark the
+[printable record](../output/pdf/graduate-roadmap.pdf) on page 12.
+The proposed belts take four, six or eight stripes. The live pilot still
+ends at Level 24. The preview leaves your character and XP alone.
+
 ### Solo, with a party or in class
 
 Use **Character → Edit character** to pick a class. Scouts begin with

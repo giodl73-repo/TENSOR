@@ -314,6 +314,15 @@ last one. Have a partner change one input without naming the new method.
 Ask the student to choose a test again and explain whether the original
 argument still works.
 
+## A proposed graduate sequence
+
+After [1100](workshop-defend-the-probes.html), what if even infinitely many
+trace measurements cannot distinguish two actions? The [graduate plan](docs/proposals/graduate/README.md)
+starts with that problem and ends with an independent defense. Explore
+[the map of proposed lessons 1101–2000](docs/proposals/graduate/index.html)
+or use the [print guide and stripe record](output/pdf/graduate-roadmap.pdf).
+The current course and campaign still end at lesson 1100 and Level 24.
+
 ## Where more study would help
 
 Students who can handle the workshops can begin guided reading. Choose further work according to the argument a reader wants to follow. For rank geometry, develop proofs about projective varieties and their defining ideals. For the geometry of shtukas, study schemes, sheaves and cohomology beyond the worked curve and graph models. For the analytic side of Langlands, develop complex analysis, harmonic analysis and representations of local groups. For the tensor preprints, keep a record of norms, places, allowed local maps, asymptotic quantifiers and exact source statements. Test a claim on a new example before enlarging the glossary.
