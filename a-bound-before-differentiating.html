@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>832 · When does a parameter count actually rule out a rank? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-84">Volume IX</a>
+<a href="curriculum.html#unit-84">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 832 · Test a predicted dimension by tangent spaces</p>
+<h1>When does a parameter count actually rule out a rank?</h1>
+<p>If I give you 27 independent numbers, could you encode them with three products? Could you do it with four? The same counting argument has a decisive answer to only one of these questions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-secant-tangents.html#expected-secant-dimension">Expected dimension of a secant cone</a></p>
+<p>Work over C and let S be the cone of pure products together with zero. The r-th secant cone Σᵣ is the Zariski closure of sums of r elements of S. Closure here means keeping all common polynomial equations, including at limits where a particular presentation may fail. Its points have <a href="concepts/book-tensor-rank-lab.html#border-rank">border rank</a> at most r. A general tensor means one in a specified nonempty Zariski open set.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The middle column counts free coordinates on the product of r pivot charts. Ask what follows from a shortfall and whether an excess forces surjectivity." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two dimensions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">r</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inputs</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ambient</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">14</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">27</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">21</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">27</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">28</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">27</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">35</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">27</text>
+</svg>
+<figcaption>The middle column counts free coordinates on the product of r pivot charts. Ask what follows from a shortfall and whether an excess forces surjectivity.</figcaption>
+</figure>
+<h2>What is the maximum dimension of the image closure?</h2>
+<p class="math" data-tex-display="\dim\Sigma_r\leq\min(7r,27)" style="--fit:10.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>dim</mi><mo>⁡</mo><msub><mi mathvariant="normal">Σ</mi><mi>r</mi></msub><mo>≤</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>7</mn><mi>r</mi><mo separator="true">,</mo><mn>27</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dim\Sigma_r\leq\min(7r,27)</annotation></semantics></math></span></p>
+<p>Use that the dimension of an irreducible affine variety equals the number of algebraically independent rational coordinates in its function field. Apply this to the coordinate functions of addition. Why is it legitimate to use just one dense choice of charts?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The cone is irreducible, since it is the image of the product parametrization from an affine space and the rank-at-most-one condition is closed by the unfolding minors. Each nonempty <a href="concepts/book-secant-tangents.html#pure-tensor-affine-chart">pivot chart</a> is dense. The product of r such charts is dense in Sʳ, so a polynomial vanishing on their sums vanishes on all sums by pullback.</p>
+<p>Every coordinate of the sum is a rational function in 7r independent variables on the product chart. Consequently at most 7r can be algebraically independent, and the target has only 27 coordinates. Three terms leave at least six conditions in codimension. At four the bound coincides with the ambient dimension and gives no affirmative conclusion.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="At r=3 a proper closed set cannot contain a general tensor. At r=4 the word “at most” still matters." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Interpret the bound</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3 products</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">21</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">at most</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 products</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">27</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">at most</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all tensors</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">27</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">exactly</text>
+</svg>
+<figcaption>At r=3 a proper closed set cannot contain a general tensor. At r=4 the word “at most” still matters.</figcaption>
+</figure>
+</details>
+<p class="reason">Even if a secant cone fills its ambient space, individual points may require more actual terms. Use a pencil of two matrices to see how this happens.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For tensors of size 2 by 3 by 4, compute the number of independent parameters per nonzero product. Determine the first r for which the dimension bound permits filling. Can a matrix unfolding improve that condition? Try the same comparison in size 2 by 2 by 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Remove two scaling freedoms from the sum of the three sizes. Then use the largest axis as a row index.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are 2+3+4−2=7 parameters. Since 3·7&lt;24≤4·7 the first permitted r is four. A generic 4 by 6 unfolding has rank four, so its necessary condition is also four. It gives no improvement here. In 2 by 2 by 5 the dimension test permits three, while the generic 5 by 4 unfolding forces four.</p>
+<p class="answer-note">An upper bound on the dimension of a family gives a lower bound for a general border rank. It does not exclude a named special tensor unless we also have an equation or another test at that tensor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1812.10267#page=4">Alessandra Bernardi and coauthors · The Hitchhiker Guide to Secant Varieties and Tensor Decomposition, Segre varieties and tensor rank</a>
+<a href="https://arxiv.org/pdf/1812.10267#page=45">Alessandra Bernardi and coauthors · The Hitchhiker Guide to Secant Varieties and Tensor Decomposition, secants of Segre varieties</a></p>
+<div class="book-links">
+
+<a href="seven-coordinates-for-a-product.html">Previous · 831 · Where did two of the nine parameters go?</a>
+<a href="a-pencil-at-the-boundary.html">Next · 833 · Which rank jumps when two eigenvectors merge?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

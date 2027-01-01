@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>808 · Why does the exceptional line have self-intersection minus two? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-81">Volume IX</a>
+<a href="curriculum.html#unit-81">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 808 · Draw the space of two successive modifications</p>
+<h1>Why does the exceptional line have self-intersection minus two?</h1>
+<p>A drawing of a line collapsed to a point hides an integer. To find it, carry a single nonzero displacement along the line and see what happens near infinity. The answer will also tell us when an intersection pairing can be inverted.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-modifications.html#exceptional-normal-degree">Normal degree of the exceptional projective line</a></p>
+<p>On the <a href="concepts/book-two-modifications.html#incidence-resolution">incidence surface</a> write ℓ=span(1,z) and A(x,y)=s(y−zx)(1,z). In the other chart ℓ=span(w,1), write A(x,y)=r(x−wy)(w,1). The exceptional curve E is s=0 or r=0. The normal line records displacements transverse to E modulo motions along it. Use the surface intersection formula E·E=degree of the normal line bundle.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The matrix is a scalar times a column times a row. On the overlap compare both factors before translating the scalar." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two descriptions on an overlap</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">chart</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">line</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">row</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">z</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, z)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(−z, 1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(w, 1)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, −w)</text>
+</svg>
+<figcaption>The matrix is a scalar times a column times a row. On the overlap compare both factors before translating the scalar.</figcaption>
+</figure>
+<h2>How does a transverse coordinate change?</h2>
+<p class="math" data-tex-display="w=1/z,\qquad r=-z^2s" style="--fit:9.11cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo separator="true">,</mo><mspace width="2em"/><mi>r</mi><mo>=</mo><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi>s</mi></mrow><annotation encoding="application/x-tex">w=1/z,\qquad r=-z^2s</annotation></semantics></math></span></p>
+<p>Derive the change by evaluating both formulas on (0,1). Check it agrees with the rule for one-forms. Give the divisor of the rational section s=1 and use the <a href="concepts/book-gluing-proofs.html#twisting-line-bundle">degree convention</a> to find the intersection.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first expression gives s(1,z). The second gives −rw(w,1)=−rw²(1,z). Equating coefficients gives the displayed rule. It acts on normal displacements by the same formula because the derivative in z of −z²s is zero at s=0. For differentials dz=−w⁻²dw, so s dz has exactly these two coefficients.</p>
+<p>The section s=1 has no zero or pole on the finite chart. In the other chart r=−1/w², a double pole. Its degree is −2, so E·E=−2. The associated one-by-one intersection matrix is invertible over Q. Its reduction modulo two is zero.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The exponent describes a pole in the new variable. Looking only at the positive exponent of z would reverse the sign." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Track a unit displacement</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">s = 1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1/w²</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">switch</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">at w = 0</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">order</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">normal line</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">degree</text>
+</svg>
+<figcaption>The exponent describes a pole in the new variable. Looking only at the positive exponent of z would reverse the sign.</figcaption>
+</figure>
+</details>
+<p class="reason">Local coordinates tell us what happens near the exceptional point. To recover the whole composition we must add the cyclic charts outside this neighborhood.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For s=z³ give all zeros and poles on the projective line. Compute the self-intersection again. Explain why the zero section in the product P¹×A¹ would give a different answer.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The two section coefficients differ by −z². A polynomial can have a pole in the chart at infinity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There is a zero of order three at zero and r=−1/w⁵ gives a pole of order five at infinity. Thus 3−5=−2. In the product a constant nonzero displacement is available globally, with degree zero. An identical list of fiber dimensions would miss this distinction.</p>
+<p class="answer-note">We used the normal-bundle intersection formula over C. Reducing an integer intersection matrix modulo two is an operation on coefficients. It does not change the base surface to characteristic two.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=1">Catharina Stroppel · Springer fibers, the rank-two example</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=27">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, minuscule and quasi-minuscule varieties</a></p>
+<div class="book-links">
+
+<a href="put-the-line-back.html">Previous · 807 · How does a forgotten line resolve the vertex?</a>
+<a href="a-polynomial-for-forgetting.html">Next · 809 · Which part of a point count disappears on forgetting a step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

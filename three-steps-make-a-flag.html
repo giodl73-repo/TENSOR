@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>821 · What replaces the middle line after a third step? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 821 · Find multiplicity spaces in a third step</p>
+<h1>What replaces the middle line after a third step?</h1>
+<p>A third modification adds one more choice. A list of two lines would forget how the choices fit together. Reconstruct a single object containing both intermediate lattices and show how an arrow on the quotient restricts it.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#springer-flag">A full flag lowered by a nilpotent operator</a></p>
+<p>Let L=k[[t]]ʳ and fix N⊂L of colength three. Put D=L/N and let T be multiplication by t. A chain L⊃M₁⊃M₂⊃N of length-one steps gives U=M₂/N and P=M₁/N. The <a href="concepts/book-two-modifications.html#intermediate-lattice-fiber">one-line case</a> suggests looking for U in a kernel. Now a plane must fit around that line. A full flag here means zero inside U inside P inside D.</p>
+<figure>
+<svg viewBox="0 0 400 374" role="img" aria-label="The dot strings show bases in which the operator moves each vector one place left or kills it. The final row requires at least three generators of the quotient." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Three forms for T</text>
+<rect x="17" y="44" width="366" height="55" rx="5" fill="#fcfbf2"/>
+<text x="32" y="77.5" font-size="16" fill="#133830" text-anchor="start" font-weight="650">cyclic</text>
+<circle cx="166" cy="71" r="9" fill="#a44320"/>
+<line x1="205" y1="71" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="66.03" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="75.97" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="217" cy="71" r="9" fill="#08614e"/>
+<line x1="256" y1="71" x2="231" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="239.68" y1="66.03" x2="231" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="239.68" y1="75.97" x2="231" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="268" cy="71" r="9" fill="#08614e"/>
+<rect x="17" y="109" width="366" height="98" rx="5" fill="#fcfbf2"/>
+<text x="32" y="164" font-size="16" fill="#133830" text-anchor="start" font-weight="650">mixed</text>
+<circle cx="166" cy="136" r="9" fill="#a44320"/>
+<line x1="205" y1="136" x2="180" y2="136" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="131.03" x2="180" y2="136" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="140.97" x2="180" y2="136" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="217" cy="136" r="9" fill="#08614e"/>
+<circle cx="166" cy="179" r="9" fill="#a44320"/>
+<rect x="17" y="217" width="366" height="141" rx="5" fill="#fcfbf2"/>
+<text x="32" y="293.5" font-size="16" fill="#133830" text-anchor="start" font-weight="650">zero</text>
+<circle cx="166" cy="244" r="9" fill="#a44320"/>
+<circle cx="166" cy="287" r="9" fill="#a44320"/>
+<circle cx="166" cy="330" r="9" fill="#a44320"/>
+</svg>
+<figcaption>The dot strings show bases in which the operator moves each vector one place left or kills it. The final row requires at least three generators of the quotient.</figcaption>
+</figure>
+<h2>What makes the flag correspond to allowed steps?</h2>
+<p class="math" data-tex-display="TD\subseteq P,\quad TP\subseteq U,\quad TU=0" style="--fit:7.64cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>D</mi><mo>⊆</mo><mi>P</mi><mo separator="true">,</mo><mspace width="1em"/><mi>T</mi><mi>P</mi><mo>⊆</mo><mi>U</mi><mo separator="true">,</mo><mspace width="1em"/><mi>T</mi><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">TD\subseteq P,\quad TP\subseteq U,\quad TU=0</annotation></semantics></math></span></p>
+<p>Prove the rule by lifting a flag to submodules. For one string of length three show that both subspaces are forced. Decide why T=0 cannot occur in a three-step quotient starting at rank two.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A length-one step means t sends each lattice into the next. Passing to D gives the three displayed conditions. Conversely the conditions imply stability of every subspace under T, hence under every series because T³=0. Lifting the plane and line gives lattices of the required colengths. The flags constitute a Springer fiber, a closed variety since these inclusion tests are algebraic.</p>
+<p>On a <a href="concepts/book-spectral-lab.html#nilpotent-action">single string</a> the image TD is already a plane and the kernel a line. Both must be used. For T=0 the space D would be a quotient of L/tL. Two generators cannot supply dimension three.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The first subspace in the flag comes from the last lattice before N. Reversing the order would confuse a one-dimensional subspace with a one-dimensional quotient." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the chain upward</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">N</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide out</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">M₂</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">U</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">M₁</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">P</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">L</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+</svg>
+<figcaption>The first subspace in the flag comes from the last lattice before N. Reversing the order would confuse a one-dimensional subspace with a one-dimensional quotient.</figcaption>
+</figure>
+</details>
+<p class="reason">A string of length two plus a lone dot is the first case with a choice inside a choice. Its flag variety will break into two curves which meet exactly once.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>With T=0 over three elements and r=3, count the flags. Now take one string of length three in the same dimension. Count the flags again and give the matrices of T on each of the three successive quotients.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Choose a line first and count lines in the quotient by it. On each one-dimensional factor the lowering condition leaves only one map.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are (27−1)/2=13 lines and (9−1)/2=4 choices of plane through each, giving 52 flags. The single string has one flag. Each of its three successive one-dimensional quotients has zero matrix. Those same three zero matrices also occur for T=0.</p>
+<p class="answer-note">Identical actions on successive quotients need not reconstruct the operator on the whole space. The extension between those quotients changes the space of compatible flags.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=5">Catharina Stroppel · Springer fibers, Jordan forms and components</a>
+<a href="https://arxiv.org/pdf/0712.0349#page=59">de Cataldo and Migliorini · The decomposition theorem, the Springer resolution and flags</a></p>
+<div class="book-links">
+
+<a href="workshop-where-the-extra-q-goes.html">Previous · 820 · Workshop · Recover a tensor square from a path count</a>
+<a href="two-lines-of-flags.html">Next · 822 · How can a fiber have two parts but stay connected?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

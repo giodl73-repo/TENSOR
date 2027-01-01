@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>879 · Which losses grow when two indices move apart? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-7">Tensors and geometry path · 27 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 876 · Why is the diagonal of a tensor product out of order?" href="multiply-the-depth-lists.html#convolution-track">Previous · 876</a>
+<a aria-label="Next on the Tensors and geometry path · 880 · Workshop · Restore the diagonal from two readings" href="workshop-restore-the-diagonal.html#convolution-track">Next · 880</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 879 · Recover a matrix comparison at every scale</p>
+<h1>Which losses grow when two indices move apart?</h1>
+<p>Changing a placement need not change a single coefficient. Does the loss always grow as the sites separate? Two matrices with the same total depth can behave very differently throughout the motion.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#distance-loss-derivative">Derivative of prime loss with respect to distance</a></p>
+<p>Fix a prime p, scale λ &gt; 0 and positive Smith factors dⱼ. Put aⱼ = λ ordₚ(dⱼ) ln p. At distance w &gt; 0 the <a href="concepts/book-adelic-loss.html#soft-direct-sum">direct-sum rule</a> gives loss D(w) = w ln(r/U), where U = ∑ exp(−aⱼ/w). Normalize the summands of U to probabilities tⱼ.</p>
+<figure>
+<svg viewBox="0 0 400 301" role="img" aria-label="The scale is one. The vertical axis shows the loss. At distance zero the combined leg is treated as a vector." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A changing distance at prime two</text>
+<line x1="64" y1="206" x2="370" y2="206" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="211" font-size="16" fill="#48695d" text-anchor="end">0</text>
+<line x1="64" y1="133.5" x2="370" y2="133.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="138.5" font-size="16" fill="#48695d" text-anchor="end">0.35</text>
+<line x1="64" y1="61" x2="370" y2="61" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="66" font-size="16" fill="#48695d" text-anchor="end">0.7</text>
+<line x1="64" y1="50" x2="64" y2="206" stroke="#48695d" stroke-width="1.4"/>
+<line x1="64" y1="206" x2="370" y2="206" stroke="#48695d" stroke-width="1.4"/>
+<text x="64" y="228" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<text x="115" y="228" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<text x="166" y="228" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<text x="217" y="228" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<text x="268" y="228" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<text x="319" y="228" font-size="15" fill="#48695d" text-anchor="middle">5</text>
+<text x="370" y="228" font-size="15" fill="#48695d" text-anchor="middle">6</text>
+<polyline points="64,206 66.55,198.82 69.1,191.64 71.65,184.47 74.2,177.32 76.75,170.31 79.3,163.53 81.85,157.11 84.4,151.12 86.95,145.57 89.5,140.49 92.05,135.84 94.6,131.61 97.15,127.75 99.7,124.24 102.25,121.04 104.8,118.11 107.35,115.43 109.9,112.98 112.45,110.72 115,108.64 117.55,106.72 120.1,104.95 122.65,103.3 125.2,101.77 127.75,100.34 130.3,99.01 132.85,97.77 135.4,96.6 137.95,95.51 140.5,94.48 143.05,93.51 145.6,92.59 148.15,91.73 150.7,90.91 153.25,90.14 155.8,89.41 158.35,88.71 160.9,88.05 163.45,87.42 166,86.82 168.55,86.24 171.1,85.7 173.65,85.17 176.2,84.67 178.75,84.19 181.3,83.74 183.85,83.29 186.4,82.87 188.95,82.46 191.5,82.07 194.05,81.7 196.6,81.34 199.15,80.99 201.7,80.65 204.25,80.33 206.8,80.01 209.35,79.71 211.9,79.42 214.45,79.13 217,78.86 219.55,78.6 222.1,78.34 224.65,78.09 227.2,77.85 229.75,77.62 232.3,77.39 234.85,77.17 237.4,76.95 239.95,76.75 242.5,76.55 245.05,76.35 247.6,76.16 250.15,75.97 252.7,75.79 255.25,75.61 257.8,75.44 260.35,75.28 262.9,75.11 265.45,74.95 268,74.8 270.55,74.65 273.1,74.5 275.65,74.35 278.2,74.21 280.75,74.08 283.3,73.94 285.85,73.81 288.4,73.68 290.95,73.56 293.5,73.43 296.05,73.31 298.6,73.2 301.15,73.08 303.7,72.97 306.25,72.86 308.8,72.75 311.35,72.64 313.9,72.54 316.45,72.44 319,72.34 321.55,72.24 324.1,72.15 326.65,72.05 329.2,71.96 331.75,71.87 334.3,71.78 336.85,71.69 339.4,71.61 341.95,71.53 344.5,71.44 347.05,71.36 349.6,71.28 352.15,71.2 354.7,71.13 357.25,71.05 359.8,70.98 362.35,70.91 364.9,70.83 367.45,70.76 370,70.69" fill="none" stroke="#08614e" stroke-width="2.8"/>
+<circle cx="64" cy="206" r="3.8" fill="#08614e"/>
+<circle cx="115" cy="108.64" r="3.8" fill="#08614e"/>
+<circle cx="166" cy="86.82" r="3.8" fill="#08614e"/>
+<circle cx="217" cy="78.86" r="3.8" fill="#08614e"/>
+<circle cx="268" cy="74.8" r="3.8" fill="#08614e"/>
+<circle cx="319" cy="72.34" r="3.8" fill="#08614e"/>
+<circle cx="370" cy="70.69" r="3.8" fill="#08614e"/>
+<text x="115" y="285" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">orders 0 and 2</text>
+<polyline points="64,62.42 66.55,62.42 69.1,62.42 71.65,62.42 74.2,62.42 76.75,62.42 79.3,62.42 81.85,62.42 84.4,62.42 86.95,62.42 89.5,62.42 92.05,62.42 94.6,62.42 97.15,62.42 99.7,62.42 102.25,62.42 104.8,62.42 107.35,62.42 109.9,62.42 112.45,62.42 115,62.42 117.55,62.42 120.1,62.42 122.65,62.42 125.2,62.42 127.75,62.42 130.3,62.42 132.85,62.42 135.4,62.42 137.95,62.42 140.5,62.42 143.05,62.42 145.6,62.42 148.15,62.42 150.7,62.42 153.25,62.42 155.8,62.42 158.35,62.42 160.9,62.42 163.45,62.42 166,62.42 168.55,62.42 171.1,62.42 173.65,62.42 176.2,62.42 178.75,62.42 181.3,62.42 183.85,62.42 186.4,62.42 188.95,62.42 191.5,62.42 194.05,62.42 196.6,62.42 199.15,62.42 201.7,62.42 204.25,62.42 206.8,62.42 209.35,62.42 211.9,62.42 214.45,62.42 217,62.42 219.55,62.42 222.1,62.42 224.65,62.42 227.2,62.42 229.75,62.42 232.3,62.42 234.85,62.42 237.4,62.42 239.95,62.42 242.5,62.42 245.05,62.42 247.6,62.42 250.15,62.42 252.7,62.42 255.25,62.42 257.8,62.42 260.35,62.42 262.9,62.42 265.45,62.42 268,62.42 270.55,62.42 273.1,62.42 275.65,62.42 278.2,62.42 280.75,62.42 283.3,62.42 285.85,62.42 288.4,62.42 290.95,62.42 293.5,62.42 296.05,62.42 298.6,62.42 301.15,62.42 303.7,62.42 306.25,62.42 308.8,62.42 311.35,62.42 313.9,62.42 316.45,62.42 319,62.42 321.55,62.42 324.1,62.42 326.65,62.42 329.2,62.42 331.75,62.42 334.3,62.42 336.85,62.42 339.4,62.42 341.95,62.42 344.5,62.42 347.05,62.42 349.6,62.42 352.15,62.42 354.7,62.42 357.25,62.42 359.8,62.42 362.35,62.42 364.9,62.42 367.45,62.42 370,62.42" fill="none" stroke="#a44320" stroke-width="2.8"/>
+<circle cx="64" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="115" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="166" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="217" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="268" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="319" cy="62.42" r="3.8" fill="#a44320"/>
+<circle cx="370" cy="62.42" r="3.8" fill="#a44320"/>
+<text x="285" y="285" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">orders 1 and 1</text>
+<text x="213" y="252" font-size="16" fill="#133830" text-anchor="middle">width at scale 1</text>
+</svg>
+<figcaption>The scale is one. The vertical axis shows the loss. At distance zero the combined leg is treated as a vector.</figcaption>
+</figure>
+<h2>Can the derivative ever be negative?</h2>
+<p class="math" data-tex-display="D&#x27;(w)=\sum_j t_j\ln(rt_j)" style="--fit:10.47cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>t</mi><mi>j</mi></msub><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>r</mi><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D&#x27;(w)=\sum_j t_j\ln(rt_j)</annotation></semantics></math></span></p>
+<p>Differentiate and substitute ln tⱼ = −aⱼ/w − ln U. Use ln x ≤ x − 1 with x = 1/(rtⱼ) to check the sign. Find the limits at zero and infinity.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Differentiating gives ln(r/U) − ∑tⱼaⱼ/w, the stated expression. The logarithm inequality gives −tⱼ ln(rtⱼ) ≤ 1/r − tⱼ. Summing shows D′ ≥ 0. Equality requires each tⱼ = 1/r, equivalent to equal orders.</p>
+<p>As w decreases to zero factor exp(−min aⱼ/w) out of U. The remaining sum lies between one and r, so the limit is min aⱼ. This agrees with the single-site loss from the least valuation. As w grows, set u = 1/w and use the <a href="concepts/book-prime-loss.html#prime-loss-slope">slope at zero</a> of ln(r/∑ exp(−uaⱼ)). Its value at u = 0 is zero, giving the limit ∑aⱼ/r for D.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first column of limiting losses uses minima and the second uses means. A common shift moves the two limits together." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the endpoints of the motion</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">orders</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">w near zero</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w large</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0 and 2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">ln 2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 and 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">ln 2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">ln 2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 and 3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">ln 2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2 ln 2</text>
+</svg>
+<figcaption>The first column of limiting losses uses minima and the second uses means. A common shift moves the two limits together.</figcaption>
+</figure>
+</details>
+<p class="reason">An entire family of distance tests has revealed no more orders than the scale curve, because each positive distance evaluation is a rescaled reading. The last problem combines both controls.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p = 3 with orders 0,1,2 and λ = 2 find the two limiting losses. Compute D(2) exactly and compare it with D(1) without using rounded logarithms.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At w = 2 the three weights are 1,1/3,1/9. At w = 1 use their squares or the strict derivative test.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The minimum is zero and the mean is 2 ln 3. At distance two the loss is 2 ln(27/13). It strictly exceeds D(1) = ln(243/91) since the three weights differ, so the derivative is positive throughout the interval.</p>
+<p class="answer-note">The limits rely on a fixed finite list of positive factors. Moving legs of a tensor with three separate sites requires another argument. A general tensor has no corresponding Smith list.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=3">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Theorem 1.3 and its quantifiers</a></p>
+<div class="book-links">
+<a href="move-the-two-legs.html">Review · 474 · What if the same matrix occupies a longer segment?</a>
+<a href="identify-the-equality-matrices.html">Previous · 878 · Which integer matrices pay the exact strengthened price?</a>
+<a href="workshop-restore-the-diagonal.html">Next · 880 · Workshop · Restore the diagonal from two readings</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

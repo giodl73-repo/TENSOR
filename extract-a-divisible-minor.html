@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>863 · What survives the row expansion of a minor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 863 · Bound a matrix approximation with two kinds of error</p>
+<h1>What survives the row expansion of a minor?</h1>
+<p>A divisible error can have full matrix rank. But filling many missing directions with divisible rows leaves a detectable factor in every nonzero minor. Can the denominators in the other rows erase it?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#mixed-row-divisibility">Divisibility of a minor assembled from two row types</a></p>
+<p>Select a nonzero minor D of order s in B = Z₀ + G₀. Such a minor exists by the <a href="concepts/book-two-errors.html#kernel-error-inequality">positive rank</a> of B. Restricting the whole matrix Z to this block and these rows and columns can only decrease its rank R. Assume R ≤ s. Expand the chosen determinant by choosing the Z or G part separately in each row.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Take q = 2, b = 1 and R = 1. In the row with j = 1 there are three choices of the Z row. Why can all three be tested using the same power of two?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three rows and two budgets</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">Z rows j</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G rows</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">exponent</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">vanish</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">vanish</text>
+</svg>
+<figcaption>Take q = 2, b = 1 and R = 1. In the row with j = 1 there are three choices of the Z row. Why can all three be tested using the same power of two?</figcaption>
+</figure>
+<h2>Which common factor remains after addition?</h2>
+<p class="math" data-tex-display="|D|\ge 2^{q(s-R)-bR}" style="--fit:12.38cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>D</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><msup><mn>2</mn><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>R</mi><mo stretchy="false">)</mo><mo>−</mo><mi>b</mi><mi>R</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|D|\ge 2^{q(s-R)-bR}</annotation></semantics></math></span></p>
+<p>For a fixed choice of j rows from Z, show why the mixed determinant vanishes if j exceeds R. Otherwise factor one power from each row. Explain why cancellation between the nonzero terms cannot weaken the estimate on this nonzero D.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>More than R rows from Z are already dependent on the chosen columns. The same linear dependence holds within the mixed matrix. For a surviving term, factor 2⁻ᵇ from each of its j rows of the first kind and 2ᑫ from each of its other rows. The remaining determinant is integral. The exponent q(s−j) − bj decreases with j, so j = R gives a common factor.</p>
+<p>Dividing the whole sum by that common factor gives an integer. As D is nonzero, this integer has ordinary absolute value at least one. Even a negative exponent gives a valid dyadic lower bound. This is where <a href="concepts/number-fields-and-representations.html#p-adic-valuation">valuation</a> data becomes a statement about real size.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Only the choice Z,G,G contributes in this example. It has the least permitted exponent. The estimate allows other choices to cancel." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A sharp three-row example</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Z₀</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="53" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">G₀</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="346" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Only the choice Z,G,G contributes in this example. It has the least permitted exponent. The estimate allows other choices to cancel.</figcaption>
+</figure>
+</details>
+<p class="reason">We have a lower bound that grows rapidly with the number of directions missing from Z. To force R to be large, find an upper bound for the same determinant using only the real error.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let s = 5, R = 3, b = 2 and q = 2. Find the common exponent and the resulting lower bound on a nonzero minor. Give a diagonal split attaining the bound. Why is summing the absolute values of all expansion terms unnecessary?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Fill the first three diagonal entries with the smallest positive permitted Z value. Use the smallest positive permitted G value on the rest.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The exponent is 2·2 − 2·3 = −2, so the bound is 1/4. Take the first three entries equal to 1/4 from Z and the last two equal to 4 from G. Their product is 1/4. An integer multiple argument controls the signed sum itself.</p>
+<p class="answer-note">A zero minor also satisfies the divisibility statement. Choosing a nonzero one before the expansion is essential for the ordinary lower bound.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="price-a-kernel-direction.html">Previous · 862 · Why does each missing direction cost one squared unit?</a>
+<a href="a-minor-under-a-norm-budget.html">Next · 864 · What controls a determinant when the minor is off center?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

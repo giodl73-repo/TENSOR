@@ -11,6 +11,18 @@ The [seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–
 
 Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
 
+## Volume IX and the tensors and geometry path
+
+Use [Defend the three legs](output/pdf/defend-the-three-legs.pdf) with the [32-lesson path](convolution-path.html) or the [full volume](convolution-book.html). Give the four student sheets without the key. Ask for a calculation and an explanation of why the calculation is relevant, particularly at the transition from B to D.
+
+- **Geometry.** Replace a path count by the number of endpoints. Ask which fiber accounts for the discrepancy. Record separately whether a reader can make the split using complex geometry with rational coefficients and explain the issue at two.
+- **Rank.** Give the student a general dimension calculation and ask for evidence concerning the particular determinant. In the four-copy experiment try the paired test in addition to all 24 displayed words. Why can addition reduce rank?
+- **Sources.** Read Theorem 2.1 of *Arithmetic tensor geometry* with [865](close-the-two-error-bound.html). Compare Theorem 1.3 of *Simultaneous adelic comparison* with [883](support-and-average.html). The derivation in [897](lift-a-large-minor.html) uses the axioms and a separate dimension estimate. It is a worked argument for the specified arrays. The guide's question on equivalence of arithmetic tensor curves concerns more structure.
+- **Independent examples.** Run `python projects/tensor/check_convolution.py`. It enumerates planes and flags, tests tangent spans, constructs the two nine-row matrices and checks the prime bounds and equality criterion on all nonzero two-by-three arrays with entries from −2 to 2. The final calculations reduce binary contractions independently of the browser.
+- **Reader evidence needed.** Time the four exam sections. For readers who used the shorter path, compare attempts at D2 before and after working through 896–898. Ask a specialist to check the limit argument and a second marker to score D3.
+
+The 100 editorial scores average 30.37/32 with a minimum of 29. The volume includes 230 illustrations, 30 experiments and ten eight-point workshops. Classroom transfer and external mathematical review remain open.
+
 ## Volume VIII and the spectra path
 
 Give the four student sheets of [Defend the spectrum](output/pdf/defend-the-spectrum.pdf) after the [spectra path](spectra-path.html) or [the full volume](spectra-book.html). Keep a copy of the first diagram the student draws for the two-step question. Compare their explanation of the central term with the marker's answer before looking at numerical slips.

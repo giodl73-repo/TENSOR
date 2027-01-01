@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recover a matrix comparison at every scale · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 900 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume IX · Unit 88</p>
+<h1>Recover a matrix comparison at every scale</h1>
+<p>The top determinantal divisor controls a family of loss curves. Their initial slopes, distant tails and exact digits reveal different parts of the Smith list.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../convolution-book.html#unit-88">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="determinantal-divisor">
+<h3>Determinantal divisors</h3>
+<p>For an integer matrix of rank r, Δₖ is the positive greatest common divisor of the order k minors for 1 ≤ k ≤ r, with Δ₀ = 1. The positive Smith factors satisfy dₖ = Δₖ/Δₖ₋₁. Unimodular changes preserve each Δₖ.</p>
+<p class="illustration">Rows (2,4,0) and (0,6,6) give minors 12,12,24 in column order 12,13,23. Their gcd is 12, the entries have gcd 2 and the Smith factors are 2,6.</p>
+<p><a href="../divisors-of-rectangular-minors.html">Apply it · 871 · What replaces the determinant of a rectangular matrix?</a></p>
+</article>
+<article class="card" id="rectangular-loss-bound">
+<h3>Prime loss bound for an integer matrix</h3>
+<p>For a nonzero integer matrix T of rank r at unit separation, the sum of the prime losses at scale λ is at most (λ/r) ln Δᵣ and hence at most λ ln(‖T‖F/√r). This strengthens the opening comparison by retaining the mean-square factor.</p>
+<p class="illustration">On Smith factors 2 and 6 at scale one, the two losses are ln 2 and ln(3/2). The sum ln 3 lies below ln √12. Only two and three divide the top determinantal divisor.</p>
+<p><a href="../count-all-primes-in-one-minor.html">Apply it · 872 · Can a single minor pay for every prime?</a></p>
+</article>
+<article class="card" id="prime-loss-slope">
+<h3>Slope and curvature of prime loss</h3>
+<p>For depths aⱼ = ordₚ(dⱼ) ln p at unit distance, the derivative of prime loss with respect to scale is the weighted mean of the depths with weights proportional to exp(−λaⱼ). The second derivative is minus their weighted variance. The slope at zero is the ordinary average depth.</p>
+<p class="illustration">The two depth lists (0,2 ln 2) and (ln 2,ln 2) have equal mean. The first gives a strictly concave loss curve and the second a straight line.</p>
+<p><a href="../the-slope-at-zero.html">Apply it · 873 · Which scale makes the linear bound sharp?</a></p>
+</article>
+<article class="card" id="smith-order-polynomial">
+<h3>Order polynomial at a prime</h3>
+<p>For the nonzero Smith list at p, F(X) = ∑ X raised to ordₚ(dⱼ). Its coefficient at degree k counts the factors with exact order k. At unit separation the loss at scale λ determines the value of F at p raised to −λ if the rank is known. For an integer B greater than the rank, F(1/B) has the counts as its terminating base B digits.</p>
+<p class="illustration">Take orders 0,1,1,3 and B = 5. The value 1 + 2/5 + 1/125 has digits 1.201 in base five. The missing degree two appears as an internal zero.</p>
+<p><a href="../decode-the-order-polynomial.html">Apply it · 874 · Can one exact measurement recover every depth?</a></p>
+</article>
+<article class="card" id="loss-intercept">
+<h3>Large-scale slope and intercept of prime loss</h3>
+<p>Let h be the minimum order among r positive Smith factors at a prime p, attained m times. At unit separation, subtracting λh ln p from the loss leaves a term tending to ln(r/m) as λ grows. Even if reduction has rank zero, the least positive depth and its multiplicity remain visible.</p>
+<p class="illustration">Orders (2,2,5) at three give loss 2λ ln 3 + ln(3/2) − ln(1 + 3 raised to −3λ divided by two). Its distance below the limiting line shrinks by a factor tending to 1/27 per unit of scale.</p>
+<p><a href="../the-first-surviving-depth.html">Apply it · 875 · What does a loss curve reveal when every direction vanishes?</a></p>
+</article>
+<article class="card" id="smith-depth-convolution">
+<h3>Convolution of prime orders under a matrix tensor product</h3>
+<p>At each prime the orders of the positive Smith factors of a Kronecker product are the pairwise sums of orders, with multiplicity. Thus its order polynomial is the product of the two order polynomials. Sorting is carried out at each prime separately.</p>
+<p class="illustration">The diagonal entries 1,6,10,60 rearrange arithmetically into Smith factors 1,2,30,60. Sorting the original four numbers by size would leave the incomparable entries 6 and 10.</p>
+<p><a href="../multiply-the-depth-lists.html">Apply it · 876 · Why is the diagonal of a tensor product out of order?</a></p>
+</article>
+<article class="card" id="block-loss-mixture">
+<h3>Combining prime losses across blocks</h3>
+<p>For a block diagonal sum of two nonzero integer matrices with ranks r and s, the exponential of minus the prime loss is the rank-weighted average of the two such exponentials. Duplicating a block preserves the entire loss curve. Tensoring the same block with itself doubles the loss.</p>
+<p class="illustration">At prime two and unit scale, blocks (1) and diag(4,4) have normalized readings 1 and 1/4. The combined reading is (1 + 2/4)/3 = 1/2, giving loss ln 2.</p>
+<p><a href="../duplicate-a-matrix-block.html">Apply it · 877 · What can every scale miss about the size of a matrix?</a></p>
+</article>
+<article class="card" id="sharp-matrix-loss">
+<h3>Equality in the strengthened integer matrix bound</h3>
+<p>At unit separation a nonzero rank r integer matrix attains the strengthened bound at one positive scale precisely when it has r nonzero entries of equal magnitude, each in its own row and column. Such a matrix attains it at every positive scale.</p>
+<p class="illustration">The matrix with nonzero entries −5 and 5 in distinct rows and columns has norm 5√2 and total loss λ ln 5. An added entry in one of those rows may preserve the Smith list while making the bound strict.</p>
+<p><a href="../identify-the-equality-matrices.html">Apply it · 878 · Which integer matrices pay the exact strengthened price?</a></p>
+</article>
+<article class="card" id="distance-loss-derivative">
+<h3>Derivative of prime loss with respect to distance</h3>
+<p>Fix the positive scale and vary the distance w between two matrix legs. Normalize the weights exp(−aⱼ/w), where aⱼ is the scaled prime depth, into probabilities tⱼ. The derivative of loss is ∑ tⱼ ln(rtⱼ) for rank r. It is nonnegative, and positive unless all orders agree.</p>
+<p class="illustration">At prime two and scale one the orders 0 and 2 have zero limiting loss at coincidence. Their loss increases toward ln 2 as the distance tends to infinity. The orders 1 and 1 give the constant ln 2.</p>
+<p><a href="../shrink-the-separation.html">Apply it · 879 · Which losses grow when two indices move apart?</a></p>
+</article>
+<article class="card" id="prime-reassembly">
+<h3>Reassembling a Smith list from prime data</h3>
+<p>At each prime sort the recovered orders in increasing order. Put the first orders together to build the first factor, the second orders for the second factor, and continue. This uses the divisibility of consecutive Smith factors. One must know that all contributing primes have been included.</p>
+<p class="illustration">Orders (0,1,2) at two and (0,0,1) at three, with all others zero, give factors 1,2,12. A different pairing may preserve the total product but violate the Smith divisibility chain.</p>
+<p><a href="../workshop-restore-the-diagonal.html">Apply it · 880 · Workshop · Restore the diagonal from two readings</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

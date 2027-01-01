@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>856 · Why can two cheap summands make the cut integral expensive? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-5">Tensors and geometry path · 18 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 853 · How does a moving cut count distance?" href="sweep-a-threshold.html#convolution-track">Previous · 853</a>
+<a aria-label="Next on the Tensors and geometry path · 858 · How much can the value change when one leg moves?" href="move-a-leg-with-one-wire.html#convolution-track">Next · 858</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 856 · Measure a shared index at several positions</p>
+<h1>Why can two cheap summands make the cut integral expensive?</h1>
+<p>An estimate holds on every cut. Integrating it feels automatic. But are we allowed to keep the same winning summand while the cut moves? A pair of wires on a line is enough to decide.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#cut-integral-sum-obstruction">Failure of a maximum bound after integrating cut ranks</a></p>
+<p>Use sites 0,1,2. Let A be a d-way wire on 0 and 1 with a fixed one-dimensional factor at 2. Let B use 1 and 2 with its extra factor at 0. Take the direct sum at every site, meaning distinct coordinate blocks for the two summands even where one factor is trivial. Measure each by the base-two <a href="concepts/book-placed-geometry.html#threshold-rank-integral">cut integral</a> I.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="At a threshold before 1 the first wire crosses and the second does not. At a threshold after 1 the roles reverse. The direct sum keeps an extra rank-one block on both cuts." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Each wire wins once</text>
+<line x1="36" y1="84" x2="364" y2="84" stroke="#48695d" stroke-width="2"/>
+<circle cx="36" cy="84" r="6" fill="#133830"/>
+<text x="36" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<circle cx="200" cy="84" r="6" fill="#133830"/>
+<text x="200" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<circle cx="364" cy="84" r="6" fill="#133830"/>
+<text x="364" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<line x1="36" y1="130" x2="200" y2="130" stroke="#08614e" stroke-width="4"/>
+<circle cx="36" cy="130" r="5" fill="#08614e"/>
+<circle cx="200" cy="130" r="5" fill="#08614e"/>
+<line x1="36" y1="121" x2="36" y2="138" stroke="#08614e" stroke-width="2"/>
+<line x1="200" y1="121" x2="200" y2="138" stroke="#08614e" stroke-width="2"/>
+<text x="118" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A, d choices</text>
+<line x1="200" y1="186" x2="364" y2="186" stroke="#a44320" stroke-width="4"/>
+<circle cx="200" cy="186" r="5" fill="#a44320"/>
+<circle cx="364" cy="186" r="5" fill="#a44320"/>
+<line x1="200" y1="177" x2="200" y2="194" stroke="#a44320" stroke-width="2"/>
+<line x1="364" y1="177" x2="364" y2="194" stroke="#a44320" stroke-width="2"/>
+<text x="282" y="212" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">B, d choices</text>
+</svg>
+<figcaption>At a threshold before 1 the first wire crosses and the second does not. At a threshold after 1 the roles reverse. The direct sum keeps an extra rank-one block on both cuts.</figcaption>
+</figure>
+<h2>Which quantity may pass through the integral?</h2>
+<p class="math" data-tex-display="I(A\oplus B)=2\log_2(d+1)" style="--fit:8.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(A\oplus B)=2\log_2(d+1)</annotation></semantics></math></span></p>
+<p>Compute the two rank profiles and justify addition of ranks at each cut. Compare the answer with the proposed maximum bound max(I(A),I(B)) + W log₂ 2 on this site set. Show failure for every d greater than one.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On the two unit intervals the ranks of A are d,1 and those of B are 1,d. Across either cut the direct sum is block diagonal because each side contains a site carrying the two separate blocks. Hence both ranks of the sum are d + 1. Each individual integral equals log₂ d, and the width of the whole segment is 2.</p>
+<p>The proposed bound is log₂ d + 2. The actual integral exceeds it because (d+1)² − 4d = (d−1)² is positive for d greater than one. The pointwise maximum of the two log ranks integrates to twice log₂ d. The maximum of the two integrals is only log₂ d.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="At each cut the logarithm of the sum rank is at most one plus the larger logarithm. Adding the two valid estimates gives eight. How did the proposed bound fall to five?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Watch the winner change</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">cut interval</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A rank</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B rank</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0 to 1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 to 2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+</svg>
+<figcaption>At each cut the logarithm of the sum rank is at most one plus the larger logarithm. Adding the two valid estimates gives eight. How did the proposed bound fall to five?</figcaption>
+</figure>
+</details>
+<p class="reason">We need a rule that controls addition at the level of the whole measurement. The second paper specifies such a rule for disjoint blocks using the <a href="concepts/book-placed-geometry.html#angular-mean-width">width of the entire site set</a>.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the sites and disjoint blocks. Give A four labels and B sixteen. Find the three integrals. Decide whether unequal sizes can repair the proposed bound in this case. Then give one case where it does hold.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply the two direct-sum ranks before taking the logarithm. To find a passing case try making A trivial.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The individual integrals are 2 and 4. The sum has integral log₂(5·17) = log₂ 85, which exceeds 6. With one label on A instead, the new integral is log₂(2·17) = log₂ 34, at most 6.</p>
+<p class="answer-note">An ordinary sum can have cancellations that a direct sum cannot. But the direct sum can itself be formed as an ordinary sum in the enlarged common format. One such example refutes a general bound for this measurement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a></p>
+<div class="book-links">
+<a href="sweep-a-threshold.html">Review · 853 · How does a moving cut count distance?</a>
+<a href="average-a-gaussian-shadow.html">Previous · 855 · Can random vectors of varying lengths give the same price?</a>
+<a href="fold-the-summand-label.html">Next · 857 · What does a direct sum buy for an ordinary sum?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

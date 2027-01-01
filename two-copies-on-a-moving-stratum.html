@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>824 · Could the two top classes exchange places? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 824 · Find multiplicity spaces in a third step</p>
+<h1>Could the two top classes exchange places?</h1>
+<p>Two classes over each point need not give two separate constant summands. Moving along a stratum could interchange them. Find a geometric label which survives a change of basis in the quotient.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#component-local-system">The local system of top components</a></p>
+<p>Over C let Y₃ consist of three successive length-one modifications of a rank-two lattice, and let m₃ forget the intermediate lattices. The source is a smooth projective threefold by successive projective-line bundles. Its reduced image X₃ has a cyclic open and a closed mixed stratum B. To apply the <a href="concepts/book-geometric-satake.html#semismall-decomposition">decomposition theorem</a> we need dimensions and transport, not just the number of points.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="For the closed stratum, identify B with the line of one-step lattices M by N=tM. The two curves in one fiber meet. Their top classes remain independent." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Locate the two fibers</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">stratum</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">dimension</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fiber</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cyclic</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">point</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">mixed B</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">two curves</text>
+</svg>
+<figcaption>For the closed stratum, identify B with the line of one-step lattices M by N=tM. The two curves in one fiber meet. Their top classes remain independent.</figcaption>
+</figure>
+<h2>What does the direct image contain on B?</h2>
+<p class="math" data-tex-display="Rm_{3*}\mathbf Q[3]\simeq IC_{X_3}\oplus IC_B^{\oplus 2}" style="--fit:8.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><msub><mi>m</mi><mrow><mn>3</mn><mo>∗</mo></mrow></msub><mi mathvariant="bold">Q</mi><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">]</mo><mo>≃</mo><mi>I</mi><msub><mi>C</mi><msub><mi>X</mi><mn>3</mn></msub></msub><mo>⊕</mo><mi>I</mi><msubsup><mi>C</mi><mi>B</mi><mrow><mo>⊕</mo><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">Rm_{3*}\mathbf Q[3]\simeq IC_{X_3}\oplus IC_B^{\oplus 2}</annotation></semantics></math></span></p>
+<p>Verify the dimensions and relevance. Give a reason both top classes return individually around a loop. Find the contribution of the two closed summands to the total cohomology and deduce the total dimension for the open IC.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The primitive-row chart modulo t³ has three free coefficients, with the other unit chart covering the rest of the cyclic orbit. Multiplication by t identifies B with P¹. Thus 2·0=3−3 and 2·1=3−1. The proper map is locally trivial over these orbits, as is also seen by choosing a generator and a frame for the kernel locally.</p>
+<p>The two families in 822 are defined by image and kernel conditions. Every change of frame preserves these labels and the complex orientations. Thus the <a href="concepts/the-langlands-landscape.html#local-system">system</a> of top classes is constant. By semismall decomposition we obtain two copies of the shifted constant object on B. Together they contribute four dimensions. The three-step paving gives eight, so four remain for IC of X₃.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The two summands have equal totals for different reasons. A multiplicity is the number of copies of the object. Its contribution to total dimension also includes its own cohomology." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count after taking cohomology</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">copies</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">total</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">IC of X₃</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">IC of B</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">all</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle"></text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">8</text>
+</svg>
+<figcaption>The two summands have equal totals for different reasons. A multiplicity is the number of copies of the object. Its contribution to total dimension also includes its own cohomology.</figcaption>
+</figure>
+</details>
+<p class="reason">Look for the same four plus four inside the cube of a two-dimensional representation. The next calculation constructs the maps giving this decomposition explicitly.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose two top components over a punctured complex line were exchanged by one circuit. Give the monodromy matrix in the component basis, the fixed dimension and a decomposition of the rational representation. Does two-dimensional top homology guarantee two copies of the constant system?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the sum and the difference. A constant section transported once around the puncture must come back unchanged.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The matrix has rows (0,1),(1,0). Only the sum line is fixed. The difference has eigenvalue −1. There is one trivial line and one sign line, so the fiber dimension alone cannot give two constant systems.</p>
+<p class="answer-note">Here B is already simply connected over C, which is another check. The geometric labels explain which classes are being transported and still make sense in other families.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0712.0349#page=57">Mark de Cataldo and Luca Migliorini · The decomposition theorem, perverse sheaves and the topology of algebraic maps, Theorem 4.2.7 and the contributions of relevant strata</a>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=5">Catharina Stroppel · Springer fibers, Jordan forms and components</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=70">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, weight spaces and components</a></p>
+<div class="book-links">
+<a href="account-for-the-point-summand.html">Review · 816 · What theorem turns a stalk count into a direct sum?</a>
+<a href="every-three-step-endpoint.html">Previous · 823 · Do the two curves account for every path?</a>
+<a href="split-off-the-determinant.html">Next · 825 · Where is the second copy hiding in the cube?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

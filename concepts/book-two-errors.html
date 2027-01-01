@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bound a matrix approximation with two kinds of error · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 900 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume IX · Unit 87</p>
+<h1>Bound a matrix approximation with two kinds of error</h1>
+<p>A single nonzero minor links a real volume ceiling to an arithmetic floor. The number of denominator bits decides what that comparison can force.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../convolution-book.html#unit-87">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="identity-block-averaging">
+<h3>Selecting a small-error identity block</h3>
+<p>If a target cut contains N disjoint copies of Iᵣ and is zero elsewhere, its squared Frobenius norm is Nr. For an error of relative norm at most ε, at least one of those blocks has squared error at most ε²r. Entries outside the blocks use up budget too.</p>
+<p class="illustration">With six copies of I₄ and relative error at most 1/2, the total squared error is at most six. At least one identity block has squared error at most one, even when a different block is entirely lost.</p>
+<p><a href="../rescue-one-identity-block.html">Apply it · 861 · How much error must one block escape?</a></p>
+</article>
+<article class="card" id="kernel-error-inequality">
+<h3>Frobenius cost of a kernel near the identity</h3>
+<p>For B = Iᵣ − E₀ of rank s, the squared Frobenius norm of E₀ is at least r − s. On the kernel of B the error acts as the identity. Extend an orthonormal kernel basis to the whole space and sum squared output lengths.</p>
+<p class="illustration">Zeroing the last two diagonal entries of I₆ gives rank four and costs two squared units. Replacing them instead by a small nonzero number retains full rank, though the error cost is nearly two.</p>
+<p><a href="../price-a-kernel-direction.html">Apply it · 862 · Why does each missing direction cost one squared unit?</a></p>
+</article>
+<article class="card" id="mixed-row-divisibility">
+<h3>Divisibility of a minor assembled from two row types</h3>
+<p>If B = Z₀ + G₀ with Z₀ of rank at most R and entries in 2⁻ᵇ times the integers and G₀ with entries in 2ᑫ times the integers, a minor of order s belongs to 2 raised to q(s−R)−bR times the integers when R ≤ s. Multilinearity eliminates every term using too many rows from Z₀.</p>
+<p class="illustration">At s = 3, q = 2, b = 1 and R = 1, the smallest guaranteed exponent is 3. A diagonal with entries 1/2,4,4, split after the first entry, realizes determinant 8.</p>
+<p><a href="../extract-a-divisible-minor.html">Apply it · 863 · What survives the row expansion of a minor?</a></p>
+</article>
+<article class="card" id="minor-volume-bound">
+<h3>Bounding a minor by its Frobenius budget</h3>
+<p>A square matrix C of size s has determinant magnitude at most (‖C‖F/√s) raised to s, by the arithmetic-geometric mean inequality on squared singular values. A minor of Iᵣ − E₀ can use different row and column sets. The identity part still has norm at most √s.</p>
+<p class="illustration">Select the first two rows and the last two columns of I₃. Only one unit survives. The norm of the selected submatrix is 1 although the general upper estimate is √2.</p>
+<p><a href="../a-minor-under-a-norm-budget.html">Apply it · 864 · What controls a determinant when the minor is off center?</a></p>
+</article>
+<article class="card" id="two-error-rank">
+<h3>Rank under a norm error and a divisible error</h3>
+<p>Put a = 1 − ε² and L = log₂(1 + ε/√a). For each cut of a product of shared indices with rank r, write Y = Z + G + E as in the two-error theorem. The rank R of Z on that cut satisfies (q + b)R ≥ ar(q − L). This estimate uses 0 ≤ ε below one, integral b ≥ 0 and q ≥ 1.</p>
+<p class="illustration">Take ε = 1/√2. Then a = 1/2 and L = 1. At q = 1 the right side vanishes, even though the unit entries of Y force Z to be nonzero.</p>
+<p><a href="../close-the-two-error-bound.html">Apply it · 865 · When does a lower bound on rank go silent?</a></p>
+</article>
+<article class="card" id="rounding-rank">
+<h3>Integer rounding in a rank estimate</h3>
+<p>A real lower bound c on an integral rank implies a lower bound of ⌈c⌉. When c involves a logarithm, powers of rational numbers can certify which side of an integer threshold it lies on.</p>
+<p class="illustration">At ε = 1/√2, r = 65, q = 4 and b = 2 the two-error lower bound is 65/4. The rank is at least 17. Monotonicity in s may give additional information.</p>
+<p><a href="../round-a-rank-certificate.html">Apply it · 866 · Can you certify a whole rank without decimals?</a></p>
+</article>
+<article class="card" id="dyadic-rank-one">
+<h3>A dyadic rank-one approximation to an identity</h3>
+<p>For t = 2ᑫ the matrix with rows (1,t) and (1/t,1) has rank one. A divisible error can cancel its upper off-diagonal entry, and a norm error of size 1/t can cancel its lower off-diagonal entry. The denominator requires b ≥ q.</p>
+<p class="illustration">At t = 8, subtract 8 in position (1,2) and 1/8 in position (2,1). The result is I₂, with relative error 1/(8√2) in the norm term.</p>
+<p><a href="../hide-a-direction-in-a-denominator.html">Apply it · 867 · Can rank one imitate two independent labels?</a></p>
+</article>
+<article class="card" id="progression-approximation">
+<h3>A geometric progression in a rank-one matrix</h3>
+<p>For t = 2ᑫ, set Zᵢⱼ = t raised to j−i on r rows and columns. The matrix is an outer product. Its strict upper triangle is divisible by t and the squared norm of the strict lower triangle is ∑ from d = 1 to r−1 of (r−d)t⁻²ᵈ. The least denominator budget is b = (r−1)q.</p>
+<p class="illustration">At r = 3, t = 4 the rows start with 1, 1/4 and 1/16. The lower triangle costs 2/16 + 1/256 = 33/256 in squared norm.</p>
+<p><a href="../a-geometric-progression-of-rows.html">Apply it · 868 · How large an identity can one outer product mimic?</a></p>
+</article>
+<article class="card" id="cut-rank-rate">
+<h3>Lower rate for an approximated cut</h3>
+<p>If the same cut in n tensor copies has target rank rⁿ and the two-error coefficient cₙ tends to one, the approximating rank Rₙ satisfies lim inf (log₂ Rₙ)/n ≥ log₂ r. Even some much smaller positive coefficients have the same per-copy consequence.</p>
+<p class="illustration">Suppose Rₙ ≥ 3ⁿ/n². Then (log₂ Rₙ)/n ≥ log₂ 3 − 2(log₂ n)/n. The loss per copy tends to zero although the prefactor tends to zero too.</p>
+<p><a href="../pass-from-a-cut-to-a-rate.html">Apply it · 869 · Which limit follows from just one cut?</a></p>
+</article>
+<article class="card" id="integer-base-rank">
+<h3>Changing the integer base in the rank proof</h3>
+<p>For any integer d ≥ 2, replace the denominator grid by d⁻ᵇ times the integers and the divisible grid by dᑫ times the integers. The same argument bounds R below by (1 − ε²)r times (q − log to base d of (1 + ε/√(1 − ε²)))/(q + b). Primality is unnecessary for this step.</p>
+<p class="illustration">At d = 3, ε = 0, r = 12, q = 2 and b = 1, the bound is eight. The minor lower estimate uses powers of three and the norm comparison is unchanged.</p>
+<p><a href="../workshop-change-the-base.html">Apply it · 870 · Workshop · Defend the bound at a different prime</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

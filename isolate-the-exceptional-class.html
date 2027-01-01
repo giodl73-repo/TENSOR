@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>815 · How can one intersection number produce a projector? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-2">Tensors and geometry path · 6 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 812 · Does the vertex look smooth to rational cohomology?" href="the-link-of-the-cone.html#convolution-track">Previous · 812</a>
+<a aria-label="Next on the Tensors and geometry path · 818 · Why does a lattice modification produce a representation of the dual group?" href="which-group-receives-the-sheaf.html#convolution-track">Next · 818</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-82">Volume IX</a>
+<a href="curriculum.html#unit-82">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 815 · Separate the two pieces of a convolution</p>
+<h1>How can one intersection number produce a projector?</h1>
+<p>The second cohomology of the ordered surface has two dimensions. A middle step disappears under the contraction. Find a linear operator that takes just the contribution of the collapsed curve, then test if the same operator makes sense integrally.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-geometric-satake.html#exceptional-projector">Projecting to a contracted curve class</a></p>
+<p>In H²(Y,Q) identify divisor classes with their dual cohomology classes. Use intersection as the symmetric pairing. The exceptional curve E is a section of Y→P¹, since for every M the endpoint tL works. A fiber F has self-intersection zero by moving it to another fiber, and E meets F once transversely. Lesson 808 gave the <a href="concepts/book-two-modifications.html#exceptional-normal-degree">self-intersection</a> of E.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="These two classes are independent by the determinant. Compare the dimension with the two middle cells of the paving. The matrix of the pairing on the exceptional line alone is smaller." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Intersection matrix on Y</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair with</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">E</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">F</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>These two classes are independent by the determinant. Compare the dimension with the two middle cells of the paving. The matrix of the pairing on the exceptional line alone is smaller.</figcaption>
+</figure>
+<h2>Which multiple of E should we subtract from x?</h2>
+<p class="math" data-tex-display="P(x)=-\tfrac12(x\cdot E)E" style="--fit:11.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>x</mi><mo>⋅</mo><mi>E</mi><mo stretchy="false">)</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">P(x)=-\tfrac12(x\cdot E)E</annotation></semantics></math></span></p>
+<p>Show P²=P and determine its matrix in the basis E,F. Compute the decomposition of 3E+4F. If the full intersection matrix is invertible over the integers, why is this orthogonal projection still a problem modulo two?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The pairing matrix has determinant −1. The <a href="concepts/book-geometric-satake.html#affine-paving">paving</a> gives two dimensions, so we have a basis. Requiring x−cE to pair to zero with E gives c=(x·E)/(−2). Hence P fixes E and sends F to −E/2. Its rows are (1,−1/2),(0,0). Since its image lies on a fixed line, applying it again leaves it unchanged.</p>
+<p>For 3E+4F the pairing with E is −2. We get E plus the orthogonal class 2E+4F. Modulo two the line through E is contained in its own orthogonal complement. It cannot split off by this prescription even though the full pairing is perfect.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Check the bottom class against E directly. Division by the self-intersection occurs only when projecting to the specified line." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Split a middle class</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3E + 4F</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">pair E</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide −2</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">subtract E</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2E + 4F</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">leaves</text>
+</svg>
+<figcaption>Check the bottom class against E directly. Division by the self-intersection occurs only when projecting to the specified line.</figcaption>
+</figure>
+<div class="lab">
+<h3>Project a class onto the exceptional line</h3>
+<p>Keep F fixed and change the coefficient of E. Then change the coefficient of F. When is the projected coefficient a half-integer? Which change is invisible in the orthogonal remainder?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient of E<select>
+<option value="3">3</option><option value="-2">−2</option><option value="0">0</option><option value="1">1</option>
+</select></label>
+<label>Coefficient of F<select>
+<option value="4">4</option><option value="1">1</option><option value="-3">−3</option><option value="0">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Pairing −2. Projection 1E. Remainder 2E + (4)F.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Pairing −2. Projection 1E. Remainder 2E + (4)F." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Coefficients of E</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Original</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Projected</text>
+<line x1="165" y1="142" x2="217.33333333333334" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="224.33333333333334" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Remainder</text>
+<line x1="165" y1="205.33333333333334" x2="269.6666666666667" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="276.6666666666667" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The bars represent signed coefficients of E. The last two add to the first. Recover the F coefficient of the remainder from the input.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This projection acts on global cohomology. To split a direct image as sheaves over X we need control over every open set at once. The semismall decomposition theorem provides it.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For an exceptional configuration with curves E₁,E₂ having diagonal entries −2 and mutual intersection one, a class x has intersections (1,0). Find its orthogonal projection onto their span. At which prime does this matrix become singular?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve the two simultaneous equations for the coefficients of the projected class. Use the determinant to predict the bad characteristic.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The equations are −2a+b=1 and a−2b=0. They give a=−2/3 and b=−1/3. The determinant is three. The matrix is invertible modulo two but singular modulo three, showing why testing the diagonal entries separately would fail.</p>
+<p class="answer-note">A different complement can exist as a matter of linear algebra. An orthogonal complement and a sheaf decomposition carry compatibility requirements beyond a choice of vector-space basis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0712.0349#page=91">Mark de Cataldo and Luca Migliorini · The decomposition theorem and the topology of algebraic maps, refined intersection pairings</a>
+<a href="https://arxiv.org/pdf/0712.0349#page=57">Mark de Cataldo and Luca Migliorini · The decomposition theorem, perverse sheaves and the topology of algebraic maps, Theorem 4.2.7 and the contributions of relevant strata</a></p>
+<div class="book-links">
+<a href="the-minus-two-curve.html">Review · 808 · Why does the exceptional line have self-intersection minus two?</a>
+<a href="the-critical-fiber-size.html">Previous · 814 · How large may a fiber be before the degree bound fails?</a>
+<a href="account-for-the-point-summand.html">Next · 816 · What theorem turns a stalk count into a direct sum?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (x,y) {
+  const pair=-2*x+y,a=-pair/2,b=x-a;
+  return {message:"Pairing "+experiment.signed(pair)+". Projection "+experiment.signed(a)+"E. Remainder "+experiment.signed(b)+"E + ("+experiment.signed(y)+")F.",
+   svg:experiment.bars("Coefficients of E",[["Original",x],["Projected",a],["Remainder",b]])};
+});
+</script>
+</body>
+</html>

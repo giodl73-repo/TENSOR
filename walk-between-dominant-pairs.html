@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>826 · How can a forbidden move predict a multiplicity? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-3">Tensors and geometry path · 10 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 822 · How can a fiber have two parts but stay connected?" href="two-lines-of-flags.html#convolution-track">Previous · 822</a>
+<a aria-label="Next on the Tensors and geometry path · 829 · Can a one-dimensional summand have tensor rank above one?" href="the-line-with-six-terms.html#convolution-track">Next · 829</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 826 · Find multiplicity spaces in a third step</p>
+<h1>How can a forbidden move predict a multiplicity?</h1>
+<p>At length four a tempting binomial count predicts six copies of the determinant squared. Four of those choices step through an illegal position. Find them without computing a single sixteen-by-sixteen matrix.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#dominant-pair-path">Dominant paths for tensor powers of a plane</a></p>
+<p>Call the label (a,b) the representation Symᵃ⁻ᵇV times detᵇ. Tensoring it with V invokes the <a href="concepts/book-three-modifications.html#rank-two-pieri-map">multiplication splitting</a>. If a&gt;b the two answers have labels (a+1,b) and (a,b+1). If a=b the symmetric power is a scalar and only the first move survives.</p>
+<figure>
+<svg viewBox="0 0 400 300" role="img" aria-label="Move to the right. A downward move increases a and an upward move increases b. Each node displays the number of paths from the first dot. The top boundary has a=b. Look for the two legal paths that return to it at step four." font-family="system-ui, sans-serif">
+<text x="200" y="27" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Paths of dominant weights</text>
+<line x1="28" y1="64" x2="114" y2="115.25" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="114" y1="115.25" x2="200" y2="166.5" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="114" y1="115.25" x2="200" y2="64" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="200" y1="166.5" x2="286" y2="217.75" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="200" y1="166.5" x2="286" y2="115.25" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="200" y1="64" x2="286" y2="115.25" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="286" y1="217.75" x2="372" y2="269" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="286" y1="217.75" x2="372" y2="166.5" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="286" y1="115.25" x2="372" y2="166.5" stroke="#bdcfc0" stroke-width="2.5"/>
+<line x1="286" y1="115.25" x2="372" y2="64" stroke="#bdcfc0" stroke-width="2.5"/>
+<circle cx="28" cy="64" r="15" fill="#d5e9dc"/>
+<text x="28" y="69" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<circle cx="114" cy="115.25" r="15" fill="#d5e9dc"/>
+<text x="114" y="120.25" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<circle cx="200" cy="166.5" r="15" fill="#d5e9dc"/>
+<text x="200" y="171.5" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<circle cx="200" cy="64" r="15" fill="#d5e9dc"/>
+<text x="200" y="69" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<circle cx="286" cy="217.75" r="15" fill="#d5e9dc"/>
+<text x="286" y="222.75" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<circle cx="286" cy="115.25" r="15" fill="#d5e9dc"/>
+<text x="286" y="120.25" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<circle cx="372" cy="269" r="15" fill="#f9deca"/>
+<text x="372" y="274" font-size="15" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<circle cx="372" cy="166.5" r="15" fill="#f9deca"/>
+<text x="372" y="171.5" font-size="15" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<circle cx="372" cy="64" r="15" fill="#f9deca"/>
+<text x="372" y="69" font-size="15" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Move to the right. A downward move increases a and an upward move increases b. Each node displays the number of paths from the first dot. The top boundary has a=b. Look for the two legal paths that return to it at step four.</figcaption>
+</figure>
+<h2>What counts the paths ending at (n−j,j)?</h2>
+<p class="math" data-tex-display="m_{n,j}=\binom nj-\binom n{j-1}" style="--fit:9.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mrow><mi>n</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>j</mi></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_{n,j}=\binom nj-\binom n{j-1}</annotation></semantics></math></span></p>
+<p>Assume 0≤2j≤n and take a negative lower binomial index to give zero. Reflect the beginning of a bad path through the first point with b=a+1 by interchanging the two moves. Prove a bijection and check the full dimension at length four.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>With no restriction choose j of n positions for the second move. In an illegal path, its first offending prefix has one more second move than first moves. Interchanging those moves in that prefix reduces the total count of second moves to j−1. Conversely a word with j−1 second moves ends with the first count ahead by at least two. Interchange its prefix through the first lead of one. This gives back an illegal path, with the exchange points matching.</p>
+<p>For n=4 the differences are 1,3,2. The dimensions from a−b+1 give 5+9+2=16. For the last label only the words AABB and ABAB stay legal.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two entries at length four feed a single label at length five. The label with equal entries has only one outgoing move." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One more step</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">label</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">parents</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">copies</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(5, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(4, 1)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1 + 3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, 2)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3 + 2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+</svg>
+<figcaption>The last two entries at length four feed a single label at length five. The label with equal entries has only one outgoing move.</figcaption>
+</figure>
+<div class="lab">
+<h3>Reflect a forbidden prefix</h3>
+<p>Choose the length and the number j of second moves. Compare all words with words that first cross the boundary. Predict the number of legal words by choosing j−1 positions instead.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Length<select>
+<option value="6">6</option><option value="4">4</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Second moves<select>
+<option value="2">2</option><option value="1">1</option><option value="0">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Words 15. Illegal 6. Multiplicity 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Words 15. Illegal 6. Multiplicity 9." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Label (4, 2)</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">All words</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">15</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Illegal</text>
+<line x1="165" y1="142" x2="227.8" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="234.8" y="148" fill="#a44320" font-size="17" text-anchor="start">6</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Legal</text>
+<line x1="165" y1="205.33333333333334" x2="259.2" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="266.2" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">9</text>
+</svg>
+<figcaption>The bars come from direct enumeration. Each forbidden word is counted once even if it crosses the boundary again later.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A multiplicity counts independent ways a representation occurs. Now let permutations of the tensor slots act on those ways. The multiplicity two at length three will carry a nontrivial two-dimensional action.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At length six determine the multiplicity of the trivial representation after restricting to determinant-one matrices. Check your answer by recovering the total tensor dimension from all four labels.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Only labels with equal entries give trivial action of the determinant-one group. Use irreducibility of the positive symmetric powers for SL₂ over C.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The equal label (3,3) gives 20−15=5 copies. The four multiplicities in increasing j are 1,5,9,5. Their contributions are 7,25,27,5 and sum to 64. At full GL₂ the five lines carry det³, so they are not fixed by every scalar.</p>
+<p class="answer-note">The paths are counted in a chosen order of tensoring. Their multiplicities are intrinsic. Changing the order can mix the copies through the <a href="concepts/book-three-modifications.html#component-local-system">multiplicity space</a>.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0901.0827#page=21">Etingof and coauthors · Introduction to representation theory, the Clebsch–Gordan problem</a>
+<a href="https://arxiv.org/pdf/0901.0827#page=65">Pavel Etingof and coauthors · Introduction to representation theory, Schur–Weyl duality and GL(V)</a></p>
+<div class="book-links">
+
+<a href="split-off-the-determinant.html">Previous · 825 · Where is the second copy hiding in the cube?</a>
+<a href="the-two-copies-mix.html">Next · 827 · Do slot permutations preserve the two copies?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,j) {
+  let all=0,bad=0;
+  for(let w=0;w<2**n;w++){
+   let d=0,low=0;
+   for(let i=0;i<n;i++){d+=(w>>i)&1?-1:1;low=Math.min(low,d)}
+   if(d===n-2*j){all++;if(low<0)bad++}
+  }
+  return {message:"Words "+all+". Illegal "+bad+". Multiplicity "+(all-bad)+".",
+   svg:experiment.bars("Label ("+(n-j)+", "+j+")",[["All words",all],["Illegal",bad],["Legal",all-bad]])};
+});
+</script>
+</body>
+</html>

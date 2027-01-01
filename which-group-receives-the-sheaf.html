@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>818 · Why does a lattice modification produce a representation of the dual group? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-2">Tensors and geometry path · 7 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 815 · How can one intersection number produce a projector?" href="isolate-the-exceptional-class.html#convolution-track">Previous · 815</a>
+<a aria-label="Next on the Tensors and geometry path · 820 · Workshop · Recover a tensor square from a path count" href="workshop-where-the-extra-q-goes.html#convolution-track">Next · 820</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-82">Volume IX</a>
+<a href="curriculum.html#unit-82">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 818 · Separate the two pieces of a convolution</p>
+<h1>Why does a lattice modification produce a representation of the dual group?</h1>
+<p>The two smaller characters agree with the graded calculation. Why trust the comparison off the diagonal, or for a different group? Locate exactly which theorem gives a group action and how the first three labels are read.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-geometric-satake.html#geometric-satake-equivalence">Geometric Satake in characteristic zero</a></p>
+<p>Use complex coefficients now. On the <a href="concepts/book-two-modifications.html#truncated-affine-grassmannian">affine Grassmannian</a> the positive loop group is G(C[[t]]). Its orbits label relative positions. An equivariant sheaf comes with compatible identifications under that action. Take the spherical perverse category with support in a finite union of orbit closures. A coweight is a homomorphism from the multiplicative group to a maximal torus. For GL₂ order its two exponents a≥b and represent it by diag(tᵃ,tᵇ).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use the closure of each orbit for the listed geometry. The two objects with equal last entry lie in the same component but have different supports." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Label three supports</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">position</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">geometry</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a + b</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">P¹</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2, 0)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">surface</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 1)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">point</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Use the closure of each orbit for the listed geometry. The two objects with equal last entry lie in the same component but have different supports.</figcaption>
+</figure>
+<h2>What converts the geometric operation into a tensor product?</h2>
+<p class="math" data-tex-display="\mathcal S(IC_\lambda *IC_\mu)\simeq V_\lambda\otimes V_\mu" style="--fit:9.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">S</mi><mo stretchy="false">(</mo><mi>I</mi><msub><mi>C</mi><mi>λ</mi></msub><mo>∗</mo><mi>I</mi><msub><mi>C</mi><mi>μ</mi></msub><mo stretchy="false">)</mo><mo>≃</mo><msub><mi>V</mi><mi>λ</mi></msub><mo>⊗</mo><msub><mi>V</mi><mi>μ</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal S(IC_\lambda *IC_\mu)\simeq V_\lambda\otimes V_\mu</annotation></semantics></math></span></p>
+<p>Use geometric Satake of Mirković and Vilonen. The functor S identifies this category with finite-dimensional algebraic representations of the Langlands dual group. It sends orbit IC to the highest weight module with that label. Explain the two-step case, including why the isolated point gives a determinant.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The dual group exchanges characters with coweights and roots with coroots. In GL₂ the lattice of integer pairs and the differences of coordinate vectors give the same root datum on exchanging the roles. Use this identification, with positive length-one quotient labeled (1,0). The corresponding highest weight is that of the standard module V.</p>
+<p>Convolution takes the two local choices in their successive frames and then forgets the middle. Here the chains are smooth of dimension two and the shifted direct image is precisely the object split in 816. Highest weight (a,b) gives Symᵃ⁻ᵇV times detᵇ. Thus (2,0) gives Sym²V and (1,1) gives the determinant. Their central exponents are both two as required by the <a href="concepts/book-geometric-satake.html#centered-cohomology-grading">grading comparison</a>.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The point corresponding to the identity would be labeled (0,0). The location of a point in the lattice space changes which one-dimensional representation it gives." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read labels on both sides</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">V</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">one step</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(2, 0)</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Sym²V</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">open IC</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 1)</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">det V</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">closed IC</text>
+</svg>
+<figcaption>The point corresponding to the identity would be labeled (0,0). The location of a point in the lattice space changes which one-dimensional representation it gives.</figcaption>
+</figure>
+</details>
+<p class="reason">A tensor product of ordinary vector spaces has a familiar interchange map. A product of shifted complexes has a sign. Test this distinction on the two-step space before adding another leg.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Shift all lattices by multiplication by t². Which labels replace (2,0) and (1,1)? Identify the resulting representations and compare their dimensions and central exponents.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Scalar translation adds two to each exponent. A scalar matrix zI acts through the sum of the two exponents.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The new labels are (4,2) and (3,3), giving Sym²V times det² and det³. The dimensions remain three and one. Both central exponents are six, so centered grading alone would miss the translation.</p>
+<p class="answer-note">Several conventions use dual representations or opposite coweights. We have fixed the standard module by the positive quotient convention. The decomposition theorem calculated two geometric summands. Geometric Satake identifies their representation-theoretic meaning.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/math/0401222#page=2">Ivan Mirković and Kari Vilonen · Geometric Langlands duality and representations of algebraic groups, introduction</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=64">Xinwen Zhu · Affine Grassmannians and geometric Satake, Theorem 5.3.2, the dual group</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=71">Xinwen Zhu · Affine Grassmannians and geometric Satake, Theorem 5.3.23</a></p>
+<div class="book-links">
+
+<a href="put-weights-on-the-four-classes.html">Previous · 817 · Can four cohomology classes carry a tensor square?</a>
+<a href="the-sign-when-points-meet.html">Next · 819 · Which interchange fixes the symmetric square?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

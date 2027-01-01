@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>865 · When does a lower bound on rank go silent? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-6">Tensors and geometry path · 22 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 862 · Why does each missing direction cost one squared unit?" href="price-a-kernel-direction.html#convolution-track">Previous · 862</a>
+<a aria-label="Next on the Tensors and geometry path · 869 · Which limit follows from just one cut?" href="pass-from-a-cut-to-a-rate.html#convolution-track">Next · 869</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 865 · Bound a matrix approximation with two kinds of error</p>
+<h1>When does a lower bound on rank go silent?</h1>
+<p>The same determinant has a real ceiling and a floor from divisibility. Can we eliminate its order s from the comparison? One tempting substitution reverses direction when the right side is negative.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#two-error-rank">Rank under a norm error and a divisible error</a></p>
+<p>Keep a = 1 − ε² positive and write L = log₂(1 + ε/√a). On the <a href="concepts/book-two-errors.html#identity-block-averaging">selected identity block</a> we have s = rank(Z₀ + G₀) ≥ ar. R is the rank of the full Z on this cut. The two estimates for a nonzero minor D of order s apply together when R ≤ s.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Put u = ε√(r/s). Each row gives a number of bits. Keeping s visible in both places in the upper bound matters when substituting." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A single logarithm between two bounds</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">row factors</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">qs − (q+b)R</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">lower</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">minor D</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">log₂ of size</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">middle</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">real norm</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s log₂(1+u)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">upper</text>
+</svg>
+<figcaption>Put u = ε√(r/s). Each row gives a number of bits. Keeping s visible in both places in the upper bound matters when substituting.</figcaption>
+</figure>
+<h2>What is left when s disappears?</h2>
+<p class="math" data-tex-display="(q+b)R\ge ar(q-L)" style="--fit:10.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mi>R</mi><mo>≥</mo><mi>a</mi><mi>r</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(q+b)R\ge ar(q-L)</annotation></semantics></math></span></p>
+<p>Take logarithms of the <a href="concepts/book-two-errors.html#mixed-row-divisibility">row bound</a> and the <a href="concepts/book-two-errors.html#minor-volume-bound">volume bound</a>. Isolate R before replacing s. Check both signs of q − L and handle R greater than s separately.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Suppose first that R ≤ s. Rearrangement gives (q + b)R ≥ s times the difference between q and log₂(1 + ε√(r/s)). Since s ≥ ar, the logarithm is at most L. Thus the right side is at least s(q − L). When q − L is positive we can use s ≥ ar once more. Otherwise the stated conclusion follows from R ≥ 0 alone.</p>
+<p>If R exceeds s then (q + b)R ≥ qs ≥ qar, proving the estimate since L ≥ 0. These cases finish Theorem 2.1. Take a moment to check the limit ε = b = 0, where the estimate forces R ≥ r.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last line may overlap the first. Its proof uses neither determinant estimate. A weak final bound can hide information in the original hypothesis." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the sign beside the bound</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">condition</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">last step</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R &gt; s</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">use s ≥ ar</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R ≤ s and q &gt; L</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">replace s by ar</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">q ≤ L</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">use R ≥ 0</text>
+</svg>
+<figcaption>The last line may overlap the first. Its proof uses neither determinant estimate. A weak final bound can hide information in the original hypothesis.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find the last useful bit</h3>
+<p>Use h = ε/√(1 − ε²). The choices make log₂(1 + h) integral. Find a setting where the formula gives no positive lower estimate, then change q until the estimate improves on one.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Cut rank<select>
+<option value="64">64</option><option value="10">10</option><option value="25">25</option>
+</select></label>
+<label>Bits q<select>
+<option value="4">4</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option>
+</select></label>
+<label>Bits b<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="4">4</option>
+</select></label>
+<label>Ratio h<select>
+<option value="1">1</option><option value="0">0</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Block rank at least 32. Approximation rank at least 16.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Block rank at least 32. Approximation rank at least 16." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Rank estimates</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Target</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">64</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Block</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">32</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Approx.</text>
+<line x1="165" y1="205.33333333333334" x2="204.25" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="211.25" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">16</text>
+</svg>
+<figcaption>These are guarantees. The first bar shows the target rank. The second and third use different inequalities. The last uses the separate proof that Z is nonzero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">When q = L the theorem gives no positive number. There is a simpler obstruction to losing every direction, and it is important before taking another logarithm.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let ε = 1/√2 and q = 1. Explain the zero in the bound. Prove R is still at least one for every cut. Which assumption allows a counterexample to this strict conclusion if relaxed to equality at its endpoint?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Try Z = 0. Examine any entry of Y equal to one. Compare its distance from the even integers with the allowed total squared error.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here a = 1/2 and L = 1, so q − L = 0. If Z vanished, E at each unit of Y would equal one minus an even integer, of absolute value at least one. This would force ‖E‖² ≥ ‖Y‖². Hence Z is nonzero and every cut has rank at least one. At ε = 1 the choice Z = G = 0 and E = Y is allowed.</p>
+<p class="answer-note">The source inequality is a sufficient lower estimate. Its failure to certify a positive fraction does not construct a low-rank approximation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="a-minor-under-a-norm-budget.html">Previous · 864 · What controls a determinant when the minor is off center?</a>
+<a href="round-a-rank-certificate.html">Next · 866 · Can you certify a whole rank without decimals?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (r,q,b,h) {
+  const aDen=1+h*h,bits=q-Math.log2(1+h);
+  const s=Math.ceil(r/aDen),z=Math.max(1,Math.ceil(r*bits/((q+b)*aDen)));
+  return {message:"Block rank at least "+s+". Approximation rank at least "+z+".",
+   svg:experiment.bars("Rank estimates",[["Target",r],["Block",s],["Approx.",z]])};
+});
+</script>
+</body>
+</html>

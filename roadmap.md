@@ -129,9 +129,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the eight volumes
+## How to teach the nine volumes
 
-The [complete curriculum](curriculum.html) contains 80 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 90 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -238,6 +238,25 @@ In [Volume VIII](spectra-book.html), give the group a lattice, two index changes
 | [791–800 · Lifting](the-actual-three-by-three-map.html) | Can two matching triples lead to different global outcomes? | The adjoint and symmetric squares, the ambiguity in the original pair and a test for self-twists. |
 
 Use [the cumulative exam](output/pdf/defend-the-spectrum.pdf) to compare a lattice path, a trace and a tensor coefficient at 31. Ask the group to draw the space of all possible intermediate lattices when the endpoint is scalar. Which parts of that space should account for the two summands of a tensor square?
+
+## From a space of choices to a placed tensor
+
+In [Volume IX](convolution-book.html) start with the paths at a fixed lattice endpoint. Ask how their geometry can be read in a decomposition. Isolate the alternating representation in a third step. What changes when we treat its generator as a set of coefficients at distinct sites?
+
+| Unit | Question for the group | What the reader carries forward |
+| --- | --- | --- |
+| [801–810 · Two modifications](a-line-of-intermediate-lattices.html) | How can one return hide a whole curve? | A graph chart, a tangent test and a resolution obtained by remembering one line. |
+| [811–820 · The Satake comparison](cells-in-the-ordered-space.html) | How does a component supply a summand? | An intersection projector, a semismall map and the symmetry convention for tensor squares. |
+| [821–830 · Three modifications](three-steps-make-a-flag.html) | How can a connected fiber have multiplicity two? | A pair of branches, a flag count and a line inside a tensor cube. |
+| [831–840 · Secant geometry](seven-coordinates-for-a-product.html) | Where did one tangent dimension go? | A normal form for four general products and the signed relation on six remaining words. |
+| [841–850 · The determinant tensor](read-the-three-skew-slices.html) | Can five terms ever become four? | A slice obstruction in every characteristic and a polynomial test for the closure over the complex numbers. |
+| [851–860 · Positions](when-the-positions-merge.html) | What can be sent for the price of a wire? | Half the perimeter, a sum that breaks a proposed bound and a way to measure a record. |
+| [861–870 · Two errors](rescue-one-identity-block.html) | Can a rank-one matrix imitate a large identity? | A determinant estimated twice, a losing approximation and the separate role of denominators. |
+| [871–880 · Reading a matrix](divisors-of-rectangular-minors.html) | Can one exact reading recover the orders? | A normalized loss curve and a choice of scale that separates all digits when the rank is given. |
+| [881–890 · Simultaneous comparison](average-the-embedding-logs.html) | What can change between two evaluations? | A law on places and functionals, concavity in scale and an actual record with deviations of both signs. |
+| [891–900 · A three-leg defense](same-cuts-different-lengths.html) | Can a finite obstruction coexist with a sharp rate? | A large contraction obtained from the action on pivots, a lift of a unit minor and the exact collinear value. |
+
+Give the [cumulative exam](output/pdf/defend-the-three-legs.pdf) at eleven. Have the group state when the coefficient field changes. In the [research readings](openai-math.html) compare the price specified for a matrix with the extra assumptions used to construct an arithmetic tensor curve. Which part of that construction is analogous to an ordinary finite-field point count?
 
 ## Where more study would help
 

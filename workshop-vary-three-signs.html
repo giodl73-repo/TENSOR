@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>850 · Workshop · Move from determinant to permanent · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-4">Tensors and geometry path · 16 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 845 · Can a nine-by-nine matrix detect five products?" href="wedge-a-single-term.html#convolution-track">Previous · 845</a>
+<a aria-label="Next on the Tensors and geometry path · 853 · How does a moving cut count distance?" href="sweep-a-threshold.html#convolution-track">Next · 853</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 850 · Prove the tensor rank of the determinant</p>
+<h1>Workshop · Move from determinant to permanent</h1>
+<p>Changing three minus signs to plus signs keeps all six occupied positions. Does it change how many terms we need even in a limit? Compute the rank detector across the entire path, without expanding a nine-by-nine determinant.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#weighted-permutation-family">Wedge determinant on two classes of permutation words</a></p>
+<p>Work over C with even words 123,231,312 and odd words 132,321,213. Give Tₛ the indicated coefficients and make every other entry zero. Recall the <a href="concepts/book-determinant-rank.html#double-alternating-contraction">wedge contraction</a> with row-indexed input Xⱼₗ and output Yₖₘ. Now the tensor supplies a weight 1 or s while the wedge still contributes its sign.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Each column tells what happens to a diagonal matrix unit. At s = 1 all three column sums vanish. Account separately for the six off-diagonal inputs." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Diagonal block from three inputs</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">on the diagonal</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−s</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−s</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="53" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−s</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">take s = 1</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">−1</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">−1</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">−1</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Each column tells what happens to a diagonal matrix unit. At s = 1 all three column sums vanish. Account separately for the six off-diagonal inputs.</figcaption>
+</figure>
+<h2>What is the determinant of the whole wedge map?</h2>
+<p class="math" data-tex-display="P(T_s)=s^3(1-s^3)" style="--fit:11.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msup><mi>s</mi><mn>3</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>s</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(T_s)=s^3(1-s^3)</annotation></semantics></math></span></p>
+<p>Derive the three-by-three block. For input Eⱼₗ with unequal indices j,l find the only permutation that can contribute. Explain why every opposite pair supplies determinant s. Test your signs at s = −1.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The chosen i must differ from both j and l. For unequal indices this fixes i and forces k = l and m = j. Reversing the last two letters for the wedge gives coefficient −1 if ijl is even and s if it is odd. On each opposite pair the block has zero diagonal and off-diagonal entries −1 and s. Its determinant is s.</p>
+<p>For equal indices j = l, the output is diagonal. Each other index k receives 1 or −s from the sign of ijk. The block in the figure has determinant 1 − s³ from the two cycles. Multiplying gives the formula. At −1 the value is −2, in agreement with the <a href="concepts/book-determinant-rank.html#wedge-kernel-determinant">determinant calculation</a>.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The tensor at zero still has three independent slices. At one the permanent reaches eight in the wedge test. Use the exact equation over C to close the upper bound on its border rank." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A changing verdict</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">s</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">diagonal rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">full rank</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">9</text>
+</svg>
+<figcaption>The tensor at zero still has three independent slices. At one the permanent reaches eight in the wedge test. Use the exact equation over C to close the upper bound on its border rank.</figcaption>
+</figure>
+<div class="lab">
+<h3>Change both classes of signs</h3>
+<p>Assign weight u to even words and v to odd ones. Use the block pattern to predict the rank of the wedge map over the rationals. Try u = 0 as well as the original u = 1.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Even weight<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="-1">−1</option>
+</select></label>
+<label>Odd weight<select>
+<option value="-1">−1</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="-2">−2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Determinant −2. Wedge rank 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Determinant −2. Wedge rank 9." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Map on nine inputs</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Diagonal</text>
+<line x1="165" y1="78.66666666666667" x2="217.33333333333331" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="224.33333333333331" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Other pairs</text>
+<line x1="165" y1="142" x2="269.66666666666663" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="276.66666666666663" y="148" fill="#a44320" font-size="17" text-anchor="start">6</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Total</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">9</text>
+</svg>
+<figcaption>The two cycles contribute u³ and −v³ to the diagonal determinant. Opposite pairs give three blocks with one row scaled by each weight.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This ends the unplaced rank problem. Next we will attach the three factors to points in a plane. A six-word support or an ordinary rank alone does not record distances between the positions.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Report P and the complex border rank at s = −2, at a primitive cube root of unity and at zero. Give the ordinary rank at zero. Finally, prove the permanent has ordinary rank four by averaging uv times the tensor cube of e₁ + u e₂ + v e₃ over all four choices u,v = ±1.</p>
+<p><strong>Scoring.</strong> Give two points each for the test at −2, the cube-root verdict with both inequalities, the zero case with the unfolding, and the signed average with a matching lower bound.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>When s³ = 1 the diagonal block still has a nonzero two-by-two minor. Use the <a href="concepts/book-determinant-rank.html#strassen-hypersurface">exact hypersurface theorem</a>. In the average check which counts of the second and third letters have odd parity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At −2 the value is −72. The wedge lower bound and the fifth secant give border rank five. At a primitive cube root the value is zero and the wedge rank is eight. Border rank is at least four by the wedge bound and at most four by lesson 849. At zero the value is zero and three cyclic products suffice. Three independent slices give ordinary and border rank three.</p>
+<p>The signed average keeps a word precisely when the counts of letters 2 and 3 are both odd. In length three this forces each to occur once, leaving one copy of letter 1. Each surviving coefficient is one. This gives four products for the permanent. At s = 1 the wedge lower bound is four, proving equality.</p>
+<p class="answer-note">The averaging identity divides by four. In characteristic two the signs coincide and that division is unavailable. The all-field ordinary-rank proof for the determinant then gives five for the permanent as well.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=5">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, five products without denominators</a>
+<a href="https://www.math.uni-konstanz.de/~michalek/NonLinearAlgebra.pdf#page=160">Mateusz Michałek and Bernd Sturmfels · Invitation to Nonlinear Algebra, the degree-nine Strassen invariant</a></p>
+<div class="book-links">
+<a href="contract-two-sign-tables.html">Review · 846 · What hides inside the nine-by-nine matrix?</a>
+<a href="no-room-for-a-cubic.html">Previous · 849 · Could the degree-nine test have extra zeros?</a>
+<a href="when-the-positions-merge.html">Next · 851 · What calculation becomes local when two legs meet?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (u,v) {
+  const diagonal=u**3-v**3,determinant=diagonal*(u*v)**3;
+  const pair=Number(u!==0)+Number(v!==0),dr=diagonal!==0?3:(pair?2:0),rank=dr+3*pair;
+  return {message:"Determinant "+experiment.signed(determinant)+". Wedge rank "+rank+".",
+   svg:experiment.bars("Map on nine inputs",[["Diagonal",dr],["Other pairs",3*pair],["Total",rank]])};
+});
+</script>
+</body>
+</html>

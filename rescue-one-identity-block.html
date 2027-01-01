@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>861 · How much error must one block escape? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 861 · Bound a matrix approximation with two kinds of error</p>
+<h1>How much error must one block escape?</h1>
+<p>One bad block could lose every diagonal entry. Can an average error guarantee at least one useful block when we know nothing about the location of the damage? This is the first step in a rank estimate with two different errors.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#identity-block-averaging">Selecting a small-error identity block</a></p>
+<p>Follow Theorem 2.1 of Arithmetic tensor geometry over the reals. At a fixed cut write Y = Z + G + E. Entries of Z are multiples of 2⁻ᵇ for a nonnegative integer b. Entries of G are multiples of 2ᑫ for an integer q at least one. Only E has a norm bound, ‖E‖ ≤ ε‖Y‖ with 0 ≤ ε strictly below one. All norms in this argument are <a href="concepts/book-approximation-lab.html#frobenius-norm">Frobenius norms</a>. R denotes the rank of Z.</p>
+<figure>
+<svg viewBox="0 0 400 294.0" role="img" aria-label="Each of six blocks contains four ones. The highlighted block illustrates one possible choice. The errors determine the best one. Count the squared entries in Y before estimating E." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pick one block after measuring</text>
+<rect x="55.25" y="55.5" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="79.62" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="55.5" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="177.12" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="55.5" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="55.5" width="21.38" height="21.38" rx="2" fill="#a44320"/>
+<rect x="274.62" y="55.5" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="299" y="55.5" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="323.38" y="55.5" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="55.25" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="79.88" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="104" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="79.88" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="201.5" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="79.88" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="79.88" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="274.62" y="79.88" width="21.38" height="21.38" rx="2" fill="#a44320"/>
+<rect x="299" y="79.88" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="323.38" y="79.88" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="55.25" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="104.25" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="128.38" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="104.25" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="225.88" y="104.25" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="104.25" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="274.62" y="104.25" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="299" y="104.25" width="21.38" height="21.38" rx="2" fill="#a44320"/>
+<rect x="323.38" y="104.25" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="55.25" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="128.62" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="152.75" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="128.62" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="128.62" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="250.25" y="128.62" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="274.62" y="128.62" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="299" y="128.62" width="21.38" height="21.38" rx="2" fill="#f9deca"/>
+<rect x="323.38" y="128.62" width="21.38" height="21.38" rx="2" fill="#a44320"/>
+<rect x="55.25" y="153" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="79.62" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="153" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="177.12" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="153" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="274.62" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="299" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="323.38" y="153" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="55.25" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="177.38" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="104" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="177.38" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="201.5" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="274.62" y="177.38" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="299" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="323.38" y="177.38" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="55.25" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="201.75" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="128.38" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="152.75" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="201.75" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="225.88" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="250.25" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="274.62" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="299" y="201.75" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="323.38" y="201.75" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="55.25" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="79.62" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="104" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="128.38" y="226.12" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="152.75" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="177.12" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="201.5" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="225.88" y="226.12" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<rect x="250.25" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="274.62" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="299" y="226.12" width="21.38" height="21.38" rx="2" fill="#e4ebe0"/>
+<rect x="323.38" y="226.12" width="21.38" height="21.38" rx="2" fill="#08614e"/>
+<line x1="53.75" y1="151.5" x2="346.25" y2="151.5" stroke="#133830" stroke-width="2"/>
+<line x1="151.25" y1="54" x2="151.25" y2="249" stroke="#133830" stroke-width="2"/>
+<line x1="248.75" y1="54" x2="248.75" y2="249" stroke="#133830" stroke-width="2"/>
+<text x="200" y="276" font-size="17" fill="#48695d" text-anchor="middle">2 × 3 blocks     ·     I of size 4</text>
+</svg>
+<figcaption>Each of six blocks contains four ones. The highlighted block illustrates one possible choice. The errors determine the best one. Count the squared entries in Y before estimating E.</figcaption>
+</figure>
+<h2>What follows from the total squared error?</h2>
+<p class="math" data-tex-display="\min_j\|E_j\|_F^2\le\varepsilon^2 r" style="--fit:14.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>j</mi></munder><mi mathvariant="normal">∥</mi><msub><mi>E</mi><mi>j</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mi>F</mi><mn>2</mn></msubsup><mo>≤</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">\min_j\|E_j\|_F^2\le\varepsilon^2 r</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-placed-geometry.html#repeated-cut-identity">repeated identity pattern</a> of a product of independent labels. Let Eⱼ include all entries of a square block, even the entries where Y is zero. Explain why we can drop the remaining error entries and why squared norms add over the blocks.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For N blocks of order r the target has exactly Nr ones. The error squares in the N blocks therefore sum to at most ε²Nr. The blocks can share row indices or column indices but have no common matrix cell, so no square is counted twice. Discarding the remaining nonnegative squares preserves this upper bound.</p>
+<p>Dividing by N bounds the average block square, and at least one block is no worse than its average. With N = 6, r = 4 and ε = 1/2 the threshold is one. Four errors of size one could all land on the diagonal of a different block without exhausting the budget.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first block can lose its entire identity. Choosing it before seeing the errors would spoil the proof. The existence statement allows a choice afterwards." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A possible error allocation</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">block</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">squared norm</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">third to sixth</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">0 each</text>
+</svg>
+<figcaption>The first block can lose its entire identity. Choosing it before seeing the errors would spoil the proof. The existence statement allows a choice afterwards.</figcaption>
+</figure>
+</details>
+<p class="reason">Keep a selected square block. On it the matrix B = Z₀ + G₀ is Iᵣ − E₀. A lost rank direction for B will cost at least one squared unit of E₀.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>There are twelve identity blocks of order nine. The relative norm allowance is 1/3. Four units of squared error fall outside the blocks. Give the resulting upper bound for the best block’s squared error. How many blocks can have squared error strictly greater than two?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute the full squared allowance first. Four bad blocks just above two would consume more than eight units.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The target has squared norm 108 and the allowance is twelve. Only eight remain, so the smallest block square is at most 8/12 = 2/3. At most three blocks can exceed two. Three such blocks are possible by allocating 9/4 to each, for example.</p>
+<p class="answer-note">For an array of independent shared labels, the selection argument depends on the cut. A single block need not be good simultaneously for all ways to group the sites.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+<a href="why-the-blocks-repeat.html">Review · 852 · Why do six identity blocks have rank only four?</a>
+<a href="workshop-the-changing-cut.html">Previous · 860 · Workshop · Put three prices on the same drawing</a>
+<a href="price-a-kernel-direction.html">Next · 862 · Why does each missing direction cost one squared unit?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

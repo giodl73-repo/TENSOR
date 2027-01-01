@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>888 · Why compare two costs on the same sample? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-89">Volume IX</a>
+<a href="curriculum.html#unit-89">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 888 · Test the quantifiers of an adelic comparison</p>
+<h1>Why compare two costs on the same sample?</h1>
+<p>A record is obtained by keeping an extra basis label beside each summand of a tensor. Erasing it recovers the input, so its cost is nonnegative. Must the local cost be larger than the geometric cost, or smaller?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-simultaneous-comparison.html#record-deviation">Absolute deviation of a record cost</a></p>
+<p>Fix a prime, scale λ and supported functional P at that scale. Let T′ carry a <a href="concepts/book-placed-geometry.html#record-cost">new record</a> for a presentation of T. Suppose both arrays are nonzero and integral. Write A = H(T) − P(T), B = H(T′) − P(T′). Use the increment cP = P(T′) − P(T) and likewise cH.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="For a fair coin the signed deviations cancel. Taking absolute values first gives an average of two. These numbers illustrate the inequality before we build an actual array." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A possible pair of losses</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">sample</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">old A</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">new B</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A − B</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>For a fair coin the signed deviations cancel. Taking absolute values first gives an average of two. These numbers illustrate the inequality before we build an actual array.</figcaption>
+</figure>
+<h2>What cancels in an increment?</h2>
+<p class="math" data-tex-display="|c_P-c_H|=|A-B|\le A+B" style="--fit:7.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>P</mi></msub><mo>−</mo><msub><mi>c</mi><mi>H</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><mi>A</mi><mo>−</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">|c_P-c_H|=|A-B|\le A+B</annotation></semantics></math></span></p>
+<p>Expand the two costs. Use <a href="concepts/book-simultaneous-comparison.html#support-domination">domination on the support</a> and then the two global comparisons. Which part of the argument gives either increment its sign? What is lost if two independent samples are used?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Subtracting the geometric increment gives P(T′) − H(T′) + H(T) − P(T), or A − B. Both losses are nonnegative on the support. Take absolute values, expectations and then sum over primes. The result is at most λ times h∞(T) + λ times h∞(T′).</p>
+<p>Each cost is nonnegative because the map summing the record coordinates is integral and recovers T. With independent samples we could still bound a difference by the sum of losses. But a difference P₂(T′) − P₁(T) would compare two functionals. It need not be a cost and need not have the sign justified by erasure.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The height budget bounds the mean absolute deviation, which can be larger than the absolute value of the mean. The order of these operations is part of the claim." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Subtract before averaging</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one sample</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">cost ≥ 0</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">erase record</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two losses</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">either sign</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">subtract</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">absolute value</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two heights</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">sum over p</text>
+</svg>
+<figcaption>The height budget bounds the mean absolute deviation, which can be larger than the absolute value of the mean. The order of these operations is part of the claim.</figcaption>
+</figure>
+</details>
+<p class="reason">We will build a single record for which the sign really changes between two places. The local determinant will be the same at both, but erasing the record will expose different scalar factors.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose T′ = T with a redundant record that can be created at its own site by an integral map. Both costs vanish. If the supported values of T at two equally likely outcomes are 1 and 5, what expected absolute difference would independent evaluation give? What impossible sign could it report?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the four ordered pairs of samples with equal probabilities. The two off-diagonal outcomes have opposite signs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The four reported differences are 0,4,−4,0. The mean absolute difference is two, although using the same functional gives zero every time. A reported cost of −4 would contradict erasure if it really came from one functional.</p>
+<p class="answer-note">The numerical tables explain coupling and the sign test. They are illustrative probability models. The next case uses actual supported values fixed by integral row and column operations.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=3">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Theorem 1.3 and its quantifiers</a></p>
+<div class="book-links">
+<a href="copy-a-function-of-an-index.html">Review · 859 · When can adding a record reveal cancellation?</a>
+<a href="take-the-first-order-loss.html">Previous · 887 · May we add the limiting losses at all primes?</a>
+<a href="a-record-with-two-signs.html">Next · 889 · Can the same record be dearer at one place and cheaper at another?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

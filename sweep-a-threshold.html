@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>853 · How does a moving cut count distance? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-5">Tensors and geometry path · 17 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 850 · Workshop · Move from determinant to permanent" href="workshop-vary-three-signs.html#convolution-track">Previous · 850</a>
+<a aria-label="Next on the Tensors and geometry path · 856 · Why can two cheap summands make the cut integral expensive?" href="a-sum-changes-the-best-cut.html#convolution-track">Next · 856</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 853 · Measure a shared index at several positions</p>
+<h1>How does a moving cut count distance?</h1>
+<p>A cut rank sees whether a wire crosses. It cannot tell us how far the wire travels. Instead of trying to improve one cut, move it along a line and ask how long each label contributes.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#threshold-rank-integral">Integral of logarithmic cut rank on a line</a></p>
+<p>Place the sites on the real line. For threshold t put coordinates at most t on the left. Let R(t) be the rank across that cut of a product of independent labels with dᵢ choices each. By the <a href="concepts/book-placed-geometry.html#repeated-cut-identity">identity-block rule</a>, the rank is the product of the dimensions of just the crossing labels. Set R to 1 on a trivial cut of a nonzero tensor.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="Sweep from left to right. Which interval has multiplicative rank eight? Count how long each wire stays active as the cut moves." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two wires on a line</text>
+<line x1="36" y1="84" x2="364" y2="84" stroke="#48695d" stroke-width="2"/>
+<circle cx="36" cy="84" r="6" fill="#133830"/>
+<text x="36" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<circle cx="145.33" cy="84" r="6" fill="#133830"/>
+<text x="145.33" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<circle cx="254.67" cy="84" r="6" fill="#133830"/>
+<text x="254.67" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<circle cx="364" cy="84" r="6" fill="#133830"/>
+<text x="364" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<line x1="36" y1="130" x2="254.67" y2="130" stroke="#08614e" stroke-width="4"/>
+<circle cx="36" cy="130" r="5" fill="#08614e"/>
+<circle cx="254.67" cy="130" r="5" fill="#08614e"/>
+<line x1="36" y1="121" x2="36" y2="138" stroke="#08614e" stroke-width="2"/>
+<line x1="254.67" y1="121" x2="254.67" y2="138" stroke="#08614e" stroke-width="2"/>
+<text x="145.33" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2 labels</text>
+<line x1="145.33" y1="186" x2="364" y2="186" stroke="#a44320" stroke-width="4"/>
+<circle cx="145.33" cy="186" r="5" fill="#a44320"/>
+<circle cx="364" cy="186" r="5" fill="#a44320"/>
+<line x1="145.33" y1="177" x2="145.33" y2="194" stroke="#a44320" stroke-width="2"/>
+<line x1="364" y1="177" x2="364" y2="194" stroke="#a44320" stroke-width="2"/>
+<text x="254.67" y="212" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4 labels</text>
+</svg>
+<figcaption>Sweep from left to right. Which interval has multiplicative rank eight? Count how long each wire stays active as the cut moves.</figcaption>
+</figure>
+<h2>How is the area related to the wire costs?</h2>
+<p class="math" data-tex-display="\int_{\mathbb R}\log_2 R(t)\,dt=\sum_i L_i\log_2 d_i" style="--fit:7.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><mi mathvariant="double-struck">R</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>L</mi><mi>i</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\int_{\mathbb R}\log_2 R(t)\,dt=\sum_i L_i\log_2 d_i</annotation></semantics></math></span></p>
+<p>Take Lᵢ to be the distance from the first to the last site of label i. Prove the identity for labels with any number of sites. Then evaluate both sides for the diagram. Does placing an extra copy at an interior site affect the area?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A label crosses exactly for t at least its minimum coordinate and strictly below its maximum. The logarithm turns the product of its contributions into a sum of constant heights on these intervals. Integrating the finite sum gives the displayed identity. Interior copies do not change either endpoint.</p>
+<p>In the picture the ranks on the three unit intervals are 2,8,4. The heights 1,3,2 sum to 6. Each wire has length two, so the direct <a href="concepts/book-comparison-lab.html#placement-weight">cost</a> is 2·1 + 2·2 = 6. The left endpoint convention changes only finitely many threshold values compared with a strict left cut.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle height is the sum of the two other heights. An integral of rank itself would count products in the overlap and would also require handling the infinite tails." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Height versus rank</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">interval</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">log₂ rank</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0 to 1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 to 2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2 to 3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The middle height is the sum of the two other heights. An integral of rank itself would count products in the overlap and would also require handling the infinite tails.</figcaption>
+</figure>
+</details>
+<p class="reason">A single direction on the plane can shorten a wire or hide it entirely. To recover a rotation-independent measure, project onto many lines and find the right normalization.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Place a binary label at −1, 1 and 5, a four-label wire from 0 to 1, and a three-label wire from 1 to 3. List the logarithmic heights on the intervals between consecutive sites. Compute the area and test moving the middle binary copy from 1 to 4.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The binary contribution lasts for six units. The ternary contribution has length two. Keep the ternary logarithm exact.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The heights are 1, 3, 1 + log₂ 3, 1 on intervals of lengths 1,1,2,2. The total is 8 + 2 log₂ 3. The move to 4 changes neither the first nor last binary site, so the function keeps the same heights, with a redundant breakpoint at 4.</p>
+<p class="answer-note">Two different wire patterns can have the same area. An integrated measurement is one number derived from the whole cut profile and cannot reconstruct every crossing.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a></p>
+<div class="book-links">
+
+<a href="why-the-blocks-repeat.html">Previous · 852 · Why do six identity blocks have rank only four?</a>
+<a href="turn-the-projection-line.html">Next · 854 · Why does the angular integral give half a perimeter?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

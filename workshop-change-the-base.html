@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>870 · Workshop · Defend the bound at a different prime · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-6">Tensors and geometry path · 24 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 869 · Which limit follows from just one cut?" href="pass-from-a-cut-to-a-rate.html#convolution-track">Previous · 869</a>
+<a aria-label="Next on the Tensors and geometry path · 873 · Which scale makes the linear bound sharp?" href="the-slope-at-zero.html#convolution-track">Next · 873</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 870 · Bound a matrix approximation with two kinds of error</p>
+<h1>Workshop · Defend the bound at a different prime</h1>
+<p>A colleague proposes replacing the binary grids by powers of three while keeping the logarithm in bits. Decide exactly where the proof needs conversion. Then test the new bound against a matrix that spends all its denominator allowance.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#integer-base-rank">Changing the integer base in the rank proof</a></p>
+<p>Take Y = Iᵣ. Write Y = Z + G + E with Z in the grid 3⁻ᵇ times the integers, G in 3ᑫ times the integers and ‖E‖ ≤ ε√r. Use nonnegative integral b, positive integral q and 0 ≤ ε below one. Keep the <a href="concepts/book-two-errors.html#kernel-error-inequality">kernel estimate</a> and let a = 1 − ε².</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The singular value calculation is independent of the grid. Circle the single conversion from real size to an exponent in base three." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the units through the proof</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">kernel</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">s ≥ ar</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">real squares</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">rows</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">qs − (q+b)R</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">powers of 3</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">volume</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">take log₃</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">real sizes</text>
+</svg>
+<figcaption>The singular value calculation is independent of the grid. Circle the single conversion from real size to an exponent in base three.</figcaption>
+</figure>
+<h2>Which term replaces the binary logarithm?</h2>
+<p class="math" data-tex-display="L_3=\frac{\log_2(1+\varepsilon/\sqrt a)}{\log_2 3}" style="--fit:10.47cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mi mathvariant="normal">/</mi><msqrt><mi>a</mi></msqrt><mo stretchy="false">)</mo></mrow><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">L_3=\frac{\log_2(1+\varepsilon/\sqrt a)}{\log_2 3}</annotation></semantics></math></span></p>
+<p>Derive (q + b)R ≥ ar(q − L₃). Identify where the proof would use primality, if anywhere. Check what happens to the size of the bound if the original bit logarithm is left untouched.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For a nonzero order s minor with R ≤ s, each surviving row choice supplies a factor 3 raised to at least q(s − R) − bR. This uses <a href="concepts/book-two-errors.html#mixed-row-divisibility">integer row factors</a> and dependence. The real upper bound remains (1 + ε√(r/s)) raised to s. Take logarithms to base three and use s ≥ ar. For q &gt; L₃ the substitution is valid in both places. For q ≤ L₃ use R ≥ 0, and for R &gt; s use R ≥ ar.</p>
+<p>All steps work for any integer base at least two. Keeping log₂ alone subtracts too much at three whenever ε is positive. The resulting weaker lower estimate can still be true.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Here r = 2. Check the minimum b, the exact norm and the determinant of Z before trusting the claimed loss of one direction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A proposed test at q = 1</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">entry</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Z</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">upper right</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">lower left</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−1/3</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">diagonals</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Here r = 2. Check the minimum b, the exact norm and the determinant of Z before trusting the claimed loss of one direction.</figcaption>
+</figure>
+</details>
+<p class="reason">Passing from one base to many primes introduces a new question. Which measurements at all primes can be compared with the very same real matrix?</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Write a short defense. First take r = 36, ε = 1/√2, b = 1 and q = 2. Determine the rounded rank guarantee at three and compare it with the binary expression. Then verify the two by two table and explain why it contradicts no estimate. Finally test whether the proof works at base six.</p>
+<p><strong>Scoring.</strong> Give two points each for the base conversion and sign cases, the rounded comparison, checking all the budgets and rank in the table, and explaining the scope of the extension to six.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the first part place log₃ 2 between 1/2 and 2/3 using 2² and 2³. For the table retain the denominator contribution.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The real bound is 6(2 − log₃ 2). Since 4 &gt; 3 and 8 &lt; 9 it is strictly between eight and nine, forcing R ≥ 9. The binary expression gives six. In the table b = 1, Z has proportional rows, G cancels the upper entry and E costs 1/(3√2) relatively. The bound is below 2q/(q + b) = 1, consistent with rank one. Integer factors, real volume and the sign argument still work at six with log₆.</p>
+<p class="answer-note">This extension concerns a single grid. A composite base does not automatically supply a new absolute value with the properties used in a comparison over places.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=3">OpenAI · Arithmetic tensor geometry, two-error estimate and Corollary 1.2</a></p>
+<div class="book-links">
+<a href="close-the-two-error-bound.html">Review · 865 · When does a lower bound on rank go silent?</a>
+<a href="pass-from-a-cut-to-a-rate.html">Previous · 869 · Which limit follows from just one cut?</a>
+<a href="divisors-of-rectangular-minors.html">Next · 871 · What replaces the determinant of a rectangular matrix?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

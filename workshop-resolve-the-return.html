@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>810 · Workshop · Resolve a two-step return in characteristic two · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-1">Tensors and geometry path · 4 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 807 · How does a forgotten line resolve the vertex?" href="put-the-line-back.html#convolution-track">Previous · 807</a>
+<a aria-label="Next on the Tensors and geometry path · 812 · Does the vertex look smooth to rational cohomology?" href="the-link-of-the-cone.html#convolution-track">Next · 812</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-81">Volume IX</a>
+<a href="curriculum.html#unit-81">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 810 · Draw the space of two successive modifications</p>
+<h1>Workshop · Resolve a two-step return in characteristic two</h1>
+<p>A colleague reports that a minus sign disappearing in characteristic two makes the resolution singular. Decide which of the counts, coordinates and intersection statements actually need that sign. Defend a correction using a field with four elements.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-modifications.html#two-step-resolution-test">Testing a resolution with a field change</a></p>
+<p>Use k=F₂[ω]/(ω²+ω+1), so ω²=ω+1 and ω³=1. Put L=k[[t]]². A report lists 25 chains and 20 endpoints. It describes a <a href="concepts/book-two-modifications.html#graph-of-stable-plane">graph chart</a> with A having rows (ω,1),(ω²,ω), but asserts that every line works because trace zero now reads as equal diagonal entries.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each row needs an argument. Specify the equations being tested in the last row. The count for one line need not be the count for its whole neighborhood." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Audit the report</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">entry</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">reported</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">chains</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">endpoints</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">20</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">lines above A</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="211" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">vertex tangents</text>
+<rect x="201" y="211" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>Each row needs an argument. Specify the equations being tested in the last row. The count for one line need not be the count for its whole neighborhood.</figcaption>
+</figure>
+<h2>Where does the graph lie?</h2>
+<p class="math" data-tex-display="A^2=0,\qquad \ell=\operatorname{im} A" style="--fit:10.58cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">ℓ</mi><mo>=</mo><mi mathvariant="normal">im</mi><mo>⁡</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A^2=0,\qquad \ell=\operatorname{im} A</annotation></semantics></math></span></p>
+<p>Rebuild the counts. Test the given matrix and find every intermediate line. Give <a href="concepts/book-two-modifications.html#incidence-resolution">incidence coordinates</a> as in lesson 807. Decide which tangent dimension is correct and which smoothness statements are justified in this characteristic.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>There are 5²=25 chains, 16+4=20 cyclic endpoints and one scalar endpoint. For A the off-diagonal entries of the square cancel in pairs. The diagonals equal ω²+ω²=0. The second column (1,ω) spans its image, also its kernel. There is just one line, with z=ω and s=1.</p>
+<p>The incidence chart still has two free parameters z,s, and so does the reversed chart. The reduced cone a²+bc=0 has derivative (0,c,b). On the surface this vanishes only at the vertex, where the tangent dimension is three. Every first-order matrix squares to zero at the vertex, giving four for the thicker test.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last number removes the endpoint already counted. The sources of the excess and of the extra first-order direction are different." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate the locations</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">nonzero A</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one line</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">middle</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">zero A</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">five lines</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">middle</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">vertex</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">four</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">excess</text>
+</svg>
+<figcaption>The last number removes the endpoint already counted. The sources of the excess and of the extra first-order direction are different.</figcaption>
+</figure>
+<div class="lab">
+<h3>Check the excess after changing the field</h3>
+<p>Select a base field and a degree of extension. Predict the excess and the size of the exceptional fiber separately. Which bar in the chart already includes the scalar endpoint?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Base field size<select>
+<option value="4">4</option><option value="2">2</option><option value="3">3</option><option value="5">5</option>
+</select></label>
+<label>Extension degree<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Chains 25. Endpoints 21. Exceptional fiber 5. Excess 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Chains 25. Endpoints 21. Exceptional fiber 5. Excess 4." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Field size 4</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Chains</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">25</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Endpoints</text>
+<line x1="165" y1="142" x2="296.88" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="303.88" y="148" fill="#a44320" font-size="17" text-anchor="start">21</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Excess</text>
+<line x1="165" y1="205.33333333333334" x2="190.12" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="197.12" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">4</text>
+</svg>
+<figcaption>The upper bars count all chains and all distinct endpoints. The smaller bar counts only the excess. Check the difference from the fiber size even when a long bar makes the gap hard to see.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">In the next unit take complex coefficients and follow the middle line into cohomology. Which of its two classes is already accounted for by the endpoint surface?</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Submit a corrected report over the extension of k with 16 elements. Replace A by the nonzero scalar multiple ωA. Give path and endpoint counts, identify the new chart coordinates and compare lifts of zero for the two tests. Derive the zeta quotient over this new base field. Explain whether these calculations identify a sheaf decomposition.</p>
+<p><strong>Scoring.</strong> Give two points for counts with the exceptional fiber, two for the changed matrix and middle, two for the two tangent calculations, and two for the ratio over all extensions with the limit of the evidence.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the unchanged direction of a nonzero scalar multiple. For the quotient of zeta functions compute the excess over all further extensions. Count tangent vectors over the new field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are 289 chains and 273 endpoints. The exceptional fiber has 17 points. The matrix ωA has z=ω, s=ω and the same unique middle. The reduced tangent test gives 16³=4096 lifts and the square-only test 16⁴=65536. At degree r the excess is 16ʳ, hence the zeta ratio is 1/(1−16T). Counts give the expected trace difference. Identifying a summand still needs a cohomological argument with its coefficient hypotheses.</p>
+<p class="answer-note">The characteristic of the residue field and the coefficient field of a cohomology theory are separate choices. Losing a minus sign in k does not force the same sign to disappear from rational coefficients.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=8">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, families of lattices and bounded pieces</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=12">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, convolution Grassmannians</a>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=1">Catharina Stroppel · Springer fibers, the rank-two example</a></p>
+<div class="book-links">
+<a href="put-the-line-back.html">Review · 807 · How does a forgotten line resolve the vertex?</a>
+<a href="a-polynomial-for-forgetting.html">Previous · 809 · Which part of a point count disappears on forgetting a step?</a>
+<a href="cells-in-the-ordered-space.html">Next · 811 · Where do two middle classes come from?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,r) {
+  const q=p**r,a=(q+1)**2,b=q*q+q+1;
+  return {message:"Chains "+a+". Endpoints "+b+". Exceptional fiber "+(q+1)+". Excess "+(a-b)+".",
+   svg:experiment.bars("Field size "+q,[["Chains",a],["Endpoints",b],["Excess",a-b]])};
+});
+</script>
+</body>
+</html>

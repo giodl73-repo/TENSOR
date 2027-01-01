@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>878 · Which integer matrices pay the exact strengthened price? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 878 · Recover a matrix comparison at every scale</p>
+<h1>Which integer matrices pay the exact strengthened price?</h1>
+<p>Two different inequalities saved a factor of √r inside the logarithm. When can every step be an equality? The answer rules out some integer matrices with perfectly perpendicular columns.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#sharp-matrix-loss">Equality in the strengthened integer matrix bound</a></p>
+<p>Let T have positive rank r. Compare its total loss first to (λ/r) ln Δᵣ, then to λ ln(‖T‖/√r), using the <a href="concepts/book-prime-loss.html#rectangular-loss-bound">strengthened comparison</a>. Work at a positive scale and choose any nonzero minor of order r. Call the corresponding square submatrix C.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Add row three to row one. All prime readings stay fixed. The original norm squared is fifty. The new norm squared is seventy-five." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">One exact case and one shear</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">exact</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−5</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="53" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">sheared</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−5</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Add row three to row one. All prime readings stay fixed. The original norm squared is fifty. The new norm squared is seventy-five.</figcaption>
+</figure>
+<h2>What structure can equality force?</h2>
+<p class="math" data-tex-display="C=cP,\qquad c\in\mathbb Z_{&gt;0}" style="--fit:10.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mi>c</mi><mi>P</mi><mo separator="true">,</mo><mspace width="2em"/><mi>c</mi><mo>∈</mo><msub><mi mathvariant="double-struck">Z</mi><mrow><mo>&gt;</mo><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">C=cP,\qquad c\in\mathbb Z_{&gt;0}</annotation></semantics></math></span></p>
+<p>Here P is a signed permutation matrix. Force all the <a href="concepts/book-adelic-loss.html#smith-data">positive Smith factors</a> to be equal using the prime step. Then use the equality of the norms of C and T to pin down every nonzero entry.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>All inequalities must be equalities. At each prime the arithmetic and geometric means of the positive weights coincide. Since λ is positive, all r orders at that prime are equal. Integer factorization gives a common Smith factor c. The entries of T are multiples of c since their gcd is c.</p>
+<p>Equality of norms leaves every entry outside C zero. Equality in the final bound gives ‖C‖² = rc². Each of the r independent rows needs at least one nonzero multiple of c, costing at least c². Thus each has exactly one, equal to c or −c. Independence forces distinct columns. Conversely such a matrix has Smith factors all c and total loss λ ln c, giving equality for every scale.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The final row count uses the integer grid after extracting c. Equal real singular values alone cannot force this pattern." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the equality conditions</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">prime means</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one integer c</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">all equal</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">full norm</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">zero outside</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">inside C</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">row costs</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">distinct slots</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">one per row</text>
+</svg>
+<figcaption>The final row count uses the integer grid after extracting c. Equal real singular values alone cannot force this pattern.</figcaption>
+</figure>
+</details>
+<p class="reason">This is a classification at unit distance. To understand the role of that distance, move the two sets of coordinates together while holding the matrix fixed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use C with rows (1,1) and (1,−1). Verify perpendicularity and equality in the volume estimate, then find the Smith list and the loss at scale one. Which step is strict? Compare the strengthened and original norm bounds.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The determinant has magnitude two and the entries have gcd one. At two compare the weights one and one half.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The dot product is zero and both row norms are √2, so ∣det C∣ = (‖C‖/√2)² = 2. Its Smith factors are 1 and 2. The loss ln(4/3) is strictly below ln √2 because the weights at two differ. The original bound is ln 2, larger still.</p>
+<p class="answer-note">Equality in the paper’s opening bound without the √r saving is stricter. At positive scale it is possible only for rank one here, with exactly one nonzero entry.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1602.00166#page=3">Richard Stanley · Smith Normal Form in Combinatorics, Theorem 2.4 on gcds of minors</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a></p>
+<div class="book-links">
+<a href="count-all-primes-in-one-minor.html">Review · 872 · Can a single minor pay for every prime?</a>
+<a href="duplicate-a-matrix-block.html">Previous · 877 · What can every scale miss about the size of a matrix?</a>
+<a href="shrink-the-separation.html">Next · 879 · Which losses grow when two indices move apart?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

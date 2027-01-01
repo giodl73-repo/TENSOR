@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>831 · Where did two of the nine parameters go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-84">Volume IX</a>
+<a href="curriculum.html#unit-84">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 831 · Test a predicted dimension by tangent spaces</p>
+<h1>Where did two of the nine parameters go?</h1>
+<p>A product of three vectors of length three uses nine numbers. If four products are allowed, a raw parameter count gives 36 choices for 27 entries. Before trusting that prediction, work out exactly how many choices a single term really has.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-secant-tangents.html#pure-tensor-affine-chart">An affine chart on the cone of pure tensors</a></p>
+<p>Let A,B,C be complex three-spaces with chosen bases. Write ijk for the elementary product at indices i,j,k and Tᵢⱼₖ for a coefficient. A <a href="concepts/linear-algebra-and-tensors.html#pure-tensor">pure tensor</a> is a product a⊗b⊗c. Its entries are aᵢbⱼcₖ. Work on the open set where the pivot p=T₁₁₁ is nonzero. Each factor then has nonzero first coordinate.</p>
+<figure>
+<svg viewBox="0 0 400 248" role="img" aria-label="The highlighted words have at most one index different from one. Count the common center once. The three slices are laid out left to right by first index." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Three axes through 111</text>
+<text x="75" y="63" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">i = 1</text>
+<rect x="20.5" y="84" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="38" y="105" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">111</text>
+<rect x="57.5" y="84" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="75" y="105" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">112</text>
+<rect x="94.5" y="84" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="112" y="105" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">113</text>
+<rect x="20.5" y="121" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="38" y="142" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">121</text>
+<rect x="57.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="75" y="142" font-size="14" fill="#48695d" text-anchor="middle">122</text>
+<rect x="94.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="112" y="142" font-size="14" fill="#48695d" text-anchor="middle">123</text>
+<rect x="20.5" y="158" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="38" y="179" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">131</text>
+<rect x="57.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="75" y="179" font-size="14" fill="#48695d" text-anchor="middle">132</text>
+<rect x="94.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="112" y="179" font-size="14" fill="#48695d" text-anchor="middle">133</text>
+<text x="200" y="63" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">i = 2</text>
+<rect x="145.5" y="84" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="163" y="105" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">211</text>
+<rect x="182.5" y="84" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="200" y="105" font-size="14" fill="#48695d" text-anchor="middle">212</text>
+<rect x="219.5" y="84" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="237" y="105" font-size="14" fill="#48695d" text-anchor="middle">213</text>
+<rect x="145.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="163" y="142" font-size="14" fill="#48695d" text-anchor="middle">221</text>
+<rect x="182.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="200" y="142" font-size="14" fill="#48695d" text-anchor="middle">222</text>
+<rect x="219.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="237" y="142" font-size="14" fill="#48695d" text-anchor="middle">223</text>
+<rect x="145.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="163" y="179" font-size="14" fill="#48695d" text-anchor="middle">231</text>
+<rect x="182.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="200" y="179" font-size="14" fill="#48695d" text-anchor="middle">232</text>
+<rect x="219.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="237" y="179" font-size="14" fill="#48695d" text-anchor="middle">233</text>
+<text x="325" y="63" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">i = 3</text>
+<rect x="270.5" y="84" width="35" height="32" rx="3" fill="#d5e9dc"/>
+<text x="288" y="105" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">311</text>
+<rect x="307.5" y="84" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="325" y="105" font-size="14" fill="#48695d" text-anchor="middle">312</text>
+<rect x="344.5" y="84" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="362" y="105" font-size="14" fill="#48695d" text-anchor="middle">313</text>
+<rect x="270.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="288" y="142" font-size="14" fill="#48695d" text-anchor="middle">321</text>
+<rect x="307.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="325" y="142" font-size="14" fill="#48695d" text-anchor="middle">322</text>
+<rect x="344.5" y="121" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="362" y="142" font-size="14" fill="#48695d" text-anchor="middle">323</text>
+<rect x="270.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="288" y="179" font-size="14" fill="#48695d" text-anchor="middle">331</text>
+<rect x="307.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="325" y="179" font-size="14" fill="#48695d" text-anchor="middle">332</text>
+<rect x="344.5" y="158" width="35" height="32" rx="3" fill="#fcfbf2"/>
+<text x="362" y="179" font-size="14" fill="#48695d" text-anchor="middle">333</text>
+<text x="200" y="227" font-size="17" fill="#48695d" text-anchor="middle">Rows j      ·      Columns k</text>
+</svg>
+<figcaption>The highlighted words have at most one index different from one. Count the common center once. The three slices are laid out left to right by first index.</figcaption>
+</figure>
+<h2>How does the pivot determine an off-axis entry?</h2>
+<p class="math" data-tex-display="T_{ijk}=\frac{T_{i11}T_{1j1}T_{11k}}{p^2}" style="--fit:11.37cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>i</mi><mn>11</mn></mrow></msub><msub><mi>T</mi><mrow><mn>1</mn><mi>j</mi><mn>1</mn></mrow></msub><msub><mi>T</mi><mrow><mn>11</mn><mi>k</mi></mrow></msub></mrow><msup><mi>p</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">T_{ijk}=\frac{T_{i11}T_{1j1}T_{11k}}{p^2}</annotation></semantics></math></span></p>
+<p>Derive the identity and prove its converse using explicit factors. Give the number of free parameters on the affine chart and on the <a href="concepts/book-tensor-varieties.html#segre-embedding">projective Segre</a> chart. Account for the missing parameters by rescaling factors.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The numerator contains aᵢbⱼcₖ together with two copies of a₁b₁c₁. Conversely take the first axis as a, divide the second and third axes by p for b,c, and multiply. The first entries of b and c are one. This produces precisely the requested axes with every off-axis entry forced by the equation.</p>
+<p>There is one nonzero pivot and six unrestricted neighbors. Every nonzero product is on some such chart. Independent rescalings of two factors can be compensated in the third by the reciprocal product, accounting for two redundant parameters. Passing to the projective point also removes the overall scale, leaving six.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The final step identifies scalar multiples of the entire tensor. Keep that scale if you intend to add several products in an affine space." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Remove two scalings</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a, b, c</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">9 entries</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">start</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">b₁ = c₁ = 1</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7 choices</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">fix</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">p = 1</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6 choices</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">project</text>
+</svg>
+<figcaption>The final step identifies scalar multiples of the entire tensor. Keep that scale if you intend to add several products in an affine space.</figcaption>
+</figure>
+</details>
+<p class="reason">One term therefore has seven effective parameters. Four terms would supply 28. We must find out if all the expected directions actually occur after addition.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take p=−2 and axis lists (−2,4,2), (−2,6,0), (−2,1,−3). Compute entries 223 and 332. Could the same tensor be pure if 223 were set to 18? Show how to decide the question when the original pivot is zero.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep the square in the denominator. A tensor with another nonzero entry has another possible chart.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Entry 223 is 4·6·(−3)/4=−18. Entry 332 is zero because its second-axis factor vanishes. Changing −18 to 18 breaks the necessary equality. With a zero pivot choose another nonzero entry and relabel the three axes. If there is none the tensor has rank zero.</p>
+<p class="answer-note">The pivot identities describe the chart on which division was legal. Clearing denominators and then setting the pivot to zero can leave equations too weak to identify the full cone.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1812.10267#page=4">Alessandra Bernardi and coauthors · The Hitchhiker Guide to Secant Varieties and Tensor Decomposition, Segre varieties and tensor rank</a></p>
+<div class="book-links">
+<a href="the-line-with-six-terms.html">Review · 829 · Can a one-dimensional summand have tensor rank above one?</a>
+<a href="workshop-count-the-three-leg-fiber.html">Previous · 830 · Workshop · Distinguish flags, multiplicities and ranks</a>
+<a href="a-bound-before-differentiating.html">Next · 832 · When does a parameter count actually rule out a rank?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

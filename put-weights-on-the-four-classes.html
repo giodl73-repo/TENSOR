@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>817 · Can four cohomology classes carry a tensor square? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-82">Volume IX</a>
+<a href="curriculum.html#unit-82">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 817 · Separate the two pieces of a convolution</p>
+<h1>Can four cohomology classes carry a tensor square?</h1>
+<p>The total dimension four could belong to two pairs, four lines or one irreducible object. Use a grading to recover more than dimension. Determine which of the two degree-zero classes must disappear when only the endpoint surface remains.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-geometric-satake.html#centered-cohomology-grading">The centered cohomological grading</a></p>
+<p>Put h(K;z)=Σ dim Hʲ(X,K)zʲ for the hypercohomology of a complex K, using its actual shifted degrees. Hypercohomology takes cohomology of a complex of sheaves. For a derived direct image it gives the cohomology of the source complex. A single step is P¹ with the <a href="concepts/book-geometric-satake.html#perverse-normalization">shift</a> by one, so its polynomial is z⁻¹+z.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Highlighted positions represent basis classes with the printed degrees. The two middle positions are independent even though their exponents coincide." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Degrees before forgetting</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">one step</text>
+<circle cx="104" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<circle cx="361" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">two steps</text>
+<circle cx="104" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<circle cx="189.67" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="189.67" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<circle cx="275.33" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="275.33" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<circle cx="361" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Highlighted positions represent basis classes with the printed degrees. The two middle positions are independent even though their exponents coincide.</figcaption>
+</figure>
+<h2>What does the splitting predict for IC of X?</h2>
+<p class="math" data-tex-display="(z^{-1}+z)^2=(z^{-2}+1+z^2)+1" style="--fit:6.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(z^{-1}+z)^2=(z^{-2}+1+z^2)+1</annotation></semantics></math></span></p>
+<p>Use the paving and the <a href="concepts/book-geometric-satake.html#semismall-decomposition">direct sum</a> to prove the equation as a statement about dimensions. Compare with the weights of a diagonal action on V=C², on Sym²V and on the determinant line. Which part requires information beyond these degrees?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The unshifted dimensions on Y are 1,2,1 in degrees 0,2,4. Shifting by two gives the square on the left. The point contribution is one class in degree zero. Removing it leaves the three terms grouped on the right. The direct sum identifies the line being removed. The list of dimensions alone does not pick a line in a two-dimensional space.</p>
+<p>For diag(z,z⁻¹), the two pure squares have weights z² and z⁻². The mixed symmetric vector and the alternating vector both have weight one. Thus the two smaller polynomials match the symmetric and alternating characters on this torus. The determinant is trivial on this torus, just like every power of the determinant.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The dimension test takes z=1. At z=2 use the sum of eigenvalues. The same weight can appear on two different summands." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare at diag(2,1/2)</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">part</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weights</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">symmetric</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4, 1, 1/4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">21/4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">alternating</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">total</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">all four</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">25/4</text>
+</svg>
+<figcaption>The dimension test takes z=1. At z=2 use the sum of eigenvalues. The same weight can appear on two different summands.</figcaption>
+</figure>
+</details>
+<p class="reason">We still need to attach a representation of the whole dual group and account for its central character. The geometric Satake theorem will identify this operation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take diag(3,2) and diag(6,4). Compute both traces on V, Sym²V and the alternating line. Why would the centered grading alone fail to distinguish Sym²V from its twist by the determinant?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Doubling both inputs scales a homogeneous degree-two action by four. A determinant twist supplies a further product of the inputs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At (3,2) the traces are 5,19,6. At (6,4) they are 10,76,24. The twisted symmetric trace at (3,2) is 114. On diag(z,z⁻¹) every determinant twist contributes the factor one. A record of the central degree is essential.</p>
+<p class="answer-note">The letter z is a formal variable for a grading. Substituting a number compares characters. We have yet to establish a tensor equivalence by a theorem with its own hypotheses.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=70">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, weight spaces and components</a>
+<a href="https://arxiv.org/pdf/math/0401222#page=2">Ivan Mirković and Kari Vilonen · Geometric Langlands duality and representations of algebraic groups, introduction</a></p>
+<div class="book-links">
+
+<a href="account-for-the-point-summand.html">Previous · 816 · What theorem turns a stalk count into a direct sum?</a>
+<a href="which-group-receives-the-sheaf.html">Next · 818 · Why does a lattice modification produce a representation of the dual group?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

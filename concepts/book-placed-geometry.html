@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure a shared index at several positions · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 900 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume IX · Unit 86</p>
+<h1>Measure a shared index at several positions</h1>
+<p>A shared label has an exact cut profile. Integrating it gives a geometric width. Addition of tensors exposes the limits of this description.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../convolution-book.html#unit-86">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="sitewise-contraction">
+<h3>Contraction at a common site</h3>
+<p>Legs placed at the same site may be grouped into a single space. There a linear functional can contract a pair of equal-sized legs using a whole identity matrix of coefficients. At separate sites, one product of local scalar maps supplies only an outer product.</p>
+<p class="illustration">The operation sending eᵢ⊗eⱼ to 1 when i = j and zero otherwise has coefficient matrix I₃ in dimension three. A single product of separate scalar maps has matrix rank at most one.</p>
+<p><a href="../when-the-positions-merge.html">Apply it · 851 · What calculation becomes local when two legs meet?</a></p>
+</article>
+<article class="card" id="repeated-cut-identity">
+<h3>Repeated identity blocks at a cut</h3>
+<p>Split the sites of a product of independent shared labels into two sides. After dropping rows and columns with inconsistent internal copies, each pair of internal assignments gives an identity block on the crossing labels. The blocks repeat in a rectangular array, so their ranks do not add.</p>
+<p class="illustration">A binary label confined to the row side, a ternary label on the column side and two binary labels crossing the cut give two by three copies of I₄. There are 24 ones and rank four.</p>
+<p><a href="../why-the-blocks-repeat.html">Apply it · 852 · Why do six identity blocks have rank only four?</a></p>
+</article>
+<article class="card" id="threshold-rank-integral">
+<h3>Integral of logarithmic cut rank on a line</h3>
+<p>At each threshold on a line, group all sites to its left against those to its right. For independent shared labels the integral of log₂ of the cut rank is the sum of the ranges of the labels times their binary logarithms. Outside the placement use rank one.</p>
+<p class="illustration">A binary wire from 0 to 2 and a four-label wire from 1 to 3 give logarithmic heights 1,3,2 on successive unit intervals. The integral is 6.</p>
+<p><a href="../sweep-a-threshold.html">Apply it · 853 · How does a moving cut count distance?</a></p>
+</article>
+<article class="card" id="angular-mean-width">
+<h3>Normalized angular width in the plane</h3>
+<p>For a finite set of sites, integrate its range along the unit vector at angle θ over one full turn and divide by four. The result is the half-perimeter of the convex hull with a segment counted twice around its boundary. Equivalently integrate the support maximum with factor one half.</p>
+<p class="illustration">For a rectangle of side lengths 3 and 4 the range is 3 times the absolute cosine plus 4 times the absolute sine. The integral over a full turn is 28, giving width 7.</p>
+<p><a href="../turn-the-projection-line.html">Apply it · 854 · Why does the angular integral give half a perimeter?</a></p>
+</article>
+<article class="card" id="gaussian-cut-price">
+<h3>Gaussian average of the cut integral</h3>
+<p>For a standard Gaussian vector g in the plane, multiply the expected projected logarithmic cut integral by √(2π)/2. For products of independent shared indices this gives the sum of half-perimeters times log₂ of the alphabet sizes. The Gaussian has two independent standard normal coordinates.</p>
+<p class="illustration">A wire with difference vector (3,4) projects to a centered normal variable of standard deviation 5. The normalized mean absolute projection is 5. A four-label wire on it contributes 10.</p>
+<p><a href="../average-a-gaussian-shadow.html">Apply it · 855 · Can random vectors of varying lengths give the same price?</a></p>
+</article>
+<article class="card" id="cut-integral-sum-obstruction">
+<h3>Failure of a maximum bound after integrating cut ranks</h3>
+<p>The integral of log cut rank need not satisfy an ordinary sum bound by the larger integral plus the width times the logarithm of the number of terms. The larger summand at a cut can change with the threshold. Direct sums at every site realize this failure.</p>
+<p class="illustration">At sites 0,1,2 put a wire of dimension eight on each consecutive pair in separate summands. Each integral is 3. Their sitewise direct sum has cut ranks 9,9 and integral 2 log₂ 9, greater than 3 + 2.</p>
+<p><a href="../a-sum-changes-the-best-cut.html">Apply it · 856 · Why can two cheap summands make the cut integral expensive?</a></p>
+</article>
+<article class="card" id="ordinary-sum-by-folding">
+<h3>Ordinary addition by folding disjoint blocks</h3>
+<p>In a fixed placed format the sum of tensors is a sitewise integral image of their direct sum. For a tensor functional with the specified direct-sum rule this bounds the value of the sum by the largest input value plus W times ln of the number of inputs, using the width of the entire site set.</p>
+<p class="illustration">At width two two nonzero summands of equal value ln 8 have direct-sum value ln 8 + 2 ln 2 = ln 32. The value of their ordinary sum can be smaller, even negative infinity if they cancel.</p>
+<p><a href="../fold-the-summand-label.html">Apply it · 857 · What does a direct sum buy for an ordinary sum?</a></p>
+</article>
+<article class="card" id="wire-transport-inequality">
+<h3>A bound for transporting one tensor leg</h3>
+<p>Under the placed functional rules, moving a q-dimensional leg by distance d changes the value of a nonzero tensor by at most d ln q. Tensor with a fresh wire and use an integral contraction at the original site. Reversing the procedure bounds the absolute difference.</p>
+<p class="illustration">Move one end of an eight-way wire from distance two to distance five along the same ray. The value changes by 3 ln 8. The transportation bound is attained.</p>
+<p><a href="../move-a-leg-with-one-wire.html">Apply it · 858 · How much can the value change when one leg moves?</a></p>
+</article>
+<article class="card" id="record-cost">
+<h3>Cost of recording an assignment</h3>
+<p>For a nonzero sum T of tensors Uₓ in a common format, append to each term a basis vector labeled by f(x) at a site B and call the new sum T′. The increase Π(T′) − Π(T) is nonnegative, since a local map summing the record recovers T. It depends on the presentation as well as the sum.</p>
+<p class="illustration">At 2 and scale one, 1 + 7 has value −3 ln 2 as a scalar. Separating the terms into two coordinates at a single site gives value zero. The record reveals a cancellation that made the sum divisible by eight.</p>
+<p><a href="../copy-a-function-of-an-index.html">Apply it · 859 · When can adding a record reveal cancellation?</a></p>
+</article>
+<article class="card" id="width-penalty-for-blocks">
+<h3>The additive width penalty for equal blocks</h3>
+<p>For m equal finite functional values a, the direct-sum value on sites S is a + W(S) ln m at positive width. This penalty depends on the full site set. In a product the individual values add. In an integrated cut rank the maximizing block may change from cut to cut.</p>
+<p class="illustration">Two equal blocks of value 6 ln 2 on a segment of length five have direct-sum value 11 ln 2. A tensor product of the same blocks has value 12 ln 2.</p>
+<p><a href="../workshop-the-changing-cut.html">Apply it · 860 · Workshop · Put three prices on the same drawing</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

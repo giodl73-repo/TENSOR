@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>842 · How can five rank-one matrices cover three skew slices? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 842 · Prove the tensor rank of the determinant</p>
+<h1>How can five rank-one matrices cover three skew slices?</h1>
+<p>All five products on our list will contribute entries that do not belong to the determinant. Look for cancellations shared between slices. If the same rectangle is reused, it can be paid for just once.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#five-rectangle-determinant">An integral five-term decomposition of the determinant tensor</a></p>
+<p>A rectangle I×J is the matrix of ones at all pairs of a row in I and a column in J and zeros elsewhere. Its factors are the two indicator vectors. Take the following five rectangles from the integral decomposition of Krishna and Makam, written in slice form. A string 13 here means indices 1 and 3. Let M₁,M₂,M₃ denote the <a href="concepts/book-determinant-rank.html#determinant-tensor-three">three slices</a> in order.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="Each row describes one rank-one matrix. Choose which rectangles can affect the bottom-right entry before checking the three identities." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Five reusable matrices</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">name</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rows</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">columns</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">23</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">123</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">E</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">23</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">13</text>
+</svg>
+<figcaption>Each row describes one rank-one matrix. Choose which rectangles can affect the bottom-right entry before checking the three identities.</figcaption>
+</figure>
+<h2>Which combinations give the slices?</h2>
+<p class="math" data-tex-display="\begin{aligned}M_1&amp;=E-B-D\\M_2&amp;=A-C+D\\M_3&amp;=A-B\end{aligned}" style="--fit:10.97cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>E</mi><mo>−</mo><mi>B</mi><mo>−</mo><mi>D</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>A</mi><mo>−</mo><mi>C</mi><mo>+</mo><mi>D</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mn>3</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>A</mi><mo>−</mo><mi>B</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}M_1&amp;=E-B-D\\M_2&amp;=A-C+D\\M_3&amp;=A-B\end{aligned}</annotation></semantics></math></span></p>
+<p>Check the first two identities by listing occupied cells. Read down the coefficients of each letter and write its first-leg vector. Why do eight signed appearances in three formulas cost only five <a href="concepts/linear-algebra-and-tensors.html#pure-tensor">pure products</a>?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The nonzero cells of E are 21,23,31,33. Removing B cancels 21. Subtracting D cancels 31 and 33 and inserts −1 at 32, leaving E₂₃ − E₃₂. For the second formula, C occupies 12,13,32,33. The A cancels its 12 and D cancels its 32 and 33 while contributing 31. This gives E₃₁ − E₁₃.</p>
+<p>For A through E the first vectors in order are (0,1,1), (−1,0,−1), (0,−1,0), (−1,1,0), (1,0,0). Tensor each vector with the two indicator vectors for its rectangle. Taking slices recovers the identities, proving an upper bound of five over any field.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="A new negative cell appears at 32. The two canceled bottom cells also explain why the third row of D needs all three columns." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Cancellations in the first slice</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E minus B and D</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="346" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>A new negative cell appears at 32. The two canceled bottom cells also explain why the third row of D needs all three columns.</figcaption>
+</figure>
+<div class="lab">
+<h3>Isolate one of the 27 entries</h3>
+<p>Choose a first-leg slice and a matrix cell. Before changing the selectors, predict how many different rectangles cover it. Locate a zero whose explanation needs two nonzero contributions.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Slice<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<label>Row<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Column<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Contributions 2. Entry 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Contributions 2. Entry 0." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Word 212</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Positive</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Negative</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Entry</text>
+<circle cx="165" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="172" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The first bar counts positive contributions. The second counts negative contributions by magnitude. Subtract them to get the signed entry in the last bar.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Five matrices suffice although the slice space contains no rank-one direction. To rule out four we will ask how rank-one matrices could sit just one dimension outside that space.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Combine the first slice with twice the second and subtract the third. Give the coefficients on A through E. Find the resulting entries 12,23,31, then repeat in characteristic two.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the columns of coefficients. A minus sign becomes a plus in characteristic two, but two occurrences of the same entry still cancel.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The list is (1,0,−2,1,1). The three entries are −1,1,2, respectively, as also follows by substituting (1,2,−1) into M(x). In characteristic two the coefficients become (1,0,0,1,1) and the entries become 1,1,0.</p>
+<p class="answer-note">A five-term identity is a certificate of an upper bound. Counting five distinct rectangles in one chosen construction gives no lower bound on other constructions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=5">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, five products without denominators</a></p>
+<div class="book-links">
+
+<a href="read-the-three-skew-slices.html">Previous · 841 · What does the alternating tensor look like from one side?</a>
+<a href="a-space-one-step-larger.html">Next · 843 · What would four rank-one witnesses have in common?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (i,j,k) {
+  const terms=[[[0,1,1],"1","2"],[[-1,0,-1],"2","1"],[[0,-1,0],"13","23"],[[-1,1,0],"3","123"],[[1,0,0],"23","13"]];
+  let pos=0,neg=0;
+  for(const [u,b,c] of terms){
+   if(b.includes(j)&&c.includes(k)){
+     if(u[i-1]>0)pos++;
+     if(u[i-1]<0)neg++;
+   }
+  }
+  return {message:"Contributions "+(pos+neg)+". Entry "+experiment.signed(pos-neg)+".",
+   svg:experiment.bars("Word "+i+j+k,[["Positive",pos],["Negative",neg],["Entry",pos-neg]])};
+});
+</script>
+</body>
+</html>

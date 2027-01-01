@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>862 · Why does each missing direction cost one squared unit? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-6">Tensors and geometry path · 21 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 860 · Workshop · Put three prices on the same drawing" href="workshop-the-changing-cut.html#convolution-track">Previous · 860</a>
+<a aria-label="Next on the Tensors and geometry path · 865 · When does a lower bound on rank go silent?" href="close-the-two-error-bound.html#convolution-track">Next · 865</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 862 · Bound a matrix approximation with two kinds of error</p>
+<h1>Why does each missing direction cost one squared unit?</h1>
+<p>The large divisible matrix G may have entries of any size. Before separating it from the approximation, measure their combined rank. A kernel vector can cost the full unit even when every individual entry of the error looks small.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#kernel-error-inequality">Frobenius cost of a kernel near the identity</a></p>
+<p>Write B = Z₀ + G₀ = Iᵣ − E₀ on a <a href="concepts/book-two-errors.html#identity-block-averaging">selected block</a>. Let s be its real rank. The kernel consists of vectors sent to zero and has dimension r − s. The squared Frobenius norm of E₀ equals the sum of ‖E₀vᵢ‖² over any orthonormal basis vᵢ. To see invariance, write this as the trace of E₀ᵀE₀ in that basis.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Both matrices have been multiplied by two for display. The first annihilates (1,1,0). Compute the sum of squares on the right after undoing the factor." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Lose a direction on a slant</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2B</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">−1</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">−1</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2E₀</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Both matrices have been multiplied by two for display. The first annihilates (1,1,0). Compute the sum of squares on the right after undoing the factor.</figcaption>
+</figure>
+<h2>How many directions can the combined approximation lose?</h2>
+<p class="math" data-tex-display="r-s\le\|E_0\|_F^2\le\varepsilon^2 r" style="--fit:10.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>−</mo><mi>s</mi><mo>≤</mo><mi mathvariant="normal">∥</mi><msub><mi>E</mi><mn>0</mn></msub><msubsup><mi mathvariant="normal">∥</mi><mi>F</mi><mn>2</mn></msubsup><mo>≤</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">r-s\le\|E_0\|_F^2\le\varepsilon^2 r</annotation></semantics></math></span></p>
+<p>Prove the lower estimate by extending a basis. Explain why a fixed coordinate inspection could miss the kernel. At ε = 1/2, what integer bound follows when r = 10?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Choose an orthonormal basis of the kernel, then extend it to one of the ambient space. For each of the first r − s vectors, Bv = 0 gives E₀v = v, contributing exactly one to the sum of squares. All other contributions are nonnegative. This proves the estimate, including the upper bound from the block selection.</p>
+<p>In the figure the four nonzero errors have size 1/2, so they cost one unit in total. Neither of the first two coordinate vectors is killed by B. At r = 10 and ε = 1/2 the allowed loss is 2.5 directions, giving s at least eight by integrality.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The error norm bounds how much rank can be lost, without predicting the kernel or even forcing a rank drop." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare errors of equal size</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">E₀ on two slots</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm²</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">rank of I − E₀</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">diag(1,0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">all entries 1/2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">I divided by √2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The error norm bounds how much rank can be lost, without predicting the kernel or even forcing a rank drop.</figcaption>
+</figure>
+<div class="lab">
+<h3>Spread each lost direction across a block</h3>
+<p>Take k diagonal blocks of size d. On each one let the error be the matrix with all entries 1/d. Predict the squared norm and the rank of I − E before making d larger.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Block order d<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Number k<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Squared norm 2. Rank 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Squared norm 2. Rank 2." font-family="system-ui, sans-serif">
+<text x="200" y="24" fill="#133830" font-size="18" text-anchor="middle">Error entries of size 1/2</text>
+<rect x="122.12153969995052" y="48.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="122.12153969995052" y="91.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="165.12153969995052" y="48.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="165.12153969995052" y="91.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="208.12153969995052" y="134.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="208.12153969995052" y="177.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="251.12153969995052" y="134.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<rect x="251.12153969995052" y="177.12153969995052" width="26.756920600098958" height="26.756920600098958" fill="#08614e"/>
+<text x="200" y="237" fill="#133830" font-size="18" text-anchor="middle">Order 4</text>
+</svg>
+<figcaption>Each block averages its input. The error fixes the constant vector and kills vectors whose entries sum to zero. Each green square is a nonzero error entry. Its area decreases as the block grows.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Since ε is below one, s is positive. We can choose a nonzero determinant of order s in B. A divisibility argument will then isolate the contribution of Z.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For r = 13 and allowance ‖E₀‖² ≤ 13/4, find the least possible rank s. Construct a diagonal example that achieves it. Can you conclude that rank Z is at least s from this estimate?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the largest possible integer nullity. Remember which two matrices contribute to B.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At most three directions disappear, so the minimum is ten. Taking E₀ diagonal with three ones and ten zeros realizes it. This argument alone cannot bound rank Z by ten because it measures Z₀ + G₀. We have not used the <a href="concepts/integers-and-algebra.html#divisibility">divisibility</a> condition that constrains G₀.</p>
+<p class="answer-note">Rank increases under addition are possible even with integral entries. A large rank for B must be combined with the arithmetic information before applying it to the original approximation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="rescue-one-identity-block.html">Previous · 861 · How much error must one block escape?</a>
+<a href="extract-a-divisible-minor.html">Next · 863 · What survives the row expansion of a minor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,k) {
+  const dim=d*k,step=172/dim;
+  let cost=0,s=experiment.label(200,24,"Error entries of size 1/"+d);
+  for(let i=0;i<dim;i++)for(let j=0;j<dim;j++){
+   if(Math.floor(i/d)===Math.floor(j/d)){
+    cost+=1/(d*d);
+    const z=step*.88/Math.sqrt(d);
+    s+='<rect x="'+(114+step*(i+.5)-z/2)+'" y="'+(40+step*(j+.5)-z/2)+'" width="'+z+'" height="'+z+'" fill="'+experiment.green+'"/>';
+   }
+  }
+  s+=experiment.label(200,237,"Order "+dim);
+  return {message:"Squared norm "+Math.round(cost)+". Rank "+k*(d-1)+".",svg:s};
+});
+</script>
+</body>
+</html>

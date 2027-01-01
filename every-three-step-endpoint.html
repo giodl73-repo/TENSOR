@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>823 · Do the two curves account for every path? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 823 · Find multiplicity spaces in a third step</p>
+<h1>Do the two curves account for every path?</h1>
+<p>A picture of two intersecting curves supplied an answer for one fixed endpoint. Recover the total number of paths by two independent counts. Use any disagreement to check whether you retained the common flag.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#three-step-incidence-count">Three-step incidence in rank two</a></p>
+<p>Let L=k[[t]]² with q elements in k. For N of colength three the <a href="concepts/book-lattice-cosets.html#local-elementary-divisors">elementary divisors</a> have exponents (3,0) or (2,1). Call the first type cyclic and the second mixed. Every chosen lattice in the chain still has rank two. Thus making three choices in succession gives (q+1)³ chains.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use the middle row to predict the number of chains lost if each endpoint is counted only once. Compare with the paths counted from the initial lattice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The test at three</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">type</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">endpoints</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">paths each</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cyclic</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">mixed</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">total</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">40</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">varies</text>
+</svg>
+<figcaption>Use the middle row to predict the number of chains lost if each endpoint is counted only once. Compare with the paths counted from the initial lattice.</figcaption>
+</figure>
+<h2>How does the count factor by endpoint?</h2>
+<p class="math" data-tex-display="(q+1)^3=q^2(q+1)+(2q+1)(q+1)" style="--fit:5.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(q+1)^3=q^2(q+1)+(2q+1)(q+1)</annotation></semantics></math></span></p>
+<p>Prove both factors in each term. Then let H₃ denote the sum over cyclic endpoints and let T and Z denote a length-one step and scalar translation by t. Express the cube of T in this basis.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A cyclic quotient comes from a primitive row modulo t³. Normalizing the first unit as in 804 gives q³ choices with first entry one and q² with first entry a multiple of t and second entry one. Its chain is unique. Mixed endpoints are exactly tM for a length-one step M. There are q+1 of them and the <a href="concepts/book-three-modifications.html#subregular-springer-fiber">two lines of flags</a> supply 2q+1 chains each.</p>
+<p>This proves T³=H₃+(2q+1)ZT. At three the excess over distinct endpoints is 4×6=24. Counting both copies of the common flag separately would add four spurious paths.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last two outputs add up to the first. The factor seven is a count of flags for a fixed mixed quotient, quite different from the number of such quotients." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinct views over three</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3 steps</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">64</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">4³</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">36 cyclic</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">36</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">one each</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 mixed</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">28</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">seven each</text>
+</svg>
+<figcaption>The last two outputs add up to the first. The factor seven is a count of flags for a fixed mixed quotient, quite different from the number of such quotients.</figcaption>
+</figure>
+</details>
+<p class="reason">The mixed coefficient 2q+1 suggests two top components and one lower class. To read off a geometric multiplicity determine the dimension of the mixed stratum, rather than just its cardinality.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At q=4 compute the endpoint and path counts. Evaluate the operator identity at a character with T=2 and Z=−1. Explain how a negative central value can be consistent with positive path counts.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the character only after writing the sum with its positive integer coefficients. Distinguish H₃ from the cube of T.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are 80 cyclic and five mixed endpoints. The latter have nine paths each, giving 125 paths. Under the character ZT=−2, so 8=H₃−18 and H₃=26. The path coefficients count terms. The eigenvalues weight those terms through the character.</p>
+<p class="answer-note">The count applies to the rank-two starting lattice. Increasing the rank adds directions at each stage and can allow a third quotient type.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=13">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, composition of modifications</a>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=5">Catharina Stroppel · Springer fibers, Jordan forms and components</a></p>
+<div class="book-links">
+
+<a href="two-lines-of-flags.html">Previous · 822 · How can a fiber have two parts but stay connected?</a>
+<a href="two-copies-on-a-moving-stratum.html">Next · 824 · Could the two top classes exchange places?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>857 · What does a direct sum buy for an ordinary sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 857 · Measure a shared index at several positions</p>
+<h1>What does a direct sum buy for an ordinary sum?</h1>
+<p>The two eight-label wires broke a proposed sum inequality. Can a different measurement agree on both wires and give a smaller value to their direct sum? We will see how a separate summand label makes this possible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#ordinary-sum-by-folding">Ordinary addition by folding disjoint blocks</a></p>
+<p>From this point in the unit use natural logarithms. Assume a functional Π with the rules of Definition 1.2 in the comparison paper. Products add, integral local maps cannot increase the value and disjoint blocks obey the <a href="concepts/book-adelic-loss.html#soft-direct-sum">direct-sum rule</a> at the width W of all sites. Scalars have value minus their valuation, the zero tensor has value −∞. For the geometric case every nonzero scalar has value zero.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="At a site the map takes each copy of the same basis vector to that vector. Its matrix consists of identity blocks placed side by side. Explain why it cannot introduce a mixed term." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Remove the block tags</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">tag 1</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">common space</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">include</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">tag 2</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">common space</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">include</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all sites</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ordinary sum</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">apply maps</text>
+</svg>
+<figcaption>At a site the map takes each copy of the same basis vector to that vector. Its matrix consists of identity blocks placed side by side. Explain why it cannot introduce a mixed term.</figcaption>
+</figure>
+<h2>What happens to m summands with maximum value M?</h2>
+<p class="math" data-tex-display="\Pi\left(\sum_j T_j\right)\le M+W\ln m" style="--fit:8.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Π</mi><mrow><mo fence="true">(</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>T</mi><mi>j</mi></msub><mo fence="true">)</mo></mrow><mo>≤</mo><mi>M</mi><mo>+</mo><mi>W</mi><mi>ln</mi><mo>⁡</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\Pi\left(\sum_j T_j\right)\le M+W\ln m</annotation></semantics></math></span></p>
+<p>For W positive apply the rule W ln of the sum of exp(Π(Tⱼ)/W). Prove the bound by folding, and handle width zero separately. Return to the <a href="concepts/book-placed-geometry.html#cut-integral-sum-obstruction">two-wire example</a> with d = 8 and compare its two results in the same units.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Only matching tags occur across all sites in a tensor direct sum. The tensor product of the site maps therefore sends each block to its original tensor and adds the results by linearity. Its entries are zeros and ones at each site. Every exponential is at most exp(M/W), giving the bound. For width zero the rule takes the maximum directly. All-zero inputs give zero output.</p>
+<p>For a geometric functional the equal wires have values ln 8 because each is the unit-width direct sum of eight scalars on its endpoints. The full site set has width 2. Its direct sum therefore has value ln 32. Integrating log cut ranks in natural units would give ln 81.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each wire alone can omit its trivial outside factor. In forming the direct sum the block labels are present even at the third site. This distinction decides which width appears." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three values at d = 8</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one wire</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">ln 8</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">direct sum by rule</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">ln 32</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">integrated cuts</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">ln 81</text>
+</svg>
+<figcaption>Each wire alone can omit its trivial outside factor. In forming the direct sum the block labels are present even at the third site. This distinction decides which width appears.</figcaption>
+</figure>
+</details>
+<p class="reason">A shared wire is a direct sum of scalar blocks and so has known cost. To move an input, spend the wire and apply the contraction learned at a common site.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At width three suppose two nonzero blocks have values 3 ln 2 and 3 ln 3. Compute the direct-sum value and the largest-value bound. Which one applies to an ordinary sum? Give a pair of inputs of equal finite value whose ordinary sum loses all value.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Exponentiate after division by the width. The two estimates will differ even before any cancellation in an ordinary sum.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The direct sum gives 3 ln 5, below the looser 3 ln 6. Both bound the ordinary sum from above, and the first is stronger. A tensor T and its negative have equal value and sum to zero, whose value is −∞.</p>
+<p class="answer-note">All estimates in this lesson are conditional on the specified functional rules. The integral counterexample demonstrates that agreement on single wires alone does not force those rules.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a></p>
+<div class="book-links">
+
+<a href="a-sum-changes-the-best-cut.html">Previous · 856 · Why can two cheap summands make the cut integral expensive?</a>
+<a href="move-a-leg-with-one-wire.html">Next · 858 · How much can the value change when one leg moves?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

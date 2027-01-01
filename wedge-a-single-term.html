@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>845 · Can a nine-by-nine matrix detect five products? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-4">Tensors and geometry path · 15 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 838 · How can one missing direction survive every general test?" href="a-hypersurface-with-moving-normal.html#convolution-track">Previous · 838</a>
+<a aria-label="Next on the Tensors and geometry path · 850 · Workshop · Move from determinant to permanent" href="workshop-vary-three-signs.html#convolution-track">Next · 850</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 845 · Prove the tensor rank of the determinant</p>
+<h1>Can a nine-by-nine matrix detect five products?</h1>
+<p>An ordinary unfolding can see only three independent slices. Feed the tensor both a covector and a vector. The extra vector lets the output remember an oriented plane and makes room for nine independent measurements.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#koszul-flattening-three">A Koszul flattening for three by three by three tensors</a></p>
+<p>Take three vector spaces A,B,C over the same field, all of dimension three. Fix bases. The <a href="concepts/book-tensor-powers.html#exterior-square">second exterior power</a> of A has basis e₂∧e₃, e₃∧e₁, e₁∧e₂. A wedge with a repeated vector is zero. For a pure tensor a⊗b⊗c contract b against a covector φ and wedge a with an input x in A.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The two available wedge directions refer to variation in x with a fixed and nonzero. They lie in a three-dimensional exterior power." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A single product</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">φ and b</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one scalar</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">evaluate</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a and x</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two directions</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">wedge</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fixed c</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">rank two</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">attach</text>
+</svg>
+<figcaption>The two available wedge directions refer to variation in x with a fixed and nonzero. They lie in a three-dimensional exterior power.</figcaption>
+</figure>
+<h2>Why is this a linear map in the tensor?</h2>
+<p class="math" data-tex-display="K_{abc}(\varphi\otimes x)=\varphi(b)c\otimes(a\wedge x)" style="--fit:7.03cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>K</mi><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mi>φ</mi><mo>⊗</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mi>c</mi><mo>⊗</mo><mo stretchy="false">(</mo><mi>a</mi><mo>∧</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K_{abc}(\varphi\otimes x)=\varphi(b)c\otimes(a\wedge x)</annotation></semantics></math></span></p>
+<p>Check multilinearity in a,b,c and bilinearity in the inputs. Compute the rank for a nonzero product. Show how minors turn the calculation into a bound on <a href="concepts/book-tensor-rank-lab.html#border-rank">border rank</a> over C even for points without an exact short expression.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Both linearity claims follow from evaluation and the alternating product. The universal property of tensor products gives a map Kₜ independent of how T is presented. Choose φ taking b to one. The full image consists of c tensored with a∧A. In a basis beginning with a, the last space has dimension two.</p>
+<p>The map depends linearly on T. Four products yield a sum of four maps of rank at most two, whose image lies in a sum of at most eight dimensions. Both domain and target have dimension nine, so their determinant test is a polynomial vanishing on every four-term sum. It also vanishes on the entire fourth secant cone by closure.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The larger map charges two units per pure term. An observed rank of eight would still allow four. The last unit is decisive." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two tests on the same tensor</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">map</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">size</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pure rank</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">first unfolding</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3 by 9</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">wedge map</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9 by 9</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The larger map charges two units per pure term. An observed rank of eight would still allow four. The last unit is decisive.</figcaption>
+</figure>
+</details>
+<p class="reason">To apply the test to the <a href="concepts/book-determinant-rank.html#determinant-tensor-three">determinant tensor</a> we need to fill 81 matrix entries. A cancellation identity for the six signed words will let us replace the entire matrix with one familiar operation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take T = 123 + 213. Compute the rank of Kₜ. Then replace the second term by 223. Which rank changes if we continue to use the same flattening?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In the first case choose the two covectors independently. The two wedge planes meet in the line through e₁∧e₂. In the new case factor out the common last two slots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two images in the first case have dimensions two each, with intersection of dimension one. The rank is three. In the second case T = (e₁+e₂)⊗e₂⊗e₃ is a single nonzero product and the rank is two.</p>
+<p class="answer-note">Writing a tensor as two products never forces the map to have rank four. The method uses a one-sided inequality. A small observed rank alone gives no short decomposition.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=4">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, Koszul flattenings</a></p>
+<div class="book-links">
+
+<a href="factor-the-common-quadratic.html">Previous · 844 · Why can a common quadratic support at most two witnesses?</a>
+<a href="contract-two-sign-tables.html">Next · 846 · What hides inside the nine-by-nine matrix?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

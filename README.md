@@ -1,8 +1,8 @@
 # TENSOR
 
-[Open the browser course](index.html) for [800 illustrated lessons](curriculum.html) and [800 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
+[Open the browser course](index.html) for [900 illustrated lessons](curriculum.html) and [900 concept refreshers](index.html#concepts). To try the course locally from the RADIX root, run `python -m http.server 8858 --bind 127.0.0.1 --directory projects/tensor` and visit [the course home](http://127.0.0.1:8858/). Each lesson can also be opened directly. Use a consistent browser address to keep the guide checkmarks together. FOLIO stores its own progress for each route.
 
-For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-800.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
+For a portable copy, run `python projects/tensor/package_course.py` from the RADIX root. Extract the resulting `projects/tensor/TENSOR-900.zip` and open `TENSOR/index.html`. The lessons, art, exercises and guides work offline. Follow the external reading links when you are online.
 
 TENSOR starts from rings, fields and linear algebra at the level of Artin’s *Algebra*. In [First Class](index.html#routes) you count points on a curve, predict a modular coefficient and then use the shared polynomial to predict a new count. For a different starting point, try the [ten placement questions with worked answers](instructor.html#diagnostic).
 
@@ -16,6 +16,17 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [VI · Local to global, 501–600](local-global-book.html) | Recover the missing factors, determine the conductor and reflection sign, and defend an exact central value for a twist. |
 | [VII · Geometry of arithmetic, 601–700](geometry-book.html) | Recover a curve from two charts, turn a cover into a trace function and calculate the determinant for a whole family. |
 | [VIII · Symmetry and spectra, 701–800](spectra-book.html) | Count paths between lattices, recover a Fourier coefficient and decide whether two symmetric-square lifts are cuspidal. |
+| [IX · Tensors and geometry, 801–900](convolution-book.html) | Resolve a space of lattice choices. Find a generator of the determinant line and test its rank and its value over several places. |
+
+## Returning from lesson 800
+
+[Draw all the intermediate lattices](a-line-of-intermediate-lattices.html) above the scalar return. How can the finite number of paths grow with the field if there is only one alternating summand?
+
+- Take the [32-lesson path](convolution-path.html) or follow the [ten units](convolution-book.html). Keep the finite count beside the complex fiber until [geometric Satake](which-group-receives-the-sheaf.html) identifies the tensor operation.
+- In [lesson 845](wedge-a-single-term.html) build a nine-row matrix to rule out a four-term decomposition. In [lesson 894](eight-units-and-a-two.html) use a browser experiment to test how many directions survive when the same matrix appears in a wire calculation at two.
+- Work through the [two-error estimate](close-the-two-error-bound.html) and the [common-law comparison](support-and-average.html) from openai/math. In [lesson 899](move-one-leg-off-the-line.html), ask which conclusions do and do not extend to the choices in the [arithmetic tensor curve guide](openai-math.html).
+
+Use the [teaching prompts](instructor.html#convolution-workshops) with [Defend the three legs](output/pdf/defend-the-three-legs.pdf). Hand out sheets 1–4 and keep sheets 5–8 for marking.
 
 ## Returning from lesson 700
 

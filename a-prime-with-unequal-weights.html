@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>882 · How can one prime count once and twice? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-89">Volume IX</a>
+<a href="curriculum.html#unit-89">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 882 · Test the quantifiers of an adelic comparison</p>
+<h1>How can one prime count once and twice?</h1>
+<p>At five the Gaussian field in lesson 476 gave a fair coin. We now have two places again, but the coin must be biased. An integer norm will check the probabilities without any simulation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-simultaneous-comparison.html#completion-weight">Probability weight of a completion</a></p>
+<p>Let α³ = 2 and K = ℚ(α), of degree three by the rational root test. Modulo five the polynomial factors as (X − 3)(X² + 3X + 9). The quadratic has discriminant −27, a nonsquare modulo five. The factors are coprime. By <a href="concepts/book-lift-lab.html#hensel-digit">Hensel lifting</a> and the theorem decomposing K tensored with ℚ₅ into completions, the <a href="concepts/book-adelic-loss.html#place-distribution">places</a> v,w have degrees one and two.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The quadratic factor stays irreducible after lifting because its reduction is irreducible. Only at the first place does α reduce to three." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Weights for the two completions</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">root at five</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="16" fill="#133830" text-anchor="middle">quadratic</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2/3</text>
+</svg>
+<figcaption>The quadratic factor stays irreducible after lifting because its reduction is irreducible. Only at the first place does α reduce to three.</figcaption>
+</figure>
+<h2>Which choice reproduces the norm of α − 3?</h2>
+<p class="math" data-tex-display="\tfrac13\,2\ln 5=\tfrac13\ln25" style="--fit:14.82cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mtext> </mtext><mn>2</mn><mi>ln</mi><mo>⁡</mo><mn>5</mn><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mi>ln</mi><mo>⁡</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\tfrac13\,2\ln 5=\tfrac13\ln25</annotation></semantics></math></span></p>
+<p>Put c = α − 3 and d = α² + 3α + 9. Use cd = −25 and the reduction of each factor. Normalize ∣5∣ to 1/5 at both places. At scale one compare the expected negative log absolute value of c with its <a href="concepts/book-simultaneous-comparison.html#embedding-log-average">archimedean size</a>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At v, d reduces to 27, a unit. Thus ∣c∣ᵥ = 1/25. At w, α does not reduce to three, so ∣c∣ there is one. At any prime away from five the product is a unit and both factors are integral. The loss list for c is therefore 2 ln 5,0, and its weighted mean gives the displayed identity.</p>
+<p>The three conjugates of c multiply to 2 − 27 = −25. This checks the scalar comparison independently. Equal weights would give ln 5, too large. In a larger field L the degrees above v sum to [L:K] times the degree of v, by the same decomposition theorem. Dividing by the larger global degree preserves the original mass.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The probability is prescribed after restriction to each finite field. There may still be different possible tensor functionals at a single place." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Move mass up a tower</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first place</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one third</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">degree one</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">second place</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two thirds</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">degree two</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all lifts</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same weights</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">sum by place</text>
+</svg>
+<figcaption>The probability is prescribed after restriction to each finite field. There may still be different possible tensor functionals at a single place.</figcaption>
+</figure>
+<div class="lab">
+<h3>Weight two completions of different degrees</h3>
+<p>Take the product cᵃdᵇ from the cubic example. The first place sees c and the second sees d. Compute both scale-dependent losses in units of ln 5. Try to make the unweighted average too small, then too large.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Power of c<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Power of d<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Scale<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Three times the weighted mean 2. Equal mean 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Three times the weighted mean 2. Equal mean 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Loss in units of ln 5</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">First</text>
+<line x1="165" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Second</text>
+<circle cx="165" cy="118.25" r="4" fill="#a44320"/>
+<text x="172" y="124.25" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Weighted</text>
+<line x1="165" y1="165.75" x2="217.595" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="224.595" y="171.75" fill="#08614e" font-size="17" text-anchor="start">0.67</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Equal</text>
+<line x1="165" y1="213.25" x2="243.5" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="219.25" fill="#a44320" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The bars use units of ln 5. The first two bars are the two supported losses. Their degree-weighted average counts the second twice. The equal average is shown for comparison.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For a scalar the loss at a given place is forced. The comparison for arbitrary tensors chooses a law on pairs. Its support and its average have different jobs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the calculation for d at scale three. Find the two local losses, their expectation, the absolute field norm of d and the archimedean check. Why is the larger local loss allowed to exceed the expected budget?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the product cd both locally and in the degree-three field norm. When the scale triples, the negative logarithms are multiplied by three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At v the loss is zero and at w it is 6 ln 5. Their mean with the prescribed weights is 4 ln 5. The absolute norm is 25³/25 = 625, giving three times (ln 625)/3 = 4 ln 5. The budget applies to the expectation, so a single place can exceed it.</p>
+<p class="answer-note">A list of roots modulo a prime alone is insufficient when factors repeat. This example used a separable reduction to identify the local degrees.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=3">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Theorem 1.3 and its quantifiers</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec13.pdf#page=2">Andrew Sutherland · Global Fields and the Product Formula, Theorem 13.5 on completions</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec9.pdf">Andrew Sutherland · Local fields and Hensel’s lemmas</a></p>
+<div class="book-links">
+
+<a href="average-the-embedding-logs.html">Previous · 881 · Why take logarithms before averaging over embeddings?</a>
+<a href="support-and-average.html">Next · 883 · Which inequality holds at every supported choice?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b,l) {
+  const first=2*a*l,second=2*b*l,sum=first+2*second;
+  return {message:"Three times the weighted mean "+sum+". Equal mean "+((first+second)/2)+".",
+   svg:experiment.bars("Loss in units of ln 5",[["First",first],["Second",second],["Weighted",+(sum/3).toFixed(2)],["Equal",(first+second)/2]])};
+});
+</script>
+</body>
+</html>

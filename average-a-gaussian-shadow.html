@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>855 · Can random vectors of varying lengths give the same price? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 855 · Measure a shared index at several positions</p>
+<h1>Can random vectors of varying lengths give the same price?</h1>
+<p>One December paper integrates support in unit directions. The other multiplies a Gaussian expectation by a constant involving π. Could two inequivalent prices have been hidden under the same geometric language?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#gaussian-cut-price">Gaussian average of the cut integral</a></p>
+<p>Use the <a href="concepts/book-placed-geometry.html#angular-mean-width">angular width</a> W already computed for a planar set. Let g = (G,H) have independent standard normal coordinates. The projected width is the range of g·x over all sites x of a particular label. In the first paper each such range multiplies log₂ of that label size by the <a href="concepts/book-placed-geometry.html#threshold-rank-integral">threshold formula</a>.</p>
+<figure>
+<svg viewBox="0 0 400 343" role="img" aria-label="For g = (1,2) the projected values are 0,3,8. This single draw has range 8. In the triangle, calculate the sum of the three absolute projected edge lengths." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A nonunit projection</text>
+<line x1="143" y1="220" x2="257" y2="220" stroke="#08614e" stroke-width="3"/>
+<line x1="257" y1="220" x2="143" y2="68" stroke="#08614e" stroke-width="3"/>
+<line x1="143" y1="68" x2="143" y2="220" stroke="#08614e" stroke-width="3"/>
+<circle cx="143" cy="220" r="6" fill="#08614e"/>
+<text x="143" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<circle cx="257" cy="220" r="6" fill="#08614e"/>
+<text x="257" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<circle cx="143" cy="68" r="6" fill="#08614e"/>
+<text x="143" y="54" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<line x1="40" y1="297" x2="360" y2="297" stroke="#48695d" stroke-width="2"/>
+<circle cx="40" cy="297" r="5" fill="#a44320"/>
+<text x="40" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">A</text>
+<text x="40" y="323" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="160" cy="297" r="5" fill="#a44320"/>
+<text x="160" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">B</text>
+<text x="160" y="323" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="360" cy="297" r="5" fill="#a44320"/>
+<text x="360" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">C</text>
+<text x="360" y="323" font-size="16" fill="#133830" text-anchor="middle">8</text>
+</svg>
+<figcaption>For g = (1,2) the projected values are 0,3,8. This single draw has range 8. In the triangle, calculate the sum of the three absolute projected edge lengths.</figcaption>
+</figure>
+<h2>Why does the same geometric width return in expectation?</h2>
+<p class="math" data-tex-display="\tfrac{\sqrt{2\pi}}2\,\mathbb E|g\cdot u|=\|u\|_2" style="--fit:11.77cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi mathvariant="double-struck">E</mi><mi mathvariant="normal">∣</mi><mi>g</mi><mo>⋅</mo><mi>u</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∥</mi><mi>u</mi><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\tfrac{\sqrt{2\pi}}2\,\mathbb E|g\cdot u|=\|u\|_2</annotation></semantics></math></span></p>
+<p>Use that g·u is normal of variance the squared Euclidean length of u. Derive the absolute first moment by integrating the positive half of the standard normal density twice. Apply the equation to each edge of a convex polygon. Where does the factor one half on a perimeter enter?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>For a standard normal Z integrate 2x exp(−x²/2)/√(2π) from zero to infinity. The substitution t = x²/2 gives 2/√(2π). Scaling Z by the length of u proves the identity, also valid for the zero vector.</p>
+<p>The projected boundary variation is twice the range for every g. In the drawing the variation is 3 + 5 + 8 = 16. Taking expectations and applying the normalizing factor converts each edge contribution to its actual length. Therefore the normalized expected range is half the perimeter, here 6. A sum over independent labels can be averaged term by term. For the second paper also change logarithm bases if measuring costs rather than lengths.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last division by two compensates for tracing both sides of the projected hull. The first constant comes from the distribution of a scalar projection." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the two constants separate</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">normal draw</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">√(2/π)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">mean absolute</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one edge</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">length</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">normalize</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">whole hull</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">W</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">divide by 2</text>
+</svg>
+<figcaption>The last division by two compensates for tracing both sides of the projected hull. The first constant comes from the distribution of a scalar projection.</figcaption>
+</figure>
+<div class="lab">
+<h3>Walk around a projected triangle</h3>
+<p>Choose the two components of the projection vector. Compare the sum of the three absolute changes with the range. Try equal, negative and zero components.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First component<select>
+<option value="1">1</option><option value="2">2</option><option value="0">0</option><option value="-1">−1</option><option value="-2">−2</option>
+</select></label>
+<label>Second component<select>
+<option value="2">2</option><option value="1">1</option><option value="0">0</option><option value="-1">−1</option><option value="-2">−2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Range 8. Variation 16.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Range 8. Variation 16." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Projected edge lengths</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">AB</text>
+<line x1="165" y1="78.66666666666667" x2="223.875" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="230.875" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">BC</text>
+<line x1="165" y1="142" x2="263.125" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="270.125" y="148" fill="#a44320" font-size="17" text-anchor="start">5</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">CA</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">8</text>
+</svg>
+<figcaption>Each bar is the absolute change along an edge after projection. Their sum counts the journey from one extreme to the other and back.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This calculation treats a product of labels exactly. A crucial test remains. Does the integrated rank also behave well when we add two transmitted tensors with different favored directions?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At the same triangle share one four-way label across all vertices and a second binary label only between B and C. Compute the normalized Gaussian cost and the unnormalized expectation of the base-two cut integral. What adjustment is required if each coordinate of g is replaced by twice its value?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The segment BC has length five. Normalize the full sum once and then undo the normalizing factor.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The cost is 6·2 + 5·1 = 17. The expected cut integral is 34/√(2π). Doubling the random vector doubles every projected range and the expectation. Halve the normalizing factor to keep the same cost.</p>
+<p class="answer-note">The standard normal calculation uses its distribution and first moment. A finite sample estimates the expectation. It cannot by itself establish the exact price for every label.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a></p>
+<div class="book-links">
+
+<a href="turn-the-projection-line.html">Previous · 854 · Why does the angular integral give half a perimeter?</a>
+<a href="a-sum-changes-the-best-cut.html">Next · 856 · Why can two cheap summands make the cut integral expensive?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (g,h) {
+  const a=3*g,b=4*h,width=Math.max(0,a,b)-Math.min(0,a,b);
+  const edges=[["AB",Math.abs(a)],["BC",Math.abs(b-a)],["CA",Math.abs(b)]];
+  return {message:"Range "+width+". Variation "+edges.reduce((s,e)=>s+e[1],0)+".",
+   svg:experiment.bars("Projected edge lengths",edges)};
+});
+</script>
+</body>
+</html>

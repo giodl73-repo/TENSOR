@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>872 · Can a single minor pay for every prime? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 872 · Recover a matrix comparison at every scale</p>
+<h1>Can a single minor pay for every prime?</h1>
+<p>The opening of Simultaneous adelic comparison gives a matrix inequality at every positive scale. Lesson 473 proved it for two by two invertible matrices. A single carefully chosen minor extends the proof even to rectangular matrices of deficient rank.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#rectangular-loss-bound">Prime loss bound for an integer matrix</a></p>
+<p>Place the two indices one unit apart. Fix scale λ &gt; 0 and use natural logarithms. For the positive Smith factors dⱼ of T set uⱼ = p raised to −λ ordₚ(dⱼ) at prime p. With r the rational rank, the <a href="concepts/book-adelic-loss.html#smith-average">prime loss</a> Lₚ is ln(r/∑uⱼ). At a prime missing Δᵣ all weights equal one.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use Smith factors 2 and 6. Equal weights give equality in one step of the estimate. Unequal weights give strict inequality there." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A rank two test at scale one</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">u₁</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">u₂</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">loss</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">ln 2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">ln(3/2)</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">others</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Use Smith factors 2 and 6. Equal weights give equality in one step of the estimate. Unequal weights give strict inequality there.</figcaption>
+</figure>
+<h2>What bound follows from one nonzero minor?</h2>
+<p class="math" data-tex-display="\sum_p L_p\le\lambda\ln\frac{\|T\|_F}{\sqrt r}" style="--fit:12.69cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>p</mi></munder><msub><mi>L</mi><mi>p</mi></msub><mo>≤</mo><mi>λ</mi><mi>ln</mi><mo>⁡</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>T</mi><msub><mi mathvariant="normal">∥</mi><mi>F</mi></msub></mrow><msqrt><mi>r</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\sum_p L_p\le\lambda\ln\frac{\|T\|_F}{\sqrt r}</annotation></semantics></math></span></p>
+<p>Compare the arithmetic and geometric means of the r weights before summing. Use the <a href="concepts/book-prime-loss.html#determinantal-divisor">product of the Smith factors</a>. Then choose any nonzero order r minor of the original T.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The arithmetic mean of the weights is at least their geometric mean. Taking minus its logarithm gives Lₚ ≤ (λ/r)∑ⱼ ordₚ(dⱼ) ln p. Sum over primes and use integer factorization to obtain (λ/r) ln Δᵣ. The sum is finite.</p>
+<p>A nonzero order r minor D exists by rank, and Δᵣ divides D. Thus Δᵣ ≤ ∣D∣. Apply the <a href="concepts/book-two-errors.html#minor-volume-bound">real volume estimate</a> to the selected square submatrix. Its norm is at most ‖T‖, giving ∣D∣ ≤ (‖T‖/√r) raised to r. Combining the estimates proves the claim. In the previous rectangular example ‖T‖² = 240 and the successive bounds at scale one are ln √12 and ln √120.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The Smith calculation may use long row operations. The norm step returns to the original matrix because those operations need not preserve lengths." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the original entries</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">weights</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">prime orders</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">mean</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">factorization</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">ln Δᵣ</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">sum over p</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one minor</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">real bound</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">norm</text>
+</svg>
+<figcaption>The Smith calculation may use long row operations. The norm step returns to the original matrix because those operations need not preserve lengths.</figcaption>
+</figure>
+</details>
+<p class="reason">The first bound is linear in λ. We can now ask whether its coefficient is forced by the prime losses themselves, even if every positive scale gives a strict inequality.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Append a zero column to diag(3,6,12). At scale one compute the total loss, the divisor bound and the strengthened norm bound. Locate a strict inequality in each comparison.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At two the sum of the three weights is 7/4. At three all three weights agree. The appended column adds nothing to the norm.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The losses are ln(12/7) and ln 3, totaling ln(36/7). The product 216 has cube root six, giving ln 6. The squared norm is 189, giving ln √63. Unequal weights at two and unequal singular values in the diagonal minor each cause a strict step.</p>
+<p class="answer-note">Zero Smith entries are omitted. Inserting extra zero weights while raising r to the ambient dimension would change even the loss at almost every prime.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a>
+<a href="https://arxiv.org/pdf/1602.00166#page=3">Richard Stanley · Smith Normal Form in Combinatorics, Theorem 2.4 on gcds of minors</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="divisors-of-rectangular-minors.html">Previous · 871 · What replaces the determinant of a rectangular matrix?</a>
+<a href="the-slope-at-zero.html">Next · 873 · Which scale makes the linear bound sharp?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

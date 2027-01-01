@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>874 · Can one exact measurement recover every depth? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 874 · Recover a matrix comparison at every scale</p>
+<h1>Can one exact measurement recover every depth?</h1>
+<p>A curve gives infinitely many readings. Imagine paying for exactly one, but having access to its exact value. A well-chosen scale turns the counts of equal prime orders into ordinary digits. Which scale prevents carries?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#smith-order-polynomial">Order polynomial at a prime</a></p>
+<p>Fix rank r and a prime p. Let mₖ count the <a href="concepts/number-fields-and-representations.html#p-adic-valuation">orders</a> equal to k in the positive Smith list. Write F(X) = ∑ mₖXᵏ. The <a href="concepts/book-adelic-loss.html#smith-average">prime loss</a> L at unit distance gives F(x) = r exp(−L) with x equal to p raised to −λ.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The value 176/125 is marked by four digits, one to the left of the point. Multiply only the fractional remainder by five before taking each new digit." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read four factors in base five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">order k</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">count</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">term</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2/5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1/125</text>
+</svg>
+<figcaption>The value 176/125 is marked by four digits, one to the left of the point. Multiply only the fractional remainder by five before taking each new digit.</figcaption>
+</figure>
+<h2>Which scale makes the digits unambiguous?</h2>
+<p class="math" data-tex-display="\lambda=\frac{\ln B}{\ln p},\qquad B&gt;r" style="--fit:11.47cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mi>B</mi></mrow><mrow><mi>ln</mi><mo>⁡</mo><mi>p</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>B</mi><mo>&gt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\lambda=\frac{\ln B}{\ln p},\qquad B&gt;r</annotation></semantics></math></span></p>
+<p>Take B integral. Prove the count of order zero is the integer part of F(1/B). Repeat for each higher order. Then see what breaks at r = 3 and B = 2 by exchanging units, halves and quarters.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At this scale x = 1/B. The entire contribution of positive orders is at most r/B, strictly below one. The integer part is m₀. Subtract it and multiply by B. The same argument now gives m₁, and so on. Stop when the remainder vanishes. All orders are finite and the expansion terminates.</p>
+<p>At r = 3, B = 2, the lists (0,2,2) and (1,1,1) give the same value 3/2. One has a unit factor and the other has none. Trading one unit for two halves in the first list and combining its two quarters into another half preserves the rank and the measurement.</p>
+<figure>
+<svg viewBox="0 0 400 272" role="img" aria-label="The zero after the second step is a count. Dropping it would turn a depth of three into a depth of two." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Shift the exact remainder</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">176/125</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">51/125</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">remove 1</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">51/125</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2 + 1/25</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">times 5</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/25</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 + 1/5</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">times 5</text>
+<rect x="15" y="212" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="238" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1/5</text>
+<rect x="257" y="212" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="238" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="151" y1="240" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="244.97" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="235.03" x2="249" y2="240" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="231" font-size="16" fill="#133830" text-anchor="middle">times 5</text>
+</svg>
+<figcaption>The zero after the second step is a count. Dropping it would turn a depth of three into a depth of two.</figcaption>
+</figure>
+<div class="lab">
+<h3>Search for collisions between order lists</h3>
+<p>Take three factors, each of order zero, one or two. Fix a target list and base. Count all sorted triples giving the same exact reading. Can you remove every collision without choosing a base greater than three?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Base<select>
+<option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Target orders<select>
+<option value="0">0 2 2</option><option value="1">1 1 1</option><option value="2">0 1 2</option><option value="3">0 0 1</option><option value="4">0 1 1</option><option value="5">0 0 2</option><option value="6">1 1 2</option><option value="7">1 2 2</option><option value="8">0 0 0</option><option value="9">2 2 2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Score 6. Matching lists 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Score 6. Matching lists 2." font-family="system-ui, sans-serif">
+<text x="200" y="35" fill="#133830" font-size="18" text-anchor="middle">Same integer score 6</text>
+<text x="60" y="96" fill="#133830" font-size="18" text-anchor="middle">Match 1</text>
+<circle cx="144" cy="90" r="21" fill="#08614e"/>
+<text x="144" y="96" fill="white" font-size="18" text-anchor="middle">0</text>
+<circle cx="230" cy="90" r="21" fill="#08614e"/>
+<text x="230" y="96" fill="white" font-size="18" text-anchor="middle">2</text>
+<circle cx="316" cy="90" r="21" fill="#08614e"/>
+<text x="316" y="96" fill="white" font-size="18" text-anchor="middle">2</text>
+<text x="60" y="158" fill="#133830" font-size="18" text-anchor="middle">Match 2</text>
+<circle cx="144" cy="152" r="21" fill="#a44320"/>
+<text x="144" y="158" fill="white" font-size="18" text-anchor="middle">1</text>
+<circle cx="230" cy="152" r="21" fill="#a44320"/>
+<text x="230" y="158" fill="white" font-size="18" text-anchor="middle">1</text>
+<circle cx="316" cy="152" r="21" fill="#a44320"/>
+<text x="316" y="158" fill="white" font-size="18" text-anchor="middle">1</text>
+</svg>
+<figcaption>Scale the reading by B² so the comparisons use only integers. Each matching line lists three sorted orders. The search covers orders at most two.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This decoding depends on exact arithmetic. A late digit may be so small that two lists appear identical at the precision available. A large-scale limit offers a different way to separate the first few orders.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose p = 3, r = 5 and λ = ln 6/ln 3. At unit distance the exact loss is ln(9/4). Reconstruct the orders and the rank after reduction. Recover the contribution of this prime to ln Δ₅.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start with five times the reciprocal of 9/4. Take off whole units, multiply the remainder by six and repeat.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The value is 20/9 = 2 + 2/9. The next value 4/3 gives a one and leaves 1/3. The last value is two. Thus the orders are 0,0,1,2,2. The reduced rank is two, and the total order is five, contributing 5 ln 3.</p>
+<p class="answer-note">The loss determines a normalized polynomial. Without r, duplicating every Smith factor leaves the loss unchanged at every scale.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a>
+<a href="https://arxiv.org/pdf/1602.00166#page=3">Richard Stanley · Smith Normal Form in Combinatorics, Theorem 2.4 on gcds of minors</a></p>
+<div class="book-links">
+
+<a href="the-slope-at-zero.html">Previous · 873 · Which scale makes the linear bound sharp?</a>
+<a href="the-first-surviving-depth.html">Next · 875 · What does a loss curve reveal when every direction vanishes?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (b,k) {
+  const options=[[0,2,2],[1,1,1],[0,1,2],[0,0,1],[0,1,1],[0,0,2],[1,1,2],[1,2,2],[0,0,0],[2,2,2]];
+  const score=arr=>arr.reduce((v,j)=>v+b**(2-j),0);
+  const target=score(options[k]),matches=[];
+  for(let a=0;a<=2;a++)for(let c=a;c<=2;c++)for(let d=c;d<=2;d++){
+   if(score([a,c,d])===target)matches.push([a,c,d]);
+  }
+  let s=experiment.label(200,35,"Same integer score "+target);
+  matches.forEach((row,i)=>{
+   s+=experiment.label(60,96+62*i,"Match "+(i+1));
+   row.forEach((v,j)=>{s+=experiment.point(144+86*j,90+62*i,21,i?experiment.rust:experiment.green)+experiment.label(144+86*j,96+62*i,v,"white")});
+  });
+  return {message:"Score "+target+". Matching lists "+matches.length+".",svg:s};
+});
+</script>
+</body>
+</html>

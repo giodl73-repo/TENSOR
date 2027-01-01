@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>892 · Can two short wires supply every three-leg array? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-90">Volume IX</a>
+<a href="curriculum.html#unit-90">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 892 · Defend a comparison across three tensor problems</p>
+<h1>Can two short wires supply every three-leg array?</h1>
+<p>The alternating tensor takes five products and the shared label takes three. Place the legs on a line. To prepare either tensor we can send one end label to the center from each side, then let the center perform a joint operation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-leg-audit.html#middle-site-preparation">Preparation at a middle site</a></p>
+<p>Take A,B,C at coordinates 0,b,L with 0 &lt; b &lt; L. Use a <a href="concepts/book-placed-geometry.html#wire-transport-inequality">wire</a> of size r for the left interval and size s for the right. Their product is the sum of terms eᵢ at A, eᵢ ⊗ eₖ at B and eₖ at C. The middle pair is available at one point.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="At B the incoming pair can be processed jointly. No operation needs to compare labels stored at two distinct sites." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Supply both endpoint labels</text>
+<line x1="36" y1="84" x2="364" y2="84" stroke="#48695d" stroke-width="2"/>
+<circle cx="36" cy="84" r="6" fill="#133830"/>
+<text x="36" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<circle cx="101.6" cy="84" r="6" fill="#133830"/>
+<text x="101.6" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<circle cx="167.2" cy="84" r="6" fill="#133830"/>
+<text x="167.2" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<circle cx="232.8" cy="84" r="6" fill="#133830"/>
+<text x="232.8" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<circle cx="298.4" cy="84" r="6" fill="#133830"/>
+<text x="298.4" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<circle cx="364" cy="84" r="6" fill="#133830"/>
+<text x="364" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<line x1="36" y1="130" x2="167.2" y2="130" stroke="#08614e" stroke-width="4"/>
+<circle cx="36" cy="130" r="5" fill="#08614e"/>
+<circle cx="167.2" cy="130" r="5" fill="#08614e"/>
+<line x1="36" y1="121" x2="36" y2="138" stroke="#08614e" stroke-width="2"/>
+<line x1="167.2" y1="121" x2="167.2" y2="138" stroke="#08614e" stroke-width="2"/>
+<text x="101.6" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A to B</text>
+<line x1="167.2" y1="186" x2="364" y2="186" stroke="#a44320" stroke-width="4"/>
+<circle cx="167.2" cy="186" r="5" fill="#a44320"/>
+<circle cx="364" cy="186" r="5" fill="#a44320"/>
+<line x1="167.2" y1="177" x2="167.2" y2="194" stroke="#a44320" stroke-width="2"/>
+<line x1="364" y1="177" x2="364" y2="194" stroke="#a44320" stroke-width="2"/>
+<text x="265.6" y="212" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">C to B</text>
+</svg>
+<figcaption>At B the incoming pair can be processed jointly. No operation needs to compare labels stored at two distinct sites.</figcaption>
+</figure>
+<h2>Which map produces a prescribed T?</h2>
+<p class="math" data-tex-display="e_i\otimes e_k\longmapsto\sum_j T_{ijk}e_j" style="--fit:10.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>⊗</mo><msub><mi>e</mi><mi>k</mi></msub><mo>⟼</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">e_i\otimes e_k\longmapsto\sum_j T_{ijk}e_j</annotation></semantics></math></span></p>
+<p>Apply this map to the product of wires. Use the integral restriction and product rules. For Δ write down the output for pairs (1,2), (2,1) and (1,1). What happens if r = s?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Expanding the sum produces exactly ∑ Tᵢⱼₖ eᵢ ⊗ eⱼ ⊗ eₖ. All entries of the map are integral whenever the array is. Its value cannot exceed the input value, which is b ln r + (L − b) ln s. The geometric valuation is trivial. For the <a href="concepts/book-determinant-rank.html#determinant-tensor-three">alternating tensor</a>, the three requested outputs are −e₃, e₃ and zero by the signs of 132 and 231.</p>
+<p>When r = s the input value is L ln r regardless of b. For Δ and the three-choice D it is L ln 3. D attains the bound by the direct-sum rule, since all three sites together have width L. We still need a lower bound for Δ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The two tensors use identical endpoint resources. They differ only in what is done with the paired inputs at B." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two possible middle maps</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Δ output</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">D output</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−e₃</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2, 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">e₃</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1, 1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">e₁</text>
+</svg>
+<figcaption>The two tensors use identical endpoint resources. They differ only in what is done with the paired inputs at B.</figcaption>
+</figure>
+</details>
+<p class="reason">One way to force a matching lower bound is to recover a wire between the distant endpoints. A single fixed middle coordinate of Δ recovers only two labels. Try two copies together.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the endpoints at 0 and 6. Let r = 2 and s = 8. Compare the upper estimates at b = 1 and b = 4 in bits by dividing the natural-log values by ln 2. Could arbitrary extra middle coordinates raise these estimates?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Add the two lengths times their respective binary logarithms. Inspect which dimension is the output of the local map.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The estimates are 1 + 5·3 = 16 and 4 + 2·3 = 10 bits. Extra middle output coordinates change the map but leave its two input alphabets fixed. Provided the map remains integral the same estimates apply.</p>
+<p class="answer-note">The construction works for a triangle too, with the sum of the two edge costs. Its independence of b for equal dimensions used additivity of lengths along the segment.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a></p>
+<div class="book-links">
+<a href="move-a-leg-with-one-wire.html">Review · 858 · How much can the value change when one leg moves?</a>
+<a href="same-cuts-different-lengths.html">Previous · 891 · Can all three cuts miss two pure summands?</a>
+<a href="contract-two-middle-legs.html">Next · 893 · How can two alternating tensors deliver nine labels?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

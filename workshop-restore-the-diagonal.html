@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>880 · Workshop · Restore the diagonal from two readings · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-7">Tensors and geometry path · 28 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 879 · Which losses grow when two indices move apart?" href="shrink-the-separation.html#convolution-track">Previous · 879</a>
+<a aria-label="Next on the Tensors and geometry path · 883 · Which inequality holds at every supported choice?" href="support-and-average.html#convolution-track">Next · 883</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 880 · Recover a matrix comparison at every scale</p>
+<h1>Workshop · Restore the diagonal from two readings</h1>
+<p>Two teams measured a matrix, one at two and one at three. Each kept the rank and a single exact local reading. Rebuild the most that can be known about the original integer map. Separate the arithmetic data from its real size.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#prime-reassembly">Reassembling a Smith list from prime data</a></p>
+<p>Take a matrix of rank three at unit separation. Suppose only two and three divide its <a href="concepts/book-prime-loss.html#determinantal-divisor">top determinantal divisor</a>. Use scale ln 4/ln p at each prime p. Write Fₚ = 3 exp(−Lₚ), where Lₚ is the measured loss. Decode the <a href="concepts/book-prime-loss.html#smith-order-polynomial">order polynomial</a> at one quarter.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The digits count orders, starting with the number of units in front of the point. Convert to three orders on each row before multiplying along columns." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A calibration before the audit</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Fₚ</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">base four</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">21/16</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1.11</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9/4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2.1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">other</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>The digits count orders, starting with the number of units in front of the point. Convert to three orders on each row before multiplying along columns.</figcaption>
+</figure>
+<h2>How do the separate primes share a column index?</h2>
+<p class="math" data-tex-display="d_j=\prod_p p^{a_{p,j}}" style="--fit:16.12cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><munder><mo>∏</mo><mi>p</mi></munder><msup><mi>p</mi><msub><mi>a</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></msup></mrow><annotation encoding="application/x-tex">d_j=\prod_p p^{a_{p,j}}</annotation></semantics></math></span></p>
+<p>Let aₚ,ⱼ be the jth smallest recovered order at p, with repeats. Explain why the Smith list is determined. Reconstruct the calibration matrix up to unimodular changes in a known format. Can these readings also determine its norm?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each positive factor divides the next. At each prime its orders therefore appear in increasing order with ties permitted. Unique factorization gives the displayed expression. The digit counts yield orders 0,1,2 and 0,0,1, so the Smith list is 1,2,12. Place those on the diagonal and use zeros elsewhere in the specified format.</p>
+<p>Integral row additions preserve the list. Adding k times the third row to the first can create an entry 12k. Its contribution to the squared norm grows without bound, although every loss remains fixed. The smallest norm with given Smith list is a separate optimization question.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The columns are determined by the divisibility chain. Pairing primes by guessing which original entry carried them would be unreliable after a row operation." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check a proposed reconstruction</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">counts</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">three orders</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">expand</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">orders</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">three columns</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">sort by p</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">columns</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1, 2, 12</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+</svg>
+<figcaption>The columns are determined by the divisibility chain. Pairing primes by guessing which original entry carried them would be unreliable after a row operation.</figcaption>
+</figure>
+</details>
+<p class="reason">For these matrices, a single formula gives every loss once the invariant factors are known. For many legs we will need to ask what can remain fixed across all inputs when this reduction disappears.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>At the same scales a new rank-three matrix has F₂ = 3/2 and F₃ = 21/16. Only these primes contribute. Recover the list, both reduction ranks and Δ₃. Compute the total loss at scale one with unit spacing. Give two explicit square matrices compatible with the data and different squared norms.</p>
+<p><strong>Scoring.</strong> Give two points each for decoding both rows, justifying the pairing with ranks and divisor, recomputing at the common scale, and exhibiting two matrices with the claimed norms.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>In base four, 3/2 has one unit and two quarters. Use a row shear on the reconstructed diagonal. At scale one evaluate the two polynomials again.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The orders are 0,1,1 and 0,1,2, giving 1,6,18. Both reduction ranks are one and Δ₃ = 108. At scale one F₂ = 2 and F₃ = 13/9, so the loss is ln(3/2) + ln(27/13) = ln(81/26). The diagonal has squared norm 361. Adding its second row to the first increases that to 397 while keeping all readings.</p>
+<p class="answer-note">The premise that other primes contribute zero is essential. Multiplying all entries by five leaves the two tested order lists fixed and changes the global answer.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a>
+<a href="https://arxiv.org/pdf/1602.00166#page=3">Richard Stanley · Smith Normal Form in Combinatorics, Theorem 2.4 on gcds of minors</a></p>
+<div class="book-links">
+<a href="decode-the-order-polynomial.html">Review · 874 · Can one exact measurement recover every depth?</a>
+<a href="shrink-the-separation.html">Previous · 879 · Which losses grow when two indices move apart?</a>
+<a href="average-the-embedding-logs.html">Next · 881 · Why take logarithms before averaging over embeddings?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

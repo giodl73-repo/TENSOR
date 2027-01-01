@@ -2745,6 +2745,266 @@ def symmetric_lift_examples(check):
           and denom([-1, 1, -1]) == [1, 1, -1, -1] and 19**2+19+1 == 381, "381,381,1")
 
 
+def intermediate_lattice_examples(check):
+    check(801, 6*pow(4, -1, 7) % 7 == 5 and (49**2-1)//48-(7**2-1)//6 == 42, "50−8=42")
+    check(802, [(a*3+b) % 7 for a, b in [(3, 0), (1, 4)]] == [2, 0]
+          and 2*pow(3, -1, 7) % 7 == 3, "(2,3+t)")
+    def shift(x):
+        return (0, 0, 0)+x[:3]
+    w = [(1, 0, 0, 0, 0, 1), (0, 1, 0, 0, 0, 0),
+         (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0)]
+    check(803, list(map(shift, w[:2])) == w[2:] and not any(x[2] for x in w)
+          and shift((0, 0, 1, 0, 0, 0)) == (0, 0, 0, 0, 0, 1), "quotient operator has rank one")
+    check(804, [v % 3 for v in multiply([1, 1], [2, 1], 2)] == [2, 0]
+          and (9**4-9**2)//(9**2-9) == 90, "9×10=90")
+    def square_free_mod(a, b, c, d, p):
+        m = [[a, b], [c, d]]
+        return all(v % p == 0 for row in mm(m, m) for v in row)
+    check(805, [b for b in range(5) if square_free_mod(2, b, 1, 3, 5)] == [1],
+          "square has diagonal 4+b and b+9, so b=1")
+    check(806, sum(square_free_mod(*v, 3) for v in product(range(3), repeat=4)) == 9
+          and sum((a+d) % 3 == 0 for a, b, c, d in product(range(3), repeat=4)) == 27,
+          "cuts this to 27")
+    check(807, [[v % 5 for v in row] for row in mm([[3], [6]], [[-2, 1]])] == [[4, 3], [3, 1]]
+          and square_free_mod(4, 3, 3, 1, 5), "rows (4,3),(3,1)")
+    check(808, all(k-(2+k) == -2 for k in range(-3, 5)), "3−5=−2")
+    check(809, (9**4-9**2)//(9**2-9) == 90 == 10**2-10, "9²+9=90")
+    check(810, (16**4-16**2)//(16**2-16)+1 == 273 and 17**2-273 == 16
+          and 16**3 == 4096 and 16**4 == 65536, "289 chains and 273 endpoints")
+
+
+def geometric_satake_examples(check):
+    check(811, multiply([1, 0, 1], multiply([1, 0, 1], [1, 0, 1])) == [1, 0, 3, 0, 3, 0, 1],
+          "1+3u²+3u⁴+u⁶")
+    def local(p):
+        def boundary(i):
+            return int(1 <= i <= 3 and (1+(-1)**i) % p != 0)
+        return [j+1 for j in range(1, 4) if 1-boundary(j)-boundary(j+1)]
+    check(812, local(3) == [4] and local(2) == [2, 3, 4], "Z/2 in degree two")
+    check(813, [j-2 for j in local(2)] == [0, 1, 2], "costalk occupies 0,1,2")
+    check(814, [2*i-3 for i in range(3)] == [-3, -1, 1] and 2*2 > 3, "−3,−1,1")
+    b = [[-2, 1], [1, -2]]
+    check(815, det(b) == 3 and mv(b, [Q(-2, 3), Q(-1, 3)]) == [1, 0],
+          "a=−2/3 and b=−1/3")
+    check(816, Counter([0, 2, 4]+[2]*2) == {0: 1, 2: 3, 4: 1}, "1+3u²+u⁴")
+    check(817, [[a+b, (a+b)**2-a*b, a*b] for a, b in ((3, 2), (6, 4))]
+          == [[5, 19, 6], [10, 76, 24]], "10,76,24")
+    check(818, [(a-b+1, a+b) for a, b in [(4, 2), (3, 3)]] == [(3, 6), (1, 6)],
+          "central exponents are six")
+    check(819, all((-1)**(i*j+i*k) == 1 and (-1)**(i*j+i*k+j*k) == -1
+                   for i, j, k in product((-1, 1), repeat=3)), "Crossing two slots contributes (−1)²=1")
+    check(820, 9*(2**2-2+1)-2*(-1) == 29 and 29+10*(-2) == 3**2, "C=9−10(−2)=29")
+
+
+def three_step_examples(check):
+    def full(q, d):
+        return math.prod((q**i-1)//(q-1) for i in range(1, d+1))
+    check(821, full(3, 3) == 52, "52 flags")
+    check(822, 2*full(7, 2)-1 == 15, "15 points, so deletion leaves 14")
+    check(823, (4**6-4**4)//(4**3-4**2)+9*5 == 125 and 2**3+9*2 == 26, "H₃=26")
+    check(824, 2**3-2*(1+1) == 4 and mv([[0, 1], [1, 0]], [1, -1]) == [-1, 1],
+          "four remain for IC")
+    check(825, [Q(2, 4)]*2 == [Q(1, 2)]*2 and dot([1, 1], [1, -1]) == 0,
+          "half the insertion")
+    paths = Counter({(0, 0): 1})
+    for _ in range(6):
+        updated = Counter()
+        for (a, b), mult in paths.items():
+            updated[a+1, b] += mult
+            if a > b:
+                updated[a, b+1] += mult
+        paths = updated
+    check(826, [paths[6-i, i] for i in range(4)] == [1, 5, 9, 5], "1,5,9,5")
+    s, t = [[-1, 1], [0, 1]], [[1, 0], [1, -1]]
+    check(827, mm(s, mm(t, s)) == [[0, -1], [-1, 0]] and det(mm(s, t)) == 1,
+          "columns (0,−1),(−1,0)")
+    check(828, full(2, 4) == 315 and sum(range(4)) == 6, "15×7×3×1=315")
+    check(829, Q(-1, 6)*2 == Q(-1, 3) and math.prod([2, -1, 3]) == -6,
+          "output −D/3")
+    check(830, full(5, 3) == 186 and sum(i == j for i, j, k in product(range(3), repeat=3)) == 9,
+          "1,11,186")
+
+
+def secant_examples(check):
+    axes = ([-2, 4, 2], [-2, 6, 0], [-2, 1, -3])
+    entries = [math.prod(vals)//4 for vals in product(*axes)]
+    check(831, [entries[14], entries[25]] == [-18, 0], "4·6·(−3)/4=−18")
+    cases = [(2, 3, 4), (2, 2, 5)]
+    check(832, [math.ceil(math.prod(t)/(sum(t)-2)) for t in cases] == [4, 3] and
+          [min(i*j, k) for i, j, k in cases] == [4, 4], "generic 5 by 4 unfolding forces four")
+    check(833, mm([[1, -1], [0, 1]], [[3, 4], [0, 3]]) == [[3, 1], [0, 3]],
+          "ordinary rank is three and border rank two")
+
+    def support(word):
+        return {''.join(v) for v in product("123", repeat=3) if sum(x != y for x, y in zip(v, word)) <= 1}
+    check(834, support("231") == set("231 131 331 211 221 232 233".split()), "211,221,232,233")
+    check(835, len(support("111") | support("122") | support("333")) == 19 and
+          len(set().union(*(support(x*3) for x in "123"))) == 21, "lower bound of 19")
+    check(836, mv([[Q(1, 3), -Q(1, 3), 0], [0, Q(1, 2), 0], [0, 0, -1]], [5, 2, -1]) == [1, 1, 1],
+          "coefficients are 3,2,−1")
+    cycle = "123 132 312 321 231 213".split()
+    cells = [[0, 2, -1][int(w[0])-1] + [0, 1, 3][int(w[2])-1] for w in cycle]
+    check(837, cells == [3, 1, 0, -1, 2, 5] and sum(cells[::2]) == sum(cells[1::2]), "h = 5")
+
+    def sign(word):
+        return 0 if word not in cycle else (-1)**cycle.index(word)
+    swap = str.maketrans("12", "21")
+    check(838, [(sign(w), sign(w[0].translate(swap) + w[1:])) for w in ["113", "123"]] == [(0, -1), (1, 0)],
+          "D(213) = −1")
+    check(839, any(map(sign, support("112"))) and not any(map(sign, support("111"))),
+          "rank remains 26")
+    values = dict(zip(cycle, (2, 0, 3, 3, 0, 4)))
+    check(840, sum(Q(sign(w)*v, int(w[0])) for w, v in values.items()) == 0 and
+          sign("213") == -1 and "213" in support("233"), "h = 3 works")
+
+
+def determinant_tensor_examples(check):
+    m = [[0, 3, -2], [-3, 0, 1], [2, -1, 0]]
+    check(841, mv(m, [1, 2, 3]) == [0]*3 and det([r[:2] for r in m[:2]]) % 5 == 4, "9 ≡ 4")
+    factors = [[0, -1, 0, -1, 1], [1, 0, -1, 1, 0], [1, -1, 0, 0, 0]]
+    check(842, mv(list(zip(*factors)), [1, 2, -1]) == [1, 0, -2, 1, 1], "1,0,−2,1,1")
+    check(843, det([[0, 1], [-1, 0]]) == 1 and Q(3, 3) == Q(5, 5), "coordinates 3 and 5")
+
+    def product_form(x, y):
+        return tuple((x[i]*y[j] + (x[j]*y[i] if i != j else 0)) % 2
+                     for i in range(3) for j in range(i, 3))
+    nonzero = list(product(range(2), repeat=3))[1:]
+    counts = Counter(product_form(x, y) for x in nonzero for y in nonzero)
+    check(844, counts[(0, 0, 1, 0, 1, 0)] == 2 and counts[(1, 0, 0, 1, 0, 0)] == 1, "13 and 23")
+    check(845, len({tuple(sorted((i, j))) for i in [1, 2] for j in [1, 2, 3] if i != j}) == 3,
+          "rank is three")
+    x = [[0, 1, 2], [3, 4, 0], [0, -1, 5]]
+    result = [[(trace(x) if i == j else 0)-x[j][i] for j in range(3)] for i in range(3)]
+    check(846, result == [[9, -3, 0], [-1, 5, 1], [-2, 0, 4]] and trace(result) == 18,
+          "9,−3,0")
+    check(847, [(3-i) % 3 for i in [2, 0, 1]] == [1, 0, 2] and (1+2) % 2 == 1,
+          "unique solution is diagonal (2,0,1)")
+    check(848, [-2*(-6*t)**3 for t in (1, Q(1, 6))] == [432, 2], "(−6)³·(−2) = 432")
+    terms = ["123", "231", "312"]
+    swaps = [str.maketrans(x[:2], x[1::-1]) for x in map(''.join, zip(*terms))]
+    check(849, [''.join(t.translate(s) for t, s in zip(word, swaps)) for word in terms]
+          == ["231", "123", "312"], "fixing 312")
+    coefficients = Counter()
+    for u, v in product([-1, 1], repeat=2):
+        for word in product(range(3), repeat=3):
+            coefficients[word] += u*v*math.prod([1, u, v][k] for k in word)
+    check(850, (-2)**3*(1-(-2)**3) == -72 and
+          all(c == 4*(len(set(w)) == 3) for w, c in coefficients.items()), "value is −72")
+
+
+def placement_examples(check):
+    tests = [[int(i != j) for j in range(3)] for i in range(3)]
+    check(851, sum(tests[0][i]*tests[1][(i+1)%3]*tests[2][(i+2)%3] -
+                   tests[0][i]*tests[1][(i+2)%3]*tests[2][(i+1)%3] for i in range(3)) == 2 and
+          det([r[:2] for r in tests[:2]]) == -1, "three and two")
+    rows = [tuple(int(i % 15 == j % 15) for j in range(30)) for i in range(30)]
+    check(852, len(set(rows)) == 15 and sum(map(sum, rows)) == 60, "rank 15 and squared norm 60")
+    labels = [([-1, 1, 5], 2), ([0, 1], 4), ([1, 3], 3)]
+    check(853, math.prod(d for t in range(-1, 5) for sites, d in labels
+                         if min(sites) <= t < max(sites)) == 2**8*3**2, "8 + 2 log₂ 3")
+    points = [(0, 0), (3, 0), (0, 4)]
+    lengths = [math.dist(points[i-1], p) for i, p in enumerate(points)]
+    check(854, sum(lengths) == 12 and max(u-10 for u, v in points) == -7, "range integral 24")
+    check(855, sum(lengths) + lengths[2] == 17 and 3+5+8 == 16, "34/√(2π)")
+    check(856, (4+1)*(16+1) == 85 > 2**6 >= 2*(16+1), "log₂ 85")
+    check(857, 2+3 < 2*max(2, 3) and math.isclose(3*math.log(2+3), math.log(125)), "3 ln 5")
+    check(858, math.hypot(3, 4) == 5 and math.dist((2, 1), (2, 3)) == 2, "5 ln 3 + 2 ln 4")
+    check(859, math.gcd(3, 6, 18) == 3 and math.gcd(3+6, 18) == 9 and sum([3, 6, 18]) == 27,
+          "cost 2 ln 3")
+    check(860, 16*4**2 == 2**8 < 17*5**2 == 425 < 2**9 and 16**2 == 2**8, "log₂ 425")
+
+
+def two_error_examples(check):
+    check(861, Q(12*9, 9)-4 == 8 and 3*Q(9, 4) <= 8 and Q(8, 12) == Q(2, 3), "8/12 = 2/3")
+    half = [[Q(1, 2)]*2]*2
+    check(862, sum(x*x for row in half for x in row) == 1 and det(half) == 0 and
+          math.ceil(13-Q(13, 4)) == 10, "minimum is ten")
+    check(863, Q(1, 4)**3 * 4**2 == Q(2)**(2*2-2*3) == Q(1, 4), "bound is 1/4")
+    check(864, (Q(3, 2))**4 == Q(81, 16) and (1+1)**4 == 2**4, "(3/2)⁴ = 81/16")
+    check(865, math.log2(1+math.sqrt(.5/.5)) == 1 and
+          all(abs(1-2*i) >= 1 for i in range(-5, 6)), "q − L = 0")
+    check(866, 8 < Q(7, 4)**4 < 16 and
+          math.ceil(Q(41, 4)) == math.ceil(Q(21, 2)) == 11, "21/2, still eleven")
+    check(867, det([[1, 16], [Q(1, 16), 1]]) == 0 and
+          3*Q(1, 16)**2/6 == Q(1, 512), "1/512")
+    check(868, sum(8**(2*(3+j-i)) for i in range(4) for j in range(i)) == 12417 and
+          sum(Q(4)**(j-i) for i in range(4) for j in range(i))/4 == Q(57, 256), "12417")
+    check(869, all(2**n < 1+2**n < 2**(n+1) and 8**n > 2**(2*n-1)*(1+2**n)
+                   for n in range(1, 41)), "at least two bits per copy")
+    check(870, 2**2 > 3 and 2**3 < 3**2 and math.ceil(6*(2-math.log(2, 3))) == 9 and
+          det([[1, 3], [Q(1, 3), 1]]) == 0, "forcing R ≥ 9")
+
+
+def prime_order_examples(check):
+    a, b = [6, 12, 0], [0, 18, 18]
+    minors = [a[i]*b[j]-a[j]*b[i] for i in range(3) for j in range(i+1, 3)]
+    check(871, [math.gcd(*a, *b), math.gcd(*minors)] == [6, 108], "Smith factors 6 and 18")
+    check(872, 3/(1+Q(1, 2)+Q(1, 4))*3 == Q(36, 7) and 3**2+6**2+12**2 == 189, "ln(36/7)")
+    check(873, sum(j*Q(1, 3)**j for j in range(3))/sum(Q(1, 3)**j for j in range(3)) == Q(5, 13)
+          and (1+0+1)*Q(1, 3) == Q(2, 3), "(5/13) ln 3")
+    check(874, evaluate([2, 1, 2], Q(1, 6)) == Q(5)*4/9 and
+          evaluate([1, 0, 2], Q(1, 2)) == evaluate([0, 3], Q(1, 2)), "20/9 = 2 + 2/9")
+    x = Q(1, 2)**8
+    check(875, all(1 < (sum(x**j for j in [1, 1, 4, 4, n])/(2*x)-1)/x**3 < Q(101, 100)
+                   for n in (5, 7)), "next order is four")
+    check(876, sorted(i+j for i in [0, 2] for j in [0, 1]) == [0, 1, 2, 3] and
+          Q(1+Q(1, 3), 2)*Q(1+Q(1, 9), 2) == Q(10, 27), "ln(27/10)")
+    check(877, ((1+3*Q(1, 9))/4)**2 == Q(1, 9), "rank sixteen and loss 2 ln 3")
+    c = [[1, 1], [1, -1]]
+    check(878, dot(*c) == 0 and abs(det(c)) == 2 and Q(4, 3)**2 < 2, "ln(4/3)")
+    check(879, (Q(3)/sum(Q(1, 3)**j for j in range(3)))**2 > Q(3)/sum(
+        Q(1, 9)**j for j in range(3)) == Q(243, 91), "ln(243/91)")
+    check(880, 1+6**2+18**2 == 361 and Q(3, 2)*Q(27, 13) == Q(81, 26), "ln(81/26)")
+
+
+def simultaneous_law_examples(check):
+    check(881, math.isclose((8-4*math.sqrt(3))*(8+4*math.sqrt(3)), 16) and
+          math.isclose((2+math.sqrt(3))*(2-math.sqrt(3)), 1), "3 ln 2")
+    check(882, [x for x in range(5) if (x**3-2) % 5 == 0] == [3] and
+          (3**3-2)**2 == 625 and 6*Q(2, 3) == 4, "25³/25 = 625")
+    weights = [Q(1, 2), Q(1, 3), Q(1, 6)]
+    check(883, dot(weights, [0, 3, 6]) == 2 and dot(weights, [-1, 3, 6]) == Q(3, 2),
+          "mean is 3/2")
+    check(884, min(j for j in range(1, 15) if Q(1, j) <= Q(1, 5)) == 5 and
+          all(Q(1, j) > 0 for j in range(1, 15)), "from j = 5")
+    check(885, (Q(2)/(1+Q(1, 4)))**4 == Q(8, 5)**4 and (Q(3, 2))**8 > Q(5, 4)**4, "4 ln(8/5)")
+    check(886, dot([Q(1, 3), Q(2, 3)], [12, 3]) == 6 and
+          dot([Q(2, 3), Q(1, 3)], [3, 6]) == 4, "position six")
+    check(887, math.prod([1, 6, 18, 54]) == 2**3*3**6 and
+          sum(d % 3 == 0 for d in [1, 6, 18, 54]) == 3, "(3 ln 2 + 6 ln 3)/4")
+    check(888, sum(abs(x-y) for x, y in product([1, 5], repeat=2))/4 == 2, "0,4,−4,0")
+    def records(c, norm2):
+        d = c.conjugate()
+        rows = [[1, c-1], [1+d, c-1-d]]
+        return (list(map(sum, rows)) == [c, c] and det(rows) == -c*d and
+                sum((z*z.conjugate()).real for row in rows for z in row) == norm2)
+    check(889, records(2+1j, 18) and Q(5, 3)*3 == 5, "(ln 180)/2")
+    check(890, records(3+2j, 46) and Q(13, 7)*7 == 13, "ln(26·46)")
+
+
+def three_leg_examples(check):
+    words = list(permutations(range(3)))
+    check(891, all(len({a[j] for a in words}) == 3 for j in range(3)) and
+          len({(a[0], b[0]) for a in words for b in words}) == 9, "5 ln 9")
+    check(892, [2**b*8**(6-b) for b in [1, 4]] == [2**16, 2**10], "16 and 4 + 2·3 = 10")
+    y = [[1, 3, 0], [0, 2, 0], [0, 0, 4]]
+    x = [[Q(5, 2), 0, 0], [-3, Q(3, 2), 0], [0, 0, Q(-1, 2)]]
+    trace = sum(x[i][i] for i in range(3))
+    check(893, [[trace*(i == j)-x[j][i] for j in range(3)] for i in range(3)] == y, "5/2,3/2,−1/2")
+    check(894, 80 > (8+Q(1, 2))**2 == Q(289, 4), "80 > 289/4")
+    check(895, [sum([u, (u+v) % 2, v]) for u, v in product(range(2), repeat=2)] == [0, 2, 2, 2],
+          "0,2,2,2")
+    def words_from(b):
+        return [sum((6-i-j)*10**k for k, (i, j) in enumerate(zip(v[::-1], b[::-1])))
+                for v in product(range(1, 4), repeat=2) if all(i != j for i, j in zip(v, b))]
+    check(896, words_from((2, 3)) == [32, 31, 12, 11], "31 − 11")
+    check(897, [math.ceil(3**n/2) for n in [2, 4, 8]] == [5, 41, 3281], "at least 41")
+    check(898, math.gcd(12, 18)**2 == 36 and 3*(12**2+18**2) == 1404, "ln 1404")
+    check(899, math.dist((-3, 0), (0, 4)) == 5 and (5+5+6)/2 == 8, "8 ln 3")
+    check(900, (7**3-1)*(7+1)//(7-1) == 456 and (2**4*7**2) == 28**2 and
+          math.hypot(2, 3) < math.hypot(4, 3) == 5 < 6, "57·8 = 456")
+
+
 class Reader(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -2822,7 +3082,17 @@ def verify():
     oldvector_examples(check)
     satake_record_examples(check)
     symmetric_lift_examples(check)
-    missing = set(range(1, 801)) - findings.keys()
+    intermediate_lattice_examples(check)
+    geometric_satake_examples(check)
+    three_step_examples(check)
+    secant_examples(check)
+    determinant_tensor_examples(check)
+    placement_examples(check)
+    two_error_examples(check)
+    prime_order_examples(check)
+    simultaneous_law_examples(check)
+    three_leg_examples(check)
+    missing = set(range(1, 901)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

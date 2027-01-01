@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>876 · Why is the diagonal of a tensor product out of order? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-7">Tensors and geometry path · 26 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 873 · Which scale makes the linear bound sharp?" href="the-slope-at-zero.html#convolution-track">Previous · 873</a>
+<a aria-label="Next on the Tensors and geometry path · 879 · Which losses grow when two indices move apart?" href="shrink-the-separation.html#convolution-track">Next · 879</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 876 · Recover a matrix comparison at every scale</p>
+<h1>Why is the diagonal of a tensor product out of order?</h1>
+<p>Take diagonal matrices with entries 1,6 and 1,10. Their tensor product is already diagonal. Why do the integers six and ten both disappear from its Smith list? The answer explains why an order polynomial is easier to multiply than a chain of divisors.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#smith-depth-convolution">Convolution of prime orders under a matrix tensor product</a></p>
+<p>Use the <a href="concepts/book-tensor-rank-lab.html#kronecker-product">matrix tensor product</a> by grouping row indices together and column indices together. Tensor the two invertible integer row operations and likewise the column operations. Their inverses are tensor products of the original inverses. The resulting nonzero diagonal entries are pairwise products, up to permutations.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These columns refer to the raw products. Put each row in increasing order independently, then rebuild the integers column by column." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A different sorting at each prime</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">6</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">10</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">60</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="90.6" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="164.2" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="237.8" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="311.4" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>These columns refer to the raw products. Put each row in increasing order independently, then rebuild the integers column by column.</figcaption>
+</figure>
+<h2>Why can we multiply before sorting?</h2>
+<p class="math" data-tex-display="F_{A\otimes B,p}=F_{A,p}F_{B,p}" style="--fit:11.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mi>A</mi><mo>⊗</mo><mi>B</mi><mo separator="true">,</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>A</mi><mo separator="true">,</mo><mi>p</mi></mrow></msub><msub><mi>F</mi><mrow><mi>B</mi><mo separator="true">,</mo><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_{A\otimes B,p}=F_{A,p}F_{B,p}</annotation></semantics></math></span></p>
+<p>Use <a href="concepts/book-prime-loss.html#determinantal-divisor">gcds of minors</a> on a diagonal with no divisibility assumption. Compute the order of Δₖ by minimizing over products of k entries. Take successive differences. What follows for the prime losses at a common scale?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The nonzero minors are products of k distinct diagonal positions up to sign. At p the gcd has order equal to the smallest sum of k chosen orders, namely the sum of the k smallest. Taking successive differences recovers precisely the sorted orders. They came from adding one order for A to one for B. Thus the <a href="concepts/book-prime-loss.html#smith-order-polynomial">coefficients</a> count pairs by their summed order, exactly polynomial multiplication.</p>
+<p>The sorted rows in the example give 1,2,30,60. The ranks multiply as well. Evaluating the two polynomials at the same x and taking the logarithm of rank divided by value therefore adds the prime losses.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The middle degree has two contributions. The polynomial is (1 + X)². No ordering choice can change its value at a fixed X." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Tensor two binary lists at two</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">orders</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">each list</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">0 and 1</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">pair sums</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0, 1, 1, 2</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">four pairs</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">counts</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1, 2, 1</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">by degree</text>
+</svg>
+<figcaption>The middle degree has two contributions. The polynomial is (1 + X)². No ordering choice can change its value at a fixed X.</figcaption>
+</figure>
+<div class="lab">
+<h3>Sort separately at every prime</h3>
+<p>Tensor the two diagonals (1,a) and (1,b). Predict which numbers will replace a and b. Look for a pair with a common factor but neither dividing the other.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First a<select>
+<option value="6">6</option><option value="4">4</option><option value="9">9</option><option value="12">12</option><option value="18">18</option>
+</select></label>
+<label>Second b<select>
+<option value="10">10</option><option value="6">6</option><option value="12">12</option><option value="15">15</option><option value="18">18</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Smith list 1, 2, 30, 60.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Smith list 1, 2, 30, 60." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Four positive factors</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Position 1</text>
+<line x1="165" y1="70.75" x2="167.61666666666667" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="174.61666666666667" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Position 2</text>
+<line x1="165" y1="118.25" x2="170.23333333333332" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="177.23333333333332" y="124.25" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Position 3</text>
+<line x1="165" y1="165.75" x2="243.5" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="171.75" fill="#08614e" font-size="17" text-anchor="start">30</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Position 4</text>
+<line x1="165" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">60</text>
+</svg>
+<figcaption>The bars give the four positive Smith factors after combining prime orders. The two middle factors can change even when the product of the four numbers stays fixed.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Tensor powers make the losses add exactly even before any large-scale limit. For direct sums the weights combine differently, and a repeated block can be invisible in the loss.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Tensor diag(1,12) and diag(1,18). Recover all four positive Smith factors, then find the prime-three loss at scale one. Give a check using the product of the two separate normalized readings.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The prime-two and prime-three rows both sort to 0,1,2,3. Pair the first orders, then the second, and so on.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Reassembly gives 1,6,36,216. At three, F(1/3) = 1 + 1/3 + 1/9 + 1/27 = 40/27, so the loss is ln(27/10). The normalized readings are (1 + 1/3)/2 and (1 + 1/9)/2. Their product is 10/27 as required.</p>
+<p class="answer-note">The common prime and the common scale let us evaluate both polynomials at one argument. Grouping different sites or altering the separation of only one input can change the comparison.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+<div class="book-links">
+<a href="decode-the-order-polynomial.html">Review · 874 · Can one exact measurement recover every depth?</a>
+<a href="the-first-surviving-depth.html">Previous · 875 · What does a loss curve reveal when every direction vanishes?</a>
+<a href="duplicate-a-matrix-block.html">Next · 877 · What can every scale miss about the size of a matrix?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const out=[1,1,1,1];
+  for(const p of [2,3,5]){
+   const depths=[1,a,b,a*b].map(x=>{let e=0;while(x%p===0){e++;x/=p}return e}).sort((x,y)=>x-y);
+   for(let j=0;j<4;j++)out[j]*=p**depths[j];
+  }
+  return {message:"Smith list "+out.join(", ")+".",svg:experiment.bars("Four positive factors",out.map((v,i)=>["Position "+(i+1),v]))};
+});
+</script>
+</body>
+</html>

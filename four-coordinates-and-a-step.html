@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>803 · Which planes in four coordinates are lattices? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-1">Tensors and geometry path · 2 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 801 · What space accounts for six paths to one endpoint?" href="a-line-of-intermediate-lattices.html#convolution-track">Previous · 801</a>
+<a aria-label="Next on the Tensors and geometry path · 807 · How does a forgotten line resolve the vertex?" href="put-the-line-back.html#convolution-track">Next · 807</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-81">Volume IX</a>
+<a href="curriculum.html#unit-81">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 803 · Draw the space of two successive modifications</p>
+<h1>Which planes in four coordinates are lattices?</h1>
+<p>A power series has infinitely many coefficients. We want a space described by finitely many equations for every possible endpoint after two steps. Predict just how many coefficients the endpoint can inspect.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-modifications.html#truncated-affine-grassmannian">A bounded part of the affine Grassmannian</a></p>
+<p>Put O=k[[t]], L=O², with basis e₁,e₂. In a <a href="concepts/book-two-modifications.html#intermediate-lattice-fiber">chain L⊃M⊃N</a> of two length-one steps, tL lies in M and tM lies in N. Thus t²L lies in N. Work in V=L/t²L, a four-dimensional k-space with basis e₁,e₂,f₁=te₁,f₂=te₂. Write T for multiplication by t on V. It is <a href="concepts/book-fibers-lab.html#nilpotent">nilpotent</a> since T²=0.</p>
+<figure>
+<svg viewBox="0 0 400 266" role="img" aria-label="Each dot represents a basis vector. The arrows move toward vectors killed by t. In V, e₁ moves to f₁ and e₂ to f₂. A lone dot is killed immediately." font-family="system-ui, sans-serif">
+<text x="200" y="25" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two strings for multiplication by t</text>
+<rect x="17" y="44" width="366" height="98" rx="5" fill="#fcfbf2"/>
+<text x="32" y="99" font-size="16" fill="#133830" text-anchor="start" font-weight="650">on V</text>
+<circle cx="166" cy="71" r="9" fill="#a44320"/>
+<line x1="205" y1="71" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="66.03" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="75.97" x2="180" y2="71" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="217" cy="71" r="9" fill="#08614e"/>
+<circle cx="166" cy="114" r="9" fill="#a44320"/>
+<line x1="205" y1="114" x2="180" y2="114" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="109.03" x2="180" y2="114" stroke="#08614e" stroke-width="1.8"/>
+<line x1="188.68" y1="118.97" x2="180" y2="114" stroke="#08614e" stroke-width="1.8"/>
+<circle cx="217" cy="114" r="9" fill="#08614e"/>
+<rect x="17" y="152" width="366" height="98" rx="5" fill="#fcfbf2"/>
+<text x="32" y="207" font-size="16" fill="#133830" text-anchor="start" font-weight="650">on L/tL</text>
+<circle cx="166" cy="179" r="9" fill="#a44320"/>
+<circle cx="166" cy="222" r="9" fill="#a44320"/>
+</svg>
+<figcaption>Each dot represents a basis vector. The arrows move toward vectors killed by t. In V, e₁ moves to f₁ and e₂ to f₂. A lone dot is killed immediately.</figcaption>
+</figure>
+<h2>Which two-planes W can stand for N/t²L?</h2>
+<p class="math" data-tex-display="W\in\mathrm{Gr}(2,V),\qquad TW\subseteq W" style="--fit:8.03cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>∈</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mi>V</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>T</mi><mi>W</mi><mo>⊆</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">W\in\mathrm{Gr}(2,V),\qquad TW\subseteq W</annotation></semantics></math></span></p>
+<p>The ordinary Grassmannian Gr(2,V) is the space of two-dimensional subspaces. Prove the displayed condition is necessary and sufficient for the plane to give a lattice of colength two, meaning dimₖ L/N=2. Try the span of e₁+f₂ and f₂.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Reduction turns multiplication by a series into a₀I+a₁T, where a₀ and a₁ are its first two coefficients. A module gives a T-stable subspace. Conversely the inverse image of any T-stable plane is an O-submodule containing t²L. It spans the fraction space and is free of rank two by the submodule theorem over a principal ideal domain. Its quotient has dimension four minus two.</p>
+<p>A middle step exists as well. On V/W the induced T is square-zero. Its kernel contains a line. Lifting that line gives an intermediate module, since the one-dimensional quotient left over is also killed by T. The proposed plane misses f₁=T(e₁+f₂), so fails before this last test.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two planes differ only in their second generator. Test membership of the image inside each plane, even when the image has the correct dimension." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the generators</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">plane</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">stable</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f₁, f₂</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁ + f₂, f₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">f₁</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">no</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁ + f₂, f₁</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">f₁</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The last two planes differ only in their second generator. Test membership of the image inside each plane, even when the image has the correct dimension.</figcaption>
+</figure>
+</details>
+<p class="reason">This finite construction gives one bounded piece of the affine Grassmannian, the union of spaces of lattices as the bounds vary. We will classify these particular planes by the size of TW.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace rank two by three. Work between t²L and L=O³. For colength two specify the required subspace dimension. Test the span of e₁+f₃, e₂, f₁, f₂. Determine the rank of the induced operator on the quotient.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Look at the four images first. Then express the remaining classes using e₃ and f₃.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We need a four-plane in dimension six. The images f₁,f₂,0,0 all lie in the proposed plane. In the quotient e₁=−f₃ and e₂=0. The independent classes e₃,f₃ form a single chain, so the quotient operator has rank one.</p>
+<p class="answer-note">This argument classifies points over fields. Describing families over arbitrary coefficient rings requires locally free quotients and care with equations carrying nilpotents. We will say explicitly when we use a reduced variety.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=8">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, families of lattices and bounded pieces</a></p>
+<div class="book-links">
+
+<a href="a-basis-near-the-last-direction.html">Previous · 802 · Can a basis cross the missing direction?</a>
+<a href="lift-a-direction-twice.html">Next · 804 · How many planes lie above one direction?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -12,7 +12,8 @@ from check_lessons import Curriculum, LESSONS, ROOT, UNITS
 BOOKS = ("problem-book.html", "tensor-methods.html", "proof-book.html",
          "correspondence-book.html", "local-global-book.html",
          "geometry-book.html",
-         "spectra-book.html")
+         "spectra-book.html",
+         "convolution-book.html")
 PATHS = (
     ("path", "tensor", 7),
     ("proof_path", "proof", 4),
@@ -20,6 +21,7 @@ PATHS = (
     ("local_global_path", "local-global", 8),
     ("geometry_path", "geometry", 8),
     ("spectra_path", "spectra", 8),
+    ("convolution_path", "convolution", 8),
 )
 
 

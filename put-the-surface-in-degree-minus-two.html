@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>813 · Why shift a surface by two places? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-82">Volume IX</a>
+<a href="curriculum.html#unit-82">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 813 · Separate the two pieces of a convolution</p>
+<h1>Why shift a surface by two places?</h1>
+<p>One topology calculation produced a four in the answer. A sheaf calculation on the same complex surface starts with a shift of two. Fit the two numbers together and find the empty degree where a class supported only at the vertex could still enter.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-geometric-satake.html#perverse-normalization">The middle perverse normalization</a></p>
+<p>Work with complexes of rational sheaves on X, with a smooth open surface and the point o. A <a href="concepts/book-gluing-proofs.html#germ-and-stalk">stalk</a> tests values near o. The costalk tests sections supported there, in the derived sense. For the constant sheaf its groups are the relative cohomology of a small neighborhood and its complement of o. The shift convention is Hʲ(K[d])=Hʲ⁺ᵈ(K).</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Mark just the occupied degree in each row. The first test reads an ordinary local value. The second uses the relative group found from the link." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Before shifting</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">stalk</text>
+<circle cx="104" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="168.25" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="232.5" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="296.75" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="75" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">costalk</text>
+<circle cx="104" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="168.25" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="232.5" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<circle cx="296.75" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="129" font-size="16" fill="#133830" text-anchor="middle">3</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>Mark just the occupied degree in each row. The first test reads an ordinary local value. The second uses the relative group found from the link.</figcaption>
+</figure>
+<h2>Which shift centers these two tests?</h2>
+<p class="math" data-tex-display="\mathcal H^j(K[2])=\mathcal H^{j+2}(K)" style="--fit:10.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="script">H</mi><mi>j</mi></msup><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">]</mo><mo stretchy="false">)</mo><mo>=</mo><msup><mi mathvariant="script">H</mi><mrow><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msup><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal H^j(K[2])=\mathcal H^{j+2}(K)</annotation></semantics></math></span></p>
+<p>Use the following characterization of the intersection complex IC in this two-stratum case. It restricts to the constant system shifted by two on the smooth open. At the point the stalk must vanish for j≥0 and the costalk for j≤0. Apply this criterion to Q on X shifted by two.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At the vertex the constant stalk has a single class in degree zero. By the <a href="concepts/book-geometric-satake.html#rational-homology-manifold">link test</a> and rational duality of homology and cohomology the costalk has one in degree four. Shifting sends these to −2 and 2. They meet both strict conditions, so the shifted constant complex is IC here.</p>
+<p>For a perverse complex the point conditions are weaker by one degree on each side. A sheaf supported just at the vertex with value Q in degree zero, called a skyscraper, passes those weak conditions. It cannot be a summand of this IC since it would give both a stalk and a costalk in degree zero.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle row leaves degree zero free. The last row tests precisely that degree. The conditions here assume the stated normalization on the smooth part of each support." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Occupied degrees at the vertex</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">stalk</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">costalk</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Q on X</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Q on X [2]</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">point alone</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The middle row leaves degree zero free. The last row tests precisely that degree. The conditions here assume the stated normalization on the smooth part of each support.</figcaption>
+</figure>
+</details>
+<p class="reason">Return to the proper map which forgets the intermediate lattice. The exceptional fiber has a top class. We can now predict exactly where in the shifted stalk that class will appear.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep the complex surface but change coefficients to F₂. Find the costalk degrees of the shifted constant complex at the vertex. Which weak and strict tests fail there?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Read the local relative groups over F₂ from the link calculation before shifting. Zero can violate a strict inequality without violating its weak version.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The relative degrees are 2,3,4, hence the costalk occupies 0,1,2. The stalk remains in −2. Both weak tests pass and the strict stalk test passes. The strict costalk test fails at zero, so this shifted constant complex does not give the middle extension.</p>
+<p class="answer-note">The two tests at a point presume that the behavior away from the point has already been checked. A positive-dimensional boundary stratum has different degree bounds.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0712.0349#page=25">Mark de Cataldo and Luca Migliorini · The decomposition theorem and the topology of algebraic maps, the two support conditions</a>
+<a href="https://arxiv.org/pdf/0712.0349#page=103">Mark de Cataldo and Luca Migliorini · The decomposition theorem and the topology of algebraic maps, the perverse normalization</a></p>
+<div class="book-links">
+
+<a href="the-link-of-the-cone.html">Previous · 812 · Does the vertex look smooth to rational cohomology?</a>
+<a href="the-critical-fiber-size.html">Next · 814 · How large may a fiber be before the degree bound fails?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

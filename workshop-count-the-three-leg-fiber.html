@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>830 · Workshop · Distinguish flags, multiplicities and ranks · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-3">Tensors and geometry path · 12 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 829 · Can a one-dimensional summand have tensor rank above one?" href="the-line-with-six-terms.html#convolution-track">Previous · 829</a>
+<a aria-label="Next on the Tensors and geometry path · 834 · Which directions can move at a pure tensor?" href="differentiate-a-product-chart.html#convolution-track">Next · 834</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 830 · Find multiplicity spaces in a third step</p>
+<h1>Workshop · Distinguish flags, multiplicities and ranks</h1>
+<p>A table claims that 52 paths to the scalar endpoint give 52 determinant lines. Another says a determinant vector has rank one because it spans a line. Correct both claims and reconstruct the missing dimension of the third representation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#three-step-flag-audit">The three flag types in a rank-three tensor cube</a></p>
+<p>Use a rank-three lattice and three steps as in 828. For the three dominant labels μ=(a,b,c) in the table use the orbit dimension formula (a−b)+(a−c)+(b−c)=2(a−c). The convolution is semismall, the frames of each quotient preserve the labels of the top components, and the <a href="concepts/book-geometric-satake.html#geometric-satake-equivalence">positive convention</a> identifies the outer representations with Sym³V and det V.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each number in the last column is a Jordan string length. Fix one endpoint in each stratum before counting its flags. There are six dimensions in the full chain space." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One endpoint of each type</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">label</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">orbit dim</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">strings</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, 0, 0)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2, 1, 0)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2 + 1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 1, 1)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1 + 1 + 1</text>
+</svg>
+<figcaption>Each number in the last column is a Jordan string length. Fix one endpoint in each stratum before counting its flags. There are six dimensions in the full chain space.</figcaption>
+</figure>
+<h2>Which multiplicities fill the tensor cube?</h2>
+<p class="math" data-tex-display="27=10+2d+1" style="--fit:12.39cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>27</mn><mo>=</mo><mn>10</mn><mo>+</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">27=10+2d+1</annotation></semantics></math></span></p>
+<p>First work over three. Count the flags in each row. Over C compute the fiber dimensions and test relevance. Find d and explain why no one of these numbers gives the tensor rank of the alternating vector D from lesson 829.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A cyclic quotient forces a unique flag. In the mixed case the two <a href="concepts/book-three-modifications.html#subregular-springer-fiber">components</a> each have four points and share one, giving seven. The full flag has 13×4=52 points. Their complex dimensions 0,1,3 double to the three codimensions 0,2,6. Hence all are relevant. There are 1,2,1 top components with constant labels.</p>
+<p>Count ten monomials of degree three in three symbols for Sym³V. Subtraction leaves sixteen dimensions in two equal copies, so d=8. The alternating projector has rank one, but the first-slot unfolding of its generator has three independent rows. The question of minimal pure length remains.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Multiplying the two number columns before adding gives the tensor dimension. Adding the number of flags over one representative of each stratum would answer a different question." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Carry the labels to the cube</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">position</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">copies</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">dimension each</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cyclic</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">mixed</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">scalar</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Multiplying the two number columns before adding gives the tensor dimension. Adding the number of flags over one representative of each stratum would answer a different question.</figcaption>
+</figure>
+<div class="lab">
+<h3>Trace a permutation of three slots</h3>
+<p>Compare the identity, a swap and a cycle on a plane and a three-space. Check the count of fixed words against contributions from the three representation types. What happens to the alternating term in dimension two?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Dimension<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Action<select>
+<option value="1">Swap first pair</option><option value="0">Identity</option><option value="2">Three-cycle</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Fixed words 9. Total trace 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Fixed words 9. Total trace 9." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Trace by symmetry type</text>
+<line x1="179.27272727272728" y1="47" x2="179.27272727272728" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Symmetric</text>
+<line x1="179.27272727272728" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">10</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Mixed</text>
+<circle cx="179.27272727272728" cy="142" r="4" fill="#a44320"/>
+<text x="186.27272727272728" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Alternating</text>
+<line x1="179.27272727272728" y1="205.33333333333334" x2="165" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>The bars are signed traces on the symmetric, mixed and alternating parts of the tensor cube. The message counts basis words by applying the chosen permutation.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Next we study the variety of sums of pure tensors. Can tangent spaces force a better lower bound even when every ordinary flattening is too small?</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Repeat with five residue elements. For the scalar case count flags with a prescribed line as well as all flags. In the complex calculation find the trace of the ordinary first-two-slot swap on the full cube by counting fixed basis words. Check the trace using the decomposition and the standard two-dimensional multiplicity action from 827, supplied here for the mixed label by Schur–Weyl duality.</p>
+<p><strong>Scoring.</strong> Give two points each for the three fiber counts, the prescribed line with its reason, the fixed words, and the representation trace with its theorem input.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A word is fixed if its first two letters agree. A swap acts with trace zero on the sum-zero plane of the three-letter permutation representation and by a minus sign on D.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The three fiber counts are 1,11,186. With one line prescribed there are six flags in the last fiber. The complex swap fixes 3×3=9 words. The symmetric space contributes ten, the mixed pair gives 8×0 and the alternating line contributes −1. This gives nine again. None of these fixed-word counts minimizes a sum of pure tensors.</p>
+<p class="answer-note">We changed the residue field in the count and retained complex coefficients for the decomposition. The action on the multiplicity space was a theorem input. It did not follow from naming two irreducible components.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0901.0827#page=65">Pavel Etingof and coauthors · Introduction to representation theory, Schur–Weyl duality and GL(V)</a>
+<a href="https://arxiv.org/pdf/0712.0349#page=57">Mark de Cataldo and Luca Migliorini · The decomposition theorem, perverse sheaves and the topology of algebraic maps, Theorem 4.2.7 and the contributions of relevant strata</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=70">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, weight spaces and components</a></p>
+<div class="book-links">
+<a href="two-copies-on-a-moving-stratum.html">Review · 824 · Could the two top classes exchange places?</a>
+<a href="the-line-with-six-terms.html">Previous · 829 · Can a one-dimensional summand have tensor rank above one?</a>
+<a href="seven-coordinates-for-a-product.html">Next · 831 · Where did two of the nine parameters go?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,a) {
+  const sym=d*(d+1)*(d+2)/6,alt=d*(d-1)*(d-2)/6,mix=(d**3-sym-alt)/2;
+  let count=0;
+  for(let i=0;i<d;i++)for(let j=0;j<d;j++)for(let k=0;k<d;k++)if(!a||i===j&&(a===1||j===k))count++;
+  const vals=[sym,[2,0,-1][a]*mix,[1,-1,1][a]*alt];
+  return {message:"Fixed words "+count+". Total trace "+vals.reduce((x,y)=>x+y,0)+".",
+   svg:experiment.bars("Trace by symmetry type",[["Symmetric",vals[0]],["Mixed",vals[1]],["Alternating",vals[2]]])};
+});
+</script>
+</body>
+</html>

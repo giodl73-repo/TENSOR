@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>814 · How large may a fiber be before the degree bound fails? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-82">Volume IX</a>
+<a href="curriculum.html#unit-82">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 814 · Separate the two pieces of a convolution</p>
+<h1>How large may a fiber be before the degree bound fails?</h1>
+<p>The exceptional curve has infinitely many complex points. Why is this fiber still small enough? Turn the largest possible cohomology degree of a fiber into an inequality involving the dimension of the place where it occurs.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-geometric-satake.html#semismall-map">The fiber inequality for a semismall map</a></p>
+<p>Use m:Y→X for the two-step map on complex varieties with rational coefficients. It is proper since chains are a closed incidence condition on projective spaces of subspaces. The source is a smooth surface by the frame charts. For K=Rm∗Q[2] use proper base change, the theorem identifying the degree j stalk with Hʲ⁺² of the fiber. This retains every cohomology group, beyond an ordinary <a href="concepts/book-coherent-classes.html#cover-pushforward">pushforward of values</a>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each fiber has top real cohomology in twice its complex dimension. Move these degrees two units to the left. Compare with minus the dimension of the row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two strata</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">stratum</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">dimension</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fiber</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cyclic</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">point</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">central</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">P¹</text>
+</svg>
+<figcaption>Each fiber has top real cohomology in twice its complex dimension. Move these degrees two units to the left. Compare with minus the dimension of the row.</figcaption>
+</figure>
+<h2>Which fiber inequality gives the required stalk bound?</h2>
+<p class="math" data-tex-display="2\dim m^{-1}(x)\leq d-\dim S" style="--fit:8.79cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>dim</mi><mo>⁡</mo><msup><mi>m</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>d</mi><mo>−</mo><mi>dim</mi><mo>⁡</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">2\dim m^{-1}(x)\leq d-\dim S</annotation></semantics></math></span></p>
+<p>For a smooth source of dimension d use the stalk bound j≤−dim S on a complex stratum S. Derive the inequality. Check both rows and list their shifted stalks. Use the self-duality of Q[d] on a smooth complex d-fold and its preservation under proper direct image for the other bound.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A fiber of complex dimension f has no groups above degree 2f. After shifting by d this gives j≤2f−d. Requiring that upper bound to be at most −dim S gives the semismall inequality. For the cyclic stratum it reads 0≤0. The stalk is Q in degree −2. For the central point it reads 2≤2. The stalk is Q in degrees −2 and 0 by the cohomology of P¹.</p>
+<p>The same support test for the dual is the costalk requirement. Proper duality gives the same complex, so K is <a href="concepts/book-geometric-satake.html#perverse-normalization">perverse</a>. Both strata attain equality. Only at the point does the stalk contain the extra degree zero.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Highlighted entries mark actual groups. The point passes the weak test with equality. It fails the strict test for middle extension from the open stratum alone." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Stalk degrees after the shift</text>
+<line x1="104" y1="69" x2="361" y2="69" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="75" font-size="18" fill="#133830" text-anchor="end">cyclic</text>
+<circle cx="104" cy="69" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="75" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<circle cx="168.25" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="75" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<circle cx="232.5" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="232.5" y="75" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="296.75" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="75" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="69" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="75" font-size="16" fill="#133830" text-anchor="middle">2</text>
+<line x1="104" y1="123" x2="361" y2="123" stroke="#48695d" stroke-width="1.4"/>
+<text x="77" y="129" font-size="18" fill="#133830" text-anchor="end">central</text>
+<circle cx="104" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="104" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">−2</text>
+<circle cx="168.25" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="168.25" y="129" font-size="16" fill="#133830" text-anchor="middle">−1</text>
+<circle cx="232.5" cy="123" r="21" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="232.5" y="129" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<circle cx="296.75" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="296.75" y="129" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="361" cy="123" r="21" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<text x="361" y="129" font-size="16" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Highlighted entries mark actual groups. The point passes the weak test with equality. It fails the strict test for middle extension from the open stratum alone.</figcaption>
+</figure>
+</details>
+<p class="reason">The stalk permits a point summand. To see one mechanism for splitting it off, calculate the self-intersection of the exceptional curve as a linear operator.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Blow up a smooth complex threefold at a point. You may use that the map is an isomorphism off the point and that the exceptional fiber is P² with rational groups in degrees 0,2,4. Give the shifted stalk and decide semismallness. Compare blowing up a smooth curve in the threefold, whose fibers there are P¹.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Shift by the dimension of the source. Include the dimension of the locus over which the exceptional fibers occur.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At a point the stalk degrees are −3,−1,1. The positive degree violates the point bound and 4&gt;3. Along the curve the stalk degrees are −3,−1 and 2=3−1, so this second blowup is semismall. The unchanged open stratum attains equality in both cases.</p>
+<p class="answer-note">A list of stalk dimensions alone cannot tell us how local pieces are glued. We invoked duality for the costalk bound and will need a separate argument for a direct sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/0712.0349#page=56">Mark de Cataldo and Luca Migliorini · The decomposition theorem, perverse sheaves and the topology of algebraic maps, dimension inequality for a semismall map</a>
+<a href="https://irma.math.unistra.fr/~baumann/Satake-luminy.pdf#page=48">Pierre Baumann and Simon Riche · Notes on the geometric Satake equivalence, stratified semismall maps</a></p>
+<div class="book-links">
+
+<a href="put-the-surface-in-degree-minus-two.html">Previous · 813 · Why shift a surface by two places?</a>
+<a href="isolate-the-exceptional-class.html">Next · 815 · How can one intersection number produce a projector?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

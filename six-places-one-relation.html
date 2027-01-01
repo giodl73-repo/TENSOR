@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>837 · Why can the fourth tangent supply only five directions? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-84">Volume IX</a>
+<a href="curriculum.html#unit-84">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 837 · Test a predicted dimension by tangent spaces</p>
+<h1>Why can the fourth tangent supply only five directions?</h1>
+<p>We have six holes and a seven-dimensional tangent space to fill them. Label the holes with signs before you compute a single matrix rank. The obstruction will fit on a hexagon.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-secant-tangents.html#permutation-quotient-cycle">A six-coordinate quotient of the fourth tangent</a></p>
+<p>Use the <a href="concepts/book-secant-tangents.html#four-product-normal-form">normalized quadruple</a> and discard all repeated-letter positions. This is the quotient by the first three tangent spaces, since they span exactly those coordinate directions. Write x,y,z for perturbations of the three copies of the vector s with all entries 1. The fourth tangent has coordinate xᵢ + yⱼ + zₖ at word ijk.</p>
+<figure>
+<svg viewBox="0 0 400 298" role="img" aria-label="Each edge joins the two words with one specified first or last letter. The label i or k tells which slot stays fixed. Read from +123 clockwise toward −132." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pair up the six holes</text>
+<line x1="263.5" y1="76.8" x2="327" y2="166" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="295.25" y="126.4" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">i</text>
+<line x1="327" y1="166" x2="263.5" y2="255.2" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="295.25" y="215.6" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">k</text>
+<line x1="263.5" y1="255.2" x2="136.5" y2="255.2" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="200" y="260.2" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">i</text>
+<line x1="136.5" y1="255.2" x2="73" y2="166" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="104.75" y="215.6" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">k</text>
+<line x1="73" y1="166" x2="136.5" y2="76.8" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="104.75" y="126.4" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">i</text>
+<line x1="136.5" y1="76.8" x2="263.5" y2="76.8" stroke="#bdcfc0" stroke-width="2.4"/>
+<text x="200" y="81.8" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">k</text>
+<rect x="231.5" y="59.8" width="64" height="34" rx="5" fill="#d5e9dc"/>
+<text x="263.5" y="82.8" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+123</text>
+<rect x="295" y="149" width="64" height="34" rx="5" fill="#f9deca"/>
+<text x="327" y="172" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−132</text>
+<rect x="231.5" y="238.2" width="64" height="34" rx="5" fill="#d5e9dc"/>
+<text x="263.5" y="261.2" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+312</text>
+<rect x="104.5" y="238.2" width="64" height="34" rx="5" fill="#f9deca"/>
+<text x="136.5" y="261.2" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−321</text>
+<rect x="41" y="149" width="64" height="34" rx="5" fill="#d5e9dc"/>
+<text x="73" y="172" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">+231</text>
+<rect x="104.5" y="59.8" width="64" height="34" rx="5" fill="#f9deca"/>
+<text x="136.5" y="82.8" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−213</text>
+<text x="200" y="172" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">sum = 0</text>
+</svg>
+<figcaption>Each edge joins the two words with one specified first or last letter. The label i or k tells which slot stays fixed. Read from +123 clockwise toward −132.</figcaption>
+</figure>
+<h2>What functional kills every allowed change?</h2>
+<p class="math" data-tex-display="D(c)=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)c_{\sigma(1)\sigma(2)\sigma(3)}" style="--fit:6.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>σ</mi><mo>∈</mo><msub><mi>S</mi><mn>3</mn></msub></mrow></munder><mi mathvariant="normal">sgn</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo><msub><mi>c</mi><mrow><mi>σ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mi>σ</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mi>σ</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">D(c)=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)c_{\sigma(1)\sigma(2)\sigma(3)}</annotation></semantics></math></span></p>
+<p>Here S₃ permutes three letters and the sign alternates around the cycle. Check all three kinds of generators. To prove that this is the only relation up to scale, use just the edges in the diagram. What must the coefficients of any vanishing functional do across each edge?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each letter occurs twice in each fixed slot, once at each sign. Thus D vanishes on xᵢ, yⱼ and zₖ contributions separately. Conversely the six variations of x and z each add 1 at both endpoints of one edge. A functional killing these six vectors must have opposite coefficients at adjacent vertices.</p>
+<p>Following the connected cycle determines every coefficient from the first. The even length allows that first coefficient to be arbitrary. Therefore the annihilator is one-dimensional. The image has dimension 6 − 1 = 5. Letting y vary keeps the same relation and cannot enlarge the image. This proves sufficiency as well as necessity.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The y₁ pair lies across the diagram. Its contribution cancels even though that pair was unnecessary to prove the dimension." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One independent test</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">change</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">hits</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">signs</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">x₁</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">123,132</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">+ and −</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">y₁</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">312,213</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">+ and −</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">z₁</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">321,231</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">− and +</text>
+</svg>
+<figcaption>The y₁ pair lies across the diagram. Its contribution cancels even though that pair was unnecessary to prove the dimension.</figcaption>
+</figure>
+</details>
+<p class="reason">The derivative image now has a single normal direction at the chosen presentation. By the <a href="concepts/book-secant-tangents.html#terracini-for-cones">dimension test</a> this missing direction will persist at general inputs. Does the same linear equation work at every input?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In cycle order take (3,1,0,−1,2,h). Which h makes this a possible tangent in the quotient? Realize your answer with y = 0 and x₁ = 0. Explain what breaks if h increases by 1.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start at 123 to get z₃ and at 132 to get z₂. Keep following the cycle. Its last edge tests consistency.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The alternating sum is 3 − 1 + 0 + 1 + 2 − h, so h = 5. The vectors x = (0,2,−1) and z = (0,1,3) give the desired entries. At h = 6 the sum becomes −1, so even allowing nonzero y cannot solve the equations.</p>
+<p class="answer-note">The coordinates we discarded may have changed too. Equality in the quotient says those changes can be corrected by the first three tangents. It makes no claim about an exact four-term expression for a displaced tensor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1812.10267#page=12">Alessandra Bernardi and coauthors · The Hitchhiker Guide to Secant Varieties and Tensor Decomposition, Lemma 2.13, Terracini’s lemma</a></p>
+<div class="book-links">
+
+<a href="normalize-four-points.html">Previous · 836 · Can three basis changes simplify all four products?</a>
+<a href="a-hypersurface-with-moving-normal.html">Next · 838 · How can one missing direction survive every general test?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

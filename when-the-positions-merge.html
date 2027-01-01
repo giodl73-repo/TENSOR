@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>851 · What calculation becomes local when two legs meet? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 851 · Measure a shared index at several positions</p>
+<h1>What calculation becomes local when two legs meet?</h1>
+<p>So far the three legs of a tensor could each change basis independently. Now give each leg a location. Can a map use all three inputs at once if two of them happen to share a coordinate in the plane?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#sitewise-contraction">Contraction at a common site</a></p>
+<p>In the placed-tensor model of the linked comparison paper, a site is a point. At one site group every leg there into its <a href="concepts/linear-algebra-and-tensors.html#tensor-product">tensor product</a>. A <a href="concepts/tensor-methods-and-reading-research.html#tensor-restriction">restriction</a> applies one linear map per site. Compare a pair of dimension-three legs with separate positions to the same pair placed together. The output of the operation we want is a scalar.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="A and B are still distinct sites in the lower placement. Predict when the two local inputs may enter a single linear functional." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same legs at new sites</text>
+<line x1="36" y1="84" x2="364" y2="84" stroke="#48695d" stroke-width="2"/>
+<circle cx="36" cy="84" r="6" fill="#133830"/>
+<text x="36" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="200" cy="84" r="6" fill="#133830"/>
+<text x="200" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="364" cy="84" r="6" fill="#133830"/>
+<text x="364" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<line x1="36" y1="130" x2="364" y2="130" stroke="#08614e" stroke-width="4"/>
+<circle cx="36" cy="130" r="5" fill="#08614e"/>
+<circle cx="364" cy="130" r="5" fill="#08614e"/>
+<line x1="36" y1="121" x2="36" y2="138" stroke="#08614e" stroke-width="2"/>
+<line x1="364" y1="121" x2="364" y2="138" stroke="#08614e" stroke-width="2"/>
+<text x="200" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first placement</text>
+<line x1="36" y1="186" x2="200" y2="186" stroke="#a44320" stroke-width="4"/>
+<circle cx="36" cy="186" r="5" fill="#a44320"/>
+<circle cx="200" cy="186" r="5" fill="#a44320"/>
+<line x1="36" y1="177" x2="36" y2="194" stroke="#a44320" stroke-width="2"/>
+<line x1="200" y1="177" x2="200" y2="194" stroke="#a44320" stroke-width="2"/>
+<text x="118" y="212" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one step nearer</text>
+</svg>
+<figcaption>A and B are still distinct sites in the lower placement. Predict when the two local inputs may enter a single linear functional.</figcaption>
+</figure>
+<h2>Can separate scalar maps test equality of labels?</h2>
+<p class="math" data-tex-display="\delta_{ij}=u_i v_j\quad\text{for all }i,j\;?" style="--fit:9.5cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><msub><mi>v</mi><mi>j</mi></msub><mspace width="1em"/><mtext>for all </mtext><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mtext>  </mtext><mo stretchy="false">?</mo></mrow><annotation encoding="application/x-tex">\delta_{ij}=u_i v_j\quad\text{for all }i,j\;?</annotation></semantics></math></span></p>
+<p>Write the two scalar maps on basis vectors. Compare their table with the required table. When the legs meet, give a single map on the product basis. Can it be used to remove a shared record while leaving a third leg untouched?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Separate maps give the outer product uvᵀ and thus rank at most one. The equality table has rank three. The obstruction holds at every positive distance. At a common site, set the functional to δᵢⱼ on the product basis and extend linearly. These coefficients are even integral.</p>
+<p>For example apply this functional to the first two legs of the sum of iii over i from 1 to 3. Keep the identity on the third. Each term survives and the output is e₁+e₂+e₃. This particular output also admits other recipes. The rank obstruction concerned the desired operation on all inputs.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="The right table agrees with the left on every pair of equal labels. Testing only a diagonal input cannot distinguish the rules. Try a basis vector with two different labels." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two scalar rules</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">equal labels</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="53" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">sum all pairs</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The right table agrees with the left on every pair of equal labels. Testing only a diagonal input cannot distinguish the rules. Try a basis vector with two different labels.</figcaption>
+</figure>
+</details>
+<p class="reason">A cut will now partition whole sites. It cannot separate labels already grouped at one location. The resulting matrix has an unexpectedly simple block structure when the original inputs are independent shared indices.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At separate sites of dimension three seek the rule that outputs 1 exactly when the two labels differ. Determine its coefficient rank over the rationals and over the two-element field. How many products of scalar maps do you need if sums are allowed?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The table is the all-ones matrix minus I. Compute its determinant. Check a two-row minor in characteristic two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The determinant is 2. Over the rationals the rank is three. In characteristic two each row sums to zero and the leading two-by-two determinant is 1, giving rank two. The minimal numbers of products are three and two since an ordinary matrix rank decomposition is exactly a sum of outer products.</p>
+<p class="answer-note">The sites impose a restriction on maps. They do not prescribe a cost for summing several maps. We need separate rules to evaluate that cost.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a></p>
+<div class="book-links">
+<a href="move-the-two-legs.html">Review · 474 · What if the same matrix occupies a longer segment?</a>
+<a href="workshop-vary-three-signs.html">Previous · 850 · Workshop · Move from determinant to permanent</a>
+<a href="why-the-blocks-repeat.html">Next · 852 · Why do six identity blocks have rank only four?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

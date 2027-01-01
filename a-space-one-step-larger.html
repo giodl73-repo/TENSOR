@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>843 · What would four rank-one witnesses have in common? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 843 · Prove the tensor rank of the determinant</p>
+<h1>What would four rank-one witnesses have in common?</h1>
+<p>A list of matrices that spans the slices may look redundant because there are fewer slices than matrices. Try forcing the list down to four. Then each rank-one witness can escape the alternating space in only one direction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#rank-one-cover-of-slices">Covering a slice space by rank-one matrices</a></p>
+<p>For any three-leg tensor T let S be the image of contraction on its first leg. Thus S is the span of the coordinate slices. A rank-one witness is a nonzero column times a nonzero row. In lesson 842 we used five such matrices to cover S for the <a href="concepts/book-determinant-rank.html#determinant-tensor-three">determinant tensor</a>.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The middle row gives a necessary condition. To reverse it you must use one list of matrices for all slices, although the coefficients may change from slice to slice." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pass from a list to a cover</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one product</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one line</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">slice</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">r products</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">span ≤ r</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">sum</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">fixed cover</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">≤ r terms</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">read columns</text>
+</svg>
+<figcaption>The middle row gives a necessary condition. To reverse it you must use one list of matrices for all slices, although the coefficients may change from slice to slice.</figcaption>
+</figure>
+<h2>How do you recover first-leg factors from the cover?</h2>
+<p class="math" data-tex-display="M_i=\sum_j c_{ij}R_j,\qquad a_j=\sum_i c_{ij}e_i" style="--fit:6.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>R</mi><mi>j</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">M_i=\sum_j c_{ij}R_j,\qquad a_j=\sum_i c_{ij}e_i</annotation></semantics></math></span></p>
+<p>For Rⱼ = bⱼcⱼᵀ, verify that summing aⱼ⊗bⱼ⊗cⱼ gives T. Then specialize to four proposed witnesses for Δ. Prove that their span U has dimension exactly four and that each witness has nonzero class modulo S.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every term in a pure decomposition contributes a multiple of the same matrix on every slice. Conversely, substituting the displayed first-leg vectors produces each slice Mᵢ, hence the tensor. Dropping a zero coefficient column can only shorten the list. This proves the cover characterization of rank.</p>
+<p>For Δ, the slice dimension is three and all nonzero slices have rank two. The span U strictly contains S because any witness is outside it. Four matrices force dimension at most four, hence exactly four. The quotient U/S has dimension one and every witness represents a nonzero class. Rescale each to the same nonzero class, absorbing the inverse scalar in the first leg.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The witnesses would have to be independent, so their difference is nonzero. A common class forces every difference to be alternating." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">After normalization</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">item</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">matrix rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">class in U/S</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R₁</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">v</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">v</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R₁ − R₂</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The witnesses would have to be independent, so their difference is nonzero. A common class forces every difference to be alternating.</figcaption>
+</figure>
+</details>
+<p class="reason">An alternating difference means a certain quadratic polynomial agrees on every witness. We will factor that polynomial and count how many matrices could actually occur.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In two-by-two matrices let S be spanned by E₁₂ − E₂₁. Use witnesses 3E₁₂ and 5E₂₁ over the rationals. Compute their classes using the image of E₁₂ as generator. Normalize the witnesses, and give the rank of the one-slice tensor.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Modulo S the two off-diagonal matrix units coincide. A one-slice tensor has the same rank as its matrix.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The classes have coordinates 3 and 5. Division by the corresponding scalar gives E₁₂ and E₂₁. Their difference spans S and has matrix rank two, so two witnesses suffice and are necessary.</p>
+<p class="answer-note">This smaller example really does fit in one extra dimension. Counting the dimensions of S and U alone will therefore need a further ingredient for the three-dimensional case.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=5">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, five products without denominators</a>
+<a href="https://arxiv.org/pdf/1801.00496#page=6">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, a wedge test for the determinant</a></p>
+<div class="book-links">
+
+<a href="assemble-five-rectangles.html">Previous · 842 · How can five rank-one matrices cover three skew slices?</a>
+<a href="factor-the-common-quadratic.html">Next · 844 · Why can a common quadratic support at most two witnesses?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

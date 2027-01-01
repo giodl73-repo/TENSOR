@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>889 · Can the same record be dearer at one place and cheaper at another? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-89">Volume IX</a>
+<a href="curriculum.html#unit-89">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 889 · Test the quantifiers of an adelic comparison</p>
+<h1>Can the same record be dearer at one place and cheaper at another?</h1>
+<p>The absolute value in the record comparison can matter even for a single Gaussian integer and two sites. We will force a sign change by designing a determinant that forgets which place divided the old vector.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-simultaneous-comparison.html#split-place-record">Opposite cost deviations at split places</a></p>
+<p>Use <a href="concepts/book-reciprocity-lab.html#gaussian-integers">Gaussian integers</a>. Let c = 2 + i and d = 2 − i. Put T = (c,c) at A. A record at B, distance one from A, separates each row into two entries. Use T′ with rows (1,c − 1) and (1 + d,c − 1 − d). At scale one call the places dividing c and d respectively v and w.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The entries in each row belong to two separate summands. The new column label is the record. Their sum returns the original coordinate even where cancellation occurs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Erase by adding the columns</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">tag 1</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">tag 2</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1 + i</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">c</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">two</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3 − i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1 + 2i</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">c</text>
+</svg>
+<figcaption>The entries in each row belong to two separate summands. The new column label is the record. Their sum returns the original coordinate even where cancellation occurs.</figcaption>
+</figure>
+<h2>Why does the new loss forget the choice of place?</h2>
+<p class="math" data-tex-display="\det T&#x27;=-cd=-5" style="--fit:10.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><msup><mi>T</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo>−</mo><mi>c</mi><mi>d</mi><mo>=</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\det T&#x27;=-cd=-5</annotation></semantics></math></span></p>
+<p>Subtract 1 + d copies of the first row from the second and clear the upper right by a column operation. Each change is integral in both directions. Use the direct-sum rule on the diagonal. Compare the result with the <a href="concepts/book-simultaneous-comparison.html#record-deviation">old loss minus new loss</a>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The operations give diagonal entries 1 and −5. The new geometric value is ln 2 and the local value is ln(1 + 1/5) at both places. Hence the new loss is ln(5/3) at both. The old vector is integrally equivalent at one site to the scalar c by duplication and projection. Its geometric value is zero and its losses are ln 5 and zero.</p>
+<p>Subtraction gives deviations ln 3 and −ln(5/3). The local costs themselves are ln 6 and ln(6/5), both nonnegative, compared with geometric cost ln 2. At every other prime both losses vanish. The signs differ because only one old loss exceeds the new one.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The weights are one half each. Pairing the two evaluations within a place gives the true change of its functional. A signed average would hide some of that change." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One pair at a time</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">old loss</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">new loss</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">ln 5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">ln(5/3)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">ln(5/3)</text>
+</svg>
+<figcaption>The weights are one half each. Pairing the two evaluations within a place gives the true change of its functional. A signed average would hide some of that change.</figcaption>
+</figure>
+<div class="lab">
+<h3>Separate the two signed changes</h3>
+<p>Use a split prime p with conjugate factors c,d as in the example. Change the distance between the sites and the scale together or independently. Predict which of the two signed deviations changes more.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="13">13</option><option value="17">17</option><option value="29">29</option>
+</select></label>
+<label>Distance<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Scale<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">First 1.0986. Second −0.5108. Mean magnitude 0.8047.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="First 1.0986. Second −0.5108. Mean magnitude 0.8047." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Local cost minus geometric cost</text>
+<line x1="214.8304347826087" y1="47" x2="214.8304347826087" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">At c</text>
+<line x1="214.8304347826087" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1.099</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">At d</text>
+<line x1="214.8304347826087" y1="142" x2="165" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="148" fill="#a44320" font-size="17" text-anchor="end">−0.511</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Mean abs.</text>
+<line x1="214.8304347826087" y1="205.33333333333334" x2="293.33043478260873" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="300.33043478260873" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0.805</text>
+</svg>
+<figcaption>The first and second bars are the deviations where c and d vanish respectively. The last bar averages their magnitudes. The display uses natural logarithms rounded to three decimals. The two places have equal weight.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">There is no requirement that the two heights coincide when making a record. Here the old vector combined two contributions to each entry, so we should measure them separately.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compute the mean absolute deviation at five and the absolute value of its signed mean. Compute the two squared norms and check the global height bound at scale one.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both Gaussian embeddings have equal norms. Use the squared lengths of the four new entries, which are one, two, ten and five.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The mean absolute deviation is (ln 5)/2, while the absolute signed mean is (ln(9/5))/2. The old and new squared norms are 10 and 18. The height budget is therefore (ln 180)/2, larger than the mean absolute deviation. No other prime contributes.</p>
+<p class="answer-note">A presentation matters. Choosing two identical rows for the recorded matrix would also erase to the original vector, but it would remove the nonzero determinant and change the cost comparison.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=3">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Theorem 1.3 and its quantifiers</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a></p>
+<div class="book-links">
+
+<a href="compare-the-price-of-a-record.html">Previous · 888 · Why compare two costs on the same sample?</a>
+<a href="workshop-audit-a-common-law.html">Next · 890 · Workshop · Can one sample follow the same record at two scales?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,w,l) {
+  const local=w*Math.log(1+p**(-l/w)),geo=w*Math.log(2);
+  const left=local+l*Math.log(p)-geo,right=local-geo,abs=(Math.abs(left)+Math.abs(right))/2;
+  return {message:"First "+left.toFixed(4)+". Second "+experiment.signed(right.toFixed(4))+". Mean magnitude "+abs.toFixed(4)+".",
+   svg:experiment.bars("Local cost minus geometric cost",[["At c",+left.toFixed(3)],["At d",+right.toFixed(3)],["Mean abs.",+abs.toFixed(3)]])};
+});
+</script>
+</body>
+</html>

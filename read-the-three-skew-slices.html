@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>841 · What does the alternating tensor look like from one side? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 841 · Prove the tensor rank of the determinant</p>
+<h1>What does the alternating tensor look like from one side?</h1>
+<p>The signed pattern that tested a missing velocity can itself be read as a tensor. Six signed entries give a six-term construction immediately. Which matrix ranks can tell us whether six is necessary?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#determinant-tensor-three">The three by three determinant tensor</a></p>
+<p>Fix standard bases in three copies of a three-dimensional space over a field K. Write ijk for their product word. Define Δ as the sum of 123,231,312 minus 132,321,213. Its coefficients equal those of the earlier normal after using the chosen bases to identify vectors and covectors. Put Eᵢⱼ for a single 1 in row i and column j.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="The row is the second leg and the column the third. Find the row and column for the +1 in the remaining slice." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Two first-leg slices</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">index 1</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">index 2</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="346" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The row is the second leg and the column the third. Find the row and column for the +1 in the remaining slice.</figcaption>
+</figure>
+<h2>What happens on contracting against x?</h2>
+<p class="math" data-tex-display="M(x)=\begin{pmatrix}0&amp;x_3&amp;-x_2\\-x_3&amp;0&amp;x_1\\x_2&amp;-x_1&amp;0\end{pmatrix}" style="--fit:7.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>3</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>x</mi><mn>3</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>1</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(x)=\begin{pmatrix}0&amp;x_3&amp;-x_2\\-x_3&amp;0&amp;x_1\\x_2&amp;-x_1&amp;0\end{pmatrix}</annotation></semantics></math></span></p>
+<p>Explain why these slices span the entire space of matrices of <a href="concepts/book-tensor-powers.html#alternating-form">alternating forms</a> in three variables. For x nonzero find a kernel vector and a nonzero minor of size two. Use both results to determine the matrix rank even when 1 = −1.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The third slice is E₁₂ − E₂₁. The three upper entries can be prescribed independently by x. Reversing the indices changes the sign and all diagonal entries vanish. This last condition must be retained in characteristic two.</p>
+<p>Direct multiplication gives M(x)x = 0, reading the coordinates of x as a column. If x₃ is nonzero, the leading two-by-two determinant equals x₃². For another nonzero coordinate use the complementary principal minor. Thus every nonzero slice has rank two. The first <a href="concepts/book-tensor-rank-lab.html#tensor-flattening">unfolding</a> has rank three because x maps injectively into this slice space.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first count supplies an upper bound. The next is the rank of a linear map between spaces of dimensions three and nine. The last concerns its individual outputs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three different counts</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">quantity</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">permutation words</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">independent slices</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">nonzero slice rank</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The first count supplies an upper bound. The next is the rank of a linear map between spaces of dimensions three and nine. The last concerns its individual outputs.</figcaption>
+</figure>
+</details>
+<p class="reason">To replace six terms by five, we need a collection of rank-one matrices whose span contains all the slices. They can lie outside the slice space. In fact every nonzero rank-one matrix must do so.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the field of five elements take x = (1,2,3). Find the second row of M(x), one nonzero two-by-two minor and its kernel. Could a nonzero rank-one matrix be obtained by combining just the three displayed slice directions?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute the leading determinant modulo five. Check the proposed kernel vector row by row before using the dimension count.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The second row is (2,0,1). The leading minor is 9 ≡ 4. The column (1,2,3) is killed, so the kernel is exactly its line. Every nonzero combination of the three slices has rank two and therefore none has rank one.</p>
+<p class="answer-note">Here we minimize pure terms for the ordinary tensor with three separate legs. A decomposition into powers of one linear form or a determinant computation by row operations counts different operations.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=6">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, a wedge test for the determinant</a></p>
+<div class="book-links">
+
+<a href="workshop-a-missing-velocity.html">Previous · 840 · Workshop · Recover the moving equation</a>
+<a href="assemble-five-rectangles.html">Next · 842 · How can five rank-one matrices cover three skew slices?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

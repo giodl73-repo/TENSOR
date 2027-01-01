@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>805 · Why does the square of a matrix vanish near the return? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-81">Volume IX</a>
+<a href="curriculum.html#unit-81">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 805 · Draw the space of two successive modifications</p>
+<h1>Why does the square of a matrix vanish near the return?</h1>
+<p>The scalar endpoint is missing from both normalized lists of rows. To study its neighborhood put that point at the origin of a coordinate system. A whole four-parameter family of planes will shrink to a surface.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-modifications.html#graph-of-stable-plane">Graph coordinates at the scalar endpoint</a></p>
+<p>In the <a href="concepts/book-two-modifications.html#truncated-affine-grassmannian">truncation</a> V=L/t²L write (x,y) for x+ty with x,y in k². Then T(x,y)=(0,x). The scalar endpoint gives the plane W₀ of all pairs (0,y). Look at planes W for which projection to y is an isomorphism. This is an open chart because an appropriate two-by-two minor must be nonzero. It contains W₀.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The last two outputs have the same second coordinate. A graph has just one point above that coordinate. Compare their first coordinates." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test one point of a graph</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">y</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(Ay, y)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">lift</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(Ay, y)</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(0, Ay)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">apply T</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Ay</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(A²y, Ay)</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">lift</text>
+</svg>
+<figcaption>The last two outputs have the same second coordinate. A graph has just one point above that coordinate. Compare their first coordinates.</figcaption>
+</figure>
+<h2>Which equation cuts out the stable graphs?</h2>
+<p class="math" data-tex-display="T W_A\subseteq W_A\iff A^2=0" style="--fit:9.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><msub><mi>W</mi><mi>A</mi></msub><mo>⊆</mo><msub><mi>W</mi><mi>A</mi></msub><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T W_A\subseteq W_A\iff A^2=0</annotation></semantics></math></span></p>
+<p>Use the unique lift in the chart to prove both directions. For A with rows (1,1),(−1,−1), compute image and kernel and describe the quotient using the map (x,y)↦x−Ay. Identify the induced multiplication by t.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The inverse to projection sends y to (Ay,y) for a unique linear map A. The image under T is (0,Ay), whose only possible equal on the graph is (A²y,Ay). Requiring equality for every y gives the equation, and that equation puts every image on the graph.</p>
+<p>For the given matrix the image and kernel are both the line spanned by (1,−1). The proposed surjection kills exactly the graph. Applying it after T gives −Ax, which equals −A(x−Ay) since A²=0. Thus the operator on the quotient is −A. Any nonzero square-zero two-by-two matrix has rank one because its image lies in its kernel and the dimensions sum to two.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first two matrices have the same rank. Only the first puts its image into its own kernel. The third locates the scalar endpoint." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two candidate graphs</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">A rows</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">(1,1), (−1,−1)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">(1,1), (0,0)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">A</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">(0,0), (0,0)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The first two matrices have the same rank. Only the first puts its image into its own kernel. The third locates the scalar endpoint.</figcaption>
+</figure>
+</details>
+<p class="reason">We can now read the local equations of our endpoint space without referring to a power series. A subtlety about tangent vectors will force us to specify which equations we keep.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over five take A with rows (2,b),(1,3). Find the unique b for stability. Identify the common kernel and image line and give a nonzero quotient class killed by t in this chart.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The off-diagonal entries of the square vanish because 2+3=0. Test the first diagonal entry. The quotient map makes the last question a kernel test.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square has diagonal 4+b and b+9, so b=1. The first column (2,1) spans the image and is killed by A. Thus the class of ((2,1),(0,0)) maps to a nonzero vector killed by −A in the quotient.</p>
+<p class="answer-note">This graph chart does not include planes with a nonzero vector of the form (x,0). A local equation near the scalar endpoint suffices for the singularity calculation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=8">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, families of lattices and bounded pieces</a>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=1">Catharina Stroppel · Springer fibers, the rank-two example</a></p>
+<div class="book-links">
+<a href="four-coordinates-and-a-step.html">Review · 803 · Which planes in four coordinates are lattices?</a>
+<a href="lift-a-direction-twice.html">Previous · 804 · How many planes lie above one direction?</a>
+<a href="which-tangent-do-we-mean.html">Next · 806 · Can two equations agree at every point and disagree on tangents?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

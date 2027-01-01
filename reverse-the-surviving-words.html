@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>896 · How can a different slice serve each pivot? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-90">Volume IX</a>
+<a href="curriculum.html#unit-90">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 896 · Defend a comparison across three tensor problems</p>
+<h1>How can a different slice serve each pivot?</h1>
+<p>A single contraction can destroy a direction. Can all contractions together squeeze an entire subspace into fewer dimensions? A small trick with the dictionary order of words gives a negative answer for the alternating tensor.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-leg-audit.html#alternating-slice-pivots">A dimension test for alternating slices</a></p>
+<p>Group n copies of Δ at the three sites. Label input coordinates at A and outputs at C by words of length n on 1,2,3, in dictionary order. Fix a middle word b at B to get a matrix Sᵦ. Its coefficient from x to z is the product of the signs ε for the coordinate triples (xᵢ,bᵢ,zᵢ).</p>
+<figure>
+<svg viewBox="0 0 400 283" role="img" aria-label="Only the four words shown avoid the middle letter in every position. The output on the right uses the third available letter. Read both columns from top to bottom." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Which inputs survive the slice?</text>
+<text x="75" y="59" font-size="16" fill="#48695d" text-anchor="middle">input</text>
+<text x="325" y="59" font-size="16" fill="#48695d" text-anchor="middle">output</text>
+<rect x="37" y="78" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="75" y="100" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="287" y="204" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="325" y="226" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">32</text>
+<line x1="118" y1="94" x2="282" y2="220" stroke="#08614e" stroke-width="1.7"/>
+<line x1="272.09" y1="218.65" x2="282" y2="220" stroke="#08614e" stroke-width="1.7"/>
+<line x1="278.15" y1="210.77" x2="282" y2="220" stroke="#08614e" stroke-width="1.7"/>
+<rect x="37" y="120" width="76" height="32" rx="5" fill="#f9deca"/>
+<text x="75" y="142" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">12</text>
+<rect x="287" y="162" width="76" height="32" rx="5" fill="#f9deca"/>
+<text x="325" y="184" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">31</text>
+<line x1="118" y1="136" x2="282" y2="178" stroke="#a44320" stroke-width="3.2"/>
+<line x1="272.36" y1="180.66" x2="282" y2="178" stroke="#a44320" stroke-width="3.2"/>
+<line x1="274.83" y1="171.03" x2="282" y2="178" stroke="#a44320" stroke-width="3.2"/>
+<rect x="37" y="162" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="75" y="184" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">31</text>
+<rect x="287" y="120" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="325" y="142" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">12</text>
+<line x1="118" y1="178" x2="282" y2="136" stroke="#08614e" stroke-width="1.7"/>
+<line x1="274.83" y1="142.97" x2="282" y2="136" stroke="#08614e" stroke-width="1.7"/>
+<line x1="272.36" y1="133.34" x2="282" y2="136" stroke="#08614e" stroke-width="1.7"/>
+<rect x="37" y="204" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="75" y="226" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">32</text>
+<rect x="287" y="78" width="76" height="32" rx="5" fill="#d5e9dc"/>
+<text x="325" y="100" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<line x1="118" y1="220" x2="282" y2="94" stroke="#08614e" stroke-width="1.7"/>
+<line x1="278.15" y1="103.23" x2="282" y2="94" stroke="#08614e" stroke-width="1.7"/>
+<line x1="272.09" y1="95.35" x2="282" y2="94" stroke="#08614e" stroke-width="1.7"/>
+<text x="200" y="265" font-size="17" fill="#48695d" text-anchor="middle">fixed middle word  23</text>
+</svg>
+<figcaption>Only the four words shown avoid the middle letter in every position. The output on the right uses the third available letter. Read both columns from top to bottom.</figcaption>
+</figure>
+<h2>How large is the combined image?</h2>
+<p class="math" data-tex-display="\dim S(U)\ge\dim U" style="--fit:12.75cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>dim</mi><mo>⁡</mo><mi>S</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>dim</mi><mo>⁡</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">\dim S(U)\ge\dim U</annotation></semantics></math></span></p>
+<p>Let S be the span of all slices. Choose an echelon basis for U with distinct smallest nonzero words x. For each such x choose b by moving every letter one step around 1 to 2 to 3 to 1. Identify the largest output of the corresponding basis vector. Why may b depend on the pivot?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At each position b leaves two possible input letters. The complement operation exchanges these two, reversing their order. The first coordinate at which two surviving words differ therefore reverses their dictionary order. For the selected pivot x, the chosen b guarantees survival, and the output z is x advanced twice in every coordinate. It is the largest word in that output. Later surviving terms are smaller, so they cannot cancel it.</p>
+<p>The double shift is a bijection of all words. Distinct pivots thus give distinct largest outputs, which are linearly independent. Each belongs to the <a href="concepts/book-three-leg-audit.html#maximum-rank-pencil">combined image</a> S(U) even though the selected slices differ. This proves the dimension estimate, including in characteristic two.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="All chosen triples have positive sign. The outputs need distinct last words, yet their other coordinates may overlap freely." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Different tests for different vectors</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pivot x</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">middle b</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">leading z</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">22</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">33</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">13</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">21</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">32</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">23</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">31</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">12</text>
+</svg>
+<figcaption>All chosen triples have positive sign. The outputs need distinct last words, yet their other coordinates may overlap freely.</figcaption>
+</figure>
+<div class="lab">
+<h3>Choose the slice for a pivot</h3>
+<p>Pick a pivot of length two. Advance each letter to obtain the middle word. The rows show every input that survives. Read the outputs downwards. What is special about the chosen pivot’s output?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First letter<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Second letter<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Pivot 12. Middle 23. Greatest output 31.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Pivot 12. Middle 23. Greatest output 31." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="18" text-anchor="middle">Middle word 23</text>
+<text x="68" y="64" fill="#133830" font-size="18" text-anchor="middle">Input</text>
+<text x="200" y="64" fill="#133830" font-size="18" text-anchor="middle">Sign</text>
+<text x="332" y="64" fill="#133830" font-size="18" text-anchor="middle">Output</text>
+<text x="68" y="104" fill="#08614e" font-size="18" text-anchor="middle">11</text>
+<text x="200" y="104" fill="#08614e" font-size="18" text-anchor="middle">−</text>
+<text x="332" y="104" fill="#08614e" font-size="18" text-anchor="middle">32</text>
+<text x="68" y="144" fill="#a44320" font-size="18" text-anchor="middle">12</text>
+<text x="200" y="144" fill="#a44320" font-size="18" text-anchor="middle">+</text>
+<text x="332" y="144" fill="#a44320" font-size="18" text-anchor="middle">31</text>
+<text x="68" y="184" fill="#08614e" font-size="18" text-anchor="middle">31</text>
+<text x="200" y="184" fill="#08614e" font-size="18" text-anchor="middle">+</text>
+<text x="332" y="184" fill="#08614e" font-size="18" text-anchor="middle">12</text>
+<text x="68" y="224" fill="#08614e" font-size="18" text-anchor="middle">32</text>
+<text x="200" y="224" fill="#08614e" font-size="18" text-anchor="middle">−</text>
+<text x="332" y="224" fill="#08614e" font-size="18" text-anchor="middle">11</text>
+</svg>
+<figcaption>The pivot and its image appear in red. In an echelon vector starting at this pivot, the rows before it have coefficient zero. All later rows have smaller outputs.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Over an infinite field the maximum-rank lemma now gives a single contraction of rank at least 3ⁿ/2. To use this as a <a href="concepts/book-three-leg-audit.html#paired-alternating-wire">wire estimate</a> at two, we must transfer a nonzero residue minor to an integral operation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the two-dimensional subspace spanned by 12 + 21 + 32 and 22 + 31. Choose the indicated slices and compute the outputs including signs. Verify independence again in characteristic two.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The pivots are 12 and 22. The second choice fixes the word 33 and discards any input containing a three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>With b = 23 the first output is 31 − 11. With b = 33 the second is 11. The largest words 31 and 11 differ. Changing the minus sign to plus does not affect independence.</p>
+<p class="answer-note">We have proved a dimension comparison for the span of many images. The step producing one large-rank contraction uses the previous polynomial argument and its field hypothesis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.mat.univie.ac.at/~slc/wpapers/s52reut.pdf#page=6">Marc Fortin and Christophe Reutenauer · Ranks of linear matrices, Corollary 2 and the zero block</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+<div class="book-links">
+
+<a href="a-zero-block-at-maximum-rank.html">Previous · 895 · Can every contraction have rank below half?</a>
+<a href="lift-a-large-minor.html">Next · 897 · How can half the directions force the full value?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const first=a%3+1,second=b%3+1;
+  let s=experiment.label(200,30,"Middle word "+first+second);
+  s+=experiment.label(68,64,"Input")+experiment.label(200,64,"Sign")+experiment.label(332,64,"Output");
+  let k=0,z;
+  for(let i=1;i<=3;i++)for(let j=1;j<=3;j++){
+   if(i===first||j===second)continue;
+   const match=a===i&&b===j,w=""+(6-i-first)+(6-j-second),y=104+40*k++;
+   const col=match?experiment.rust:experiment.green;
+   if(match)z=w;
+   const sign=(i%3+1===first)===(j%3+1===second)?"+":"−";
+   s+=experiment.label(68,y,""+i+j,col)+experiment.label(200,y,sign,col)+experiment.label(332,y,w,col);
+  }
+  return {message:"Pivot "+a+b+". Middle "+first+second+". Greatest output "+z+".",svg:s};
+});
+</script>
+</body>
+</html>

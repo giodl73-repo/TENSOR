@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>847 · When does the last unit of rank disappear? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 847 · Prove the tensor rank of the determinant</p>
+<h1>When does the last unit of rank disappear?</h1>
+<p>A three-dimensional calculation can fail in characteristic three for many reasons. Try guessing the bad prime for this nine-dimensional test. The first hint comes from what the map does to the identity.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#wedge-kernel-determinant">Kernel of the wedge map for the determinant</a></p>
+<p>In lesson 846 we obtained the <a href="concepts/book-determinant-rank.html#double-alternating-contraction">trace-minus-transpose formula</a> for KΔ. Use matching row-major orders for the input and output coordinates. Treat the three diagonal positions as one group and split the remaining six into opposite pairs.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="The first matrix acts on a list of three diagonal entries. The second displays the actual output on the three-by-three identity. On an off-diagonal pair the operation exchanges and negates both entries." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">The three diagonal entries</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">diagonal block</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">output on I</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="346" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The first matrix acts on a list of three diagonal entries. The second displays the actual output on the three-by-three identity. On an off-diagonal pair the operation exchanges and negates both entries.</figcaption>
+</figure>
+<h2>What determinant and ranks result?</h2>
+<p class="math" data-tex-display="\det K_\Delta=2(-1)^3=-2" style="--fit:8.94cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><msub><mi>K</mi><mi mathvariant="normal">Δ</mi></msub><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\det K_\Delta=2(-1)^3=-2</annotation></semantics></math></span></p>
+<p>Derive this value block by block. Solve the kernel equation directly to see whether the bad prime loses one direction or several. Over C explain why the result gives a lower bound that even a limiting four-term decomposition would have to respect.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The diagonal block has two positive permutation contributions and determinant 2. A pair (x,y) maps to (−y,−x) with determinant −1. Using the same reordering in both spaces introduces no net sign. To be killed, X must be a scalar matrix tI with t = tr(X). Then t = 3t forces 2t = 0.</p>
+<p>Thus rank is nine unless the characteristic is two, when the whole scalar line is killed and the rank is eight. Over C the full rank excludes Δ from the fourth secant cone by the <a href="concepts/book-determinant-rank.html#koszul-flattening-three">wedge bound</a>. The five-term construction puts it in the fifth. The exact rank proof of lesson 844 remains available even when the determinant test vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The right column uses only the matrix test. The last row has a different sharp answer for ordinary tensor rank once we include the argument with the common quadratic." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the bounds distinct</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">map rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">lower bound</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">three elements</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">two elements</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The right column uses only the matrix test. The last row has a different sharp answer for ordinary tensor rank once we include the argument with the common quadratic.</figcaption>
+</figure>
+<div class="lab">
+<h3>Locate a second singular block</h3>
+<p>Replace the wedge formula by the family tr(X)I − tXᵀ over the selected prime field. The original test has t = 1. Predict when the diagonal block loses a dimension and when the off-diagonal pairs disappear too.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option>
+</select></label>
+<label>Coefficient t<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Diagonal kernel size 2. Matrix rank 8.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Diagonal kernel size 2. Matrix rank 8." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Reduction modulo 2</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Diagonal</text>
+<line x1="165" y1="78.66666666666667" x2="204.25" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="211.25" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Off diagonal</text>
+<line x1="165" y1="142" x2="282.75" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="289.75" y="148" fill="#a44320" font-size="17" text-anchor="start">6</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Total</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">8</text>
+</svg>
+<figcaption>The experiment enumerates diagonal kernel vectors over the finite field. The six off-diagonal entries are permuted and multiplied by −t. Only t = 1 in the field necessarily gives the original map.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The determinant is a degree-nine polynomial in the 27 entries of a general tensor. We now know it is nonzero over C. How does it change when the bases on the three legs all move?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the field of three elements solve KΔ(X) = Y when Y is diagonal (1,0,2). Over the two-element field decide whether the corresponding reduction of this integer Y lies in the image. Give a condition describing the whole image there.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Take traces in the equation. In characteristic two compare the dimension of the trace-zero space with the computed image dimension.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Over the field of three elements tr(Y) = 0, giving tr(X) = 0. The unique solution is diagonal (2,0,1). Modulo two the target has trace 1. Every output has trace zero there, so the equation has no solution. The trace-zero subspace has dimension eight and is the whole image.</p>
+<p class="answer-note">Failure of this particular determinant to exclude a border rank of four in characteristic two is inconclusive about that border rank. An exact-rank argument alone cannot close this gap.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=6">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, a wedge test for the determinant</a></p>
+<div class="book-links">
+
+<a href="contract-two-sign-tables.html">Previous · 846 · What hides inside the nine-by-nine matrix?</a>
+<a href="the-weight-of-the-wedge-equation.html">Next · 848 · How does the degree-nine equation change under three basis maps?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,t) {
+  let count=0;
+  for(let x=0;x<p;x++)for(let y=0;y<p;y++)for(let z=0;z<p;z++){
+   if([x,y,z].every(a=>(x+y+z-t*a)%p===0))count++;
+  }
+  let rank=3;
+  for(let u=count;u>1;u/=p)rank--;
+  const off=t%p===0?0:6;
+  return {message:"Diagonal kernel size "+count+". Matrix rank "+(rank+off)+".",
+   svg:experiment.bars("Reduction modulo "+p,[["Diagonal",rank],["Off diagonal",off],["Total",rank+off]])};
+});
+</script>
+</body>
+</html>

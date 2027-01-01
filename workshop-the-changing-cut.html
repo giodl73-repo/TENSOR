@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>860 · Workshop · Put three prices on the same drawing · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-5">Tensors and geometry path · 20 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 858 · How much can the value change when one leg moves?" href="move-a-leg-with-one-wire.html#convolution-track">Previous · 858</a>
+<a aria-label="Next on the Tensors and geometry path · 862 · Why does each missing direction cost one squared unit?" href="price-a-kernel-direction.html#convolution-track">Next · 862</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Workshop 860 · Measure a shared index at several positions</p>
+<h1>Workshop · Put three prices on the same drawing</h1>
+<p>A pair of transmissions costs the same individually. You may use both at once, choose one by a shared tag, or simply integrate the ranks of the tagged array. Can a single picture lead to three exact answers?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#width-penalty-for-blocks">The additive width penalty for equal blocks</a></p>
+<p>On the line put A at 0, B at 2 and C at 5. Let U be a wire of dimension eight on AB and V a wire of dimension four on BC. Supply trivial missing positions. Use a geometric functional H from Definition 1.2 of the comparison paper with its dilation rule. Write H in bits by dividing by ln 2. For the <a href="concepts/book-placed-geometry.html#threshold-rank-integral">cut integral</a> take log base two from the beginning.</p>
+<figure>
+<svg viewBox="0 0 400 232" role="img" aria-label="Widths are lengths. The two logarithmic heights differ. Find the areas before and after putting every site in two separate blocks." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two jobs of equal price</text>
+<line x1="36" y1="84" x2="364" y2="84" stroke="#48695d" stroke-width="2"/>
+<circle cx="36" cy="84" r="6" fill="#133830"/>
+<text x="36" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<circle cx="101.6" cy="84" r="6" fill="#133830"/>
+<text x="101.6" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<circle cx="167.2" cy="84" r="6" fill="#133830"/>
+<text x="167.2" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<circle cx="232.8" cy="84" r="6" fill="#133830"/>
+<text x="232.8" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<circle cx="298.4" cy="84" r="6" fill="#133830"/>
+<text x="298.4" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<circle cx="364" cy="84" r="6" fill="#133830"/>
+<text x="364" y="66" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<line x1="36" y1="130" x2="167.2" y2="130" stroke="#08614e" stroke-width="4"/>
+<circle cx="36" cy="130" r="5" fill="#08614e"/>
+<circle cx="167.2" cy="130" r="5" fill="#08614e"/>
+<line x1="36" y1="121" x2="36" y2="138" stroke="#08614e" stroke-width="2"/>
+<line x1="167.2" y1="121" x2="167.2" y2="138" stroke="#08614e" stroke-width="2"/>
+<text x="101.6" y="156" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U, eight</text>
+<line x1="167.2" y1="186" x2="364" y2="186" stroke="#a44320" stroke-width="4"/>
+<circle cx="167.2" cy="186" r="5" fill="#a44320"/>
+<circle cx="364" cy="186" r="5" fill="#a44320"/>
+<line x1="167.2" y1="177" x2="167.2" y2="194" stroke="#a44320" stroke-width="2"/>
+<line x1="364" y1="177" x2="364" y2="194" stroke="#a44320" stroke-width="2"/>
+<text x="265.6" y="212" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">V, four</text>
+</svg>
+<figcaption>Widths are lengths. The two logarithmic heights differ. Find the areas before and after putting every site in two separate blocks.</figcaption>
+</figure>
+<h2>How many bits does a single shared block choice add?</h2>
+<p class="math" data-tex-display="H(U\oplus V)/\ln 2=6+5" style="--fit:9.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>U</mi><mo>⊕</mo><mi>V</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn><mo>=</mo><mn>6</mn><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">H(U\oplus V)/\ln 2=6+5</annotation></semantics></math></span></p>
+<p>Recover this identity from the width rule by first calculating in natural units. What would H be on the product? Compute the integrated rank of the direct sum exactly and check that it differs from both functional measurements.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The individual values are 2 ln 8 and 3 ln 4, both 6 ln 2. For the direct sum use the full width 5 and two equal exponentials, giving an extra 5 ln 2. On the product the two individual values add, giving 12 bits.</p>
+<p>In the tagged array one side or other of B sees cut ranks 8 + 1 and 1 + 4. Its integral is log₂(9²·5³) = log₂ 10125, greater than 13 since 8192 is smaller. The <a href="concepts/book-placed-geometry.html#cut-integral-sum-obstruction">change of winning block</a> now persists even with different wire sizes and lengths.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Use the first value as an upper bound for the ordinary folded sum. The last is a measurement of the tagged array itself. It disobeys that direct-sum rule." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Decide what was combined</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bits</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">disjoint blocks</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">product</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cut measurement</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">above 13</text>
+</svg>
+<figcaption>Use the first value as an upper bound for the ordinary folded sum. The last is a measurement of the tagged array itself. It disobeys that direct-sum rule.</figcaption>
+</figure>
+</details>
+<p class="reason">The simple identity blocks behind the cut method still have another use. We will locate a block where a small relative norm error stays small, even when a second error has huge entries.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Change the sites to 0,1,3. Put a sixteen-way wire on the short interval and a four-way wire on the long one. Give the bit values of the geometric product and the tagged sum. Give the exact cut integral of the tagged sum and compare it with both. Finally, in a separate experiment, record the first wire’s label at the far endpoint as well. Determine the increase and test the transport bound from the middle site.</p>
+<p><strong>Scoring.</strong> Give two points each for the product with its units, the tagged sum with the correct width, the integrated cut comparison, and the cost of the extra record checked against transport.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For the last experiment keep both original records. The new label is shared on three collinear sites. The wire dimension stays sixteen.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two costs are four bits each. The product gives eight and the tagged sum gives seven. Its cut ranks are 17 and 5, so the integral is log₂(17·25) = log₂ 425, strictly between eight and nine. Extending the first record changes its hull length from one to three, so the increase is eight bits. Transfer from position one over distance two has allowance 2 log₂ 16 = 8, attained here.</p>
+<p class="answer-note">A direct sum carries a block choice at every site. Dropping a record changes the question. Retain the operation and the unit beside every value in a comparison between papers.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=4">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, transmission and record costs</a></p>
+<div class="book-links">
+<a href="a-sum-changes-the-best-cut.html">Review · 856 · Why can two cheap summands make the cut integral expensive?</a>
+<a href="copy-a-function-of-an-index.html">Previous · 859 · When can adding a record reveal cancellation?</a>
+<a href="rescue-one-identity-block.html">Next · 861 · How much error must one block escape?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

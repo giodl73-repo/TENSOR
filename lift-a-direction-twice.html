@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>804 · How many planes lie above one direction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-81">Volume IX</a>
+<a href="curriculum.html#unit-81">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 804 · Draw the space of two successive modifications</p>
+<h1>How many planes lie above one direction?</h1>
+<p>There were 30 cyclic endpoints at five. We can find all thirty without walking a single edge. Start with each of six residue directions and discover the freedom left in its next coefficient.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-modifications.html#cyclic-modification-chart">The cyclic locus of length-two quotients</a></p>
+<p>Let R=k[t]/(t²), the <a href="concepts/integers-and-algebra.html#quotient-ring">ring of two-term series</a>, and write q for the size of k when finite. A surjection from R² to R is a row (a,b) with at least one unit entry. Such a row is called primitive. Taking its kernel upstairs in L=k[[t]]² gives an endpoint with quotient R. The reduction direction here labels a functional, so the corresponding line is its kernel.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two columns refer to the second entry. Try (−2,1) against each row, keeping the linear term." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Rows above a single point over five</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">constant</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">linear</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 2)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 2 + t)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 2 + 4t)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The last two columns refer to the second entry. Try (−2,1) against each row, keeping the linear term.</figcaption>
+</figure>
+<h2>How many cyclic kernels are there over a field of size q?</h2>
+<p class="math" data-tex-display="q^2+q=q(q+1)" style="--fit:12.23cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>q</mi><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q^2+q=q(q+1)</annotation></semantics></math></span></p>
+<p>Prove that two primitive rows have identical kernels precisely when they differ by a unit scalar. Obtain the displayed count without dividing cardinalities. Explain what endpoint the list misses among <a href="concepts/book-two-modifications.html#truncated-affine-grassmannian">all stable planes</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Two surjections with common kernel give two identifications of the same quotient with R. Their ratio is a module automorphism of R, hence multiplication by the unit which is its value at one. Conversely a unit never changes the kernel. If a is a unit, normalize it to one and choose b freely in R. Otherwise b is a unit, so normalize b to one and take a=ct. This makes two disjoint lists with q² and q entries.</p>
+<p>The induced operator on the two-dimensional quotient either has rank one, giving a cyclic module by lifting a generator, or vanishes. In the latter case N contains tL, so equality of colengths forces N=tL. This one endpoint is missing.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The second family excludes every residue direction already in the first list. The bottom row is the sole quotient requiring two generators." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Normalize a primitive row</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a unit</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1, b/a)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide by a</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a nonunit</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(ct, 1)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide by b</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">T zero</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">tL</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">no row</text>
+</svg>
+<figcaption>The second family excludes every residue direction already in the first list. The bottom row is the sole quotient requiring two generators.</figcaption>
+</figure>
+</details>
+<p class="reason">To see how the cyclic planes approach the exceptional plane, use a graph instead of a row. Stability then becomes one matrix equation.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At three compare r=(1,2+t), s=(1+t,2) and h=(2,1+t). Decide which kernels coincide. Give a vector separating any two distinct kernels. Count the cyclic endpoints over the field with nine elements.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply r by 1+t before reducing modulo t². In the other comparison normalize the leading unit, or evaluate at a generator of the first kernel.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product (1+t)r has second entry 2+3t+t²=2, giving s. The vector (−2−t,1) is killed by both. Its h-value is −3−t=−t, nonzero in R. There are 9×10=90 cyclic endpoints over the larger field.</p>
+<p class="answer-note">The q choices above each residue point are an affine coordinate on a patch. Counting q points in every fiber does not select a single common coordinate valid on both charts.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1603.05593#page=8">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, families of lattices and bounded pieces</a>
+<a href="https://arxiv.org/pdf/1603.05593#page=27">Xinwen Zhu · An introduction to affine Grassmannians and the geometric Satake equivalence, minuscule and quasi-minuscule varieties</a></p>
+<div class="book-links">
+
+<a href="four-coordinates-and-a-step.html">Previous · 803 · Which planes in four coordinates are lattices?</a>
+<a href="graph-the-exceptional-plane.html">Next · 805 · Why does the square of a matrix vanish near the return?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

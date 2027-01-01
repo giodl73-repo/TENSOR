@@ -123,7 +123,8 @@ async function main() {
   const paths = Object.values(metadata).filter(entry => entry.stops);
   const books = ["proof-book.html", "correspondence-book.html", "local-global-book.html",
                  "geometry-book.html",
-                 "spectra-book.html"];
+                 "spectra-book.html",
+                 "convolution-book.html"];
   const size = 100 + metadata.units.length * 10;
   assert.equal(books.length * 100, size - 300);
   try {
@@ -156,6 +157,9 @@ async function main() {
       await page.goto(origin + "workshop-delete-a-setting.html");
       await page.locator('main a[href="two-scales-at-seven.html"]').click();
       assert.equal(page.url(), origin + "two-scales-at-seven.html");
+      await page.goto(origin + "workshop-defend-the-spectrum.html");
+      await page.locator('main a[href="a-line-of-intermediate-lattices.html"]').click();
+      assert.equal(page.url(), origin + "a-line-of-intermediate-lattices.html");
       await page.goto(origin + "index.html#concepts");
       assert.equal(await page.locator("[data-concept]").count(), size);
       if (js) {

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>822 · How can a fiber have two parts but stay connected? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-3">Tensors and geometry path · 9 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 820 · Workshop · Recover a tensor square from a path count" href="workshop-where-the-extra-q-goes.html#convolution-track">Previous · 820</a>
+<a aria-label="Next on the Tensors and geometry path · 826 · How can a forbidden move predict a multiplicity?" href="walk-between-dominant-pairs.html#convolution-track">Next · 826</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-83">Volume IX</a>
+<a href="curriculum.html#unit-83">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 822 · Find multiplicity spaces in a third step</p>
+<h1>How can a fiber have two parts but stay connected?</h1>
+<p>Suppose someone reports that the space of allowed flags is connected, while a second observer insists that it has two components. Both may have counted correctly. Determine what each means by a component.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-three-modifications.html#subregular-springer-fiber">The Springer fiber of type (2,1)</a></p>
+<p>Use D with basis a,b,c and T sending b to a, killing a and c. Then I=im T is the line through a and K=ker T is the plane spanned by a,c. A <a href="concepts/book-three-modifications.html#springer-flag">lowered flag</a> must have U inside K and P containing I. If P differs from K, what can TP be?</p>
+<figure>
+<svg viewBox="0 0 400 262" role="img" aria-label="The circles label two projective lines, with marked points showing flags over five elements. The orange meeting point belongs to both lists. Each circle represents an algebraic curve, with no claim that its complex points have the topology of a real circle." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two families, one shared flag</text>
+<circle cx="127" cy="140" r="73" fill="none" stroke="#08614e" stroke-width="2.5"/>
+<circle cx="163.5" cy="203.22" r="5.5" fill="#08614e"/>
+<circle cx="90.5" cy="203.22" r="5.5" fill="#08614e"/>
+<circle cx="54" cy="140" r="5.5" fill="#08614e"/>
+<circle cx="90.5" cy="76.78" r="5.5" fill="#08614e"/>
+<circle cx="163.5" cy="76.78" r="5.5" fill="#08614e"/>
+<text x="127" y="146" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">U = I</text>
+<circle cx="273" cy="140" r="73" fill="none" stroke="#58497e" stroke-width="2.5"/>
+<circle cx="236.5" cy="203.22" r="5.5" fill="#58497e"/>
+<circle cx="309.5" cy="203.22" r="5.5" fill="#58497e"/>
+<circle cx="346" cy="140" r="5.5" fill="#58497e"/>
+<circle cx="309.5" cy="76.78" r="5.5" fill="#58497e"/>
+<circle cx="236.5" cy="76.78" r="5.5" fill="#58497e"/>
+<text x="273" y="146" font-size="18" fill="#58497e" text-anchor="middle" font-weight="650">P = K</text>
+<circle cx="200" cy="140" r="6" fill="#a44320"/>
+<text x="200" y="247" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Over 5 elements</text>
+</svg>
+<figcaption>The circles label two projective lines, with marked points showing flags over five elements. The orange meeting point belongs to both lists. Each circle represents an algebraic curve, with no claim that its complex points have the topology of a real circle.</figcaption>
+</figure>
+<h2>Which disjunction forces the two pieces?</h2>
+<p class="math" data-tex-display="U=I\qquad\text{or}\qquad P=K" style="--fit:9.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><mi>I</mi><mspace width="2em"/><mtext>or</mtext><mspace width="2em"/><mi>P</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">U=I\qquad\text{or}\qquad P=K</annotation></semantics></math></span></p>
+<p>Prove necessity and sufficiency, retaining the flag inclusions. Give each family a projective-line parameter. Compute both the point count over a field of size q and the rational cohomology dimensions over C.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>If P is not K it contains a vector with nonzero b coefficient. Its image spans I, forcing U=I. With U fixed to I any plane through I works, and these planes are lines in D/I. With P=K any line in K works since TK=0. These are two closed irreducible families, neither containing the other. They intersect only in the flag I⊂K.</p>
+<p>The count is 2(q+1)−1=2q+1. Over C start with the intersection point and attach the remainder of each projective line in turn. This <a href="concepts/book-geometric-satake.html#affine-paving">paving</a> yields Betti numbers 1,0,2 in degrees zero through two. The fiber is connected with two irreducible components.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The bottom pair fails even the flag inclusion. Letters in the table stand for the subspaces spanned by those basis vectors. Test the lowering condition as well." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Select one flag from each part</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">U</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">P</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">works</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">a, b</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">c</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">a, c</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">a, c</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">both</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">c</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">a, b</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">no</text>
+</svg>
+<figcaption>The bottom pair fails even the flag inclusion. Letters in the table stand for the subspaces spanned by those basis vectors. Test the lowering condition as well.</figcaption>
+</figure>
+<div class="lab">
+<h3>Count the flag at the crossing once</h3>
+<p>Start with both projective lines. Remove their common flag. Can the two remaining families lie in the same connected component over the complex numbers? Compare the field sizes in both settings.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Field size<select>
+<option value="5">5</option><option value="3">3</option><option value="4">4</option><option value="7">7</option>
+</select></label>
+<label>Meeting point<select>
+<option value="1">Keep</option><option value="0">Delete</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Flags 11. Connected components over C 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Flags 11. Connected components over C 1." font-family="system-ui, sans-serif">
+<text x="200" y="28" fill="#133830" font-size="18" text-anchor="middle">Flags over 5</text>
+<line x1="183" y1="125" x2="46" y2="125" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="169.2" cy="125" r="6" fill="#08614e"/>
+<circle cx="138.4" cy="125" r="6" fill="#08614e"/>
+<circle cx="107.6" cy="125" r="6" fill="#08614e"/>
+<circle cx="76.8" cy="125" r="6" fill="#08614e"/>
+<circle cx="46" cy="125" r="6" fill="#08614e"/>
+<text x="89" y="172" fill="#133830" font-size="18" text-anchor="middle">U = I</text>
+<line x1="217" y1="125" x2="354" y2="125" stroke="#acc4b3" stroke-width="1.5"/>
+<circle cx="230.8" cy="125" r="6" fill="#a44320"/>
+<circle cx="261.6" cy="125" r="6" fill="#a44320"/>
+<circle cx="292.4" cy="125" r="6" fill="#a44320"/>
+<circle cx="323.2" cy="125" r="6" fill="#a44320"/>
+<circle cx="354" cy="125" r="6" fill="#a44320"/>
+<text x="311" y="172" fill="#133830" font-size="18" text-anchor="middle">P = K</text>
+<circle cx="200" cy="125" r="8" fill="#133830"/>
+<text x="200" y="221" fill="#133830" font-size="18" text-anchor="middle">Common flag included</text>
+</svg>
+<figcaption>The middle dot is shared by both rows of flags. Each colored arm holds q other choices. A missing central dot indicates two affine families after deletion.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The two top classes predict a multiplicity two at the mixed endpoint. Check that prediction against a count of all paths over every endpoint before applying a theorem.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over seven take U spanned by a+c and count its possible planes. Repeat for U=I. Delete the common flag and count what is left. How many connected components remain after deleting it over C?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The line through a+c cannot equal I. Planes through I are indexed by a projective line. Deleting the meeting point separates the two families.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There is one plane for a+c, namely K. There are eight for I. The whole fiber has 15 points, so deletion leaves 14, seven on each side. Over C the remainder is the disjoint union of two affine lines, giving two connected components.</p>
+<p class="answer-note">The disjunction presumes U⊂P and the basic image and kernel conditions. Two unrelated coordinates satisfying one equality can fail to describe a flag.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://asilatabapat.org/ssgrt2018/assets/notes/stroppel-1-walters.pdf#page=5">Catharina Stroppel · Springer fibers, Jordan forms and components</a>
+<a href="https://arxiv.org/pdf/0712.0349#page=59">de Cataldo and Migliorini · The decomposition theorem, the Springer resolution and flags</a></p>
+<div class="book-links">
+
+<a href="three-steps-make-a-flag.html">Previous · 821 · What replaces the middle line after a third step?</a>
+<a href="every-three-step-endpoint.html">Next · 823 · Do the two curves account for every path?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (q,c) {
+  let s=experiment.label(200,28,"Flags over "+q),n=0;
+  for(const d of [-1,1]){
+   const x=200+d*154;
+   s+=experiment.line(200+17*d,125,x,125);
+   for(let j=1;j<=q;j++){s+=experiment.point(200+154*j*d/q,125,6,d<0?experiment.green:experiment.rust);n++}
+   s+=experiment.label(200+d*111,172,d<0?"U = I":"P = K");
+  }
+  if(c){s+=experiment.point(200,125,8,experiment.ink);n++}
+  s+=experiment.label(200,221,c?"Common flag included":"Meeting point removed");
+  return {message:"Flags "+n+". Connected components over C "+(2-c)+".",svg:s};
+});
+</script>
+</body>
+</html>

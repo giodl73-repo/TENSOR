@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove the tensor rank of the determinant · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 900 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume IX · Unit 85</p>
+<h1>Prove the tensor rank of the determinant</h1>
+<p>The rank proof by slices survives in characteristic two. The nine-row polynomial test gives an additional closure statement over the complex numbers.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../convolution-book.html#unit-85">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="determinant-tensor-three">
+<h3>The three by three determinant tensor</h3>
+<p>The order-three tensor Δ has coefficient equal to the sign on a permutation of 123 and zero elsewhere. Contracting three covectors evaluates a determinant. Its first-leg slices span the alternating three-by-three matrices, those with zero diagonal and opposite entries across the diagonal.</p>
+<p class="illustration">At x = (2,−1,3) the first contraction has first row (0,3,1) and last row (−1,−2,0). It kills the column (2,−1,3) and has rank two over the rationals.</p>
+<p><a href="../read-the-three-skew-slices.html">Apply it · 841 · What does the alternating tensor look like from one side?</a></p>
+</article>
+<article class="card" id="five-rectangle-determinant">
+<h3>An integral five-term decomposition of the determinant tensor</h3>
+<p>Choose five rank-one matrices in the last two legs whose span contains the three slices of Δ. The coefficients of one such matrix across the slices form the first vector of a pure tensor. An identity with integer entries that uses no division descends to every field.</p>
+<p class="illustration">Use the matrices on rectangles 1×2, 2×1, 13×23, 3×123 and 23×13, where a digit list specifies a set of rows or columns. The third slice is the first rectangle minus the second.</p>
+<p><a href="../assemble-five-rectangles.html">Apply it · 842 · How can five rank-one matrices cover three skew slices?</a></p>
+</article>
+<article class="card" id="rank-one-cover-of-slices">
+<h3>Covering a slice space by rank-one matrices</h3>
+<p>The rank of a three-leg tensor is the least number of rank-one matrices whose linear span contains its first-leg slice space. If a d-dimensional slice space contains no rank-one matrix, a cover of size d+1 would place all its matrices on one common nonzero quotient line.</p>
+<p class="illustration">The three alternating slices of Δ span a three-space S with no rank-one member. Four witnesses would span a four-space U. After individual rescaling they would all have the same image in U/S.</p>
+<p><a href="../a-space-one-step-larger.html">Apply it · 843 · What would four rank-one witnesses have in common?</a></p>
+</article>
+<article class="card" id="quadratic-fiber-of-a-product">
+<h3>Rank-one matrices with a common quadratic polynomial</h3>
+<p>For a nonzero rank-one matrix R = uvᵀ, the formal polynomial zᵀRz factors into the two linear forms defined by u and v. Each fixed nonzero polynomial of this kind has at most two rank-one preimages. The only possible ambiguity is transposition.</p>
+<p class="illustration">The polynomial z₁(z₂+z₃) comes from the matrix with ones at 12 and 13. The transpose is the only other rank-one possibility. If the two factors are proportional, the two possibilities coincide.</p>
+<p><a href="../factor-the-common-quadratic.html">Apply it · 844 · Why can a common quadratic support at most two witnesses?</a></p>
+</article>
+<article class="card" id="koszul-flattening-three">
+<h3>A Koszul flattening for three by three by three tensors</h3>
+<p>For T in A⊗B⊗C with all spaces three-dimensional, define K from B*⊗A to C⊗Λ²A by sending φ⊗x to φ(b)c⊗(a∧x) on the product a⊗b⊗c, then extending in T. A nonzero product gives rank two. Thus matrix rank at least nine forces tensor rank at least five.</p>
+<p class="illustration">For word 123, only the covector dual to the second basis vector contributes on the standard basis of B*. Wedging e₁ with e₂ and e₃ gives two independent images, both with c = e₃.</p>
+<p><a href="../wedge-a-single-term.html">Apply it · 845 · Can a nine-by-nine matrix detect five products?</a></p>
+</article>
+<article class="card" id="double-alternating-contraction">
+<h3>Contracting two alternating symbols</h3>
+<p>Write εᵢⱼₖ for the sign on permutation words and zero otherwise. Summing εᵢⱼₖ εᵢₗₘ over i gives δⱼₗδₖₘ − δⱼₘδₖₗ. This converts the wedge map for Δ into the matrix operation X ↦ tr(X)I − Xᵀ in the stated bases.</p>
+<p class="illustration">The diagonal test E₂₂ goes to E₁₁ + E₃₃. The off-diagonal test E₁₃ goes to −E₃₁. Together the two rules determine the result on every matrix unit.</p>
+<p><a href="../contract-two-sign-tables.html">Apply it · 846 · What hides inside the nine-by-nine matrix?</a></p>
+</article>
+<article class="card" id="wedge-kernel-determinant">
+<h3>Kernel of the wedge map for the determinant</h3>
+<p>With the ordered bases of the double contraction, KΔ acts on three-by-three matrices by tr(X)I − Xᵀ. Its determinant is −2. Its kernel is zero in characteristic different from two and the scalar line in characteristic two.</p>
+<p class="illustration">For X = I the output is 2I. In characteristic three the trace of I vanishes, yet the output is −I and the full map remains invertible.</p>
+<p><a href="../a-kernel-in-characteristic-two.html">Apply it · 847 · When does the last unit of rank disappear?</a></p>
+</article>
+<article class="card" id="relative-wedge-invariant">
+<h3>Transformation law of the wedge determinant</h3>
+<p>For T in three three-dimensional spaces the polynomial P(T) = det Kₜ scales by (det g · det h · det k)³ under the action of g⊗h⊗k. This makes P a relative invariant. Its vanishing is independent of the chosen bases.</p>
+<p class="illustration">Multiplying the first basis vector of the second leg by 2 multiplies P by 8. Multiplying the entire second leg by 2 multiplies P by 512, as the tensor itself has doubled.</p>
+<p><a href="../the-weight-of-the-wedge-equation.html">Apply it · 848 · How does the degree-nine equation change under three basis maps?</a></p>
+</article>
+<article class="card" id="strassen-hypersurface">
+<h3>The fourth secant hypersurface in format three cubed</h3>
+<p>Over C a tensor of size 3 by 3 by 3 has border rank at most four exactly when its nine-by-nine wedge determinant vanishes. The defining equation has degree nine. To prove sufficiency one must rule out extra factors in the determinant polynomial.</p>
+<p class="illustration">A product of three diagonal coordinate words gives a monomial using each index once on every leg. Exchanging 1 and 2 simultaneously in all legs fixes the monomial while a putative cubic relative invariant must change sign. Its coefficient must vanish.</p>
+<p><a href="../no-room-for-a-cubic.html">Apply it · 849 · Could the degree-nine test have extra zeros?</a></p>
+</article>
+<article class="card" id="weighted-permutation-family">
+<h3>Wedge determinant on two classes of permutation words</h3>
+<p>In the three-by-three-by-three tensor Tₛ, give each even permutation coefficient 1 and each odd permutation coefficient s. With the chosen coordinate order the wedge determinant is s³(1−s³). The ordinary determinant tensor occurs at s = −1 and the permanent at s = 1.</p>
+<p class="illustration">At s = 2 the determinant is −56, so the tensor has complex border rank five. At s = 0 only three cyclic words remain and their three independent slices show both ranks equal three.</p>
+<p><a href="../workshop-vary-three-signs.html">Apply it · 850 · Workshop · Move from determinant to permanent</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

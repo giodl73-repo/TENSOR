@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>877 · What can every scale miss about the size of a matrix? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 877 · Recover a matrix comparison at every scale</p>
+<h1>What can every scale miss about the size of a matrix?</h1>
+<p>A measurement service reports a matrix’s loss at every prime and every scale. Can you tell whether someone sent the same block twice? It depends on how the second copy was attached.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#block-loss-mixture">Combining prime losses across blocks</a></p>
+<p>Use A ⊕ B for a <a href="concepts/book-adelic-loss.html#soft-direct-sum">block sum</a> with disjoint row and column spaces. Let r,s be the positive ranks. At a fixed prime and scale with unit separation write V(A) = exp(−L(A)). Equivalently V is the average of the prime weights over the nonzero Smith entries.</p>
+<figure>
+<svg viewBox="0 0 400 301" role="img" aria-label="Start with A = diag(1,4). One combined matrix has two copies of each original order. The other has four pair sums. Compare their limiting losses." font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Send the matrix twice at two</text>
+<line x1="64" y1="206" x2="370" y2="206" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="211" font-size="16" fill="#48695d" text-anchor="end">0</text>
+<line x1="64" y1="133.5" x2="370" y2="133.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="138.5" font-size="16" fill="#48695d" text-anchor="end">0.7</text>
+<line x1="64" y1="61" x2="370" y2="61" stroke="#bdcfc0" stroke-width="1"/>
+<text x="54" y="66" font-size="16" fill="#48695d" text-anchor="end">1.4</text>
+<line x1="64" y1="50" x2="64" y2="206" stroke="#48695d" stroke-width="1.4"/>
+<line x1="64" y1="206" x2="370" y2="206" stroke="#48695d" stroke-width="1.4"/>
+<text x="64" y="228" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<text x="125.2" y="228" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<text x="186.4" y="228" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<text x="247.6" y="228" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<text x="308.8" y="228" font-size="15" fill="#48695d" text-anchor="middle">4</text>
+<text x="370" y="228" font-size="15" fill="#48695d" text-anchor="middle">5</text>
+<polyline points="64,206 66.55,203.05 69.1,200.19 71.65,197.41 74.2,194.72 76.75,192.12 79.3,189.6 81.85,187.16 84.4,184.81 86.95,182.54 89.5,180.35 92.05,178.24 94.6,176.2 97.15,174.25 99.7,172.37 102.25,170.56 104.8,168.83 107.35,167.16 109.9,165.56 112.45,164.03 115,162.57 117.55,161.17 120.1,159.83 122.65,158.55 125.2,157.32 127.75,156.15 130.3,155.04 132.85,153.97 135.4,152.96 137.95,151.99 140.5,151.07 143.05,150.19 145.6,149.36 148.15,148.56 150.7,147.81 153.25,147.09 155.8,146.41 158.35,145.76 160.9,145.15 163.45,144.56 166,144.01 168.55,143.48 171.1,142.98 173.65,142.51 176.2,142.06 178.75,141.64 181.3,141.23 183.85,140.85 186.4,140.49 188.95,140.15 191.5,139.82 194.05,139.51 196.6,139.22 199.15,138.95 201.7,138.69 204.25,138.44 206.8,138.21 209.35,137.99 211.9,137.78 214.45,137.58 217,137.4 219.55,137.22 222.1,137.05 224.65,136.9 227.2,136.75 229.75,136.61 232.3,136.47 234.85,136.35 237.4,136.23 239.95,136.12 242.5,136.01 245.05,135.91 247.6,135.82 250.15,135.73 252.7,135.64 255.25,135.56 257.8,135.49 260.35,135.42 262.9,135.35 265.45,135.28 268,135.22 270.55,135.17 273.1,135.11 275.65,135.06 278.2,135.02 280.75,134.97 283.3,134.93 285.85,134.89 288.4,134.85 290.95,134.81 293.5,134.78 296.05,134.75 298.6,134.72 301.15,134.69 303.7,134.66 306.25,134.64 308.8,134.61 311.35,134.59 313.9,134.57 316.45,134.55 319,134.53 321.55,134.51 324.1,134.5 326.65,134.48 329.2,134.46 331.75,134.45 334.3,134.44 336.85,134.42 339.4,134.41 341.95,134.4 344.5,134.39 347.05,134.38 349.6,134.37 352.15,134.36 354.7,134.35 357.25,134.34 359.8,134.34 362.35,134.33 364.9,134.32 367.45,134.32 370,134.31" fill="none" stroke="#08614e" stroke-width="2.8"/>
+<circle cx="64" cy="206" r="3.8" fill="#08614e"/>
+<circle cx="125.2" cy="157.32" r="3.8" fill="#08614e"/>
+<circle cx="186.4" cy="140.49" r="3.8" fill="#08614e"/>
+<circle cx="247.6" cy="135.82" r="3.8" fill="#08614e"/>
+<circle cx="308.8" cy="134.61" r="3.8" fill="#08614e"/>
+<circle cx="370" cy="134.31" r="3.8" fill="#08614e"/>
+<text x="115" y="285" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">A or A ⊕ A</text>
+<polyline points="64,206 66.55,200.1 69.1,194.38 71.65,188.83 74.2,183.45 76.75,178.24 79.3,173.2 81.85,168.33 84.4,163.62 86.95,159.08 89.5,154.7 92.05,150.47 94.6,146.41 97.15,142.5 99.7,138.74 102.25,135.12 104.8,131.65 107.35,128.32 109.9,125.13 112.45,122.07 115,119.14 117.55,116.34 120.1,113.65 122.65,111.09 125.2,108.64 127.75,106.3 130.3,104.07 132.85,101.94 135.4,99.91 137.95,97.98 140.5,96.14 143.05,94.38 145.6,92.71 148.15,91.13 150.7,89.62 153.25,88.18 155.8,86.82 158.35,85.52 160.9,84.29 163.45,83.12 166,82.01 168.55,80.96 171.1,79.96 173.65,79.02 176.2,78.12 178.75,77.27 181.3,76.46 183.85,75.7 186.4,74.98 188.95,74.29 191.5,73.64 194.05,73.03 196.6,72.45 199.15,71.9 201.7,71.38 204.25,70.88 206.8,70.42 209.35,69.98 211.9,69.56 214.45,69.17 217,68.79 219.55,68.44 222.1,68.11 224.65,67.79 227.2,67.49 229.75,67.21 232.3,66.95 234.85,66.7 237.4,66.46 239.95,66.23 242.5,66.02 245.05,65.82 247.6,65.63 250.15,65.45 252.7,65.28 255.25,65.12 257.8,64.97 260.35,64.83 262.9,64.7 265.45,64.57 268,64.45 270.55,64.34 273.1,64.23 275.65,64.13 278.2,64.03 280.75,63.94 283.3,63.86 285.85,63.78 288.4,63.7 290.95,63.63 293.5,63.56 296.05,63.5 298.6,63.44 301.15,63.38 303.7,63.33 306.25,63.28 308.8,63.23 311.35,63.18 313.9,63.14 316.45,63.1 319,63.06 321.55,63.02 324.1,62.99 326.65,62.96 329.2,62.93 331.75,62.9 334.3,62.87 336.85,62.85 339.4,62.82 341.95,62.8 344.5,62.78 347.05,62.76 349.6,62.74 352.15,62.72 354.7,62.71 357.25,62.69 359.8,62.67 362.35,62.66 364.9,62.65 367.45,62.63 370,62.62" fill="none" stroke="#a44320" stroke-width="2.8"/>
+<circle cx="64" cy="206" r="3.8" fill="#a44320"/>
+<circle cx="125.2" cy="108.64" r="3.8" fill="#a44320"/>
+<circle cx="186.4" cy="74.98" r="3.8" fill="#a44320"/>
+<circle cx="247.6" cy="65.63" r="3.8" fill="#a44320"/>
+<circle cx="308.8" cy="63.23" r="3.8" fill="#a44320"/>
+<circle cx="370" cy="62.62" r="3.8" fill="#a44320"/>
+<text x="285" y="285" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">A ⊗ A</text>
+<text x="213" y="252" font-size="16" fill="#133830" text-anchor="middle">scale at width 1</text>
+</svg>
+<figcaption>Start with A = diag(1,4). One combined matrix has two copies of each original order. The other has four pair sums. Compare their limiting losses.</figcaption>
+</figure>
+<h2>Which operation averages the readings?</h2>
+<p class="math" data-tex-display="V(A\oplus B)=\frac{rV(A)+sV(B)}{r+s}" style="--fit:7.9cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>r</mi><mi>V</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>r</mi><mo>+</mo><mi>s</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V(A\oplus B)=\frac{rV(A)+sV(B)}{r+s}</annotation></semantics></math></span></p>
+<p>Justify the origin of r and s by diagonalizing each block. Compare the answer with the <a href="concepts/book-prime-loss.html#smith-depth-convolution">tensor product</a>. Can duplicating blocks leave even the strengthened norm bound unchanged?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Use unimodular operations inside each block. The resulting diagonal joins the two lists. Sorting each prime’s orders leaves the sum of weights unchanged, so the normalized reading has the displayed form. With B = A the reading stays unchanged, hence so does the loss. The tensor square instead has reading V(A)² and loss 2L(A).</p>
+<p>For m repeated blocks the rank becomes mr and the Frobenius norm becomes √m times its original value. Thus ‖T‖/√rank stays fixed, as does the strengthened bound. The original norm alone records an increase of (ln m)/2 on the logarithmic scale.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two matrices have the same rank. Only the block sum retains the original proportions at each order." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Copy counts for A = diag(1,4)</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">orders at 2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one block</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0,2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">two blocks</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0,0,2,2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">tensor square</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0,2,2,4</text>
+</svg>
+<figcaption>The last two matrices have the same rank. Only the block sum retains the original proportions at each order.</figcaption>
+</figure>
+</details>
+<p class="reason">We have seen one way a norm inequality can stay sharp after changing the matrix size. Which matrices attain every inequality in the strengthened comparison at once?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p = 3, λ = 1, combine one copy of (1) with three blocks (9). Find the loss and compare with the ordinary mean of the four individual losses. What happens if you take the tensor square of this four by four matrix?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Average one reading of one and three readings of 1/9. For the comparison, test whether 9 raised to 3/4 exceeds three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The combined reading is (1 + 3/9)/4 = 1/3, so the loss is ln 3. The ordinary average of the losses is (3/4) ln 9 = (3/2) ln 3, strictly larger. The tensor square has rank sixteen and loss 2 ln 3.</p>
+<p class="answer-note">These are normalized losses. The geometric and local values separately increase by ln m under m repeated blocks at unit separation. Their difference cancels this increase.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+<div class="book-links">
+
+<a href="multiply-the-depth-lists.html">Previous · 876 · Why is the diagonal of a tensor product out of order?</a>
+<a href="identify-the-equality-matrices.html">Next · 878 · Which integer matrices pay the exact strengthened price?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

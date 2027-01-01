@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>854 · Why does the angular integral give half a perimeter? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-86">Volume IX</a>
+<a href="curriculum.html#unit-86">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 854 · Measure a shared index at several positions</p>
+<h1>Why does the angular integral give half a perimeter?</h1>
+<p>A 3 by 4 rectangle casts a shadow of length three in one direction, four in another and five in its longest direction. How could the proposed width be seven? The normalization is calibrated on a segment.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-placed-geometry.html#angular-mean-width">Normalized angular width in the plane</a></p>
+<p>For a unit vector n = (cos θ,sin θ), let h(n) be the maximum dot product of a site with n. Its projected range is h(n) + h(−n). Interior points of the <a href="concepts/tensor-methods-and-reading-research.html#convex-hull">convex hull</a> can be omitted when finding either extreme. Use the <a href="concepts/book-placed-geometry.html#threshold-rank-integral">line integral</a> after projection to measure the contribution of one shared binary label.</p>
+<figure>
+<svg viewBox="0 0 400 343" role="img" aria-label="The bottom line orders the projected sites. Point E is internal. Which edges change the projected coordinate as you walk once around the boundary?" font-family="system-ui, sans-serif">
+<text x="200" y="24" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A rectangle and its x projection</text>
+<line x1="143" y1="220" x2="257" y2="220" stroke="#08614e" stroke-width="3"/>
+<line x1="257" y1="220" x2="257" y2="68" stroke="#08614e" stroke-width="3"/>
+<line x1="257" y1="68" x2="143" y2="68" stroke="#08614e" stroke-width="3"/>
+<line x1="143" y1="68" x2="143" y2="220" stroke="#08614e" stroke-width="3"/>
+<circle cx="143" cy="220" r="6" fill="#08614e"/>
+<text x="143" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<circle cx="257" cy="220" r="6" fill="#08614e"/>
+<text x="257" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<circle cx="257" cy="68" r="6" fill="#08614e"/>
+<text x="257" y="54" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<circle cx="143" cy="68" r="6" fill="#08614e"/>
+<text x="143" y="54" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<circle cx="181" cy="144" r="6" fill="#a44320"/>
+<text x="181" y="170" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">E</text>
+<line x1="40" y1="297" x2="360" y2="297" stroke="#48695d" stroke-width="2"/>
+<circle cx="40" cy="297" r="5" fill="#a44320"/>
+<text x="40" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">AD</text>
+<text x="40" y="323" font-size="16" fill="#133830" text-anchor="middle">0</text>
+<circle cx="146.67" cy="297" r="5" fill="#a44320"/>
+<text x="146.67" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">E</text>
+<text x="146.67" y="323" font-size="16" fill="#133830" text-anchor="middle">1</text>
+<circle cx="360" cy="297" r="5" fill="#a44320"/>
+<text x="360" y="282" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">BC</text>
+<text x="360" y="323" font-size="16" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>The bottom line orders the projected sites. Point E is internal. Which edges change the projected coordinate as you walk once around the boundary?</figcaption>
+</figure>
+<h2>What constant converts ranges to the geometric width?</h2>
+<p class="math" data-tex-display="W=\tfrac14\int_0^{2\pi}\!(h(n)+h(-n))\,d\theta" style="--fit:7.01cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mtext> ⁣</mtext><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false">(</mo><mo>−</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">W=\tfrac14\int_0^{2\pi}\!(h(n)+h(-n))\,d\theta</annotation></semantics></math></span></p>
+<p>Show that the integral of the absolute projection length of an edge of length d is 4d. Then show that the total variation around the polygon in each direction is twice its range. Explain the factor one half in the support-function definition on page 2 of the comparison paper.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>After rotating the edge the integral reduces to d times that of the absolute cosine, which is four by quadrants. For a convex polygon the boundary consists of two chains between the projection extremes. Each is monotone in the projected coordinate because any intermediate line perpendicular to n meets the convex polygon in a segment. Edges of constant projection contribute zero.</p>
+<p>The sum of absolute projected edge lengths is twice the range. On integrating we get four times the perimeter for twice the integral of the range. Dividing the range integral by four gives half the perimeter. The two support terms have equal integrals by shifting θ by π, giving the equivalent factor 1/2 on h alone.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The usual mean divides by 2π. The width in the reading instead makes a segment of length d measure d. It can exceed every individual projected range." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three normalizations</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">quantity</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rectangle</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">range integral</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">28</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">width</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">usual angular mean</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">14/π</text>
+</svg>
+<figcaption>The usual mean divides by 2π. The width in the reading instead makes a segment of length d measure d. It can exceed every individual projected range.</figcaption>
+</figure>
+</details>
+<p class="reason">The other paper on page 7 integrates over Gaussian vectors of varying lengths. We can compare the definitions without assuming that the angular average and Gaussian expectation coincide.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take the triangle with vertices (0,0),(3,0),(0,4). Compute W and both angular integrals, of h alone and of the range. Translate all vertices by (−10,0). Does the support maximum in the positive x direction stay nonnegative?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The side lengths are 3,4,5. Translation adds the same dot product to every support candidate and integrates to zero over a full turn.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Half the perimeter gives W = 6. The support integral is 12 and the range integral 24. After translation the positive x maximum is −7. Individual support values can be negative, while their integral stays unchanged.</p>
+<p class="answer-note">The hull boundary argument uses planarity. A segment is traversed out and back, while a singleton gives zero. In higher dimensions the same mean-width construction requires its own geometric interpretation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+<div class="book-links">
+
+<a href="sweep-a-threshold.html">Previous · 853 · How does a moving cut count distance?</a>
+<a href="average-a-gaussian-shadow.html">Next · 855 · Can random vectors of varying lengths give the same price?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

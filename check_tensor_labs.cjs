@@ -793,7 +793,111 @@ const spectraChecks = {
   },
 };
 
+// Volume IX uses independent expectations for each control setting.
+const convolutionChecks = {
+  "a-line-of-intermediate-lattices": ([p,a])=>(a<0?"At infinity":"Label "+a)+". Vectors "+p+". Lines "+((p*p-1)/(p-1))+".",
+  "which-tangent-do-we-mean": ([p,u])=>"Square only "+p**(u?2:4)+". Reduced "+p**(u?2:3)+".",
+  "workshop-resolve-the-return": ([p,r])=>{
+    const q=p**r,lines=(q*q-1)/(q-1),units=q*q-q;
+    return "Chains "+lines*lines+". Endpoints "+((q**4-q*q)/units+1)+". Exceptional fiber "+lines+". Excess "+q+".";
+  },
+  "the-link-of-the-cone": ([p,d])=>"Nonzero local degrees "+(p===2?Array.from({length:d},(_,i)=>i+2).join(", "):d+1)+".",
+  "isolate-the-exceptional-class": ([x,y])=>"Pairing "+signs(y-2*x)+". Projection "+signs(x-y/2)+"E. Remainder "+signs(y/2)+"E + ("+signs(y)+")F.",
+  "workshop-where-the-extra-q-goes": ([q,u,v])=>"Normalized square "+signs(u*u+2*u*v+v*v)+". Symmetric "+signs(u*u+u*v+v*v)+". Determinant "+signs(u*v)+".",
+  "two-lines-of-flags": ([q,c])=>"Flags "+(2*(q+1)-1-(1-c))+". Connected components over C "+(c?1:2)+".",
+  "walk-between-dominant-pairs": ([n,j])=>{
+    const all=[1,n,n*(n-1)/2][j],bad=[0,1,n][j];
+    return "Words "+all+". Illegal "+bad+". Multiplicity "+(all-bad)+".";
+  },
+  "workshop-count-the-three-leg-fiber": ([d,a])=>{
+    const tr=d**(3-a);
+    return "Fixed words "+tr+". Total trace "+tr+".";
+  },
+  "a-pencil-at-the-boundary": ([t,h])=>{
+    const complete=new Set([2,2+t]).size===2||h===0;
+    return "Independent eigenvectors "+(complete?2:1)+". Rank "+(complete?2:3)+". Border rank 2.";
+  },
+  "add-the-three-tangents": args=>{
+    const overlap=[7,3,2,0][args.filter(i=>i!==1).length];
+    return "Shared "+overlap+". Combined rank "+(14-overlap)+".";
+  },
+  "workshop-a-missing-velocity": ([d,h])=>{
+    const fmt=n=>String(n).replace("-","−");
+    return "Scaled old test "+fmt(d*(1-h))+". Scaled transported test "+fmt(3-h)+".";
+  },
+  "assemble-five-rectangles": ([i,j,k])=>{
+    const word=""+i+j+k,entry=["123","231","312"].includes(word)?1:["132","213","321"].includes(word)?-1:0;
+    const canceled=["121","131","133","212","232","233"];
+    return "Contributions "+(canceled.includes(word)?2:Math.abs(entry))+". Entry "+String(entry).replace("-","−")+".";
+  },
+  "a-kernel-in-characteristic-two": ([p,t])=>{
+    const a=t%p,dimension=a===0?2:a===3%p?1:0;
+    return "Diagonal kernel size "+p**dimension+". Matrix rank "+(9-dimension-(a===0?6:0))+".";
+  },
+  "workshop-vary-three-signs": ([u,v])=>{
+    const value=u**6*v**3-u**3*v**6;
+    const rk=!u&&!v?0:!u||!v?6:u===v?8:9;
+    return "Determinant "+String(value).replace("-","−")+". Wedge rank "+rk+".";
+  },
+  "why-the-blocks-repeat": ([r,m,n])=>"Ones "+r*m*n+". Rank "+r+".",
+  "average-a-gaussian-shadow": ([g,h])=>{
+    const w=Math.max(Math.abs(3*g),Math.abs(4*h),Math.abs(3*g-4*h));
+    return "Range "+w+". Variation "+2*w+".";
+  },
+  "copy-a-function-of-an-index": ([p,m])=>{
+    const base=p===3?3:0,low=p===3?4-m:0;
+    return "Least order "+low+". Cost in units of ln p "+(base-low)+".";
+  },
+  "price-a-kernel-direction": ([d,k])=>"Squared norm "+k+". Rank "+(k*d-k)+".",
+  "close-the-two-error-bound": ([r,q,b,h])=>{
+    const L=({0:0,1:1,3:2,7:3})[h],a=1+h*h;
+    let s=0,R=1;
+    while(s*a<r)s++;
+    while(R*a*(q+b)<r*(q-L))R++;
+    return "Block rank at least "+s+". Approximation rank at least "+R+".";
+  },
+  "a-geometric-progression-of-rows": ([r,q])=>{
+    let sum=0;
+    for(let d=1;d<r;d++)sum+=(r-d)*(2**q)**(2*(r-d-1));
+    return "Bits "+((r-1)*q)+". Scaled squared error "+sum+". Rank lost "+(r-1)+".";
+  },
+  "the-slope-at-zero": ([p,l])=>{
+    const x=p**l,u=x*x+x+1;
+    return "Mean "+((x+2)/u).toFixed(5)+". Variance "+((x**3+4*x*x+x)/u**2).toFixed(5)+".";
+  },
+  "decode-the-order-polynomial": ([b,k])=>{
+    const scores=[b*b+2,3*b,b*b+b+1,2*b*b+b,b*b+2*b,2*b*b+1,2*b+1,b+2,3*b*b,3];
+    return "Score "+scores[k]+". Matching lists "+scores.filter(n=>n===scores[k]).length+".";
+  },
+  "multiply-the-depth-lists": ([a,b])=>{
+    let u=a,v=b;
+    while(v)[u,v]=[v,u%v];
+    return "Smith list 1, "+u+", "+a*b/u+", "+a*b+".";
+  },
+  "a-prime-with-unequal-weights": ([a,b,l])=>"Three times the weighted mean "+((2*a+4*b)*l)+". Equal mean "+((a+b)*l)+".",
+  "bend-the-scale-curve": ([a,b,x])=>"Ordinary midpoint "+(x*(a+b)/(2*a*b)).toFixed(3)+". Correct position "+(2*x/(a+b)).toFixed(3)+".",
+  "a-record-with-two-signs": ([p,w,l])=>{
+    const x=p**(l/w);
+    return "First "+(w*Math.log((1+x)/2)).toFixed(4)+". Second −"+(w*Math.log(2*x/(x+1))).toFixed(4)+". Mean magnitude "+(Math.log(p**l)/2).toFixed(4)+".";
+  },
+  "eight-units-and-a-two": ([k,p])=>{
+    // Binary ranks from independent bit-vector elimination of the word slices.
+    const rank=[[0,16,16,16,24,28,28,36,44,44,48,54,54,54,54,54,54,54,64,64,70,72,76,76,80],
+                [64,62,62,62,64,66,66,66,66,66,66,72,74,76,76,76,74,76,80,78,78,80,78,80,78]][p][k];
+    return "Binary rank "+rank+". Missing "+(81-rank)+".";
+  },
+  "reverse-the-surviving-words": ([a,b])=>{
+    const cycle=[0,2,3,1],prev=[0,3,1,2];
+    return "Pivot "+a+b+". Middle "+cycle[a]+cycle[b]+". Greatest output "+prev[a]+prev[b]+".";
+  },
+  "move-one-leg-off-the-line": ([x,y])=>{
+    const total=Math.sqrt(x*x+y*y)+Math.sqrt((x-6)**2+y*y);
+    return "Lower 6. Shared "+(3+total/2).toFixed(3)+". Upper "+total.toFixed(3)+".";
+  },
+};
+
 const checks = {
+  ...convolutionChecks,
   ...spectraChecks,
   ...geometryChecks,
   ...localGlobalChecks,
@@ -865,7 +969,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }

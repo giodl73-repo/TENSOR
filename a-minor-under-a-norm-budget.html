@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>864 · What controls a determinant when the minor is off center? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 864 · Bound a matrix approximation with two kinds of error</p>
+<h1>What controls a determinant when the minor is off center?</h1>
+<p>A minor of maximal rank might use a different list of columns from its row list. We cannot assume we have another identity matrix inside it. What remains true when the lists are shifted?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#minor-volume-bound">Bounding a minor by its Frobenius budget</a></p>
+<p>Let D be the <a href="concepts/book-two-errors.html#mixed-row-divisibility">chosen nonzero minor</a> of order s inside B = Iᵣ − E₀. Denote the selected square matrix by C and the same submatrix of the identity by J. The error restricted to these entries has norm at most ε√r. Each row of J contains at most one unit.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Choose rows 1 and 2 and columns 2 and 3. Dashes fall outside the minor. The number of surviving units is the size of the intersection of the two index sets." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Shift the selected columns</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">I of size three</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">selected entries</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">–</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">–</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="194" font-size="17" fill="#133830" text-anchor="middle">–</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">–</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">–</text>
+</svg>
+<figcaption>Choose rows 1 and 2 and columns 2 and 3. Dashes fall outside the minor. The number of surviving units is the size of the intersection of the two index sets.</figcaption>
+</figure>
+<h2>What upper bound follows even for a shifted minor?</h2>
+<p class="math" data-tex-display="|D|\le(1+\varepsilon\sqrt{r/s})^s" style="--fit:11.49cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>D</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><msqrt><mrow><mi>r</mi><mi mathvariant="normal">/</mi><mi>s</mi></mrow></msqrt><msup><mo stretchy="false">)</mo><mi>s</mi></msup></mrow><annotation encoding="application/x-tex">|D|\le(1+\varepsilon\sqrt{r/s})^s</annotation></semantics></math></span></p>
+<p>Use the product of the <a href="concepts/book-approximation-lab.html#singular-value">singular values</a> of C to express the determinant magnitude. Write the Frobenius norm in terms of the same values. Bound the product using the mean of their squares, and bound the norm using J.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For singular values σᵢ the product of their squares is the determinant of CᵀC. The sum of those squares is its trace. By the arithmetic-geometric mean inequality the product is at most (‖C‖²/s) raised to s. Take square roots to obtain the claimed volume estimate in terms of the norm.</p>
+<p>The triangle inequality gives ‖C‖ ≤ ‖J‖ + ε√r ≤ √s + ε√r. Divide by √s and raise to s. For r = 16, s = 9 and ε = 1/4 we get (4/3)⁹ as a bound using only this norm step. The kernel estimate can impose stronger restrictions on which s are possible.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Equality in the mean inequality requires equal singular values. A fixed norm allows much smaller determinants too, including zero for a singular matrix." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Reduce a volume problem</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">entries</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one budget</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">norm</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">singular values</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same sum</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">square</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">AM and GM</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">product bound</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">compare</text>
+</svg>
+<figcaption>Equality in the mean inequality requires equal singular values. A fixed norm allows much smaller determinants too, including zero for a singular matrix.</figcaption>
+</figure>
+</details>
+<p class="reason">Both bounds concern exactly the same D. Taking a logarithm will turn the exponent counting divisible rows into an inequality for R.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A chosen minor has order four. Its row and column lists overlap in only one index. Suppose the selected error has norm at most one. Give the usual volume bound and the improved one using the actual overlap. When could the mean inequality be an equality?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use √4 as the rough bound for the identity submatrix and √1 as the sharp one. Keep the root mean square denominator in both cases.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The rough norm bound is 3, giving (3/2)⁴ = 81/16. The overlap improves the norm bound to 2 and the determinant bound to 1. Equal singular values would give equality in the mean inequality. This does not assert simultaneous equality in the preceding triangle inequality.</p>
+<p class="answer-note">The arithmetic lower bound needs dyadic and divisible rows. The real upper bound uses only the norm. Keeping them separate will let us tell which hypotheses are responsible for the final estimate.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="extract-a-divisible-minor.html">Previous · 863 · What survives the row expansion of a minor?</a>
+<a href="close-the-two-error-bound.html">Next · 865 · When does a lower bound on rank go silent?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

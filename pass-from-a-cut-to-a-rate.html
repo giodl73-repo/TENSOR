@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>869 · Which limit follows from just one cut? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="convolution-track" class="tensor-track" aria-label="Tensors and geometry path" data-standalone>
+<a href="convolution-path.html#stage-6">Tensors and geometry path · 23 of 32</a>
+<a aria-label="Previous on the Tensors and geometry path · 865 · When does a lower bound on rank go silent?" href="close-the-two-error-bound.html#convolution-track">Previous · 865</a>
+<a aria-label="Next on the Tensors and geometry path · 870 · Workshop · Defend the bound at a different prime" href="workshop-change-the-base.html#convolution-track">Next · 870</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 869 · Bound a matrix approximation with two kinds of error</p>
+<h1>Which limit follows from just one cut?</h1>
+<p>A fraction of the target rank and a rate of growth are different promises. Losing half the rank costs just one bit. Can a sequence lose almost all its rank and still pass a rate test?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#cut-rank-rate">Lower rate for an approximated cut</a></p>
+<p>Fix a cut of a product Y of shared indices. The cut of its nth <a href="concepts/tensor-methods-and-reading-research.html#tensor-power">tensor power</a> has rank rⁿ by multiplication of crossing alphabets. Suppose each power has an approximation as in the <a href="concepts/book-two-errors.html#two-error-rank">two-error bound</a>, with εₙ tending to zero and bₙ/qₙ tending to zero. Keep qₙ at least one. Name the rank of Zₙ across this cut Rₙ.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The first measurement can stay far from one while the second approaches the target. Check which conclusion uses the small denominator hypothesis." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Normalize the loss twice</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">rank</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">fraction</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide by rⁿ</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">log rank</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">bits per copy</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide by n</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one half</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/n per copy</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">costs one bit</text>
+</svg>
+<figcaption>The first measurement can stay far from one while the second approaches the target. Check which conclusion uses the small denominator hypothesis.</figcaption>
+</figure>
+<h2>What rate is guaranteed?</h2>
+<p class="math" data-tex-display="\liminf_n\frac{\log_2 R_n}n\ge\log_2 r" style="--fit:10.27cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim inf</mi><mo>⁡</mo></mrow><mi>n</mi></munder><mfrac><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>R</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac><mo>≥</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>r</mi></mrow><annotation encoding="application/x-tex">\liminf_n\frac{\log_2 R_n}n\ge\log_2 r</annotation></semantics></math></span></p>
+<p>Write the fraction in the rank theorem as cₙ = (1 − εₙ²)(1 − Lₙ/qₙ)/(1 + bₙ/qₙ), with Lₙ as before. Show cₙ tends to one. Explain why this argument by itself cannot give the largest wire length among all summands in Corollary 1.2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>As εₙ tends to zero, Lₙ = log₂(1 + εₙ/√(1 − εₙ²)) tends to zero. The lower bound on qₙ suffices for Lₙ/qₙ to tend to zero. With the denominator assumption we have cₙ tending to one, hence eventually positive. Then log₂ Rₙ ≥ n log₂ r + log₂ cₙ. Divide by n and pass to the lower limit.</p>
+<p>This uses one fixed cut. Even applying the result to each cut can leave a different large summand on each one. The paper bounds a single largest weighted length by using <a href="concepts/book-placed-geometry.html#ordinary-sum-by-folding">control of a whole sum</a> for its spectral functional. The direct-sum example in 856 explains that extra step.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A polynomial loss is harmless for a rate although severe as a fraction. An exponential loss can change the rate itself." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare losses at n copies</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">factor</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">lost bits</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">loss per copy</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/n</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/n²</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2 log₂ n</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="17" fill="#133830" text-anchor="middle">2(log₂ n)/n</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2⁻ⁿ</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">n</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>A polynomial loss is harmless for a rate although severe as a fraction. An exponential loss can change the rate itself.</figcaption>
+</figure>
+</details>
+<p class="reason">One can separate the assumptions needed for the rank fraction from those sufficient for a rate. This is useful when another prime or a weaker denominator condition appears.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take εₙ = 0, qₙ = 1 and bₙ = n². What fraction and what rate follow? Replace bₙ by 2ⁿ and find the resulting rate estimate for r = 8. Does the weaker estimate exhibit an actual loss?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the inequality separately for each n. For the exponential case, bracket 1 + 2ⁿ by powers of two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The fraction is 1/(1 + n²), whose logarithm divided by n tends to zero, giving the full lower rate. For 2ⁿ the loss per copy tends to one since 2ⁿ ≤ 1 + 2ⁿ ≤ 2ⁿ⁺¹. The certified rate is at least two bits per copy. We could still choose Zₙ = Y raised to the nth tensor power with no errors, giving rate three.</p>
+<p class="answer-note">The conclusion is a lower limit for cut rank. Statements about the spectral functional in the paper have their own hypotheses and proof.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=3">OpenAI · Arithmetic tensor geometry, two-error estimate and Corollary 1.2</a></p>
+<div class="book-links">
+<a href="a-sum-changes-the-best-cut.html">Review · 856 · Why can two cheap summands make the cut integral expensive?</a>
+<a href="a-geometric-progression-of-rows.html">Previous · 868 · How large an identity can one outer product mimic?</a>
+<a href="workshop-change-the-base.html">Next · 870 · Workshop · Defend the bound at a different prime</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

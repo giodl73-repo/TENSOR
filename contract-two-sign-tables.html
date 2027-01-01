@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>846 · What hides inside the nine-by-nine matrix? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 846 · Prove the tensor rank of the determinant</p>
+<h1>What hides inside the nine-by-nine matrix?</h1>
+<p>The determinant tensor supplies one permutation sign. The wedge map supplies another. Sum over the letter they share. Almost every possible term vanishes before we have to look at a matrix.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#double-alternating-contraction">Contracting two alternating symbols</a></p>
+<p>In the <a href="concepts/book-determinant-rank.html#koszul-flattening-three">wedge map</a>, use X with entries Xⱼₗ for the input in B*⊗A, row j indexing the covector and column l the vector. Identify e₂∧e₃, e₃∧e₁, e₁∧e₂ with slots m = 1,2,3 in that order. Output rows use the index k of C and columns use m. Put ε equal to the <a href="concepts/book-determinant-rank.html#determinant-tensor-three">signed coefficient</a> of a word, and δ equal to 1 on equal indices and zero otherwise.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="A nonzero contribution requires two distinct letters in each pair and the same missing letter in both. For a repeated pair the two delta products will cancel." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fixed pair (j,k) = (2,3)</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">pair (l,m)</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">shared i</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">sign product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2,3)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3,2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1,2)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(2,2)</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>A nonzero contribution requires two distinct letters in each pair and the same missing letter in both. For a repeated pair the two delta products will cancel.</figcaption>
+</figure>
+<h2>What is the coefficient of Xⱼₗ in output slot (k,m)?</h2>
+<p class="math" data-tex-display="\sum_i\epsilon_{ijk}\epsilon_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}" style="--fit:7.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>ϵ</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>ϵ</mi><mrow><mi>i</mi><mi>l</mi><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>δ</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><msub><mi>δ</mi><mrow><mi>k</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>δ</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><msub><mi>δ</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_i\epsilon_{ijk}\epsilon_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}</annotation></semantics></math></span></p>
+<p>Derive the formula directly from the sign table. Then sum over j,l against Xⱼₗ. Use a single off-diagonal input to decide whether the answer involves X or its transpose.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For input slot (j,l) the contraction selects j. The coefficient εᵢⱼₖ gives the remaining tensor contribution, and eᵢ∧eₗ contributes εᵢₗₘ in slot m. Equal ordered pairs give +1, reversed distinct pairs give −1 and all other cases give zero, with the repeated-pair case canceling on the right.</p>
+<p>The first delta product contributes the trace of X when k = m, otherwise zero. The second selects Xₘₖ with a minus sign. Thus KΔ(X) = tr(X)I − Xᵀ. In particular the 13 input contributes at 31. The diagonal part is the sum of the other two diagonal entries.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="In the output the upper-right entry has moved to the lower left. Each diagonal entry excludes its own contribution to the trace." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Test both pieces</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">X</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">2</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">3</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">K of X</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">5</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">4</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−4</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="194" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>In the output the upper-right entry has moved to the lower left. Each diagonal entry excludes its own contribution to the trace.</figcaption>
+</figure>
+</details>
+<p class="reason">This formula converts invertibility into a question about scalars. We can now see exactly why the border test behaves differently in characteristic two.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take X with rows (0,1,2), (3,4,0), (0,−1,5) over the rationals. Compute KΔ(X) and its trace. Without another full multiplication, predict the trace after applying KΔ a second time.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The identity matrix has trace three. Transposition preserves trace. Check each of your off-diagonal signs by reversing its indices.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The output rows are (9,−3,0), (−1,5,1), (−2,0,4). The trace is 18. In general the trace of the output is 3 tr(X) − tr(X) = 2 tr(X), so the second output has trace 36.</p>
+<p class="answer-note">The sign of the formula depends on wedging a on the left. Reversing that order negates the map. It preserves the rank but changes the determinant sign in odd matrix size.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=6">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, a wedge test for the determinant</a>
+<a href="https://arxiv.org/pdf/1801.00496#page=4">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, Koszul flattenings</a></p>
+<div class="book-links">
+
+<a href="wedge-a-single-term.html">Previous · 845 · Can a nine-by-nine matrix detect five products?</a>
+<a href="a-kernel-in-characteristic-two.html">Next · 847 · When does the last unit of rank disappear?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

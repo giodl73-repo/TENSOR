@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>867 · Can rank one imitate two independent labels? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 867 · Bound a matrix approximation with two kinds of error</p>
+<h1>Can rank one imitate two independent labels?</h1>
+<p>The two errors can cooperate. Look for a rank-one matrix with the diagonal of I₂. Make one off-diagonal entry very large and the other very small. Which budget pays for which entry?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#dyadic-rank-one">A dyadic rank-one approximation to an identity</a></p>
+<p>Choose q ≥ 1 and t = 2ᑫ. Suppose the matrix Z has rows (1,t) and (x,1). First enforce the <a href="concepts/book-proof-tools.html#rank-one-minors">rank-one condition</a>. We need I₂ = Z + G + E with G an integral multiple of t in each position, and E small compared with I₂.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="To find x, use the product of the diagonals and the product of the other two entries in Z. There is a unique choice at t = 8." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Complete the off-diagonal pair</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">entry</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Z</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">G</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">upper right</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">−8</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">lower left</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">x</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">−x</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">diagonals</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>To find x, use the product of the diagonals and the product of the other two entries in Z. There is a unique choice at t = 8.</figcaption>
+</figure>
+<h2>How small can the norm term become in this family?</h2>
+<p class="math" data-tex-display="\frac{\|E\|_F}{\|I_2\|_F}=\frac{1}{t\sqrt2}" style="--fit:17.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>E</mi><msub><mi mathvariant="normal">∥</mi><mi>F</mi></msub></mrow><mrow><mi mathvariant="normal">∥</mi><msub><mi>I</mi><mn>2</mn></msub><msub><mi mathvariant="normal">∥</mi><mi>F</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>t</mi><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\|E\|_F}{\|I_2\|_F}=\frac{1}{t\sqrt2}</annotation></semantics></math></span></p>
+<p>Solve for x and find the least allowed b. Compute det(Z + G). Trace that determinant back to one choice of rows in the <a href="concepts/book-two-errors.html#mixed-row-divisibility">multilinear expansion</a>.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Vanishing determinant means tx = 1, so x = 2⁻ᑫ. The second row is 1/t times the first and the first row is nonzero. We need b at least q, and b = q works. Taking G₁₂ = −t with all other entries zero leaves Z + G lower triangular with diagonal ones, hence determinant one. E₂₁ = −1/t then completes the identity. Its single entry proves the displayed formula.</p>
+<p>The contributing pair is row one from G and row two from Z. The determinant is t times 1/t. Its guaranteed exponent q(2−1) − b·1 is zero when b = q. Equal denominator and divisibility budgets allow both the small real error and a lost direction.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Although the real cost falls with t, the number of denominator bits keeps pace with q. The arithmetic hypothesis will matter in the limit." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the two sizes separate</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">rank one</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">rank two</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">add G</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">lower entry</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">identity</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">add E</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">larger t</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">smaller norm</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">larger b</text>
+</svg>
+<figcaption>Although the real cost falls with t, the number of denominator bits keeps pace with q. The arithmetic hypothesis will matter in the limit.</figcaption>
+</figure>
+</details>
+<p class="reason">Putting several such blocks on the diagonal can halve the rank. To lose even more, try a single outer product with a whole progression of sizes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Build a six by six approximation with three independent copies of this block at q = 4. Find b, the ranks of Z and Z + G, and the relative norm error. Evaluate the lower bound on the determinant magnitude of Z + G by counting rows.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Block ranks add. Compare the three error squares with the six ones of the target. In the determinant bound take s = 6.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The least b is four. The two ranks are three and six respectively. We have relative squared error 3/(256·6) = 1/512, so the relative norm is 1/(16√2). The determinant exponent 4·3 − 4·3 is zero and the lower bound one is attained.</p>
+<p class="answer-note">This example changes the denominator budget as q grows. Fixing b and letting q grow would prevent the required reciprocal from belonging to the grid.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+<a href="extract-a-divisible-minor.html">Review · 863 · What survives the row expansion of a minor?</a>
+<a href="round-a-rank-certificate.html">Previous · 866 · Can you certify a whole rank without decimals?</a>
+<a href="a-geometric-progression-of-rows.html">Next · 868 · How large an identity can one outer product mimic?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

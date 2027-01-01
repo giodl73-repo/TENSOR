@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>866 · Can you certify a whole rank without decimals? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 866 · Bound a matrix approximation with two kinds of error</p>
+<h1>Can you certify a whole rank without decimals?</h1>
+<p>Suppose a calculation displays 16.000 on a screen. If the true lower bound is just above sixteen, the difference is an entire direction. We can often decide the question by comparing small integers.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#rounding-rank">Integer rounding in a rank estimate</a></p>
+<p>In the rank estimate write a = 1 − ε² and L = log₂(1 + ε/√a). Use ε = 3/5 so a = 16/25 and the logarithm is log₂(7/4). Set r = 25, q = 3 and b = 1. Ignore any extra data about the chosen block for now.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The second test compares fourth powers to remove the fractional exponent. Decide which inequality will prove the rank strictly exceeds eight." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two questions for one logarithm</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">exact comparison</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">L below one</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">7 below 8</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">L above 3/4</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">7⁴ above 8·4⁴</text>
+</svg>
+<figcaption>The second test compares fourth powers to remove the fractional exponent. Decide which inequality will prove the rank strictly exceeds eight.</figcaption>
+</figure>
+<h2>Where is the continuous bound?</h2>
+<p class="math" data-tex-display="8&lt;4(3-\log_2(7/4))&lt;9" style="--fit:8.52cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>8</mn><mo>&lt;</mo><mn>4</mn><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn>7</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>&lt;</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">8&lt;4(3-\log_2(7/4))&lt;9</annotation></semantics></math></span></p>
+<p>First derive the middle expression. Then justify both inequalities and identify the strongest integer consequence of this bound alone. Revisit it if the actual block has s = 20.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The guaranteed block rank ar is sixteen. Dividing by q + b gives four, hence the expression shown. As 7/4 is less than two, L is less than one. On the other side 7⁴ = 2401 exceeds 8·4⁴ = 2048, so L exceeds 3/4. Subtraction reverses these comparisons. The <a href="concepts/book-two-errors.html#two-error-rank">rank R</a> must be at least nine.</p>
+<p>For s = 20 use the <a href="concepts/book-two-errors.html#minor-volume-bound">minor estimate</a> in the form (q + b)R ≥ s(q − L), already proved when R ≤ s. This gives strictly more than ten, hence at least eleven. If R exceeds s it already clears that threshold. The logarithm depending on the measured s can only improve the estimate.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The measured s belongs to the selected block. A large rank in an unrelated block with uncontrolled error would not warrant the substitution." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Use one more observation</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ar is 16</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4(3 − L)</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">divide by 4</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">s is 20</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5(3 − L)</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">divide by 4</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">either case</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">integer rank</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">round up</text>
+</svg>
+<figcaption>The measured s belongs to the selected block. A large rank in an unrelated block with uncontrolled error would not warrant the substitution.</figcaption>
+</figure>
+</details>
+<p class="reason">The certificate permits a gap between R and r even for tiny ε when b is substantial. Can a denominator actually buy a missing direction?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use ε = 1/√2, q = 5, b = 3 and r = 41. Give the rounded conclusion of the theorem. Then use only the fact that s is integral to sharpen the continuous estimate, and say whether the rounded conclusion improves.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The logarithm equals one. Test the ceiling of 41/2 at the stage where s first appears and retain that value through division.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The theorem gives R ≥ 41/4, which rounds to eleven. Using s ≥ 21 gives R ≥ 21·4/8 = 21/2, still eleven after rounding. This sharper real estimate may matter if combined with other measurements.</p>
+<p class="answer-note">A lower estimate rounded up says what must hold. Equality would need a construction satisfying the rank condition, divisibility and error budgets together.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a></p>
+<div class="book-links">
+
+<a href="close-the-two-error-bound.html">Previous · 865 · When does a lower bound on rank go silent?</a>
+<a href="hide-a-direction-in-a-denominator.html">Next · 867 · Can rank one imitate two independent labels?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>833 · Which rank jumps when two eigenvectors merge? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-84">Volume IX</a>
+<a href="curriculum.html#unit-84">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 833 · Test a predicted dimension by tangent spaces</p>
+<h1>Which rank jumps when two eigenvectors merge?</h1>
+<p>A general two-slice tensor can be built from two products. Does a particular tensor follow just because all polynomial obstructions have disappeared? Put the obstruction in the eigenvectors of a single matrix.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-secant-tangents.html#two-slice-rank-test">An invertible slice test for two pure terms</a></p>
+<p>The third leg chooses between two matrix slices. A <a href="concepts/linear-algebra-and-tensors.html#pure-tensor">pure term</a> contributes two scalar multiples of the same rank-one matrix. Take slices I and B where I is the identity of size two. Write the characteristic roots of B on the diagonal when possible. We will test diagonalizability, meaning existence of a basis of eigenvectors.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The lower two matrices have identical characteristic polynomials. Compare the ranks of B−2I. What does the identity slice prevent either of the two pure terms from doing?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two upper triangular slices</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">B rows</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">eigenlines</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">(2,1), (0,3)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2 and 3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">two</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">(2,1), (0,2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2 twice</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">one</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">(2,0), (0,2)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2 twice</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">all</text>
+</svg>
+<figcaption>The lower two matrices have identical characteristic polynomials. Compare the ranks of B−2I. What does the identity slice prevent either of the two pure terms from doing?</figcaption>
+</figure>
+<h2>How does a two-term expression constrain B?</h2>
+<p class="math" data-tex-display="I=UV^{\mathsf T},\qquad B=U\Lambda U^{-1}" style="--fit:8.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mi>U</mi><msup><mi>V</mi><mi mathvariant="sans-serif">T</mi></msup><mo separator="true">,</mo><mspace width="2em"/><mi>B</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Λ</mi><msup><mi>U</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I=UV^{\mathsf T},\qquad B=U\Lambda U^{-1}</annotation></semantics></math></span></p>
+<p>Derive the formula from pure terms by absorbing nonzero coefficients into the columns of U. Prove the converse. For the middle matrix in the table give a three-term expression and a family of two-term expressions converging to it.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Both first-slice coefficients must be nonzero or I would have rank at most one. Absorb them into the left vectors. With right vectors the columns of V, the first equality forces Vᵀ=U⁻¹. The second slice inserts a diagonal matrix of the two coefficient ratios. Conversely an eigenbasis U provides two column-row products by the same formulas.</p>
+<p>For the middle B the eigenspace is one-dimensional, excluding two terms. Use E₁₁ and E₂₂ with third-leg coefficients (1,2) and add E₁₂ with (0,1). Replacing the lower diagonal entry of B by 2+t gives distinct eigenvalues for t≠0. Hence its limit has <a href="concepts/book-tensor-rank-lab.html#border-rank">border rank</a> two, since the identity slice also excludes border rank one.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="The bottom row describes the middle tensor as a limit. The separate terms may become unbounded even while their sum converges." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same tensor at the limit</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two roots</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">rank 2</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">eigenbasis</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one line</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">rank 3</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">defective</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">limit</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">border 2</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">closed test</text>
+</svg>
+<figcaption>The bottom row describes the middle tensor as a limit. The separate terms may become unbounded even while their sum converges.</figcaption>
+</figure>
+<div class="lab">
+<h3>Separate the two causes of a rank jump</h3>
+<p>Use I and the upper triangular slice with diagonal 2, 2+t and upper-right entry h. Change h before letting t reach zero. Does merely repeating a root force rank three?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Diagonal gap t<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="-1">−1</option>
+</select></label>
+<label>Upper entry h<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Independent eigenvectors 2. Rank 2. Border rank 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Independent eigenvectors 2. Rank 2. Border rank 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Diagonal 2 and 3</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Eigenvectors</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Ordinary</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Border</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The first bar counts eigenvectors in a largest independent list. The third records border rank including at t = 0. Compare the scalar and Jordan cases.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We now need a way to measure the dimension of the entire closed family of sums. Differentiate addition and look at which coordinates can move to first order.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For slices A with rows (1,1),(0,1) and B with rows (3,4),(0,3), determine both ranks. Which upper-right entry of B would give ordinary rank two if the rest were fixed?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the same invertible row operation A⁻¹ to both slices. This preserves product lengths in both directions.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The new second slice has rows (3,1),(0,3). Thus ordinary rank is three and border rank two. Changing four to three makes B=3A, so after the normalization every direction is an eigenline and two terms suffice.</p>
+<p class="answer-note">The criterion uses the existence of an invertible slice and the specified dimensions. Diagonalizing an arbitrary slice of a larger tensor would not settle its rank.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1812.10267#page=4">Alessandra Bernardi and coauthors · The Hitchhiker Guide to Secant Varieties and Tensor Decomposition, Segre varieties and tensor rank</a></p>
+<div class="book-links">
+
+<a href="a-bound-before-differentiating.html">Previous · 832 · When does a parameter count actually rule out a rank?</a>
+<a href="differentiate-a-product-chart.html">Next · 834 · Which directions can move at a pure tensor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (t,h) {
+  const span=t===0&&h!==0?1:2,rank=4-span;
+  return {message:"Independent eigenvectors "+span+". Rank "+rank+". Border rank 2.",
+   svg:experiment.bars("Diagonal 2 and "+(2+t),[["Eigenvectors",span],["Ordinary",rank],["Border",2]])};
+});
+</script>
+</body>
+</html>

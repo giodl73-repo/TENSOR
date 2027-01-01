@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>868 · How large an identity can one outer product mimic? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-87">Volume IX</a>
+<a href="curriculum.html#unit-87">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 868 · Bound a matrix approximation with two kinds of error</p>
+<h1>How large an identity can one outer product mimic?</h1>
+<p>A three by three identity seems to need three directions. The construction in the last lesson used one for two. Can the same idea make the number of retained directions independent of the size of the identity?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-two-errors.html#progression-approximation">A geometric progression in a rank-one matrix</a></p>
+<p>Index rows and columns from one to r ≥ 2. Let Zᵢⱼ = t raised to j − i with t = 2ᑫ and q a positive integer. Cancel the strict upper triangle by G and the strict lower by E, extending the <a href="concepts/book-two-errors.html#dyadic-rank-one">two by two construction</a>.</p>
+<figure>
+<svg viewBox="0 0 400 234" role="img" aria-label="Start at the diagonal and step down. Each step multiplies by 1/4. Entries with the same offset share the same error." font-family="system-ui, sans-serif">
+<text x="200" y="26" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">Cancel on opposite sides</text>
+<text x="106" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Z at t = 4</text>
+<rect x="28" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="81" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="106" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="134" y="80" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">16</text>
+<rect x="28" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="150" font-size="17" fill="#133830" text-anchor="middle">1/4</text>
+<rect x="81" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="134" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="159" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<rect x="28" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="53" y="194" font-size="17" fill="#133830" text-anchor="middle">1/16</text>
+<rect x="81" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="106" y="194" font-size="17" fill="#133830" text-anchor="middle">1/4</text>
+<rect x="134" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="159" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<text x="293" y="62" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">Z + G</text>
+<rect x="215" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="240" y="106" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="268" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="321" y="80" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="106" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="124" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="150" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/4</text>
+<rect x="268" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="293" y="150" font-size="17" fill="#133830" text-anchor="middle">1</text>
+<rect x="321" y="124" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="150" font-size="17" fill="#133830" text-anchor="middle">0</text>
+<rect x="215" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="240" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/16</text>
+<rect x="268" y="168" width="51" height="41" rx="5" fill="#f9deca"/>
+<text x="293" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/4</text>
+<rect x="321" y="168" width="51" height="41" rx="5" fill="#d5e9dc"/>
+<text x="346" y="194" font-size="17" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Start at the diagonal and step down. Each step multiplies by 1/4. Entries with the same offset share the same error.</figcaption>
+</figure>
+<h2>Which estimate is uniform in the dimension?</h2>
+<p class="math" data-tex-display="\frac{\|E\|_F^2}{r}&lt;\frac{1}{t^2-1}" style="--fit:15.36cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>E</mi><msubsup><mi mathvariant="normal">∥</mi><mi>F</mi><mn>2</mn></msubsup></mrow><mi>r</mi></mfrac><mo>&lt;</mo><mfrac><mn>1</mn><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\|E\|_F^2}{r}&lt;\frac{1}{t^2-1}</annotation></semantics></math></span></p>
+<p>Factor Z into a column and a row. Price the bottom left entry in denominator bits. Count each lower diagonal once and dominate the sum by an infinite geometric series. What is the determinant of Z + G?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Take the column of successive powers of 1/t starting with one and the row of successive powers of t starting with one. This <a href="concepts/linear-algebra-and-tensors.html#tensor-product">outer product</a> gives Z, with rank one. The bottom left is exactly 2 raised to −(r−1)q, forcing b ≥ (r−1)q. That budget suffices everywhere. The strict upper entries are all divisible by t.</p>
+<p>At depth d below the diagonal we pay (r−d)t⁻²ᵈ in squared error. Divide by r and replace each positive weight (r−d)/r by one. Extending the sum gives the displayed bound. The matrix Z + G is triangular with unit diagonal, so its determinant is one. Its row exponent at the least b is zero, exactly as in order two.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The error squares from each lower diagonal are divided by the order. Compare all three values with the uniform ceiling 1/3." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One more row at t = 2</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">order r</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">least b</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">relative norm²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/8</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3/16</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">57/256</text>
+</svg>
+<figcaption>The error squares from each lower diagonal are divided by the order. Compare all three values with the uniform ceiling 1/3.</figcaption>
+</figure>
+<div class="lab">
+<h3>Build a rank-one imitation</h3>
+<p>Pick an order r and a base t = 2ᑫ. Track the denominator bits and the sum of squared errors below the diagonal. How many directions disappear from Z if you increase the order while keeping q fixed?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Order r<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Exponent q<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Bits 4. Scaled squared error 33. Rank lost 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Bits 4. Scaled squared error 33. Rank lost 2." font-family="system-ui, sans-serif">
+<text x="200" y="24" fill="#133830" font-size="18" text-anchor="middle">Powers of two in Z</text>
+<text x="140.66666666666666" y="74.66666666666666" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="200" y="74.66666666666666" fill="#a44320" font-size="18" text-anchor="middle">2</text>
+<text x="259.3333333333333" y="74.66666666666666" fill="#a44320" font-size="18" text-anchor="middle">4</text>
+<text x="140.66666666666666" y="134" fill="#08614e" font-size="18" text-anchor="middle">−2</text>
+<text x="200" y="134" fill="#133830" font-size="18" text-anchor="middle">0</text>
+<text x="259.3333333333333" y="134" fill="#a44320" font-size="18" text-anchor="middle">2</text>
+<text x="140.66666666666666" y="193.33333333333334" fill="#08614e" font-size="18" text-anchor="middle">−4</text>
+<text x="200" y="193.33333333333334" fill="#08614e" font-size="18" text-anchor="middle">−2</text>
+<text x="259.3333333333333" y="193.33333333333334" fill="#133830" font-size="18" text-anchor="middle">0</text>
+</svg>
+<figcaption>The exponent printed in each cell is the binary exponent of Z. Red entries are canceled by G, green entries by E. To read the exact squared error, scale every entry of E by 2ᵇ before squaring and summing.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For fixed r we can make ε arbitrarily small while keeping R = 1. In the theorem the factor q/(q + b) is precisely 1/r here. A limit that discards b would give the wrong answer.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At r = 4 and t = 8, compute the exact relative squared error, the least b and the factor q/(q + b). If a lower bound kept only the kernel calculation and assigned it to R, what would it predict?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>There are three, two and one entries at depths one, two and three. Multiply the squared errors by 8⁶ before adding.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The numerator after clearing denominators is 3·4096 + 2·64 + 1 = 12417. Divide by 4·8⁶ for the relative square. Here b = 9 and the factor is 1/4. The squared error is below one, so the kernel argument forces rank four for Z + G. Assigning that conclusion to Z contradicts its rank one.</p>
+<p class="answer-note">Uniform small norm is compatible with growing denominators. The next comparison controls their growth relative to the congruence requirement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">OpenAI · Arithmetic tensor geometry, identity blocks and Theorem 2.1</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a></p>
+<div class="book-links">
+
+<a href="hide-a-direction-in-a-denominator.html">Previous · 867 · Can rank one imitate two independent labels?</a>
+<a href="pass-from-a-cut-to-a-rate.html">Next · 869 · Which limit follows from just one cut?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (r,q) {
+  const step=178/r,b=q*(r-1);
+  let num=0,s=experiment.label(200,24,"Powers of two in Z");
+  for(let i=0;i<r;i++)for(let j=0;j<r;j++){
+   const exp=q*(j-i);
+   if(exp<0)num+=4**(exp+b);
+   s+=experiment.label(200+(j-(r-1)/2)*step,134+(i-(r-1)/2)*step,experiment.signed(exp),exp>0?experiment.rust:exp<0?experiment.green:experiment.ink);
+  }
+  return {message:"Bits "+b+". Scaled squared error "+num+". Rank lost "+(r-1)+".",svg:s};
+});
+</script>
+</body>
+</html>

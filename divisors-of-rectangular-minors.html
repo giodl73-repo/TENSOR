@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>871 · What replaces the determinant of a rectangular matrix? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-88">Volume IX</a>
+<a href="curriculum.html#unit-88">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 871 · Recover a matrix comparison at every scale</p>
+<h1>What replaces the determinant of a rectangular matrix?</h1>
+<p>A rectangular matrix has no single determinant. A square matrix can have determinant zero while carrying several independent columns. Which integer still accounts for all their divisibility?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-prime-loss.html#determinantal-divisor">Determinantal divisors</a></p>
+<p>Take a nonzero integer matrix of rational rank r. The <a href="concepts/book-adelic-loss.html#smith-data">Smith normal form</a> theorem permits integral row and column operations with integral inverses, giving positive diagonal factors d₁ through dᵣ with each dividing the next and zeros elsewhere. We will use existence and prove the rule for reading its factors from minors.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The third row is the sum of the first two and the last column repeats the first. Keep one pair of independent rows. What new minor sizes can either redundancy create?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three rows in four columns</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">C</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">D</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">two</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">three</text>
+<rect x="90.6" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="164.2" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="237.8" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="311.4" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The third row is the sum of the first two and the last column repeats the first. Keep one pair of independent rows. What new minor sizes can either redundancy create?</figcaption>
+</figure>
+<h2>What do the order k minors remember?</h2>
+<p class="math" data-tex-display="\Delta_k=d_1d_2\cdots d_k" style="--fit:13.66cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msub><mi>d</mi><mn>2</mn></msub><mo>⋯</mo><msub><mi>d</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_k=d_1d_2\cdots d_k</annotation></semantics></math></span></p>
+<p>Show that adding an integer multiple of a row to another can only produce minors that are integer combinations of old ones. Reverse the operation. Then use the divisibility chain on the diagonal.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A minor missing the changed row stays fixed. If it contains both rows, the extra determinant has repeated rows and vanishes. With just the changed row, expansion adds a signed multiple of another old minor. Swaps and sign changes rearrange minors up to sign. Columns obey the same rules. Hence the original gcd divides every new minor. Reversibility gives equality of gcds.</p>
+<p>On the diagonal the first k factors give one minor. Any other nonzero one uses k indices in increasing order. Its jth index is at least j, so dⱼ divides the corresponding factor. This proves the formula. For the displayed matrix the <a href="concepts/book-proof-tools.html#rank-one-minors">order two minors</a> already include 12. Redundancies produce zero or signed repeats, so Δ₂ = 12 and Δ₁ = 2.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Zero minors impose no further restriction on a common divisor. Moving from the second gcd to the second Smith factor requires division." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the surviving divisors</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">entries</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">gcd</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two rows</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">12</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">gcd</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">divide</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">second is 6</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">12 by 2</text>
+</svg>
+<figcaption>Zero minors impose no further restriction on a common divisor. Moving from the second gcd to the second Smith factor requires division.</figcaption>
+</figure>
+</details>
+<p class="reason">The largest nonzero determinantal divisor controls the sum of all prime orders in the Smith list. A single nonzero minor can also bound it above using the norm of the original matrix.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use rows (6,12,0), (0,18,18) and (6,30,18). Find the rank, both positive Smith factors and the ranks after reduction at two, three and five. Give a reason why dividing all entries by six first would change the question.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the last row with the first two. Take the gcd of the three minors from those two rows, then divide by the gcd of all entries.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The rank is two. The minors from the first two rows are 108,108,216, and the others repeat up to sign. The gcd of the entries is six, giving Smith factors 6 and 18. At two and three the rank is zero, at five it is two. Dividing by six would leave a unit entry and change both exceptional reductions.</p>
+<p class="answer-note">All these gcds concern the integer lattice. Arbitrary rational row operations preserve rational rank while changing the lattice and the prime data.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1602.00166#page=3">Richard Stanley · Smith Normal Form in Combinatorics, Theorem 2.4 on gcds of minors</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=1">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, opening matrix inequality</a></p>
+<div class="book-links">
+<a href="unimodular-diagonal.html">Review · 472 · How do you expose divisibility without changing it?</a>
+<a href="workshop-change-the-base.html">Previous · 870 · Workshop · Defend the bound at a different prime</a>
+<a href="count-all-primes-in-one-minor.html">Next · 872 · Can a single minor pay for every prime?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

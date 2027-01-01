@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>848 · How does the degree-nine equation change under three basis maps? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="convolution-book.html#unit-85">Volume IX</a>
+<a href="curriculum.html#unit-85">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume IX · Lesson 848 · Prove the tensor rank of the determinant</p>
+<h1>How does the degree-nine equation change under three basis maps?</h1>
+<p>Scale one basis vector by two. How many times should a degree-nine detector register the change? The exterior square appears on the output side while an inverse appears on the input side. Both count.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-determinant-rank.html#relative-wedge-invariant">Transformation law of the wedge determinant</a></p>
+<p>Write g,h,k for invertible changes acting on A,B,C over C. Let T′ = (g⊗h⊗k)T. For the <a href="concepts/book-determinant-rank.html#koszul-flattening-three">wedge map</a>, precompose the covector by h and apply g⁻¹ to the other input. Postcompose the output by k on C and by Λ²g on the wedge. Write h*φ for φ composed with h.</p>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-label="Try a pure input tensor. After the final action, g applied to the second wedge vector undoes the initial inverse. The first wedge vector still carries g." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow an input</text>
+<rect x="15" y="50" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="76" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">φ and x</text>
+<rect x="257" y="50" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="76" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">h*φ and g⁻¹x</text>
+<line x1="151" y1="78" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="82.97" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="73.03" x2="249" y2="78" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="69" font-size="16" fill="#133830" text-anchor="middle">before K</text>
+<rect x="15" y="104" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="130" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">c and wedge</text>
+<rect x="257" y="104" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="130" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">k and Λ²g</text>
+<line x1="151" y1="132" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="136.97" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="127.03" x2="249" y2="132" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="123" font-size="16" fill="#133830" text-anchor="middle">after K</text>
+<rect x="15" y="158" width="128" height="40" rx="5" fill="#d5e9dc"/>
+<text x="79" y="184" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first factor</text>
+<rect x="257" y="158" width="128" height="40" rx="5" fill="#f9deca"/>
+<text x="321" y="184" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">net power 3</text>
+<line x1="151" y1="186" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="190.97" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<line x1="240.32" y1="181.03" x2="249" y2="186" stroke="#48695d" stroke-width="2"/>
+<text x="200" y="177" font-size="16" fill="#133830" text-anchor="middle">both sides</text>
+</svg>
+<figcaption>Try a pure input tensor. After the final action, g applied to the second wedge vector undoes the initial inverse. The first wedge vector still carries g.</figcaption>
+</figure>
+<h2>What happens on taking determinants?</h2>
+<p class="math" data-tex-display="K_{T&#x27;}=(k\otimes\Lambda^2g)K_T(h^*\otimes g^{-1})" style="--fit:7.22cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>K</mi><msup><mi>T</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo>=</mo><mo stretchy="false">(</mo><mi>k</mi><mo>⊗</mo><msup><mi mathvariant="normal">Λ</mi><mn>2</mn></msup><mi>g</mi><mo stretchy="false">)</mo><msub><mi>K</mi><mi>T</mi></msub><mo stretchy="false">(</mo><msup><mi>h</mi><mo>∗</mo></msup><mo>⊗</mo><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K_{T&#x27;}=(k\otimes\Lambda^2g)K_T(h^*\otimes g^{-1})</annotation></semantics></math></span></p>
+<p>Verify the identity on a product. For maps of two three-spaces use det(U⊗V) = (det U)³(det V)³. Show det(Λ²g) = (det g)² by triangularizing g. Track the powers of each determinant, including the sign of the exponent for g⁻¹.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The pure output becomes φ(hb) kc ⊗ (ga∧x), as required. The <a href="concepts/book-tensor-powers.html#exterior-power-map">exterior-square action</a> on an upper triangular matrix has diagonal entries given by the three pair products. Each original diagonal entry appears twice. The Kronecker determinant rule also follows by counting diagonal products.</p>
+<p>The output contributes (det k)³(det g)⁶. The input contributes (det h)³(det g)⁻³, since h* has the same determinant as h. Multiplying gives the desired cube of the product. Every K entry is linear in T, so P is homogeneous of degree nine and nonzero by its value −2 on Δ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The table uses h and k equal to the identity. Scaling a whole leg scales all 27 tensor coordinates. Scaling a single line scales just one slice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Scale one object by t</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">object</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">det g</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">effect on P</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one line</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">t</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">t³</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">two lines</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">t²</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">t⁶</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">whole leg</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">t³</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">t⁹</text>
+</svg>
+<figcaption>The table uses h and k equal to the identity. Scaling a whole leg scales all 27 tensor coordinates. Scaling a single line scales just one slice.</figcaption>
+</figure>
+</details>
+<p class="reason">A polynomial equation vanishing on the fourth secant cone might have additional zeros. The transformation rule will restrict the possible factors so strongly that we can decide the exact zero set.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Apply a swap on the first leg, a diagonal (2,3,1) on the second, and a shear of determinant one on the third to Δ. Compute the new P. Then replace the third map by a diagonal (1/6,1,1) followed by the same shear. Does either operation affect rank?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The two determinant products are −6 and −1. Compare the values of P with that on Δ before drawing any conclusion about rank.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The values are (−6)³·(−2) = 432 and (−1)³·(−2) = 2. Both are nonzero. The tensor rank is five in either case, since the leg maps and their inverses carry products to products. The same reasoning on closures preserves border rank.</p>
+<p class="answer-note">We used active maps on a tensor in fixed coordinates. When describing the same tensor passively in new bases, include the inverse coordinate changes. Both conventions preserve the zero set.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://arxiv.org/pdf/1801.00496#page=4">Siddharth Krishna and Visu Makam · On the tensor rank of the 3 × 3 permanent and determinant, Koszul flattenings</a>
+<a href="https://www.math.uni-konstanz.de/~michalek/NonLinearAlgebra.pdf#page=160">Mateusz Michałek and Bernd Sturmfels · Invitation to Nonlinear Algebra, the degree-nine Strassen invariant</a></p>
+<div class="book-links">
+<a href="wedge-a-single-term.html">Review · 845 · Can a nine-by-nine matrix detect five products?</a>
+<a href="a-kernel-in-characteristic-two.html">Previous · 847 · When does the last unit of rank disappear?</a>
+<a href="no-room-for-a-cubic.html">Next · 849 · Could the degree-nine test have extra zeros?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
