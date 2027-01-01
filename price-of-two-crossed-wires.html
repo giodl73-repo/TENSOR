@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1056 · Can two diagonals replace an angular average? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1056 · Price a shared label in several geometries</p>
+<h1>Can two diagonals replace an angular average?</h1>
+<p>An angle sorter can arrange the four corners of a rectangle in several orders. Before counting any orders, test whether the copy structure itself lets you perform the average exactly.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#gaussian-wire-additivity">Gaussian projection of independent shared bits</a></p>
+<p>Use R = {(x,y,x,y)} with two independent bits. Copy x to A and C, and y to B and D. Each pair separated by a cut contributes rank two. Pairs on the same side contribute rank one. Since matrix rank multiplies on tensor products, the <a href="concepts/book-placed-geometry.html#threshold-rank-integral">logarithmic cut cost</a> is the number of split pairs.</p>
+<figure>
+<svg viewBox="0 0 400 320" role="img" aria-label="Green joins A to C. The dashed segment joins B to D. The crossing is a drawing convention, with no extra site at the intersection." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two independent diagonal copies</text>
+<line x1="72.5" y1="260.62" x2="327.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="69.38" x2="72.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="69.38" x2="72.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="260.62" x2="327.5" y2="69.38" stroke="#08614e" stroke-width="4"/>
+<line x1="327.5" y1="260.62" x2="72.5" y2="69.38" stroke="#a44320" stroke-width="4" stroke-dasharray="5 4"/>
+<circle cx="72.5" cy="260.62" r="6" fill="#133830"/>
+<text x="52.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="327.5" cy="260.62" r="6" fill="#133830"/>
+<text x="347.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="327.5" cy="69.38" r="6" fill="#133830"/>
+<text x="347.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<circle cx="72.5" cy="69.38" r="6" fill="#133830"/>
+<text x="52.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<text x="200" y="289.62" font-size="16" fill="#48695d" text-anchor="middle">4</text>
+<text x="347.5" y="171" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+</svg>
+<figcaption>Green joins A to C. The dashed segment joins B to D. The crossing is a drawing convention, with no extra site at the intersection.</figcaption>
+</figure>
+<h2>What is the expected length of a projection?</h2>
+<p class="math" data-tex-display="\mathbb E|g\cdot v|=\sqrt{2/\pi}\,\|v\|" style="--fit:11.29cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mi mathvariant="normal">∣</mi><mi>g</mi><mo>⋅</mo><mi>v</mi><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>π</mi></mrow></msqrt><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\mathbb E|g\cdot v|=\sqrt{2/\pi}\,\|v\|</annotation></semantics></math></span></p>
+<p>Let g have independent standard normal coordinates. For a segment vector v, compute the variance of its scalar projection. Integrate the indicators of split pairs over thresholds and use the Gaussian cut theorem with factor √(2π)/2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The centered normal projection has variance equal to the sum of squared coordinates of v. Its absolute mean is therefore the standard normal absolute mean times the length. For a fixed projection a pair is split exactly on the threshold interval between its two images. Overlaps count once for each split pair.</p>
+<p>Averaging and multiplying by the normalization leaves the Euclidean length of each segment. The two diagonals each have length √(16 + 9) = 5, hence total 10. Moving the labels to the vertical sides instead gives 3 + 3 = 6.</p>
+<figure>
+<svg viewBox="0 0 400 320" role="img" aria-label="The point set is the same. Coordinates A and C now share the left side. B and D share the right side. The assignment changes the price." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Place the copies on the sides</text>
+<line x1="72.5" y1="260.62" x2="327.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="69.38" x2="72.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="69.38" x2="72.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="260.62" x2="72.5" y2="69.38" stroke="#08614e" stroke-width="4"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#a44320" stroke-width="4" stroke-dasharray="5 4"/>
+<circle cx="72.5" cy="260.62" r="6" fill="#133830"/>
+<text x="52.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="327.5" cy="260.62" r="6" fill="#133830"/>
+<text x="347.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="327.5" cy="69.38" r="6" fill="#133830"/>
+<text x="347.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<circle cx="72.5" cy="69.38" r="6" fill="#133830"/>
+<text x="52.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="289.62" font-size="16" fill="#48695d" text-anchor="middle">4</text>
+<text x="347.5" y="171" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+</svg>
+<figcaption>The point set is the same. Coordinates A and C now share the left side. B and D share the right side. The assignment changes the price.</figcaption>
+</figure>
+</details>
+<p class="reason">The two projected lengths need no independence assumption. What if the second bit is replaced by the sum of the two inputs at one corner? That changes a rank but may leave the average untouched.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use a rectangle of width six and height eight. Price diagonal, vertical and horizontal pairing. If both labels travel along the same segment of length six, how much does their overlap save?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each label travels independently. Projected length contributions add by linearity of the integral.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Diagonal pairing costs 2·10 = 20. Vertical pairing costs 16 and horizontal pairing 12. Two labels on the same segment cost 12, with zero saving. Across a cut of that segment the rank is four.</p>
+<p class="answer-note">Independent labels still require two bits even when their paths coincide. Collapsing the two labels into one would change the tensor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">OpenAI · Arithmetic tensor geometry, shared labels and placements</a></p>
+
+<div class="book-links">
+<a href="the-price-between-neighbors.html">Review · 1054 · Can a Gaussian integral become three multiplications?</a>
+<a href="cheapest-order-of-four-sites.html">Previous · 1055 · Which of twenty-four orders should we buy?</a>
+<a href="a-rank-that-no-line-can-see.html">Next · 1057 · Can a rank change be invisible from every direction?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 ## Earlier lessons and the research comparison
 
-The [seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–VIII. Each addition sits inside an existing answer. Start with the independent question on the page and open the source comparison after the calculation. The reading itself is optional.
+The [source seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–VIII. Each addition sits inside an existing answer. Start with the independent question on the page and open the source comparison after the calculation. The reading itself is optional.
 
 - In [33](frobenius.html), [34](frobenius-orbits.html) and [105](trace-of-a-square.html), identify the degree of a returning orbit and the extra mixed term in a symmetric square. Ask why the trace changes when the point count stays at eight.
 - In [92](shared-bit.html), [192](a-wire-across-a-cut.html) and [480](workshop-two-local-questions.html), change the placement, the cut or the unit of cost one at a time. Listen for the base of the logarithm and the kind of quantity being bounded.
@@ -10,6 +10,29 @@ The [seminar](openai-math.html#seminar) builds on 70 lessons across Volumes I–
 - In [599](a-local-claim-in-the-source.html), [656](why-the-one-twist-divides.html) and [789](from-an-indexed-list-to-a-system.html), trace the coefficient prime, the weight and the degree-zero test across files. For [798](two-forms-two-global-outcomes.html), identify the input that forces a single cuspidal output when it exists.
 
 Editorial scores were retained after rechecking the additions against their cited sources. A classroom test should ask a learner to make a second comparison without being told which clause to read. Record the answer, the chosen line range and any extra premise they supplied. Specialist review of the source interpretations remains open.
+
+## Volume XI and the Synthesis path
+
+In the [opening problem](two-curves-one-archive.html), ask for both possible counts before introducing a second instrument. Give a student who proposes another even extension the two lists of roots. Have them write down what changes after raising each root to the fourth power. Then change to the swap. Can they explain a failure that persists even with all four coefficients?
+
+At [1100](workshop-defend-the-probes.html), record the choice of probes before handing over the observations. Score the calibration, independence of the questions, forecast and scope separately. Use [the new exam](output/pdf/defend-the-probes.pdf) for transfer. A week later, change one question to a redundant one and listen for the reason the strategy now fails. A second instructor can use the [oral exam](docs/proposals/grand-unified-seminar.html#exam) to compare judgments.
+
+The editorial mean is 30.32/32. Forty-four pages scored 31, forty-four scored 30 and twelve scored 29. The twelve follow-up tasks below come from the [reviewed scorecards](lesson-scores.json). Record a first attempt before offering a hint. These are planned observations. No learner outcomes have been collected.
+
+| Lesson | What to test first |
+| --- | --- |
+| [1003](two-ways-to-sign-a-twist.html) | Ask whether a quiet prime could still carry a negative sign. |
+| [1009](the-sentence-we-can-defend.html) | Check whether a student can locate the global quantifier in both source texts. |
+| [1014](one-quadratic-step.html) | Have a partner check the irreducibility of the cubic before using its norm. |
+| [1017](framed-divisor-product.html) | Ask why the formal infinite product has finite coefficient calculations. |
+| [1026](push-the-signs-through-multiplication.html) | Request the theorem input separately from the finite calculation. |
+| [1046](which-logarithm-of-the-product.html) | Have a student state exactly where continuity and connectedness are used. |
+| [1052](count-the-cut-blocks.html) | Ask whether any division in the coefficient field entered the rank proof. |
+| [1070](workshop-three-nested-cuts.html) | Use the twelve-copy exercise and score ranks separately from exponent counts. |
+| [1072](one-proof-for-every-integer-trace.html) | Test the same claim on an odd trace power. |
+| [1076](what-does-evaluation-prove.html) | Have the learner add a degree bound appropriate to a given field size. |
+| [1088](when-the-headers-match.html) | Explain the difference between a matched header and a checked dependency graph. |
+| [1089](what-the-axiom-report-counts.html) | Ask whether an empty report supplies a certificate for the premise. |
 
 ## Volume X and the research path
 

@@ -24,13 +24,14 @@ def options(description, filename):
 
 
 class Exam:
-    def __init__(self, fonts, output, volume, number, title, subject, parts=4):
+    def __init__(self, fonts, output, volume, number, title, subject, parts=4, imprint=None):
         for family, name in (("Body", "segoeui"), ("Bold", "segoeuib"), ("Title", "georgiab")):
             pdfmetrics.registerFont(TTFont(family, str(fonts / (name + ".ttf"))))
         output.parent.mkdir(parents=True, exist_ok=True)
         self.doc = Canvas(str(output), pagesize=letter, invariant=1, lang="en-US")
         self.doc.setTitle(f"{title} | TENSOR · Volume {volume}")
-        self.doc.setAuthor("TENSOR / RADIX")
+        self.doc.setAuthor(imprint or "TENSOR / RADIX")
+        self.imprint = imprint or "RADIX   /   TENSOR"
         self.doc.setSubject(subject)
         self.header = f"TENSOR    /    {volume}     +     WORKSHOP {number}"
         self.title = title
@@ -74,7 +75,7 @@ class Exam:
         self.label(LEFT, 87, title, 26, "Title")
         self.label(LEFT, 110, subtitle, 11.3)
         self.rule(748)
-        self.label(LEFT, 767, f"RADIX   /   TENSOR    ·    {self.title}", 9.3, "Bold", GREEN)
+        self.label(LEFT, 767, f"{self.imprint}    ·    {self.title}", 9.3, "Bold", GREEN)
         self.label(526, 767, f"{self.n}   /   {2*self.parts}", 9.3, "Bold", RUST)
         self.y = 130
 

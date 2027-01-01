@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1079 · Can Lean recount the points at seventeen? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1079 · Translate a local calculation into a precise statement</p>
+<h1>Can Lean recount the points at seventeen?</h1>
+<p>The earliest formal theorem started by accepting a count of twenty. Remove that assumption. Check both curves at seventeen directly from their equations and find the part of the argument that still takes place on paper.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#finite-count-certificate">A kernel-checked finite point census</a></p>
+<p>Use <code>List.range p</code> for residues zero through p − 1. At every x the <code>filter</code> keeps exactly those y satisfying a congruence. <code>flatMap</code> concatenates those lists and <code>length</code> counts entries even when equal y values came from different x positions. Here the <a href="concepts/book-local-predicates.html#signed-count-type">choice of number type</a> affects the equation itself.</p>
+<figure>
+<svg viewBox="0 0 400 305" role="img" aria-label="For d = 11 the first two positive x columns both contain two points. Each vertical slice becomes one filtered list. The point at infinity has to be handled separately." font-family="system-ui, sans-serif">
+<rect x="91.14" y="17" width="11.21" height="255" rx="5" fill="#f9deca"/>
+<rect x="105.89" y="17" width="11.21" height="255" rx="5" fill="#f9deca"/>
+<line x1="82" y1="24" x2="82" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="262" x2="320" y2="262" stroke="#bdcfc0" stroke-width="1"/>
+<text x="82" y="290" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<text x="62" y="267" font-size="14" fill="#133830" text-anchor="middle">0</text>
+<line x1="96.75" y1="24" x2="96.75" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="247.25" x2="320" y2="247.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="111.5" y1="24" x2="111.5" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="232.5" x2="320" y2="232.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="111.5" y="290" font-size="14" fill="#a44320" text-anchor="middle">2</text>
+<text x="62" y="237.5" font-size="14" fill="#133830" text-anchor="middle">2</text>
+<line x1="126.25" y1="24" x2="126.25" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="217.75" x2="320" y2="217.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="141" y1="24" x2="141" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="203" x2="320" y2="203" stroke="#bdcfc0" stroke-width="1"/>
+<text x="141" y="290" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<text x="62" y="208" font-size="14" fill="#133830" text-anchor="middle">4</text>
+<line x1="155.75" y1="24" x2="155.75" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="188.25" x2="320" y2="188.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="170.5" y1="24" x2="170.5" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="173.5" x2="320" y2="173.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="170.5" y="290" font-size="14" fill="#133830" text-anchor="middle">6</text>
+<text x="62" y="178.5" font-size="14" fill="#133830" text-anchor="middle">6</text>
+<line x1="185.25" y1="24" x2="185.25" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="158.75" x2="320" y2="158.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="144" x2="320" y2="144" stroke="#bdcfc0" stroke-width="1"/>
+<text x="200" y="290" font-size="14" fill="#133830" text-anchor="middle">8</text>
+<text x="62" y="149" font-size="14" fill="#133830" text-anchor="middle">8</text>
+<line x1="214.75" y1="24" x2="214.75" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="129.25" x2="320" y2="129.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="229.5" y1="24" x2="229.5" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="114.5" x2="320" y2="114.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="229.5" y="290" font-size="14" fill="#133830" text-anchor="middle">10</text>
+<text x="62" y="119.5" font-size="14" fill="#133830" text-anchor="middle">10</text>
+<line x1="244.25" y1="24" x2="244.25" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="99.75" x2="320" y2="99.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="259" y1="24" x2="259" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="85" x2="320" y2="85" stroke="#bdcfc0" stroke-width="1"/>
+<text x="259" y="290" font-size="14" fill="#133830" text-anchor="middle">12</text>
+<text x="62" y="90" font-size="14" fill="#133830" text-anchor="middle">12</text>
+<line x1="273.75" y1="24" x2="273.75" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="70.25" x2="320" y2="70.25" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="288.5" y1="24" x2="288.5" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="55.5" x2="320" y2="55.5" stroke="#bdcfc0" stroke-width="1"/>
+<text x="288.5" y="290" font-size="14" fill="#133830" text-anchor="middle">14</text>
+<text x="62" y="60.5" font-size="14" fill="#133830" text-anchor="middle">14</text>
+<line x1="303.25" y1="24" x2="303.25" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="40.75" x2="320" y2="40.75" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="318" y1="24" x2="318" y2="264" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="80" y1="26" x2="320" y2="26" stroke="#bdcfc0" stroke-width="1"/>
+<text x="318" y="290" font-size="14" fill="#133830" text-anchor="middle">16</text>
+<text x="62" y="31" font-size="14" fill="#133830" text-anchor="middle">16</text>
+<text x="350" y="268" font-size="18" fill="#08614e" text-anchor="middle">x</text>
+<text x="43" y="24" font-size="18" fill="#08614e" text-anchor="middle">y</text>
+<circle cx="82" cy="262" r="4.72" fill="#08614e"/>
+<circle cx="96.75" cy="203" r="4.72" fill="#a44320"/>
+<circle cx="96.75" cy="70.25" r="4.72" fill="#a44320"/>
+<circle cx="111.5" cy="232.5" r="4.72" fill="#a44320"/>
+<circle cx="111.5" cy="40.75" r="4.72" fill="#a44320"/>
+<circle cx="126.25" cy="232.5" r="4.72" fill="#08614e"/>
+<circle cx="126.25" cy="40.75" r="4.72" fill="#08614e"/>
+<circle cx="155.75" cy="144" r="4.72" fill="#08614e"/>
+<circle cx="155.75" cy="129.25" r="4.72" fill="#08614e"/>
+<circle cx="170.5" cy="262" r="4.72" fill="#08614e"/>
+<circle cx="244.25" cy="262" r="4.72" fill="#08614e"/>
+<circle cx="259" cy="232.5" r="4.72" fill="#08614e"/>
+<circle cx="259" cy="40.75" r="4.72" fill="#08614e"/>
+<circle cx="288.5" cy="144" r="4.72" fill="#08614e"/>
+<circle cx="288.5" cy="129.25" r="4.72" fill="#08614e"/>
+<circle cx="303.25" cy="144" r="4.72" fill="#08614e"/>
+<circle cx="303.25" cy="129.25" r="4.72" fill="#08614e"/>
+<circle cx="318" cy="247.25" r="4.72" fill="#08614e"/>
+<circle cx="318" cy="26" r="4.72" fill="#08614e"/>
+</svg>
+<figcaption>For d = 11 the first two positive x columns both contain two points. Each vertical slice becomes one filtered list. The point at infinity has to be handled separately.</figcaption>
+</figure>
+<h2>Can we avoid subtraction before reduction?</h2>
+<p class="math" data-tex-display="y^2+d^2x\equiv x^3\pmod p" style="--fit:8.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mi>x</mi><mo>≡</mo><msup><mi>x</mi><mn>3</mn></msup><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y^2+d^2x\equiv x^3\pmod p</annotation></semantics></math></span></p>
+<p>Try x = 1 on the second curve. Compare with subtracting 121 from 1 as natural numbers and then reducing. Identify exactly what the extra one in the program certifies.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At x = 1 the correct residue for y² is −120 = 16 modulo seventeen, giving y = 4 or 13. Truncated subtraction gives zero and would count a single y. The addition form avoids that mistake. The direct loop gives 15 and 19 affine pairs for d = 1 and 11.</p>
+<p>Homogenizing the cubic gives Y²Z = X³ − d²XZ². At Z = 0 only [0:1:0] remains. The program adds one by definition. The kernel checks the resulting counts, while the projective calculation explains why this definition represents the curves. The recursion setting changes how deeply this finite computation can reduce.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The addition of one changes each trace by the same amount. Forgetting infinity would destroy the opposite-sign relation." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare both definitions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">step</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">d = 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">d = 11</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">affine pairs</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">19</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">projective</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">16</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">20</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">trace</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>The addition of one changes each trace by the same amount. Forgetting infinity would destroy the opposite-sign relation.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def pointCount (p d : Nat) : Nat :=
+  let field := List.range p
+  1 + (field.flatMap fun x =&gt;
+    field.filter fun y =&gt; (y*y + d*d*x) % p == (x*x*x) % p).length
+
+set_option maxRecDepth 4096 in
+theorem atSeventeen : pointCount 17 1 = 16 ∧ pointCount 17 11 = 20 := by
+  decide +kernel</code></pre>
+</details>
+<p class="reason">We now have a checked finite count and a signed trace. A cubic permutation supplies the last piece of the local probe.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At five use d = 1. Give the five column lengths, the count returned by the algorithm and the integer trace. Would the same program reject a composite modulus?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The squares modulo five are 0, 1 and 4. The definition takes two natural numbers and has no primality argument.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The lengths are 1, 1, 2, 2, 1. They add to seven, giving eight with infinity. The trace is 6 − 8 = −2. A composite input still runs through a residue ring. The elliptic curve interpretation over a prime field requires separate hypotheses.</p>
+<p class="answer-note">A kernel-checked enumeration is meaningful only after verifying that the finite domain and the extra terms implement the intended count.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/">Theorem Proving in Lean 4 · Axioms and computation</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-curves-one-archive.html">Review · 1001 · Which count did the archive lose?</a>
+<a href="unit-circle-without-rounding.html">Previous · 1078 · Can an integer certify a unit-circle test?</a>
+<a href="workshop-check-a-probe-in-lean.html">Next · 1080 · Workshop · Can the proof checker identify the label?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

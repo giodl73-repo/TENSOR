@@ -12,7 +12,8 @@ from fractions import Fraction as Q
 from html.parser import HTMLParser
 from itertools import permutations, product
 
-from check_lessons import Curriculum, ROOT
+from check_lessons import Curriculum, LESSONS, ROOT
+from check_synthesis import synthesis_examples
 
 
 def dot(v, w):
@@ -3413,7 +3414,8 @@ def verify():
     central_order_examples(check)
     reading_examples(check)
     quartic_examples(check)
-    missing = set(range(1, 1001)) - findings.keys()
+    synthesis_examples(check)
+    missing = set(range(1, LESSONS + 1)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
     if errors:

@@ -4,7 +4,7 @@ Choose the last workshop you finished. Try the question at the top of the
 next book before revisiting earlier lessons. Each section includes a short
 path, a teaching plan and a fresh case with a separate key.
 
-[400](#returning-from-lesson-400) · [500](#returning-from-lesson-500) · [600](#returning-from-lesson-600) · [700](#returning-from-lesson-700) · [800](#returning-from-lesson-800) · [900](#returning-from-lesson-900)
+[400](#returning-from-lesson-400) · [500](#returning-from-lesson-500) · [600](#returning-from-lesson-600) · [700](#returning-from-lesson-700) · [800](#returning-from-lesson-800) · [900](#returning-from-lesson-900) · [1000](#returning-from-lesson-1000) · [1100](#returning-from-lesson-1100)
 
 ## Returning from lesson 400
 
@@ -25,7 +25,7 @@ Use the [ten Volume V workshops](https://giodl73-repo.github.io/TENSOR/instructo
 - In [lesson 597](https://giodl73-repo.github.io/TENSOR/an-even-zero-at-forty-one.html), vary the cutoff for a count of triples. Try changing 41 to 17. Explain how the two curves can have the same reflection sign when only one central value vanishes.
 - In [lesson 599](https://giodl73-repo.github.io/TENSOR/a-local-claim-in-the-source.html), compare the exact local calculation with the quantifier in the pinned `gln` definition. Decide what a change at one omitted prime could affect.
 
-The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](../output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](../roadmap.md#ten-volumes-and-the-question-that-joins-them) shows how this question returns in the final book.
+The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](../output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](../roadmap.md#eleven-volumes-and-the-question-that-joins-them) shows how this question returns in Volume X.
 
 ## Returning from lesson 600
 
@@ -35,7 +35,7 @@ The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#loc
 - In [652–655](https://giodl73-repo.github.io/TENSOR/a-class-at-all-levels.html) compare the reduction maps and a product calculation with the pinned `gln` source. In [unit 66](https://giodl73-repo.github.io/TENSOR/geometry-book.html#unit-66) identify which theorem a proposed matrix still needs.
 - In [lesson 695](https://giodl73-repo.github.io/TENSOR/remove-the-determinant-line.html) change the field and the operation. Predict which sum will stay at −3 before using the controls. In [workshop 700](https://giodl73-repo.github.io/TENSOR/workshop-delete-a-setting.html) remove one smooth setting and find the extra factor.
 
-Use the [ten instructor prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#geometry-workshops) and print [Defend the family](../output/pdf/defend-the-family.pdf). Give students pages 1–4 and reserve pages 5–8 for the key. The [roadmap](../roadmap.md#ten-volumes-and-the-question-that-joins-them) connects the geometry to the question of which two eigenvalues to compare.
+Use the [ten instructor prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#geometry-workshops) and print [Defend the family](../output/pdf/defend-the-family.pdf). Give students pages 1–4 and reserve pages 5–8 for the key. The [roadmap](../roadmap.md#eleven-volumes-and-the-question-that-joins-them) connects the geometry to the question of which two eigenvalues to compare.
 
 ## Returning from lesson 700
 
@@ -69,8 +69,20 @@ Try [workshop 1000](https://giodl73-repo.github.io/TENSOR/workshop-defend-the-qu
 
 ## Returning from lesson 1000
 
-Try [the proposed seminar](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html).
-Can a point count over a larger field tell you less than the count over
-a smaller one? Bring a pair of curves to the first meeting.
+Open [lesson 1001](https://giodl73-repo.github.io/TENSOR/two-curves-one-archive.html). The quadratic count at 17 is 320.
+Which two counts over the base field are possible? Bring both candidates
+to your next meeting. Agree on a test before looking at the next observation.
+
+- Take the [48-lesson Synthesis path](https://giodl73-repo.github.io/TENSOR/synthesis-path.html) in twelve stops, or follow the [ten units](https://giodl73-repo.github.io/TENSOR/synthesis-book.html) in full. In units 108 and 109, compare your claims with [twenty Lean proofs](../proofs/Seminar.lean).
+- Teach the opening unit in [ten oral meetings](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html). Give one person the data and let the other choose an observation. Swap after the [oral exam](https://giodl73-repo.github.io/TENSOR/docs/proposals/grand-unified-seminar.html#exam).
+- [Open Level 21](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-21). If you earned Black Belt in the original campaign, keep that character for the next four stripes. You can also practice the new challenges in any order.
+
+## Returning from lesson 1100
+
+Keep your [workshop prediction](https://giodl73-repo.github.io/TENSOR/workshop-defend-the-probes.html) covered while
+a partner changes one calibration. Is your chosen pair of tests still useful?
+Try [Defend the probes](../output/pdf/defend-the-probes.pdf) with fresh data.
+Use pages 1–4 for the student and pages 5–8 for marking. The [ten teaching
+prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#synthesis-workshops) help pinpoint which step to revisit.
 
 [Course home](https://giodl73-repo.github.io/TENSOR/) · [Choose a book](../README.md#choose-a-book)

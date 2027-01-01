@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1058 · What is the price of exposing one partition? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-8">Synthesis path · 31 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1054 · Can a Gaussian integral become three multiplications?" href="the-price-between-neighbors.html#synthesis-track">Previous · 1054</a>
+<a aria-label="Next on the Synthesis path · 1060 · Workshop · How much does a third symbol cost?" href="workshop-price-a-ternary-sum.html#synthesis-track">Next · 1060</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1058 · Price a shared label in several geometries</p>
+<h1>What is the price of exposing one partition?</h1>
+<p>The same two tensors have just agreed at price ten. Swap the upper corners. Show that the new difference is two by computing one extra bit over the angles that can see it.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#rectangle-separation-gap">The separation interval between projected pairs</a></p>
+<p>Use A = (0,0), C = (0,h), B = (w,0), D = (w,h). The only differing partition is <a href="concepts/book-tensor-placements.html#invisible-diagonal-cut">AC versus BD</a>. Project by g = (u,v). The left pair projects to 0 and hv. The right projects to wu and wu + hv, a translate of the same interval.</p>
+<figure>
+<svg viewBox="0 0 400 320" role="img" aria-label="A vertical threshold can now isolate the green pair. A horizontal threshold splits both pairs instead. Only the first type exposes the extra bit." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The special pairs become sides</text>
+<line x1="72.5" y1="260.62" x2="327.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="69.38" x2="72.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="69.38" x2="72.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="260.62" x2="72.5" y2="69.38" stroke="#08614e" stroke-width="4"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#a44320" stroke-width="4" stroke-dasharray="5 4"/>
+<circle cx="72.5" cy="260.62" r="6" fill="#133830"/>
+<text x="52.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="327.5" cy="260.62" r="6" fill="#133830"/>
+<text x="347.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="327.5" cy="69.38" r="6" fill="#133830"/>
+<text x="347.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<circle cx="72.5" cy="69.38" r="6" fill="#133830"/>
+<text x="52.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="289.62" font-size="16" fill="#48695d" text-anchor="middle">4</text>
+<text x="347.5" y="171" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+</svg>
+<figcaption>A vertical threshold can now isolate the green pair. A horizontal threshold splits both pairs instead. Only the first type exposes the extra bit.</figcaption>
+</figure>
+<h2>How long is the visible interval?</h2>
+<p class="math" data-tex-display="G=(|wu|-|hv|)_+" style="--fit:11.57cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>w</mi><mi>u</mi><mi mathvariant="normal">∣</mi><mo>−</mo><mi mathvariant="normal">∣</mi><mi>h</mi><mi>v</mi><mi mathvariant="normal">∣</mi><msub><mo stretchy="false">)</mo><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">G=(|wu|-|hv|)_+</annotation></semantics></math></span></p>
+<p>Here the positive part clips negative inputs to zero. Prove the gap formula, then average it for independent standard normal u,v. Use max of |a| and |b| equal to (|a+b| + |a−b|)/2.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The projected intervals have length |hv| and their starting positions differ by |wu|. A gap exists precisely when the shift is larger. Write G as max(|wu|,|hv|) − |hv|. Both wu + hv and wu − hv are centered normal with variance w² + h².</p>
+<p>Multiplying the mean by √(2π)/2 gives √(w² + h²) − h. The repeated pairs cost 2h. The sum tensor has one extra bit across this gap and therefore costs h + √(w² + h²). At w = 4, h = 3 the two prices are 6 and 8.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="These three directions illustrate the gap function. The Gaussian average used the exact normal projection identity, independent of an angular grid." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three individual projections</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">u,v</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">shift</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">length</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">gap</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1,0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1,1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0,1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>These three directions illustrate the gap function. The Gaussian average used the exact normal projection identity, independent of an angular grid.</figcaption>
+</figure>
+<div class="lab">
+<h3>Open a gap</h3>
+<p>Increase width while holding height fixed. Compare the added price with a full extra copy across the width.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Width<select>
+<option value="4">4</option><option value="0">0</option><option value="3">3</option><option value="5">5</option><option value="12">12</option>
+</select></label>
+<label>Height<select>
+<option value="3">3</option><option value="5">5</option><option value="12">12</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Sum 8.00, repeated 6.00, extra 2.00.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Sum 8.00, repeated 6.00, extra 2.00." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Prices in hundredths</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Sum</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">800</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Repeated</text>
+<line x1="165" y1="189.5" x2="282.75" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="289.75" y="195.5" fill="#a44320" font-size="17" text-anchor="start">600</text>
+</svg>
+<figcaption>Prices are rounded to two decimals in the message. The bars show hundredths of a bit times distance.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The price difference is a distance defect. It detects an invisible partition once the layout changes. Next invert this formula and test how reliable the recovered width is.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take w = 5 and h = 12. Give the two prices and the gap at g = (2,−1). Can a vanishing gap in this direction coexist with a strictly positive price difference?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The projected shift has length ten. Compare it with twelve, then use the 5,12,13 triangle for the average.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The two prices are 24 and 25. The gap is max(10 − 12,0) = 0 for the chosen direction. The averaged difference is 13 − 12 = 1.</p>
+<p class="answer-note">One observation with zero contrast cannot rule out information from other directions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+
+<div class="book-links">
+
+<a href="a-rank-that-no-line-can-see.html">Previous · 1057 · Can a rank change be invisible from every direction?</a>
+<a href="recover-a-rectangle-from-two-prices.html">Next · 1059 · Do two prices determine the rectangle?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (w,h) {
+  const total=h+Math.hypot(w,h), pair=2*h;
+  return {message:"Sum " + total.toFixed(2) + ", repeated " + pair.toFixed(2) + ", extra " + (total-pair).toFixed(2) + ".",
+   svg:experiment.bars("Prices in hundredths",[["Sum",Math.round(total*100)],["Repeated",pair*100]])};
+});
+</script>
+</body>
+</html>

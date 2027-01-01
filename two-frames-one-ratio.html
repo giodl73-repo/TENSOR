@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1012 · How many choices survive a change of frame? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-3">Synthesis path · 12 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1011 · Which point did the modification use?" href="two-points-one-unmarked-line.html#synthesis-track">Previous · 1011</a>
+<a aria-label="Next on the Synthesis path · 1013 · How does a constant term label a Hecke step?" href="constant-term-of-a-modification.html#synthesis-track">Next · 1013</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-102">Volume XI</a>
+<a href="curriculum.html#unit-102">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1012 · Modify a line bundle with a marked fiber</p>
+<h1>How many choices survive a change of frame?</h1>
+<p>One frame anchors the value at zero. A second frame at infinity could be redundant. Count the possibilities before and after allowing every isomorphism of the underlying line.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-marked-line.html#two-fiber-framing">Two frames on a line bundle</a></p>
+<p>Fix the degree on the projective line over F₅. Identify the <a href="concepts/book-grand-seminar.html#degree-character-line">underlying bundle</a> with the reference O(n∞), which allows pole order n at infinity when n is positive. Use 1 as local frame at zero and tⁿ at infinity. Write a and b for the coordinates of the chosen vectors in these frames. A different identification multiplies both by the same nonzero scalar.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Start with (2,3). Every entry is reduced modulo five. Search for the unique row whose last coordinate is one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four names for the same object</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">scale</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Start with (2,3). Every entry is reduced modulo five. Search for the unique row whose last coordinate is one.</figcaption>
+</figure>
+<h2>What survives every rescaling?</h2>
+<p class="math" data-tex-display="\rho(ca,cb)=\frac{ca}{cb}=\frac ab" style="--fit:11.56cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mi>c</mi><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>c</mi><mi>a</mi></mrow><mrow><mi>c</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow><annotation encoding="application/x-tex">\rho(ca,cb)=\frac{ca}{cb}=\frac ab</annotation></semantics></math></span></p>
+<p>Show that equal ratios suffice for equivalence. Count the classes with two marked fibers, then forget the second frame and count again.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Given (a,b), choose c = 1/b to reach (a/b,1). This is unique, so equal ratios give identical normalized pairs. Each orbit of pairs has four elements. The sixteen pairs form four classes with ratios 1, 2, 3, 4. With one mark any nonzero a scales uniquely to 1. Only one class remains in this degree.</p>
+<p>Tensoring framed lines multiplies their coordinates point by point. The ratio therefore multiplies, even when the degrees of the two inputs differ.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The second marked fiber reveals a relative scale. With neither mark, degree alone already classifies the bundle." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Classes at one degree</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">two marks</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<circle cx="180" cy="66" r="10" fill="#08614e"/>
+<circle cx="209" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">one mark</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">no marks</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The second marked fiber reveals a relative scale. With neither mark, degree alone already classifies the bundle.</figcaption>
+</figure>
+</details>
+<p class="reason">The ratio gives a compact coordinate for the next Hecke calculation. We still have to extract it from a point or a polynomial.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat over F₇ for (3,5), (6,3) and (4,2). Which classes agree? How many classes exist at one degree?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The inverses of 5, 3 and 2 modulo seven are 3, 5 and 4.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The ratios are 9, 30 and 16 before reduction. All reduce to 2. Multiplying the first pair by 2 gives the second. There are six possible nonzero ratios, hence six classes.</p>
+<p class="answer-note">Counting 36 ordered pairs keeps the arbitrary identification with a reference line. The quotient removes its six choices.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0BXJ">The Stacks Project · Picard group of projective space, Lemma 0BXJ</a>
+<a href="https://stacks.math.columbia.edu/tag/01XS">The Stacks Project · Cohomology of projective space, §30.8</a></p>
+
+<div class="book-links">
+
+<a href="two-points-one-unmarked-line.html">Previous · 1011 · Which point did the modification use?</a>
+<a href="constant-term-of-a-modification.html">Next · 1013 · How does a constant term label a Hecke step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

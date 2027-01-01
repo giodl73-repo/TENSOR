@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1052 · Why is a quotient of three sizes a rank? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1052 · Price a shared label in several geometries</p>
+<h1>Why is a quotient of three sizes a rank?</h1>
+<p>You have access to the sizes of a subgroup and two projections, but none of its matrix entries. Can you recover rank over an unspecified field? Prove the counting step used by the preprint before trusting its geometric formula.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#subgroup-cut-blocks">All-one blocks across a subgroup cut</a></p>
+<p>Write (u,v) for the left and right halves of a word. Keep the <a href="concepts/book-tensor-placements.html#four-site-subgroup-tensor">four-site example</a> in mind. Let L₀ consist of u with (u,0) in C and R₀ of v with (0,v) in C. Starting at any compatible pair (u,v), add words from either kernel.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Take a in L₀ and b in R₀. The whole product of the two translated kernels belongs to C. Check the converse by subtracting words." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fill a rectangle</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(u,v)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(u+a,v)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">add (a,0)</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(u,v)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(u,v+b)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">add (0,b)</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(u+a,v)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">full cell</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">add (0,b)</text>
+</svg>
+<figcaption>Take a in L₀ and b in R₀. The whole product of the two translated kernels belongs to C. Check the converse by subtracting words.</figcaption>
+</figure>
+<h2>How many rectangles are there?</h2>
+<p class="math" data-tex-display="r=\frac{\#L\,\#R}{\#C}" style="--fit:21.19cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">#</mi><mi>L</mi><mtext> </mtext><mi mathvariant="normal">#</mi><mi>R</mi></mrow><mrow><mi mathvariant="normal">#</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r=\frac{\#L\,\#R}{\#C}</annotation></semantics></math></span></p>
+<p>Show that two active rows sharing a column have identical sets of partners. Determine the number of distinct row types from the left projection. Why is counting these types sufficient for rank here?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If (u,v) and (u′,v) occur, their difference gives (u − u′,0) in C. Translation by it matches the entire rows. Thus distinct types have disjoint supports and each type is one coset of L₀. Each nonempty block has rank one. There are #L divided by #L₀ types.</p>
+<p>Projection onto R has fibers of size #L₀, so #C = #R times #L₀. Substitution proves the formula. The argument uses only subtraction in the alphabet group and disjoint nonzero vectors over the coefficient field. No division inside that field is needed.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="All rows refer to the four words of the sum tensor. Divide the first two sizes by four after multiplying them." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Apply the size formula</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">cut</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">left</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">right</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A / BCD</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">AB / CD</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">AC / BD</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>All rows refer to the four words of the sum tensor. Divide the first two sizes by four after multiplying them.</figcaption>
+</figure>
+</details>
+<p class="reason">The source also permits affine translates. Check why this extension is safe before trying a support without group structure.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the alphabet of integers modulo three, keep the words (x,y,x,x+y). Find the rank on AC versus BD and on AB versus CD, even over a coefficient field of characteristic three.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The subgroup now has nine elements. Recover y from a known x and x+y by subtraction modulo three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>On AC the projection has size three, and on BD it has size nine because y and x+y recover x. Rank is 3·9/9 = 3. The other cut has sizes nine and nine, giving rank nine. Disjoint-support independence still holds in characteristic three.</p>
+<p class="answer-note">The quotient is an integer count. Reducing the sizes modulo the coefficient characteristic first would produce a meaningless division by zero.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a></p>
+
+<div class="book-links">
+
+<a href="four-sites-one-extra-sum.html">Previous · 1051 · Which cut notices an extra addition?</a>
+<a href="move-a-coset-break-a-block.html">Next · 1053 · Which edits preserve the subgroup calculation?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1065 · How can a single coefficient have rank six? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-107">Volume XI</a>
+<a href="curriculum.html#unit-107">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1065 · Test a comparison at several places at once</p>
+<h1>How can a single coefficient have rank six?</h1>
+<p>You see the scalar binomial coefficient six and decide to reduce it modulo two. A teammate insists the same coefficient still has rank six in characteristic two. Inspect where the six contributions actually live.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-common-maps.html#diagonal-power-slice">A coefficient of a diagonal tensor power</a></p>
+<p>Place the two legs of T(U) = diag(1,U) at distance one. Form its <a href="concepts/linear-algebra-and-tensors.html#tensor-product">tensor power</a> by indexing rows and columns by words of length n in 0 and 1. Off the diagonal some factor is zero. On a diagonal word each occurrence of 1 contributes U and each 0 contributes 1.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Each entry is a separate row label with an identical column label. The two columns here pair complementary words to exhibit all six." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Central words for n = 4</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">first pair</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second pair</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0011</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">1100</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0101</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">1010</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0110</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">1001</text>
+</svg>
+<figcaption>Each entry is a separate row label with an identical column label. The two columns here pair complementary words to exhibit all six.</figcaption>
+</figure>
+<h2>Which operation would collapse those entries?</h2>
+<p class="math" data-tex-display="\operatorname{rank}[U^k]T^{\otimes n}=\binom nk" style="--fit:10.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">rank</mi><mo>⁡</mo><mo stretchy="false">[</mo><msup><mi>U</mi><mi>k</mi></msup><mo stretchy="false">]</mo><msup><mi>T</mi><mrow><mo>⊗</mo><mi>n</mi></mrow></msup><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{rank}[U^k]T^{\otimes n}=\binom nk</annotation></semantics></math></span></p>
+<p>Read [Uᵏ] as taking that polynomial coefficient in each matrix entry. Compute all ranks for n = 4. Compare the central rank with the trace of the same coefficient matrix over the field of two elements.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A weight-k word has k chosen positions, hence there are n choose k of them. The coefficient has a one on each corresponding diagonal entry and zeros elsewhere. The ranks for four copies are 1, 4, 6, 4, 1. Six distinct nonzero coordinate vectors remain independent over any field.</p>
+<p>Taking the trace adds the six ones into one field element. Over F₂ that trace is zero. Taking the trace before extracting the coefficient would also give zero by linearity. Neither calculation recovers the rank.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The five rows account for all sixteen words. Counting occupied diagonal positions avoids scalar cancellation." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Coefficient ranks for four copies</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">k = 0</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">k = 1</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<circle cx="180" cy="108" r="10" fill="#08614e"/>
+<circle cx="209" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">k = 2</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<circle cx="180" cy="150" r="10" fill="#08614e"/>
+<circle cx="209" cy="150" r="10" fill="#08614e"/>
+<circle cx="238" cy="150" r="10" fill="#08614e"/>
+<circle cx="267" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">k = 3</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<circle cx="151" cy="192" r="10" fill="#08614e"/>
+<circle cx="180" cy="192" r="10" fill="#08614e"/>
+<circle cx="209" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">k = 4</text>
+<circle cx="122" cy="234" r="10" fill="#08614e"/>
+<text x="365" y="240" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The five rows account for all sixteen words. Counting occupied diagonal positions avoids scalar cancellation.</figcaption>
+</figure>
+</details>
+<p class="reason">The largest coefficient alone has rank six against a total of sixteen. The next question asks whether the logarithmic gap per copy survives a limit.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change T to diag(1,U,U). For three copies compute the rank at U², the sum of all coefficient ranks and the central coefficient trace over F₃.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First choose two positions. At each selected position there are now two different indices giving U.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are 3·2² = 12 suitable words. The ranks sum to 3³ = 27. At exponent two the trace reduces to zero in F₃, while the rank remains twelve.</p>
+<p class="answer-note">Changing the number of copies and changing the alphabet affect different parts of the count. The exponent records positions but forgets the choice between two equal diagonal values.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=15">OpenAI · Simultaneous adelic comparison, Definitions 2.3–2.4 and Proposition 2.5</a></p>
+
+<div class="book-links">
+
+<a href="first-minimum-survives.html">Previous · 1064 · Can every least-cost product cancel?</a>
+<a href="one-coefficient-per-copy.html">Next · 1066 · Can the best coefficient recover an asymptotic value?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

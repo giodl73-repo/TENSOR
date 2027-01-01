@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1057 · Can a rank change be invisible from every direction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1057 · Price a shared label in several geometries</p>
+<h1>Can a rank change be invisible from every direction?</h1>
+<p>You can distinguish two tensors by flattening them as matrices. Now pin them to a rectangle. Can a scanner sweeping across the plane at any angle see the difference?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#invisible-diagonal-cut">A partition invisible to planar thresholds</a></p>
+<p>Compare the sum words (x,y,x,x+y) and the repeated words (x,y,x,y) over binary labels. Their singleton ranks are all two. The pair ranks are four except on AC versus BD, where the sum gives two and the repeated pair gives one. Use the <a href="concepts/book-tensor-placements.html#gaussian-wire-additivity">independent-copy value</a> as a known price.</p>
+<figure>
+<svg viewBox="0 0 400 320" role="img" aria-label="The diagonals share a midpoint. Any line that puts both green ends strictly to one side puts their midpoint on that side too." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Opposite pairs in cyclic order</text>
+<line x1="72.5" y1="260.62" x2="327.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="260.62" x2="327.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="327.5" y1="69.38" x2="72.5" y2="69.38" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="69.38" x2="72.5" y2="260.62" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="72.5" y1="260.62" x2="327.5" y2="69.38" stroke="#08614e" stroke-width="4"/>
+<line x1="327.5" y1="260.62" x2="72.5" y2="69.38" stroke="#a44320" stroke-width="4" stroke-dasharray="5 4"/>
+<circle cx="72.5" cy="260.62" r="6" fill="#133830"/>
+<text x="52.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="327.5" cy="260.62" r="6" fill="#133830"/>
+<text x="347.5" y="266.62" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="327.5" cy="69.38" r="6" fill="#133830"/>
+<text x="347.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<circle cx="72.5" cy="69.38" r="6" fill="#133830"/>
+<text x="52.5" y="75.38" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<text x="200" y="289.62" font-size="16" fill="#48695d" text-anchor="middle">4</text>
+<text x="347.5" y="171" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+</svg>
+<figcaption>The diagonals share a midpoint. Any line that puts both green ends strictly to one side puts their midpoint on that side too.</figcaption>
+</figure>
+<h2>Could a single threshold realize the missing cut?</h2>
+<p class="math" data-tex-display="\tfrac12(A+C)=\tfrac12(B+D)" style="--fit:10.53cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>B</mi><mo>+</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tfrac12(A+C)=\tfrac12(B+D)</annotation></semantics></math></span></p>
+<p>Here the letters also denote position vectors. Apply any linear functional g to both sides. Assume the two green values exceed a threshold while the two other values are at most that threshold. Derive a contradiction. Would a different convex quadrilateral behave differently?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The average of the two green values would exceed the threshold. The other average would be at most that threshold. The equality rules this out, and reversing the role of the pairs gives the other case. For a convex quadrilateral use the actual diagonal intersection, a convex combination of either pair.</p>
+<p>The two rank profiles therefore agree on every sweep. By the cited Gaussian cut theorem both values on the 4 by 3 rectangle are 10. The algebraic AC ranks remain two and one. A price equality cannot recover the entire rank profile.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle test can be performed by reshaping the array regardless of any Euclidean placement. The bottom test only samples line cuts." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What each observation records</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum array</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">pair array</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">single A</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">AC rank</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">planar price</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+</svg>
+<figcaption>The middle test can be performed by reshaping the array regardless of any Euclidean placement. The bottom test only samples line cuts.</figcaption>
+</figure>
+</details>
+<p class="reason">Move one pair to a side. The formerly invisible partition now occupies a nonzero interval of thresholds. Its size will be the difference of the two prices.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take the convex quadrilateral A = (0,0), B = (4,0), C = (3,4), D = (0,3). Show that the diagonals intersect and find the two prices.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write a point on AC as (3t,4t). The line through B and D has equation 3x + 4y = 12.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Substitution gives 25t = 12. The intersection lies inside AC and inside BD since both coordinates are positive and satisfy the line equation. Both diagonals have length five, so both prices are 10.</p>
+<p class="answer-note">The midpoints differ for these coordinates. The intersection argument still works because all convex combinations on either side preserve the corresponding inequality.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+
+<div class="book-links">
+
+<a href="price-of-two-crossed-wires.html">Previous · 1056 · Can two diagonals replace an angular average?</a>
+<a href="expose-the-hidden-partition.html">Next · 1058 · What is the price of exposing one partition?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

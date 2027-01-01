@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1082 · How often does every place pass but no witness survive? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1082 · Interrogate a proposed global witness</p>
+<h1>How often does every place pass but no witness survive?</h1>
+<p>A test engineer counts nine green reports. The reviewer accepts seven. Find the two missing tables and prove that neither can supply a common witness.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#local-choice-countermodel">The two-place countermodel</a></p>
+<p>Keep the <a href="concepts/book-global-witnesses.html#shared-before-local">two quantifier orders</a>. In Lean the relation <code>diagonal w p</code> means equality of Boolean values. Call the places false and true. Each local request may answer with the same value as the place. A shared answer must be chosen first.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Every column has a yes. Neither row has two. Try demanding that one Boolean satisfy both equalities." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A complete set of local choices</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">w / p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">false</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">true</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">false</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">true</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>Every column has a yes. Neither row has two. Try demanding that one Boolean satisfy both equalities.</figcaption>
+</figure>
+<h2>What contradiction is actually proved?</h2>
+<p class="math" data-tex-display="(\forall p\,\exists w,\ w=p)\ \land\ \neg\exists w\,\forall p,\ w=p" style="--fit:6.35cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>p</mi><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>w</mi><mo separator="true">,</mo><mtext> </mtext><mi>w</mi><mo>=</mo><mi>p</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>∧</mo><mtext> </mtext><mi mathvariant="normal">¬</mi><mi mathvariant="normal">∃</mi><mi>w</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><mi>w</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">(\forall p\,\exists w,\ w=p)\ \land\ \neg\exists w\,\forall p,\ w=p</annotation></semantics></math></span></p>
+<p>In the proof <code>rfl</code> proves reflexive equality. For the negative part assume a common witness and specialize it twice. Show how symmetry and transitivity produce a contradiction. Complete the census without testing all sixteen relations manually.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The witness p itself proves the positive part. A common w would give a proof a of w = false and b of w = true. Reversing a and following with b yields false = true. The two Boolean constructors are distinct. This contradiction proves the negation.</p>
+<p>A column must be one of three nonempty patterns. There are 3² = 9 locally passing tables. Seven contain a full row. The other two have one success in each column placed on opposite rows. The same obstruction holds after exchanging the labels.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The middle two tables show why the inference fails logically. They are finite countermodels to a general inference, with no arithmetic interpretation assumed." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Among sixteen tables</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">shared</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<circle cx="180" cy="66" r="10" fill="#08614e"/>
+<circle cx="209" cy="66" r="10" fill="#08614e"/>
+<circle cx="238" cy="66" r="10" fill="#08614e"/>
+<circle cx="267" cy="66" r="10" fill="#08614e"/>
+<circle cx="296" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">only local</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">local fails</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<circle cx="180" cy="150" r="10" fill="#08614e"/>
+<circle cx="209" cy="150" r="10" fill="#08614e"/>
+<circle cx="238" cy="150" r="10" fill="#08614e"/>
+<circle cx="267" cy="150" r="10" fill="#08614e"/>
+<circle cx="296" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+</svg>
+<figcaption>The middle two tables show why the inference fails logically. They are finite countermodels to a general inference, with no arithmetic interpretation assumed.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def diagonal (w p : Bool) : Prop := w = p
+
+theorem noCommon : PerPlace diagonal ∧ ¬ Shared diagonal := by
+  constructor
+  · intro p
+    exact ⟨p, rfl⟩
+  · intro h
+    obtain ⟨w, hw⟩ := h
+    have a : w = false := hw false
+    have b : w = true := hw true
+    exact Bool.false_ne_true (a.symm.trans b)</code></pre>
+<div class="lab">
+<h3>Find both missing tables</h3>
+<p>Set the allowed rows in each column. Find a table with two local solutions and no shared solution. Then exchange the places.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First place<select>
+<option value="1">U only</option><option value="2">V only</option><option value="3">Both</option><option value="0">Neither</option>
+</select></label>
+<label>Second place<select>
+<option value="2">V only</option><option value="1">U only</option><option value="3">Both</option><option value="0">Neither</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Covered places 2. Common witnesses 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Covered places 2. Common witnesses 0." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Read the two columns</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">U</text>
+<line x1="165" y1="78.66666666666667" x2="243.5" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">V</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Covered</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The upper bars count successes for each candidate. A full row has length two. The last bar counts the places with any choice at all.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A real place test may omit an exception. Dropping just one column can change the answer. Next locate that exception in the source.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>There are now three witnesses but still two places. How many relations pass separately? How many have a shared witness? Count the gap.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A nonempty column has seven choices. With no full row each of the three rows has three choices.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The local count is 7² = 49. There are 64 tables in total and 3³ = 27 without any full row, so 37 have a shared witness. The gap is 49 − 37 = 12.</p>
+<p class="answer-note">The absence of a general converse does not preclude a special theorem constructing a compatible family under additional hypotheses.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/">Theorem Proving in Lean 4 · Inductive types</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="when-is-a-choice-global.html">Previous · 1081 · Who chooses first, the witness or the place?</a>
+<a href="the-exception-on-the-map.html">Next · 1083 · Can a skipped place be used as evidence?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const u=(a&1)+(b&1),v=((a&2)+(b&2))/2;
+  const good=Number(a!==0)+Number(b!==0);
+  return {message:"Covered places " + good + ". Common witnesses " + (Number(u===2)+Number(v===2)) + ".",
+   svg:experiment.bars("Read the two columns",[["U",u],["V",v],["Covered",good]])};
+});
+</script>
+</body>
+</html>

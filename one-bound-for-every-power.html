@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1047 · Can every higher prime power fit under one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1047 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Can every higher prime power fit under one?</h1>
+<p>Every second, third and later power appears in the logarithm. As σ decreases to one, could they imitate a divergent prime sum? Find a single bound independent of the character and of how close σ is to one.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#uniform-prime-power-remainder">A uniform bound beyond the first prime powers</a></p>
+<p>In the <a href="concepts/book-mellin-windows.html#continuous-euler-log">Euler logarithm</a> Jₖ split off r = 1. Call the remaining complex sum Rₖ. For each r ≥ 2 use the bounds on the character magnitude, on 1/r and on p⁻ʳˢ for real s = σ ≥ 1. Keep the first powers out of this estimate.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Four is included intentionally. Adding composite bases after taking absolute values can only enlarge the bound." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Drop the reciprocal exponent first</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">sum from r = 2</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">difference</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1 − 1/2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1/6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/2 − 1/3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1/12</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1/3 − 1/4</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">1/20</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1/4 − 1/5</text>
+</svg>
+<figcaption>Four is included intentionally. Adding composite bases after taking absolute values can only enlarge the bound.</figcaption>
+</figure>
+<h2>Which step would fail for first powers?</h2>
+<p class="math" data-tex-display="\sum_{r=2}^\infty n^{-r}=\frac1{n-1}-\frac1n" style="--fit:10.25cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><mi mathvariant="normal">∞</mi></munderover><msup><mi>n</mi><mrow><mo>−</mo><mi>r</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\sum_{r=2}^\infty n^{-r}=\frac1{n-1}-\frac1n</annotation></semantics></math></span></p>
+<p>Sum the right side up to M, then put back the factor 1/r ≤ 1/2. Explain why this proves uniform convergence of the higher-power part at one. Give an explicit bound for the contribution from primes above 100.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The telescoping sum is 1 − 1/M. Each absolute term is at most half its geometric counterpart. Summing the resulting convergent numerical series proves uniform absolute convergence for σ ≥ 1, with total at most 1/2. Past 100 the remaining bound is 1/200.</p>
+<p>Starting at r = 1 instead gives the series of 1/(n−1) after adding all bases. That majorant diverges. The first powers are exactly the terms that still require the character argument.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Each enlargement applies to nonnegative magnitudes. No cancellation is assumed in obtaining this estimate." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A uniform comparison</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all powers</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">r ≥ 2</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">remove first</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all primes</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">all n ≥ 2</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">add composites</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">sum ≤ 1</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">sum ≤ ½</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">restore 1/r</text>
+</svg>
+<figcaption>Each enlargement applies to nonnegative magnitudes. No cancellation is assumed in obtaining this estimate.</figcaption>
+</figure>
+</details>
+<p class="reason">The principal logarithm grows, and every omitted power stays bounded. We can now transfer growth to the prime sum in a chosen arithmetic progression.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Bound the absolute contribution of exponents r ≥ 3 from primes greater than 50. Obtain a number smaller than 1/5000 without knowing the primes in that range.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use 1/r ≤ 1/3. The geometric sum from the cube is 1/n times the previous geometric tail.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For n ≥ 51 pull out 1/51. The telescoping tail starting at 51 is 1/50. The product bound is 1/(3·51·50) = 1/7650, below the requested threshold.</p>
+<p class="answer-note">A uniform bound controls a remainder. It does not give its exact limiting value or justify treating it as zero.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a></p>
+
+<div class="book-links">
+<a href="primes-inside-a-logarithm.html">Review · 1039 · Why did twenty-seven enter a prime sum?</a>
+<a href="which-logarithm-of-the-product.html">Previous · 1046 · Which logarithm did the Euler factors choose?</a>
+<a href="every-residue-has-infinitely-many-primes.html">Next · 1048 · Why must every unit class keep receiving primes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

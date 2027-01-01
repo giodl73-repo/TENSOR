@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1042 · Can a character series be continuous at one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1042 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Can a character series be continuous at one?</h1>
+<p>At σ = 1 summing the absolute values fails. Can the ordered series still approach a definite value? Build an error certificate that works simultaneously at one and immediately to its right.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#periodic-tail-control">A uniform tail from periodic cancellation</a></p>
+<p>Take χ(2) = i on the units modulo five. In ordinary integer order its period is 1, i, −i, −1, 0. Let L(σ,χ) be the series of χ(n)n⁻σ. Stop after N = 5m terms. For j &gt; N write Aⱼ for the partial sum of the unweighted character from N + 1 through j. The <a href="concepts/book-square-characters.html#character-sum">zero block sum</a> resets this walk.</p>
+<figure>
+<svg viewBox="0 0 400 294" role="img" aria-label="The walk goes from zero to one, then one plus i, then back through one to zero. Its greatest distance from the origin is √2." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Positions reached within one block</text>
+<line x1="33" y1="156" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="160.97" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="151.03" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="200" y1="273" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="204.97" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="195.03" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<text x="373" y="180" font-size="15" fill="#133830" text-anchor="middle">Re</text>
+<text x="172" y="51" font-size="15" fill="#133830" text-anchor="middle">Im</text>
+<line x1="200" y1="156" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="160.97" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="151.03" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="291" cy="156" r="5" fill="#08614e"/>
+<text x="301" y="146" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="200" y1="156" x2="291" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<line x1="288.38" y1="74.65" x2="291" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<line x1="281.35" y1="67.62" x2="291" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="291" cy="65" r="5" fill="#a44320"/>
+<text x="301" y="55" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">1 + i</text>
+</svg>
+<figcaption>The walk goes from zero to one, then one plus i, then back through one to zero. Its greatest distance from the origin is √2.</figcaption>
+</figure>
+<h2>Can an infinite tail be bounded by its first weight?</h2>
+<p class="math" data-tex-display="\left|\sum_{n&gt;N}\chi(n)n^{-\sigma}\right|\le\frac{\sqrt2}{(N+1)^\sigma}" style="--fit:7.38cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">∣</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>&gt;</mo><mi>N</mi></mrow></munder><mi>χ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><msup><mi>n</mi><mrow><mo>−</mo><mi>σ</mi></mrow></msup><mo fence="true">∣</mo></mrow><mo>≤</mo><mfrac><msqrt><mn>2</mn></msqrt><mrow><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>σ</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\left|\sum_{n&gt;N}\chi(n)n^{-\sigma}\right|\le\frac{\sqrt2}{(N+1)^\sigma}</annotation></semantics></math></span></p>
+<p>First work with a finite endpoint M. Put wⱼ = j⁻σ and substitute χ(j) = Aⱼ − Aⱼ₋₁. Identify the endpoint term. Use the result to justify continuity for σ ≥ 1.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Collecting adjacent terms gives A(M)w(M) at the endpoint M, plus the sum of Aⱼ(wⱼ − wⱼ₊₁) from N + 1 to M − 1. Each magnitude is controlled by √2 times its nonnegative weight. The weights telescope to w at N + 1.</p>
+<p>The bound holds for every later endpoint. As N runs through block ends it tends to zero uniformly for σ ≥ 1. Hence the ordered series converges uniformly there and its continuous partial sums have continuous limit. At N = 100 the error is at most √2/101, less than 0.015.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="No passage to an absolutely convergent series at one was used. The cancellation comes from the order of the original terms." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Stop at full periods</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">N</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">bound for σ ≥ 1</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">√2 / 11</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">50</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">√2 / 51</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">100</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">√2 / 101</text>
+</svg>
+<figcaption>No passage to an absolutely convergent series at one was used. The cancellation comes from the order of the original terms.</figcaption>
+</figure>
+<div class="lab">
+<h3>Compare a tail with its certificate</h3>
+<p>Use the real quadratic character first. Check whether the actual magnitude accumulated in the next block stays below the uniform bound. Then try the quartic character.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Character<select>
+<option value="2">Quadratic</option><option value="1">Quartic</option>
+</select></label>
+<label>Terms kept<select>
+<option value="5">5</option><option value="10">10</option><option value="50">50</option><option value="100">100</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Next block at one 0.009921. Uniform bound 0.166667.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Next block at one 0.009921. Uniform bound 0.166667." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Thousandths</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Block</text>
+<line x1="165" y1="94.5" x2="174.4011976047904" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="181.4011976047904" y="100.5" fill="#08614e" font-size="17" text-anchor="start">10</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Bound</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">167</text>
+</svg>
+<figcaption>The bars are scaled by a thousand and rounded only after summing. The certificate applies to all future blocks together at any real exponent at least one.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Continuity gives a limit. A logarithm also requires that this limit be nonzero. The real character is the most instructive case.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the quadratic sequence 1, −1, −1, 1, 0. Find a block-end cutoff guaranteeing an error less than 0.01 uniformly for σ ≥ 1. Could the argument cover the principal character?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the five running sums. For the principal character each complete block adds four.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The running sums are 1, 0, −1, 0, 0, giving B = 1. At N = 100 the error is at most 1/101, strictly below 0.01. At N = 95 the bound 1/96 is insufficient. The principal sums grow without bound.</p>
+<p class="answer-note">Canceling each unweighted block does not mean its weighted contribution is zero. The differences of successive weights carry exactly the remainder.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+
+<div class="book-links">
+
+<a href="a-dial-for-infinite-prime-sums.html">Previous · 1041 · Can a convergent sum prove there are infinitely many primes?</a>
+<a href="a-positive-block-with-two-minus-signs.html">Next · 1043 · Can two negative terms defeat a logarithm?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (k,n) {
+  const quad=[0,1,-1,-1,1], re=[0,1,0,0,-1], im=[0,0,1,-1,0];
+  let a=0,b=0;
+  for(let j=n+1;j<=n+5;j++){
+    a+=(k===2?quad:re)[j%5]/j;
+    if(k===1)b+=im[j%5]/j;
+  }
+  const next=Math.hypot(a,b),bound=(k===2?1:Math.SQRT2)/(n+1);
+  return {message:"Next block at one " + next.toFixed(6) + ". Uniform bound " + bound.toFixed(6) + ".",
+    svg:experiment.bars("Thousandths",[["Block",Math.round(1000*next)],["Bound",Math.round(1000*bound)]])};
+});
+</script>
+</body>
+</html>

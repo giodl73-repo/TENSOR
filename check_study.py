@@ -14,7 +14,7 @@ BOOKS = ("problem-book.html", "tensor-methods.html", "proof-book.html",
          "geometry-book.html",
          "spectra-book.html",
          "convolution-book.html",
-         "research-book.html")
+         "research-book.html", "synthesis-book.html")
 PATHS = (
     ("path", "tensor", 7),
     ("proof_path", "proof", 4),
@@ -24,6 +24,7 @@ PATHS = (
     ("spectra_path", "spectra", 8),
     ("convolution_path", "convolution", 8),
     ("research_path", "research", 8),
+    ("synthesis_path", "synthesis", 12),
 )
 
 

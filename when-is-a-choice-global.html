@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1081 · Who chooses first, the witness or the place? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-11">Synthesis path · 41 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1080 · Workshop · Can the proof checker identify the label?" href="workshop-check-a-probe-in-lean.html#synthesis-track">Previous · 1080</a>
+<a aria-label="Next on the Synthesis path · 1084 · Which way does an exception-set implication run?" href="discard-more-claim-less.html#synthesis-track">Next · 1084</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1081 · Interrogate a proposed global witness</p>
+<h1>Who chooses first, the witness or the place?</h1>
+<p>Your partner offers to solve any one local problem you send. Do you already have a single global answer? Begin with the direction that needs no research theorem and write a proof that exposes the witness.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#shared-before-local">A common witness and separate local choices</a></p>
+<p>In the pinned openai/math transfer target, the list of output representations precedes the place variable. In the small file <code>Bool</code> supplies two possible witnesses and two possible places. The relation <code>accept w p</code> is a proposition. Use <a href="concepts/book-comparing-statements.html#finite-match-quantifiers">quantifiers</a> to define <code>Shared</code> and <code>PerPlace</code>. Rows represent candidate witnesses throughout this unit.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A complete row certifies a shared choice. Each column also contains at least one accepting entry. Treat the table as a model for the order of the choices." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which row works everywhere?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">candidate</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">place 0</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">place 1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">U</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">V</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>A complete row certifies a shared choice. Each column also contains at least one accepting entry. Treat the table as a model for the order of the choices.</figcaption>
+</figure>
+<h2>Which implication follows by reuse?</h2>
+<p class="math" data-tex-display="(\exists w\,\forall p\,A(w,p))\Rightarrow\forall p\,\exists w\,A(w,p)" style="--fit:6.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∃</mi><mi>w</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>p</mi><mtext> </mtext><mi>A</mi><mo stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>⇒</mo><mi mathvariant="normal">∀</mi><mi>p</mi><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>w</mi><mtext> </mtext><mi>A</mi><mo stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\exists w\,\forall p\,A(w,p))\Rightarrow\forall p\,\exists w\,A(w,p)</annotation></semantics></math></span></p>
+<p>Read the proof from the inside out. What information does <code>obtain ⟨w, hw⟩ := h</code> unpack? Why can the same w be used after <code>intro p</code> even for a relation that has never been computed?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The premise h contains a particular w and a proof hw that every p accepts it. Once p is introduced, hw applied to p proves the required local relation. The pair ⟨w, hw p⟩ supplies both a local answer and its justification. For the displayed table take U each time.</p>
+<p>This works for any acceptance relation of the indicated type. Only the reuse of evidence is checked. In the transfer problem constructing such a list is itself a substantial mathematical requirement.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The witness is already available when the universal place is introduced. There is no need to search again." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Scope of one term</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w and hw</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">unpack</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">any p</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">proof at p</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">apply hw</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">local data</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">pair with proof</text>
+</svg>
+<figcaption>The witness is already available when the universal place is introduced. There is no need to search again.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def PerPlace (accept : Bool → Bool → Prop) : Prop :=
+  ∀ p, ∃ w, accept w p
+
+def Shared (accept : Bool → Bool → Prop) : Prop :=
+  ∃ w, ∀ p, accept w p
+
+theorem sharedGivesLocal (accept) (h : Shared accept) : PerPlace accept := by
+  obtain ⟨w, hw⟩ := h
+  intro p
+  exact ⟨w, hw p⟩</code></pre>
+</details>
+<p class="reason">A column-by-column construction may choose different rows. Next find exactly how many two-by-two tables pass that weaker test while failing the shared one.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>There are sixteen binary two-by-two tables. How many have both entries in the first row true? How many have at least one row entirely true?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Fix the first row and vary the second. For the union of the two row tests, remove the overlap once.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Four tables have the first row full. Another four have the second row full. The all-true table is counted twice. The total is 4 + 4 − 1 = 7.</p>
+<p class="answer-note">Counting the number of winning witnesses would count the all-true table twice. The question asks for distinct relations.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.lean#L310-L324">openai/math · LanglandsFunctoriality, the map, global list and local tests</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-sentence-we-can-defend.html">Review · 1009 · Which sentence can we actually defend?</a>
+<a href="workshop-check-a-probe-in-lean.html">Previous · 1080 · Workshop · Can the proof checker identify the label?</a>
+<a href="no-common-row.html">Next · 1082 · How often does every place pass but no witness survive?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

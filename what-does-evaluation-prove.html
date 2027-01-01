@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1076 · Does a product test prove a polynomial identity? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1076 · Translate a local calculation into a precise statement</p>
+<h1>Does a product test prove a polynomial identity?</h1>
+<p>An Euler test at zero passes for every representation in the room. Replace it with an argument for all inputs, then state exactly which stronger conclusion is justified by the reason for the equality.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#formal-versus-evaluated-factor">An evaluated denominator and a polynomial identity</a></p>
+<p>The pinned gln operation <code>eulerFactorPolynomial</code> receives a multiset of complex values and a complex argument. It multiplies one factor 1 − zX per entry. Our small model works over integers. The previous <a href="concepts/book-local-predicates.html#permutation-with-multiplicity">pair exchange</a> changes only the order of two factors.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The first row also works for an empty list. Later rows eliminate some incorrect implementations, while the proof below handles arbitrary integer inputs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Run three numerical probes</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots 2,3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots 3,2</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">15</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">15</text>
+</svg>
+<figcaption>The first row also works for an empty list. Later rows eliminate some incorrect implementations, while the proof below handles arbitrary integer inputs.</figcaption>
+</figure>
+<h2>What fact does the proof depend on?</h2>
+<p class="math" data-tex-display="(1-at)(1-bt)=(1-bt)(1-at)" style="--fit:6.11cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1-at)(1-bt)=(1-bt)(1-at)</annotation></semantics></math></span></p>
+<p>Read <code>Int.mul_comm</code> as a commutativity theorem. What do the two underscores ask Lean to infer? Expand the product on paper and decide whether the same proof idea applies to polynomial factors over the complex numbers.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The factors themselves are the two arguments inferred from the target. Integer multiplication commutes, giving the Lean theorem for arbitrary a, b and t. Expansion gives 1 − (a + b)t + abt². With indeterminate T the same commutativity argument works in a polynomial ring over a commutative field.</p>
+<p>That polynomial proof is a separate mathematical step. The file checks integer values. Over a finite field, equality at every field input can still fail to identify a formal polynomial.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The cubic has leading coefficient one and therefore differs formally from zero, although every row of the value table agrees." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A finite-field warning</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t in F₃</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">t³ − t</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">zero polynomial</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The cubic has leading coefficient one and therefore differs formally from zero, although every row of the value table agrees.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def factor (a t : Int) : Int := 1 - a*t
+
+theorem exchangeFactors (a b t : Int) :
+    factor a t * factor b t = factor b t * factor a t := by
+  exact Int.mul_comm _ _</code></pre>
+</details>
+<p class="reason">Source comparisons need the right amount of information. Even knowing the first and last coefficients leaves a gap when the degree reaches three.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over F₅ compare T⁵ − T with zero by evaluation and by coefficients. How many distinct evaluations suffice to check equality of two polynomials of degree at most three over the same field?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the Frobenius identity in the prime field. A nonzero polynomial of degree at most three has at most three distinct roots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Every value agrees since t⁵ = t in F₅. The coefficient of T⁵ is one instead of zero. For polynomials of degree at most three, agreement at four distinct inputs forces the difference to vanish identically.</p>
+<p class="answer-note">The degree bound belongs in the test contract. Removing it invalidates the inference even when all available inputs have been tried.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="swap-the-pairs-in-lean.html">Previous · 1075 · When is list equality too strong?</a>
+<a href="an-omitted-hecke-equation.html">Next · 1077 · Can the outer coefficients hide a missing test?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

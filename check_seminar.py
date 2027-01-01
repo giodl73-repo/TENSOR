@@ -1,4 +1,4 @@
-"""Check the arithmetic and reading assignments of the proposed seminar offline."""
+"""Check the arithmetic and reading assignments of the oral seminar offline."""
 
 from collections import Counter
 from itertools import product
@@ -10,7 +10,7 @@ from check_study import Page
 from check_twists import character
 
 
-PROPOSAL = ROOT / "docs/proposals/grand-unified-seminar.html"
+GUIDE = ROOT / "docs/proposals/grand-unified-seminar.html"
 
 
 def extension(p, degree):
@@ -69,13 +69,14 @@ def check_geometry():
 
 
 def check():
-    text = PROPOSAL.read_text(encoding="utf-8")
-    page = Page(PROPOSAL)
+    text = GUIDE.read_text(encoding="utf-8")
+    page = Page(GUIDE)
     expect(len(page.ids), len(set(page.ids)), "duplicate seminar anchor")
     names = Curriculum()
     names.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     for i in range(10):
-        expect(text.count(f"Proposed {1001+i}"), 1, "seminar meeting")
+        target = "../../" + names.lessons[1000+i]
+        expect(text.count(f'<a href="{target}">Lesson {1001+i}</a>'), 1, "seminar meeting")
     required = [27, 105, 19, 458, 430, 500, 580, 920, 83, 465, 230, 818, 187, 189,
                 92, 994, 960, 999, 991, 1000]
     for n in required:
@@ -111,7 +112,7 @@ def check():
     for item in ["1 − 10T + 71T² − 290T³ + 841T⁴", "1 − 42T² + 841T⁴", "1 + 30T² + 289T⁴"]:
         if item not in text:
             raise ValueError(f"Missing seminar polynomial {item}")
-    print("Seminar proposal checked on 20 readings, 10 base counts and 20 extension counts.")
+    print("Seminar checked on 10 meetings, 20 readings, 10 base counts and 20 extension counts.")
 
 
 if __name__ == "__main__":

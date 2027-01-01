@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1083 · Can a skipped place be used as evidence? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1083 · Interrogate a proposed global witness</p>
+<h1>Can a skipped place be used as evidence?</h1>
+<p>You see a proof of a matching statement away from a finite set. A footnote uses it at seventeen. Decide exactly which extra premise would make that footnote legitimate.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#explicit-exception-guard">A local obligation with an explicit guard</a></p>
+<p>Read gln’s <code>Par</code> at the pinned revision. It asks for the Satake relation at each v outside a specified finite set S. For our <a href="concepts/book-reciprocity-source.html#cofinite-matching">finite-exception model</a>, encode the two places five and seventeen by false and true. Write <code>skip p</code> for inclusion in S and <code>test p</code> for the demanded assertion.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The failed test occurs only in a row where the guard is absent. The universal statement must still be read at both rows." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Mark the guarded domain</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">skip</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">test</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">true</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">false</text>
+</svg>
+<figcaption>The failed test occurs only in a row where the guard is absent. The universal statement must still be read at both rows.</figcaption>
+</figure>
+<h2>Why is the second implication true?</h2>
+<p class="math" data-tex-display="\forall p,\ \neg\mathrm{skip}(p)\to\mathrm{test}(p)" style="--fit:9.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">¬</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>→</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall p,\ \neg\mathrm{skip}(p)\to\mathrm{test}(p)</annotation></semantics></math></span></p>
+<p>Let skip mean p = true and test mean p = false. In <code>omitOne</code>, inspect the two cases after the proof introduces p and the premise keep. What is the type of keep in the second branch?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For p = false the target is false = false, so reflexivity finishes. For p = true the premise keep says true is unequal to itself. Applying it to reflexivity gives a contradiction. From that impossible premise <code>False.elim</code> completes the implication.</p>
+<p>This proves the guarded statement. To extract a result at seventeen one must also show seventeen is outside the exception set or supply an independent local argument. Here that extra premise is false.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last row uses the particular model data. In general an omitted assertion might also happen to be true." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Ask for one local result</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">use proof</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">outside S</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">no result</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">inside S</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">fails here</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">direct check</text>
+</svg>
+<figcaption>The last row uses the particular model data. In general an omitted assertion might also happen to be true.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def Away (skip : Bool → Prop) (test : Bool → Prop) : Prop :=
+  ∀ p, ¬ skip p → test p
+
+theorem omitOne : Away (fun p =&gt; p = true) (fun p =&gt; p = false) := by
+  intro p keep
+  cases p
+  · rfl
+  · exact False.elim (keep rfl)</code></pre>
+</details>
+<p class="reason">Changing the skipped set has a direction. One implication is automatic and the reverse one can require a new theorem.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For a ledger with seven failing and five and thirteen passing, determine all inclusion-minimal exception sets making the guarded claim true. What changes if the status at thirteen becomes unknown?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A failed row must be excluded. Distinguish the truth of the claim from your evidence for it.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>With all three outcomes known the unique minimal set is {7}. With the status at thirteen unknown, {7,13} is the smallest exclusion justified by the stated evidence. The actual minimal set still depends on the missing outcome.</p>
+<p class="answer-note">The model uses two or three labels to expose logical scope. A cofinite statement on infinitely many places has a separate mathematical content.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="when-is-a-choice-global.html">Review · 1081 · Who chooses first, the witness or the place?</a>
+<a href="no-common-row.html">Previous · 1082 · How often does every place pass but no witness survive?</a>
+<a href="discard-more-claim-less.html">Next · 1084 · Which way does an exception-set implication run?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

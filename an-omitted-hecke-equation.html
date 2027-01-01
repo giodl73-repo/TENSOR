@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1077 · Can the outer coefficients hide a missing test? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1077 · Translate a local calculation into a precise statement</p>
+<h1>Can the outer coefficients hide a missing test?</h1>
+<p>A reviewer suggests speeding up a Satake comparison by checking only the trace and determinant. Supply a rank-three input on which those tests agree and the missing equation would matter.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#missing-middle-symmetric-sum">The omitted middle symmetric function</a></p>
+<p>Read gln’s <code>Sat</code> and the openai/math <code>Hecke</code> structure. Both use elementary symmetric functions of the roots indexed through the rank. In the integer model we can test the need for the middle input before trying to interpret the <a href="concepts/book-satake-source.html#satake-system-record">full source predicates</a>. Denote the list by x,y,z.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Each occurrence matters in the two lists. Predict what a test of the three pair products will do." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Look at the endpoints first</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">list</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1,6,6</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2,2,9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">13</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">36</text>
+</svg>
+<figcaption>Each occurrence matters in the two lists. Predict what a test of the three pair products will do.</figcaption>
+</figure>
+<h2>Which equation has been skipped?</h2>
+<p class="math" data-tex-display="e_2=xy+xz+yz" style="--fit:12.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mi>x</mi><mi>y</mi><mo>+</mo><mi>x</mi><mi>z</mi><mo>+</mo><mi>y</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">e_2=xy+xz+yz</annotation></semantics></math></span></p>
+<p>Expand both sums and locate them in the two degree-three Euler denominators. The source normalizations include a power of √q for a residue field of size q. What is that power at index two in rank three?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The first sum is 6 + 6 + 36 = 48. The second is 4 + 18 + 18 = 40. The denominators start with 1 − 13T and end in −36T³ but differ by 8T². At index i = 2 the exponent i(3−i) is two, so the multiplier is q. It preserves the discrepancy.</p>
+<p>The theorem <code>middleWitness</code> checks the four numerical facts. We have shown that arbitrary lists cannot be distinguished by endpoints alone. Producing admissible local components with these lists, or proving independence of actual Hecke equations, is a different problem.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="A common residue normalization multiplies both sums by the same nonzero number. It cannot repair the missing equality." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pair sums before scaling</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1,6,6</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">48</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">2,2,9</text>
+<rect x="108" y="97" width="193.33" height="22" rx="3" fill="#08614e"/>
+<text x="309.33" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">40</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">gap</text>
+<rect x="108" y="139" width="38.67" height="22" rx="3" fill="#08614e"/>
+<text x="154.67" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">8</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>A common residue normalization multiplies both sums by the same nonzero number. It cannot repair the missing equality.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def middle (x y z : Int) : Int := x*y + x*z + y*z
+
+theorem middleWitness :
+    (1+6+6 : Int) = 2+2+9 ∧ (1*6*6 : Int) = 2*2*9 ∧
+    middle 1 6 6 = 48 ∧ middle 2 2 9 = 40 := by
+  decide</code></pre>
+<div class="lab">
+<h3>Look past the endpoints</h3>
+<p>Scale both triples. Change the residue field size separately. Compare which input changes the raw gap and which changes the normalization.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Scale<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Field size<select>
+<option value="5">5</option><option value="3">3</option><option value="7">7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Normalized gap 40.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Normalized gap 40." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Scaled middle terms</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">A</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">240</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">B</text>
+<line x1="165" y1="142" x2="295.83333333333337" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="302.83333333333337" y="148" fill="#a44320" font-size="17" text-anchor="start">200</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Gap</text>
+<line x1="165" y1="205.33333333333334" x2="191.16666666666666" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="198.16666666666666" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">40</text>
+</svg>
+<figcaption>The bars show the normalized pair sums for the integer model and their difference. They do not assert realizability by a cusp form.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Real inputs of size nine also raise a normalization question. Which list could arise after rescaling to unit length? The next exercise checks exactly that necessary condition.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Multiply every entry in both lists by two. Give the new sum, product, middle gap and normalized gap at q = 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The elementary symmetric functions have degrees one, three and two respectively for the three outputs requested.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The new sum is 26 and the product is 8·36 = 288. The pair sums both scale by four, so the gap is 32. At q = 5 the normalized gap is 160.</p>
+<p class="answer-note">A raw list comparison must align normalizations first. Even an exact agreement of two coefficients does not supply the third.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L3961-L3979">gln · Challenge.lean 3961–3979, the multiset Sat relation</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.lean#L201-L222">openai/math · LanglandsFunctoriality, component, fixed vectors and Satake match</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="what-does-evaluation-prove.html">Previous · 1076 · Does a product test prove a polynomial identity?</a>
+<a href="unit-circle-without-rounding.html">Next · 1078 · Can an integer certify a unit-circle test?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (s,q) {
+  const pair=xs=>q*(xs[0]*xs[1]+xs[1]*xs[2]+xs[2]*xs[0]);
+  const a=pair([s,6*s,6*s]),b=pair([2*s,2*s,9*s]);
+  return {message:"Normalized gap " + (a-b) + ".",
+   svg:experiment.bars("Scaled middle terms",[["A",a],["B",b],["Gap",a-b]])};
+});
+</script>
+</body>
+</html>

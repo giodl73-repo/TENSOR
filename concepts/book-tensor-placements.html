@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price a shared label in several geometries · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1100 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XI · Unit 106</p>
+<h1>Price a shared label in several geometries</h1>
+<p>Appendix A of Arithmetic tensor geometry supplies the Gaussian cut formula. Subgroup sizes calculate the information carried by a cut. Projection lengths determine how often that cut matters.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../synthesis-book.html#unit-106">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="four-site-subgroup-tensor">
+<h3>A four-site tensor from an additive subgroup</h3>
+<p>Give four sites A, B, C, D binary coordinates. Put coefficient one on every word (x,y,x,x+y) with addition modulo two, and zero elsewhere. The four words form an additive subgroup. A cut reshapes the array as a matrix with the two sides as row and column labels.</p>
+<p class="illustration">On AB versus CD the matrix permutes all four basis states. On AC versus BD just two rows occur. The tensor has four terms in either view.</p>
+<p><a href="../four-sites-one-extra-sum.html">Apply it · 1051 · Which cut notices an extra addition?</a></p>
+</article>
+<article class="card" id="subgroup-cut-blocks">
+<h3>All-one blocks across a subgroup cut</h3>
+<p>Let C be a subgroup of a product of two finite abelian groups. Let L and R be its two projections. The compatible cells form disjoint rectangular blocks of ones. Each block contributes rank one. The number of blocks is the product of the projection sizes divided by the size of C.</p>
+<p class="illustration">On the cut AC versus BD of the four-site sum, the projection sizes are 2 and 4 and there are four words. The rank is 2·4/4 = 2.</p>
+<p><a href="../count-the-cut-blocks.html">Apply it · 1052 · Why is a quotient of three sizes a rank?</a></p>
+</article>
+<article class="card" id="affine-support-versus-deletion">
+<h3>Translating a support and deleting a word</h3>
+<p>Adding the same fixed word to every element of a subgroup permutes row and column labels at any cut, hence preserves every rank. Deleting one support word can destroy the disjoint-block description.</p>
+<p class="illustration">Three ones in a two-by-two matrix can have both projections of size two and rank two. The subgroup quotient would give 4/3 and has no application to this support.</p>
+<p><a href="../move-a-coset-break-a-block.html">Apply it · 1053 · Which edits preserve the subgroup calculation?</a></p>
+</article>
+<article class="card" id="collinear-cut-evaluation">
+<h3>Evaluating the Gaussian cut formula on a line</h3>
+<p>For the subgroup tensors covered by Appendix A, Theorem A.1, put the sites on a line. Each gap contributes its length times the base-two logarithm of the rank across it. The Gaussian normalization gives coefficient one.</p>
+<p class="illustration">For (x,y,x,x+y) at A = 0, B = 1, C = 4, D = 6, the gap lengths are 1,3,2 and the bit counts 1,2,1. The value is 9.</p>
+<p><a href="../the-price-between-neighbors.html">Apply it · 1054 · Can a Gaussian integral become three multiplications?</a></p>
+</article>
+<article class="card" id="four-site-layout-optimum">
+<h3>Minimizing a four-site subgroup cost</h3>
+<p>If all singleton cuts have the same rank, orders on four fixed positions differ only through the central bipartition. For a positive middle gap the minimum occurs at the smallest middle rank. Each of the three unordered pair partitions arises in eight permutations.</p>
+<p class="illustration">For the binary sum tensor the AC versus BD partition has one bit instead of two. Exactly eight of the 24 orders minimize cost when the central gap is positive.</p>
+<p><a href="../cheapest-order-of-four-sites.html">Apply it · 1055 · Which of twenty-four orders should we buy?</a></p>
+</article>
+<article class="card" id="gaussian-wire-additivity">
+<h3>Gaussian projection of independent shared bits</h3>
+<p>For independent binary labels copied to two pairs of sites, the cut rank is two raised to the number of pairs split. Integrating the logarithm along a projection adds the two projected lengths. Gaussian averaging gives the sum of the two Euclidean distances.</p>
+<p class="illustration">On a rectangle of width four and height three, crossing the copies along the diagonals costs 5 + 5 = 10. Pairing vertically costs 3 + 3 = 6.</p>
+<p><a href="../price-of-two-crossed-wires.html">Apply it · 1056 · Can two diagonals replace an angular average?</a></p>
+</article>
+<article class="card" id="invisible-diagonal-cut">
+<h3>A partition invisible to planar thresholds</h3>
+<p>Opposite pairs on the diagonals of a convex quadrilateral cannot be strictly separated by an affine line. Their segments meet, so a linear projection never puts one entire pair strictly beyond the other. A cut cost differing only on that partition contributes no change to the integral.</p>
+<p class="illustration">At the corners of a rectangle in cyclic order A,B,C,D, the sum and repeated-pair tensors differ on AC versus BD. Their Gaussian cut values agree.</p>
+<p><a href="../a-rank-that-no-line-can-see.html">Apply it · 1057 · Can a rank change be invisible from every direction?</a></p>
+</article>
+<article class="card" id="rectangle-separation-gap">
+<h3>The separation interval between projected pairs</h3>
+<p>For two parallel sides of length h separated horizontally by w, the total threshold length separating the projected pairs is the positive part of w times the absolute horizontal projection coefficient minus h times the absolute vertical one.</p>
+<p class="illustration">For a four-by-three rectangle with vertical copy pairs, the extra bit in the sum tensor costs √(4² + 3²) − 3 = 2 after Gaussian normalization.</p>
+<p><a href="../expose-the-hidden-partition.html">Apply it · 1058 · What is the price of exposing one partition?</a></p>
+</article>
+<article class="card" id="inverse-rectangle-pricing">
+<h3>Recovering dimensions from two subgroup prices</h3>
+<p>For vertical paired sides of height h separated by a width w, the binary repeated tensor has price R = 2h and the sum tensor has price S = h + √(w²+h²). Thus w² = S(S−R). The formulas depend on knowing which sites share a side.</p>
+<p class="illustration">The pair of prices 24 and 25 gives height 12 and width 5. A small error in their difference can have a much larger relative effect on width.</p>
+<p><a href="../recover-a-rectangle-from-two-prices.html">Apply it · 1059 · Do two prices determine the rectangle?</a></p>
+</article>
+<article class="card" id="ternary-cut-defense">
+<h3>Changing alphabet in a geometric cut computation</h3>
+<p>For x and y in the integers modulo three, compare (x,y,x,y) with (x,y,x,x+y). The distinguishing AC cut has ranks one and three. Every binary one-bit difference on these layouts becomes a difference of log₂ 3 in the preprint’s bit convention.</p>
+<p class="illustration">For vertical pairs on a four-by-three rectangle the prices are 6 log₂ 3 and 8 log₂ 3. In natural logarithmic units the second is 8 ln 3.</p>
+<p><a href="../workshop-price-a-ternary-sum.html">Apply it · 1060 · Workshop · How much does a third symbol cost?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

@@ -20,9 +20,21 @@ jobs:
           persist-credentials: false
       - name: Verify lessons, examples, documentation, seminar and download
         run: python3 -X utf8 check_repository.py --site .local/site
-      - name: Check the staged download and tracked files
+      # The first public address is linked from the companion repositories.
+      - name: Check out the original 1,000-lesson edition
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: 53e1d8cba1a35333e1f2e036d27817cb66359612
+          path: .local/edition-1000
+          persist-credentials: false
+      - name: Keep the original download available at its original address
         run: |
-          (cd .local/site && sha256sum -c TENSOR-1000.zip.sha256)
+          python3 -X utf8 .local/edition-1000/package_course.py
+          cp .local/edition-1000/TENSOR-1000.zip .local/site/
+          echo '3412fc8efc06f98825963d6b447aaca7e8b6d601f3d4bedd7c99954988fce155  TENSOR-1000.zip' > .local/site/TENSOR-1000.zip.sha256
+      - name: Check both staged downloads and tracked files
+        run: |
+          (cd .local/site && sha256sum -c TENSOR-1000.zip.sha256 TENSOR-1100.zip.sha256)
           git diff --check
           git diff --exit-code
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -56,7 +68,7 @@ jobs:
           npm install --no-save --no-audit --ignore-scripts --prefix .local/browser playwright@1.66.0
           node capture_search.cjs .local/browser "$(command -v google-chrome)"
           cp docs/search/plan.json .local/search/results.json ../evidence/
-      - name: Play the SkillPaks pilot through Black Belt
+      - name: Play SkillPaks through the Level 24 seminar defense
         working-directory: tensor
         run: node check_skillpaks_browser.cjs .local/browser "$(command -v google-chrome)"
       - name: Check visible results against the search plan

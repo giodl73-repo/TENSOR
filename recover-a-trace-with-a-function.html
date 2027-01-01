@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1073 · Can you cancel a known negative sign? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1073 · Translate a local calculation into a precise statement</p>
+<h1>Can you cancel a known negative sign?</h1>
+<p>A partner knows only the observed traces against a three-cycle. Can they prove that the original traces agree without knowing either number? Build an argument in which the assumption is used exactly once.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#recover-by-involution">Recovering a value by an involution</a></p>
+<p>The <a href="concepts/book-grand-seminar.html#diagnostic-tensor-trace">trace probe</a> sends a to −a. Assume <code>h : -a = -b</code> for two arbitrary integers. In Lean a proof of an equality can be used as input to <code>congrArg</code>, which applies a chosen function to both sides. The notation <code>fun z : Int =&gt; -z</code> describes negation.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The first two rows show why the function can undo its own action. The third uses equality of outputs as a premise." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Apply the same operation twice</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−a</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">negate</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−a</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">negate</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−a = −b</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a = b</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">negate sides</text>
+</svg>
+<figcaption>The first two rows show why the function can undo its own action. The third uses equality of outputs as a premise.</figcaption>
+</figure>
+<h2>What type does the intermediate proof have?</h2>
+<p class="math" data-tex-display="-a=-b\ \Longrightarrow\ -(-a)=-(-b)" style="--fit:6.13cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi>a</mi><mo>=</mo><mo>−</mo><mi>b</mi><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-a=-b\ \Longrightarrow\ -(-a)=-(-b)</annotation></semantics></math></span></p>
+<p>Name the intermediate proof <code>twice</code>. Explain why the last line of the proof can finish by simplification. Try the same idea with the constant-zero probe.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Applying <code>congrArg</code> to h gives precisely the double-negation equality. The line <code>simpa using twice</code> simplifies both negations and reaches the goal a = b. This is a general conditional proof. It never constructs a proof of h for arbitrary inputs.</p>
+<p>With the constant-zero probe, a = 2 and b = −2 give the same observed zero. Applying that probe again still produces zero. There is no inverse carrying it back to both distinct inputs.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The right column merges every row. The center column is a permutation of the displayed inputs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which observation separates?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">negate</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">constant</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The right column merges every row. The center column is a permutation of the displayed inputs.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem recoverNegative (a b : Int) (h : -a = -b) : a = b := by
+  have twice := congrArg (fun z : Int =&gt; -z) h
+  simpa using twice</code></pre>
+</details>
+<p class="reason">An injective measurement retains enough information. The next source operation forms a whole list of pairwise products. Its representation must keep repeated values intact.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On all integers let g(a) = 7 − a. Prove that equal observations imply equal inputs. Then test g(a) = a² on the same domain.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute g(g(a)) for the first rule. For the second, try a nonzero pair with opposite signs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first composite is 7 − (7 − a) = a. Applying g to g(a) = g(b) gives a = b. In the second case 3 and −3 both give 9. No function applied to that one number can recover both originals.</p>
+<p class="answer-note">A proof with a hypothesis is useful because it specifies what would suffice. Dropping that hypothesis would make the theorem false.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="workshop-recover-the-missing-sign.html">Review · 1010 · Workshop · Can you identify the curve by changing the probe?</a>
+<a href="one-proof-for-every-integer-trace.html">Previous · 1072 · What did the simplifier leave open?</a>
+<a href="count-every-root-position.html">Next · 1074 · Why do two equal roots occupy two positions?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

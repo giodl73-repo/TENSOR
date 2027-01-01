@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1085 · Can an empty output pass every local check? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1085 · Interrogate a proposed global witness</p>
+<h1>Can an empty output pass every local check?</h1>
+<p>An automated test reports that every output block has positive size. It looked at an empty list. Find the clause in the source that prevents this success from certifying a rank-four transfer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#positive-output-shape">Positive block sizes in a transfer target</a></p>
+<p>Read the openai/math <code>langlandsFunctoriality</code> target. Under nonzero rank hypotheses it asks for a length k, ranks b indexed by that length and global objects τ. The ranks are nonzero natural numbers and sum to m. Our <a href="concepts/book-reciprocity-source.html#formal-reading-record">small formal model</a> uses a list of natural numbers and returns a Boolean answer from two tests.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each failing example violates exactly one column. Neither test subsumes the other on arbitrary lists." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the two clauses for m = 4</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">parts</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">all positive</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sum is 4</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[1,3]</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[0,4]</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[ ]</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[4]</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>Each failing example violates exactly one column. Neither test subsumes the other on arbitrary lists.</figcaption>
+</figure>
+<h2>How many candidate shapes are there?</h2>
+<p class="math" data-tex-display="b_i&gt;0,\qquad\sum_i b_i=m" style="--fit:9.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">b_i&gt;0,\qquad\sum_i b_i=m</annotation></semantics></math></span></p>
+<p>Treat order as part of the list. Encode a positive composition of four by choosing separators in the three spaces between four marks. How many lists pass? Which source obligations are untouched by this calculation?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each of the three positions is either cut or joined, giving 2³ = 8 possible lists. One cut after the first mark gives [1,3]. With no cuts the only part is four. The function <code>shape</code> encodes positivity and total size. The theorem also verifies that the empty list passes for target zero.</p>
+<p>The actual target assumes m nonzero. It requires cuspidal global objects and the specified local parameter conditions. A list of sizes is useful for eliminating impossible candidates, but constructs none of those objects.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The number of parts equals one plus the number of separators. The two middle bars change if one forgets order." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Ordered shapes by length</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">one</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">two</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<circle cx="180" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">three</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<circle cx="180" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">four</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The number of parts equals one plus the number of separators. The two middle bars change if one forgets order.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def shape (target : Nat) (parts : List Nat) : Bool :=
+  parts.all (fun n =&gt; 0 &lt; n) &amp;&amp; parts.sum == target
+
+theorem sizes : shape 4 [1, 3] = true ∧ shape 4 [0, 4] = false ∧
+    shape 4 [] = false ∧ shape 0 [] = true := by
+  decide</code></pre>
+</details>
+<p class="reason">The sizes and the global pieces come before the place. A local matrix may be chosen afterward. We need one more quantifier to record that freedom.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For m = 5 count the ordered positive lists of length three. How many remain if lists differing only by permutation are identified?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Choose two separators among four spaces. Then sort the parts and enumerate.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are six ordered lists. After sorting, only [1,1,3] and [1,2,2] remain. Each has three arrangements because two entries agree.</p>
+<p class="answer-note">A list order used for enumeration need not be an invariant of a sum of representations. Specify the equivalence relation before counting.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.lean#L310-L324">openai/math · LanglandsFunctoriality, the map, global list and local tests</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/">Theorem Proving in Lean 4 · Inductive types</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="when-is-a-choice-global.html">Review · 1081 · Who chooses first, the witness or the place?</a>
+<a href="discard-more-claim-less.html">Previous · 1084 · Which way does an exception-set implication run?</a>
+<a href="the-last-choice-can-move.html">Next · 1086 · Why can a local matrix change when the global list cannot?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

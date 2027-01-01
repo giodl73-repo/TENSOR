@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1046 · Which logarithm did the Euler factors choose? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1046 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Which logarithm did the Euler factors choose?</h1>
+<p>An equation has survived exponentiation. Your lab partner takes logarithms and silently drops a multiple of 2πi. Decide whether the prime sum really equals the chosen complex logarithm.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#continuous-euler-log">The logarithm selected by an Euler series</a></p>
+<p>Take any of the four characters χₖ modulo five. For σ &gt; 1 real, write Jₖ for the sum over primes p and integers r ≥ 1 of χₖ(p)ʳ p⁻ʳˢ divided by r, using s = σ. The <a href="concepts/book-twist-frequencies.html#logarithmic-prime-power-filter">local logarithm series</a> converges because each prime argument has modulus less than one.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last row puts the difference in a discrete set. It does not yet say which element of that set occurs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two candidate logarithms</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Jₖ</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Lₖ</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">exponentiate</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Log Lₖ</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Lₖ</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">exponentiate</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">exponentiate</text>
+</svg>
+<figcaption>The last row puts the difference in a discrete set. It does not yet say which element of that set occurs.</figcaption>
+</figure>
+<h2>How can one base value fix an entire interval?</h2>
+<p class="math" data-tex-display="e^{J_k(\sigma)}=L(\sigma,\chi_k)" style="--fit:13.64cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>e</mi><mrow><msub><mi>J</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mi>L</mi><mo stretchy="false">(</mo><mi>σ</mi><mo separator="true">,</mo><msub><mi>χ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e^{J_k(\sigma)}=L(\sigma,\chi_k)</annotation></semantics></math></span></p>
+<p>Bound each absolute prime contribution by 2p⁻σ. Use the Euler product, continuity and the right half-plane estimate for L. Finally take σ to infinity to determine the possible integer.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since p⁻σ &lt; 1/2, the geometric majorant p⁻σ/(1 − p⁻σ) is at most 2p⁻σ. These bounds sum uniformly for σ ≥ 1 + ε with ε positive. Exponentiating finite sums and passing to the limit gives the identity by unique factorization and absolute convergence.</p>
+<p>On the right half-plane take Log with argument between −π/2 and π/2. Every Lₖ stays there for σ &gt; 1. Thus Jₖ − Log Lₖ is continuous on a connected interval with values in 2πi times the integers. It is constant. As σ tends to infinity the series tends to zero by the majorant at σ = 2 and termwise convergence. The product tends to one. The constant is zero.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Infinity chooses the branch. The behavior near one uses the limits of the L-values obtained separately." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two endpoint tests</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">limit</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">J nonprincipal</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">J principal</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">σ → ∞</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">σ → 1+</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">finite</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">unbounded</text>
+</svg>
+<figcaption>Infinity chooses the branch. The behavior near one uses the limits of the L-values obtained separately.</figcaption>
+</figure>
+</details>
+<p class="reason">We can now subtract all higher prime powers with a bound independent of σ. That will isolate the first powers where the desired primes live.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take a continuous function J(t) = 2πit on 0 ≤ t ≤ 1. Its exponential returns to 1. What goes wrong with the claim that J must equal the principal logarithm throughout? Find the first crossing of the negative real axis.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At the halfway point the complex exponential equals −1. Consider arguments on each side of that point.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The crossing is t = 1/2. After it, the principal argument has dropped by 2π relative to the continuous angle. At t = 1 the exponential is one and J = 2πi. A single continuous principal branch was unavailable on the whole loop.</p>
+<p class="answer-note">The Euler argument needed a path in a domain carrying one continuous logarithm and a limiting value to fix the additive constant.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a></p>
+
+<div class="book-links">
+<a href="trap-the-complex-value.html">Review · 1044 · Can a complex L-value wind around zero?</a>
+<a href="the-one-unbounded-channel.html">Previous · 1045 · How quickly does the principal channel grow?</a>
+<a href="one-bound-for-every-power.html">Next · 1047 · Can every higher prime power fit under one?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

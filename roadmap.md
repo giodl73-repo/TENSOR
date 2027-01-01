@@ -69,9 +69,9 @@ Our running example makes this concrete. At the prime 5 the curve gives eight po
 
 The course’s recurring question is **what data can travel between two descriptions, and what theorem justifies the trip?** The modularity example answers it through agreement of local factors. The explicit formula answers it through an identity linking zeros and prime powers. Keeping those mechanisms visible makes the unity something students can demonstrate.
 
-## Ten volumes and the question that joins them
+## Eleven volumes and the question that joins them
 
-The [curriculum](curriculum.html) contains 1,000 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
+The [curriculum](curriculum.html) contains 1,100 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
 
 | Volume | Starting question | Cumulative task |
 | --- | --- | --- |
@@ -85,6 +85,7 @@ The [curriculum](curriculum.html) contains 1,000 lessons. Each has an [editorial
 | VIII · Symmetry and spectra, 701–800 | Where can the two sets of eigenvalues live? | Work through a local representation and a global automorphic example. Check the normalization and identify the theorem needed for a proposed transfer. |
 | IX · Tensors and geometry, 801–900 | Which features survive changes of basis, position or place? | Defend a rank obstruction, test a comparison of local losses and follow a geometric Hecke operation. State the separate hypotheses of each argument. |
 | X · Research, 901–1000 | How would you verify a claim that joins several languages? | Recover a quartic from counts and modular forms, prove cuspidality using classical results and account for the extra assumptions of a research claim. |
+| XI · Grand Unified Seminar, 1001–1100 | Which observation could distinguish two claims that agree on the data you have? | Diagnose a lost sign, design independent probes and defend a forecast on a hidden curve. |
 
 Take two routes through the later volumes. Follow the original curve from the count at five to a representation and its L-function. Follow a shared index from a rank test to a placed tensor and a comparison across completions. At each meeting point give the actual operation, its input and the precise conclusion it supports. In particular, distinguish tensoring representations from placing tensor legs in a metric space.
 
@@ -93,7 +94,7 @@ Take two routes through the later volumes. Follow the original curve from the co
 - Start at an unresolved question from the previous hundred. Keep a short route for a returning reader and a full sequence for someone working through the proofs.
 - Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
 - Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
-- Refine the [1,000 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
+- Refine the [1,100 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
 - Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](ACCEPTANCE.md) and make a local checkpoint before starting the next hundred.
 
 ## The core sequence
@@ -137,9 +138,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the ten volumes
+## How to teach the eleven volumes
 
-The [complete curriculum](curriculum.html) contains 100 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 110 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. The [Synthesis path](synthesis-path.html) asks which new observation could distinguish two explanations of the same data. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -284,6 +285,34 @@ In [Volume X](research-book.html) start with eight points at five. Ask where the
 | [991–1000 · A quartic](a-quartic-from-eight-and-thirty-two.html) | How do two modular forms know the count over a cubic field? | Two local computations, a correction at the prime square, two exceptional factors and a cuspidal transfer. |
 
 Use the [exam](output/pdf/defend-the-quartic.pdf) to test the two calculations on fresh primes. Then [return to an earlier question](openai-math.html#return). A student who can find the missing term at a prime square should also be able to say why an identity of local polynomials by itself gives no theorem on the zeros of the global function.
+
+## From a lost sign to an experiment you can defend
+
+In [Volume XI](synthesis-book.html), hand the reader just one number, 320.
+It counts the points of either of two curves over the field with 17² elements.
+Ask for a measurement that could tell the curves apart and a measurement
+that would still leave both possibilities open. Change the mathematical
+language at each stop. The student has to explain what the change preserves.
+
+| Unit | Question for the group | What the reader carries forward |
+| --- | --- | --- |
+| [1001–1010 · The missing sign](two-curves-one-archive.html) | Why can even the full tensor polynomial hide a twist? | Reconstruct two traces, choose a second action and defend the test in six languages. |
+| [1011–1020 · A marked line](two-points-one-unmarked-line.html) | What survives when one marks a fiber? | Distinguish degree from a choice of frame, then count divisors using closed points. |
+| [1021–1030 · Descent](a-sign-line-over-each-point.html) | How does a permutation of two sheets contribute a negative sign? | Count a product fiber two ways. Name the trace formula needed to pass from the finite sum to cohomology. |
+| [1031–1040 · Prime filters](four-frequencies-one-table.html) | Can a weighted sum select just one class? | Reconstruct an indicator from characters. Account for the nonunits and the normalization. |
+| [1041–1050 · Infinite progressions](a-dial-for-infinite-prime-sums.html) | What makes a finite filter say something about infinitely many primes? | Control the logarithm, higher powers and nonvanishing in small moduli. Keep the general theorem visible for later. |
+| [1051–1060 · Placed tensors](four-sites-one-extra-sum.html) | Can moving the same four sites hide a rank difference? | Separate algebraic cuts from cuts visible to a geometric measurement. |
+| [1061–1070 · Several places](one-law-before-the-test.html) | Who gets to choose first? | Fix a common law, allow for cancellation and distinguish surviving exponent cells from the words inside them. |
+| [1071–1080 · Local statements](a-minus-sign-lost-in-the-type.html) | Can subtraction lose the answer before a proof begins? | Choose a type, retain multiplicities and test the scope of an equality using [runnable proofs](proofs/Seminar.lean). |
+| [1081–1090 · Global statements](when-is-a-choice-global.html) | When can every place have an answer but no single witness work? | Break a proposed implication with two places. Inspect the order of choices and the dependencies of a proof. |
+| [1091–1100 · Four twists](four-curves-in-the-archive.html) | Which two measurements are worth buying? | Check both calibrations, select independent questions, seal a forecast and bound the claim to its candidate family. |
+
+The [Synthesis path](synthesis-path.html) takes twelve stops. Use the
+[oral meetings](docs/proposals/grand-unified-seminar.html) for the opening
+unit and the [written exam](output/pdf/defend-the-probes.pdf) after the
+last one. Have a partner change one input without naming the new method.
+Ask the student to choose a test again and explain whether the original
+argument still works.
 
 ## Where more study would help
 

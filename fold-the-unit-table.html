@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1035 · What can two real characters still recover? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1035 · Isolate a twist by finite Fourier analysis</p>
+<h1>What can two real characters still recover?</h1>
+<p>You have lost the two channels carrying imaginary phases. A colleague wants the total weight in the square classes. Decide which questions the surviving channels can still answer exactly.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#folded-unit-projector">A projector onto pairs of opposite residues</a></p>
+<p>Take f in residue order modulo five as (2,7,1,4). Let Rf(x) = f(−x). Since applying R twice gives the original function, an <a href="concepts/book-prime-spectra.html#idempotent">idempotent operator</a> can separate what stays fixed from what reverses. Define P₊ = (I + R)/2 and P₋ = (I − R)/2.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Look down the last column. The sum within each opposite pair agrees with the sum before folding." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fold about zero</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f(x)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f(−x)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">P₊</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Look down the last column. The sum within each opposite pair agrees with the sum before folding.</figcaption>
+</figure>
+<h2>What can be certified after the fold?</h2>
+<p class="math" data-tex-display="P_+^2=P_+,\qquad P_+P_-=0" style="--fit:9.09cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>P</mi><mo>+</mo><mn>2</mn></msubsup><mo>=</mo><msub><mi>P</mi><mo>+</mo></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>P</mi><mo>+</mo></msub><msub><mi>P</mi><mo>−</mo></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P_+^2=P_+,\qquad P_+P_-=0</annotation></semantics></math></span></p>
+<p>Expand both products using R² = I. For the character with χ(2) = i, determine the effect on Mₖ. Reconstruct the two pair totals from the real channels.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Squaring I + R gives 2(I + R). Multiplying I + R by I − R gives zero. In a coefficient the reflection contributes χ(−1)ᵏ = (−1)ᵏ, so P₊ keeps k = 0,2. Here M₀ = 14 and M₂ = 2 − 7 − 1 + 4 = −2.</p>
+<p>The sum over squares 1 and 4 is (14 − 2)/2 = 6. The sum over nonsquares is (14 + 2)/2 = 8. Both are exact. To distinguish 7 from 1 inside the second pair we need the missing odd part.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The two sums in the discarded part vanish pairwise. Adding these entries back to the folded averages restores f." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Discarded half-difference</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1</text>
+<rect x="207.33" y="55" width="36.67" height="22" rx="3" fill="#a44320"/>
+<text x="199.33" y="72" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">2</text>
+<rect x="244" y="97" width="110" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">3</text>
+<rect x="134" y="139" width="110" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="156" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">4</text>
+<rect x="244" y="181" width="36.67" height="22" rx="3" fill="#08614e"/>
+<text x="288.67" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="244" y1="45" x2="244" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The two sums in the discarded part vanish pairwise. Adding these entries back to the folded averages restores f.</figcaption>
+</figure>
+</details>
+<p class="reason">The next filter keeps just one residue. To separate two and three we will need both quarter-turn characters again.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A new input has total 26 and quadratic sum 10. Find the folded table. Give two different nonnegative integer inputs with those measurements.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First compute the opposite-pair totals. You may distribute a pair total in more than one way.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pair totals are 18 and 8. The folded table is (9,4,4,9). Both this table and (10,7,1,8) have the required totals. They have different odd parts.</p>
+<p class="answer-note">The Fourier channels return sums. A projection returns an average at each member of the pair, so there is a second division by two.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+
+<div class="book-links">
+<a href="four-frequencies-one-table.html">Review · 1031 · Can four numbers recover the missing table?</a>
+<a href="price-of-a-small-divisor.html">Previous · 1034 · Which error is amplified most?</a>
+<a href="keep-one-progression.html">Next · 1036 · How do four twists isolate one residue?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

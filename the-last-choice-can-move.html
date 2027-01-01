@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1086 · Why can a local matrix change when the global list cannot? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1086 · Interrogate a proposed global witness</p>
+<h1>Why can a local matrix change when the global list cannot?</h1>
+<p>An examiner sees two different local matrices in your work and calls it inconsistent. Show which choice is actually fixed by the transfer target and give an example where the second choice must vary.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#two-stage-witness">A global choice followed by local auxiliary data</a></p>
+<p>In the pinned openai/math transfer statement, choose the list of global pieces with its <a href="concepts/book-global-witnesses.html#positive-output-shape">prescribed ranks</a> first. At each place meeting the input condition, the matrices S and multisets α come later. Our Boolean model <code>TwoStages</code> gives that last choice one bit of freedom.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Read the middle column vertically. The last column is allowed to depend on the first. Replacing that last column by a constant breaks a row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One global choice, two responses</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">local x</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">false</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">true</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">false</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">true</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">true</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">true</text>
+</svg>
+<figcaption>Read the middle column vertically. The last column is allowed to depend on the first. Replacing that last column by a constant breaks a row.</figcaption>
+</figure>
+<h2>Where is x introduced in the proof?</h2>
+<p class="math" data-tex-display="\exists w\ \forall p\ \exists x,\ w=\top\land x=p" style="--fit:8.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>w</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>p</mi><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>x</mi><mo separator="true">,</mo><mtext> </mtext><mi>w</mi><mo>=</mo><mi mathvariant="normal">⊤</mi><mo>∧</mo><mi>x</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\exists w\ \forall p\ \exists x,\ w=\top\land x=p</annotation></semantics></math></span></p>
+<p>Here the symbol ⊤ is shorthand for the Boolean true in the diagram. Inspect the Lean statement. What goal remains after <code>refine ⟨true, ?_⟩</code>? Which equalities do the two reflexivity proofs establish?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>After choosing true for w, the remaining goal asks for a local witness for every p. Introduce p and set x to p. The conjunction becomes true = true and p = p. Both proofs are reflexivity. The model permits the local response to depend on p because p is already in scope.</p>
+<p>The real source also binds a choice of atlas before the representation inputs and imposes unitarity and matching conditions on the local data. The proof covers the displayed quantifier pattern, without constructing any of that arithmetic data.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The second operation cannot be executed before p is known if the local answer must equal p." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three binding times</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">before p</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">true</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">choose w</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">given p</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">p</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">choose x</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w and x</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two truths</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">check</text>
+</svg>
+<figcaption>The second operation cannot be executed before p is known if the local answer must equal p.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def TwoStages (r : Bool → Bool → Bool → Prop) : Prop :=
+  ∃ w, ∀ p, ∃ x, r w p x
+
+theorem localAuxiliary : TwoStages (fun w p x =&gt; w = true ∧ x = p) := by
+  refine ⟨true, ?_⟩
+  intro p
+  exact ⟨p, rfl, rfl⟩</code></pre>
+</details>
+<p class="reason">The next source uses another kind of local datum, a signed order at a complex point. A single Boolean about the value of a function will not replace it.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change the last condition to x unequal to p. Does one shared w still work? Can x be fixed as well? Exhibit a strategy.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>There are two Boolean choices. A local strategy may exchange false and true.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Keep w = true and choose x to be the opposite of p. For any fixed x, the place p = x makes the condition fail. A common w exists but a common x does not.</p>
+<p class="answer-note">In a larger domain the existence of an opposite choice would itself need proof. The two-element model supplies it by construction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.lean#L310-L324">openai/math · LanglandsFunctoriality, the map, global list and local tests</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.lean#L201-L222">openai/math · LanglandsFunctoriality, component, fixed vectors and Satake match</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="a-global-list-has-a-shape.html">Previous · 1085 · Can an empty output pass every local check?</a>
+<a href="a-signed-order-at-a-point.html">Next · 1087 · Can a zero value encode a pole?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

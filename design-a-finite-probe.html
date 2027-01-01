@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1033 · Can one fixed probe recover every signal? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-6">Synthesis path · 22 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1031 · Can four numbers recover the missing table?" href="four-frequencies-one-table.html#synthesis-track">Previous · 1031</a>
+<a aria-label="Next on the Synthesis path · 1038 · What do four twisted prime counts say?" href="count-primes-by-twisting.html#synthesis-track">Next · 1038</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1033 · Isolate a twist by finite Fourier analysis</p>
+<h1>Can one fixed probe recover every signal?</h1>
+<p>A lab can afford a second input at just two positions. Assign the weights so that one cross-convolution identifies every unknown table. Then design a test signal that defeats the tempting equal-weight choice.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#invertible-unit-probe">An invertible convolution probe</a></p>
+<p>Let δᵦ denote a unit spike at the residue b modulo five. Use h = wδ₁ + δ₂. Write χ(2) = i and let Mₖ be the <a href="concepts/book-twist-frequencies.html#inverse-unit-transform">four coefficients</a> formed with positive powers of χ. Measuring f ∗ h gives Mₖ(f) times w + iᵏ.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="A single zero is enough to lose uniqueness. Look for a real signal whose transform occupies only that row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two candidate probes</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">iᵏ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w = 1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w = 2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1 + i</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2 + i</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">1 − i</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">2 − i</text>
+</svg>
+<figcaption>A single zero is enough to lose uniqueness. Look for a real signal whose transform occupies only that row.</figcaption>
+</figure>
+<h2>Can we recover a coefficient by division?</h2>
+<p class="math" data-tex-display="M_k(f)=\frac{M_k(f*h)}{w+i^k}" style="--fit:11.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo>∗</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mi>w</mi><mo>+</mo><msup><mi>i</mi><mi>k</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">M_k(f)=\frac{M_k(f*h)}{w+i^k}</annotation></semantics></math></span></p>
+<p>For w = 2 the observed first-frequency coefficient is 5i. Recover the input coefficient. For w = 1 test f(x) = χ(x)². Explain why even a perfect measurement then fails.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>None of the four divisors at weight two is zero. We obtain 5i/(2 + i) = 1 + 2i by multiplying by 2 − i. Recover all channels in this way and invert. Conversely, a zero divisor erases the inverse transform of a spike in that channel.</p>
+<p>For w = 1 the real quadratic table takes values (1,−1,−1,1) in residue order. Since f(t/2) = −f(t), every observed value f(t) + f(t/2) is zero. The zero input has the same output.</p>
+<figure>
+<svg viewBox="0 0 400 294" role="img" aria-label="All four endpoints miss the origin. The closest one comes from the quadratic channel. That point moves to zero for equal weights." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Coefficients at weight two</text>
+<line x1="33" y1="156" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="160.97" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="151.03" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="200" y1="273" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="204.97" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="195.03" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<text x="373" y="180" font-size="15" fill="#133830" text-anchor="middle">Re</text>
+<text x="172" y="51" font-size="15" fill="#133830" text-anchor="middle">Im</text>
+<line x1="200" y1="156" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="160.97" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="151.03" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="291" cy="156" r="5" fill="#08614e"/>
+<text x="301" y="146" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<line x1="200" y1="156" x2="260.67" y2="125.67" stroke="#a44320" stroke-width="2.4"/>
+<line x1="255.13" y1="133.99" x2="260.67" y2="125.67" stroke="#a44320" stroke-width="2.4"/>
+<line x1="250.68" y1="125.1" x2="260.67" y2="125.67" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="260.67" cy="125.67" r="5" fill="#a44320"/>
+<text x="270.67" y="115.67" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">2 + i</text>
+<line x1="200" y1="156" x2="230.33" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<line x1="221.66" y1="160.97" x2="230.33" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<line x1="221.66" y1="151.03" x2="230.33" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<circle cx="230.33" cy="156" r="5" fill="#58497e"/>
+<text x="240.33" y="146" font-size="16" fill="#58497e" text-anchor="start" font-weight="650">1</text>
+<line x1="200" y1="156" x2="260.67" y2="186.33" stroke="#133830" stroke-width="2.4"/>
+<line x1="250.68" y1="186.9" x2="260.67" y2="186.33" stroke="#133830" stroke-width="2.4"/>
+<line x1="255.13" y1="178.01" x2="260.67" y2="186.33" stroke="#133830" stroke-width="2.4"/>
+<circle cx="260.67" cy="186.33" r="5" fill="#133830"/>
+<text x="270.67" y="207.33" font-size="16" fill="#133830" text-anchor="start" font-weight="650">2 − i</text>
+</svg>
+<figcaption>All four endpoints miss the origin. The closest one comes from the quadratic channel. That point moves to zero for equal weights.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find a blind channel</h3>
+<p>Select a probe. Predict the result using the coefficient sizes. Can a nonzero signal give zero response?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First weight<select>
+<option value="2">2</option><option value="1">1</option><option value="0">0</option><option value="3">3</option>
+</select></label>
+<label>Signal<select>
+<option value="1">Quadratic</option><option value="0">Constant</option><option value="2">Spike at one</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Output 1, −1, −1, 1. There is a response.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Output 1, −1, −1, 1. There is a response." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Probe response</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">1</text>
+<line x1="243.5" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">2</text>
+<line x1="243.5" y1="118.25" x2="165" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="124.25" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">3</text>
+<line x1="243.5" y1="165.75" x2="165" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="171.75" fill="#08614e" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">4</text>
+<line x1="243.5" y1="213.25" x2="322" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="219.25" fill="#a44320" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The bars show the four output entries in residue order. An invisible direction produces four zeros.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The binary pass or fail question has a quantitative version. A small nonzero divisor can still magnify an error enough to make the inverse unreliable.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At w = 1.1 the measured quadratic channel is 0.4 with absolute error at most 0.02. Bound the true input coefficient. Compare the propagated error with w = 2 at the same measurement precision.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the factor w − 1. The weight is known exactly in this question.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The divisor is 0.1, so the inferred coefficient is 4 with absolute error at most 0.2. At weight two the divisor is 1 and the error bound is 0.02. The uncertainty is ten times smaller.</p>
+<p class="answer-note">The two probes are both invertible. Exact uniqueness does not quantify how reliable division is.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+
+<div class="book-links">
+
+<a href="two-inputs-one-convolution.html">Previous · 1032 · Does knowing every square remove the sign problem?</a>
+<a href="price-of-a-small-divisor.html">Next · 1034 · Which error is amplified most?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (w,h) {
+  const f=[[1,1,1,1],[1,-1,-1,1],[1,0,0,0]][h];
+  const y=f.map((v,i)=>w*v+f[((i+1)*3)%5-1]);
+  return {message:"Output " + y.map(experiment.signed).join(", ") + ". " + (y.every(v=>v===0)?"This input is invisible.":"There is a response."),
+    svg:experiment.bars("Probe response",y.map((v,i)=>[String(i+1),v]))};
+});
+</script>
+</body>
+</html>

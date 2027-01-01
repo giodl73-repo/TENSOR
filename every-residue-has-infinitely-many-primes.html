@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1048 · Why must every unit class keep receiving primes? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-7">Synthesis path · 27 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1044 · Can a complex L-value wind around zero?" href="trap-the-complex-value.html#synthesis-track">Previous · 1044</a>
+<a aria-label="Next on the Synthesis path · 1050 · Workshop · Can a residue class have a last prime?" href="workshop-no-last-prime.html#synthesis-track">Next · 1050</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1048 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Why must every unit class keep receiving primes?</h1>
+<p>Class four was last in our finite census. Prove that no unit class can ever run out of primes. The proof uses exactly four channels and one divergent term.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#five-prime-divergence">Dirichlet’s argument modulo five</a></p>
+<p>For σ &gt; 1 write Jₖ for the Euler logarithm of the kth character modulo five, and Rₖ for its <a href="concepts/book-mellin-windows.html#uniform-prime-power-remainder">higher-power part</a>. Then Jₖ − Rₖ sums χₖ(p)p⁻ˢ over primes with s = σ. Use Bₐ to select the class a. All series being rearranged here converge absolutely at each such σ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Here h = σ − 1. The first estimate comes from the missing prime five. The other logarithms use three nonvanishing limits and a continuous branch." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Take σ down to one</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">term</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">size near one</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">J₀</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="16" fill="#133830" text-anchor="middle">log(1/h) + bounded</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">J₁, J₂, J₃</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">bounded</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">each Rₖ</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">at most 1/2</text>
+</svg>
+<figcaption>Here h = σ − 1. The first estimate comes from the missing prime five. The other logarithms use three nonvanishing limits and a continuous branch.</figcaption>
+</figure>
+<h2>Can the bounded channels cancel the first?</h2>
+<p class="math" data-tex-display="4P_a=\sum_{k=0}^3\overline{\chi_k(a)}(J_k-R_k)" style="--fit:8.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>P</mi><mi>a</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><mover accent="true"><mrow><msub><mi>χ</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true">‾</mo></mover><mo stretchy="false">(</mo><msub><mi>J</mi><mi>k</mi></msub><mo>−</mo><msub><mi>R</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4P_a=\sum_{k=0}^3\overline{\chi_k(a)}(J_k-R_k)</annotation></semantics></math></span></p>
+<p>Derive this projection by applying the finite filter to each prime. Explain why its left side is real even when a = 2. Make the lower bound explicit up to a constant. Use it to rule out a finite list.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At a unit the principal weight is 1. The terms k = 1,3 are conjugate pairs, and the quadratic term is real. Each nonprincipal logarithm is bounded near one. The four discarded remainders have combined magnitude at most 2. Thus for some constant C and all sufficiently small h &gt; 0 we have 4Pₐ ≥ log(1/h) − C.</p>
+<p>The right side tends to infinity. A finite list would be bounded by its reciprocal sum. Therefore every one of 1, 2, 3 and 4 modulo five contains infinitely many primes. In fact their reciprocal sums all diverge, since those sums dominate the weighted ones.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The coefficient of the principal channel is the same for every unit. No symmetry assumption about a finite prime table is needed." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the unbounded term</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">log L₀</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">prime sum</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">remove powers</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">prime sum</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">weight 1/4</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">project to a</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Pₐ grows</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">no last p</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">contradiction</text>
+</svg>
+<figcaption>The coefficient of the principal channel is the same for every unit. No symmetry assumption about a finite prime table is needed.</figcaption>
+</figure>
+<div class="lab">
+<h3>See the finite part of the limit</h3>
+<p>Set the exponent first. Raise the cutoff before moving closer to one. The finite experiment can never establish divergence by itself.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Exponent<select>
+<option value="200">2</option><option value="150">1.5</option><option value="110">1.1</option><option value="101">1.01</option>
+</select></label>
+<label>Prime cutoff<select>
+<option value="40">40</option><option value="200">200</option><option value="1000">1000</option><option value="5000">5000</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Weighted sums 0.0093, 0.2746, 0.1189, 0.0040.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Weighted sums 0.0093, 0.2746, 0.1189, 0.0040." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Thousandths up to 40</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Class 1</text>
+<line x1="165" y1="70.75" x2="170.1381818181818" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="177.1381818181818" y="76.75" fill="#08614e" font-size="17" text-anchor="start">9</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Class 2</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">275</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Class 3</text>
+<line x1="165" y1="165.75" x2="232.93818181818182" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="239.93818181818182" y="171.75" fill="#08614e" font-size="17" text-anchor="start">119</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Class 4</text>
+<line x1="165" y1="213.25" x2="167.28363636363636" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="174.28363636363636" y="219.25" fill="#a44320" font-size="17" text-anchor="start">4</text>
+</svg>
+<figcaption>Each bar gives the partial sum for one class in thousandths. All four remain bounded when the cutoff is fixed.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The argument determines the leading part of a weighted sum. Which meaning of “one quarter of all primes” does it actually prove?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A skeptic removes the first million primes, then asks whether the remaining primes in classes two or three combined still have a divergent reciprocal sum. Give the leading logarithmic coefficient and explain what deletion can change.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The two classes are disjoint. Each removed term is bounded by its reciprocal uniformly in σ &gt; 1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The leading coefficient is 1/4 + 1/4 = 1/2. Removing a fixed finite list subtracts at most a constant, so the weighted sum and hence the reciprocal sum still diverge.</p>
+<p class="answer-note">The number of deleted primes must stay fixed as σ varies. A moving deletion requires its own bound.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a></p>
+
+<div class="book-links">
+<a href="which-logarithm-of-the-product.html">Review · 1046 · Which logarithm did the Euler factors choose?</a>
+<a href="one-bound-for-every-power.html">Previous · 1047 · Can every higher prime power fit under one?</a>
+<a href="two-meanings-of-a-quarter.html">Next · 1049 · Have we proved a quarter of the primes?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (s,n) {
+  const totals=[0,0,0,0];
+  for(let p=2;p<=n;p++){
+    let prime=true;
+    for(let d=2;d*d<=p;d++) if(p%d===0){prime=false;break;}
+    if(prime && p%5!==0)totals[p%5-1]+=p**(-s/100);
+  }
+  return {message:"Weighted sums " + totals.map(x=>x.toFixed(4)).join(", ") + ".",
+    svg:experiment.bars("Thousandths up to " + n,totals.map((x,i)=>["Class "+(i+1),Math.round(1000*x)]))};
+});
+</script>
+</body>
+</html>

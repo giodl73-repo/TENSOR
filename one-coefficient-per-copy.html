@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1066 · Can the best coefficient recover an asymptotic value? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-107">Volume XI</a>
+<a href="curriculum.html#unit-107">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1066 · Test a comparison at several places at once</p>
+<h1>Can the best coefficient recover an asymptotic value?</h1>
+<p>A million entries may fit under very few distinct powers. Can we throw away all but the best coefficient and still recover a value per copy? Prove an error bar for the diagonal case before reading the general theorem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-common-maps.html#gauss-coefficient-window">A finite error bound from a polynomial number of terms</a></p>
+<p>Use the <a href="concepts/book-common-maps.html#diagonal-power-slice">binary coefficient ranks</a> for T(U) = diag(1,U). At distance one the geometric value of a nonzero constant matrix is the natural logarithm of its rank. Giving U weight t subtracts kt from the log rank of coefficient k. Let Mₙ be the largest exponentiated score.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The largest raw rank and the largest weighted score occur at different exponents. Read the last column before choosing the winner." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Weight t = log 2, n = 4</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">rank / 2ᵏ</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">1/16</text>
+</svg>
+<figcaption>The largest raw rank and the largest weighted score occur at different exponents. Read the last column before choosing the winner.</figcaption>
+</figure>
+<h2>How expensive is the discarded mass?</h2>
+<p class="math" data-tex-display="M_n\le(1+e^{-t})^n\le(n+1)M_n" style="--fit:7.35cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>≤</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mo>≤</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>M</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">M_n\le(1+e^{-t})^n\le(n+1)M_n</annotation></semantics></math></span></p>
+<p>Explain each inequality by counting possible exponents. Take logs and divide by n. Relate your argument to Proposition 2.5 of the source, where D is a degree bound, d counts variables and W is the normalized width of the placement.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The sum contains its largest positive term and at most n + 1 terms bounded by it. The binomial theorem computes the sum. Hence the per-copy difference is between zero and log(n+1)/n, which tends to zero. At four copies the sum is 81/16 and the largest term remains 2.</p>
+<p>Proposition 2.5 gives an absolute error at most W times log of the binomial coefficient (nD+d choose d), divided by n, for the indicated Gauss extension of the paper’s functionals. Here W = D = d = 1. Our direct argument also supplies the direction of the inequality in this example.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A large ratio of sizes can still have a small logarithmic cost per copy. The bound counts exponents rather than basis words." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A logarithmic error budget</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 copies</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">possible k</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">max size 2</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">81/16</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">sum</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">log gap / 4</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">log 5 / 4</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">at most</text>
+</svg>
+<figcaption>A large ratio of sizes can still have a small logarithmic cost per copy. The bound counts exponents rather than basis words.</figcaption>
+</figure>
+</details>
+<p class="reason">With two variables the coefficient labels become a triangle. The next step uses separate weights to rule out whole groups of labels.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use n = 5 and t = log 2. Find every maximizing exponent and show the per-copy error is at most log 6 divided by five without rounding.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare 1, 5/2, 10/4 and the three smaller entries. The total is (3/2)⁵.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The maximum 5/2 occurs at both k = 1 and k = 2. The total is 243/32, and dividing by 5/2 gives 243/80 &lt; 6. Taking logs and dividing by five proves the bound.</p>
+<p class="answer-note">The maximum need not pick a unique exponent. Replacing it by the sum of tied winners would change the stated finite statistic.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=15">OpenAI · Simultaneous adelic comparison, Definitions 2.3–2.4 and Proposition 2.5</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+
+<div class="book-links">
+
+<a href="coefficient-rank-in-many-copies.html">Previous · 1065 · How can a single coefficient have rank six?</a>
+<a href="newton-triangle-of-a-diagonal.html">Next · 1067 · How many coefficients fit in a triangle?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

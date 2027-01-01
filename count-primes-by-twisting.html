@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1038 · What do four twisted prime counts say? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-6">Synthesis path · 23 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1033 · Can one fixed probe recover every signal?" href="design-a-finite-probe.html#synthesis-track">Previous · 1033</a>
+<a aria-label="Next on the Synthesis path · 1040 · Workshop · Can the filter survive a new group?" href="workshop-separate-odd-primes.html#synthesis-track">Next · 1040</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1038 · Isolate a twist by finite Fourier analysis</p>
+<h1>What do four twisted prime counts say?</h1>
+<p>A prime counter shares only four totals, two of them complex. Recover how many primes up to 40 land in residue 2 modulo five. Then tell the counter which omission no combination of those totals can detect.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#prime-count-projection">Projecting a finite prime census</a></p>
+<p>Use the <a href="concepts/book-twist-frequencies.html#unit-progression-mask">four characters</a> χₖ with χ₁(2) = i. Let Sₖ(X) be the sum of χₖ(p) over primes p at most X. For X = 40 the primes are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 and 37. Assign one team the direct count and another the transforms.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="The principal total is eleven even though the list contains twelve entries. Which prime contributes zero to every channel?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The counter’s message</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">k</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Sₖ</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+</svg>
+<figcaption>The principal total is eleven even though the list contains twelve entries. Which prime contributes zero to every channel?</figcaption>
+</figure>
+<h2>How many are in class two?</h2>
+<p class="math" data-tex-display="4N_2=S_0-iS_1-S_2+iS_3" style="--fit:8.39cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><msub><mi>S</mi><mn>0</mn></msub><mo>−</mo><mi>i</mi><msub><mi>S</mi><mn>1</mn></msub><mo>−</mo><msub><mi>S</mi><mn>2</mn></msub><mo>+</mo><mi>i</mi><msub><mi>S</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">4N_2=S_0-iS_1-S_2+iS_3</annotation></semantics></math></span></p>
+<p>Read N₂ as the number in the selected class. Explain why the two imaginary channels supply a real difference. Reconstruct all four counts. Then remove the last prime and repeat the affected tests.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The expression gives 11 + 1 + 3 + 1 = 16, so N₂ = 4. The terms are 2, 7, 17 and 37. The real and imaginary parts of S₁ record N₁ − N₄ and N₂ − N₃. Together with the total and quadratic sum, they give (2,4,3,2).</p>
+<p>Removing 37 subtracts (1,i,−1,−i). At cutoff 36 the new sums are (10,0,−2,0). Removing five from either list changes none of them.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The excess of the second row over the third is precisely the imaginary part of the first nonreal channel." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Primes through forty</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1 mod 5</text>
+<circle cx="122" cy="66" r="10" fill="#08614e"/>
+<circle cx="151" cy="66" r="10" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">2 mod 5</text>
+<circle cx="122" cy="108" r="10" fill="#08614e"/>
+<circle cx="151" cy="108" r="10" fill="#08614e"/>
+<circle cx="180" cy="108" r="10" fill="#08614e"/>
+<circle cx="209" cy="108" r="10" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">3 mod 5</text>
+<circle cx="122" cy="150" r="10" fill="#08614e"/>
+<circle cx="151" cy="150" r="10" fill="#08614e"/>
+<circle cx="180" cy="150" r="10" fill="#08614e"/>
+<text x="365" y="156" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">4 mod 5</text>
+<circle cx="122" cy="192" r="10" fill="#08614e"/>
+<circle cx="151" cy="192" r="10" fill="#08614e"/>
+<text x="365" y="198" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The excess of the second row over the third is precisely the imaginary part of the first nonreal channel.</figcaption>
+</figure>
+<div class="lab">
+<h3>Open the prime ledger</h3>
+<p>Try to find a cutoff where the real part of the quartic sum vanishes. Then change the selected class and verify its count.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Cutoff<select>
+<option value="40">40</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="60">60</option>
+</select></label>
+<label>Residue<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Count 4. Quartic real part 0, imaginary part 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Count 4. Quartic real part 0, imaginary part 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Primes through 40</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">Class 1</text>
+<line x1="165" y1="70.75" x2="243.5" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="76.75" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">Class 2</text>
+<line x1="165" y1="118.25" x2="322" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="124.25" fill="#a44320" font-size="17" text-anchor="start">4</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">Class 3</text>
+<line x1="165" y1="165.75" x2="282.75" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="289.75" y="171.75" fill="#08614e" font-size="17" text-anchor="start">3</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">Class 4</text>
+<line x1="165" y1="213.25" x2="243.5" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="219.25" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The counts include only primes coprime to five. The real and imaginary parts are differences between two bars.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">These finite totals prove a counting identity. To say whether each row grows without bound, replace the cutoff by a convergent weighting and study a limit.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>The cutoff moves from 40 to 50, adding 41, 43 and 47. Predict the new channels and identify the least represented unit class.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The new residues are 1, 3 and 2. Their quartic values add to one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The increments are (3,1,−1,1), giving (14,1 + i,−4,1 − i). The counts are (3,5,4,2), so residue four is smallest.</p>
+<p class="answer-note">A lead at one cutoff cannot decide an asymptotic proportion. Even the real and imaginary parts of a channel can change independently.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+<a href="keep-one-progression.html">Review · 1036 · How do four twists isolate one residue?</a>
+<a href="change-the-modulus-lose-a-prime.html">Previous · 1037 · Where did the prime two go?</a>
+<a href="primes-inside-a-logarithm.html">Next · 1039 · Why did twenty-seven enter a prime sum?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,a) {
+  const c=[0,0,0,0];
+  for(let p=2;p<=n;p++){
+   let prime=true;
+   for(let d=2;d*d<=p;d++)if(p%d===0)prime=false;
+   if(prime && p%5!==0)c[p%5-1]++;
+  }
+  return {message:"Count " + c[a-1] + ". Quartic real part " + experiment.signed(c[0]-c[3]) + ", imaginary part " + experiment.signed(c[1]-c[2]) + ".",
+   svg:experiment.bars("Primes through "+n,c.map((v,i)=>["Class "+(i+1),v]))};
+});
+</script>
+</body>
+</html>

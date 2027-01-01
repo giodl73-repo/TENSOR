@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1089 · What does an empty axiom report certify? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-109">Volume XI</a>
+<a href="curriculum.html#unit-109">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1089 · Interrogate a proposed global witness</p>
+<h1>What does an empty axiom report certify?</h1>
+<p>A reader sees an empty list of axioms and claims the inputs to a conditional theorem have all been proved. Reconstruct the argument from the binders and compare it with a real dependency report.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-global-witnesses.html#binder-versus-axiom">A theorem parameter and a global axiom</a></p>
+<p>Read the small file’s <code>exportResult</code> and the two comparator configurations below. The Lean command <code>#print axioms TensorSeminar.exportResult</code> asks for global axioms on which that declaration depends. Its <a href="concepts/book-reciprocity-source.html#verification-scope">scope</a> differs from reading a list of axioms permitted by a configuration.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The comparator files list propext, Quot.sound and Classical.choice as permitted. Permission gives no count of actual dependencies." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three distinct questions</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">question</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">where to look</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">required inputs</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">theorem type</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">used axioms</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="17" fill="#133830" text-anchor="middle">dependency report</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">allowed axioms</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">configuration</text>
+</svg>
+<figcaption>The comparator files list propext, Quot.sound and Classical.choice as permitted. Permission gives no count of actual dependencies.</figcaption>
+</figure>
+<h2>What remains if every argument is abstract?</h2>
+<p class="math" data-tex-display="(p\to q)\to p\to q" style="--fit:13.05cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>→</mo><mi>q</mi><mo stretchy="false">)</mo><mo>→</mo><mi>p</mi><mo>→</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">(p\to q)\to p\to q</annotation></semantics></math></span></p>
+<p>The arrows associate to the right. Apply the theorem to arbitrary propositions p and q. Which further arguments are needed? In the small file compare its report with <code>exchangeFactors</code>, the integer commutativity calculation.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A caller must supply a proof of the rule p → q and a proof of p. The body <code>rule cert</code> then has type q. The premise p is bound like a function argument. No global assertion of p is needed to prove this implication.</p>
+<p>With Lean 4.34.1 the course check reports no axioms for <code>exportResult</code>. It reports <code>propext</code>, propositional extensionality, for <code>exchangeFactors</code> through its library dependencies. Neither report pertains to the research developments. A permitted-axiom list in a configuration also cannot substitute for their execution.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="The chart counts declarations in the twenty-proof course file by their actual Lean reports at the recorded version. It describes neither external repository." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Local seminar declarations</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">none</text>
+<circle cx="122" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="134.82" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="147.65" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="160.47" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="173.29" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="186.12" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="198.94" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="211.76" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="224.59" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="237.41" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="250.24" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="263.06" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="275.88" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="288.71" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="301.53" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="314.35" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="327.18" cy="66" r="5.56" fill="#08614e"/>
+<circle cx="340" cy="66" r="5.56" fill="#08614e"/>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">18</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">propext</text>
+<circle cx="122" cy="108" r="5.56" fill="#08614e"/>
+<circle cx="134.82" cy="108" r="5.56" fill="#08614e"/>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The chart counts declarations in the twenty-proof course file by their actual Lean reports at the recorded version. It describes neither external repository.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem exportResult (p q : Prop) (rule : p → q) (cert : p) : q := by
+  exact rule cert</code></pre>
+</details>
+<p class="reason">Now combine three tests in one defense. Identify the quantifiers, state the finite result and name the evidence that still has to be supplied for a research claim.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let p mean “every required place passes” and q mean “the report may be released”. You have the rule and a certificate for five places. Can you apply <code>exportResult</code>? What if a proof shows the required domain consists of exactly those five?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare the type of the certificate with the entire premise. The size of the sample alone is not a domain identification.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>A certificate for an unspecified subset fails to supply p. With a proof of exhaustiveness and successful checks at the five places, one can combine them into p and apply the rule. The scope of the resulting q is still set by that rule.</p>
+<p class="answer-note">The course file includes conditional logic and finite calculations. Its successful compilation does not imply that the external comparator settings were exercised.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json">gln · comparator.json at 9924a353b</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/LanglandsFunctoriality.json">openai/math · LanglandsFunctoriality, comparison configuration</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/">Theorem Proving in Lean 4 · Axioms and computation</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="when-the-headers-match.html">Previous · 1088 · Can matching headers conceal different obligations?</a>
+<a href="workshop-defend-the-binding-order.html">Next · 1090 · Workshop · How many choices may vary?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

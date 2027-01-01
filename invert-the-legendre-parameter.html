@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1027 · Can inverting a parameter reverse a trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-5">Synthesis path · 19 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1024 · Which sign connects the grid to the curve?" href="clear-the-character-denominator.html#synthesis-track">Previous · 1024</a>
+<a aria-label="Next on the Synthesis path · 1030 · Workshop · Can a grid certify a curve count?" href="workshop-defend-the-grid.html#synthesis-track">Next · 1030</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1027 · Read a cover through Frobenius and descent</p>
+<h1>Can inverting a parameter reverse a trace?</h1>
+<p>The grid at three over F₇ is almost entirely positive on its selected cells. Without constructing another grid, predict what happens at five. Then decide whether relabeling the four branch points alone explains the answer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#legendre-inversion-twist">Inversion of a Legendre parameter</a></p>
+<p>Let Eₜ have equation y² = x(x − 1)(x − t) for t different from 0 and 1 in a field of odd size. The four branch points of the degree-two map to the x line are 0, 1, t and ∞. Put x = tu to exchange the roles of 1 and t after scaling. The <a href="concepts/book-zeta-lab.html#quadratic-twist">square class</a> of the remaining scalar matters.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The two finite nonzero branch values exchange roles. Follow the scalar in the equation separately from these locations." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Change the x coordinate</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0 and ∞</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0 and ∞</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">divide by t</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = t</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">u = 1</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">divide by t</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x = 1</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">u = 1/t</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">divide by t</text>
+</svg>
+<figcaption>The two finite nonzero branch values exchange roles. Follow the scalar in the equation separately from these locations.</figcaption>
+</figure>
+<h2>Which scalar survives the relabeling?</h2>
+<p class="math" data-tex-display="x(x-1)(x-t)=t^3u(u-1)(u-t^{-1})" style="--fit:5.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mi>u</mi><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><msup><mi>t</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(x-1)(x-t)=t^3u(u-1)(u-t^{-1})</annotation></semantics></math></span></p>
+<p>Apply the square character and sum over the base field. Use 3·5 = 1 modulo seven and the known count four at t = 3. Predict the count at 5 and both grid sums.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Multiplication by t permutes the base field. Since χ(t³) = χ(t), the sums give a(t) = χ(t)a(1/t). The factor 3 is a nonsquare in F₇. At three the trace is 8 − 4 = 4. At five it is −4 and the count is 12. Because −χ(−1) = 1, the convolution values are 4 and −4.</p>
+<p>Over a field containing a square root of t³, scaling y by that root identifies the equations after the substitution. The rational point counts show that the two curves cannot already be isomorphic over F₇ in this case.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The counts add to twice eight. The traces are opposite. The same scaling pairs geometric branch values in both directions." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two parameters over seven</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">N at 3</text>
+<rect x="189" y="55" width="55" height="22" rx="3" fill="#08614e"/>
+<text x="252" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">N at 5</text>
+<rect x="189" y="97" width="165" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">12</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">a at 3</text>
+<rect x="189" y="139" width="55" height="22" rx="3" fill="#08614e"/>
+<text x="252" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">a at 5</text>
+<rect x="134" y="181" width="55" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="198" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−4</text>
+<line x1="189" y1="45" x2="189" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The counts add to twice eight. The traces are opposite. The same scaling pairs geometric branch values in both directions.</figcaption>
+</figure>
+<div class="lab">
+<h3>Count both curves independently</h3>
+<p>Choose a field. Pick a parameter and predict which pairs of counts will sum to twice the field size plus two.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="7">7</option><option value="5">5</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Parameter<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Inverse 5. Counts 4 and 12.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Inverse 5. Counts 4 and 12." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Points over 7</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">t = 3</text>
+<line x1="165" y1="94.5" x2="217.33333333333334" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="224.33333333333334" y="100.5" fill="#08614e" font-size="17" text-anchor="start">4</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">1/t = 5</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">12</text>
+</svg>
+<figcaption>The two counts include infinity. They come from trying every x and every y, without using the inversion rule.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The sign disappears over a quadratic extension. The next calculation checks what survives when every new parameter of the larger field is available.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over F₁₃ take t = 2 with trace 6. The reciprocal is 7. Determine its trace and count. Apply the substitution a second time to verify that it really undoes itself.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The squares of 1 through 6 are 1, 4, 9, 3, 12, 10 modulo thirteen.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Since 2 is a nonsquare, a₇ = −6 and N₇ = 14 + 6 = 20. The inverse of a nonsquare is a nonsquare. Multiplying by the second negative sign returns 6.</p>
+<p class="answer-note">A zero trace would give agreement even for a nonsquare. One cannot infer the square class from that equality alone.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec07.pdf#page=5">Andrew Sutherland · Point counting and quadratic twists, lecture 7</a></p>
+
+<div class="book-links">
+<a href="clear-the-character-denominator.html">Review · 1024 · Which sign connects the grid to the curve?</a>
+<a href="push-the-signs-through-multiplication.html">Previous · 1026 · What object has the grid as its trace?</a>
+<a href="distinguish-base-change-and-new-inputs.html">Next · 1028 · Does a larger field give more samples or new inputs?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,t) {
+  const count = v => {
+   let n=1;
+   for(let x=0;x<p;x++)for(let y=0;y<p;y++) if((y*y-x*(x-1)*(x-v))%p===0)n++;
+   return n;
+  };
+  let w=1;
+  while(t*w%p!==1)w++;
+  const a=count(t),b=count(w);
+  return {message:"Inverse " + w + ". Counts " + a + " and " + b + ".",
+   svg:experiment.bars("Points over " + p,[["t = "+t,a],["1/t = "+w,b]])};
+});
+</script>
+</body>
+</html>

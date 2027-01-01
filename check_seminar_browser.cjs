@@ -61,6 +61,8 @@ async function checkView(browser, url, width, js, scale) {
   if (scale !== 1) await page.evaluate(n => document.documentElement.style.fontSize = 100*n + "%", scale);
   assert.equal(await page.locator(".meeting").count(), 10);
   assert.equal(await page.locator(".reads a").count(), 20);
+  const lessons = page.locator(".meeting .eyebrow a");
+  assert.deepEqual(await lessons.allTextContents(), Array.from({length:10}, (_,i) => "Lesson " + (1001+i)));
   assert.equal(await page.locator("figure").count(), 2);
   await layout(page);
   if (js) {
@@ -104,8 +106,8 @@ async function main() {
   const [deps, executablePath, site] = process.argv.slice(2);
   if (!deps || !executablePath) throw Error("Usage: node check_seminar_browser.cjs DEPENDENCY_ROOT BROWSER_EXE [SITE_URL]");
   const {chromium} = require(resolve(deps, "node_modules/playwright"));
-  const preview = "docs/proposals/grand-unified-seminar.html";
-  const url = site ? new URL(preview, site).href : pathToFileURL(join(__dirname, preview)).href;
+  const guide = "docs/proposals/grand-unified-seminar.html";
+  const url = site ? new URL(guide, site).href : pathToFileURL(join(__dirname, guide)).href;
   const browser = await chromium.launch({executablePath});
   try {
     for (const view of [[1250,true,1],[360,true,1],[320,false,1],[720,true,2],[375,false,1],[1280,false,1]]) {

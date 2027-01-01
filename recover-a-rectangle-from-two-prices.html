@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1059 · Do two prices determine the rectangle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1059 · Price a shared label in several geometries</p>
+<h1>Do two prices determine the rectangle?</h1>
+<p>Two numbers arrive without a diagram. An engineer tells you the copies run vertically. Rebuild the rectangle, then decide which part of your reconstruction would be least trustworthy near a thin layout.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#inverse-rectangle-pricing">Recovering dimensions from two subgroup prices</a></p>
+<p>Take the two binary arrays from the <a href="concepts/book-tensor-placements.html#rectangle-separation-gap">separation experiment</a>. Their prices in bits times distance are R for (x,y,x,y) and S for (x,y,x,x+y). Both repeated pairs occupy vertical sides. The formulas for height h and width w give R = 2h and S − h equal to the diagonal.</p>
+<figure>
+<svg viewBox="0 0 400 320" role="img" aria-label="Use these marked dimensions as a check after solving from R = 24 and S = 25. The diagonal is one unit longer than the vertical side." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The unknown horizontal length</text>
+<line x1="159.38" y1="262.5" x2="240.62" y2="262.5" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="240.62" y1="262.5" x2="240.62" y2="67.5" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="240.62" y1="67.5" x2="159.38" y2="67.5" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="159.38" y1="67.5" x2="159.38" y2="262.5" stroke="#bdcfc0" stroke-width="2"/>
+<line x1="159.38" y1="262.5" x2="159.38" y2="67.5" stroke="#08614e" stroke-width="4"/>
+<line x1="240.62" y1="262.5" x2="240.62" y2="67.5" stroke="#a44320" stroke-width="4" stroke-dasharray="5 4"/>
+<circle cx="159.38" cy="262.5" r="6" fill="#133830"/>
+<text x="139.38" y="268.5" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<circle cx="240.62" cy="262.5" r="6" fill="#133830"/>
+<text x="260.62" y="268.5" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<circle cx="240.62" cy="67.5" r="6" fill="#133830"/>
+<text x="260.62" y="73.5" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">D</text>
+<circle cx="159.38" cy="67.5" r="6" fill="#133830"/>
+<text x="139.38" y="73.5" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="291.5" font-size="16" fill="#48695d" text-anchor="middle">5</text>
+<text x="260.62" y="171" font-size="16" fill="#48695d" text-anchor="middle">12</text>
+</svg>
+<figcaption>Use these marked dimensions as a check after solving from R = 24 and S = 25. The diagonal is one unit longer than the vertical side.</figcaption>
+</figure>
+<h2>Which difference controls the width?</h2>
+<p class="math" data-tex-display="w^2=(S-h)^2-h^2=S(S-R)" style="--fit:7.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>S</mi><mo>−</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>S</mi><mo>−</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w^2=(S-h)^2-h^2=S(S-R)</annotation></semantics></math></span></p>
+<p>Solve for both dimensions, then hold R = 24 exact and allow S to range from 24.9 to 25.1. Which endpoints determine the possible widths? What if a report gave S below R?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We get h = 12 and w = √(25·1) = 5. For S ≥ R the two factors S and S − R are nonnegative and increasing. Thus the squared width ranges from 24.9·0.9 = 22.41 to 25.1·1.1 = 27.61. Width lies between the square roots, roughly 4.73 and 5.25.</p>
+<p>A reported S &lt; R contradicts the exact model. If the layout were diagonal instead, both prices would be twice the diagonal and equal prices could come from many different rectangles. The orientation assumption is essential.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A 0.4 percent change in S produces about a five percent change in width here. The small difference S − R controls the sensitivity." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep R fixed at 24</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">S</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">S − R</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">w²</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">24.9</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0.9</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">22.41</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">25</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">25.1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1.1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">27.61</text>
+</svg>
+<figcaption>A 0.4 percent change in S produces about a five percent change in width here. The small difference S − R controls the sensitivity.</figcaption>
+</figure>
+</details>
+<p class="reason">Before inverting a cost, record the alphabet and the unit for its logarithm. A final test will change both of these conventions.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For vertical pairs with R = 16 and S = 18 find the rectangle. Keeping R fixed, choose S for width zero. If instead the two prices are equal at 20 for a diagonal layout, give two possible positive pairs of dimensions.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The diagonal layout reports twice the diagonal. Two rectangles of diagonal ten need not have the same aspect ratio.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first gives h = 8 and w² = 18·2 = 36, hence width 6. With R fixed, S = 16 means width zero. For a diagonal of ten the choices (6,8) and (8,6) exchange the sides. A square with side 5√2 also works.</p>
+<p class="answer-note">Inferring width zero from equal prices requires the vertical layout. A different arrangement can satisfy the same equality without collapsing any distance.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=2">OpenAI · Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2</a></p>
+
+<div class="book-links">
+
+<a href="expose-the-hidden-partition.html">Previous · 1058 · What is the price of exposing one partition?</a>
+<a href="workshop-price-a-ternary-sum.html">Next · 1060 · Workshop · How much does a third symbol cost?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

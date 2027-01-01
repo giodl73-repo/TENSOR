@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1023 · How do two sign tables become a new curve? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1023 · Read a cover through Frobenius and descent</p>
+<h1>How do two sign tables become a new curve?</h1>
+<p>Place two copies of the sign table on perpendicular axes. A partner draws the hyperbola xy = 2 on the grid. Determine the total along the drawing, then move the hyperbola and predict how the zeros move.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#multiplication-fiber-sum">Convolution along a multiplication fiber</a></p>
+<p>On F₅ without zero, use the <a href="concepts/book-trace-descent.html#lost-sign-stalk">sign values</a> f(1), f(2), f(3), f(4) = 0, 1, −1, −1. Put f(x)f(y) in the cell at column x and row y. Select ordered pairs by multiplication. A repeated pair like (3,3) appears once. The cells (3,4) and (4,3) are distinct.</p>
+<figure>
+<svg viewBox="0 0 400 368" role="img" aria-label="Rust outlines mark xy = 2. The row and column at one carry zero, so the surviving pair gives two equal contributions." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Product two over five</text>
+<text x="109.75" y="57" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<text x="53" y="114.75" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="77" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="77" y="144.5" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="81" y="148.5" width="57.5" height="57.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="183.25" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="77" y="212" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="250.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="77" y="279.5" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="318.25" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<text x="177.25" y="57" font-size="17" fill="#08614e" text-anchor="middle">2</text>
+<text x="53" y="182.25" font-size="17" fill="#08614e" text-anchor="middle">2</text>
+<rect x="144.5" y="77" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="148.5" y="81" width="57.5" height="57.5" rx="4" fill="#fcfbf2"/>
+<text x="177.25" y="115.75" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="144.5" y="144.5" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="177.25" y="183.25" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="144.5" y="212" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="177.25" y="250.75" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<rect x="144.5" y="279.5" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="177.25" y="318.25" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<text x="244.75" y="57" font-size="17" fill="#08614e" text-anchor="middle">3</text>
+<text x="53" y="249.75" font-size="17" fill="#08614e" text-anchor="middle">3</text>
+<rect x="212" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="244.75" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="212" y="144.5" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="244.75" y="183.25" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<rect x="212" y="212" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="244.75" y="250.75" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="212" y="279.5" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="216" y="283.5" width="57.5" height="57.5" rx="4" fill="#d5e9dc"/>
+<text x="244.75" y="318.25" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="312.25" y="57" font-size="17" fill="#08614e" text-anchor="middle">4</text>
+<text x="53" y="317.25" font-size="17" fill="#08614e" text-anchor="middle">4</text>
+<rect x="279.5" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="312.25" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="279.5" y="144.5" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="312.25" y="183.25" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<rect x="279.5" y="212" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="283.5" y="216" width="57.5" height="57.5" rx="4" fill="#d5e9dc"/>
+<text x="312.25" y="250.75" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="279.5" y="279.5" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="312.25" y="318.25" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<text x="369" y="58" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="51" y="356" font-size="17" fill="#133830" text-anchor="middle">y</text>
+</svg>
+<figcaption>Rust outlines mark xy = 2. The row and column at one carry zero, so the surviving pair gives two equal contributions.</figcaption>
+</figure>
+<h2>Which two cells always disappear?</h2>
+<p class="math" data-tex-display="C(t)=\sum_{x\ne0} f(x)f(t/x)" style="--fit:9.44cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(t)=\sum_{x\ne0} f(x)f(t/x)</annotation></semantics></math></span></p>
+<p>Follow x in increasing order for t = 2 and t = 3. Identify the two forced zeros. What changes when t = 1? Use ordinary sums so that there is no averaging factor.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At two, the partners are 2, 1, 4, 3. The products 0, 0, 1, 1 sum to 2. At three the partners are 3, 4, 1, 2. The products 0, −1, 0, −1 sum to −2.</p>
+<p>The zero positions are x = 1 and x = t. They coincide at t = 1. The remaining three products there are −1, −1 and 1. The exceptional total −1 is one signal of the singular curve we will meet.</p>
+<figure>
+<svg viewBox="0 0 400 368" role="img" aria-label="The same two axes now leave a negative pair after the forced zeros. Swapping the order of the surviving pair preserves the sign." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Product three over five</text>
+<text x="109.75" y="57" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<text x="53" y="114.75" font-size="17" fill="#08614e" text-anchor="middle">1</text>
+<rect x="77" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="77" y="144.5" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="183.25" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="77" y="212" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="81" y="216" width="57.5" height="57.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="250.75" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="77" y="279.5" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="109.75" y="318.25" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<text x="177.25" y="57" font-size="17" fill="#08614e" text-anchor="middle">2</text>
+<text x="53" y="182.25" font-size="17" fill="#08614e" text-anchor="middle">2</text>
+<rect x="144.5" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="177.25" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="144.5" y="144.5" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="177.25" y="183.25" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="144.5" y="212" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="177.25" y="250.75" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<rect x="144.5" y="279.5" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="148.5" y="283.5" width="57.5" height="57.5" rx="4" fill="#e8e2f5"/>
+<text x="177.25" y="318.25" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<text x="244.75" y="57" font-size="17" fill="#08614e" text-anchor="middle">3</text>
+<text x="53" y="249.75" font-size="17" fill="#08614e" text-anchor="middle">3</text>
+<rect x="212" y="77" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="216" y="81" width="57.5" height="57.5" rx="4" fill="#fcfbf2"/>
+<text x="244.75" y="115.75" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="212" y="144.5" width="65.5" height="65.5" rx="4" fill="#e8e2f5"/>
+<text x="244.75" y="183.25" font-size="18" fill="#133830" text-anchor="middle">−1</text>
+<rect x="212" y="212" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="244.75" y="250.75" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="212" y="279.5" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="244.75" y="318.25" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<text x="312.25" y="57" font-size="17" fill="#08614e" text-anchor="middle">4</text>
+<text x="53" y="317.25" font-size="17" fill="#08614e" text-anchor="middle">4</text>
+<rect x="279.5" y="77" width="65.5" height="65.5" rx="4" fill="#fcfbf2"/>
+<text x="312.25" y="115.75" font-size="18" fill="#133830" text-anchor="middle">0</text>
+<rect x="279.5" y="144.5" width="65.5" height="65.5" rx="5" fill="#a44320"/>
+<rect x="283.5" y="148.5" width="57.5" height="57.5" rx="4" fill="#e8e2f5"/>
+<text x="312.25" y="183.25" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+<rect x="279.5" y="212" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="312.25" y="250.75" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<rect x="279.5" y="279.5" width="65.5" height="65.5" rx="4" fill="#d5e9dc"/>
+<text x="312.25" y="318.25" font-size="18" fill="#133830" text-anchor="middle">1</text>
+<text x="369" y="58" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="51" y="356" font-size="17" fill="#133830" text-anchor="middle">y</text>
+</svg>
+<figcaption>The same two axes now leave a negative pair after the forced zeros. Swapping the order of the surviving pair preserves the sign.</figcaption>
+</figure>
+<div class="lab">
+<h3>Slide the product fiber</h3>
+<p>Try the target one first. Then find a smooth target with total zero. Keep a tally of products by sign.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Field<select>
+<option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option>
+</select></label>
+<label>Target<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Positive 2, zero 2, negative 0. Sum 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Positive 2, zero 2, negative 0. Sum 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Products at 2</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Positive</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Zero</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Negative</text>
+<circle cx="165" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="172" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The lower bar is the number of negative contributions, displayed as a positive count. Subtract it from the top bar.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Replace each table entry by its square-character formula. The apparent denominator will disappear, revealing the cubic equation of a curve.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Calculate C(4) without changing the field. Sum all four outputs and check the answer directly from the original table without listing any more pairs.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At four the diagonal cells can contribute. Summing over all targets counts each ordered pair exactly once.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The partners are 4, 2, 3, 1. The products 0, 1, 1, 0 give C(4) = 2. The total −1 + 2 − 2 + 2 = 1 agrees with the square of the input sum (−1)².</p>
+<p class="answer-note">Counting only unordered pairs would keep both diagonal contributions here but halve the two off-diagonal contributions at t = 2.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a></p>
+
+<div class="book-links">
+
+<a href="fill-the-branch-value.html">Previous · 1022 · What belongs at the branch point?</a>
+<a href="clear-the-character-denominator.html">Next · 1024 · Which sign connects the grid to the curve?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,t) {
+  const chi = v => {
+    if (v%p===0) return 0;
+    for(let y=1;y<p;y++) if((y*y-v)%p===0)return 1;
+    return -1;
+  };
+  const c=[0,0,0];
+  for(let x=1;x<p;x++)for(let y=1;y<p;y++)if(x*y%p===t) c[1+chi(1-x)*chi(1-y)]++;
+  return {message:"Positive " + c[2] + ", zero " + c[1] + ", negative " + c[0] + ". Sum " + experiment.signed(c[2]-c[0]) + ".",
+    svg:experiment.bars("Products at " + t,[["Positive",c[2]],["Zero",c[1]],["Negative",c[0]]])};
+});
+</script>
+</body>
+</html>

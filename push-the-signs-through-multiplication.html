@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1026 · What object has the grid as its trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1026 · Read a cover through Frobenius and descent</p>
+<h1>What object has the grid as its trace?</h1>
+<p>The same computation is being advertised as geometric convolution. Build the object whose trace it computes and identify the convention that can reverse the entire table.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#compact-fiber-convolution">Convolution by pushforward with compact supports</a></p>
+<p>Let G be the punctured affine line over F₅. Use coefficients in an algebraic closure of the ℓ-adic numbers with ℓ different from five. Let K be the <a href="concepts/book-trace-descent.html#lost-sign-stalk">sign summand</a> for z² = 1 − x. Its trace function is f. Pull K to G × G along each coordinate projection. Their tensor product K ⊠ K has trace f(x)f(y) at a rational pair. Use geometric Frobenius for cohomological traces.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last row abbreviates the derived pushforward with compact supports. Its output is a complex, so taking a trace involves signs by degree." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three operations</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">K, K</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two stalks</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">pull to x and y</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two stalks</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">K ⊠ K</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">tensor</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">K ⊠ K</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">R m!</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">sum along xy</text>
+</svg>
+<figcaption>The last row abbreviates the derived pushforward with compact supports. Its output is a complex, so taking a trace involves signs by degree.</figcaption>
+</figure>
+<h2>Where is the sum over points justified?</h2>
+<p class="math" data-tex-display="(K\star K)_t=R\Gamma_c(m^{-1}(t),K\boxtimes K)" style="--fit:7.1cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>K</mi><mo>⋆</mo><mi>K</mi><msub><mo stretchy="false">)</mo><mi>t</mi></msub><mo>=</mo><mi>R</mi><msub><mi mathvariant="normal">Γ</mi><mi>c</mi></msub><mo stretchy="false">(</mo><msup><mi>m</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>K</mi><mo>⊠</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(K\star K)_t=R\Gamma_c(m^{-1}(t),K\boxtimes K)</annotation></semantics></math></span></p>
+<p>Here m(x,y) = xy. Read the right side as compactly supported cohomology of the geometric fiber, with the indicated coefficients restricted to it. Use base change for the pushforward and the finite-field trace formula. Where does an additional minus sign appear if the output complex is shifted by one?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Base change identifies the stalk with the displayed complex. The Grothendieck trace formula expresses its alternating trace as the sum over rational pairs xy = t. At two the four products are 0, 0, 1, 1. Their sum is 2. These identifications are the theorem input. Enumeration alone verifies the right-hand arithmetic.</p>
+<p>A shift by one changes every parity, so the alternating trace becomes −2. The unshifted value 2 is compatible with the curve trace −2 after including the field-dependent factor. We have compared functions. An isomorphism of complexes would require a further argument.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The shift changes every row, including the exceptional one. This convention is separate from the square class of −1 in the ground field." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the conventions visible</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">unshifted</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">shift by 1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+</svg>
+<figcaption>The shift changes every row, including the exceptional one. This convention is separate from the square class of −1 in the ground field.</figcaption>
+</figure>
+</details>
+<p class="reason">To compare the same geometry at two parameters, change the variable in the curve itself. That will supply a symmetry the table alone could only suggest.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose the only nonzero compactly supported cohomology spaces at a new target have traces 3 in degree one and 5 in degree two. Find the unshifted trace and the trace after shifting by two. If degree zero had trace −1 as well, how would your answer change?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Assign each trace the sign of its cohomological degree. A shift by two preserves parity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The total is −3 + 5 = 2, still 2 after a shift by two. Adding the degree-zero contribution changes both totals to 1. An ordinary sum of the two original traces would have given 8.</p>
+<p class="answer-note">A trace function alone cannot recover these individual spaces. Different degree distributions can have the same alternating sum.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-18.html">Kiran Kedlaya · Weil cohomology, §16.1, lisse sheaves, duality and the trace formula</a>
+<a href="https://kskedlaya.org/weil-cohom/Weil-cohom-11.html">Kiran Kedlaya · Weil cohomology, §9.1, Lefschetz formula</a>
+<a href="https://people.math.ethz.ch/~kowalski/trace-functions-pisa.pdf#page=8">Fouvry, Kowalski and Michel · Trace functions over finite fields and their applications, §3</a></p>
+
+<div class="book-links">
+<a href="where-the-higher-images-went.html">Review · 672 · Can pushing down a sheaf lose cohomology?</a>
+<a href="the-single-missing-term.html">Previous · 1025 · Why is the singular answer one unit wide?</a>
+<a href="invert-the-legendre-parameter.html">Next · 1027 · Can inverting a parameter reverse a trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

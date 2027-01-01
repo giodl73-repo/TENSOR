@@ -2,10 +2,10 @@
 
 A reader finishing the RADIX edition should be able to find lesson 401 in
 the larger course. A reader checking a source should be able to tell the
-two cofinite comparisons apart. A search for lesson 1001 should return no
-course page while the seminar is a proposal.
+two cofinite comparisons apart. The first seminar lesson is 1001. A search
+for 1100 should find the four-curve defense and 1101 should find nothing.
 
-The [plan](plan.json) records fourteen questions for the lesson and concept
+The [plan](plan.json) records eighteen questions for the lesson and concept
 lists. The ID prefix selects a visible search box. A number is a lesson
 number, so asking for 401 and 500 together has no match. Within a list,
 matching results retain teaching order. A ranked check limits how far a
@@ -31,7 +31,7 @@ query. The observations carry the tested Git revision. The adapter reads
 no expected IDs when collecting hits. The [course workflow](../../.github/workflows/course.yml)
 retains the plan, results and checker reports in its `charter-evidence` artifact.
 
-## What passed
+## Previous edition
 
 For [the tested course revision](https://github.com/giodl73-repo/TENSOR/commit/b2c097866cfc60cdfaceaca308399d35eed4dbd4),
 all ten ranked cases fell within their limits and nine landed first. Searching

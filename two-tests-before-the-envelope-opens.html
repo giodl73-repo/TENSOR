@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1094 · Can two primes always be enough? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-12">Synthesis path · 46 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1091 · How many labels can hide behind 160?" href="four-curves-in-the-archive.html#synthesis-track">Previous · 1091</a>
+<a aria-label="Next on the Synthesis path · 1098 · Can we predict when the calibration vanishes?" href="two-gates-for-a-useful-prime.html#synthesis-track">Next · 1098</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-110">Volume XI</a>
+<a href="curriculum.html#unit-110">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1094 · Identify a hidden curve and defend the inference</p>
+<h1>Can two primes always be enough?</h1>
+<p>Choose the primes before opening a sealed envelope. Can you guarantee the correct label with two observations? Give a lower bound that still applies if you could adapt your choices after seeing each answer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-four-twists.html#two-probe-decision">A separating pair for four twist labels</a></p>
+<p>Use the <a href="concepts/book-four-twists.html#twist-question-types">three nonconstant questions</a> U, V and P. For the first use the sign (−1)ᵘ, for the second (−1)ᵛ and for parity their product. Work in the stated four-curve family with exact data. Start with the calibrated pair 13 and 29. Their base readings are −6 and 10.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each row is a different possible answer pair. Multiply each column by its calibration to recover the raw instrument readings." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Signatures before any reading</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">d</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">13, P</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">29, U</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−11</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−55</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−</text>
+</svg>
+<figcaption>Each row is a different possible answer pair. Multiply each column by its calibration to recover the raw instrument readings.</figcaption>
+</figure>
+<h2>What can one observation rule out?</h2>
+<p class="math" data-tex-display="r_P=r_Ur_V,\qquad r_V=r_Pr_U" style="--fit:8.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>P</mi></msub><mo>=</mo><msub><mi>r</mi><mi>U</mi></msub><msub><mi>r</mi><mi>V</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>r</mi><mi>V</mi></msub><mo>=</mo><msub><mi>r</mi><mi>P</mi></msub><msub><mi>r</mi><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">r_P=r_Ur_V,\qquad r_V=r_Pr_U</annotation></semantics></math></span></p>
+<p>Use that every sign squares to one. Show how any two different nonconstant questions recover the other. Then give a proof that even an adaptive strategy cannot guarantee success after one query.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If we have U and V we already know the bits. With P and U, multiply the two ratios to obtain V. With P and V the same operation gives U. If one row is constant, erased or repeated we have at most one independent sign. Two labels then remain indistinguishable for at least one output.</p>
+<p>Any single query has at most two possible responses on four candidates. Even a strategy designed to adapt later must choose its first query without the answers. It cannot separate four labels in one step. The displayed fixed pair attains the two-step lower bound.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The envelope would contain d = −11. The product of the signs recovers the second bit, regardless of the raw signs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Decode without a table lookup</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">reading</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">divide by</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">sign</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+6 at 13</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−10 at 29</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">derived V</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">P times U</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">+</text>
+</svg>
+<figcaption>The envelope would contain d = −11. The product of the signs recovers the second bit, regardless of the raw signs.</figcaption>
+</figure>
+</details>
+<p class="reason">A separating pair is a model-based inference. Before opening any additional records, commit to a prediction at a prime the decoder never used.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>You buy 29 and 41 and receive 10 and −10. Give all remaining labels. Would a reading at 269 help? Replace exactly one purchase to guarantee a unique answer.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The ratios at 29 and 41 are both positive. The prime 269 asks the constant question.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The common answer says u = 0. Both d = 1 and d = 5 survive. The constant question cannot split them. Keep 29 and replace 41 by 13 for parity or 257 for V.</p>
+<p class="answer-note">The optimality statement uses the specified sensor and candidate family. A test that directly returned the entire equation would be a different measurement problem.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.mit.edu/allenees/www/documents/notes/QuadraticReciprocityLawinFiniteFields.pdf#page=3">Allen Lin · Quadratic reciprocity law, finite-field Gauss sum proof</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec07.pdf#page=5">Andrew Sutherland · Point counting and quadratic twists, lecture 7</a>
+<a href="https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=16">Jean-Pierre Serre · Lectures on N_X(p), §2.1.2 on the cubic and its quadratic forms</a></p>
+
+<div class="book-links">
+
+<a href="classify-the-questions-primes-ask.html">Previous · 1093 · Which question does a prime ask?</a>
+<a href="a-prediction-at-one-hundred-one.html">Next · 1095 · Can the chosen label predict a quartic at 101?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

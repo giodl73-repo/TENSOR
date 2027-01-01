@@ -1,7 +1,7 @@
 # TENSOR context
 
 A reader starts with a curve over a small field, predicts a modular coefficient
-and uses the same information to compute new point counts. Across ten books the
+and uses the same information to compute new point counts. Across eleven books the
 question stays the same. What information survives a change of description,
 and what argument permits the change?
 
@@ -21,16 +21,19 @@ The offline edition has no dependency on a second repository.
 
 ## Invariants
 
-The course has 100 ten-lesson units and eight shorter paths. Ordered curriculum
+The course has 110 ten-lesson units and nine shorter paths. Ordered curriculum
 links, filenames and concept IDs determine navigation and reading identities.
 Each lesson has a reviewed text hash in `lesson-scores.json`. Browser progress
 is local to an origin. FOLIO tracks reading routes separately. Preserve the
-seven handouts, including their original RADIX credits.
+eight handouts and the original RADIX credits on the first seven.
 
 Keep mathematical hypotheses visible. A source inspection, a finite computation,
 a formal proof check and an observed classroom outcome answer different questions.
-The [seminar proposal](docs/proposals/grand-unified-seminar.html) has no assigned
-course slots and does not enter the student package.
+The [Grand Unified Seminar](synthesis-book.html) occupies lessons 1001–1100.
+Its [oral guide](docs/proposals/grand-unified-seminar.html) for 1001–1010
+and the [optional SkillPaks pilot](docs/skillpaks.md) stay outside the ZIP.
+Keep the original Level 20 Black Belt when adding optional challenges.
+The student package includes the written exam and the small Lean proofs.
 
 Run `python -X utf8 check_repository.py` and `git diff --check` before a
 checkpoint, plus the affected browser and export checks.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate a local calculation into a precise statement · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1100 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XI · Unit 108</p>
+<h1>Translate a local calculation into a precise statement</h1>
+<p>Ten short Lean arguments connect the mathematics on the page with the types used to record counts, multisets, coefficient tests and twists. Each excerpt is part of a single runnable course file.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../synthesis-book.html#unit-108">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="signed-count-type">
+<h3>Converting counts before subtraction</h3>
+<p>Point counts are natural numbers. Their difference can be negative. Natural subtraction in Lean stops at zero. Convert both inputs to integers before taking a difference that represents a trace.</p>
+<p class="illustration">At 17 and 20 points, integer subtraction gives −2. Converting the natural result to an integer afterward gives 0.</p>
+<p><a href="../a-minus-sign-lost-in-the-type.html">Apply it · 1071 · Where did the negative trace go?</a></p>
+</article>
+<article class="card" id="universal-even-trace">
+<h3>An even trace identity with variables</h3>
+<p>Define the second power trace on integers by second(p,a) = a² − 2p. The identity second(p,−a) = second(p,a) is purely algebraic. It needs no assumption that p is prime or that a comes from a curve.</p>
+<p class="illustration">At p = 17 both inputs ±2 give −30. The same identity even holds at p = 6, where no finite field of size six is being claimed.</p>
+<p><a href="../one-proof-for-every-integer-trace.html">Apply it · 1072 · What did the simplifier leave open?</a></p>
+</article>
+<article class="card" id="recover-by-involution">
+<h3>Recovering a value by an involution</h3>
+<p>A function that undoes itself is injective. If its outputs agree, apply the same function once more to both sides and simplify. Integer negation has this property.</p>
+<p class="illustration">A three-cycle on the standard plane has trace −1. Equal observed tensor traces therefore imply equal original traces in this model. A swap with trace zero has no such inverse.</p>
+<p><a href="../recover-a-trace-with-a-function.html">Apply it · 1073 · Can you cancel a known negative sign?</a></p>
+</article>
+<article class="card" id="product-list-multiplicity">
+<h3>Position multiplicity in a tensor root list</h3>
+<p>For each occurrence in the first list, multiply every occurrence in the second by it and concatenate the resulting lists. Permutations preserve the resulting multiset. Removing duplicates changes its size and can change a trace or Euler polynomial.</p>
+<p class="illustration">The product of [2,2] with [3,−3] has four positions and two occurrences of 6. A set of its distinct entries has size two.</p>
+<p><a href="../count-every-root-position.html">Apply it · 1074 · Why do two equal roots occupy two positions?</a></p>
+</article>
+<article class="card" id="permutation-with-multiplicity">
+<h3>A proof of permutation with repetitions</h3>
+<p>List.Perm witnesses that two lists differ by a rearrangement. It keeps all occurrences. Swapping adjacent entries and composing the swaps supplies an explicit proof without sorting values.</p>
+<p class="illustration">The product rows [a,−a,b,−b] and [−a,a,−b,b] differ by two swaps. The proof works even when some entries coincide.</p>
+<p><a href="../swap-the-pairs-in-lean.html">Apply it · 1075 · When is list equality too strong?</a></p>
+</article>
+<article class="card" id="formal-versus-evaluated-factor">
+<h3>An evaluated denominator and a polynomial identity</h3>
+<p>A proof of equality at a chosen input compares two values. A proof using commutativity works for every input in the stated domain. A formal polynomial identity also retains coefficient information before evaluating.</p>
+<p class="illustration">The denominators from roots 2 and 3 agree in either order for every integer argument. At argument zero every list yields one, so a single evaluation there distinguishes no lists.</p>
+<p><a href="../what-does-evaluation-prove.html">Apply it · 1076 · Does a product test prove a polynomial identity?</a></p>
+</article>
+<article class="card" id="missing-middle-symmetric-sum">
+<h3>The omitted middle symmetric function</h3>
+<p>In rank three the elementary symmetric functions give the sum, the sum of pair products and the triple product. The first and third need not determine the second, even for lists of positive integers.</p>
+<p class="illustration">The lists (1,6,6) and (2,2,9) have sum 13 and product 36. Their pair sums are 48 and 40. A test retaining only the outer data accepts both.</p>
+<p><a href="../an-omitted-hecke-equation.html">Apply it · 1077 · Can the outer coefficients hide a missing test?</a></p>
+</article>
+<article class="card" id="normalized-pair-norm">
+<h3>An exact necessary test for normalized roots</h3>
+<p>For an arithmetic pair x ± iy of product p, division by √p gives unit-modulus values exactly when x² + y² = p. This integer check avoids rounding complex numbers. Matrix unitarity up to conjugation also requires suitable eigenspaces.</p>
+<p class="illustration">The pair 1 ± 4i has squared modulus 17. Its normalized entries have length one. Replacing 4 with 3 leaves the trace alone while changing the squared modulus to 10.</p>
+<p><a href="../unit-circle-without-rounding.html">Apply it · 1078 · Can an integer certify a unit-circle test?</a></p>
+</article>
+<article class="card" id="finite-count-certificate">
+<h3>A kernel-checked finite point census</h3>
+<p>Enumerate residues from zero up to p minus one. For each x keep the y values satisfying y² + d²x congruent to x³. The combined length counts affine solutions. Adding one accounts for the smooth projective point at infinity in these examples.</p>
+<p class="illustration">For p = 17 the finite computation gives 16 at d = 1 and 20 at d = 11. Converting these counts into signed traces gives 2 and −2.</p>
+<p><a href="../all-pairs-in-the-kernel.html">Apply it · 1079 · Can Lean recount the points at seventeen?</a></p>
+</article>
+<article class="card" id="finite-probe-certificate">
+<h3>A checked probe with a separate interpretation</h3>
+<p>At an unramified prime the number of roots of a separable cubic over the base field counts fixed letters. Subtracting the constant line gives the trace on the standard plane. A finite proof can combine this root filter with a point count and signed multiplication.</p>
+<p class="illustration">At thirteen the cubic X³ − X − 1 has no root. Its standard trace is −1. The two tested curves have observed traces −6 and 6.</p>
+<p><a href="../workshop-check-a-probe-in-lean.html">Apply it · 1080 · Workshop · Can the proof checker identify the label?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1040 · Workshop · Can the filter survive a new group? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-6">Synthesis path · 24 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1038 · What do four twisted prime counts say?" href="count-primes-by-twisting.html#synthesis-track">Previous · 1038</a>
+<a aria-label="Next on the Synthesis path · 1041 · Can a convergent sum prove there are infinitely many primes?" href="a-dial-for-infinite-prime-sums.html#synthesis-track">Next · 1041</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Workshop 1040 · Isolate a twist by finite Fourier analysis</p>
+<h1>Workshop · Can the filter survive a new group?</h1>
+<p>The examiner replaces five by eight. There are still four unit classes. Can you reuse the quarter-turn character, or do the multiplication rules force a new filter? Recover a prime count and a prime-power correction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#four-real-unit-filters">Four real characters of the units modulo eight</a></p>
+<p>Check 3², 5² and 3·5 modulo eight. Let A be negative on 3 and positive on 5. Let B be positive on 3 and negative on 5. Extend the principal character E, A, B and AB by zero on even inputs. The <a href="concepts/book-twist-frequencies.html#unit-progression-mask">projection method</a> uses their values on the chosen target.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each nonidentity residue has order two. A value i would square to −1 and could never respect that relation." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four independent rows</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">unit</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">E</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">AB</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="90.6" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="237.8" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="311.4" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="211" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="90.6" y="211" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="164.2" y="211" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="237.8" y="211" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="311.4" y="211" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>Each nonidentity residue has order two. A value i would square to −1 and could never respect that relation.</figcaption>
+</figure>
+<h2>Which row combination selects seven?</h2>
+<p class="math" data-tex-display="4N_7=S_E-S_A-S_B+S_{AB}" style="--fit:8.34cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>N</mi><mn>7</mn></msub><mo>=</mo><msub><mi>S</mi><mi>E</mi></msub><mo>−</mo><msub><mi>S</mi><mi>A</mi></msub><mo>−</mo><msub><mi>S</mi><mi>B</mi></msub><mo>+</mo><msub><mi>S</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">4N_7=S_E-S_A-S_B+S_{AB}</annotation></semantics></math></span></p>
+<p>For primes up to 31 use totals (10,−2,−2,−2). Verify by a direct list. Explain why the logarithmic rehearsal with pʳ ≤ 31 gives a different total in class three even though every odd square lands in class one.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The formula gives (10 + 2 + 2 − 2)/4 = 3. The primes are 7, 23 and 31. Direct grouping gives counts 1, 3, 3, 3. The lone prime in class one is 17.</p>
+<p>The odd higher powers through 31 are 9, 25 and 27. The two squares add weight 1 to class one. The cube adds 1/3 to class three, giving 10/3 there. Higher powers of two are invisible on this group.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="A power of an odd prime alternates between its base class and one. The transformation has no imaginary channel, but every class is still identifiable." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate prime and power weights</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">unit</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">primes</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">extra</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1/3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>A power of an odd prime alternates between its base class and one. The transformation has no imaginary channel, but every class is still identifiable.</figcaption>
+</figure>
+</details>
+<p class="reason">The transform recovers finite counts in either group. The next step is a proof that prime contributions persist indefinitely. Begin with the characters modulo five.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Raise the cutoff to 47. The additional primes are 37, 41, 43 and 47. Recompute all four transforms. Use them to recover class five. Find its extra logarithmic weight from higher powers. State one reason this cannot settle a limiting prime frequency.</p>
+<p><strong>Scoring.</strong> Award two points for the group argument, two for the new transforms, two for class five, one for the power correction and one for the limitation.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>List the new residues first. Test powers with odd bases whose squares are at most 47. The first power beyond a square that could contribute is a cube.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The residues are 5, 1, 3, 7. Every unit receives one extra prime, so the sums become (14,−2,−2,−2). Class five uses signs +,+,−,−, giving (14 − 2 + 2 + 2)/4 = 4. The higher odd powers remain 9, 25 and 27, none in class five. A finite count controls no infinite tail.</p>
+<p class="answer-note">Adding four to every transform would treat each nontrivial character as constant. Its four new signs sum to zero.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+
+<a href="primes-inside-a-logarithm.html">Previous · 1039 · Why did twenty-seven enter a prime sum?</a>
+<a href="a-dial-for-infinite-prime-sums.html">Next · 1041 · Can a convergent sum prove there are infinitely many primes?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

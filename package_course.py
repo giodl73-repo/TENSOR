@@ -14,7 +14,7 @@ from check_study import Page
 from skillpaks import stage_pilot
 
 
-START = """TENSOR · 1000 lessons in ten volumes
+START = """TENSOR · 1100 lessons in eleven volumes
 TENSOR, by Gio Della-Libera · https://github.com/giodl73-repo/TENSOR
 Originally developed in RADIX · https://github.com/giodl73-repo/RADIX
 See LICENSE.md for content, software and attribution terms.
@@ -31,6 +31,7 @@ Where to begin
   spectra-path.html  32 lessons from the Hecke action to a symmetric-square lift
   convolution-path.html  32 lessons from a lattice fiber to a three-leg comparison
   research-path.html  32 lessons from eight points to a degree-four transfer
+  synthesis-path.html 48 lessons from a lost sign to a four-curve defense
   tensor-path.html     28 lessons from a price table to a tensor bound
   proof-path.html      16 lessons from seven columns to a proof for infinitely many primes
   output/pdf/two-ways-to-get-zero.pdf    Student sheet and teacher key at 47
@@ -40,6 +41,8 @@ Where to begin
   output/pdf/defend-the-spectrum.pdf       Cumulative exam and separate teacher key
   output/pdf/defend-the-three-legs.pdf       Cumulative exam and separate teacher key
   output/pdf/defend-the-quartic.pdf       Cumulative exam and separate teacher key
+  output/pdf/defend-the-probes.pdf       Volume XI written defense and separate teacher key
+  proofs/Seminar.lean  The 20 course proofs in lessons 1071 to 1090
   instructor.html      ten placement questions, worked answers and teaching plans
   curriculum.html      search every lesson by number, topic or title
   problem-book.html    Volume II, worked problems and workshops
@@ -51,6 +54,10 @@ Where to begin
   spectra-book.html     Volume VIII, lattices, Hecke operators and the symmetric square
   convolution-book.html     Volume IX, tensors and geometry
   research-book.html     Volume X, point counts, two modular forms and a global transfer
+  synthesis-book.html    Volume XI, The Grand Unified Seminar
+
+The Lean excerpts are readable without installing software. To replay the course
+proofs with Lean 4.34.1 installed, run lean proofs/Seminar.lean from this folder.
 
 The examples run locally. Links to books, papers and repositories need internet
 access. Browser storage for files opened from disk varies. For shared progress
@@ -78,7 +85,9 @@ def course_files():
                 "output/pdf/defend-the-family.pdf",
                 "output/pdf/defend-the-spectrum.pdf",
                 "output/pdf/defend-the-three-legs.pdf",
-                "output/pdf/defend-the-quartic.pdf"}:
+                "output/pdf/defend-the-quartic.pdf",
+                "output/pdf/defend-the-probes.pdf",
+                "proofs/Seminar.lean"}:
             raise ValueError(f"Review the linked file before packaging it: {key}")
         files[key] = path.read_bytes()
         if path.suffix == ".html":
@@ -100,7 +109,7 @@ def course_files():
 
 def archive_bytes(name, data):
     """Match the lesson fingerprint convention across Git checkout line endings."""
-    if name.endswith((".html", ".css", ".js", ".md", ".txt")):
+    if name.endswith((".html", ".css", ".js", ".md", ".txt", ".lean")):
         return data.replace(b"\r\n", b"\n")
     return data
 
@@ -112,9 +121,9 @@ def stage_site(directory, files, archive, data):
         path = directory / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    preview = "docs/proposals/grand-unified-seminar.html"
-    (directory / preview).parent.mkdir(parents=True)
-    (directory / preview).write_bytes(archive_bytes(preview, (ROOT / preview).read_bytes()))
+    guide = "docs/proposals/grand-unified-seminar.html"
+    (directory / guide).parent.mkdir(parents=True)
+    (directory / guide).write_bytes(archive_bytes(guide, (ROOT / guide).read_bytes()))
     stage_pilot(directory)
     (directory / archive).write_bytes(data)
     (directory / (archive + ".sha256")).write_text(

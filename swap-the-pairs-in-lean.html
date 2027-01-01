@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1075 · When is list equality too strong? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1075 · Translate a local calculation into a precise statement</p>
+<h1>When is list equality too strong?</h1>
+<p>Two readers implement the same tensor probe. Their lists disagree in the first cell but every root, with multiplicity, occurs on both sheets. Give a Lean proof that captures exactly what the source operation forgets.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#permutation-with-multiplicity">A proof of permutation with repetitions</a></p>
+<p>Use a swap on the second plane, whose eigenvalues are 1 and −1. For the integer model the first action has entries a,b. Negating both entries reverses each pair of products. The <a href="concepts/book-local-predicates.html#product-list-multiplicity">multiset convention</a> permits a permutation. It never permits deleting a position.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The second swap leaves an identical two-entry prefix in place. This is the role of the two applications of cons in the proof." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two adjacent exchanges</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">first pair</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−a, a</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">swap 1 and 2</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">last pair</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−b, b</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">swap 3 and 4</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">whole list</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">four</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">keep length</text>
+</svg>
+<figcaption>The second swap leaves an identical two-entry prefix in place. This is the role of the two applications of cons in the proof.</figcaption>
+</figure>
+<h2>Does the argument use a or b being nonzero?</h2>
+<p class="math" data-tex-display="[a,-a,b,-b]\sim[-a,a,-b,b]" style="--fit:6.69cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mo>−</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mo>−</mo><mi>b</mi><mo stretchy="false">]</mo><mo>∼</mo><mo stretchy="false">[</mo><mo>−</mo><mi>a</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><mo>−</mo><mi>b</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a,-a,b,-b]\sim[-a,a,-b,b]</annotation></semantics></math></span></p>
+<p>The tilde here means permutation. Read <code>List.Perm.swap</code> as a proof of an adjacent exchange at the front. Read <code>cons</code> as putting the same element on both sides. Build the intermediate list after one swap.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first exchange gives [−a,a,b,−b]. A second proof exchanges b and −b on a two-element list. Prepend a, then −a to both sides of that proof. Composing with <code>trans</code> yields the desired permutation. There is no cancellation and no order comparison.</p>
+<p>If a = 0 the first exchange does nothing to the values, and if a = b some values repeat. The proof still exchanges positions. Ordered list equality, on the other hand, already fails when a = 2 and b = 5.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle row supplies the common endpoint used in transitivity. It has the same sum as the other rows." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A concrete witness</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">stage</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">one</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">two</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">three</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">four</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">start</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">−5</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">middle</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="155" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">−5</text>
+<rect x="17" y="170" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">end</text>
+<rect x="90.6" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="164.2" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="237.8" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="273.6" y="196" font-size="19" fill="#133830" text-anchor="middle">−5</text>
+<rect x="311.4" y="170" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+</svg>
+<figcaption>The middle row supplies the common endpoint used in transitivity. It has the same sum as the other rows.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem swapBlind (a b : Int) :
+    List.Perm [a, -a, b, -b] [-a, a, -b, b] := by
+  exact (List.Perm.swap (-a) a [b, -b]).trans
+    ((List.Perm.swap (-b) b []).cons a |&gt;.cons (-a))</code></pre>
+</details>
+<p class="reason">A permutation of the roots should preserve the denominator. To transfer the proof to that expression, check what one exchange does to its factors.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare [1,1,2] with [2,1,1] and with [1,2,2]. Give an exchange sequence for a valid pair and a one-number obstruction for the other.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Move the final entry to the front in two adjacent steps. For the second candidate count the occurrences of one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Starting from [1,1,2], the lists [1,2,1] and [2,1,1] complete the two exchanges. The last candidate [1,2,2] contains one copy of 1 where the original contains two. A permutation cannot make that change.</p>
+<p class="answer-note">Equality of underlying sets accepts both candidates. A multiset equality is precisely strong enough to reject the second.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/">Theorem Proving in Lean 4 · Inductive types</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="count-every-root-position.html">Previous · 1074 · Why do two equal roots occupy two positions?</a>
+<a href="what-does-evaluation-prove.html">Next · 1076 · Does a product test prove a polynomial identity?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

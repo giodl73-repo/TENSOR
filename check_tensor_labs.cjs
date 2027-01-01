@@ -1098,7 +1098,117 @@ const researchChecks = {
   },
 };
 
+const synthesisChecks = {
+  "alternating-extensions": ([p,r]) => {
+    const tr = a => {
+      const v = [2,a];
+      while (v.length<=r) v.push(a*v.at(-1) - p*v.at(-2));
+      return signs(v[r]);
+    };
+    const [a,b] = {5:[-2,-2],7:[0,0],13:[6,-6],17:[2,-2]}[p];
+    return "Traces "+tr(a)+" and "+tr(b)+".";
+  },
+  "a-larger-action-with-less-information": ([x,y,z]) => "Shared label price "+(z-x)+".",
+  "workshop-recover-the-missing-sign": ([p,b]) => {
+    const a = p+1-{29:40,13:8,17:16,7:8}[p];
+    return "Tensor traces "+signs(a*b)+" and "+signs(-a*b)+".";
+  },
+  "count-a-framed-linear-system": ([c,q]) => {
+    const sq = new Set(Array.from({length:q},(_,i)=>i*i%q));
+    let irr=0, dbl=0;
+    for (let i=0;i<q;i++) {
+      const d=(i*i+4*q-4*c)%q;
+      if (!d) dbl++;
+      if (!sq.has(d)) irr++;
+    }
+    return "Irreducible "+irr+", double "+dbl+", split distinct "+(q-irr-dbl)+".";
+  },
+  "return-of-the-framed-line": ([u,r]) => "Fixed frames "+(r%[0,1,4,4,2][u] ? 0 : 4)+".",
+  "along-the-product-fiber": ([p,t]) => {
+    const sum={5:[-1,2,-2,2],7:[1,0,4,0],11:[1,0,-4,-4],13:[-1,-6,2,2]}[p][t-1];
+    const zeros=t===1?1:2;
+    const pos=(p-1-zeros+sum)/2;
+    return "Positive "+pos+", zero "+zeros+", negative "+(pos-sum)+". Sum "+signs(sum)+".";
+  },
+  "invert-the-legendre-parameter": ([p,t]) => {
+    const a={5:[-2,2,-2],7:[0,4,0],11:[0,-4,-4],13:[6,-2,-2]}[p][t-2];
+    const squares=new Set(Array.from({length:p},(_,k)=>k*k%p));
+    return "Counts "+(p+1-a)+" and "+(p+1-(squares.has(t)?a:-a))+".";
+  },
+  "design-a-finite-probe": ([w,h]) => {
+    const y = h===0 ? Array(4).fill(1+w) : h===1 ? [1,-1,-1,1].map(x=>x*(w-1)) : [w,1,0,0];
+    return "Output "+y.map(signs).join(", ")+".";
+  },
+  "count-primes-by-twisting": ([n,a]) => {
+    const c={20:[1,3,2,1],30:[1,3,3,2],40:[2,4,3,2],50:[3,5,4,2],60:[3,5,5,3]}[n];
+    return "Count "+c[a-1]+". Quartic real part "+signs(c[0]-c[3])+", imaginary part "+signs(c[1]-c[2])+".";
+  },
+  "cancellation-at-the-edge": ([k,n]) => {
+    const w=[1,2,3,4].map(x=>1/(x+n));
+    const size=k===1 ? Math.hypot(w[0]-w[3],w[1]-w[2]) : Math.abs(w[0]-w[1]-w[2]+w[3]);
+    return "Next block at one "+size.toFixed(6)+". Uniform bound "+(Math.sqrt(2/k)/(n+1)).toFixed(6)+".";
+  },
+  "every-residue-has-infinitely-many-primes": ([s,n]) => {
+    const composite=Array(n+1).fill(false), totals=[0,0,0,0];
+    for(let p=2;p<=n;p++)if(!composite[p]){
+      for(let j=p*p;j<=n;j+=p)composite[j]=true;
+      if(p!==5) totals[p%5-1]+=Math.exp(-s*Math.log(p)/100);
+    }
+    return "Weighted sums "+totals.map(v=>v.toFixed(4)).join(", ")+".";
+  },
+  "the-price-between-neighbors": ([cut,r]) => {
+    const c=cut===1?6:r+5;
+    return "Line prices "+c+" and "+(cut===1?7-r:c)+".";
+  },
+  "expose-the-hidden-partition": ([w,h]) => {
+    const gap=Math.sqrt(w*w+h*h)-h;
+    return "Sum "+(gap+2*h).toFixed(2)+", repeated "+(2*h).toFixed(2)+", extra "+gap.toFixed(2)+".";
+  },
+  "a-weight-is-not-an-evaluation": ([x]) => {
+    const orders={2:[1,2,4],6:[1,2,3],10:[1,2,7],4:[2,3,5],12:[2,3,4],3:[0,0,0],8:[3,3,3]};
+    const [t,m,v]=orders[x];
+    return "Order "+t+". Formal "+m+", actual "+v+".";
+  },
+  "the-word-mass-after-a-cut": ([n,k]) => {
+    const choose=(a,b)=>{let c=1;for(let i=1;i<=b;i++) c=c*(a+1-i)/i;return c;};
+    const start=Math.floor(n/k)+1;
+    let mass=0;
+    for(let i=start;i<=n;i++)for(let j=start;j<=n-i;j++)mass+=choose(n,i)*choose(n-i,j);
+    return "Retained "+(mass*100/3**n).toFixed(2)+" percent.";
+  },
+  "a-minus-sign-lost-in-the-type": ([p,n]) => "Signed "+signs(p+1-n)+", natural "+(n>p+1?0:p+1-n)+".",
+  "an-omitted-hecke-equation": ([s,q]) => "Normalized gap "+(8*s*s*q)+".",
+  "no-common-row": ([a,b]) => {
+    const choices=[[],["U"],["V"],["U","V"]];
+    const same=choices[a].filter(x=>choices[b].includes(x)).length;
+    return "Covered places "+[a,b].filter(Boolean).length+". Common witnesses "+same+".";
+  },
+  "a-signed-order-at-a-point": ([u,k]) =>
+    (u<=0||k===0||[[2,1],[2,2],[4,-1]].some(([x,y])=>u===x&&k===y)?"Pass":"Fail")+" on the order clauses.",
+  "calibrate-a-cubic-probe": ([p,d]) => {
+    const readings={
+      3:[0,0,0,0], 13:[-6,6,6,-6], 17:[0,0,0,0], 29:[10,-10,10,-10],
+      41:[-10,10,-10,10], 257:[-2,-2,2,2], 269:[26,26,26,26],
+    }[p];
+    const k=readings[0], obs=readings[[1,-11,5,-55].indexOf(d)];
+    return "Calibration "+k+". Observation "+obs+". "+(p===3?"Base trace zero.":p===17?"Plane trace zero.":"Ratio "+(obs/k)+".");
+  },
+  "recover-a-box-of-labels": ([u,v,p]) => {
+    const even=(10+p)/2, u0=(10+u)/2, v0=(10+v)/2;
+    const first=(u0+v0+even-10)/2;
+    const counts=[first,v0-first,u0-first,even-first];
+    return "Proposed counts "+counts.join(", ")+". "+(counts.every(x=>Number.isInteger(x)&&x>=0)?"Possible.":"Impossible.");
+  },
+  "workshop-defend-the-probes": ([a,b,y]) => {
+    const actual={17:0,73:6,101:4,257:2,269:26};
+    const distinct=new Set([a,b].filter(p=>[73,101,257].includes(p))).size;
+    return "Paid readings "+actual[a]+" and "+actual[b]+". Candidates "+(4>>distinct)+". "+
+      ({0:"Sealed.",52:"Try again. The reading is −52.","-52":"Correct. The reading is −52."})[y];
+  },
+};
+
 const checks = {
+  ...synthesisChecks,
   ...researchChecks,
   ...convolutionChecks,
   ...spectraChecks,
@@ -1172,7 +1282,7 @@ async function main() {
         const svg = live.locator(".lab svg");
         const start = await still.locator(".lab svg").getAttribute("aria-label");
         assert.equal(await svg.getAttribute("aria-label"), start, id);
-        if (id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
+        if (id in synthesisChecks || id in localGlobalChecks || id in geometryChecks || id in spectraChecks || id in convolutionChecks || id in researchChecks || id in proofChecks || id in correspondenceChecks) {
           assert.equal(await still.locator(".static-answer").innerText(), start, id);
           assert.equal(await live.locator(".static-answer").isVisible(), false, id);
         }
