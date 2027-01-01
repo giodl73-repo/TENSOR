@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1021 · Can a line have negative point count? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-5">Synthesis path · 17 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1020 · Workshop · What survives when the marks move?" href="workshop-change-the-marks.html#synthesis-track">Previous · 1020</a>
+<a aria-label="Next on the Synthesis path · 1024 · Which sign connects the grid to the curve?" href="clear-the-character-denominator.html#synthesis-track">Next · 1024</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1021 · Read a cover through Frobenius and descent</p>
+<h1>Can a line have negative point count?</h1>
+<p>Your return calculation produced four lines from a single orbit. This time let the input u move. Two lines travel together until a branch point. Explain the negative value on one line without inventing negative points.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#sign-line-in-a-pair">The sign line in a two-point fiber</a></p>
+<p>Take the punctured affine line, the nonzero values of u over F₅ and its extensions. A <a href="concepts/book-trace-sheaves.html#quadratic-kummer-line">quadratic cover</a> sends z to z². Above u = 2 call the geometric roots a and −a. On the two-dimensional permutation space use the basis vectors e₊ and e₋ for those roots. Arithmetic Frobenius raises coordinates to the fifth power.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Geometric means that roots are taken in an algebraic closure. The last column counts only roots fixed by the chosen field action." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two geometric fibers</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">u</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="15" fill="#fcfbf2" text-anchor="middle">fixed over F₅</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1, −1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">a, −a</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Geometric means that roots are taken in an algebraic closure. The last column counts only roots fixed by the chosen field action.</figcaption>
+</figure>
+<h2>What happens to a difference of points?</h2>
+<p class="math" data-tex-display="a^5=a(a^2)^2=4a=-a" style="--fit:8.83cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>5</mn></msup><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>a</mi><mo>=</mo><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a^5=a(a^2)^2=4a=-a</annotation></semantics></math></span></p>
+<p>Form the sum and difference of the two basis vectors over a characteristic-zero coefficient field. Predict both eigenvalues and how the answer changes over the field with 25 elements.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The exchange sends e₊ + e₋ to itself and e₊ − e₋ to its negative. Thus the traces add to 1 − 1 = 0. Over the quadratic extension the relevant Frobenius is the square of the exchange, giving 1 + 1 = 2. Taking inverse Frobenius produces the same signs here.</p>
+<p>In general for a² = u we get aᑫ/a = u raised to (q − 1)/2. This equals the square character for u nonzero. The sign line therefore packages a whole function of u as traces.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="Add the constant contribution one to each bar to recover a genuine number of rational roots." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Sign trace over five</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">u = 1</text>
+<rect x="244" y="55" width="110" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">u = 2</text>
+<rect x="134" y="97" width="110" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="114" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">u = 3</text>
+<rect x="134" y="139" width="110" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="156" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">u = 4</text>
+<rect x="244" y="181" width="110" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="244" y1="45" x2="244" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Add the constant contribution one to each bar to recover a genuine number of rational roots.</figcaption>
+</figure>
+</details>
+<p class="reason">At zero the pair coalesces. Before convolving these signs we need to decide what value to put at that missing input.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over F₇ test u = 3 and u = 4. Predict the contributions after extension degrees two and three. Which observation first distinguishes the two inputs after degree one?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The nonzero squares are 1, 2 and 4. Raise the sign of each action to the extension degree.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The signs at degree one are −1 and 1. At degree two they are both 1. At degree three they are −1 and 1 again, so the numbers of roots are zero and two. Degree three first separates them again.</p>
+<p class="answer-note">An empty rational fiber need not give an empty geometric fiber. The exchanged roots are precisely what produces the minus sign.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/03PK">The Stacks Project · Kummer theory, §59.28</a>
+<a href="https://stacks.math.columbia.edu/tag/03QW">The Stacks Project · Galois action on stalks, §59.56</a></p>
+
+<div class="book-links">
+<a href="the-four-return-lines.html">Review · 1019 · Where are four eigenlines hiding in a return cycle?</a>
+<a href="workshop-change-the-marks.html">Previous · 1020 · Workshop · What survives when the marks move?</a>
+<a href="fill-the-branch-value.html">Next · 1022 · What belongs at the branch point?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

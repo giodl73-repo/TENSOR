@@ -17,7 +17,10 @@ const campaign = (() => {
       [[12, 64], [37, 48], [62, 39], [86, 22]]],
     ["Purple", "The Astral Isles", "stars", "The star key", "Defend the same quartic by two routes",
       "Islands float among stars, from an airship port to an armillary sphere, a library and a radiant gate.",
-      [[12, 63], [37, 47], [59, 36], [87, 23]]]
+      [[12, 63], [37, 47], [59, 36], [87, 23]]],
+    ["Black", "Obsidian Meridian", "meridian", "The eclipse dial", "Identify a curve and defend a new prediction",
+      "Twin towers, a glass wheel and silver arches lead across a dark lake to a telescope under an eclipse.",
+      [[13, 64], [36, 48], [61, 36], [86, 22]]]
   ];
   const roles = [
     ["Scout", "compass", "Find a pattern", "Start with an example. Draw or tabulate what changes when you vary one input."],
@@ -27,7 +30,8 @@ const campaign = (() => {
   // Each row assigns the three paks at a level to Scout, Artificer and Sage.
   const specialties = [
     "012", "102", "012", "021", "021", "102", "210", "012", "120", "201",
-    "201", "012", "012", "021", "120", "102", "021", "201", "012", "021"
+    "201", "012", "012", "021", "120", "102", "021", "201", "012", "021",
+    "012", "102", "210", "120"
   ];
   const die = [
     "Draw the smallest example you can make work.",
@@ -55,9 +59,12 @@ const campaign = (() => {
   const paks = course.levels.flat();
   const home = id => Math.trunc(paks.indexOf(id) / 3) + 1;
   const specialty = id => Number(specialties[home(id) - 1][paks.indexOf(id) % 3]);
-  const level = s => Math.min(20, s.trials.length + 1);
+  // Old version-one characters keep their belt at 20 and continue directly to 21.
+  const blackAt = 20;
+  const last = course.levels.length;
+  const level = s => Math.min(last, s.trials.length + 1);
   const region = n => Math.floor((n - 1) / 4);
-  const belt = s => s.trials.length === 20 ? "Black" : belts[region(level(s))][0];
+  const belt = s => s.trials.length >= blackAt ? "Black" : belts[region(level(s))][0];
   const stripes = (s, i) => Math.max(0, Math.min(4, s.trials.length - 4 * i));
   const xp = s => 25 * (s.paks.length + s.trials.length);
   const available = (s, n) => course.levels[n - 1].filter(id => !s.paks.includes(id));
@@ -72,8 +79,8 @@ const campaign = (() => {
     // Only import known fields. Validate the full chain before touching the last save.
     const bad = () => { throw new Error("This is not a valid TENSOR SkillPaks save."); };
     if (!s || s.version !== 1 || !plain(s.name, 32) || ![0, 1, 2].includes(s.role)
-        || !unique(s.stamps) || s.stamps.some(i => !Number.isInteger(i) || i < 1 || i > 100)
-        || !Array.isArray(s.trials) || s.trials.length > 20 || !unique(s.paks)
+        || !unique(s.stamps) || s.stamps.some(i => !Number.isInteger(i) || i < 1 || i > course.units.length)
+        || !Array.isArray(s.trials) || s.trials.length > last || !unique(s.paks)
         || s.paks.some(id => !paks.includes(id) || home(id) > level(s))) bad();
     const trials = s.trials.map((entry, i) => {
       if (!entry || !["solo", "party"].includes(entry.check) || !plain(entry.note, 800)
@@ -93,7 +100,7 @@ const campaign = (() => {
     return restore({...s, paks: [...s.paks, id]});
   }
   function graduate(s, n, answer, check, note) {
-    if (n !== s.trials.length + 1 || n > 20 || available(s, n).length
+    if (n !== s.trials.length + 1 || n > last || available(s, n).length
         || !correct(trials[n - 1][4], answer)) return s;
     return restore({...s, trials: [...s.trials, {check, note}]});
   }
@@ -110,6 +117,6 @@ const campaign = (() => {
     const face = Math.floor(random() * 20) + 1;
     return {unit: choices[Math.floor(random() * choices.length)].number, face};
   }
-  return {key, belts, roles, paks, die, blank, restore, correct, pass, graduate, stamp,
+  return {key, belts, roles, paks, die, blackAt, last, blank, restore, correct, pass, graduate, stamp,
     level, region, stripes, belt, xp, home, specialty, available, next, detour};
 })();

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1064 · Can every least-cost product cancel? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-9">Synthesis path · 34 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1061 · Can two perfect readings come from one choice?" href="one-law-before-the-test.html#synthesis-track">Previous · 1061</a>
+<a aria-label="Next on the Synthesis path · 1068 · Which coefficients can be removed as a group?" href="remove-the-newton-corner.html#synthesis-track">Next · 1068</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-107">Volume XI</a>
+<a href="curriculum.html#unit-107">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1064 · Test a comparison at several places at once</p>
+<h1>Can every least-cost product cancel?</h1>
+<p>Every term of two linear factors ties for minimum weight. The middle coefficient of their product vanishes. Explain why the product still has the predicted valuation, then extend the argument to more variables.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-common-maps.html#first-gauss-minimizer">The first minimizing exponent in a product</a></p>
+<p>Use the <a href="concepts/book-common-maps.html#weighted-gauss-order">weighted Gauss valuation</a> at two and t = 1. Multiply f = U − 2 by g = U + 2. Each factor has minimum one at both exponents zero and one. Record all pairs before combining equal powers.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The middle two terms have identical exponents and cancel. The bottom and top powers each have only one contributing product." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four products before collection</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">exponents</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0 + 0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0 + 1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−2U</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 + 0</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2U</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1 + 1</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">U²</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The middle two terms have identical exponents and cancel. The bottom and top powers each have only one contributing product.</figcaption>
+</figure>
+<h2>What guarantees a surviving coefficient?</h2>
+<p class="math" data-tex-display="v_t(fg)=v_t(f)+v_t(g)" style="--fit:9.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_t(fg)=v_t(f)+v_t(g)</annotation></semantics></math></span></p>
+<p>Let i and j be the least exponents attaining the separate minima. Study all products contributing to degree i + j. Which ones can have minimum total weight? Consider a pair using an exponent smaller than i.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every product term has weight at least the sum of the minima. Equality forces both factors to be minimizers. Among such pairs, the first exponent is at least i and the second at least j. With sum i + j this forces the pair (i,j). All other terms of that degree have strictly greater valuation, so they cannot cancel the leading contribution.</p>
+<p>In several variables order exponent vectors lexicographically, comparing the first differing coordinate. The order is preserved by addition, so the same first-minimum argument applies. For our product the constant term witnesses two and U² gives a second witness.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The right entries in the first two rows are exponents. The last entry is a valuation. They serve different purposes in the proof." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Preserve one witness</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">first minimum</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">first minimum</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">product</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">order 2</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">degree 0</text>
+</svg>
+<figcaption>The right entries in the first two rows are exponents. The last entry is a valuation. They serve different purposes in the proof.</figcaption>
+</figure>
+</details>
+<p class="reason">Scalar coefficients can be tested one at a time. With tensor coefficients many separate entries can support a rank that exceeds any one summand. Count those entries next.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take f = 4 + 2U + U² and g = U − 2 at weight one. Expand and give the first minimizing product degree. Could a cancellation at U = 2 contradict the proof?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The first factor is the quadratic in the difference-of-cubes identity.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The product is U³ − 8. The factor minima are 2 and 1, both first attained at exponent zero. The constant −8 witnesses order 3 and the cubic term ties. Substitution at 2 gives zero with infinite valuation, fully compatible with the formal calculation.</p>
+<p class="answer-note">A polynomial identity keeps different exponents distinct. Evaluation can identify their values and remove the final witness.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf#page=15">OpenAI · Simultaneous adelic comparison, Definitions 2.3–2.4 and Proposition 2.5</a></p>
+
+<div class="book-links">
+
+<a href="a-weight-is-not-an-evaluation.html">Previous · 1063 · Why can a substitution cost more than a formal weight?</a>
+<a href="coefficient-rank-in-many-copies.html">Next · 1065 · How can a single coefficient have rank six?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

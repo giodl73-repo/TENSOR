@@ -360,5 +360,77 @@ const encounters = {
     -14,
     "The coefficient of T is zero. The two quadratic coefficients must cancel.",
     "The reciprocal begins 1 − 14T². The curve’s quadratic power trace is 0² − 2 × 7 = −14, while the prime-square curve coefficient alone is −7."
+  ],
+  "U1": [
+    "At 41 a curve has 1,664 points over the quadratic extension. Its base trace is negative. What is the base count?",
+    52,
+    "Subtract the quadratic count from 42². Choose the sign of the square root before finding the count.",
+    "The difference is 100. A negative trace means −10, so 42 minus the trace gives 52. Ignoring the sign also admits the count 32."
+  ],
+  "U2": [
+    "A pair of sign lines each carries −1. Take the tensor product of both and the dual of the first. What scalar acts on this line?",
+    -1,
+    "The dual carries the inverse scalar. Count all three factors.",
+    "Each inverse is still −1. Two factors give +1 and the third gives −1. A count of paths into the line would be a different number."
+  ],
+  "U3": [
+    "At 193 the cubic has no root. Its permutation plane times a curve gives trace −14. How many points are on that curve over the base field?",
+    180,
+    "A three-cycle fixes no letters. Remove the constant line, then divide the observation by the plane trace.",
+    "The plane trace is 0 − 1 = −1. The recovered trace is 14. This gives 194 − 14 = 180 points. The same division would fail at a swap."
+  ],
+  "U4": [
+    "Over the field of thirteen elements the frame equation is c¹³ = 3c for c nonzero. How many Frobenius orbits do the geometric solutions form?",
+    4,
+    "There are twelve roots. Find the multiplicative order of three modulo thirteen.",
+    "The powers of three are 3, 9, 1. Each orbit has length three under multiplication by three. The twelve distinct roots form four orbits."
+  ],
+  "U5": [
+    "Over the field of thirteen elements the Legendre convolution at 5 sums to 2. The element −1 is a square and 5 is a nonsquare. How many curve points are there at the reciprocal parameter?",
+    12,
+    "First find the original count as 14 plus the signed grid sum. Inversion twists the trace by the sign of five.",
+    "The original count is 16 and the trace is −2. The reciprocal is eight. Its trace is 2, giving 12 points with infinity."
+  ],
+  "U6": [
+    "On the units modulo eight, the prime transforms through 59 are E = 16, A = −2, B = −2 and AB = −4. The target 7 has signs +,−,−,+. How many primes land there?",
+    4,
+    "Form the signed sum and divide by four.",
+    "The projection is (16 + 2 + 2 − 4)/4 = 4. They are 7, 23, 31 and 47. Two contributes nothing to these transforms."
+  ],
+  "U7": [
+    "A projected prime sum has one quarter of a divergent logarithm plus a bounded error. What follows?",
+    ["The class has infinitely many primes.","Every four consecutive primes include one from the class.","The unweighted count is always exactly one quarter."],
+    "A finite set of primes has bounded sum as the exponent approaches one.",
+    "The sum diverges, ruling out a last prime. The coefficient controls a limiting weighted share. It gives no schedule for individual primes."
+  ],
+  "U8": [
+    "A binary sum tensor gains one bit on the separating cut. The vertical pairs sit six units tall and eight apart. How much more does it cost than the repeated tensor?",
+    4,
+    "Subtract the height from the rectangle’s diagonal.",
+    "The diagonal is ten. The extra price is 10 − 6 = 4. The full prices are 12 and 16. Crossing the pairs would make the difference invisible."
+  ],
+  "U9": [
+    "Take nine copies of diag(1,U,V,W). Keep exponent triples with each entry strictly greater than one sixth of nine. How many exponent cells survive?",
+    20,
+    "Allocate two copies to each variable. Distribute the other three among four symbols, including 1.",
+    "The loose counts are four nonnegative integers summing to three. Placing three dividers gives 6 choose 3 = 20 patterns. Each pattern can contain many different words."
+  ],
+  "U10": [
+    "The lists [−2,−2,3] and [−3,2,2] supply all nine pairwise products. How many entries equal 6 when multiplicities are kept?",
+    4,
+    "Count the products from the negative entries and from the positive entries separately.",
+    "There are two choices of −2 paired with −3, and two choices of 2 paired with 3. A set of distinct products would show 6 only once."
+  ],
+  "U11": [
+    "A place p is a bit. The rule demands w = p and x = true. Which strategy can always win?",
+    ["Choose w and x after seeing p.","Fix w first and choose x after p.","Fix w and x before seeing p."],
+    "Whatever w you commit to in advance, try the other place.",
+    "The response x can be fixed, but w must follow p. This is a local solution for each place. It supplies no single shared witness."
+  ],
+  "U12": [
+    "A P reading is −14 on calibration 14. A V reading is +44 on calibration 44. Among d = 1, −11, 5 and −55, what is d?",
+    -11,
+    "P gives the parity and V gives the exponent of five. Divide by the calibrations first.",
+    "Parity is odd. The positive V ratio switches off the factor five. Only the −11 factor remains. The result uses the four-label assumption."
   ]
 };

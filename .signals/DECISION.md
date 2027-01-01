@@ -3,7 +3,8 @@
 ## Decision
 
 Give TENSOR an independent repository and license record. Preserve the first
-ten books as one course. Keep the seminar in proposal status.
+ten books as one course. Add the [seminar](../synthesis-book.html) as Volume XI
+with its own assessment and four optional levels after Black Belt.
 
 ## Status quo
 
@@ -15,13 +16,17 @@ Reading exports pointed back to the original host.
 
 Keep the course at the repository root, carry its original grants and history
 and make packaging depend only on files in the checkout. Preserve the earlier
-reading IDs and route order when updating the source address.
+reading IDs and route order when updating the source address. Let a student
+continue past the quartic workshop and choose a measurement that could fail.
+This gives instructors a way to test whether a student can transfer the method.
 
 ## Evidence
 
 The [tree comparison](../docs/course-history.md) checks each imported revision.
 The [acceptance record](../ACCEPTANCE.md) covers portability and the staged
-reading edition. The proposal uses fresh data without changing any scorecard.
+reading edition. The [Volume XI wave](../context/waves/2027-01-01-volume-xi/WAVE.md)
+tracks admission of the next 100 lessons. Keep the ten oral meetings outside
+the student archive. Preserve the first 20 levels and their character saves.
 
 ## Open questions
 

@@ -170,6 +170,7 @@ def check(checkout):
         53, 98, 299, *range(481, 491), 500, 599, 600, 652, 653, 654, 655, 660,
         *range(781, 791), 792, 793, 794, 795, 799, *range(951, 961),
         988, 989, 990, 999, 1000,
+        1009, 1074, 1075, 1076, 1077, 1080, 1083, 1084, 1089,
     }
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")

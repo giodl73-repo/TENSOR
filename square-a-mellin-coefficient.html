@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1029 · Can one weighted sum predict the entire convolution? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1029 · Read a cover through Frobenius and descent</p>
+<h1>Can one weighted sum predict the entire convolution?</h1>
+<p>You are allowed to transmit a single complex number from the grid. A colleague promises to predict a feature of every output at once by squaring that number. Identify exactly which feature and explain what information is lost.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#finite-mellin-convolution">The finite Mellin transform of a convolution</a></p>
+<p>Use F₅ without zero. In residue order the input f is (0,1,−1,−1) and the convolution C is (−1,2,−2,2). Let χ be the <a href="concepts/book-marked-line.html#marked-hecke-eigenfunction">order-four character</a> taking 2 to i. Multiply by χ directly, without conjugation or averaging. Call this weighted sum M.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last two residues exchange positions if you tabulate powers of the generator. Keep the character attached to the right input." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Use ordinary residue order</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(x)</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">f(x)</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">C(x)</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>The last two residues exchange positions if you tabulate powers of the generator. Keep the character attached to the right input.</figcaption>
+</figure>
+<h2>Where does the square come from?</h2>
+<p class="math" data-tex-display="\sum_t C(t)\chi(t)=\left(\sum_x f(x)\chi(x)\right)^2" style="--fit:6.68cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>t</mi></munder><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo fence="true">(</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_t C(t)\chi(t)=\left(\sum_x f(x)\chi(x)\right)^2</annotation></semantics></math></span></p>
+<p>Change the double sum from (x,t) to (x,y) with y = t/x. Verify the identity from the rows. Can adding a constant to f leave this one coefficient unchanged?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every pair occurs once and χ(xy) = χ(x)χ(y). The sum therefore separates into two identical factors. From the table M(f) = i + i + 1 = 1 + 2i. Squaring gives −3 + 4i. Directly M(C) = −1 + 2i + 2i − 2, as required.</p>
+<p>Adding a constant k changes M(f) by k times 1 + i − i − 1, which vanishes. The trivial character, in contrast, would record a change of 4k.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Compare the two endpoints. The agreement checks this frequency and leaves the other three to test." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two routes to a coefficient</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 + 2i</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">sum with χ</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 + 2i</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−3 + 4i</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">square</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−3 + 4i</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">sum with χ</text>
+</svg>
+<figcaption>Compare the two endpoints. The agreement checks this frequency and leaves the other three to test.</figcaption>
+</figure>
+</details>
+<p class="reason">The workshop combines a grid computation, a curve calculation and a character check. The next unit then reconstructs a signal from all its frequencies.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the quadratic character in the same table. Find both coefficients. How would the product law read if each transform were divided by four while convolution remained a sum?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use weights 1, −1, −1, 1. Divide the final equality only after establishing it for sums.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For f we get 0 − 1 + 1 − 1 = −1. For C we get −1 − 2 + 2 + 2 = 1. Dividing each transform by four gives −1/4 and 1/4. The latter is four times the square of the former.</p>
+<p class="answer-note">Changing only the transform normalization changes the constant in the product formula.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a></p>
+
+<div class="book-links">
+<a href="the-four-return-lines.html">Review · 1019 · Where are four eigenlines hiding in a return cycle?</a>
+<a href="distinguish-base-change-and-new-inputs.html">Previous · 1028 · Does a larger field give more samples or new inputs?</a>
+<a href="workshop-defend-the-grid.html">Next · 1030 · Workshop · Can a grid certify a curve count?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

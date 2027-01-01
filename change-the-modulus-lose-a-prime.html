@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1037 · Where did the prime two go? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1037 · Isolate a twist by finite Fourier analysis</p>
+<h1>Where did the prime two go?</h1>
+<p>A colleague changes the header “modulo five” to “modulo ten”. Every surviving odd row looks perfect, yet the sum has changed. Find the precise missing Euler factor, including its complex sign.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#induced-character-edit">The Euler edit for an induced character</a></p>
+<p>Let χ(2) = i for the order-four <a href="concepts/book-reciprocity-lab.html#dirichlet-character">character modulo five</a>. Define ψ on integers by the same values on units modulo ten and zero elsewhere. The two characters agree at the odd numbers, including their common zero at multiples of five. On even numbers ψ always vanishes.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The edit removes every multiple of two. At five both columns were zero already." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A support change</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(n)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ψ(n)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">i</text>
+</svg>
+<figcaption>The edit removes every multiple of two. At five both columns were zero already.</figcaption>
+</figure>
+<h2>Can a single multiplier remove every even term?</h2>
+<p class="math" data-tex-display="L(s,\psi)=(1-i\,2^{-s})L(s,\chi)" style="--fit:8.17cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mtext> </mtext><msup><mn>2</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mi>L</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>χ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(s,\psi)=(1-i\,2^{-s})L(s,\chi)</annotation></semantics></math></span></p>
+<p>Define L(s,χ) by summing χ(n)n⁻ˢ for real part greater than one. Reindex the even part as n = 2m. Compare the coefficient at four and the new value at s = 2 if the old series has value W.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Absolute convergence permits the split. Complete multiplicativity gives χ(2m) = iχ(m), so the even sum is i·2⁻ˢ times the whole series. Subtraction leaves precisely the desired odd part. At four the new coefficient is −1 − i·i = 0. At s = 2 the new value is (1 − i/4)W.</p>
+<p>The primitive character of conductor five already supplies the values on the new units. Changing the displayed modulus changed its extended sequence on all integers.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Deleting a reciprocal Euler factor involves multiplication by its denominator. No division at the deleted prime is needed." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the two series</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">L for χ</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">L for ψ</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">keep odd n</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">factor at 2</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">multiply out</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">factor at 5</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">already absent</text>
+</svg>
+<figcaption>Deleting a reciprocal Euler factor involves multiplication by its denominator. No division at the deleted prime is needed.</figcaption>
+</figure>
+</details>
+<p class="reason">We will use this same distinction between values on units and the support of a series when we count primes in a selected class.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Induce the same χ to modulus fifteen. Which prime disappears? Give the multiplier and verify cancellation at nine.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Three is the inverse of two modulo five. Its character value is −i.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The extra excluded prime is three. The multiplier is 1 + i·3⁻ˢ. At nine the old value is (−i)² = −1 and the correction is i(−i) = 1. The coefficient becomes zero.</p>
+<p class="answer-note">The primes dividing the new modulus include five, but its factor was already absent. Removing it twice would misdescribe the original support.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a></p>
+
+<div class="book-links">
+
+<a href="keep-one-progression.html">Previous · 1036 · How do four twists isolate one residue?</a>
+<a href="count-primes-by-twisting.html">Next · 1038 · What do four twisted prime counts say?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

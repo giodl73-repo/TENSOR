@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1034 · Which error is amplified most? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1034 · Isolate a twist by finite Fourier analysis</p>
+<h1>Which error is amplified most?</h1>
+<p>An instrument reports the same total noise on two trials. One reconstruction looks much worse. Use the four frequencies to build the best and worst errors and decide whether the instrument can be trusted.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#unit-group-condition-number">Noise amplification on a finite unit group</a></p>
+<p>Keep the <a href="concepts/book-twist-frequencies.html#invertible-unit-probe">two-position probe</a> h = wδ₁ + δ₂ modulo five. Write e for additive error in the measured table and d for the error after inversion. Measure size by Euclidean length, the square root of the sum of squared magnitudes. In a channel k the input error is Mₖ(e)/(w + iᵏ).</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The bars give the squared gains in the forward direction. The shortest bar indicates where inverse division is largest." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Squared gains for w = 2</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">k = 0</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">9</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">k = 1</text>
+<rect x="108" y="97" width="128.89" height="22" rx="3" fill="#08614e"/>
+<text x="244.89" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">5</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">k = 2</text>
+<rect x="108" y="139" width="25.78" height="22" rx="3" fill="#08614e"/>
+<text x="141.78" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">k = 3</text>
+<rect x="108" y="181" width="128.89" height="22" rx="3" fill="#08614e"/>
+<text x="244.89" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">5</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The bars give the squared gains in the forward direction. The shortest bar indicates where inverse division is largest.</figcaption>
+</figure>
+<h2>Why does a channel bound control every mixture?</h2>
+<p class="math" data-tex-display="\sum_x |e(x)|^2=\tfrac14\sum_k |M_k(e)|^2" style="--fit:8.03cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>x</mi></munder><mi mathvariant="normal">∣</mi><mi>e</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><munder><mo>∑</mo><mi>k</mi></munder><mi mathvariant="normal">∣</mi><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_x |e(x)|^2=\tfrac14\sum_k |M_k(e)|^2</annotation></semantics></math></span></p>
+<p>To prove this Parseval identity, expand each squared magnitude using a complex conjugate and sum over k first. Then bound the length of d. Exhibit errors attaining the two extremes for w = 2.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The coefficient of e(x) times the conjugate of e(y) on the right is one when x = y and zero otherwise by character orthogonality. The same identity applies to d. Division on the right scales each squared term by a number between 1/9 and 1. Hence the recovered length lies between a third of the measured length and the whole length.</p>
+<p>Constant noise realizes the lower bound. The quadratic character realizes the upper bound. Their length gains differ by a factor of three, the condition number. This calculation assumes the probe itself is exact.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Normalize a four-entry sign vector by dividing by two. Then comparisons of output lengths involve only the gain." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unit length errors</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">channel</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">forward gain</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">inverse</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">constant</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">quartic</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">√5</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/√5</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">quadratic</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Normalize a four-entry sign vector by dividing by two. Then comparisons of output lengths involve only the gain.</figcaption>
+</figure>
+</details>
+<p class="reason">When a channel is too weak, we might decide to ignore it. Next determine exactly what two properly selected frequencies can still recover.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use w = 3. Give the smallest and largest magnitudes, the condition number and the largest recovered length for measured error of length 0.06.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The magnitudes are those of 4, 3 + i, 2 and 3 − i. Divide by the smallest for the worst absolute error.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The range is 2 to 4, since √10 lies between them. The condition number is 4/2 = 2. The recovered length is at most 0.06/2 = 0.03. A quadratic error of the stated length attains it.</p>
+<p class="answer-note">A condition number is a relative comparison of gains. Multiplying the absolute error by that ratio would give the wrong bound.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a></p>
+
+<div class="book-links">
+
+<a href="design-a-finite-probe.html">Previous · 1033 · Can one fixed probe recover every signal?</a>
+<a href="fold-the-unit-table.html">Next · 1035 · What can two real characters still recover?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

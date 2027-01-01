@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1050 · Workshop · Can a residue class have a last prime? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-7">Synthesis path · 28 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1048 · Why must every unit class keep receiving primes?" href="every-residue-has-infinitely-many-primes.html#synthesis-track">Previous · 1048</a>
+<a aria-label="Next on the Synthesis path · 1051 · Which cut notices an extra addition?" href="four-sites-one-extra-sum.html#synthesis-track">Next · 1051</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Workshop 1050 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Workshop · Can a residue class have a last prime?</h1>
+<p>A referee accepts your proof modulo five but suspects the imaginary channels did all the work. Prove that every odd class modulo eight contains infinitely many primes using only real characters. Then diagnose a failed attempt to apply the proof to even classes.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#eight-prime-defense">A block proof of prime divergence modulo eight</a></p>
+<p>In residue order 1,3,5,7, let the four rows be E = ++++, A = +−+−, B = ++−−, D = +−−+. They vanish on even numbers. The <a href="concepts/book-twist-frequencies.html#four-real-unit-filters">unit table</a> shows that D = AB. Use real σ &gt; 1 first. Write wⱼ = j⁻ˢ with s = σ.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last row needs a comparison of two drops. The first two can be paired term by term." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">First block at one</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">row</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">positive terms</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">negative terms</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1, 1/5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/3, 1/7</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1, 1/3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/5, 1/7</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1, 1/7</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1/3, 1/5</text>
+</svg>
+<figcaption>The last row needs a comparison of two drops. The first two can be paired term by term.</figcaption>
+</figure>
+<h2>Why can only one logarithm grow?</h2>
+<p class="math" data-tex-display="4P_7=Q_E-Q_A-Q_B+Q_D" style="--fit:8.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>P</mi><mn>7</mn></msub><mo>=</mo><msub><mi>Q</mi><mi>E</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>A</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>B</mi></msub><mo>+</mo><msub><mi>Q</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">4P_7=Q_E-Q_A-Q_B+Q_D</annotation></semantics></math></span></p>
+<p>Write Q = J − R for each row. Here J is the Euler logarithm and R removes exponents two and above. For each nonprincipal row show that the ordered L-series has positive limit at one. Evaluate the principal leading constant, then project onto class seven.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>All three nonprincipal rows have zero sum per period. Bounded partial sums give uniform tails at σ ≥ 1. In a block starting at a = 8m+1, rows A and B compare earlier positive weights with later negative ones. Row D gives (wₐ − wₐ₊₂) − (wₐ₊₄ − wₐ₊₆), positive by strict convexity. Each first block therefore gives a positive lower bound at one.</p>
+<p>The principal series omits two, so (σ − 1)L(σ,E) tends to 1/2. Its logarithm grows as log(1/(σ−1)) plus a bounded term. The other three logarithms stay bounded. The higher powers have absolute sum at most 1/2 per character. The displayed projection proves divergence for class seven. Every odd target retains the principal weight one.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last row uses division by the weighted sum over all primes. The prime two contributes one bounded term." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Defend the conclusion</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">three rows</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">finite logs</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">positive limits</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">E</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one big log</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">simple growth</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">class 7</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">density ¼</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">divide by four</text>
+</svg>
+<figcaption>The last row uses division by the weighted sum over all primes. The prime two contributes one bounded term.</figcaption>
+</figure>
+</details>
+<p class="reason">We have taken a finite filter through an infinite limit. Next test a comparison in which the number of copies grows and a small error can survive the chosen normalization.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Give a complete short defense for class three. Supply the signs of its filter, an exact positive value for the first D block at σ = 1, the leading logarithmic coefficient and the density convention. Explain why class two is excluded.</p>
+<p><strong>Scoring.</strong> Award two points for the filter, two for positivity and convergence, two for growth after removing powers, one for density and one for the excluded class.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At three the rows E, A, B, D have signs +, −, +, −. For the first D block compare 1 − 1/3 with 1/5 − 1/7.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Use E − A + B − D and divide by four on the first-power sums. The D block is 2/3 − 2/35 = 64/105. The same convergence, positivity and prime-power bounds leave coefficient 1/4 on the growing logarithm. Class three has Dirichlet density 1/4 and infinitely many primes. At two all four rows vanish. The only even prime is two itself.</p>
+<p class="answer-note">Giving the right density without specifying the weighted limit would leave open which theorem you used. The count below a sharp cutoff needs separate justification.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf#page=3">Andrew Sutherland · Dirichlet characters and conductors, §18.1</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+<a href="workshop-separate-odd-primes.html">Review · 1040 · Workshop · Can the filter survive a new group?</a>
+<a href="two-meanings-of-a-quarter.html">Previous · 1049 · Have we proved a quarter of the primes?</a>
+<a href="four-sites-one-extra-sum.html">Next · 1051 · Which cut notices an extra addition?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

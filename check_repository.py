@@ -7,12 +7,12 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from check_lessons import ROOT
+from check_lessons import LESSONS, ROOT
 from check_study import Page
 
 
 def check_links():
-    """Verify local documentation and candidate seminar links outside the published course."""
+    """Verify local documentation and oral seminar links outside the published course."""
     site = "https://giodl73-repo.github.io/TENSOR/"
     paths = sorted(ROOT.glob("*.md"))
     for folder in ["docs", "context", ".roles", ".claude/skills", ".signals"]:
@@ -33,7 +33,8 @@ def check_links():
             if link.startswith(site):
                 url = urlsplit(link.removeprefix(site) or "index.html")
                 base = ROOT
-                if url.path in {"TENSOR-1000.zip", "TENSOR-1000.zip.sha256"}:
+                if url.path in {f"TENSOR-{LESSONS}.zip", f"TENSOR-{LESSONS}.zip.sha256",
+                                "TENSOR-1000.zip", "TENSOR-1000.zip.sha256"}:
                     continue  # Generated after the link checks.
             elif url.scheme or url.netloc:
                 continue
@@ -77,7 +78,7 @@ def main():
     check_links()
     # package_course runs the same three core checks before writing an archive.
     scripts = ["check_twists", "check_geometry", "check_spectra", "check_convolution",
-               "check_research", "check_seminar"]
+               "check_research", "check_seminar", "check_formal"]
     if not args.site:  # A site build checks the pilot during staging.
         scripts.append("skillpaks")
     scripts.extend(["package_course"] if args.package or args.site else ["check_lessons", "check_study", "verify_examples"])

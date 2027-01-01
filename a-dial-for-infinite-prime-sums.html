@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1041 · Can a convergent sum prove there are infinitely many primes? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-7">Synthesis path · 25 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1040 · Workshop · Can the filter survive a new group?" href="workshop-separate-odd-primes.html#synthesis-track">Previous · 1040</a>
+<a aria-label="Next on the Synthesis path · 1044 · Can a complex L-value wind around zero?" href="trap-the-complex-value.html#synthesis-track">Next · 1044</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1041 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Can a convergent sum prove there are infinitely many primes?</h1>
+<p>An endless list is hard to prove from a census. Replace every prime by a shrinking weight. A single statement about the resulting dial could certify infinitely many primes congruent to two modulo five.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#prime-abel-weight">A prime sum approaching the edge of convergence</a></p>
+<p>For real σ &gt; 1 let P₂(σ) be the sum of 1/p raised to the power σ over primes p in class two modulo five. Through 20 the terms come from 2, 7 and 17. Use a <a href="concepts/book-analytic-proofs.html#dirichlet-tail">Dirichlet tail bound</a> by allowing every integer beyond the cutoff. Larger σ suppresses the tail more aggressively.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The estimate comes from integrating a positive decreasing function. It is deliberately generous because it includes composite numbers and all classes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Upper bound past 100</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">σ</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">all-integer tail bound</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">0.01</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1.5</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">0.20</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1.1</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">about 6.31</text>
+</svg>
+<figcaption>The estimate comes from integrating a positive decreasing function. It is deliberately generous because it includes composite numbers and all classes.</figcaption>
+</figure>
+<h2>What would rule out a final prime?</h2>
+<p class="math" data-tex-display="\sum_{n&gt;X} n^{-\sigma}\le\frac{X^{1-\sigma}}{\sigma-1}" style="--fit:12.29cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>n</mi><mo>&gt;</mo><mi>X</mi></mrow></munder><msup><mi>n</mi><mrow><mo>−</mo><mi>σ</mi></mrow></msup><mo>≤</mo><mfrac><msup><mi>X</mi><mrow><mn>1</mn><mo>−</mo><mi>σ</mi></mrow></msup><mrow><mi>σ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n&gt;X} n^{-\sigma}\le\frac{X^{1-\sigma}}{\sigma-1}</annotation></semantics></math></span></p>
+<p>Here X is a positive integer. Derive the inequality by drawing rectangles under x⁻σ on intervals ending at n. Decide whether the growing right side proves divergence of P₂. What additional statement would suffice?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On [n−1,n] the function is at least n⁻σ, so summing integrals gives the bound. At σ = 2 the partial sum is 1/4 + 1/49 + 1/289. The remaining terms beyond 20 add at most 1/20. The sum certainly exists.</p>
+<p>An increasing upper bound is compatible with a bounded sum. What we seek is a lower bound tending to infinity as σ decreases to one. A finite list would be bounded by the sum of its reciprocals, since p⁻σ ≤ 1/p. Even an infinite sparse set can have bounded reciprocal sum.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The middle arrow is the useful implication. The last row warns against using the integral estimate in the wrong direction." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the direction of inference</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite list</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a bound</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">sum reciprocals</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">unbounded</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">infinite</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">contrapositive</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">upper cap</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">undecided</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">grows</text>
+</svg>
+<figcaption>The middle arrow is the useful implication. The last row warns against using the integral estimate in the wrong direction.</figcaption>
+</figure>
+</details>
+<p class="reason">To obtain a lower bound we will combine four logarithms. First control three character series whose terms cancel near the edge.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>An observer uses only the integers 2ʲ for j ≥ 1. Does the same all-integer estimate grow near one? Evaluate the actual weighted sum there. What does this tell you about the converse implication?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The terms form a geometric progression with ratio 2⁻σ.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The sum is 1/(2 raised to σ minus 1), tending to 1. The all-integer bound still grows. The list has infinitely many terms with a bounded reciprocal sum, so infinitude alone does not imply divergence.</p>
+<p class="answer-note">This is a test of a logical converse for integer lists. It makes no assertion about how primes are distributed.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a></p>
+
+<div class="book-links">
+<a href="primes-inside-a-logarithm.html">Review · 1039 · Why did twenty-seven enter a prime sum?</a>
+<a href="workshop-separate-odd-primes.html">Previous · 1040 · Workshop · Can the filter survive a new group?</a>
+<a href="cancellation-at-the-edge.html">Next · 1042 · Can a character series be continuous at one?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

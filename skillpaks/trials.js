@@ -180,5 +180,45 @@ const trials = [
     "The quadratic place contributes 1 − tT² + 25T⁴. Find t as 25 + 1 − 32.",
     "Recover the same quartic from curve roots with sum −2 and product 5, paired with +1 and −1. Compare its reciprocal at T² with the product of the two prime-square coefficients. Name a global claim that still needs proof.",
     "The degree-two trace is −6. The quartic is 1 + 6T² + 25T⁴. The tensor roots ±α, ±β give (1 − α²T²)(1 − β²T²) with α² + β² = 4 − 10. The reciprocal gives −6, while the diagonal gives (4 − 5) × 1 = −1. A local check cannot establish the global transfer or a line of zeros. The missing primes 2 and 23 also need separate arguments."
+  ],
+  [
+    "Twin towers",
+    "The mirror archive",
+    "Recover a missing count, then explain why a swap hides it.",
+    "At 73 the quadratic count is 5,440. A three-cycle on the cubic plane gives an observed tensor trace of −6. What is the base count?",
+    68,
+    "The plane trace is −1. First recover a signed curve trace. Check its square against 74² − 5,440.",
+    "Find the other count allowed by the archive. If the examiner replaced the three-cycle by a swap, would the full quartic separate the two possibilities? Explain using roots.",
+    "The curve trace is 6, so the count is 68. The archive gives 74² − 5,440 = 36 and permits trace −6 as well, giving 80. A swap pairs each root with both signs. Negating both roots permutes the four products, so even their entire polynomial is unchanged."
+  ],
+  [
+    "Glass wheel",
+    "The returning sign",
+    "Predict a second fiber from the first and explain where the sign lives.",
+    "For a Legendre curve over the field of seventeen elements the convolution at 3 is 6. The element −1 is a square. How many points, including infinity, lie over parameter 3?",
+    24,
+    "The count is p + 1 plus the grid sum times the character of −1.",
+    "The parameter 3 is a nonsquare and its inverse is 6. Predict the count at 6. Explain why the two curves can become isomorphic over the quadratic extension. Name a conclusion that the finite grid alone cannot supply.",
+    "The sign of −1 is positive, so the original count is 18 + 6 = 24 and the trace is −6. Scaling x by 3 introduces a factor of 3³ in the cubic. Its sign reverses the trace, giving count 12 at parameter 6. In the quadratic extension 3 has a square root and the y scaling exists. A finite table alone does not construct an isomorphism of sheaves."
+  ],
+  [
+    "Silver arches",
+    "The crossing test",
+    "Expose a cut by moving two corners without changing the tensor.",
+    "Use binary supports (x,y,x,y) and (x,y,x,x+y). The repeated pairs run up the vertical sides of a rectangle nine units wide and twelve high. What is the full price of the sum tensor?",
+    27,
+    "The repeated price is twice the height. Add the diagonal minus the height.",
+    "Move each pair to a diagonal. Price both tensors again. Explain the missing cut, and why choosing a different optimal placement for each test would fail to exhibit one common placement.",
+    "The diagonal is 15, so the vertical prices are 24 and 24 + (15 − 12) = 27. The crossing pairs each cost 15, for 30 in both tensors. The single differing partition cannot be separated by a straight cut through crossing segments. The affected ranks are still one and two. A common placement must be fixed before testing all the demands."
+  ],
+  [
+    "Observatory",
+    "The sealed forecast",
+    "Choose a common label and predict a reading at a prime you have never used.",
+    "P at 197 reads 2 on calibration 2. U at 409 reads −6 on calibration 6. V at 353 has calibration −34. What raw reading do you predict at 353?",
+    34,
+    "Multiply the first two ratios to get V. Apply the sign to the new calibration.",
+    "Identify d among 1, −11, 5 and −55. Explain what makes the first two measurements sufficient. Which question types separate this d from 1? Give their combined Dirichlet density among all primes and state your theorem input.",
+    "P is positive and U is negative. Both bits are one, giving d = −55. V is negative, so the forecast is +34. The two independent ratios recover both bits. U and V separate this label from 1, while parity does not. Each calibrated type occupies 110 of 1,760 unit classes modulo 5,060. The general theorem on primes in progressions gives combined Dirichlet density 1/8. This identification is limited to the four candidates."
   ]
 ];

@@ -6,9 +6,15 @@ const {resolve} = require("node:path");
 async function checkDownload(page, site) {
   const download = page.locator("a[download]");
   const file = new URL(await download.getAttribute("href"), site);
-  assert.equal(file.href, "https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip");
-  const preview = page.locator('a[href$="/docs/proposals/grand-unified-seminar.html"]');
-  assert(await preview.isVisible());
+  assert.equal(file.href, "https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip");
+  const guide = page.locator('a[href$="/docs/proposals/grand-unified-seminar.html"]');
+  assert(await guide.isVisible());
+  assert(await page.locator('a[href="synthesis-book.html"]').first().isVisible());
+  const exam = await page.request.get(new URL("output/pdf/defend-the-probes.pdf", site).href);
+  const proof = await page.request.get(new URL("proofs/Seminar.lean", site).href);
+  assert(exam.ok() && proof.ok());
+  assert.equal((await exam.body()).subarray(0,5).toString(), "%PDF-");
+  assert.equal((await proof.text()).match(/^theorem /gm).length, 20);
   // Local staging uses the same paths while the absolute links point to the public edition.
   const name = file.pathname.split("/").pop();
   const archive = await page.request.get(new URL(name, site).href);
@@ -31,7 +37,7 @@ async function checkView(browser, site, width, js) {
   };
   page.setDefaultTimeout(15000);
   await page.goto(site);
-  assert.equal(await page.locator("[data-concept]").count(), 1000);
+  assert.equal(await page.locator("[data-concept]").count(), 1100);
   await layout("home");
   if (width === 390) await checkDownload(page, site);
   if (js) await page.locator("#find").fill("cofinite");
@@ -58,25 +64,40 @@ async function checkView(browser, site, width, js) {
   await page.waitForURL("**/curriculum.html");
   // Volume I has the same list structure as the other books without data-terms.
   const items = "[data-lessons] ol > li";
-  assert.equal(await page.locator(items).count(), 1000);
+  assert.equal(await page.locator(items).count(), 1100);
   if (js) {
     const filter = page.locator("#lesson-find");
     const results = page.locator(items + ":visible");
     await filter.fill("grand-unified-no-match");
     assert.equal(await results.count(), 0);
-    for (const n of ["1","100","101","500","999","1000"]) {
+    for (const n of ["1","100","101","500","999","1000","1001","1099","1100"]) {
       await filter.fill(n);
       assert(await results.count() >= 1, n);
     }
     assert.equal(await results.count(), 1);
   }
   await layout("curriculum");
-  const finale = page.locator('a[href="workshop-defend-the-quartic.html"]').last();
+  const finale = page.locator('a[href="workshop-defend-the-probes.html"]').last();
   assert(await finale.isVisible());
   await finale.press("Enter");
-  await page.waitForURL("**/workshop-defend-the-quartic.html");
+  await page.waitForURL("**/workshop-defend-the-probes.html");
   await layout("final workshop");
+  assert.match(await page.locator("h1").innerText(), /two primes/i);
+  await page.locator("details.compare summary").press("Enter");
+  if (js) {
+    await page.locator("select").last().selectOption("-52");
+    assert.match(await page.locator("output").innerText(), /Correct.*−52/);
+    await page.locator(".lab button").press("Enter");
+    assert.match(await page.locator("output").innerText(), /Sealed/);
+  } else {
+    assert.match(await page.locator(".static-answer").innerText(), /Candidates 1.*Sealed/);
+  }
+  await page.locator('main a[href="two-curves-one-archive.html"]').press("Enter");
+  await page.waitForURL("**/two-curves-one-archive.html");
+  await page.locator('main a[href="workshop-defend-the-quartic.html"]').press("Enter");
+  await page.waitForURL("**/workshop-defend-the-quartic.html");
   assert.match(await page.locator("h1").innerText(), /quartic/i);
+  await layout("return to Volume X");
   assert.deepEqual(issues, []);
   console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and workshop passed.");
   await page.close();

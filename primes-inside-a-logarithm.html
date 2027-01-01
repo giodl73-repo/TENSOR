@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1039 · Why did twenty-seven enter a prime sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-104">Volume XI</a>
+<a href="curriculum.html#unit-104">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1039 · Isolate a twist by finite Fourier analysis</p>
+<h1>Why did twenty-seven enter a prime sum?</h1>
+<p>Your character filter was supposed to find primes congruent to two. It has returned twenty-seven. Determine whether the filter failed or whether you applied it to a different sequence.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-twist-frequencies.html#logarithmic-prime-power-filter">Progression filtering after an Euler logarithm</a></p>
+<p>For |z| &lt; 1 expand −log(1 − z) as the sum of zʳ/r over positive r. In an Euler factor z = χₖ(p)p⁻ˢ. A <a href="concepts/book-twist-frequencies.html#unit-progression-mask">residue filter</a> now sees χₖ(pʳ) by multiplicativity. For a finite rehearsal keep pʳ ≤ 30 and temporarily remove the decay factor (pʳ)⁻ˢ from each term.</p>
+<figure>
+<svg viewBox="0 0 400 347" role="img" aria-label="The prime base of the last row is three. Its cube occupies the row for residue two. The power of five disappears under every unit filter." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">All higher powers through 30</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 5</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">weight</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">16</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1/4</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">25</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">1/2</text>
+<rect x="17" y="293" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="319" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">27</text>
+<rect x="139.67" y="293" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="319" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="262.33" y="293" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="319" font-size="19" fill="#133830" text-anchor="middle">1/3</text>
+</svg>
+<figcaption>The prime base of the last row is three. Its cube occupies the row for residue two. The power of five disappears under every unit filter.</figcaption>
+</figure>
+<h2>What quantity did we actually select?</h2>
+<p class="math" data-tex-display="B_a(p^r)=\mathbf{1}_{p^r\equiv a\ (5)}" style="--fit:11.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>B</mi><mi>a</mi></msub><mo stretchy="false">(</mo><msup><mi>p</mi><mi>r</mi></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mn mathvariant="bold">1</mn><mrow><msup><mi>p</mi><mi>r</mi></msup><mo>≡</mo><mi>a</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">B_a(p^r)=\mathbf{1}_{p^r\equiv a\ (5)}</annotation></semantics></math></span></p>
+<p>Here a is a unit and the right side is one for a congruence and zero otherwise. Compare the totals for target two when selecting powers and when selecting the base before taking powers. Restore the decay at s = 2 for the extra term in the correct logarithmic projection.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Selecting powers gives 3 + 1/3 = 10/3. Selecting the base includes the primes 2, 7, 17 and all retained higher powers of two. That sum is 3 + 1/2 + 1/3 + 1/4 = 49/12. These are different questions.</p>
+<p>At s = 2 the extra cube in the logarithmic projection contributes 1/(3·27²) = 1/2187. The next unit bounds all such higher powers together as s approaches one.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A projection applied after the logarithmic expansion labels a power by its own residue. It still retains the reciprocal exponent." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Track the cube</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">27</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">raise to third</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">class 3</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">class 2</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">cube modulo 5</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">weight 1/3</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1/2187</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">divide by 27²</text>
+</svg>
+<figcaption>A projection applied after the logarithmic expansion labels a power by its own residue. It still retains the reciprocal exponent.</figcaption>
+</figure>
+</details>
+<p class="reason">This distinction will let us separate a divergent prime contribution from a bounded remainder. First test the same issue on a different unit group.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Select target four modulo five up to 50, leaving out the decay as before. Give the higher powers that pass, their combined weight and the total including primes.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Test the powers in the table, then check 32 and 49. List the primes in class four separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The squares 4, 9 and 49 contribute 1/2 each. The fifth power 32 belongs to class two. The passing primes are 19 and 29, giving total 2 + 3/2 = 7/2.</p>
+<p class="answer-note">Weighting the square of seven by one would count an extra prime. The logarithm fixes its weight before the character filter acts.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+
+<a href="count-primes-by-twisting.html">Previous · 1038 · What do four twisted prime counts say?</a>
+<a href="workshop-separate-odd-primes.html">Next · 1040 · Workshop · Can the filter survive a new group?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

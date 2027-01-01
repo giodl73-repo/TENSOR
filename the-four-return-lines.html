@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1019 · Where are four eigenlines hiding in a return cycle? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-102">Volume XI</a>
+<a href="curriculum.html#unit-102">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1019 · Modify a line bundle with a marked fiber</p>
+<h1>Where are four eigenlines hiding in a return cycle?</h1>
+<p>Nobody returns in one step, yet every possible fourth root of unity contributes to the calculation. Build the four directions and learn how to detect a reversed Frobenius convention.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-marked-line.html#return-cycle-eigenline">Fourier eigenlines of a cyclic return</a></p>
+<p>Choose one root c of c⁴ = 2 over F₅. The <a href="concepts/book-marked-line.html#frobenius-frame-equation">return orbit</a> is c, 2c, 4c, 3c. Take a complex basis e₀ through e₃ indexed in that order. Push the basis forward by arithmetic Frobenius, giving S eⱼ = eⱼ₊₁ with indices modulo four.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="After the forward shift, position zero receives the old coefficient at three. Divide each new entry by the old one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A proposed i direction</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">index</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">before</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">after S</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>After the forward shift, position zero receives the old coefficient at three. Divide each new entry by the old one.</figcaption>
+</figure>
+<h2>How can a zero trace contain four lines?</h2>
+<p class="math" data-tex-display="v_\lambda=\sum_{j=0}^{3}\lambda^{-j}e_j" style="--fit:14.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>λ</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><msup><mi>λ</mi><mrow><mo>−</mo><mi>j</mi></mrow></msup><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v_\lambda=\sum_{j=0}^{3}\lambda^{-j}e_j</annotation></semantics></math></span></p>
+<p>For λ⁴ = 1, replace j by j − 1 in the coefficient arriving at position j. Calculate the trace for S, S² and S⁴. Would these counts reveal use of the inverse shift?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The arriving coefficient is λ times λ⁻ʲ, including the wrap because λ⁴ = 1. The four distinct eigenvalues give independent lines. For S the trace is 1 + i − 1 − i = 0. For S² it is 1 − 1 + 1 − 1 = 0. For S⁴ it is 4. These are exactly the fixed-basis counts.</p>
+<p>Using geometric Frobenius on points reverses this permutation. S⁻¹ acts by −i on the original i line. The four eigenvalues as a multiset remain unchanged, as do all the fixed-point counts.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="A trace of zero can arise by cancellation on nonzero eigenspaces. To spot the reversal, follow a specified line." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Trace of the permutation</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">S</text>
+<circle cx="108" cy="66" r="4" fill="#48695d"/>
+<text x="116" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">S²</text>
+<circle cx="108" cy="108" r="4" fill="#48695d"/>
+<text x="116" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">S³</text>
+<circle cx="108" cy="150" r="4" fill="#48695d"/>
+<text x="116" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">S⁴</text>
+<rect x="108" y="181" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>A trace of zero can arise by cancellation on nonzero eigenspaces. To spot the reversal, follow a specified line.</figcaption>
+</figure>
+</details>
+<p class="reason">We now have a point count, a character and a convention-sensitive test. The workshop asks for all three with new marked points.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change the frame multiplier to 4. Regard its permutation as S² on indices labeled by the powers of 2. Find its eigenvalue multiplicities and the dimension of the fixed space.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Square the four eigenvalues in the table calculation. The dimension fixed by a permutation counts orbits.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The eigenvalues become 1, −1, 1, −1. Each has multiplicity two, so the fixed space is two-dimensional. It is spanned by sums over the even and odd index pairs.</p>
+<p class="answer-note">Zero fixed basis vectors and a nonzero fixed subspace coexist. A sum of exchanged elements can be fixed.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a>
+<a href="https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf">Doug Ulmer · Moduli of shtukas I, §§1–2</a></p>
+
+<div class="book-links">
+
+<a href="return-of-the-framed-line.html">Previous · 1018 · When does a balanced modification return?</a>
+<a href="workshop-change-the-marks.html">Next · 1020 · Workshop · What survives when the marks move?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

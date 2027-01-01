@@ -29,7 +29,7 @@ different traces.
 
 The app checks the short numerical or multiple-choice answer. It relies on
 you or a partner to judge the explanation. The belt records that practice.
-It does not certify mastery of all 1,000 lessons or verify a research proof.
+It does not certify mastery of all 1,100 lessons or verify a research proof.
 
 ## The campaign
 
@@ -40,10 +40,31 @@ It does not certify mastery of all 1,000 lessons or verify a research proof.
 | Green · Emerald Wilds | 9–12 | Local to global and Geometry | Rebuild a quartic and account for a boundary to earn the glass leaf. |
 | Blue · The Northern Reach | 13–16 | Spectra and Convolution | Tell a rank obstruction from a decomposition to earn the crystal lens. |
 | Purple · The Astral Isles | 17–20 | Convolution and Research | Return to eight points, reconstruct a degree-four factor and earn the star key. |
+| Black · Obsidian Meridian | 21–24 | Synthesis | Identify a hidden curve, defend a new prediction and earn the eclipse dial. |
 
-At 2,000 XP, finishing Level 20 confers **Black Belt** and invites you to
-the [Grand Unified Seminar](proposals/grand-unified-seminar.html).
-That proposal is available for preview at any time.
+At 2,000 XP, finishing Level 20 earns **Black Belt** permanently. Stop
+there or take on four stripes in the [Grand Unified Seminar](../synthesis-book.html).
+
+### Beyond Level 20
+
+[Go to Level 21](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-21).
+On the same browser and site, a character who finished the original campaign
+starts here automatically. On another device, import your old save. A new
+player can visit any of the six maps, practice, then choose **Resume Level**
+to return to the next challenge that earns XP.
+
+| Stripe | Landmark | What to bring to the trial | Unit stamps |
+| --- | --- | --- | --- |
+| [21 · Black I](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-21) | Twin towers | Recover a missing count. Show how a swap can hide the sign even in the full polynomial. | 101 |
+| [22 · Black II](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-22) | Glass wheel | Predict a second fiber and explain when the sign disappears. | 102–104 |
+| [23 · Black III](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-23) | Silver arches | Move the same pairs to the diagonals. Explain how a change of placement can hide a difference in rank. | 105–107 |
+| [24 · Black IV](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-24) | Observatory | Choose a hidden curve and forecast a new reading before opening the answer. | 108–110 |
+
+Each of the twelve [Synthesis stops](../synthesis-path.html) supplies one
+SkillPak. Three stops and a trial add 100 XP per level. At 2,400 XP the
+eclipse dial joins your five keepsakes. For a fresh defense, ask a partner
+to hold pages 5–8 of [Defend the probes](../output/pdf/defend-the-probes.pdf)
+until you have written down the prediction and the reason for it.
 
 ### Solo, with a party or in class
 
@@ -54,8 +75,8 @@ Change roles whenever you like.
 
 For a group, ask the Scout to predict, the Artificer to calculate and the
 Sage to look for a missing hypothesis. Rotate after each SkillPak. Try
-**Library → First Class and the eight study paths** for a route's stops,
-corresponding levels and the seven printable workshops with teacher keys.
+**Library → First Class and the nine study paths** for a route's stops,
+corresponding levels and the eight printable workshops with teacher keys.
 Have one partner keep the key until the defender is ready. Everyone keeps
 their own character. A group can play with a single screen and paper.
 
@@ -67,9 +88,9 @@ later levels and practice their challenges at any time. Earn progress in
 order, starting with White I. If you are returning with substantial
 experience, use the challenges to demonstrate what you already know.
 
-First Class contributes three readings. Each of the 59 existing path stops
-contributes four. The resulting 239 distinct readings leave another 761
-available for exploration. Each of the 100 units has a side quest based on
+First Class contributes three readings. Each of the 71 path stops
+contributes four. The resulting 287 distinct readings leave another 813
+available for exploration. Each of the 110 units has a side quest based on
 the course checkpoint. **Roll a side quest** chooses an uncollected unit
 near you when possible and a twenty-sided die gives you a way to approach
 it. A stamp records a checked unit. Dice and stamps have no effect on rank.
@@ -109,7 +130,7 @@ listed in [the builder](../skillpaks.py). For browser setup, use the
 course URL after the executable can point to a served course root
 ending in a slash.
 
-The five landscape paintings are original generated artwork for this pilot,
+The six landscape paintings are original generated artwork for this pilot,
 converted to WebP for the map. The [content and code licenses](../LICENSE.md)
 apply separately. Keep the level prompts outside the reviewed lesson count.
 Have a second reader check the mathematical defenses before using them

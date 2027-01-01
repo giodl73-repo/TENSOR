@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1072 · What did the simplifier leave open? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1072 · Translate a local calculation into a precise statement</p>
+<h1>What did the simplifier leave open?</h1>
+<p>The examples at five and seventeen worked. Could a thousand more examples replace a proof with variables? Use Lean to isolate the one equality that makes every sign pair agree.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#universal-even-trace">An even trace identity with variables</a></p>
+<p>Read the <a href="concepts/book-determinant-proofs.html#power-trace-recurrence">power trace</a> as an integer expression in p and a. The shared file calls it <code>second</code>. A binder such as <code>(p a : Int)</code> introduces arbitrary inputs of the specified type. Unfolding a definition replaces a name by its body. Rewriting applies an equality already proved in the library.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The subtraction of 2p appears on both sides and needs no information about p. Focus on the product of two negatives." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the outstanding goal</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">squares</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">unfold</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−a · −a</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a · a</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">rewrite</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">equal sides</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">closed</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">reflexivity</text>
+</svg>
+<figcaption>The subtraction of 2p appears on both sides and needs no information about p. Focus on the product of two negatives.</figcaption>
+</figure>
+<h2>What one identity suffices?</h2>
+<p class="math" data-tex-display="(-a)(-a)-2p=a^2-2p" style="--fit:7.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mi>p</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">(-a)(-a)-2p=a^2-2p</annotation></semantics></math></span></p>
+<p>After unfolding, the two sides have visibly different syntax. Find the step supplied by <code>Int.neg_mul_neg</code>. Predict why <code>decide</code> worked for the previous closed case and why evaluating a few chosen values cannot establish this claim.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The integer identity rewrites the product of two negatives to the product of the original integers. The remaining equality is between identical expressions. The command <code>rw</code> closes it. Simplifying only the definition can leave the product equality open. Naming the needed lemma makes the step explicit.</p>
+<p>For p = 17 the common result is 4 − 34 = −30. For p = 6 and a = 9 it is 81 − 12 = 69. The argument quantified over arbitrary integers covers both. Only the first example here was supplied with a curve interpretation.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="An algebraic identity may have a wider domain than the arithmetic story that motivated it. A test over six does not construct a field of that size." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The statement’s domain</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−30</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">17</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−30</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">69</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">−9</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">69</text>
+</svg>
+<figcaption>An algebraic identity may have a wider domain than the arithmetic story that motivated it. A test over six does not construct a field of that size.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def second (p a : Int) : Int := a * a - 2 * p
+
+theorem evenBlind (p a : Int) : second p (-a) = second p a := by
+  unfold second
+  rw [Int.neg_mul_neg]</code></pre>
+</details>
+<p class="reason">A sign that disappears in the square can be recovered with another observation. We now turn a conditional argument into a checked proof.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the third power expression a³ − 3pa, which relation holds after replacing a by −a? Use p = 5 and a = 2 to refute an overgeneralization of the second-power result.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Every monomial has odd degree in a. Factor out −1 after substitution.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At a = 2 the expression is 8 − 30 = −22. At −2 it is −8 + 30 = 22. In general negation reverses the third expression, so an evenness theorem for all powers would be false.</p>
+<p class="answer-note">One explicit pair can refute a universal claim. Many matching samples still leave the universal proof to be supplied.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf">Andrew Sutherland · Frobenius and point counts</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="a-minus-sign-lost-in-the-type.html">Previous · 1071 · Where did the negative trace go?</a>
+<a href="recover-a-trace-with-a-function.html">Next · 1073 · Can you cancel a known negative sign?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

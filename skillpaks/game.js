@@ -26,6 +26,7 @@
     leaf: "M3 21 16 8m-1 2V6m-5 9h6M6 18C1 12 6 6 13 5l8-2-1 9q-2 10-14 6Z",
     gem: "m2 9 5-6h10l5 6-10 12ZM2 9h20M12 21 7 9l5-6 5 6z",
     key: "M21 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12 3 21m2-2 3 3m0-6 2 2m6-11v2m-1-1h2",
+    eclipse: "M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.4 1.4m13.2 13.2L20 20M4 20l1.4-1.4M18.6 5.4 20 4M10 6a6 6 0 0 0 7 9",
     award: "M19 9A7 7 0 1 1 5 9a7 7 0 0 1 14 0ZM7 14 5 22l7-4 7 4-2-8m-8-5 2 2 4-4",
     search: "M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2 6 6 6",
     download: "M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5",
@@ -43,7 +44,7 @@
   const art = id => "maps/" + id + ".webp";
   const title = (over, text) => '<div class="over">' + esc(over) + '</div><h2 id="panel-title" tabindex="-1">' + esc(text) + '</h2>';
   const maps = g.belts.map(b => art(b[2]));
-  const keepsake = ["compass", "sun", "leaf", "gem", "key"];
+  const keepsake = ["compass", "sun", "leaf", "gem", "key", "eclipse"];
   const hero = () => state.name || g.roles[state.role][0];
   const count = n => n.toLocaleString("en-US");
   const badge = i => '<i aria-hidden="true" class="belt b' + i + '"></i>';
@@ -51,7 +52,9 @@
     [0, 1, 2, 3].map(n => '<i class="' + (n < g.stripes(state, i) ? "earned" : "") + '"></i>').join("") + '</span>';
   const short = n => "Level " + n;
   const tier = n => g.belts[g.region(n)][0] + " " + ["I", "II", "III", "IV"][(n - 1) % 4];
-  const isDone = () => state.trials.length === 20;
+  const earnedBlack = () => state.trials.length >= g.blackAt;
+  const isDone = () => state.trials.length === g.last;
+  const trialKind = n => n === g.last ? "Seminar defense" : n % 4 ? "Level trial" : "Belt trial";
   const here = () => g.level(state);
   const position = n => n <= state.trials.length ? "Cleared" : n === here() ? "Current level" : "Preview";
   const mainId = new Map(g.paks.flatMap(id => course.paks[id].lessons.map(n => [n, id])));
@@ -61,7 +64,8 @@
     const track = course.paks[mainId.get(n)]?.track;
     return course.lessons[n - 1][1] + (track ? "#" + track : "");
   };
-  const seminar = () => link("docs/proposals/grand-unified-seminar.html", "Grand Unified Seminar", "primary");
+  const seminar = () => link("synthesis-book.html", "Grand Unified Seminar", "text");
+  const exam = () => link("output/pdf/defend-the-probes.pdf", "Defend the probes · PDF", "primary");
   for (const button of document.querySelectorAll("[data-icon]")) {
     button.insertAdjacentHTML("afterbegin", svg(button.dataset.icon));
   }
@@ -95,7 +99,12 @@
     warn(previous !== null ? "Your previous save could not be read. It has been kept. Export this session before leaving." :
       "This browser blocks saving. Export your character before leaving to keep your progress.");
   }
-  let selected = here();
+  // Shared map links select a preview. Only the saved trial history sets rank.
+  function linkedLevel() {
+    const match = /^#level-([1-9][0-9]?)$/.exec(location.hash);
+    return match && Number(match[1]) <= g.last ? Number(match[1]) : null;
+  }
+  let selected = linkedLevel() || here();
   function save(next) {
     state = next;
     if (!storageOK || lockedSave) return;
@@ -142,7 +151,12 @@
       if (b.dataset.action === view) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     }
-    if (view === "map") renderMap();
+    if (view === "map") {
+      renderMap();
+      if (linkedLevel() && linkedLevel() !== selected) {
+        history.replaceState(null, "", "#level-" + selected);
+      }
+    }
     if (view === "library") library();
     if (view === "character") character();
     document.title = (view === "map" ? short(selected) + " · " + g.belts[g.region(selected)][1] :
@@ -169,8 +183,7 @@
         return action("belt:" + j, badge(j) + '<span>' + name + '</span> <small>' + start + '–' + (start + 3) +
           '</small>' + status, "", 'aria-pressed="' + (i === j) + '" aria-label="' + name + ' ' + start +
           '–' + (start + 3) + ', belt progress ' + g.stripes(state, j) + ' of 4 stripes"');
-      }).join("") + action("black", badge(5) + '<span>Black</span>' + (isDone() ? svg("award") : svg("lock")),
-        "black-tab", 'aria-label="Black belt graduation"') + '</div>';
+      }).join("") + '</div>';
   }
   function pin(n, xy) {
     const won = n <= state.trials.length;
@@ -194,7 +207,7 @@
       const label = todo === "F" ? "Start First Class" : todo ? "Next SkillPak" : "Take the trial";
       cta = action(todo ? "pak:" + todo : "trial:" + n, label + svg("arrow"), "gold next");
     } else if (isDone()) {
-      cta = action("black", "Black Belt" + svg("award"), "gold next");
+      cta = action("black", "Seminar honors" + svg("award"), "gold next");
     } else {
       cta = action("resume", "Resume Level " + here() + svg("arrow"), "gold next");
     }
@@ -222,7 +235,7 @@
     const ready = !left && !done;
     return action("trial:" + n, '<span class="card-top"><span class="emblem">' + svg("award") +
       '</span><small>' + (done ? svg("check") + " Cleared" : ready ? "+25 XP" : svg("lock") + " " + (3 - left) +
-      " / 3") + '</small></span><span class="over">' + (n % 4 ? "Level trial" : "Belt trial") +
+      " / 3") + '</small></span><span class="over">' + trialKind(n) +
       '</span><strong>' + esc(trials[n - 1][1]) + '</strong><span class="card-foot">' +
       (done ? "Review" : ready ? "Enter trial" : "How to unlock") + svg("arrow") + '</span>', "quest trial" + (ready ? " ready" : ""));
   }
@@ -249,6 +262,8 @@
       list.map(pakCard).join("") + trialCard(n) + '</div></section>' +
       '<div class="below">' + action("character", svg(g.roles[state.role][1]) + esc(hero()) +
         " · " + count(g.xp(state)) + " total XP", "text") +
+      (isDone() ? "" : action("black", svg(earnedBlack() ? "award" : "lock") +
+        (earnedBlack() ? "Black Belt earned · Level 20" : "Black Belt at Level 20"), "text seminar-rank")) +
       action("nearby:" + n, svg("book") + "Explore Level " + n + " lessons", "text") + '</div>';
   }
   function help() {
@@ -257,22 +272,25 @@
       '<ol class="rules"><li><b>Choose your class.</b> Scouts look for examples, Artificers build models and Sages test claims. Change class on your character sheet at any time.</li>' +
       '<li><b>Earn 25 XP per SkillPak.</b> Open the lessons you need in new tabs. Solve a fresh challenge and explain your reasoning before claiming it.</li>' +
       '<li><b>Win a stripe.</b> Clear all three SkillPaks to open the trial. Give a short answer, then defend it aloud or on paper. Check your work yourself or with your party for the last 25 XP.</li>' +
-      '<li><b>Graduate.</b> Each 100 XP clears one level. Go from White I to White IV. The fourth stripe opens Gold I, and every color follows the same pattern. Complete all 20 levels for Black Belt and a Grand Unified Seminar invitation.</li></ol>' +
+      '<li><b>Graduate.</b> Each 100 XP clears one level. Go from White I to White IV. The fourth stripe opens Gold I, and every color follows the same pattern. Clear Level 20 for Black Belt. It stays yours. Take the optional Grand Unified Seminar at Levels 21–24 for four Black Belt stripes and the eclipse dial.</li></ol>' +
       '<p>Use the Library to find your path and printable party challenges. Preview any level or replay for practice. There is no penalty for trying again. Each challenge awards XP once.</p>' +
       '<p><b>Roll a d20</b> for a bonus challenge in a course unit. Collect stamps at your pace. A roll never decides graduation.</p>' +
-      '<p class="muted">Self-checked pilot · 239 main readings across 60 SkillPaks. All 1,000 lessons are in the Library. Your character lives in this browser. Export a save to move it.</p>' +
+      '<p class="muted">Self-checked pilot · 287 main readings across 72 SkillPaks. All 1,100 lessons are in the Library. Your character lives in this browser. Export a save to move it.</p>' +
       '<div class="actions">' + action("resume", "Go to my level" + svg("arrow"), "primary") +
       action("character", "Choose a class", "secondary") + '</div>');
   }
   function black() {
-    show('<div class="reward">' + svg("award") + '</div>' + title("Graduation · 2,000 XP",
-      isDone() ? "Black Belt earned" : "The Black Belt") +
-      '<p>' + (isDone() ? esc(hero()) + ", you completed 60 SkillPaks and defended 20 trials. Take the same habit of checking a claim by two routes into the seminar." :
-        "Clear Level 20 to earn Black Belt. In the final defense, revisit the curve from First Class and compare a count, a tensor and a modular calculation.") +
-      '</p><div class="summary">' + state.paks.length + ' / 60 SkillPaks · ' + state.trials.length + ' / 20 trials · ' +
-      count(g.xp(state)) + ' XP</div><p>This records a self-checked journey through the main paths. The seminar is an optional teaching proposal.</p><div class="actions">' +
-      (isDone() ? seminar() + action("character", "See my record", "secondary") :
-        action("resume", "Resume Level " + here() + svg("arrow"), "primary") + seminar()) + '</div>', "celebrate");
+    const message = isDone() ? "You earned the eclipse dial at the observatory. Try a fresh defense with the written exam." :
+      earnedBlack() ? "Black Belt is yours. The Grand Unified Seminar offers four more stripes at Levels 21–24." :
+        "Collect 60 SkillPaks and defend 20 trials to earn Black Belt. You can practice on every map from the start.";
+    show('<div class="reward">' + svg(isDone() ? "eclipse" : "award") + '</div>' +
+      title(isDone() ? "Seminar defended · 2,400 XP" : "Graduation · 2,000 XP",
+        earnedBlack() ? "Black Belt earned" : "The Black Belt") +
+      '<p>' + message + '</p><div class="summary">' + state.paks.length + ' / ' + g.paks.length +
+      ' SkillPaks · ' + state.trials.length + ' / ' + g.last + ' trials · ' + count(g.xp(state)) +
+      ' XP</div><p>Progress records your own or your party’s review of each explanation.</p><div class="actions">' +
+      (isDone() ? exam() : action("resume", "Resume Level " + here() + svg("arrow"), "primary")) +
+      seminar() + action("character", "See my record", "secondary") + '</div>', "celebrate");
   }
 
   function openPak(id) {
@@ -314,7 +332,7 @@
     const t = trials[level - 1];
     const [question, key, hint, solution] = id ? encounters[id] : [t[3], t[4], t[5], t[7]];
     const practice = id ? state.paks.includes(id) || level !== here() : level <= state.trials.length;
-    const label = id ? course.paks[id].route + " challenge" : (level % 4 ? "Level trial" : "Belt trial");
+    const label = id ? course.paks[id].route + " challenge" : trialKind(level);
     const heading = id ? course.paks[id].title : t[1];
     const choices = Array.isArray(key) ? [...key] : null;
     if (choices) {
@@ -358,7 +376,8 @@
   function compare() {
     const run = encounter;
     const label = run.practice ? "Finish practice" : run.id ? "Claim SkillPak · 25 XP" :
-      run.level === 20 ? "Earn Black Belt" : run.level % 4 === 0 ? "Graduate to " +
+      run.level === g.last ? "Earn the eclipse dial" : run.level === g.blackAt ? "Earn Black Belt" :
+        run.level % 4 === 0 ? "Graduate to " +
         g.belts[g.region(run.level) + 1][0] : "Earn stripe · 25 XP";
     $("#review").innerHTML = '<div class="answer" tabindex="-1"><b>Worked explanation</b><p>' + esc(run.solution) +
       '</p></div><form id="claim">' + (run.practice ? '<p>Practice keeps your XP unchanged.</p>' :
@@ -402,14 +421,18 @@
       const region = g.region(n);
       const b = n % 4 === 0;
       show('<div class="reward">' + svg(b ? keepsake[region] : "shield") + '</div>' +
-        title(short(n) + " cleared · +25 XP", b ? g.belt(state) + " Belt earned!" : "Welcome to " + tier(n + 1)) +
+        title(short(n) + " cleared · +25 XP", isDone() ? "Seminar defended!" :
+          b ? g.belt(state) + " Belt earned!" : "Welcome to " + tier(n + 1)) +
         '<div class="ribbon">' + badge(region) + g.belts[region][0] + ' Belt ' + stripes(region) +
         ' ' + g.stripes(state, region) + ' / 4</div>' +
         '<p>' + esc(hero()) + ', you earned stripe ' + g.stripes(state, region) + ' and reached ' + count(g.xp(state)) +
         ' XP. ' + (b ? "Your keepsake is <b>" + g.belts[region][3] + "</b>. " : "") +
-        (isDone() ? "Your seminar invitation is open." : "Level " + (n + 1) + " starts at " + esc(trials[n][0]) +
+        (n === g.blackAt ? "Your Black Belt is permanent. The next four seminar levels are optional. " : "") +
+        (isDone() ? "All four Black Belt stripes are yours. Test a fresh case in the written defense." :
+          "Level " + (n + 1) + " starts at " + esc(trials[n][0]) +
            " in " + g.belts[g.region(n + 1)][1] + ".") + '</p><div class="actions">' +
-        (isDone() ? seminar() : action("resume", "Explore Level " + (n + 1) + svg("arrow"), "primary")) +
+        (isDone() ? exam() : action("resume", "Explore Level " + (n + 1) + svg("arrow"), "primary")) +
+        (n === g.blackAt ? seminar() : "") +
         action("character", "Character sheet", "secondary") + '</div>', "celebrate");
     }
   }
@@ -438,10 +461,11 @@
     G: ["Defend the family", "defend-the-family"],
     S: ["Defend the spectrum", "defend-the-spectrum"],
     C: ["Defend the three legs", "defend-the-three-legs"],
-    R: ["Defend the quartic", "defend-the-quartic"]
+    R: ["Defend the quartic", "defend-the-quartic"],
+    U: ["Defend the probes", "defend-the-probes"]
   };
   function paths() {
-    return '<details class="paths"><summary>First Class and the eight study paths</summary>' +
+    return '<details class="paths"><summary>First Class and the nine study paths</summary>' +
       '<p>Choose a path to see its SkillPaks in order and find the corresponding levels.</p>' +
       '<div class="path-grid">' + Array.from(new Set(g.paks.map(id => id[0]))).map(code => {
         const ids = g.paks.filter(id => id[0] === code);
@@ -467,9 +491,10 @@
         link("output/pdf/" + workshop[1] + ".pdf", workshop[0] + " · PDF", "text") + '</div>' : ""));
   }
   function library() {
-    const options = [["all", "All 1,000 lessons"], ["main", "Main adventure · 239"], ["side", "Side readings · 761"],
+    const options = [["all", "All " + count(course.lessons.length) + " lessons"], ["main", "Main adventure · " + mainId.size],
+      ["side", "Side readings · " + (course.lessons.length - mainId.size)],
       ...trials.map((t, i) => [String(i + 1), short(i + 1) + " · " + t[0]])];
-    main.innerHTML = '<div class="intro"><div class="over">100 units · 10 volumes</div><h1>Lesson library</h1>' +
+    main.innerHTML = '<div class="intro"><div class="over">110 units · 11 volumes</div><h1>Lesson library</h1>' +
       '<p>Look up a lesson to find its SkillPak or side quest. All lessons are open at every level.</p></div>' +
       '<div class="filters"><label>Search lessons<span>' + svg("search") +
       '<input type="search" id="search" placeholder="Number, title or topic" autocomplete="off" value="' + esc(query) +
@@ -509,7 +534,7 @@
   }
   function character() {
     const [role, icon, , approach] = g.roles[state.role];
-    const current = isDone() ? 5 : g.region(here());
+    const current = g.region(here());
     const total = g.xp(state);
     const records = g.belts.map(([name, land, , relic, goal], i) => {
       const n = g.stripes(state, i);
@@ -523,18 +548,20 @@
       '</p>' + (record.note ? '<p class="note">' + esc(record.note) + '</p>' : "") +
       action("trial:" + (index + 1), "Review defense", "text") + '</details>').join("");
     main.innerHTML = '<div class="section-head intro"><div><div class="over">TENSOR · SkillPaks character sheet</div><h1>' + esc(hero()) +
-      '</h1><p>' + (state.name ? role + ' · ' : '') + short(here()) + ' · ' + (isDone() ? "Black Belt" : tier(here())) + '</p></div>' +
+      '</h1><p>' + (state.name ? role + ' · ' : '') + short(here()) + ' · ' + tier(here()) + '</p>' +
+      (earnedBlack() ? '<p class="seminar-rank">Black Belt earned at Level 20' +
+        (isDone() ? " · Seminar defended at Level 24" : "") + "</p>" : "") + '</div>' +
       '<div class="actions">' + action("edit", "Edit character", "secondary") +
       action(isDone() ? "black" : "resume", (isDone() ? "Graduation" : "Resume") + svg("arrow"), "primary") +
       '</div></div><div class="profile"><div class="stats"><div class="avatar">' + svg(icon) + badge(current) +
-      '</div><div><b>' + count(total) + '</b> XP</div><div><b>' + state.paks.length + '/60</b> SkillPaks</div>' +
-      '<div><b>' + state.trials.length + '/20</b> Trials</div><div><b>' + state.stamps.length + '/100</b> Stamps</div></div>' +
+      '</div><div><b>' + count(total) + '</b> XP</div><div><b>' + state.paks.length + '/' + g.paks.length + '</b> SkillPaks</div>' +
+      '<div><b>' + state.trials.length + '/' + g.last + '</b> Trials</div><div><b>' + state.stamps.length + '/' + course.units.length + '</b> Stamps</div></div>' +
       '<div class="records">' + records + '</div></div>' +
       '<div class="twins"><section class="paper"><h2>' + role + ' skills</h2><p>' + approach + '</p>' +
       g.roles.map(([name, ico, label], i) => {
         const n = state.paks.filter(id => g.specialty(id) === i).length;
         return '<div class="skill">' + svg(ico) + '<div>' + label + '<progress aria-label="' + name +
-          ' SkillPaks" value="' + n + '" max="20"></progress></div>' + n + ' / 20</div>';
+          ' SkillPaks" value="' + n + '" max="' + g.last + '"></progress></div>' + n + ' / ' + g.last + '</div>';
       }).join("") + '</section><section class="paper saves"><h2>Keep your journey</h2><p>' +
       (storageOK && !lockedSave ? 'Progress stays in this browser. Export before clearing data, moving devices or switching to a new address.' :
         'This tab is not saving. Export your character before leaving.') +
@@ -702,10 +729,14 @@
       save(g.stamp(state, unit));
       if (currentView === "character") character();
       show('<div class="reward">' + svg("award") + '</div>' + title("Side quest complete", "Unit " + unit + " stamped") +
-        '<p>' + state.stamps.length + ' of 100 stamps collected.</p><div class="actions">' +
+        '<p>' + state.stamps.length + ' of ' + course.units.length + ' stamps collected.</p><div class="actions">' +
         action("roll", svg("die") + "Roll again", "secondary") +
         action("resume", "Resume adventure", "primary") + '</div>', "celebrate");
     }
+  });
+  window.addEventListener("hashchange", () => {
+    const level = linkedLevel();
+    if (level) selectLevel(level);
   });
   navigate("map", false);
 })();

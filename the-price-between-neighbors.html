@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1054 · Can a Gaussian integral become three multiplications? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-8">Synthesis path · 30 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1051 · Which cut notices an extra addition?" href="four-sites-one-extra-sum.html#synthesis-track">Previous · 1051</a>
+<a aria-label="Next on the Synthesis path · 1058 · What is the price of exposing one partition?" href="expose-the-hidden-partition.html#synthesis-track">Next · 1058</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-106">Volume XI</a>
+<a href="curriculum.html#unit-106">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1054 · Price a shared label in several geometries</p>
+<h1>Can a Gaussian integral become three multiplications?</h1>
+<p>The paper prices a tensor by averaging all Gaussian directions and integrating over thresholds. You have a ruler, three gaps and no numerical integrator. Derive a formula that uses only these data.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tensor-placements.html#collinear-cut-evaluation">Evaluating the Gaussian cut formula on a line</a></p>
+<p>Read Appendix A, Theorem A.1 in the pinned arithmetic tensor geometry paper. Use its ordinary spectral system on a whole Euclidean flat, normalized in bits. For the <a href="concepts/book-tensor-placements.html#subgroup-cut-blocks">subgroup support</a> C = {(x,y,x,x+y)} over binary labels, the theorem supplies the value by integrating log₂ of the cut rank along a Gaussian projection and averaging with factor √(2π)/2. We use this theorem as an input.</p>
+<figure>
+<svg viewBox="0 0 400 167" role="img" aria-label="Labels above are sites, numbers below are coordinates and numbers within the bands are log₂ ranks. A farther neighbor gives a longer interval of thresholds." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A line with three gaps</text>
+<rect x="36" y="75" width="54.67" height="28" rx="0" fill="#d5e9dc"/>
+<text x="63.33" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="90.67" y="75" width="164" height="28" rx="0" fill="#f9deca"/>
+<text x="172.67" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="254.67" y="75" width="109.33" height="28" rx="0" fill="#d5e9dc"/>
+<text x="309.33" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<text x="36" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<circle cx="36" cy="89" r="6" fill="#08614e"/>
+<text x="36" y="127" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+<text x="90.67" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<circle cx="90.67" cy="89" r="6" fill="#08614e"/>
+<text x="90.67" y="127" font-size="16" fill="#08614e" text-anchor="middle">1</text>
+<text x="254.67" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<circle cx="254.67" cy="89" r="6" fill="#08614e"/>
+<text x="254.67" y="127" font-size="16" fill="#08614e" text-anchor="middle">4</text>
+<text x="364" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<circle cx="364" cy="89" r="6" fill="#08614e"/>
+<text x="364" y="127" font-size="16" fill="#08614e" text-anchor="middle">6</text>
+<text x="200" y="151" font-size="15" fill="#48695d" text-anchor="middle">Bits across each gap</text>
+</svg>
+<figcaption>Labels above are sites, numbers below are coordinates and numbers within the bands are log₂ ranks. A farther neighbor gives a longer interval of thresholds.</figcaption>
+</figure>
+<h2>Why does the prefactor disappear?</h2>
+<p class="math" data-tex-display="H=\sum_{j=1}^{3}(s_{j+1}-s_j)\log_2 r_j" style="--fit:8.3cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">H=\sum_{j=1}^{3}(s_{j+1}-s_j)\log_2 r_j</annotation></semantics></math></span></p>
+<p>Here sⱼ are the positions in increasing order and rⱼ the matrix rank across gap j. For a real standard Gaussian G, the projected gap length is its original length times the absolute value of G. Check what a negative G changes. Use the mean absolute value √(2/π).</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A negative projection reverses the order and complements each corresponding cut. A matrix and its transpose have equal rank. Outside the extreme points the cut has rank one and contributes zero. Thus the entire integral scales by the absolute value of G. The stated mean follows by integrating twice the positive half of the normal density times its argument. The mean and prefactor multiply to one.</p>
+<p>The three ranks are 2,4,2, giving H = 1·1 + 3·2 + 2·1 = 9. Now exchange B and C. The middle rank becomes two, so H drops to 6.</p>
+<figure>
+<svg viewBox="0 0 400 167" role="img" aria-label="The points and gap lengths are unchanged. The wide gap now carries only one bit. The price drops by exactly its length." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Exchange the two interior sites</text>
+<rect x="36" y="75" width="54.67" height="28" rx="0" fill="#d5e9dc"/>
+<text x="63.33" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="90.67" y="75" width="164" height="28" rx="0" fill="#d5e9dc"/>
+<text x="172.67" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="254.67" y="75" width="109.33" height="28" rx="0" fill="#d5e9dc"/>
+<text x="309.33" y="95" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<text x="36" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A</text>
+<circle cx="36" cy="89" r="6" fill="#08614e"/>
+<text x="36" y="127" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+<text x="90.67" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">C</text>
+<circle cx="90.67" cy="89" r="6" fill="#08614e"/>
+<text x="90.67" y="127" font-size="16" fill="#08614e" text-anchor="middle">1</text>
+<text x="254.67" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">B</text>
+<circle cx="254.67" cy="89" r="6" fill="#08614e"/>
+<text x="254.67" y="127" font-size="16" fill="#08614e" text-anchor="middle">4</text>
+<text x="364" y="65" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D</text>
+<circle cx="364" cy="89" r="6" fill="#08614e"/>
+<text x="364" y="127" font-size="16" fill="#08614e" text-anchor="middle">6</text>
+<text x="200" y="151" font-size="15" fill="#48695d" text-anchor="middle">Bits across each gap</text>
+</svg>
+<figcaption>The points and gap lengths are unchanged. The wide gap now carries only one bit. The price drops by exactly its length.</figcaption>
+</figure>
+<div class="lab">
+<h3>Choose a central gap</h3>
+<p>Keep the outside points fixed. Move the third position and compare which middle partition uses fewer bits.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Left pair<select>
+<option value="0">AB</option><option value="1">AC</option><option value="2">AD</option>
+</select></label>
+<label>Third position<select>
+<option value="4">4</option><option value="2">2</option><option value="3">3</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Line prices 9 and 9.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Line prices 9 and 9." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Price by array</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Sum</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">9</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Pair</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">9</text>
+</svg>
+<figcaption>The two outside gaps contribute equally for both arrays. The middle cut is the only place where a change can occur.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The line calculation is an exact specialization of a cited formula. It supplies a test for optimizing the order of the sites without changing the tensor entries.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Place the repeated-pair tensor R = {(x,y,x,y)} in the second order ACBD. Find the cost. Then translate every site by five. Which thresholds change and which lengths change?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At the middle cut the two repeated pairs are independent. A matrix with all its active rows identical has rank one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The ranks are 2,1,2. The cost is 1 + 0 + 2 = 3. Translation shifts every threshold boundary by the same projected displacement and leaves all interval lengths unchanged.</p>
+<p class="answer-note">Rank one means zero bits because the logarithm of one vanishes. Charging one unit for that gap would confuse a rank with its logarithm.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=92">OpenAI · Arithmetic tensor geometry, Appendix A, Theorem A.1 and the cut rank formula</a>
+<a href="https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">OpenAI · Arithmetic tensor geometry, the projection integral and its obstruction</a></p>
+
+<div class="book-links">
+<a href="count-the-cut-blocks.html">Review · 1052 · Why is a quotient of three sizes a rank?</a>
+<a href="move-a-coset-break-a-block.html">Previous · 1053 · Which edits preserve the subgroup calculation?</a>
+<a href="cheapest-order-of-four-sites.html">Next · 1055 · Which of twenty-four orders should we buy?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (cut,r) {
+  const outside=1+(6-r);
+  const c=outside+(cut===1?1:2)*(r-1);
+  const v=outside+(cut===1?0:2)*(r-1);
+  return {message:"Line prices " + c + " and " + v + ".",
+   svg:experiment.bars("Price by array",[["Sum",c],["Pair",v]])};
+});
+</script>
+</body>
+</html>

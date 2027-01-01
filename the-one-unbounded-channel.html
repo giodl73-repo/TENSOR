@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1045 · How quickly does the principal channel grow? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1045 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>How quickly does the principal channel grow?</h1>
+<p>The three nonprincipal channels settle to finite nonzero numbers. Exactly one channel must grow if our filter is going to detect infinitely many primes. Determine its leading constant with rectangles and one deleted prime.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#principal-pole-estimate">The principal series near one</a></p>
+<p>For σ &gt; 1 let ζ(σ) sum n⁻σ over positive integers and put L₀ = L(σ,χ₀) for the <a href="concepts/book-twist-frequencies.html#induced-character-edit">series omitting multiples of five</a>. The deleted terms add up to 5⁻σζ(σ). Set h = σ − 1 so that h decreases to zero from above.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The interval width is h. The missing-prime factor will multiply both endpoints by the same positive number." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare h times the zeta sum</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">h</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">lower bound</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">upper bound</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3/2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/10</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">11/10</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1/100</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">101/100</text>
+</svg>
+<figcaption>The interval width is h. The missing-prime factor will multiply both endpoints by the same positive number.</figcaption>
+</figure>
+<h2>Where does four fifths come from?</h2>
+<p class="math" data-tex-display="1\le h\zeta(1+h)\le 1+h" style="--fit:9.77cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>h</mi><mi>ζ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>1</mn><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">1\le h\zeta(1+h)\le 1+h</annotation></semantics></math></span></p>
+<p>Bound the integral of x raised to −1 − h from one to infinity by the left and right endpoint sums. Pass to the limit in hL₀, then subtract the proposed leading term from log L₀.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The integral equals 1/h. Left endpoint rectangles give the entire sum and right endpoints give the sum minus one. Hence ζ lies between 1/h and 1 + 1/h. Multiplying by h gives the displayed squeeze.</p>
+<p>Since 1 − 5⁻σ tends to 4/5, we get hL₀ → 4/5. Thus log L₀ − log(1/h) = log(hL₀) tends to log(4/5). The unbounded part has coefficient one even after omitting five.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A fixed positive multiplier changes the bounded term in the logarithm. It leaves the leading coefficient intact." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">From size to logarithm</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ζ</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">limit 1</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">multiply by h</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">L₀</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">limit 4/5</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">multiply by h</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">log L₀</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">finite</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">remove log(1/h)</text>
+</svg>
+<figcaption>A fixed positive multiplier changes the bounded term in the logarithm. It leaves the leading coefficient intact.</figcaption>
+</figure>
+</details>
+<p class="reason">We have estimates for logarithms near the edge. The next step identifies them with logarithms formed one Euler factor at a time.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For the principal character modulo ten, compute the limit of hL₀(1+h). What is the difference of its logarithm and the logarithm of the principal series modulo five in the limit?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The extra missing prime is two. Overlap between multiples of two and five is already handled by multiplying the two Euler edits.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The limit is (1 − 1/2)(1 − 1/5) = 2/5. The ratio of the new series to the previous one tends to 1/2, so the difference of logarithms tends to −log 2.</p>
+<p class="answer-note">Simply subtracting the limiting fractions of even integers and multiples of five would remove multiples of ten twice.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/math5121s18/handouts/dirichletseries.pdf">Keith Conrad · Dirichlet series, convergence and uniqueness</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+<a href="change-the-modulus-lose-a-prime.html">Review · 1037 · Where did the prime two go?</a>
+<a href="trap-the-complex-value.html">Previous · 1044 · Can a complex L-value wind around zero?</a>
+<a href="which-logarithm-of-the-product.html">Next · 1046 · Which logarithm did the Euler factors choose?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1025 · Why is the singular answer one unit wide? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-103">Volume XI</a>
+<a href="curriculum.html#unit-103">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1025 · Read a cover through Frobenius and descent</p>
+<h1>Why is the singular answer one unit wide?</h1>
+<p>The smooth formula produced two Frobenius roots. A colleague inserts t = 1, obtains trace one and keeps the determinant q. Find a count that disproves the prediction.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-trace-descent.html#nodal-convolution-value">The exceptional value at the nodal fiber</a></p>
+<p>At t = 1 use the <a href="concepts/book-trace-descent.html#legendre-grid-identity">same cubic character</a> but examine the model first. The equation y² = x(x − 1)² has a double root of the right side. At (1,0) both first partial derivatives of the defining equation vanish. It is a node. The two tangent directions follow from the lowest-degree terms y² − (x − 1)².</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The middle column sums to zero. The right column differs at exactly one place, the singular x coordinate." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A single term disappears</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x mod 5</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(x)</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ(cubic)</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The middle column sums to zero. The right column differs at exactly one place, the singular x coordinate.</figcaption>
+</figure>
+<h2>What prediction fails in degree two?</h2>
+<p class="math" data-tex-display="\sum_x\chi(x(x-1)^2)=-1" style="--fit:9.2cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>x</mi></munder><mi>χ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_x\chi(x(x-1)^2)=-1</annotation></semantics></math></span></p>
+<p>Repeat the cancellation over any odd extension field. Then use a = 1 and determinant five in the smooth recurrence to predict the field-of-25 count. Compare with the direct sum.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Away from one the square contributes 1, and at one the term drops from 1 to 0. In every extension the sum is −1. The affine count is q − 1 and the projective count is q. Over 25 this gives 25.</p>
+<p>The smooth recurrence with trace 1 and determinant 5 would give second trace 1 − 10 = −9. It predicts 26 − (−9) = 35 points. That extra ten measures a false assumption about the dimension and determinant of the action at this fiber.</p>
+<figure>
+<svg viewBox="0 0 400 142" role="img" aria-label="The lower bar borrows a good elliptic formula. The upper bar counts the projective nodal model, including the node once." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Counts over twenty-five</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">direct</text>
+<rect x="108" y="55" width="165.71" height="22" rx="3" fill="#08614e"/>
+<text x="281.71" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">25</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">rule for E</text>
+<rect x="108" y="97" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">35</text>
+<line x1="108" y1="45" x2="108" y2="128" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The lower bar borrows a good elliptic formula. The upper bar counts the projective nodal model, including the node once.</figcaption>
+</figure>
+</details>
+<p class="reason">A stalk can change at a boundary point. Next recover the same missing term by summing traces along a geometric multiplication map.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At t = 1 over F₇ and F₄₉, give the two point counts and convolution values. Why can the convolution change sign while the defect q + 1 − N remains fixed?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the extracted factor χ(−1) in the character sum. Test whether −1 becomes a square in degree two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The counts are 7 and 49. The sum of cubic characters is −1 in both fields. The multipliers χ(−1) are −1 and +1. Thus C(1) is 1 over seven and −1 over forty-nine. The defect stays one in both.</p>
+<p class="answer-note">The defect of this singular projective model is a point-count statistic. Calling it the trace of a smooth elliptic curve would reinstate the discarded hypothesis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://web.math.princeton.edu/~nmk/mellin398.pdf#page=78">Nicholas Katz · Convolution and Equidistribution, the Legendre family</a>
+<a href="https://jmilne.org/math/CourseNotes/LEC210.pdf#page=180">J. S. Milne · Lectures on Étale Cohomology, §32, inertia and boundary stalks</a></p>
+
+<div class="book-links">
+
+<a href="clear-the-character-denominator.html">Previous · 1024 · Which sign connects the grid to the curve?</a>
+<a href="push-the-signs-through-multiplication.html">Next · 1026 · What object has the grid as its trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

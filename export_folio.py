@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -376,6 +376,10 @@ def teaching_routes(curriculum, numbers):
             related.append("convolution-path")
         if 90 <= unit <= 100:
             related.append("research-path")
+        if 100 <= unit <= 104:
+            related.append("synthesis-path")
+        if 105 <= unit <= 110:
+            related.append("synthesis-defense")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -402,6 +406,24 @@ def teaching_routes(curriculum, numbers):
 
     by_number = {v: k for k, v in numbers.items()}
     answers = {}
+    # FOLIO allows at most 40 native links. Preserve all twelve stops in order,
+    # keeping the two pairs of Black Belt levels together.
+    synthesis = units["synthesis_path"]
+    if len(synthesis["stops"]) != 12:
+        raise ValueError("Review the two FOLIO checklists for the Synthesis path")
+    checklist = dict(units)
+    checklist["synthesis_path"] = {
+        **synthesis, "title": "The Synthesis path I · Recover the sign",
+        "intro": "Stops 1–6. Recover the sign through a cover, a convolution and a prime filter. "
+                 "Continue with The Synthesis path II for stops 7–12.",
+        "stops": synthesis["stops"][:6],
+    }
+    checklist["synthesis_defense"] = {
+        **synthesis, "id": "synthesis-defense", "title": "The Synthesis path II · Defend the probes",
+        "intro": "Stops 7–12. Start with the filter from The Synthesis path I, then prove a density "
+                 "statement, compare tensor measurements and defend the four-curve reconstruction.",
+        "stops": synthesis["stops"][6:],
+    }
     short_paths = [
         ("path", "tensor", 231,
          ("tensor", "tensor-rank-lab", "tensor-frames", "network-lab",
@@ -425,10 +447,15 @@ def teaching_routes(curriculum, numbers):
           "determinant-rank", "placed-geometry", "two-errors", "prime-loss", "simultaneous-comparison", "three-leg-audit", "research-path")),
         ("research_path", "curve", 901,
          ("convolution-path", "closed-orbits", "local-frequencies", "cubic-primes", "theta-at-twenty-three",
-          "artin-products", "comparing-statements", "bad-place-data", "central-order", "reading-claims", "cubic-curve")),
+          "artin-products", "comparing-statements", "bad-place-data", "central-order", "reading-claims", "cubic-curve", "synthesis-path")),
+        ("synthesis_path", "curve", 1001,
+         ("research-path", "grand-seminar", "marked-line", "trace-descent", "twist-frequencies", "synthesis-defense")),
+        ("synthesis_defense", "tensor", 1051,
+         ("synthesis-path", "mellin-windows", "tensor-placements", "common-maps",
+          "local-predicates", "global-witnesses", "four-twists")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
-        path = units[key]
+        path = checklist[key]
         name = path["id"]
         members = [by_number[n] for stop in path["stops"] for n in stop["lessons"]]
         routes.insert(index, (name, path["title"], members, path["intro"]))
@@ -436,7 +463,7 @@ def teaching_routes(curriculum, numbers):
         guides[name] = [
             (f'{i} · {stop["title"]}', stop["guide"] + " Read lessons " +
              ", ".join(str(n) for n in stop["lessons"]) + ". " + stop["prompt"])
-            for i, stop in enumerate(path["stops"], 1)]
+            for i, stop in enumerate(path["stops"], 7 if key == "synthesis_defense" else 1)]
         answers[name] = [(stop["title"], stop["answer"]) for stop in path["stops"]]
         art[name] = motif
         route_examples[name] = by_number[example]

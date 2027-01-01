@@ -4,24 +4,25 @@ import argparse
 import json
 from html.parser import HTMLParser
 from itertools import product
-from math import gcd, prod
+from math import gcd, isqrt, prod
 from urllib.parse import urlsplit
 
-from check_lessons import Curriculum, ROOT
+from check_lessons import Curriculum, LESSONS, ROOT, UNITS
 from check_research import (cubic_roots, eta_product, expect, field_factor,
                             modular_factor, prime_count, reciprocal)
 from check_seminar import recount
 from check_spectra import lattices
+from check_synthesis import grid, legendre_count, probe_values, word_counts
 from check_study import Page, PATHS
 
 HERE = ROOT / "skillpaks"
 CATALOG = HERE / "catalog.js"
-MAPS = ("valley", "coast", "grove", "ice", "stars")
+MAPS = ("valley", "coast", "grove", "ice", "stars", "meridian")
 ASSETS = ("index.html", "die.svg", "style.css", "catalog.js", "campaign.js", "encounters.js",
           "trials.js", "game.js") + tuple(f"maps/{name}.webp" for name in MAPS)
-CODES = "TPLAGSCR"
+CODES = "TPLAGSCRU"
 LABELS = ("Tensors", "Proof", "Langlands", "Local to global", "Geometry",
-          "Spectra", "Convolution", "Research")
+          "Spectra", "Convolution", "Research", "Synthesis")
 FIRST = {
     "title": "One polynomial from two routes",
     "route": "First Class", "source": "index.html#routes", "lessons": [27, 47, 33],
@@ -39,8 +40,9 @@ PLAN = (
     "A5 A6 A7", "A8 G1 G2", "G3 G4 G5", "G6 G7 G8",
     "S1 S2 S3", "S4 S5 S6", "S7 S8 C1", "C2 C3 C4",
     "C5 C6 C7", "C8 R1 R2", "R3 R4 R5", "R6 R7 R8",
+    "U1 U2 U3", "U4 U5 U6", "U7 U8 U9", "U10 U11 U12",
 )
-# Suggested detours. Each of the 100 ten-lesson units has one home level.
+# Suggested detours. Each ten-lesson unit has one home level.
 DETOURS = (
     (1, 2, 3, 4, 5, 11, 31), (6, 7, 10, 12, 14, 16, 21, 22, 32, 33, 37),
     (8, 13, 17, 18, 23, 24, 25, 26, 27, 34, 38, 39),
@@ -49,6 +51,7 @@ DETOURS = (
     (56, 57, 58, 59), (60, 61, 62), (63, 64, 65, 66), (67, 68, 69, 70),
     (71, 72, 73), (74, 75, 76, 77), (78, 79, 80, 81), (82, 83, 84, 85),
     (86, 87, 88), (89, 90, 91, 92), (93, 94, 95), (96, 97, 98, 99, 100),
+    (101,), (102, 103, 104), (105, 106, 107), (108, 109, 110),
 )
 
 
@@ -99,10 +102,10 @@ def catalog():
     source, library = Curriculum(), Library()
     for parser in (source, library):
         parser.feed(curriculum)
-    if (len(library.units) != 100 or len(set(source.lessons)) != 1000
+    if (len(library.units) != UNITS or len(set(source.lessons)) != LESSONS
             or source.lessons != [href for title, href in library.lessons if title]
             or any(not u.get("checkpoint") or not u["title"] for u in library.units)):
-        raise ValueError("Expected 100 checkpoints and the 1,000 course lessons in order")
+        raise ValueError(f"Expected {UNITS} checkpoints and the {LESSONS:,} course lessons in order")
     routes = json.loads((ROOT / "study-routes.json").read_text(encoding="utf-8-sig"))
     paks = {"F": FIRST}
     for (key, stem, count), code, label in zip(PATHS, CODES, LABELS, strict=True):
@@ -118,17 +121,22 @@ def catalog():
             paks[f"{code}{i}"] = dict(stop, route=label, source=f"{guide}#{anchor}",
                                       track=stem + "-track")
     levels = [codes.split() for codes in PLAN]
-    if (len(levels) != 20 or any(len(level) != 3 for level in levels)
+    if (len(levels) != 4*len(MAPS) or any(len(level) != 3 for level in levels)
             or sorted(" ".join(PLAN).split()) != sorted(paks)):
-        raise ValueError("Each stop must be used once across 20 levels")
+        raise ValueError("Each stop must be used once across the four levels per region")
     for number, units in enumerate(DETOURS, 1):
         for unit in units:
             library.units[unit - 1]["level"] = number
-    if len(DETOURS) != 20 or sorted(sum(DETOURS, ())) != list(range(1, 101)):
+    if len(DETOURS) != len(levels) or sorted(sum(DETOURS, ())) != list(range(1, UNITS+1)):
         raise ValueError("Each unit needs one home level")
     core = [n for pak in paks.values() for n in pak["lessons"]]
-    if len(core) != 239 or len(set(core)) != len(core) or not set(core) <= set(range(1, 1001)):
-        raise ValueError("Review the 239 distinct readings")
+    if len(core) != 287 or len(set(core)) != len(core) or not set(core) <= set(range(1, LESSONS+1)):
+        raise ValueError("Review the 287 distinct readings")
+    # Version-one saves identify paks by code. Keep the original Black Belt at 20.
+    main = [code for level in levels[:20] for code in level]
+    if (len(main) != 60 or sum(len(paks[k]["lessons"]) for k in main) != 239
+            or [k for level in levels[20:] for k in level] != [f"U{i}" for i in range(1, 13)]):
+        raise ValueError("Review the Level 20 to 21 handoff")
     intro = [source.lessons[n - 1] for n in FIRST["lessons"]]
     if intro != ["one-curve.html", "euler-factor.html", "frobenius.html"]:
         raise ValueError("First Class changed")
@@ -160,7 +168,7 @@ def cases(name):
 def check_cases(data):
     encounters, trials = cases("encounters"), cases("trials")
     expect(set(encounters), set(data["paks"]), "one encounter per SkillPak")
-    expect(len(trials), 20, "trials")
+    expect(len(trials), len(PLAN), "trials")
     for i, trial in enumerate(trials, 1):
         if len(trial) != 8 or type(trial[4]) is not int or not all(trial[:4] + trial[5:]):
             raise ValueError(f"Incomplete defense at level {i}")
@@ -168,7 +176,8 @@ def check_cases(data):
         if not all((question, hint, explanation)) or not (type(answer) is int or
                 isinstance(answer, list) and len(answer) == len(set(answer)) == 3 and all(answer)):
             raise ValueError(f"Invalid challenge in {key}")
-    expect(len({v[0] for v in encounters.values()} | {v[3] for v in trials}), 80, "distinct questions")
+    expect(len({v[0] for v in encounters.values()} | {v[3] for v in trials}),
+           len(encounters)+len(trials), "distinct questions")
 
     # Recompute all integer keys separately. The qualitative explanations still
     # need a teacher's review, particularly when the statement uses a theorem.
@@ -185,6 +194,15 @@ def check_cases(data):
     expect(field_factor(5), modular_factor(5, f[5], b[5]), "quartic route comparison")
     expect(field_factor(5), [1, 0, 6, 0, 25], "final denominator")
     expect([reciprocal(field_factor(5), 2)[2], f[25]*b[25]], [-6, -1], "reciprocal and diagonal")
+    odd_primes = [p for p in range(3, 60, 2) if all(p % j for j in range(2, isqrt(p)+1))]
+    signs = {1: (1, 1), 3: (-1, 1), 5: (1, -1), 7: (-1, -1)}
+    expect([sum(prod(u**i for u, i in zip(signs[p % 8], power)) for p in odd_primes)
+            for power in [(0, 0), (1, 0), (0, 1), (1, 1)]], [16, -2, -2, -4], "U6 totals")
+    expect((prime_count(41), prime_count(41, -11), 42**2-f[41]**2), (32, 52, 1664), "U1")
+    expect((probe_values(193)[1], sum(grid(13, 5))), (-14, 2), "U3 and U5")
+    survivors = [d for i, d in enumerate([1, -11, 5, -55])
+                 if (probe_values(193)[i], probe_values(317)[i]) == (-14, 44)]
+    expect(len(survivors), 1, "U12 label")
     numeric = {
         "F": f[11], "T1": 3*4, "T2": 3*8+2*5, "T3": 3, "T5": 2*4*3, "T6": 3*3*2//2,
         "P1": len({min(n, 11-n) for n in range(1, 11)}),
@@ -202,17 +220,29 @@ def check_cases(data):
         "R4": b[59], "R5": sum(prod(word) == 1 for word in product((-1, 1), repeat=3)),
         "R6": 10//5, "R7": next(i+1 for i in range(6) if 5-2*i < 0),
         "R8": reciprocal(field_factor(7), 2)[2],
+        "U1": prime_count(41, -11), "U2": prod((-1, -1, -1)), "U3": prime_count(193, -11),
+        "U4": 12//next(j for j in range(1, 13) if pow(3, j, 13) == 1),
+        "U5": legendre_count(13, pow(5, -1, 13)), "U6": sum(p % 8 == 7 for p in odd_primes),
+        "U8": isqrt(6**2+8**2)-6, "U9": sum(min(k) >= 2 for k in word_counts(9, 4)),
+        "U10": sum(a*b == 6 for a, b in product([-2, -2, 3], [-3, 2, 2])), "U12": survivors[0],
     }
     expect({k: r[1] for k, r in encounters.items() if type(r[1]) is int}, numeric, "integer keys")
+    expect((74**2-f[73]**2, probe_values(73)[1], sum(grid(17, 3)),
+            legendre_count(17, 6)), (5440, -6, 6, 12), "first two seminar trials")
+    forecasts = [z for x, y, z in zip(probe_values(197), probe_values(409), probe_values(353))
+                 if (x, y) == (2, -6)]
+    expect(len(forecasts), 1, "unique sealed forecast")
     trial_keys = [
         f[13], 2*3, 3*5, prime_count(47), f[13]**2-14, 0, 0, 32*15**2,
         (-1)**((77-1)//2+(77**2-1)//8), sum(y*y % 5 == 2 for y in range(5)),
         recount(13, 2)[0], ((4-7)**2-(10-15))//2, len(lattices(3, 2, False)),
         5, 9*10+1, 8//2, (4-1)*2, (recount(7, 2)[0]-prime_count(7))//2,
         len(cubic_roots(13))-1, field_factor(5)[2],
+        prime_count(73, -11), legendre_count(17, 3), 12+isqrt(9**2+12**2), forecasts[0],
     ]
     expect([t[4] for t in trials], trial_keys, "trial keys")
-    print(f"Checked {len(numeric)} integer encounters, {60-len(numeric)} choice formats and 20 trial keys.")
+    print(f"Checked {len(numeric)} integer encounters, {len(encounters)-len(numeric)} choice formats "
+          f"and {len(trials)} trial keys.")
 
 
 def check_assets(data):
@@ -250,9 +280,9 @@ def stage_pilot(directory):
             target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     home = directory / "index.html"
     text = home.read_text(encoding="utf-8")
-    anchor = 'Grand Unified Seminar preview</a>'
+    anchor = 'Oral seminar guide</a>'
     expect(text.count(anchor), 1, "pilot launch location")
-    launch = ' · <a href="skillpaks/">Play SkillPaks · 20-level pilot</a>'
+    launch = ' · <a href="skillpaks/">Play SkillPaks · 24-level pilot</a>'
     home.write_text(text.replace(anchor, anchor + launch), encoding="utf-8", newline="\n")
     print(f"Staged the optional SkillPaks pilot with {len(ASSETS)} files.")
 
@@ -264,7 +294,7 @@ def check():
         raise SystemExit("SkillPaks catalog out of date. Run python skillpaks.py --write.")
     check_assets(data)
     check_cases(data)
-    print("20 levels, 60 SkillPaks, 239 main readings and 100 detours across 1,000 lessons.")
+    print("24 levels, 72 SkillPaks, 287 main readings and 110 detours across 1,100 lessons.")
 
 
 def main():

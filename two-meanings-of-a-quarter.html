@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1049 · Have we proved a quarter of the primes? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-105">Volume XI</a>
+<a href="curriculum.html#unit-105">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1049 · Prove that every unit class modulo five contains infinitely many primes</p>
+<h1>Have we proved a quarter of the primes?</h1>
+<p>The seminar announcement says that the proportion of primes in each class approaches one quarter. Decide which precise statement can be put on the board after the proof you just gave.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-mellin-windows.html#prime-dirichlet-density">Dirichlet density among primes</a></p>
+<p>Use h = σ − 1 and Y = log(1/h). By <a href="concepts/book-mellin-windows.html#five-prime-divergence">the four-channel proof</a> each weighted sum Pₐ equals Y/4 plus a bounded error. Add all four and remember the missing prime five. Call the sum over all primes P. Compare the two possible orders of averaging and taking limits.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The first uses all primes at every real s &gt; 1. The second removes every prime above the current threshold." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two sampling rules</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">rule</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">weight of p</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">limit</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">Dirichlet</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">p⁻ˢ</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">s → 1+</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cutoff</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1 if p ≤ X</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">X → ∞</text>
+</svg>
+<figcaption>The first uses all primes at every real s &gt; 1. The second removes every prime above the current threshold.</figcaption>
+</figure>
+<h2>Can the error survive division by Y?</h2>
+<p class="math" data-tex-display="\lim_{\sigma\downarrow1}\frac{P_a(\sigma)}{P(\sigma)}=\frac14" style="--fit:15.3cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>σ</mi><mo>↓</mo><mn>1</mn></mrow></munder><mfrac><mrow><msub><mi>P</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\lim_{\sigma\downarrow1}\frac{P_a(\sigma)}{P(\sigma)}=\frac14</annotation></semantics></math></span></p>
+<p>Divide numerator and denominator by Y. Account for five explicitly. Then decide whether this calculation says how quickly the proportion in a finite census approaches 1/4.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The full denominator is the sum of the four channels plus 5⁻ˢ at s = σ. It equals Y plus a bounded term. After division by Y, the numerator tends to 1/4 and the denominator to 1. This proves Dirichlet density 1/4.</p>
+<p>The prime number theorem in arithmetic progressions gives the corresponding natural density for these classes. We did not derive its ordinary cutoff asymptotic from the weighted limit. A finite example such as 4 of the 12 primes through 40 falling in class two only describes that cutoff.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The five bars account for all twelve primes. A singleton matters in this census and contributes zero to the limiting density." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unit counts through forty</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">class 1</text>
+<rect x="108" y="55" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">class 2</text>
+<rect x="108" y="97" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">4</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">class 3</text>
+<rect x="108" y="139" width="174" height="22" rx="3" fill="#08614e"/>
+<text x="290" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">3</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">class 4</text>
+<rect x="108" y="181" width="116" height="22" rx="3" fill="#08614e"/>
+<text x="232" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<text x="92" y="240" font-size="17" fill="#133830" text-anchor="end">prime 5</text>
+<rect x="108" y="223" width="58" height="22" rx="3" fill="#08614e"/>
+<text x="174" y="240" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="108" y1="45" x2="108" y2="254" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The five bars account for all twelve primes. A singleton matters in this census and contributes zero to the limiting density.</figcaption>
+</figure>
+</details>
+<p class="reason">To defend a density statement, name the weights, denominator and order of limits. In the workshop all three must be moved to a new modulus.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose a set has weighted sum Y/2 + E with absolute error at most 3, and the full sum is Y + F with absolute error at most 4. For Y = 100 bound the difference of their ratio from 1/2. What happens to your bound as Y grows?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>After subtraction the numerator is E − F/2. The denominator is at least Y − 4.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The magnitude is at most (3 + 2)/(100 − 4) = 5/96. More generally 5/(Y − 4) tends to zero for growing Y. The calculation also accommodates deleting a finite set by increasing an error constant.</p>
+<p class="answer-note">Substituting a raw prime cutoff of 100 for Y would use the wrong variable. Here Y is a logarithm of a reciprocal distance to one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf#page=7">Andrew Sutherland · Primes in arithmetic progressions, MIT 18.785, Fall 2021, §18.4</a></p>
+
+<div class="book-links">
+
+<a href="every-residue-has-infinitely-many-primes.html">Previous · 1048 · Why must every unit class keep receiving primes?</a>
+<a href="workshop-no-last-prime.html">Next · 1050 · Workshop · Can a residue class have a last prime?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

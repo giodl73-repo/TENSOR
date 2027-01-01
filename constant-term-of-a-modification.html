@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1013 · How does a constant term label a Hecke step? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-4">Synthesis path · 13 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1012 · How many choices survive a change of frame?" href="two-frames-one-ratio.html#synthesis-track">Previous · 1012</a>
+<a aria-label="Next on the Synthesis path · 1015 · Which Hecke eigenvalue hears the frame?" href="hear-the-frame-character.html#synthesis-track">Next · 1015</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-102">Volume XI</a>
+<a href="curriculum.html#unit-102">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1013 · Modify a line bundle with a marked fiber</p>
+<h1>How does a constant term label a Hecke step?</h1>
+<p>The same modification arrives as a list of closed points, a polynomial and a point in a group. Recover the group element without factoring the polynomial. Then prove that you kept exactly enough information.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-marked-line.html#framed-divisor-coordinate">The framed coordinate of a divisor</a></p>
+<p>Use the <a href="concepts/book-marked-line.html#two-fiber-framing">two reference frames</a> at zero and infinity on the projective line. For D away from those marks take the constant section 1 of O(D) as frame at each. Over F₅ let h be the product of monic factors with their multiplicities in D. Allow negative powers. Write n for numerator degree minus denominator degree.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last row uses the limit in the local coordinate 1/t. Equal leading coefficients make that ratio one." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Multiplication by h</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">O(D)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">O(n∞)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">move poles</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">frame 1</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">h(0)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">evaluate at 0</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">frame 1</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 at ∞</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">divide by tⁿ</text>
+</svg>
+<figcaption>The last row uses the limit in the local coordinate 1/t. Equal leading coefficients make that ratio one.</figcaption>
+</figure>
+<h2>Where does the sign of a root enter?</h2>
+<p class="math" data-tex-display="[D]\longmapsto(n,h(0))" style="--fit:13.74cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>D</mi><mo stretchy="false">]</mo><mo>⟼</mo><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[D]\longmapsto(n,h(0))</annotation></semantics></math></span></p>
+<p>For D = [2] + [3] compute h and its two coordinates. Subtract [3]. Decide why a linear point [a] contributes −a instead of a. Explain how to tell when two divisors give the same framed object.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The function h = (t − 2)(t − 3) becomes t² + 1. Since div(h) = D − n[∞], multiplication by h gives the displayed identification. Its frame ratio is 1, hence the class (2,1). After subtraction, h becomes t − 2 and the class becomes (1,3). Equivalently divide the old ratio by −3 = 2.</p>
+<p>The monic convention fixes the leading term, so t − a evaluates to −a. Two products with equal degrees and constant values have quotient taking value 1 at both marks. Conversely, a framed isomorphism forces equal degrees and frame ratios by the two-frame classification.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Addition of degrees goes with multiplication of ratios. In the difference row divide 3 by 2 in F₅." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compose by adding divisors</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">D</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degree</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ratio</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[2]</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">[3]</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">difference</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>Addition of degrees goes with multiplication of ratios. In the difference row divide 3 by 2 in F₅.</figcaption>
+</figure>
+</details>
+<p class="reason">This recipe reads a closed point of any degree. A single irreducible quadratic provides the first test beyond a pair of rational points.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take h = (t − 1)³/(t − 4)² over F₅. Compare its class with [1] and with [4]. Explain why the value h(0) alone would be inadequate if the degree were unknown.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The denominator has constant term 1. The degree difference is 3 − 2.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The class is (1,4) because (−1)³ = 4. This agrees with [1]. Point [4] gives (1,1). The divisor 3[1] also has ratio 4, yet degree three, so it cannot be isomorphic to the first line.</p>
+<p class="answer-note">Computing the constant term after replacing every linear factor by its root would change the sign in odd degree.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0BXJ">The Stacks Project · Picard group of projective space, Lemma 0BXJ</a>
+<a href="https://arxiv.org/abs/1012.3513">Oliver Lorscheid · Graphs of Hecke operators, examples for the rational function field</a></p>
+
+<div class="book-links">
+
+<a href="two-frames-one-ratio.html">Previous · 1012 · How many choices survive a change of frame?</a>
+<a href="one-quadratic-step.html">Next · 1014 · Can two degree-two steps disagree?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

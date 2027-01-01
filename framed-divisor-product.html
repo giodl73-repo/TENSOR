@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1017 · How can infinitely many nontrivial factors give one? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-102">Volume XI</a>
+<a href="curriculum.html#unit-102">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1017 · Modify a line bundle with a marked fiber</p>
+<h1>How can infinitely many nontrivial factors give one?</h1>
+<p>Each closed point contributes a whole geometric series. A reader multiplies all of them and gets the number one. Decide whether that answer came from a mistake or a genuine cancellation.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-marked-line.html#frame-character-series">The divisor series of a nontrivial frame character</a></p>
+<p>Work over F₅ with both marks removed. Let χ(2) = i on the nonzero residues, so the character values in powers-of-two order are 1, i, −1, −i. For a monic polynomial h with nonzero constant, weight its divisor by χ(h(0)). Its degree gives the exponent of a formal variable T. The <a href="concepts/book-marked-line.html#framed-linear-system">fixed-ratio count</a> supplies every coefficient.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="In every positive degree the four contributions have equal magnitudes. Draw them as a closed square in the complex plane." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Terms before addition</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">per ratio</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">total weight</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">one at 1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">25</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>In every positive degree the four contributions have equal magnitudes. Draw them as a closed square in the complex plane.</figcaption>
+</figure>
+<h2>Why does factorization respect the weight?</h2>
+<p class="math" data-tex-display="\prod_g(1-\chi(g(0))T^{\deg g})^{-1}" style="--fit:8.48cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∏</mo><mi>g</mi></munder><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>χ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><msup><mi>T</mi><mrow><mi>deg</mi><mo>⁡</mo><mi>g</mi></mrow></msup><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\prod_g(1-\chi(g(0))T^{\deg g})^{-1}</annotation></semantics></math></span></p>
+<p>Take g over all monic irreducibles except t. Expand through degree two. Identify a term that would be missing if repeated prime factors were forbidden.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Unique factorization chooses one exponent for each g. Multiplying constants multiplies their characters. In degree n ≥ 1 each of the four ratios occurs 5 raised to n − 1 times. Since the character sum vanishes, all these coefficients are zero. For any fixed degree only finitely many factors enter. The identity is formal.</p>
+<p>In degree two there are ten unordered pairs of linear factors with repetition and ten irreducibles. For example (t − 2)² contributes χ(4) = −1. Omitting repeated factors would remove legitimate terms even when their aggregate weight happened to vanish.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The constant 1 comes from the empty product. Every other coefficient cancels after grouping by frame ratio." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the product by degree</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree 1</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">sum characters</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree 2</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">five copies</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">degree n</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">equal groups</text>
+</svg>
+<figcaption>The constant 1 comes from the empty product. Every other coefficient cancels after grouping by frame ratio.</figcaption>
+</figure>
+</details>
+<p class="reason">This proves a statement about a sum of traces. To see the underlying permutation before cancellation, we next solve a return equation for a marked fiber.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the trivial character instead. Find the first three nonconstant coefficients and a rational expression for the series. What part of the factorization argument changes?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Keep the number of divisors per ratio. Replace each complex value by one.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The counts are 4, 20 and 100. The series is 1 + 4T/(1 − 5T) = (1 − T)/(1 − 5T). The factorization argument is unchanged. Only the sum of the four weights changes.</p>
+<p class="answer-note">A vanishing total in a given degree says little about any individual closed point.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~drew/AMMCS2017.pdf#page=11">Andrew Sutherland · Computing zeta functions, curve counts and reciprocal roots</a>
+<a href="https://math.mit.edu/~etingof/representationtheorybook.pdf">Etingof and coauthors · Introduction to Representation Theory, chapters 2–4</a></p>
+
+<div class="book-links">
+
+<a href="count-a-framed-linear-system.html">Previous · 1016 · How many divisors map to the same two numbers?</a>
+<a href="return-of-the-framed-line.html">Next · 1018 · When does a balanced modification return?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

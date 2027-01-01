@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1074 · Why do two equal roots occupy two positions? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="synthesis-track" class="tensor-track" aria-label="Synthesis path" data-standalone>
+<a href="synthesis-path.html#stage-10">Synthesis path · 38 of 48</a>
+<a aria-label="Previous on the Synthesis path · 1071 · Where did the negative trace go?" href="a-minus-sign-lost-in-the-type.html#synthesis-track">Previous · 1071</a>
+<a aria-label="Next on the Synthesis path · 1078 · Can an integer certify a unit-circle test?" href="unit-circle-without-rounding.html#synthesis-track">Next · 1078</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="synthesis-book.html#unit-108">Volume XI</a>
+<a href="curriculum.html#unit-108">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XI · Lesson 1074 · Translate a local calculation into a precise statement</p>
+<h1>Why do two equal roots occupy two positions?</h1>
+<p>A program compresses a tensor calculation by keeping only distinct products. Check it on a case where the total trace still looks correct. Which second test detects the mistake?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-predicates.html#product-list-multiplicity">Position multiplicity in a tensor root list</a></p>
+<p>Read <code>ten</code> in the pinned gln file. It uses a multiset, a collection that remembers repeated elements while forgetting order. Our small Lean model uses ordered integer lists. The operation <code>flatMap</code> concatenates the product list for each position. A <a href="concepts/book-comparing-statements.html#satake-index-comparison">Satake list</a> also has a prescribed size.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both rows enter, even though their displayed values agree. Cross out the second row and check which measurement changes." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Distinguish the two copies</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−3</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first 2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second 2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−6</text>
+</svg>
+<figcaption>Both rows enter, even though their displayed values agree. Cross out the second row and check which measurement changes.</figcaption>
+</figure>
+<h2>Will the sum catch this shortcut?</h2>
+<p class="math" data-tex-display="(1-6T)^2(1+6T)^2" style="--fit:11.23cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>6</mn><mi>T</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>6</mn><mi>T</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-6T)^2(1+6T)^2</annotation></semantics></math></span></p>
+<p>Build both the full list and the deduplicated version. Compute the sum, cardinality and coefficient of T² in the denominator obtained by multiplying one factor per position. Find which of these tests the Lean theorem performs.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The full list is [6,−6,6,−6]. The shorter list is [6,−6]. Both sum to zero. Their cardinalities are four and two. The full polynomial equals (1 − 36T²)², so the second coefficient is −72. The shortcut gives −36.</p>
+<p>The theorem <code>repeatedProducts</code> checks the exact ordered list and the count of occurrences of 6. The polynomial calculation is an additional argument on the page. The example models a list operation and uses no assertion about actual unramified representations.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A trace-only comparison would accept the shortcut. The coefficient test diagnoses precisely what was dropped." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Which tests detect a missing row?</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">all</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">distinct</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">sum</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">length</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">T²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">−72</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−36</text>
+</svg>
+<figcaption>A trace-only comparison would accept the shortcut. The coefficient test diagnoses precisely what was dropped.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TensorSeminar namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def products (xs ys : List Int) : List Int :=
+  xs.flatMap fun x =&gt; ys.map fun y =&gt; x * y
+
+theorem repeatedProducts :
+    products [2, 2] [3, -3] = [6, -6, 6, -6] ∧
+    (products [2, 2] [3, -3]).count 6 = 2 := by
+  decide</code></pre>
+</details>
+<p class="reason">Keeping repetitions is necessary. Keeping an arbitrary order can also mislead. Next decide which equality a source statement asks you to prove.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use [1,1,−1] and [1,−1]. Give the product multiplicities and the coefficient of T². Would replacing the full list with a set affect the sum?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each first position produces one of each sign. Multiply (1 − T)(1 + T) once per pair.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are three copies of each sign. The polynomial (1 − T²)³ has second coefficient −3. The set version has one of each sign and coefficient −1. Both sums are still zero.</p>
+<p class="answer-note">Repeating a root changes the denominator even when it does not change the location of any zero of that polynomial.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L4073-L4083">gln · Challenge.lean 4073–4083, Par and ten</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/">Theorem Proving in Lean 4 · Inductive types</a></p>
+<p data-standalone><a href="proofs/Seminar.lean" download>Download all 20 proofs for Lean 4.34.1</a> · Run <code>lean Seminar.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="recover-a-trace-with-a-function.html">Previous · 1073 · Can you cancel a known negative sign?</a>
+<a href="swap-the-pairs-in-lean.html">Next · 1075 · When is list equality too strong?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
