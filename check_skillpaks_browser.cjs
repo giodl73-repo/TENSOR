@@ -490,8 +490,13 @@ async function legacy(browser) {
   await btn(imported.locator("main"), "resume").click();
   await btn(imported, "trial:29").click();
   assert.match(await panel(imported).innerText(), /trial locked/i);
+  // The locked trial and the map each offer W1. Closing a dialog queues the
+  // close event that removes its shortcuts, even once the dialog is hidden.
+  const shortcut = btn(panel(imported), "pak:W1");
+  assert(await shortcut.isVisible());
   await imported.keyboard.press("Escape");
-  await btn(imported,"pak:W1").click();
+  await shortcut.waitFor({state:"detached"});
+  await btn(imported.locator(".quests"), "pak:W1").click();
   await btn(panel(imported),"challenge:W1").click();
   await answer(imported,3);
   assert.equal(await xp(imported), 2825);
