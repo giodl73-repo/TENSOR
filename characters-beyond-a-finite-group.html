@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1194 · What if the group has infinitely many elements? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-11">Recovery path · 44 of 48</a>
+<a aria-label="Previous on the Recovery path · 1193 · Where did the off-diagonal block go?" href="where-the-off-diagonal-goes.html#recovery-track">Previous · 1193</a>
+<a aria-label="Next on the Recovery path · 1195 · Which hypothesis does which job?" href="three-jobs-in-one-recovery-proof.html#recovery-track">Next · 1195</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1194 · A reconstruction theorem with limits</p>
+<h1>What if the group has infinitely many elements?</h1>
+<p>The finite group proof used a sum over every group element. That sum no longer exists for the integer group. Yet a small number of carefully chosen linear combinations of group elements can still isolate each kind of simple constituent.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#semisimple-trace-criterion">The characteristic-zero character criterion</a></p>
+<p>Start over the complex numbers with a representation of the integers that is a direct sum of lines. The generator T acts by 2 on a copies and by −1 on b copies. Its image is infinite when a is positive. A <a href="concepts/book-semisimple-recovery.html#semisimplification-of-action">semisimple representation</a> is a direct sum of simple representations. The general theorem below also allows simple pieces of higher dimension.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="A single linear combination of group operators isolates the first type. Its trace counts that type even without a group average." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Make a selector</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">line</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">T + I</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">divide by 3</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">second</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>A single linear combination of group operators isolates the first type. Its trace counts that type even without a group average.</figcaption>
+</figure>
+<h2>What can replace an average over the group?</h2>
+<p class="math" data-tex-display="a=\frac{\operatorname{tr}T+\dim V}{3}" style="--fit:13.88cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>T</mi><mo>+</mo><mi>dim</mi><mo>⁡</mo><mi>V</mi></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">a=\frac{\operatorname{tr}T+\dim V}{3}</annotation></semantics></math></span></p>
+<p>If the dimension is five and tr T = 4, find both multiplicities. Justify the selector on a direct sum. Then decide what argument would be needed if there were many simple types and no preferred generator.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The selector (T + I)/3 acts as the identity on lines with value 2 and zero on lines with value −1, so its trace is a. Thus a = (4 + 5)/3 = 3 and b = 2.</p>
+<p>In general use the character-independence theorem for algebras in the linked notes, Theorem 2.17(i). A group representation extends linearly to its group algebra, whose elements are finite linear combinations of group elements. Agreement of traces on the group extends to these combinations. The simple characters appearing in either representation are linearly independent as functions on that algebra.</p>
+<p>By trace additivity, each character is the sum of its simple characters with their multiplicities. Independence gives equal coefficients, and characteristic zero turns equality of these coefficients into equality of the integer counts. Jordan–Hölder then gives isomorphic semisimplifications. Conversely those direct sums determine the traces by additivity.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The last step identifies the original actions when each is already semisimple. No assertion about primes occurs in this argument." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Find the role of each input</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">trace</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">simple sum</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">additivity</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">functions</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">counts</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">independence</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">counts</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">same type</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">direct sum</text>
+</svg>
+<figcaption>The last step identifies the original actions when each is already semisimple. No assertion about primes occurs in this argument.</figcaption>
+</figure>
+<div class="lab">
+<h3>Recover a hidden multiplicity</h3>
+<p>Choose counts of the two line types. Predict the generator trace, then recover the first count by the selector. Can the trace alone vanish for a nonzero representation?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Value 2 lines<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option>
+</select></label>
+<label>Value −1 lines<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Dimension 5. Trace 4. Selected copies 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Dimension 5. Trace 4. Selected copies 3." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Trace of the selector</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Dimension</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Trace</text>
+<line x1="165" y1="142" x2="290.6" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="297.6" y="148" fill="#a44320" font-size="17" text-anchor="start">4</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Selected</text>
+<line x1="165" y1="205.33333333333334" x2="259.2" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="266.2" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">3</text>
+</svg>
+<figcaption>The selector is one third of the generator plus identity sum. Compare its trace with the number of value 2 lines.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This is a statement about all group elements. Recovering such data from observations at primes uses a different theorem. We will keep the two arguments separate.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the complex numbers let a generator act by a two-dimensional Jordan block with diagonal 2 and upper-right entry 1. Compare its traces on every integer power with those of 2I. Give the strongest valid conclusion and a test of whether it can be improved.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both upper triangular matrices have invertible diagonal. This remains true when taking their inverses. Inspect the eigenspace for 2.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For every integer n the diagonal entries of either power are 2ⁿ and 2ⁿ, giving trace 2·2ⁿ. The semisimplifications are isomorphic. The eigenspace for 2 has dimension one in the block and two for 2I, so the original representations cannot be isomorphic.</p>
+<p class="answer-note">Independence of simple characters is an external theorem used here. It is distinct from prime density and does not require a countably infinite average.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a></p>
+
+<div class="book-links">
+<a href="the-complex-reconstruction-theorem.html">Review · 1148 · When do equal traces force the same action?</a>
+<a href="where-the-off-diagonal-goes.html">Previous · 1193 · Where did the off-diagonal block go?</a>
+<a href="three-jobs-in-one-recovery-proof.html">Next · 1195 · Which hypothesis does which job?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const d=a+b,t=2*a-b,c=(t+d)/3;
+  return {message:"Dimension "+d+". Trace "+experiment.signed(t)+". Selected copies "+c+".",svg:experiment.bars("Trace of the selector",[["Dimension",d],["Trace",t],["Selected",c]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1139 · Can a three-entry table count six group elements? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1139 · Schur’s lemma and character inner products</p>
+<h1>Can a three-entry table count six group elements?</h1>
+<p>Three conjugacy classes fit in three boxes on a page. They have different populations. A proof checker can catch a mistaken coefficient only if we give it a meaningful identity to test.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#lean-class-weights">Weighted numerator of a character pairing</a></p>
+<p>Use the six permutations of three letters. The classes are the identity, the three exchanges and the two three-cycles, in that order. Conjugation changes only the names of the letters, and trace is unchanged under conjugation. Use the real-valued <a href="concepts/book-character-multiplicity.html#invariant-hom-average">character pairing</a> with a provisional plane row U = (2, 0, −1). We will construct this plane explicitly in the next unit.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="For this calculation the exchange term is zero even though that class is the largest. The transfer problem tests its weight." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Account for every permutation</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">class</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">size</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">U</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">target</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cycle</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>For this calculation the exchange term is zero even though that class is the largest. The transfer problem tests its weight.</figcaption>
+</figure>
+<h2>Which equality should Lean verify first?</h2>
+<p class="math" data-tex-display="6m=1(2)(5)+3(0)(1)+2(-1)(-1)" style="--fit:5.39cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>6</mn><mi>m</mi><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6m=1(2)(5)+3(0)(1)+2(-1)(-1)</annotation></semantics></math></span></p>
+<p>Predict the numerator for U paired with itself, then with the displayed target. Why would truncating an integer quotient before checking it hide an incorrect numerator?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The numerator for U against itself is 4 + 0 + 2 = 6, giving squared norm one. Against the target the contributions are 10, 0 and 2. The total is exactly 6 times 2. If a transcription mistake gave 13, integer division by 6 could still report 2.</p>
+<p>Lean’s <code>ClassRow</code> stores three signed integers. The calculation tests an equality before division. It does not certify that an arbitrary triple is a character. That interpretation depends on how the rows were obtained.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The two equal cycle contributions have already been combined. Dividing by three would assign the wrong population to the table." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Contributions before division</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">identity</text>
+<rect x="108" y="55" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">10</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">swaps</text>
+<circle cx="108" cy="108" r="4" fill="#48695d"/>
+<text x="116" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">cycles</text>
+<rect x="108" y="139" width="46.4" height="22" rx="3" fill="#08614e"/>
+<text x="162.4" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<line x1="108" y1="45" x2="108" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The two equal cycle contributions have already been combined. Dividing by three would assign the wrong population to the table.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>structure ClassRow where
+  one : Int
+  swap : Int
+  cycle : Int
+
+def numerator (u v : ClassRow) : Int :=
+  u.one * v.one + 3 * u.swap * v.swap + 2 * u.cycle * v.cycle
+
+def plane : ClassRow := ⟨2, 0, -1⟩
+
+theorem plane_norm : numerator plane plane = 6 := by decide
+
+theorem plane_count : numerator plane ⟨5, 1, -1⟩ = 6 * 2 := by decide</code></pre>
+<div class="lab">
+<h3>Find a test that exposes a bad weight</h3>
+<p>Keep the target row (5, 1, −1). Replace the size of the swap class with a guess. Which choice of source detects the mistake?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Source<select>
+<option value="0">Plane</option><option value="1">Sign</option><option value="2">Trivial</option>
+</select></label>
+<label>Swap weight<select>
+<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="0">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Numerator 12. All members counted.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Numerator 12. All members counted." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Contributions</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Identity</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">10</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Swaps</text>
+<circle cx="165" cy="142" r="4" fill="#a44320"/>
+<text x="172" y="148" fill="#a44320" font-size="17" text-anchor="start">0</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Cycles</text>
+<line x1="165" y1="205.33333333333334" x2="196.4" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="203.4" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>Add the three signed contributions. The six-element average has this numerator only for the correct class sizes.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The plane detects its own copy count. A second test row will expose errors that happen to be invisible to this one.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Pair the same target with the sign row (1, −1, 1) and the constant row (1, 1, 1). Test a faulty formula replacing weight three by one. Which of the two earlier Lean checks would detect it?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both earlier checks use the plane as the first argument. Look at its middle entry.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The correct totals are 5 − 3 − 2 = 0 for sign and 5 + 3 − 2 = 6 for the constant row. The faulty totals are 2 and 4. Neither Lean check would detect the error because zero annihilates the middle contribution. Add a test using the constant row against itself, which should give six.</p>
+<p class="answer-note">A proof about a chosen definition needs examples that exercise every consequential term. The classroom task here is to design the missing test.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="two-swaps-at-the-input.html">Review · 1136 · Which swap reaches the input first?</a>
+<a href="the-bar-in-the-character-pairing.html">Previous · 1138 · Where did the complex conjugate come from?</a>
+<a href="workshop-the-real-quarter-turn.html">Next · 1140 · Workshop · Can a simple plane hide a second scalar?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,m) {
+  const [e,s,c]=[[2,0,-1],[1,-1,1],[1,1,1]][a];
+  const r=5*e,t=s*m,w=-2*c;
+  return {message:"Numerator "+experiment.signed(r+t+w)+". "+(m===3?"All members counted.":t===3*s?"Same total with a faulty weight.":"An incorrect weight changed the total."),svg:experiment.bars("Contributions",[["Identity",r],["Swaps",t],["Cycles",w]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1138 · Where did the complex conjugate come from? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1138 · Schur’s lemma and character inner products</p>
+<h1>Where did the complex conjugate come from?</h1>
+<p>A lab notebook reports that a one-dimensional representation admits no maps to itself. The author multiplied two copies of its character and obtained zero on average. Pinpoint the missing operation by tracking the identity map.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#invariant-hom-average">Counting fixed maps by a trace average</a></p>
+<p>Work with a finite group G over the complex numbers. Write χ and ψ for the traces of the source and target actions. The <a href="concepts/book-character-multiplicity.html#map-space-diagonal">trace on the space of maps</a> at g is ψ(g)χ(g⁻¹). Each eigenvalue of a finite-order matrix is a root of unity. Its inverse equals its complex conjugate.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The last two columns average to different answers. The identity map should contribute one fixed direction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Source with phase i</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">power</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ²</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">χ̄χ</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">−i</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last two columns average to different answers. The identity map should contribute one fixed direction.</figcaption>
+</figure>
+<h2>Why must the corrected average count maps?</h2>
+<p class="math" data-tex-display="\langle\chi,\psi\rangle=\frac{1}{|G|}\sum_g\overline{\chi(g)}\psi(g)" style="--fit:8.7cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><mi>χ</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><mi>G</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mi>g</mi></munder><mover accent="true"><mrow><mi>χ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true">‾</mo></mover><mi>ψ</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\langle\chi,\psi\rangle=\frac{1}{|G|}\sum_g\overline{\chi(g)}\psi(g)</annotation></semantics></math></span></p>
+<p>Explain why the trace at the inverse is the conjugate trace. Then decide what averaging the matrices acting on the space of maps does to a fixed vector and to an arbitrary vector.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The trace sums eigenvalues with multiplicity, so χ(g⁻¹) is the conjugate of χ(g). Averaging the action fixes each invariant vector and sends any vector to an invariant one by reindexing the sum. It is a projection onto the intertwiners. A projection has trace equal to its rank over the complex numbers.</p>
+<p>Taking traces term by term gives the displayed average. For two simple representations a nonzero intertwiner is an isomorphism, and after choosing one identification all the others are its scalar multiples. Hence the average is one for isomorphic simples and zero otherwise.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="Choose each possible target phase for the cyclic group of order four. The bar counts fixed directions in the corresponding map space." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pairings with the phase i</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">1</text>
+<circle cx="108" cy="66" r="4" fill="#48695d"/>
+<text x="116" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">i</text>
+<rect x="108" y="97" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">−1</text>
+<circle cx="108" cy="150" r="4" fill="#48695d"/>
+<text x="116" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">−i</text>
+<circle cx="108" cy="192" r="4" fill="#48695d"/>
+<text x="116" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>Choose each possible target phase for the cyclic group of order four. The bar counts fixed directions in the corresponding map space.</figcaption>
+</figure>
+<div class="lab">
+<h3>When does the bar matter?</h3>
+<p>Index the phases by powers of i. Predict which target will score one for the selected source. Repeat without the conjugate and locate the false match.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Source<select>
+<option value="1">i</option><option value="0">1</option><option value="2">−1</option><option value="3">−i</option>
+</select></label>
+<label>Target<select>
+<option value="3">−i</option><option value="1">i</option><option value="0">1</option><option value="2">−1</option>
+</select></label>
+<label>Pairing<select>
+<option value="1">Conjugate</option><option value="0">Omit bar</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Average 0. This counts fixed maps.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Average 0. This counts fixed maps." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Real parts by power</text>
+<line x1="243.5" y1="47" x2="243.5" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="76.75" fill="#133830" font-size="17" text-anchor="start">0</text>
+<line x1="243.5" y1="70.75" x2="322" y2="70.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="76.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="124.25" fill="#133830" font-size="17" text-anchor="start">1</text>
+<line x1="243.5" y1="118.25" x2="165" y2="118.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="124.25" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+<text x="15" y="171.75" fill="#133830" font-size="17" text-anchor="start">2</text>
+<line x1="243.5" y1="165.75" x2="322" y2="165.75" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="171.75" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="219.25" fill="#133830" font-size="17" text-anchor="start">3</text>
+<line x1="243.5" y1="213.25" x2="165" y2="213.25" stroke="#a44320" stroke-width="20"/>
+<text x="158" y="219.25" fill="#a44320" font-size="17" text-anchor="end">−1</text>
+</svg>
+<figcaption>Each bar is the real part of a product at the indicated power. For these rows the imaginary parts sum to zero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The same formula applies to reducible targets. For a simple source it adds one for every isomorphic summand, supplying a way to measure multiplicity from a list of traces.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let ψ be the direct sum of two copies of the phase −i and one trivial line. Find its values at powers 0, 1, 2, 3. Pair it with the phase i and then with −i. Can the answer distinguish the two?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use the target values once. Change only the conjugated source row.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The target values are (3, 1 − 2i, −1, 1 + 2i). For i the products have sum 3 + (−2 − i) + 1 + (−2 + i) = 0. For −i the sum is 3 + (2 + i) + 1 + (2 − i) = 8. Division by four gives zero and two.</p>
+<p class="answer-note">Our convention conjugates the source character. Omitting the conjugate can silently count copies of the dual representation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="trace-an-average.html">Review · 378 · Why does a character average count copies?</a>
+<a href="the-diagonal-of-a-space-of-maps.html">Previous · 1137 · Can four entries replace a sixteen-entry matrix?</a>
+<a href="three-boxes-six-elements.html">Next · 1139 · Can a three-entry table count six group elements?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b,h) {
+  const data=[0,1,2,3].map(j=>[String(j),[1,0,-1,0][((b+(h?-a:a))*j+16)%4]]);
+  const value=data.reduce((t,p)=>t+p[1],0)/4;
+  return {message:"Average "+value+". "+(h?"This counts fixed maps.":"Compare with the conjugated row."),svg:experiment.bars("Real parts by power",data)};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1178 · Can any fixed list of primes settle every future comparison? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1178 · Chebotarev and finite-image recovery</p>
+<h1>Can any fixed list of primes settle every future comparison?</h1>
+<p>A testing lab wants to publish a fixed list of primes that will certify every future pair of finite-image complex representations. The lab places no bound on the quotient. Take its list as an input and build two different one-dimensional actions that pass every listed test.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#quadratic-sample-escape">A quadratic character invisible on a prescribed finite list</a></p>
+<p>We know from the <a href="concepts/book-class-recovery.html#known-quotient-cover">finite class certificate</a> that a finite sample can work for a known quotient. Here let S be any proposed list. Choose M divisible by four and by every odd prime on it. Set D = M² + 1 and work in ℚ(√D). Compare the trivial character with the quadratic character recording whether √D changes sign.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The test at 2 uses β = (1 + √D)/2. The other rows use X² − D. Only the first three primes were specified in advance." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Take M equal to sixty</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">test</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">outcome</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">β² − β</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">split</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">D ≡ 1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">split</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">D ≡ 1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">split</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">D ≡ 3</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">inert</text>
+</svg>
+<figcaption>The test at 2 uses β = (1 + √D)/2. The other rows use X² − D. Only the first three primes were specified in advance.</figcaption>
+</figure>
+<h2>How can a single construction handle the prime two?</h2>
+<p class="math" data-tex-display="M^2&lt;M^2+1&lt;(M+1)^2" style="--fit:8.66cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>M</mi><mn>2</mn></msup><mo>&lt;</mo><msup><mi>M</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>&lt;</mo><mo stretchy="false">(</mo><mi>M</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">M^2&lt;M^2+1&lt;(M+1)^2</annotation></semantics></math></span></p>
+<p>Use the inequalities to check nontriviality. At an odd prime in S reduce X² − D. At 2 replace √D by β = (1 + √D)/2 and derive a monic polynomial for β. Check that both reduced roots are distinct in each test.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The inequalities make D a positive nonsquare, so the field is genuinely quadratic. At any odd listed prime, D ≡ 1 and the roots ±1 are distinct. At 2, the relation β² − β − M²/4 = 0 is integral and its constant term is even. The reduction is X(X − 1), again with distinct roots.</p>
+<p>Thus every listed prime is unramified and split, so the quadratic and trivial characters both give 1 there. For the displayed list, 3601 ≡ 3 modulo 7 and the squares there are 0, 1, 2, 4. The resulting Frobenius exchanges the roots, giving −1 on the quadratic line.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="For any fixed resulting quadratic extension, Chebotarev still supplies infinitely many nonsplit primes. A finite list can miss them all." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Watch the order of choices</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">finite list</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">new field</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">choose M</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">listed p</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">value 1</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">two roots</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">other p</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">value −1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">nonsquare</text>
+</svg>
+<figcaption>For any fixed resulting quadratic extension, Chebotarev still supplies infinitely many nonsplit primes. A finite list can miss them all.</figcaption>
+</figure>
+<div class="lab">
+<h3>Try to distinguish the two lines</h3>
+<p>Select a list of required splits. Pick a prime and count distinct roots for the integral generator β. Two roots give identical line values, zero roots distinguish the lines and a repeated root calls for a separate check.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>List<select>
+<option value="60">2, 3, 5</option><option value="12">2, 3</option><option value="20">2, 5</option><option value="28">2, 7</option>
+</select></label>
+<label>Test prime<select>
+<option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option><option value="17">17</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">D = 3601. Roots 2. Equal values.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="D = 3601. Roots 2. Equal values." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Degree and distinct roots</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Degree</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Roots</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>A full root count of two means the new field passes this comparison. For odd primes you can also check whether D is a square modulo p.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The order matters. After fixing a quotient we can choose a covering list. After fixing a list we can choose a different quotient that it fails to cover.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Run the construction for S = {2, 3} with M = 12. Verify both splits and distinguish the two characters at 7. Would choosing 5 as your separating test be valid?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Look at 145 modulo 7 and check whether 5 divides 145. Its squarefree factorization is 5·29.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here D = 145. The polynomial for β has constant −36 and splits with two distinct roots modulo two. Modulo three, D is 1. At 7 the residue is 5, a nonsquare, so the values are 1 and −1. The prime 5 divides the squarefree discriminant 145 and is ramified, so it cannot serve as an unramified test.</p>
+<p class="answer-note">The argument does not show that a particular numerical comparison must be wrong. It rules out a universal guarantee based only on a predetermined finite list.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf#page=8">Andrew Sutherland · Discriminants, Example 12.21 on the cubic of discriminant −23</a></p>
+
+<div class="book-links">
+<a href="one-usable-prime-per-class.html">Review · 1175 · When can three primes settle a comparison?</a>
+<a href="from-prime-traces-to-one-isomorphism.html">Previous · 1177 · Can prime traces recover a global action?</a>
+<a href="a-list-that-misses-the-turns.html">Next · 1179 · Can Lean certify a false positive?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (m,p) {
+  const D=m*m+1, roots=[];
+  for(let x=0;x<p;x++)if((x*x-x-m*m/4)%p===0)roots.push(x);
+  return {message:"D = "+D+". Roots "+roots.length+". "+["Separated.","Collision. Check the prime.","Equal values."][roots.length],svg:experiment.bars("Degree and distinct roots",[["Degree",2],["Roots",roots.length]])};
+});
+</script>
+</body>
+</html>

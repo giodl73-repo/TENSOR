@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1118 · What does taking the pieces apart cost? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-3">Recovery path · 12 of 48</a>
+<a aria-label="Previous on the Recovery path · 1117 · Can tilting a line remove the shear?" href="tilt-the-lift.html#recovery-track">Previous · 1117</a>
+<a aria-label="Next on the Recovery path · 1121 · What is wrong with a perfectly good projection?" href="the-reflection-moves-the-kernel.html#recovery-track">Next · 1121</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1118 · Submodules and extensions</p>
+<h1>What does taking the pieces apart cost?</h1>
+<p>A colleague rebuilds the machine from its two smaller instruction books. Each says to do nothing. The rebuilt machine agrees on the floor and on all the rows. Which of your old tests would detect that something is missing?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#split-comparison-action">The direct sum of the submodule and quotient</a></p>
+<p>A nonzero representation is simple if it has no invariant subspace other than zero and itself. Both one-dimensional pieces here are simple. In their direct sum, a pair consists of one coordinate from each piece. The original shear couples those coordinates. Its <a href="concepts/book-triangular-extensions.html#triangular-short-exact">short exact sequence</a> records where they came from.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The row agrees. The two lifts differ by a vector along the horizontal submodule." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare one lift</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(0, 1)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">direct sum</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1, 1)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">original S</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">row 1</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">row 1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">either map</text>
+</svg>
+<figcaption>The row agrees. The two lifts differ by a vector along the horizontal submodule.</figcaption>
+</figure>
+<h2>Why does the coupling miss every trace?</h2>
+<p class="math" data-tex-display="\operatorname{tr}(A^n)=a^n+d^n" style="--fit:13.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>A</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>=</mo><msup><mi>a</mi><mi>n</mi></msup><mo>+</mo><msup><mi>d</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{tr}(A^n)=a^n+d^n</annotation></semantics></math></span></p>
+<p>Use a triangular matrix with diagonal a and d. Multiply two triangular matrices and identify which entries can contribute to the diagonal. Does this argument assume an invariant complement?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the top left entry the term from the upper right multiplies a zero below the diagonal. In the bottom right entry the other cross term also contains a zero. So the two diagonal entries multiply separately. Induction gives aⁿ and dⁿ, exactly as for the direct sum.</p>
+<p>For S the trace is always two. The rebuilt identity has two independent fixed vectors, while S has just one fixed direction. By <a href="concepts/book-identity-shear.html#fixed-space-transport">transport of fixed spaces</a>, these actions are not isomorphic. The trace argument required only the invariant line.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Taking the direct sum restores the missing fixed direction. Neither scalar action recorded how far one lift slid." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three readings of the same pieces</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">reading</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">S</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">direct sum</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">line action</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">row action</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">fixed dimension</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Taking the direct sum restores the missing fixed direction. Neither scalar action recorded how far one lift slid.</figcaption>
+</figure>
+</details>
+<p class="reason">A lack of splitting can be phrased as a precise claim about the impossibility of choosing fixed lifts. This lets us prove it with very little Lean machinery.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On triples over the rationals compare A(x, y, z) = (x + y, y + z, z) with B(x, y, z) = (x + y, y, z). Predict both power traces. Compare their fixed spaces and give a basis for each.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The matrices are triangular. For fixed vectors subtract each input coordinate from its matching output.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>All diagonal entries are one, so every power has trace three for both maps. For A we need y = z = 0. A basis is (1, 0, 0). For B we need only y = 0. A basis is (1, 0, 0), (0, 0, 1).</p>
+<p class="answer-note">Both actions move some vectors. Comparing either one just with the identity would fail to say which coupling remains. The dimensions distinguish the two possibilities.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="trace-without-an-invariant-complement.html">Review · 658 · Can trace split when the space does not?</a>
+<a href="tilt-the-lift.html">Previous · 1117 · Can tilting a line remove the shear?</a>
+<a href="no-fixed-lift-of-one.html">Next · 1119 · Can a single height refute every section?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

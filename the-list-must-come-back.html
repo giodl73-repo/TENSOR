@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1126 · What exactly does a reindexing proof consume? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-4">Recovery path · 15 of 48</a>
+<a aria-label="Previous on the Recovery path · 1124 · Why is the average still a projection?" href="keep-the-target-fixed.html#recovery-track">Previous · 1124</a>
+<a aria-label="Next on the Recovery path · 1130 · Can you rule out every possible repair?" href="workshop-three-lines-on-trial.html#recovery-track">Next · 1130</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1126 · Averaging over a finite group</p>
+<h1>What exactly does a reindexing proof consume?</h1>
+<p>A formal proof has arrived at a sum. The terms are integers and the group has already been enumerated. Instead of teaching the proof assistant the whole representation theory argument, isolate one precise fact about reordering lists.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#permutation-sum-certificate">A permutation certificate for a sum</a></p>
+<p>Let xs be a finite list of indices and f assign an integer to each. The expression <code>xs.map f</code> collects those values. A <a href="concepts/book-average-projection.html#left-translation-inverse">group translation</a> g takes the full enumeration to a permutation of itself. We supply this enumeration fact as a premise, called <code>p</code>.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The values 4 and 4 came from different indices. Deleting one occurrence changes the sum from seven to three." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep repeated values</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">index</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">after shift</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The values 4 and 4 came from different indices. Deleting one occurrence changes the sum from seven to three.</figcaption>
+</figure>
+<h2>Where does the group appear in this proof?</h2>
+<p class="math" data-tex-display="\sum_{x\in L}f(g(x))=\sum_{x\in L}f(x)" style="--fit:8.82cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>L</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>L</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_{x\in L}f(g(x))=\sum_{x\in L}f(x)</annotation></semantics></math></span></p>
+<p>For this display sum over the entries of the list L, counting repetitions. Show why a swap of adjacent entries preserves the sum. Then explain why a permutation of the entire list can be used.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Lean builds permutation evidence from the empty list, a common first entry, a swap and a chain of two permutations. In <code>sum_perm</code> the swap case says a + (b + t) = b + (a + t). A common first entry is added to two equal tails. Chaining uses transitivity of equality.</p>
+<p>The second theorem applies this result to the supplied permutation p. <code>List.map_map</code> rewrites mapping by g and then f into mapping by the composite. The code works for any type G. Proving that the actual group enumeration satisfies p is a separate obligation.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The proof compares the last two totals using a relation on the lists. Equality of one pair of totals cannot produce that relation." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to sum</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">indices</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">new list</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">translate</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">new list</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">map and add</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">indices</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">map and add</text>
+</svg>
+<figcaption>The proof compares the last two totals using a relation on the lists. Equality of one pair of totals cannot produce that relation.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem sum_perm {G : Type} {us vs : List G} (f : G → Int)
+    (p : us.Perm vs) : (us.map f).sum = (vs.map f).sum := by
+  induction p with
+  | nil =&gt; rfl
+  | cons x _ ih =&gt; simp only [List.map_cons, List.sum_cons, ih]
+  | swap x y zs =&gt; simp only [List.map_cons, List.sum_cons, Int.add_left_comm]
+  | trans _ _ ih jk =&gt; exact ih.trans jk
+
+theorem left_reindex {G : Type} (g : G → G) (f : G → Int)
+    (xs : List G) (p : (xs.map g).Perm xs) :
+    (xs.map (fun x =&gt; f (g x))).sum = (xs.map f).sum := by
+  have h := sum_perm f p
+  rw [List.map_map] at h
+  exact h</code></pre>
+</details>
+<p class="reason">The proof accounts for every repeated summand. Returning to projections, the only remaining scalar operation is division by the group order.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A faulty run replaces [a, b, c] by [a, a, c]. The table above still gives the same total. Supply an integer weighting that detects the faulty run and explain why the first weighting did not.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Choose a function supported on the missing index.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take f(b) = 1 and f(a) = f(c) = 0. The original total is 1 and the faulty total is 0. Previously f(a) and f(b) were both 4, so exchanging one copy of b for a copy of a cost nothing.</p>
+<p class="answer-note">A certificate of reordering lets every integer weighting pass. One successful weighting is much weaker than such a certificate.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/">Theorem Proving in Lean 4 · Induction and recursion</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="undo-a-left-translation.html">Review · 1123 · Why does moving every group element keep the list intact?</a>
+<a href="the-unchanged-average.html">Previous · 1125 · Why does a translated average stay put?</a>
+<a href="a-kernel-that-stays-put.html">Next · 1127 · Can every stable subspace be split off?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

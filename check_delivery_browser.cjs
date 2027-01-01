@@ -1,4 +1,4 @@
-/** Check the served edition at a local HTTP address or the public course URL. */
+/** Check the served edition or the extracted course at a file:/// directory URL. */
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {resolve} = require("node:path");
@@ -6,7 +6,7 @@ const {resolve} = require("node:path");
 async function checkDownload(page, site) {
   const download = page.locator("a[download]");
   const file = new URL(await download.getAttribute("href"), site);
-  assert.equal(file.href, "https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip");
+  assert.equal(file.href, new URL("TENSOR-1200.zip", site).href);
   const guide = page.locator('a[href$="/docs/proposals/grand-unified-seminar.html"]');
   assert(await guide.isVisible());
   assert(await page.locator('a[href="synthesis-book.html"]').first().isVisible());
@@ -15,9 +15,14 @@ async function checkDownload(page, site) {
   assert(exam.ok() && proof.ok());
   assert.equal((await exam.body()).subarray(0,5).toString(), "%PDF-");
   assert.equal((await proof.text()).match(/^theorem /gm).length, 20);
-  // Local staging uses the same paths while the absolute links point to the public edition.
+  assert(await page.locator('a[href="recovery-book.html"]').first().isVisible());
+  const recovery = await page.request.get(new URL("output/pdf/defend-the-reconstruction.pdf", site).href);
+  const labs = await page.request.get(new URL("proofs/Recovery.lean", site).href);
+  assert(recovery.ok() && labs.ok());
+  assert.equal((await recovery.body()).subarray(0,5).toString(), "%PDF-");
+  assert.equal((await labs.text()).match(/^theorem /gm).length, 49);
   const name = file.pathname.split("/").pop();
-  const archive = await page.request.get(new URL(name, site).href);
+  const archive = await page.request.get(file.href);
   const receipt = await page.request.get(new URL(name + ".sha256", site).href);
   assert(archive.ok() && receipt.ok());
   const digest = createHash("sha256").update(await archive.body()).digest("hex");
@@ -36,10 +41,18 @@ async function checkView(browser, site, width, js) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), stage);
   };
   page.setDefaultTimeout(15000);
-  await page.goto(site);
-  assert.equal(await page.locator("[data-concept]").count(), 1100);
+  const disk = site.startsWith("file:");
+  if (disk) {
+    await page.route(/^https?:/, route => {
+      issues.push(["network while offline", route.request().url()]);
+      return route.abort();
+    });
+  }
+  await page.goto(disk ? new URL("index.html", site).href : site);
+  assert.equal(await page.locator("[data-concept]").count(), 1200);
   await layout("home");
-  if (width === 390) await checkDownload(page, site);
+  if (disk) assert.equal(await page.locator("a[download]").count(), 0);
+  else if (width === 390) await checkDownload(page, site);
   if (js) await page.locator("#find").fill("cofinite");
   const link = page.locator('a[href$="#cofinite-matching"]');
   assert(await link.isVisible());
@@ -64,13 +77,13 @@ async function checkView(browser, site, width, js) {
   await page.waitForURL("**/curriculum.html");
   // Volume I has the same list structure as the other books without data-terms.
   const items = "[data-lessons] ol > li";
-  assert.equal(await page.locator(items).count(), 1100);
+  assert.equal(await page.locator(items).count(), 1200);
   if (js) {
     const filter = page.locator("#lesson-find");
     const results = page.locator(items + ":visible");
     await filter.fill("grand-unified-no-match");
     assert.equal(await results.count(), 0);
-    for (const n of ["1","100","101","500","999","1000","1001","1099","1100"]) {
+    for (const n of ["1","100","101","500","999","1000","1001","1099","1101","1199","1200","1100"]) {
       await filter.fill(n);
       assert(await results.count() >= 1, n);
     }
@@ -81,7 +94,7 @@ async function checkView(browser, site, width, js) {
   assert(await finale.isVisible());
   await finale.press("Enter");
   await page.waitForURL("**/workshop-defend-the-probes.html");
-  await layout("final workshop");
+  await layout("seminar workshop");
   assert.match(await page.locator("h1").innerText(), /two primes/i);
   await page.locator("details.compare summary").press("Enter");
   if (js) {
@@ -92,6 +105,36 @@ async function checkView(browser, site, width, js) {
   } else {
     assert.match(await page.locator(".static-answer").innerText(), /Candidates 1.*Sealed/);
   }
+  await page.locator('main a[href="the-second-input.html"]').press("Enter");
+  await page.waitForURL("**/the-second-input.html");
+  assert.match(await page.locator("h1").innerText(), /which vector/i);
+  await layout("first Recovery problem");
+  await page.locator('a[href="recovery-book.html#unit-111"]').press("Enter");
+  await page.waitForURL("**/recovery-book.html#unit-111");
+  await layout("Recovery placement");
+  for (const refresher of ["minus-in-characteristic-two", "one-proof-for-every-integer-trace",
+                           "workshop-defend-the-probes"]) {
+    assert(await page.locator('main a[href="' + refresher + '.html"]').isVisible(), refresher);
+  }
+  await page.locator('a[href="workshop-what-traces-determine.html"]').last().press("Enter");
+  await page.waitForURL("**/workshop-what-traces-determine.html");
+  assert.match(await page.locator("h1").innerText(), /reconstruction theorem/i);
+  await page.locator("details.compare summary").press("Enter");
+  if (js) {
+    await page.locator(".lab select").last().selectOption("1");
+    assert.match(await page.locator(".lab output").innerText(), /Refuted.*fixed dimensions differ/);
+    await page.locator(".lab button").press("Enter");
+    assert.match(await page.locator(".lab output").innerText(), /Supported.*trivial/);
+  } else {
+    assert.match(await page.locator(".static-answer").innerText(), /Supported.*trivial/);
+  }
+  await page.locator("details.solution summary").press("Enter");
+  assert(await page.locator("details.solution p").first().isVisible());
+  await layout("reconstruction defense");
+  await page.locator('main a[href="the-second-input.html"]').press("Enter");
+  await page.waitForURL("**/the-second-input.html");
+  await page.locator('main a[href="workshop-defend-the-probes.html"]').press("Enter");
+  await page.waitForURL("**/workshop-defend-the-probes.html");
   await page.locator('main a[href="two-curves-one-archive.html"]').press("Enter");
   await page.waitForURL("**/two-curves-one-archive.html");
   await page.locator('main a[href="workshop-defend-the-quartic.html"]').press("Enter");
@@ -99,7 +142,7 @@ async function checkView(browser, site, width, js) {
   assert.match(await page.locator("h1").innerText(), /quartic/i);
   await layout("return to Volume X");
   assert.deepEqual(issues, []);
-  console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and workshop passed.");
+  console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and both defenses passed.");
   await page.close();
 }
 

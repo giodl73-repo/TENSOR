@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1162 · Which motions disappear in the residue field? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1162 · Frobenius at unramified primes</p>
+<h1>Which motions disappear in the residue field?</h1>
+<p>The primes 2 and 3 each have just one prime above them in the Gaussian integers. A prediction based on their equal orbit sizes gives identical local behavior. Test it using what happens to the residue of i.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#residue-action-kernel">Inertia as the kernel of reduction</a></p>
+<p>For a chosen prime P of the integers of L above p, write k(P) for the residue field. The <a href="concepts/book-frobenius-test.html#chosen-decomposition-group">decomposition group</a> acts on k(P). The kernel I(P) contains the elements that fix every residue. Use the residue-action theorem for finite Galois extensions, which says this map onto the residue Galois group is surjective.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="In the middle row F is the field of p elements and k is k(P). The first row selects a subgroup. The second takes a quotient." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two possible losses</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">G</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D(P)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">preserve P</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D(P)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Gal(k/F)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">I(P)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">identity</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">reduce</text>
+</svg>
+<figcaption>In the middle row F is the field of p elements and k is k(P). The first row selects a subgroup. The second takes a quotient.</figcaption>
+</figure>
+<h2>How many elements lift the power map?</h2>
+<p class="math" data-tex-display="D(P)/I(P)\simeq\operatorname{Gal}(k(P)/\mathbf F_p)" style="--fit:8.15cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>I</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>≃</mo><mi mathvariant="normal">Gal</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi mathvariant="bold">F</mi><mi>p</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(P)/I(P)\simeq\operatorname{Gal}(k(P)/\mathbf F_p)</annotation></semantics></math></span></p>
+<p>At 3 compute i³ in the residue field. At 2 use the prime generated by 1 + i, where i becomes 1. Decide whether conjugation acts as the identity in each residue field. How many elements of D(P) give the residue map x ↦ xᵖ?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At 3 the field has nine elements and i³ = −i differs from i. Conjugation sends i to −i and fixes the base field. It is the unique lift of cubing. Inertia has size one.</p>
+<p>At 2 we have (1 + i)² = 2i, so (2) is the square of the prime ideal (1 + i). The residue field has two elements. Both automorphisms fix every residue and both lift squaring. Inertia has size two. In general two lifts of the same residue automorphism differ by an element of inertia.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The residue power map is arithmetic Frobenius. At an unramified prime it determines one element of the chosen decomposition group." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same stabilizer, different kernels</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">D size</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">I size</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">lifts</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The residue power map is arithmetic Frobenius. At an unramified prime it determines one element of the chosen decomposition group.</figcaption>
+</figure>
+</details>
+<p class="reason">For a ramified prime the coset is still defined. To make a lift act without ambiguity we will eventually restrict to the vectors that inertia fixes.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Return to a prime above 5 in ℚ(i). Its residue field also has trivial Galois group over its base. Determine D, I and the number of lifts. Is trivial residue action enough to diagnose ramification?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A kernel can only be as large as its source. Check which automorphisms preserve the chosen prime.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here D contains only the identity. Hence I is trivial and there is one lift of the identity residue action. The prime is unramified. At 2 the residue Galois group was also trivial, yet I had size two.</p>
+<p class="answer-note">For number fields, unramified means trivial inertia. It does not require the full decomposition group to be trivial, as the example at 3 shows.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=4">Andrew Sutherland · Galois extensions and the Artin map, decomposition and inertia</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a></p>
+
+<div class="book-links">
+<a href="inspect-the-prime-two.html">Review · 287 · What happens at the missing prime?</a>
+<a href="choose-the-prime-upstairs.html">Previous · 1161 · Why does a rational prime need a second label?</a>
+<a href="a-field-in-two-bits.html">Next · 1163 · How far does squaring move a field element?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

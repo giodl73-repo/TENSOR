@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1192 · Why can different chains give the same answer? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-11">Recovery path · 42 of 48</a>
+<a aria-label="Previous on the Recovery path · 1191 · What does semisimplification keep?" href="unpack-and-repack-the-layers.html#recovery-track">Previous · 1191</a>
+<a aria-label="Next on the Recovery path · 1193 · Where did the off-diagonal block go?" href="where-the-off-diagonal-goes.html#recovery-track">Next · 1193</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-120">Volume XII</a>
+<a href="curriculum.html#unit-120">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1192 · A reconstruction theorem with limits</p>
+<h1>Why can different chains give the same answer?</h1>
+<p>Two examiners trace different chains through the same device. Their final quotients are different. Show that both are correct by locating the missing quotient one step earlier in the other examiner’s chain.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-semisimple-recovery.html#jordan-holder-diamond">Jordan–Hölder comparison</a></p>
+<p>Use T(x, y, z) = (x + y, y, −z) over the complex numbers. The <a href="concepts/book-semisimple-recovery.html#semisimplification-of-action">semisimplification</a> is built from the simple quotients. Let A be the plane z = 0 and B the plane y = 0. Each is invariant of codimension one. Their intersection C is the x axis.</p>
+<figure>
+<svg viewBox="0 0 400 314" role="img" aria-label="Each downward edge means the upper space modulo the lower space. Compare V/A with B/C, then V/B with A/C." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways down from V</text>
+<line x1="200" y1="73" x2="86" y2="158" stroke="#08614e" stroke-width="3"/>
+<line x1="314" y1="158" x2="200" y2="243" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="73" x2="314" y2="158" stroke="#a44320" stroke-width="3"/>
+<line x1="86" y1="158" x2="200" y2="243" stroke="#a44320" stroke-width="3"/>
+<rect x="143" y="52" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="200" y="80" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">V</text>
+<rect x="29" y="137" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="86" y="165" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">A</text>
+<rect x="257" y="137" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="314" y="165" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">B</text>
+<rect x="143" y="222" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="200" y="250" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">C</text>
+<text x="200" y="294" font-size="16" fill="#133830" text-anchor="middle">Parallel edges compare quotients</text>
+</svg>
+<figcaption>Each downward edge means the upper space modulo the lower space. Compare V/A with B/C, then V/B with A/C.</figcaption>
+</figure>
+<h2>Why do the two top factors exchange places?</h2>
+<p class="math" data-tex-display="A/(A\cap B)\simeq V/B" style="--fit:12.63cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>≃</mo><mi>V</mi><mi mathvariant="normal">/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A/(A\cap B)\simeq V/B</annotation></semantics></math></span></p>
+<p>Identify the maps from A to V/B and from B to V/A. Find their kernels in this example. Why must the maps be onto for any two distinct maximal proper submodules?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Here V/B and A/C both record y and are trivial. V/A and B/C both record z and have the sign action. The common lower part C contributes one trivial line. Both lists have the same factors with different orders.</p>
+<p>In general two distinct maximal submodules satisfy A + B = V because their sum strictly contains A. The quotient map onto V/B restricted to A is therefore surjective and has kernel C. Interchanging A and B proves the second identification.</p>
+<p>For an induction on dimension, compare the penultimate terms of two series. If they agree, apply induction there. Otherwise take any composition series of C and extend it through A and through B. Induction inside A and B compares those extensions with the original lower chains. The two displayed identifications match what is left. The zero space begins the induction.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="The factor above C on one side is the top factor on the other. Each occurrence is counted, even when two copies have the same type." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Quotients read from the bottom</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Through A</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="138.67" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="259.33" y="70" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="318.17" y="96" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">sign</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Through B</text>
+<rect x="18" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="138.67" y="152" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="197.5" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">sign</text>
+<rect x="259.33" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="318.17" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The factor above C on one side is the top factor on the other. Each occurrence is counted, even when two copies have the same type.</figcaption>
+</figure>
+</details>
+<p class="reason">This proves the finite-dimensional case of Jordan–Hölder and explains why the direct sum of the simple layers is well defined up to isomorphism. Next we verify one invariant of that sum in Lean.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the field of two elements take the identity action on a plane. List all possible middle lines in a composition series and count the distinct isomorphism types of resulting direct sums. Does Jordan–Hölder identify the actual middle lines?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Each line contains exactly one nonzero vector. Order the possible chains by that vector.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The three lines are spanned by (1, 0), (0, 1) and (1, 1). Each series has two trivial factors. All three resulting direct sums have the same isomorphism type. The actual subspaces in the plane remain different.</p>
+<p class="answer-note">Jordan–Hölder makes the list of simple factors independent of the chain. It does not provide a unique chain or a preferred basis in any factor.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a></p>
+
+<div class="book-links">
+
+<a href="unpack-and-repack-the-layers.html">Previous · 1191 · What does semisimplification keep?</a>
+<a href="where-the-off-diagonal-goes.html">Next · 1193 · Where did the off-diagonal block go?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

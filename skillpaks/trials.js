@@ -220,5 +220,45 @@ const trials = [
     "Multiply the first two ratios to get V. Apply the sign to the new calibration.",
     "Identify d among 1, −11, 5 and −55. Explain what makes the first two measurements sufficient. Which question types separate this d from 1? Give their combined Dirichlet density among all primes and state your theorem input.",
     "P is positive and U is negative. Both bits are one, giving d = −55. V is negative, so the forecast is +34. The two independent ratios recover both bits. U and V separate this label from 1, while parity does not. Each calibrated type occupies 110 of 1,760 unit classes modulo 5,060. The general theorem on primes in progressions gives combined Dirichlet density 1/8. This identification is limited to the four candidates."
+  ],
+  [
+    "Slanted gate",
+    "The hidden motion",
+    "Prove a formula for every step and separate two actions with the same traces.",
+    "Over the rationals, S(x, y) = (x + 3y, y). What first coordinate does S⁴ give on (0, 1)?",
+    12,
+    "Check the height after each step.",
+    "Give a proof for every natural exponent. Compare all power traces with the identity, then exhibit an obstruction to a change of basis. What changes over the field of three elements?",
+    "At n = 0 the formula (x + 3ny, y) gives the input. Applying S adds another 3y and proves the next case. The diagonal stays (1, 1), just as for I. The vector (0, 1) moves at step one, and 3y = 0 leaves only the horizontal line fixed over the rationals. The identity fixes the whole plane. Over the field of three elements the coefficient 3 vanishes, so S itself becomes the identity."
+  ],
+  [
+    "Amphitheater",
+    "The nine seats",
+    "Recover a permutation representation by counting seats fixed by each symmetry.",
+    "Seat one guest at each ordered pair of vertices of a triangle, allowing repeats. S₃ acts on both coordinates together. How many standard planes occur in the complex permutation action?",
+    3,
+    "Square the number of fixed vertices for each symmetry. Pair that row with (2, 0, −1).",
+    "Find the two line multiplicities as well. Explain why projections can be averaged to split this action over the complex numbers. Which step fails in characteristic three?",
+    "The seat row is (9, 1, 0). With class weights (1, 3, 2) the plane occurs 18/6 = 3 times, the trivial line 12/6 = 2 times and the sign line 6/6 = 1 time. Together these give nine dimensions. Average the six conjugates of a projection onto an invariant subspace. They all fix the subspace, and reindexing shows that the average commutes with the action. Its kernel is an invariant complement. Division by six fails in characteristic three."
+  ],
+  [
+    "Signal towers",
+    "One lamp per class",
+    "Decide when prime readings fill a character table on a common quotient.",
+    "For X³ − X − 1, assume the known S₃ splitting field. At 59, 7 and 13 the cubic has respectively three, one and zero roots modulo the prime. A complex character of S₃ reads 11, 1 and −4 there. How many standard planes does it contain?",
+    5,
+    "All three primes are unramified. Identify the cycle types, then use the class weights.",
+    "Recover the full decomposition. If the last lamp went dark, exhibit a different character agreeing with the first two readings. Why could excluding finitely many primes never extinguish the entire last class?",
+    "The three classes are identity, swap and turn. The plane multiplicity is (22 + 8)/6 = 5. The line multiplicities are (11 + 3 − 8)/6 = 1 and (11 − 3 − 8)/6 = 0. Replace one plane by a trivial line and a sign line. This preserves 11 and 1 and changes −4 to −1. Chebotarev for this finite Galois extension gives the turns density 2/6. Removing finitely many primes leaves a witness, with no promised small bound."
+  ],
+  [
+    "Ruby academy",
+    "The field changes",
+    "Test a proposed reconstruction after changing the field and the splitting assumption.",
+    "Use the field of three elements. The gate’s old shear with coefficient 3 became the identity. Replace 3 by 1, giving S(x, y) = (x + y, y). How many vectors does S move?",
+    6,
+    "Each fixed vector has height zero. Count the possible first coordinates. Subtract the fixed count from the size of the plane.",
+    "Regard S and I as actions of a cyclic group of order three. Prove their traces agree on the whole group and show why the extension does not split. Give a valid replacement for the false conclusion. Identify what the checked trace lemma in lesson 1193 proves.",
+    "Three steps add 3y = 0. Every power has diagonal (1, 1) and trace 2. The identity fixes nine vectors, while S fixes three and moves six. No lift (a, 1) of the fixed quotient generator is fixed, so no equivariant section exists. Both actions have two trivial composition factors and the same semisimplification. The checked block trace lemma over the integers adds the diagonal contributions independently of the upper block. Reducing that identity modulo three explains the equal traces. The factors here follow from the invariant line and quotient."
   ]
 ];

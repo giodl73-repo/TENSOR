@@ -9,6 +9,24 @@ point count. An instructor can teach from the extracted folder. Use Python
 beyond a current web browser. The [license](LICENSE.md) distinguishes original
 course content, software and external readings.
 
+## Volume XII local verification
+
+The [writing wave](context/waves/2027-01-01-volume-xii/WAVE.md)
+starts at `faf067c5b7292c21a90e3fb2d020a2c1842484a8`.
+The [published edition](https://giodl73-repo.github.io/TENSOR/) still
+ends at 1100. The results below describe this checkout. The earlier
+acceptance records remain below for their respective editions.
+
+| Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
+| --- | --- | --- | --- |
+| Teach the full volume | Run [each unit check](context/waves/2027-01-01-volume-xii/pulses/02-recovery.md) from 111 through 120, then the full course checks. | Ten worked examples per unit, reviewed lessons, a fresh workshop and mean at least 29/32 across the volume. | All 100 passed, with a mean of 30.27/32 and minimum 28. All 1,200 examples passed. Thirteen deliberately damaged inputs were rejected. |
+| Read and experiment | Follow the [book](recovery-book.html) and the [short path](recovery-path.html) with and without scripts. Check the diagrams and A4 output. | The exercises can be used by keyboard and the initial case also works on paper. | The new units passed 1,290 control states. The complete course passed 17,546. All 251 A4 sheets from the 100 new lessons were within bounds. |
+| Check the mathematics | Compile with [Lean 4.34.1](context/waves/2027-01-01-volume-xii/pulses/02-recovery.md#proof-and-source-checks). Compare both pinned reading sets separately. | Check all excerpts and dependencies, plus the sign, height and missing-class controls. | Lean accepted 69 student proofs and 30 instructor checks, and rejected all three false claims. The source checks covered 114 gln links and 343 openai/math readings. External proof review remains open. |
+| Grade a new case | Print [Defend the reconstruction](output/pdf/defend-the-reconstruction.pdf). Recompute each part with [the example checker](verify_examples.py). | Four sheets total 100 marks. Keep the key separate. | Labels, scores, margins and answer data passed. Pages 5–8 contain the worked key. Independent marking remains open. |
+| Continue a saved character | Run the [campaign tests](context/waves/2027-01-01-volume-xii/pulses/03-skillpaks.md) with two old saves and a new character. | Keep earlier awards and add one stripe per defended Red level. | Levels 20 and 24 resumed at 21 and 25. All 84 SkillPaks and 28 trials passed with four Red stripes and 2,800 XP. |
+| Read from disk and from the local site | [Build twice, extract and test](context/waves/2027-01-01-volume-xii/pulses/04-edition.md#local-edition). Rebuild the earlier archives at their pinned revisions. | A complete offline reading path and a matching staged download. | Both 1,383-file sites matched. The 1,365-file ZIP passed disconnected navigation. The original 1,000- and 1,100-lesson downloads matched their recorded checksums. |
+| Keep reader identities | [Compare the two catalogs](context/waves/2027-01-01-volume-xii/pulses/04-edition.md#portable-edition) and load every item with the local reader. | Keep old IDs and sequence order. | All 2,321 previous IDs and 121 sequences survived. All 2,533 works and 10,320 asset bindings passed. Physical device testing remains open. |
+
 ## Volume XI verification
 
 Start with [the Volume XI release record](context/waves/2027-01-01-volume-xi/WAVE.md) for the exact input, environment, commands and remaining evidence. The first ten books retain their original acceptance evidence below.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1146 · What does equality of class functions buy us? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-6">Recovery path · 23 of 48</a>
+<a aria-label="Previous on the Recovery path · 1144 · Can two rows force a third?" href="a-missing-row-in-three-slots.html#recovery-track">Previous · 1144</a>
+<a aria-label="Next on the Recovery path · 1148 · When do equal traces force the same action?" href="the-complex-reconstruction-theorem.html#recovery-track">Next · 1148</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-115">Volume XII</a>
+<a href="curriculum.html#unit-115">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1146 · Reconstruction from characters</p>
+<h1>What does equality of class functions buy us?</h1>
+<p>Two teams agree on every class value and still disagree on a multiplicity. Should you inspect the group matrices again? First isolate everything that a computed pairing depends on, including the data that must be kept common.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangle-character.html#lean-pairing-congruence">Substitution inside a weighted sum</a></p>
+<p>Use a list of class labels K with functions <code>size</code>, <code>probe</code> and <code>value</code> sending each label to an integer. This example matches the real integer rows in the <a href="concepts/book-triangle-character.html#triangle-multiplicity-test">replacement calculation</a>. For a complex character the fixed probe would include conjugation. Lean checks the integer numerator.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The same list controls which labels are visited and how often. Only the final function changes." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The common inputs</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">label k</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w(k)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">same size</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">label k</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">p(k)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">same probe</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">f(k)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">g(k)</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">agreement</text>
+</svg>
+<figcaption>The same list controls which labels are visited and how often. Only the final function changes.</figcaption>
+</figure>
+<h2>Which equality can replace every value at once?</h2>
+<p class="math" data-tex-display="(\forall k,\ f(k)=g(k))\ \Longrightarrow\ f=g" style="--fit:7.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>k</mi><mo separator="true">,</mo><mtext> </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi>f</mi><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">(\forall k,\ f(k)=g(k))\ \Longrightarrow\ f=g</annotation></semantics></math></span></p>
+<p>Try proving the weighted equality by considering the empty list and then one more term. Can you avoid induction by first changing the form of the hypothesis? Would the shorter proof still work if a class were repeated?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The theorem <code>funext</code> turns the pointwise hypothesis <code>agree</code> into the equality <code>same : f = g</code>. Rewriting by <code>same</code> makes both sides of the goal identical, so no facts about integer sums are needed.</p>
+<p>For example, either version of the target (7, −1, 1) gives sign numerator 7 + 3 + 2 = 12. Repeating the swap label makes both answers 15. The proof survives the repetition because both computations now contain the same erroneous term.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The second row still satisfies the Lean conclusion. Its value divided by six is meaningless as a copy count for the stated group." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Agreement survives a bad list</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">list</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e, s, r</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">12</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e, s, s, r</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">15</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">15</text>
+</svg>
+<figcaption>The second row still satisfies the Lean conclusion. Its value divided by six is meaningless as a copy count for the stated group.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def weighted {K : Type} (classes : List K) (size probe value : K → Int) : Int :=
+  (classes.map (fun k =&gt; size k * probe k * value k)).sum
+
+theorem pair_equal {K : Type} (classes : List K) (size probe f g : K → Int)
+    (agree : ∀ k, f k = g k) :
+    weighted classes size probe f = weighted classes size probe g := by
+  have same : f = g := funext agree
+  rw [same]</code></pre>
+</details>
+<p class="reason">This proof transfers a result from one row to another. An independent theorem must explain why that result deserves to be called a multiplicity.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use f = (3, 1, 0) and g = (3, −1, 0). Give a probe for which the weighted totals agree despite the unequal rows, then a probe separating them. Which premise of the Lean theorem has failed?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Choose one probe vanishing on the swap class, then another nonzero there.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The plane probe gives 2·3 + 0 − 2·0 = 6 in both cases. The trivial probe gives 3 + 3 = 6 against f and 3 − 3 = 0 against g. The functions disagree on swaps, so the pointwise premise is missing.</p>
+<p class="answer-note">Equality against one probe gives a single scalar equation. Equality against a basis of probes is a stronger hypothesis and can be used to recover the row.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="three-boxes-six-elements.html">Review · 1139 · Can a three-entry table count six group elements?</a>
+<a href="the-seven-dimensional-report.html">Previous · 1145 · Which seven dimensions fit this report?</a>
+<a href="a-chair-for-every-group-element.html">Next · 1147 · Why does the plane appear twice?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

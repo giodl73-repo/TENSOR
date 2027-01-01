@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1173 · What should a function on the quotient ignore? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1173 · Chebotarev and finite-image recovery</p>
+<h1>What should a function on the quotient ignore?</h1>
+<p>A file stores a value separately for each of six labeled moves. Yet a prime record gives only a conjugacy class. Design a reader whose output survives a change of labels for every possible choice of the three stored integers.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#lean-class-reader">A conjugation-invariant lookup</a></p>
+<p>Use <code>Move</code> and <code>compose</code> from the triangle action and <code>ClassRow</code> from the weighted pairing. A <a href="concepts/book-symmetry-lab.html#class-function">class function</a> f satisfies f(hgh⁻¹) = f(g). Here <code>readClass</code> needs to dispatch a move to one of the fields <code>one</code>, <code>swap</code> or <code>cycle</code>.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Dashes denote unused positions. Each of the six input constructors occurs exactly once among the occupied cells." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The input names behind a row</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">slot</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">third</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">one</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">e</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">—</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">—</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">swap</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">s</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">rs</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">r²s</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">cycle</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">r</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">r²</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">—</text>
+</svg>
+<figcaption>Dashes denote unused positions. Each of the six input constructors occurs exactly once among the occupied cells.</figcaption>
+</figure>
+<h2>How much arithmetic is needed to prove invariance?</h2>
+<p class="math" data-tex-display="f(hgh^{-1})=f(g)" style="--fit:12.71cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>h</mi><mi>g</mi><msup><mi>h</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(hgh^{-1})=f(g)</annotation></semantics></math></span></p>
+<p>Take g = r and h = s. Which fields of the record are accessed before and after conjugation? Now suppose all the stored integers are variables. Can equality still follow by calculation alone?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Both r and srs⁻¹ = r² access the cycle field. More generally conjugation preserves cycle type. Lean first checks that <code>inverseMove</code> undoes each of the six moves on both sides. It then splits the two input moves in the conjugation identity, giving 36 pairs.</p>
+<p>In each case both sides select the same field of the same record. Reflexivity closes the goals without inspecting any of the field values. This proves class invariance for arbitrary integer entries, including triples that could never be characters.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The two lookup routes end at the same field. A test with all three entries equal would conceal a routing error." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A direct check</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">r</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">cycle</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">read</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">srs⁻¹</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">r²</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">simplify</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">r²</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">cycle</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">read</text>
+</svg>
+<figcaption>The two lookup routes end at the same field. A test with all three entries equal would conceal a routing error.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def readClass (v : ClassRow) : Move → Int
+  | .e =&gt; v.one
+  | .r | .rr =&gt; v.cycle
+  | .s | .rs | .rrs =&gt; v.swap
+
+def inverseMove : Move → Move
+  | .r =&gt; .rr
+  | .rr =&gt; .r
+  | g =&gt; g
+
+theorem inverse_move_check (g : Move) :
+    compose g (inverseMove g) = Move.e ∧ compose (inverseMove g) g = Move.e := by
+  cases g &lt;;&gt; constructor &lt;;&gt; rfl
+
+theorem class_invariant (v : ClassRow) (g h : Move) :
+    readClass v (compose (compose h g) (inverseMove h)) = readClass v g := by
+  cases g &lt;;&gt; cases h &lt;;&gt; rfl</code></pre>
+</details>
+<p class="reason">A class function can be checked on one representative per class. The next two questions are whether a suitable prime exists and whether it lies outside the primes where the reports are allowed to disagree.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Give one integer row defining a conjugation-invariant function that cannot be a complex character. Then give a function on the six names that fails conjugation invariance altogether. Supply an explicit witness for both failures.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Try a negative dimension for the first problem. Assign distinct values to the two turns for the second.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The row (−1, 0, 0) is class-invariant but a complex vector space cannot have dimension −1. For the second problem assign 1 at r and zero to all other moves. Conjugation by s takes r to r², where the value is zero.</p>
+<p class="answer-note">Invariance licenses a lookup by class. The separate tests for a character include the integer multiplicities and their signs.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="six-signs-and-one-law.html">Review · 1156 · How do we certify a list of six signs?</a>
+<a href="weight-a-class-of-primes.html">Previous · 1172 · Why should swaps appear half the time?</a>
+<a href="beyond-the-finite-exception-list.html">Next · 1174 · Can the exceptions swallow a whole class?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

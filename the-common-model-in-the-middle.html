@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1149 · Where does the change of coordinates live? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-115">Volume XII</a>
+<a href="curriculum.html#unit-115">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1149 · Reconstruction from characters</p>
+<h1>Where does the change of coordinates live?</h1>
+<p>The character calculation has finished. You have two packing lists and two maps into labeled boxes. Each map points toward the boxes. Which one must you run backward to take a vector from the first lab to the second?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangle-character.html#lean-match-multiplicities">Transport through a common multiplicity model</a></p>
+<p>Let I index the simple types. For m from I to the natural numbers, D(m) represents a chosen model with the indicated copies of each type. The <a href="concepts/book-triangle-character.html#finite-character-reconstruction">reconstruction proof</a> supplies equality of the counts. For this Lean step assume both identifications are given. A label l selects a unary operation, for example the action of a group element.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A type checker requires the middle identification before the inverse map can accept its input." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Match the copies</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">X</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D(m)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">u</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D(m)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">D(n)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">m equals n</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">D(n)</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Y</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">undo v</text>
+</svg>
+<figcaption>A type checker requires the middle identification before the inverse map can accept its input.</figcaption>
+</figure>
+<h2>How can the inverse respect the action?</h2>
+<p class="math" data-tex-display="F=v^{-1}u,\qquad F^{-1}=u^{-1}v" style="--fit:8.22cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>v</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>u</mi><mo separator="true">,</mo><mspace width="2em"/><msup><mi>F</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><msup><mi>u</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">F=v^{-1}u,\qquad F^{-1}=u^{-1}v</annotation></semantics></math></span></p>
+<p>Cancel the adjacent maps in both round trips. For a label l, move its operation across u and then across the inverse of v. Where do you use the fact that v hits every point of the model?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The composition u⁻¹vv⁻¹u simplifies to the identity on X using vv⁻¹ on the model. The reverse uses uu⁻¹. To commute v⁻¹ with an operation, write any model element z as v(v⁻¹z), apply the compatibility of v at v⁻¹z and cancel by v⁻¹.</p>
+<p>Lean first changes the two counts to one function using <code>funext</code> and <code>subst</code>. The structure <code>IsoOps</code> records both inverse identities and the law for each labeled operation. The field <code>respect</code> implements the calculation above. The final theorem packages the constructed data as an existence statement.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Read F downward. The lower-right entry also equals the result of applying the Y operation to Fx. The same F works for all labels." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">One label at a time</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a(l,x)</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">act on X</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Fx</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">F(a(l,x))</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">act on Y</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Read F downward. The lower-right entry also equals the result of applying the Y operation to Fx. The same F works for all labels.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>structure IsoOps {X Y L : Type} (a : L → X → X) (b : L → Y → Y) where
+  toMap : X → Y
+  undo : Y → X
+  left : ∀ x, undo (toMap x) = x
+  right : ∀ y, toMap (undo y) = y
+  respect : ∀ l x, toMap (a l x) = b l (toMap x)
+
+def matchCopies {I X Y L : Type} {a : L → X → X} {b : L → Y → Y}
+    (D : (I → Nat) → Type) (op : ∀ m, L → D m → D m)
+    (m n : I → Nat) (same : ∀ i, m i = n i)
+    (u : IsoOps a (op m)) (v : IsoOps b (op n)) : IsoOps a b := by
+  have e : m = n := funext same
+  subst n
+  exact {
+    toMap := fun x =&gt; v.undo (u.toMap x)
+    undo := fun y =&gt; u.undo (v.toMap y)
+    left := by intro x; rw [v.right, u.left]
+    right := by intro y; rw [u.right, v.left]
+    respect := by
+      intro l x
+      rw [u.respect]
+      have t := v.respect l (v.undo (u.toMap x))
+      rw [v.right] at t
+      rw [← t, v.left]
+  }
+
+theorem isomorphic_of_counts {I X Y L : Type} {a : L → X → X} {b : L → Y → Y}
+    (D : (I → Nat) → Type) (op : ∀ m, L → D m → D m)
+    (m n : I → Nat) (same : ∀ i, m i = n i)
+    (u : IsoOps a (op m)) (v : IsoOps b (op n)) : Nonempty (IsoOps a b) :=
+  ⟨matchCopies D op m n same u v⟩</code></pre>
+</details>
+<p class="reason">The Lean model certifies bijections preserving specified unary operations. For the representation theorem we separately use that the chosen identifications are linear and that inverses and compositions of linear isomorphisms are linear.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Both models consist of two copies of the same complex line. Use u(x, y) = (x + y, y) and v(x, y) = (x, x + y). Find F and its inverse. Check the round trip on (2, 3). Why do these identifications respect an action by the same scalar on both copies?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve v(p, q) = u(x, y) for p and q. Then solve for x and y in terms of p and q.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The forward map gives (p, q) = (x + y, −x), so the inverse gives (−q, p + q). Thus (2, 3) goes to (5, −2) and back to (2, 3). Every linear map here commutes with a common scalar on the two coordinates.</p>
+<p class="answer-note">Mixing the coordinates of distinct simple types requires a separate compatibility check. The counts by themselves do not supply the input maps u and v.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="same-data-same-probes.html">Review · 1146 · What does equality of class functions buy us?</a>
+<a href="the-complex-reconstruction-theorem.html">Previous · 1148 · When do equal traces force the same action?</a>
+<a href="workshop-a-subgroup-in-the-dark.html">Next · 1150 · Workshop · Predict the quiet channels</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

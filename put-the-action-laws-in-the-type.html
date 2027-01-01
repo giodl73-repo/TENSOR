@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1113 · What must a move button promise? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-3">Recovery path · 10 of 48</a>
+<a aria-label="Previous on the Recovery path · 1111 · What would a negative step mean?" href="negative-steps-on-the-plane.html#recovery-track">Previous · 1111</a>
+<a aria-label="Next on the Recovery path · 1117 · Can tilting a line remove the shear?" href="tilt-the-lift.html#recovery-track">Next · 1117</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1113 · Submodules and extensions</p>
+<h1>What must a move button promise?</h1>
+<p>Two proposed programs supply the same move button. One comes with a theorem that reversal always works. Read a Lean structure closely enough to decide whether a separate inverse field is needed.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#lean-integer-action">Bundling an action with its laws</a></p>
+<p>In the <a href="concepts/book-identity-shear.html#lean-shear-pair">integer pair</a> model, <code>move a</code> adds a copies of the height. A structure lists named fields. The notation <code>∀</code> asks for the field’s assertion for every indicated input. Here <code>IntegerAction X</code> asks for an action on a type X. It does not require a vector space or linearity.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two rows store proofs. An incorrect implementation prevents completion of the record." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The three fields</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">job</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">run</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">move by a</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">zero</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="18" fill="#133830" text-anchor="middle">keep v at step 0</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">add</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="17" fill="#133830" text-anchor="middle">compose two moves</text>
+</svg>
+<figcaption>The last two rows store proofs. An incorrect implementation prevents completion of the record.</figcaption>
+</figure>
+<h2>Where is the inverse law?</h2>
+<p class="math" data-tex-display="\rho(-a)(\rho(a)v)=\rho(0)v" style="--fit:9.16cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ρ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\rho(-a)(\rho(a)v)=\rho(0)v</annotation></semantics></math></span></p>
+<p>Use the <a href="concepts/book-triangular-extensions.html#integer-generator-action">addition law</a> backward. Identify the arguments to <code>add</code> for the expression on the left. In the code below, work out why <code>move_add</code> needs commutativity of integer addition.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Use <code>add</code> at −a, a and v. Reversing the equality collapses the nested run to the move at −a + a. This is zero, so <code>zero</code> finishes. Swapping the two integers proves the opposite order.</p>
+<p>For <code>move_add</code>, the left side expands the product (a + b)y into ay + by. The right side adds by first and ay second. The simplifier uses the supplied addition rules to put these terms into a common order. The record can now reuse the checked theorem in the <code>add</code> field.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The first component changes twice. No inverse operation was stored as a separate field." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Watch the order</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(1, 3)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(7, 3)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">move by 2</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(7, 3)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(1, 3)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">move by −2</text>
+</svg>
+<figcaption>The first component changes twice. No inverse operation was stored as a separate field.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>structure IntegerAction (X : Type) where
+  run : Int → X → X
+  zero : ∀ v, run 0 v = v
+  add : ∀ a b v, run (a + b) v = run a (run b v)
+
+def move (a : Int) (v : Vector) : Vector := (v.1 + a * v.2, v.2)
+
+theorem move_add (a b : Int) (v : Vector) :
+    move (a + b) v = move a (move b v) := by
+  simp [move, Int.add_mul, Int.add_comm, Int.add_left_comm]
+
+def shearAction : IntegerAction Vector where
+  run := move
+  zero := by
+    intro v
+    simp [move]
+  add := move_add</code></pre>
+</details>
+<p class="reason">The record verifies an action on a type. To learn which information the action preserves, we will project a pair to a simpler type and check compatibility.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose <code>run a v</code> always returns (0, 0), even for a = 0. Which proof field can still be supplied? Exhibit the first input that blocks the other one.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>A second constant move also returns zero. Test the identity law away from the origin.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The addition law holds because both its sides always return (0, 0). The zero law fails at (1, 0) because the proposed move at zero erases the first coordinate. The structure cannot be completed.</p>
+<p class="answer-note">Writing down both laws makes an otherwise plausible constant implementation fail in one identifiable place. A proof about an action on pairs still needs a separate argument if a claim requires linearity.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="inducting-over-the-machine.html">Review · 1106 · What is Lean still waiting for?</a>
+<a href="a-line-for-every-instruction.html">Previous · 1112 · Can a line move without leaving itself?</a>
+<a href="forget-the-horizontal-coordinate.html">Next · 1114 · Can you move an entire row at once?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

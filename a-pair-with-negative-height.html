@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1103 · Can your program move left? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-1">Recovery path · 3 of 48</a>
+<a aria-label="Previous on the Recovery path · 1102 · How far does one column travel?" href="footsteps-of-a-column.html#recovery-track">Previous · 1102</a>
+<a aria-label="Next on the Recovery path · 1104 · How do we prove the next step?" href="a-shear-at-every-step.html#recovery-track">Next · 1104</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-111">Volume XII</a>
+<a href="curriculum.html#unit-111">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1103 · The identity and the shear</p>
+<h1>Can your program move left?</h1>
+<p>A program meant to model the orbit at height −3 refuses its first input. Before changing the arithmetic, decide what a vector is allowed to contain. By the end you will have a theorem that checks a complete step.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-identity-shear.html#lean-shear-pair">A pair of integers in Lean</a></p>
+<p>Earlier we saw a <a href="concepts/book-local-predicates.html#signed-count-type">sign disappear in natural-number subtraction</a>. A step count can use <code>Nat</code>. A coordinate must also allow negative values. In the companion file <code>abbrev Vector := Int × Int</code> lets us write <code>Vector</code> wherever Lean expects this pair type. A function definition uses <code>:=</code> to give the computation.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The dot in v.2 selects the second entry. It does not multiply v by two." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the two projections</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(2, −3)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">first entry</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">(2, −3)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−3</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">second entry</text>
+</svg>
+<figcaption>The dot in v.2 selects the second entry. It does not multiply v by two.</figcaption>
+</figure>
+<h2>Which component must be reused?</h2>
+<p class="math" data-tex-display="(2,-3)\longmapsto(2+(-3),-3)" style="--fit:7.52cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>⟼</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2,-3)\longmapsto(2+(-3),-3)</annotation></semantics></math></span></p>
+<p>Write a definition named <code>shear</code> with input <code>(v : Vector)</code> and result type <code>Vector</code>. Predict the output and the type of <code>(shear (2, -3)).2</code>. Then compare your definition with the checked version below.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The output is (−1, −3). Projecting its second component gives −3 of type <code>Int</code>. Lean infers the types of the two numerals from the input type of <code>shear</code>.</p>
+<p>The proposition following <code>signed_input</code> equates two pairs. The tactic <code>decide</code> runs a decision procedure for this closed equality. Save the companion file, run <code>lean Recovery.lean</code> and try <code>#eval shear (2, -3)</code> inside the namespace.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Replacing the second component by the new first coordinate loses the invariant height. Checking the first component alone would miss the error." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two tempting definitions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">output</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">correct</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="15" fill="#08614e" text-anchor="middle" font-weight="650">updated twice</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−1</text>
+</svg>
+<figcaption>Replacing the second component by the new first coordinate loses the invariant height. Checking the first component alone would miss the error.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>abbrev Vector := Int × Int
+
+def shear (v : Vector) : Vector := (v.1 + v.2, v.2)
+
+theorem signed_input : shear (2, -3) = (-1, -3) := by decide</code></pre>
+</details>
+<p class="reason">The calculation certifies one signed input. The next argument replaces both coordinates and the step count by variables.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Insert <code>example : shear (-5, 2) = (-3, 2) := by decide</code> in a copy of the file after the definition. Predict what changes if the proposed right side is (−3, −5). Which projection detects the error?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute both components from the old pair before comparing either result.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first statement succeeds because −5 + 2 = −3 and the height stays 2. With (−3, −5) on the right, both first projections still give −3. The second projections give 2 and −5. The equality is false and the second check fails.</p>
+<p class="answer-note">A type error and a false equality require different repairs. A pair of signed integers can be well typed even when its value is wrong.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-minus-sign-lost-in-the-type.html">Review · 1071 · Where did the negative trace go?</a>
+<a href="footsteps-of-a-column.html">Previous · 1102 · How far does one column travel?</a>
+<a href="a-shear-at-every-step.html">Next · 1104 · How do we prove the next step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

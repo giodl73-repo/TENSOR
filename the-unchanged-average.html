@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1125 · Why does a translated average stay put? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1125 · Averaging over a finite group</p>
+<h1>Why does a translated average stay put?</h1>
+<p>A projection has survived averaging. Now the examiner chooses a symmetry h after the averaging is over. Prove that projecting before or after that choice gives the same answer, even if h fails to commute with your original P.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#equivariance-by-reindexing">Equivariance of the averaged projection</a></p>
+<p>Use the <a href="concepts/book-average-projection.html#projection-by-restriction">averaged projection</a> Q and write P[g] = gPg⁻¹. Think of the summands as a list indexed by G. Different indices can represent the same operator. Keep all occurrences. The proof is about the index list.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="For a cyclic group of order three the labels rotate. The same reordering principle works in groups where multiplication depends on order." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Left multiplication by r</text>
+<line x1="122" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="190.71" y1="183.3" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="198.48" y1="177.12" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="268.71" y1="183.3" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="276.48" y1="177.12" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="126.71" y1="178.18" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="131.99" y1="186.59" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">e</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">e</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r²</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r²</text>
+</svg>
+<figcaption>For a cyclic group of order three the labels rotate. The same reordering principle works in groups where multiplication depends on order.</figcaption>
+</figure>
+<h2>Which inverse belongs on the right?</h2>
+<p class="math" data-tex-display="h(gPg^{-1})h^{-1}=(hg)P(hg)^{-1}" style="--fit:7.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>g</mi><mi>P</mi><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><msup><mi>h</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mo stretchy="false">(</mo><mi>h</mi><mi>g</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mi>g</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h(gPg^{-1})h^{-1}=(hg)P(hg)^{-1}</annotation></semantics></math></span></p>
+<p>Expand (hg)⁻¹ in the correct order. Then use the <a href="concepts/book-average-projection.html#left-translation-inverse">translation inverse</a> to count how many times each index occurs in the new list.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The inverse of hg is g⁻¹h⁻¹. Thus hP[g]h⁻¹ = P[hg]. For each k there is exactly one g with hg = k, namely h⁻¹k. The conjugated sum has one copy for each of the original indices. The scalar 1/m is unchanged, so hQh⁻¹ = Q.</p>
+<p>Multiply on the right by h to obtain hQ = Qh. For a vector in the kernel, Q(hv) = h(Qv) = 0. Thus the kernel is stable under every element, including the examiner’s choice.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="The vertical arrows apply Q. If Qv is zero, the bottom right must also be zero. This is how commutation protects the kernel." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Projection before or after h</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">hv</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">apply h</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Qv</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Q(hv)</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">apply h</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>The vertical arrows apply Q. If Qv is zero, the bottom right must also be zero. This is how commutation protects the kernel.</figcaption>
+</figure>
+<div class="lab">
+<h3>Preserve the line or preserve the action?</h3>
+<p>Weight the first drop by w/4 and the second by the remaining fraction. At nonzero height, find the weight for which processing the reflection first makes no difference.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Numerator w<select>
+<option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option>
+</select></label>
+<label>Height<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Gap 1. Order matters.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Gap 1. Order matters." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Weighted drops</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Q after R</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">1.5</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">R after Q</text>
+<line x1="165" y1="189.5" x2="217.33333333333334" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="224.33333333333334" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0.5</text>
+</svg>
+<figcaption>The input has first coordinate zero. The two bars record the final first coordinate in opposite orders.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The argument reorders a sum without changing any multiplicities. In Lean we can test that step independently from the action laws.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Return to the two drops P(x, y) = (x, 0) and P′(x, y) = (x + 2y, 0) for R(x, y) = (x + 2y, −y). Put weight 3/4 on P and 1/4 on P′. Does the result project? Does it commute with R? Give a deciding input.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Evaluate the weighted map on (0, 1) and on R(0, 1). The weighted output always lies on the floor.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The result is Q′(x, y) = (x + y/2, 0). It projects because it fixes W and lands in W. At (0, 1), RQ′ gives (1/2, 0), while Q′R gives (3/2, 0). Commutation fails.</p>
+<p class="answer-note">The weights survive the range test but change when a reflection exchanges the two labels. Equal weights protect the average against this exchange.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="the-action-on-maps.html">Review · 376 · How does a group move a linear map?</a>
+<a href="keep-the-target-fixed.html">Previous · 1124 · Why is the average still a projection?</a>
+<a href="the-list-must-come-back.html">Next · 1126 · What exactly does a reindexing proof consume?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (w,y) {
+  const t=2*(1-w/4),qr=2*y-t*y,rq=t*y;
+  return {message:"Gap "+experiment.signed(qr-rq)+". "+(y===0?"Try a nonzero height.":qr===rq?"Both orders agree.":"Order matters."),svg:experiment.bars("Weighted drops",[["Q after R",qr],["R after Q",rq]])};
+});
+</script>
+</body>
+</html>

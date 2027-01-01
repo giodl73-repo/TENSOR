@@ -327,7 +327,7 @@ VARIANTS = {
 
 def volume_for(lesson_number):
     """Map a lesson to the corresponding hundred-lesson volume."""
-    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI")[(lesson_number - 1) // 100]
+    return ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")[(lesson_number - 1) // 100]
 
 
 def teaching_routes(curriculum, numbers):
@@ -380,6 +380,10 @@ def teaching_routes(curriculum, numbers):
             related.append("synthesis-path")
         if 105 <= unit <= 110:
             related.append("synthesis-defense")
+        if 111 <= unit <= 115:
+            related.append("recovery-path")
+        if 116 <= unit <= 120:
+            related.append("recovery-defense")
         paths[name] = ("What this field contributes", entry["field"], tuple(related))
         guides[name] = [
             ("Start here", entry["first"]), ("Work through the change", entry["middle"]),
@@ -424,6 +428,21 @@ def teaching_routes(curriculum, numbers):
                  "statement, compare tensor measurements and defend the four-curve reconstruction.",
         "stops": synthesis["stops"][6:],
     }
+    recovery = units["recovery_path"]
+    if len(recovery["stops"]) != 12:
+        raise ValueError("Review the two FOLIO checklists for the Recovery path")
+    checklist["recovery_path"] = {
+        **recovery, "title": "The Recovery path I · What traces forget",
+        "intro": "Stops 1–6. Separate two actions with identical traces, then rebuild a triangle "
+                 "action by averaging. Continue with The Recovery path II for stops 7–12.",
+        "stops": recovery["stops"][:6],
+    }
+    checklist["recovery_defense"] = {
+        **recovery, "id": "recovery-defense", "title": "The Recovery path II · What primes reveal",
+        "intro": "Stops 7–12. Use the triangle characters from The Recovery path I to turn prime "
+                 "readings into a comparison theorem. Defend its assumptions under a change of field.",
+        "stops": recovery["stops"][6:],
+    }
     short_paths = [
         ("path", "tensor", 231,
          ("tensor", "tensor-rank-lab", "tensor-frames", "network-lab",
@@ -452,7 +471,13 @@ def teaching_routes(curriculum, numbers):
          ("research-path", "grand-seminar", "marked-line", "trace-descent", "twist-frequencies", "synthesis-defense")),
         ("synthesis_defense", "tensor", 1051,
          ("synthesis-path", "mellin-windows", "tensor-placements", "common-maps",
-          "local-predicates", "global-witnesses", "four-twists")),
+          "local-predicates", "global-witnesses", "four-twists", "recovery-path")),
+        ("recovery_path", "orbits", 1101,
+         ("synthesis-defense", "identity-shear", "triangular-extensions", "average-projection",
+          "character-multiplicity", "triangle-character", "recovery-defense")),
+        ("recovery_defense", "roots", 1151,
+         ("recovery-path", "cubic-action", "frobenius-test", "class-recovery",
+          "modular-reflection", "semisimple-recovery")),
     ]
     for index, (key, motif, example, related) in enumerate(short_paths, 1):
         path = checklist[key]
@@ -463,7 +488,7 @@ def teaching_routes(curriculum, numbers):
         guides[name] = [
             (f'{i} · {stop["title"]}', stop["guide"] + " Read lessons " +
              ", ".join(str(n) for n in stop["lessons"]) + ". " + stop["prompt"])
-            for i, stop in enumerate(path["stops"], 7 if key == "synthesis_defense" else 1)]
+            for i, stop in enumerate(path["stops"], 7 if key.endswith("_defense") else 1)]
         answers[name] = [(stop["title"], stop["answer"]) for stop in path["stops"]]
         art[name] = motif
         route_examples[name] = by_number[example]

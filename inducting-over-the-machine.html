@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1106 · What is Lean still waiting for? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-2">Recovery path · 6 of 48</a>
+<a aria-label="Previous on the Recovery path · 1105 · Could the determinant rescue the trace?" href="every-trace-still-two.html#recovery-track">Previous · 1105</a>
+<a aria-label="Next on the Recovery path · 1108 · Can a change of axes hide the line?" href="change-the-labels-not-the-count.html#recovery-track">Next · 1108</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-111">Volume XII</a>
+<a href="curriculum.html#unit-111">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1106 · The identity and the shear</p>
+<h1>What is Lean still waiting for?</h1>
+<p>The on-paper proof says to take one more step. A Lean goal still contains a function named steps and no visible addition. Find the rewrite that exposes the arithmetic, then check the proof for every exponent.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-identity-shear.html#lean-iterate-rewrite">Rewriting an induction hypothesis inside a function</a></p>
+<p>Use the <a href="concepts/book-identity-shear.html#lean-shear-pair">signed pair</a> from 1103. In <code>steps f n v</code>, the map f acts on integer pairs, n has type <code>Nat</code> and v is the starting pair. The recursion returns v at zero and applies f once to the output for n at the successor. The vertical bars introduce the two cases.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The inner fⁿ v is exactly the expression the induction hypothesis describes. Leave the outer f in place." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unfold before rewriting</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">zero</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">v</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">return input</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">n + 1</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">f (fⁿ v)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">peel one step</text>
+</svg>
+<figcaption>The inner fⁿ v is exactly the expression the induction hypothesis describes. Leave the outer f in place.</figcaption>
+</figure>
+<h2>Why is one use of the hypothesis enough?</h2>
+<p class="math" data-tex-display="(x+ny)+y=x+(n+1)y" style="--fit:7.72cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>n</mi><mi>y</mi><mo stretchy="false">)</mo><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">(x+ny)+y=x+(n+1)y</annotation></semantics></math></span></p>
+<p>Read <code>ih</code> as the proof already available at n. Locate the occurrence of <code>steps shear n v</code> after the successor rule is unfolded. Decide whether you need an assumption about a second starting vector.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>After unfolding the goal has <code>shear (steps shear n v)</code> on the left. The command <code>rw [steps, ih]</code> first exposes this inner value and then replaces it. There is just one occurrence and the starting pair is still v.</p>
+<p>Now <code>simp</code> unfolds the shear, converts the successor to an integer sum, distributes multiplication with <code>Int.add_mul</code> and reassociates addition with <code>Int.add_assoc</code>. The cast <code>(n : Int)</code> allows n to multiply a negative coordinate. The base case simplifies because zero times any integer is zero.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Distribution expands the goal. Associativity puts both sides in the same order, without permuting the summands." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The arithmetic after rewriting</text>
+<rect x="17" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="108" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">part</text>
+<rect x="201" y="47" width="182" height="39" rx="3" fill="#08614e"/>
+<text x="292" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="17" y="88" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">old first</text>
+<rect x="201" y="88" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="114" font-size="19" fill="#133830" text-anchor="middle">x + ny</text>
+<rect x="17" y="129" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">new first</text>
+<rect x="201" y="129" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="155" font-size="19" fill="#133830" text-anchor="middle">(x + ny) + y</text>
+<rect x="17" y="170" width="182" height="39" rx="3" fill="#d5e9dc"/>
+<text x="108" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">goal</text>
+<rect x="201" y="170" width="182" height="39" rx="3" fill="#fcfbf2"/>
+<text x="292" y="196" font-size="19" fill="#133830" text-anchor="middle">x + (n + 1)y</text>
+</svg>
+<figcaption>Distribution expands the goal. Associativity puts both sides in the same order, without permuting the summands.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def steps (f : Vector → Vector) : Nat → Vector → Vector
+  | 0, v =&gt; v
+  | n + 1, v =&gt; f (steps f n v)
+
+theorem power_formula (n : Nat) (v : Vector) :
+    steps shear n v = (v.1 + (n : Int) * v.2, v.2) := by
+  induction n with
+  | zero =&gt; simp [steps]
+  | succ n ih =&gt;
+    rw [steps, ih]
+    simp [shear, Int.add_mul, Int.add_assoc]</code></pre>
+</details>
+<p class="reason">This file certifies the iteration on integer pairs. The coordinate argument in 1104 separately covers rational pairs. We will use the larger field when measuring the dimension of the fixed space.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A copy of the script changes the formula to x + (n + 1)y and claims the same induction step. Which case fails? Give a single input that makes the failure visible. Then explain why looking only at the successor equation is risky.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At n = 0 try the very input that exposed the shear.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The proposed formula starts (0, 1) at (1, 1). The recursive zero case returns (0, 1). Its successor rule still works because the shifted sequence also gains one copy of y at every step. The zero case rejects the wrong initial condition.</p>
+<p class="answer-note">Two sequences can follow the same update rule with different starts. A successful successor simplification alone leaves the theorem incomplete.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/">Theorem Proving in Lean 4 · Induction and recursion</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="one-proof-for-every-integer-trace.html">Review · 1072 · What did the simplifier leave open?</a>
+<a href="every-trace-still-two.html">Previous · 1105 · Could the determinant rescue the trace?</a>
+<a href="how-big-is-the-fixed-set.html">Next · 1107 · Which vectors can stand still?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

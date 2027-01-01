@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1184 · Why can a finite-order map resist diagonalization? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-119">Volume XII</a>
+<a href="curriculum.html#unit-119">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1184 · Changing the coefficient field</p>
+<h1>Why can a finite-order map resist diagonalization?</h1>
+<p>A teammate remembers that every finite-order complex matrix is diagonalizable and applies the result to the binary shear. Track the argument through the derivative of a polynomial to find the coefficient that disappeared.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-modular-reflection.html#order-polynomial-separability">The squarefree order test</a></p>
+<p>The minimal polynomial of T is the monic polynomial of smallest positive degree killing T on a nonzero finite-dimensional space. Polynomial division shows it divides every annihilating polynomial. The <a href="concepts/book-modular-reflection.html#lean-binary-involution">binary involution</a> T satisfies T² = I but T ≠ I.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The factorization in the second row contains the same linear factor twice. Distinguish the number of different roots from the degree." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same order polynomial</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">X² − 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">roots</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">complex</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="14" fill="#133830" text-anchor="middle">(X − 1)(X + 1)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">two</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">binary</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(X − 1)²</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">one</text>
+</svg>
+<figcaption>The factorization in the second row contains the same linear factor twice. Distinguish the number of different roots from the degree.</figcaption>
+</figure>
+<h2>What does the derivative certify?</h2>
+<p class="math" data-tex-display="(X^m-1)&#x27;=mX^{m-1}" style="--fit:10.59cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>X</mi><mi>m</mi></msup><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>m</mi><msup><mi>X</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(X^m-1)&#x27;=mX^{m-1}</annotation></semantics></math></span></p>
+<p>Suppose the characteristic does not divide m. Can a root of Xᵐ − 1 also be a root of this derivative? Now put m = 2 in characteristic two and determine the actual minimal polynomial of the shear and of the identity.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A root of Xᵐ − 1 is nonzero. If m remains nonzero in the field, the derivative is nonzero there. Thus every root is simple. Over a splitting field the minimal polynomial is a product of distinct linear factors, which is the diagonalizability criterion.</p>
+<p>In characteristic two the derivative for m = 2 vanishes. The identity needs only X − 1. For the shear, T − I is nonzero and its square vanishes, forcing minimal polynomial (X − 1)². A diagonal matrix with the sole eigenvalue 1 would be the identity, so this shear cannot diagonalize even after extending the field.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="Repeating a factor in an annihilator only allows a larger minimal polynomial. The actual operator decides whether that factor is necessary." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same bound, different minima</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">X − 1</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">minimal</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">shear</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(X − 1)²</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">minimal</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">both</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">X² − 1</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">annihilator</text>
+</svg>
+<figcaption>Repeating a factor in an annihilator only allows a larger minimal polynomial. The actual operator decides whether that factor is necessary.</figcaption>
+</figure>
+</details>
+<p class="reason">Repeated factors can conceal a nonsplit block. Over a field of small characteristic, a trace can lose information even about operators that are already diagonal.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over the field of two elements consider the companion action C(x, y) = (y, x + y). Show it has order three. Will it diagonalize over the base field? What happens in the four-element field?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute C² + C + I and test X² + X + 1 at both binary scalars.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have C²(x, y) = (x + y, x), so C² + C + I = 0 and C³ = I. Since C differs from I its order is three. Its quadratic has no binary root, so the matrix has no eigenbasis over the base field. Over the four-element field the polynomial has distinct roots w and 1 + w, giving two independent eigenvectors.</p>
+<p class="answer-note">Two questions are separate. Does the polynomial split over the chosen field, and are its linear factors distinct in the minimal polynomial?</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+
+<a href="an-involution-on-four-vectors.html">Previous · 1183 · Where does the nilpotent part hide?</a>
+<a href="three-invisible-signs.html">Next · 1185 · Can three copies disappear from every trace?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

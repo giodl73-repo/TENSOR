@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1122 · Where should the new projection land? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1122 · Averaging over a finite group</p>
+<h1>Where should the new projection land?</h1>
+<p>Imagine two surveyors using opposite frames. Each drops the same point onto the floor. Their marks disagree. Put the second mark into the first surveyor’s coordinates and use the midpoint. Can either surveyor tell whose frame was chosen?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#averaged-reflection">Averaging a projection over an involution</a></p>
+<p>Keep R and the <a href="concepts/book-average-projection.html#reflection-unstable-kernel">projection P</a> from 1121. To get the other surveyor’s operation, first move into that frame, then project, then move back. In general this gives RPR⁻¹. Here R is its own inverse, so RPR(x, y) = (x + 2y, 0).</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The coordinates in a row can be averaged because both marks have already been expressed on the same line in the same frame." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two drops to the same line</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first x</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">other x</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, −2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(4, 0)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">4</text>
+</svg>
+<figcaption>The coordinates in a row can be averaged because both marks have already been expressed on the same line in the same frame.</figcaption>
+</figure>
+<h2>What line does the midpoint erase?</h2>
+<p class="math" data-tex-display="Q=\tfrac12(P+RPR)" style="--fit:13.4cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mi>P</mi><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q=\tfrac12(P+RPR)</annotation></semantics></math></span></p>
+<p>Compute Q on a general point and test QR = RQ. Use the kernel of Q to recover a stable complement. Can you do this even though neither surveyor used that complement?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The average gives Q(x, y) = (x + y, 0). Applying Q after R gives (x + 2y − y, 0) = (x + y, 0). Applying R after Q gives exactly the same output.</p>
+<p>The kernel is the line x + y = 0. Its generator (−1, 1) goes to (1, −1), the negative of itself. Thus it is stable. The average still fixes every point on the floor, so this kernel complements W.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last row finds the new kernel. The first two show that the repaired projection is allowed to identify distinct inputs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The repaired projection</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">Q</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">QR</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(0, 1)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(3, −2)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(−1, 1)</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(0, 0)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(0, 0)</text>
+</svg>
+<figcaption>The last row finds the new kernel. The first two show that the repaired projection is allowed to identify distinct inputs.</figcaption>
+</figure>
+<div class="lab">
+<h3>Does the starting tilt survive?</h3>
+<p>Change t without moving the input. Find an input for which both drops land together. Explain why the midpoint stays independent of t.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Tilt<select>
+<option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="-2">−2</option>
+</select></label>
+<label>First entry<select>
+<option value="0">0</option><option value="3">3</option>
+</select></label>
+<label>Height<select>
+<option value="1">1</option><option value="-2">−2</option><option value="0">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Midpoint coordinate 1. The two marks differ.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Midpoint coordinate 1. The two marks differ." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">First coordinate on the floor</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">P</text>
+<circle cx="165" cy="78.66666666666667" r="4" fill="#08614e"/>
+<text x="172" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">RPR</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Midpoint</text>
+<line x1="165" y1="205.33333333333334" x2="243.5" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The projection and its conjugate give the first two readings. Their midpoint gives the last.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">For a larger group the reflected copy becomes a list of conjugated projections. Proving that the average is unchanged will require an exact account of how this list is reordered.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Try the same repair starting with P₃(x, y) = (x + 3y, 0). Does the answer change? Explain why the initial tilt disappears for every choice Pₜ(x, y) = (x + ty, 0).</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply R before Pₜ. Its effect on the second coordinate changes the sign of t’s contribution.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The second drop gives (x + (2 − t)y, 0). For t = 3 its coefficient is −1. The average of t and 2 − t is always 1. Thus every such choice produces Q(x, y) = (x + y, 0).</p>
+<p class="answer-note">The cancellation here uses a special reflection and a one-dimensional target. Averaging guarantees a compatible projection in general, without guaranteeing that every starting point gives the same one.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+
+<a href="the-reflection-moves-the-kernel.html">Previous · 1121 · What is wrong with a perfectly good projection?</a>
+<a href="undo-a-left-translation.html">Next · 1123 · Why does moving every group element keep the list intact?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (t,x,y) {
+  const left=x+t*y,right=x+2*y-t*y;
+  const mid=(left+right)/2;
+  return {message:"Midpoint coordinate "+experiment.signed(mid)+". The two marks "+(left===right?"coincide.":"differ."),svg:experiment.bars("First coordinate on the floor",[["P",left],["RPR",right],["Midpoint",mid]])};
+});
+</script>
+</body>
+</html>

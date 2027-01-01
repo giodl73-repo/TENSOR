@@ -7,9 +7,11 @@ a belt preview, a [first problem](index.html#opening), 900 learning objectives,
 The [print guide](../../../output/pdf/graduate-roadmap.pdf) gives one page
 per volume, a defense brief and a stripe record to mark by hand.
 
-The [live course](../../../curriculum.html) ends at lesson 1100.
-The [optional campaign](../../skillpaks.md) ends at Level 24.
-These are proposed destinations. The preview never reads or changes a character.
+The map and its print guide preserve the planning baseline at lesson 1100
+and Level 24. The [Volume XII draft](../../../recovery-book.html) and
+[Red trials](../../skillpaks.md#the-four-red-stripes) in this checkout now
+cover the first 100 objectives. The remaining 800 begin at
+[Copper I](index.html#level-29). The preview never reads or changes a character.
 
 ## From a hidden curve to a hidden extension
 

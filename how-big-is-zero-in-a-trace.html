@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1186 · How many dimensions can hide in a remainder? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-119">Volume XII</a>
+<a href="curriculum.html#unit-119">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1186 · Changing the coefficient field</p>
+<h1>How many dimensions can hide in a remainder?</h1>
+<p>A report gives trace zero at the identity. Its author deletes the representation on the assumption that it has dimension zero. Determine exactly what the number tells you when it was recorded as a residue.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-modular-reflection.html#lean-trace-period">Periodicity of the trivial trace</a></p>
+<p>The identity matrix has one on each of its n diagonal positions. For the trivial representation this is also the matrix at every other element. In a prime field the sum is represented by a remainder. This is the elementary arithmetic behind <a href="concepts/book-modular-reflection.html#modular-trace-blindness">the vanishing of a whole batch of copies</a>.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="Check which ranks are indistinguishable from zero in the first residue column. Repeat for the second. The rank remains an ordinary natural number." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count before reducing</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">rank</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 2</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 3</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Check which ranks are indistinguishable from zero in the first residue column. Repeat for the second. The rank remains an ordinary natural number.</figcaption>
+</figure>
+<h2>What information would make recovery unique?</h2>
+<p class="math" data-tex-display="(n+p)\bmod p=n\bmod p" style="--fit:8.48cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>p</mi><mo>=</mo><mi>n</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>p</mi></mrow><annotation encoding="application/x-tex">(n+p)\bmod p=n\bmod p</annotation></semantics></math></span></p>
+<p>In characteristic two compare ranks two and four. In characteristic three list all ranks from zero through eight giving residue two. Which theorem in the Lean excerpt supplies the periodicity and what does it assume about primality?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Two and four are unequal natural numbers but both remainders modulo two vanish. The second list is 2, 5 and 8. If we know in advance that 0 ≤ n &lt; p, the remainder is the rank itself. That bound supplies information absent from the trace.</p>
+<p>Lean uses <code>Nat.add_mod_right</code> on natural numbers. The identity holds without a primality assumption. The field interpretation requires p prime, and we use only positive primes for that purpose. The second theorem pairs unequal dimensions with the explicit trace equality.</p>
+<figure>
+<svg viewBox="0 0 400 180" role="img" aria-label="The marked residues recur every three columns. A rank interval containing just one marked column would remove the ambiguity." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Ranks zero through eight</text>
+<text x="47" y="74" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">rank</text>
+<rect x="94.95" y="47" width="29.87" height="42" rx="3" fill="#fcfbf2"/>
+<text x="109.89" y="74" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="126.73" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="141.67" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="158.51" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="173.44" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="190.29" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="205.22" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="222.06" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="237" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="253.84" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="268.78" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="285.62" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="300.56" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="317.4" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="332.33" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="349.18" y="47" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="364.11" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<text x="47" y="145" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">mod 3</text>
+<rect x="94.95" y="118" width="29.87" height="42" rx="3" fill="#fcfbf2"/>
+<text x="109.89" y="145" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="126.73" y="118" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="141.67" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="158.51" y="118" width="29.87" height="42" rx="3" fill="#f9deca"/>
+<text x="173.44" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="190.29" y="118" width="29.87" height="42" rx="3" fill="#fcfbf2"/>
+<text x="205.22" y="145" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="222.06" y="118" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="237" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="253.84" y="118" width="29.87" height="42" rx="3" fill="#f9deca"/>
+<text x="268.78" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="285.62" y="118" width="29.87" height="42" rx="3" fill="#fcfbf2"/>
+<text x="300.56" y="145" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="317.4" y="118" width="29.87" height="42" rx="3" fill="#d5e9dc"/>
+<text x="332.33" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="349.18" y="118" width="29.87" height="42" rx="3" fill="#f9deca"/>
+<text x="364.11" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The marked residues recur every three columns. A rank interval containing just one marked column would remove the ambiguity.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def trivialTrace (p rank : Nat) := rank % p
+
+theorem extra_batch (p rank : Nat) :
+    trivialTrace p (rank+p) = trivialTrace p rank := by
+  exact Nat.add_mod_right rank p
+
+theorem distinct_dimensions :
+    2 ≠ (4 : Nat) ∧ trivialTrace 2 2 = trivialTrace 2 4 := by decide</code></pre>
+</details>
+<p class="reason">Knowing the size of the ambient space prevents this particular ambiguity. It does not determine which simple types occupy that space, as the equal-dimensional sign example shows.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A trivial representation over the field of seven elements has trace four. A separate dimension estimate places the rank between 18 and 25 inclusive. List every possibility. How would the answer change if the upper bound were 24?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Add multiples of seven to four, keeping both endpoints of the interval in mind.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both 18 = 4 + 2·7 and 25 = 4 + 3·7 fit. Reducing the upper bound to 24 leaves only 18. The two original possibilities have identical traces on every element because the action is trivial.</p>
+<p class="answer-note">The equality of remainders is an arithmetic fact. It neither equates the dimensions nor identifies vector spaces of different ranks.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf#page=27">Etingof and coauthors · Characters and the Jordan–Hölder theorem, §§2.6–2.7</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="three-invisible-signs.html">Previous · 1185 · Can three copies disappear from every trace?</a>
+<a href="peel-a-line-from-the-shear.html">Next · 1187 · Can both layers be trivial while the action moves?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

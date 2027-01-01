@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1177 · Can prime traces recover a global action? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-9">Recovery path · 36 of 48</a>
+<a aria-label="Previous on the Recovery path · 1176 · Who supplies the representative?" href="a-representative-is-a-premise.html#recovery-track">Previous · 1176</a>
+<a aria-label="Next on the Recovery path · 1181 · What happens to a mirror in characteristic two?" href="a-reflection-turns-into-a-shear.html#recovery-track">Next · 1181</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1177 · Chebotarev and finite-image recovery</p>
+<h1>Can prime traces recover a global action?</h1>
+<p>An examiner gives you two actions of a group too large to list. The only comparison supplied concerns primes, and some primes are missing. Write a proof that there exists one invertible linear map commuting with the two actions of every group element.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#finite-image-recovery">Reconstruction from almost all prime traces</a></p>
+<p>Let Γ be the absolute Galois group of ℚ. Take continuous representations A and B on finite-dimensional complex vector spaces and assume their images are finite. Use the same arithmetic Frobenius convention for both. Form their <a href="concepts/book-class-recovery.html#common-finite-image">paired quotient</a> H, corresponding to a finite Galois extension L. Enlarge the finite exceptional set to contain the primes ramified in L.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The middle step is applied after fixing L. The final step uses complex representation theory on H." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three different inputs</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">two actions</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">H</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">pair their images</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">each class</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">good prime</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">Chebotarev</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">all traces</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one map</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">characters</text>
+</svg>
+<figcaption>The middle step is applied after fixing L. The final step uses complex representation theory on H.</figcaption>
+</figure>
+<h2>How can an observation at p control an arbitrary g?</h2>
+<p class="math" data-tex-display="\chi_A(F_p)=\chi_B(F_p)\ \Longrightarrow\ \chi_A(g)=\chi_B(g)" style="--fit:5.92cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>χ</mi><mi>A</mi></msub><mo stretchy="false">(</mo><msub><mi>F</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>χ</mi><mi>B</mi></msub><mo stretchy="false">(</mo><msub><mi>F</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><msub><mi>χ</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>χ</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\chi_A(F_p)=\chi_B(F_p)\ \Longrightarrow\ \chi_A(g)=\chi_B(g)</annotation></semantics></math></span></p>
+<p>In the display choose p so that Fₚ belongs to the class of a given g in H. Explain why that choice is possible outside the enlarged exception set. Then explain how an intertwiner on H reaches every element of Γ.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Every conjugacy class in H is nonempty and has positive Chebotarev density. Removing the exceptions leaves at least one eligible prime for that class. Frobenius in H maps to the corresponding Frobenius in both component quotients, since restriction preserves the residue power congruence. The assumed equality at this p therefore gives equality at g by class invariance.</p>
+<p>This holds for every g in H. The <a href="concepts/book-triangle-character.html#finite-character-reconstruction">finite complex character theorem</a> gives one invertible F satisfying FA(h) = B(h)F for every h in H. Substituting the image of any γ in Γ gives the required global equation. Conversely such an F immediately gives equal traces wherever the comparison is made.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Here h is the image of γ. Each column describes the same action using two group names. No new choice of F is made as γ varies." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pull the same map back</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A at γ</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">B at γ</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">F</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A at h</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">B at h</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">F</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Here h is the image of γ. Each column describes the same action using two group names. No new choice of F is made as γ varies.</figcaption>
+</figure>
+</details>
+<p class="reason">The proof is existential. It supplies neither a bound for the first useful prime nor a preferred basis, and it depends on the finite-image hypothesis. Next we test what happens if a finite sample is offered in place of the premise.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Assume instead that the local denominators det(I − tA(Fₚ)) and det(I − tB(Fₚ)) agree as polynomials outside a finite set. Which coefficient suffices? If both computations used geometric Frobenius, would the argument still work?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Read the linear coefficient. Inversion rearranges the conjugacy classes of any group.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The linear coefficient is minus the trace. Thus the same cofinite equality holds for traces. For geometric Frobenius use primes whose arithmetic class is the inverse of the desired class. This is another nonempty conjugacy class, so the same argument applies.</p>
+<p class="answer-note">The theorem compares two Galois actions satisfying the hypotheses. It does not construct the automorphic object required by a Strong Artin statement.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://stacks.math.columbia.edu/tag/0BML">The Stacks Project · Theorem 9.22.4, the Galois correspondence for open subgroups</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6">Andrew Sutherland · Global class field theory, Theorem 28.9 on Chebotarev density</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean#L321-L339">openai/math · StrongArtin, regularity, exact unramified locus and matching</a></p>
+
+<div class="book-links">
+<a href="the-complex-reconstruction-theorem.html">Review · 1148 · When do equal traces force the same action?</a>
+<a href="a-representative-is-a-premise.html">Previous · 1176 · Who supplies the representative?</a>
+<a href="a-character-beyond-every-finite-list.html">Next · 1178 · Can any fixed list of primes settle every future comparison?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

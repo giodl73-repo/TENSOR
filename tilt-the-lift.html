@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1117 · Can tilting a line remove the shear? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-3">Recovery path · 11 of 48</a>
+<a aria-label="Previous on the Recovery path · 1113 · What must a move button promise?" href="put-the-action-laws-in-the-type.html#recovery-track">Previous · 1113</a>
+<a aria-label="Next on the Recovery path · 1118 · What does taking the pieces apart cost?" href="rebuild-without-the-join.html#recovery-track">Next · 1118</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-112">Volume XII</a>
+<a href="curriculum.html#unit-112">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1117 · Submodules and extensions</p>
+<h1>Can tilting a line remove the shear?</h1>
+<p>Neither the line action nor the quotient action revealed the coefficient 5. Could it disappear when we redraw the vertical axis? Make one adjustable choice of axis and use it on two matrices. It will succeed on only one.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-triangular-extensions.html#complement-equation">The equation for a stable complement</a></p>
+<p>A <a href="concepts/book-symmetry-proofs.html#invariant-complement">stable complement</a> to the horizontal line must meet it only at zero and together with it span the plane. Every candidate line has one generator of height one, say (t, 1). For A(x, y) = (2x + 5y, 3y), its image has height 3. If this image stays on the candidate line, it must be three times that generator.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Compare the first coordinates within each row. The matching row gives a second invariant line." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Try two lifts</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">t</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">3 times lift</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(5, 3)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(0, 3)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(9, 3)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(6, 3)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(15, 3)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(15, 3)</text>
+</svg>
+<figcaption>Compare the first coordinates within each row. The matching row gives a second invariant line.</figcaption>
+</figure>
+<h2>Why does the same repair fail for S?</h2>
+<p class="math" data-tex-display="at+b=dt" style="--fit:18.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mi>t</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">at+b=dt</annotation></semantics></math></span></p>
+<p>Derive this equation for a map with rows (a, b) and (0, d). Solve it first for A and then for the unit shear. Identify the exact division that would fail.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Acting on (t, 1) gives (at + b, d). Matching the first coordinate of d(t, 1) gives (d − a)t = b. For A this says t = 5. In the basis (1, 0), (5, 1), the matrix is diagonal with entries 2 and 3.</p>
+<p>The shear has a = d = 1 and b = 1. Its condition is 0t = 1, which is inconsistent. A change of the second basis vector cannot produce the missing invariant line.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Equal diagonal entries leave two different possibilities. The off-diagonal entry decides whether there is no choice or every choice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The obstruction before division</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">d</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">equation</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">t = 5</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0t = 1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0t = 0</text>
+</svg>
+<figcaption>Equal diagonal entries leave two different possibilities. The off-diagonal entry decides whether there is no choice or every choice.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find a complementary line</h3>
+<p>Slide the lift of 1 until both first coordinates agree. Change to the shear. Use the equation to decide whether a larger search would help.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Map<select>
+<option value="0">Distinct multipliers</option><option value="1">Unit shear</option><option value="2">Identity</option>
+</select></label>
+<label>Lift coordinate<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Difference 5. The chosen line fails.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Difference 5. The chosen line fails." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Compare first coordinates</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Image</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Required</text>
+<circle cx="165" cy="189.5" r="4" fill="#a44320"/>
+<text x="172" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>Both output heights already match. Equality of the bars is exactly the missing condition.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">We can now compare a nonsplit action with the direct sum made from exactly the same two scalar pieces. Their power traces will agree for a structural reason.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For T(x, y) = (5x − 6y, 2y), find a stable complement and decompose (7, 3) into its two components. Apply T using only the multipliers on those components.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Solve −3t = −6. The coefficient of (t, 1) in the decomposition must equal the height.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take t = 2. Write (7, 3) = (1, 0) + 3(2, 1). The first component is multiplied by 5 and the second by 2. The result is (5, 0) + 6(2, 1) = (17, 6). Direct calculation gives 35 − 18 = 17 and 2·3 = 6.</p>
+<p class="answer-note">Keeping only the diagonal entries in the original basis gives the wrong answer. The diagonal rule acts on coordinates in the new basis.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="average-a-choice.html">Review · 372 · Can we choose a complement that respects the symmetry?</a>
+<a href="two-ways-to-read-a-height.html">Previous · 1116 · Can Lean check the quotient without constructing it?</a>
+<a href="rebuild-without-the-join.html">Next · 1118 · What does taking the pieces apart cost?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (mode,t) {
+  const left=[2*t+5,t+1,t][mode],right=[3*t,t,t][mode];
+  const gap=left-right;
+  return {message:"Difference "+experiment.signed(gap)+". "+(gap?"The chosen line fails.":"The line is preserved."),svg:experiment.bars("Compare first coordinates",[["Image",left],["Required",right]])};
+});
+</script>
+</body>
+</html>

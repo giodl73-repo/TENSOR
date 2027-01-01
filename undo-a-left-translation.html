@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1123 · Why does moving every group element keep the list intact? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1123 · Averaging over a finite group</p>
+<h1>Why does moving every group element keep the list intact?</h1>
+<p>Someone rewrites a sum over a finite group by multiplying every index by the same element. If one index appears twice, the new average can change. Build an inverse to account for every occurrence before touching the summands.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#left-translation-inverse">Left translation as a permutation</a></p>
+<p>In the additive group modulo five, left translation by 2 means adding 2. In a general group write the operation multiplicatively. Use b for a two-sided inverse of a and e for the identity. We will give Lean only the laws needed by this argument, as in the <a href="concepts/book-triangular-extensions.html#lean-integer-action">action record</a>.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="Start in the top row and follow each arrow. Every bottom position receives exactly one arrow, including zero." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Add two modulo five</text>
+<line x1="44" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="190.01" y1="186.59" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="195.29" y1="178.18" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="122" y1="89" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="268.01" y1="186.59" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="273.29" y1="178.18" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="356" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="346.01" y1="186.59" x2="356" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="351.29" y1="178.18" x2="356" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="50.09" y1="179.06" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="53.92" y1="188.23" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="356" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="128.09" y1="179.06" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.92" y1="188.23" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<rect x="22" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="44" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="22" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="44" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="334" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="356" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="334" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="356" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Start in the top row and follow each arrow. Every bottom position receives exactly one arrow, including zero.</figcaption>
+</figure>
+<h2>Which equations establish both directions?</h2>
+<p class="math" data-tex-display="b(ax)=(ba)x=ex=x" style="--fit:9.05cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>b</mi><mi>a</mi><mo stretchy="false">)</mo><mi>x</mi><mo>=</mo><mi>e</mi><mi>x</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">b(ax)=(ba)x=ex=x</annotation></semantics></math></span></p>
+<p>Undoing the operation proves that distinct inputs cannot collide. For a proposed output y, choose a preimage too. Which inverse equation supplies that second assertion?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>If ax = ax′, multiplying on the left by b returns x = x′. For surjectivity take x = by. Then a(by) = (ab)y = ey = y. These two steps use ba = e and ab = e respectively. Neither changes the order of group elements.</p>
+<p>In <code>undo_left</code> the variable <code>mul</code> stands for the multiplication rule. The backward rewrite <code>← assoc</code> exposes the pair ba or ab. Then the inverse equation and the left identity finish. The theorem works even for infinite groups. Finiteness enters when we enumerate the elements for a sum.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The same two letters appear in opposite order in the two checks. The proof never assumes that arbitrary group elements commute." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Undo on the correct side</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ax</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">left by b</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">by</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">y</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">left by a</text>
+</svg>
+<figcaption>The same two letters appear in opposite order in the two checks. The proof never assumes that arbitrary group elements commute.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem undo_left {G : Type} (mul : G → G → G) (e a b : G)
+    (assoc : ∀ x y z, mul (mul x y) z = mul x (mul y z))
+    (unit : ∀ x, mul e x = x)
+    (ba : mul b a = e) (ab : mul a b = e) :
+    (∀ x, mul b (mul a x) = x) ∧ (∀ x, mul a (mul b x) = x) := by
+  constructor
+  · intro x
+    rw [← assoc, ba, unit]
+  · intro x
+    rw [← assoc, ab, unit]</code></pre>
+</details>
+<p class="reason">An inverse proves that full enumeration can be reindexed. We must also check what each summand does to the subspace we want to keep.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On residues modulo six, compare adding 2 with multiplying by 2. Give the inverse of the permutation and show a collision for the other rule. Does either observation contradict the theorem?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Specify the group operation before deciding what left translation means.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Adding 2 is undone by adding 4. Multiplication by 2 sends both 0 and 3 to 0 and never hits an odd residue. It is not translation in the additive group. Also 2 has no multiplicative inverse modulo six.</p>
+<p class="answer-note">A proof about group translations cannot be imported into a list of arbitrary maps by matching the word multiplication.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="put-the-action-laws-in-the-type.html">Review · 1113 · What must a move button promise?</a>
+<a href="average-the-two-drops.html">Previous · 1122 · Where should the new projection land?</a>
+<a href="keep-the-target-fixed.html">Next · 1124 · Why is the average still a projection?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

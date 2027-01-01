@@ -127,7 +127,7 @@ async function main() {
                  "geometry-book.html",
                  "spectra-book.html",
                  "convolution-book.html",
-                 "research-book.html", "synthesis-book.html"];
+                 "research-book.html", "synthesis-book.html", "recovery-book.html"];
   const size = 100 + metadata.units.length * 10;
   assert.equal(books.length * 100, size - 300);
   try {
@@ -157,6 +157,13 @@ async function main() {
       assert.equal(page.url(), origin + "workshop-defend-the-quartic.html");
       await page.locator('main a[href="twelve-pairs-over-five.html"]').press("Enter");
       assert.equal(page.url(), origin + "twelve-pairs-over-five.html");
+      await page.goto(origin + "workshop-defend-the-probes.html");
+      await page.locator('main a[href="the-second-input.html"]').press("Enter");
+      assert.equal(page.url(), origin + "the-second-input.html");
+      await page.locator('main a[href="workshop-defend-the-probes.html"]').press("Enter");
+      assert.equal(page.url(), origin + "workshop-defend-the-probes.html");
+      await page.locator('main a[href="two-curves-one-archive.html"]').press("Enter");
+      assert.equal(page.url(), origin + "two-curves-one-archive.html");
       await page.goto(origin + "teach-the-dictionary.html");
       await page.locator('main a[href="seven-columns.html"]').click();
       assert.equal(page.url(), origin + "seven-columns.html");

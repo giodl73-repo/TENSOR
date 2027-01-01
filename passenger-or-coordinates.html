@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1135 · Why does the input move backward? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-5">Recovery path · 18 of 48</a>
+<a aria-label="Previous on the Recovery path · 1131 · Can a mirror reverse a quarter-turn?" href="the-quarter-turn-equations.html#recovery-track">Previous · 1131</a>
+<a aria-label="Next on the Recovery path · 1136 · Which swap reaches the input first?" href="two-swaps-at-the-input.html#recovery-track">Next · 1136</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1135 · Schur’s lemma and character inner products</p>
+<h1>Why does the input move backward?</h1>
+<p>Imagine a calibration table of pairs (v, Tv). Turn the two coordinate systems at once by their respective group actions. At a specified new input x, how do you read the transformed table?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#transport-of-maps">Transporting a linear map</a></p>
+<p>The <a href="concepts/book-symmetry-lab.html#intertwiner">intertwining equation</a> asks whether a map respects the two actions. We can instead move the entire graph and ask whether it stays put. Write A(g)v for the new input and B(g)Tv for the new output. Call the resulting map g·T.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Read the left column backward when the requested input is already in the bottom row." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Move both columns</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">v</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Tv</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">apply T</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">A(g)v</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">B(g)Tv</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">apply g·T</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Read the left column backward when the requested input is already in the bottom row.</figcaption>
+</figure>
+<h2>Which input originally landed at x?</h2>
+<p class="math" data-tex-display="(g\cdot T)(x)=B(g)T(A(g)^{-1}x)" style="--fit:7.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>g</mi><mo>⋅</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi>T</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">(</mo><mi>g</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(g\cdot T)(x)=B(g)T(A(g)^{-1}x)</annotation></semantics></math></span></p>
+<p>Try a cyclic group of order four on complex lines. Its generator acts by i on the source and −i on the target. Start with T(z) = z. Where does the new table send 1? Compare with multiplying the two phases directly.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The old input is i⁻¹ = −i. Its old output was −i, so the new output is (−i)(−i) = −1. The transported T is multiplication by −1. Using i in place of its inverse would give +1 and a false fixed map.</p>
+<p>In general, the identity leaves T alone. Applying h first and g second puts B(g)B(h) on the left and A(h)⁻¹A(g)⁻¹ on the right, as required for gh. Finally g·T = T is equivalent to B(g)T = TA(g) after multiplying by A(g) on the right.</p>
+<figure>
+<svg viewBox="0 0 400 294" role="img" aria-label="Travel from the input phase i to the output phase −i. The quotient is a half-turn. Equal phases would give no turn." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four possible phases</text>
+<line x1="33" y1="156" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="160.97" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="360.32" y1="151.03" x2="369" y2="156" stroke="#48695d" stroke-width="2.4"/>
+<line x1="200" y1="273" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="204.97" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<line x1="195.03" y1="50.68" x2="200" y2="42" stroke="#48695d" stroke-width="2.4"/>
+<text x="373" y="180" font-size="15" fill="#133830" text-anchor="middle">Re</text>
+<text x="172" y="51" font-size="15" fill="#133830" text-anchor="middle">Im</text>
+<line x1="200" y1="156" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="160.97" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<line x1="282.32" y1="151.03" x2="291" y2="156" stroke="#08614e" stroke-width="2.4"/>
+<circle cx="291" cy="156" r="5" fill="#08614e"/>
+<text x="301" y="146" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">1</text>
+<line x1="200" y1="156" x2="200" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<line x1="204.97" y1="73.68" x2="200" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<line x1="195.03" y1="73.68" x2="200" y2="65" stroke="#a44320" stroke-width="2.4"/>
+<circle cx="200" cy="65" r="5" fill="#a44320"/>
+<text x="210" y="55" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">i</text>
+<line x1="200" y1="156" x2="109" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<line x1="117.68" y1="151.03" x2="109" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<line x1="117.68" y1="160.97" x2="109" y2="156" stroke="#58497e" stroke-width="2.4"/>
+<circle cx="109" cy="156" r="5" fill="#58497e"/>
+<text x="99" y="146" font-size="16" fill="#58497e" text-anchor="end" font-weight="650">−1</text>
+<line x1="200" y1="156" x2="200" y2="247" stroke="#133830" stroke-width="2.4"/>
+<line x1="195.03" y1="238.32" x2="200" y2="247" stroke="#133830" stroke-width="2.4"/>
+<line x1="204.97" y1="238.32" x2="200" y2="247" stroke="#133830" stroke-width="2.4"/>
+<circle cx="200" cy="247" r="5" fill="#133830"/>
+<text x="210" y="268" font-size="16" fill="#133830" text-anchor="start" font-weight="650">−i</text>
+</svg>
+<figcaption>Travel from the input phase i to the output phase −i. The quotient is a half-turn. Equal phases would give no turn.</figcaption>
+</figure>
+</details>
+<p class="reason">An invariant vector calculation on the space of maps now counts symmetry-preserving adapters. The next lab isolates the order of the two input operations.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take a cyclic group of order three. On complex lines let the generator act by ω on the source and ω² on the target, where ω is a primitive cube root of unity. Compute its multiplier on maps and determine all fixed maps. What happens if both phases are ω²?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write the quotient as a difference of exponents modulo three.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The multiplier is ω²/ω = ω. A scalar t fixed by that action satisfies (ω − 1)t = 0, so t = 0. With both phases ω² the multiplier is 1 and every linear map between the lines is fixed.</p>
+<p class="answer-note">Testing only signs would conceal a bad inverse because both 1 and −1 are their own inverses.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="the-action-on-maps.html">Review · 376 · How does a group move a linear map?</a>
+<a href="one-eigenvector-is-enough.html">Previous · 1134 · How can one eigenvector control every direction?</a>
+<a href="two-swaps-at-the-input.html">Next · 1136 · Which swap reaches the input first?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

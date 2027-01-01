@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1164 · How does a factor degree become a cycle length? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-8">Recovery path · 30 of 48</a>
+<a aria-label="Previous on the Recovery path · 1161 · Why does a rational prime need a second label?" href="choose-the-prime-upstairs.html#recovery-track">Previous · 1161</a>
+<a aria-label="Next on the Recovery path · 1166 · Can a name change manufacture a fixed point?" href="count-before-and-after-renaming.html#recovery-track">Next · 1166</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1164 · Frobenius at unramified primes</p>
+<h1>How does a factor degree become a cycle length?</h1>
+<p>A factorization program knows nothing about the splitting field over the rationals. Yet its output modulo a prime can tell us which kind of permutation occurs in that field. Explain how two separate pieces of reasoning make this possible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#separable-factor-orbits">Factor degrees as Frobenius orbit lengths</a></p>
+<p>Return to f = X³ − X − 1 with discriminant −23. Choose a prime P in the splitting field above p ≠ 23. The roots are integral because f is monic. The <a href="concepts/book-cubic-action.html#vandermonde-sign-action">product of their differences</a> has nonzero square modulo P, so the three reduced roots are distinct. Every inertia element fixes each reduction and therefore fixes every original root. Thus inertia is trivial.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Every displayed root is a residue in the base field. The other roots still exist in an extension and form longer orbits." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three good reductions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">roots mod p</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">degrees</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1, 2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">59</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">4, 13, 42</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1, 1, 1</text>
+</svg>
+<figcaption>Every displayed root is a residue in the base field. The other roots still exist in an extension and form longer orbits.</figcaption>
+</figure>
+<h2>Can a degree d root return in fewer than d steps?</h2>
+<p class="math" data-tex-display="z\longmapsto z^p\longmapsto z^{p^2}" style="--fit:15.17cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>⟼</mo><msup><mi>z</mi><mi>p</mi></msup><mo>⟼</mo><msup><mi>z</mi><msup><mi>p</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">z\longmapsto z^p\longmapsto z^{p^2}</annotation></semantics></math></span></p>
+<p>Suppose z has minimal polynomial of degree d over the field of p elements. Explain why d iterations return z. If j iterations return it, how many elements must be fixed by that same power map? Compare with the degree of <code>X^(p^j) − X</code>.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The field generated by z has pᵈ elements, so every element satisfies <code>x^(p^d) = x</code>. If the j-th iterate fixes z, it fixes the entire field generated by z. The polynomial <code>X^(p^j) − X</code> has at most pʲ roots, forcing j ≥ d for a positive return time. Thus the orbit has length d and fills the d roots of the factor.</p>
+<p>At 2 neither residue is a root, so the cubic is irreducible and the move is a three-cycle. At 5 the quotient by X − 2 is X² + 2X + 3, with nonsquare discriminant 2 modulo five. The move is a swap. At 59 three distinct linear factors give the identity.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="These are the plane traces, obtained without choosing a basis or deciding which vertex is called a." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Subtract one fixed letter</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">p = 2</text>
+<rect x="134" y="55" width="73.33" height="22" rx="3" fill="#a44320"/>
+<text x="126" y="72" font-size="16" fill="#a44320" text-anchor="end" font-weight="650">−1</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">p = 5</text>
+<circle cx="207.33" cy="108" r="4" fill="#48695d"/>
+<text x="215.33" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">0</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">p = 59</text>
+<rect x="207.33" y="139" width="146.67" height="22" rx="3" fill="#08614e"/>
+<text x="362" y="156" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">2</text>
+<line x1="207.33" y1="45" x2="207.33" y2="170" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>These are the plane traces, obtained without choosing a basis or deciding which vertex is called a.</figcaption>
+</figure>
+<div class="lab">
+<h3>Can the root count be trusted?</h3>
+<p>Choose a prime and predict the plane trace from the roots of the cubic. Inspect the number of simple roots first. Find the case where two distinct residues are a warning.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime p<select>
+<option value="5">5</option><option value="2">2</option><option value="7">7</option><option value="11">11</option><option value="13">13</option><option value="23">23</option><option value="59">59</option><option value="101">101</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Roots 2. Plane trace 0.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Roots 2. Plane trace 0." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Test for a collision</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Distinct</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Simple</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>The first bar counts distinct roots in the base field. The second counts those with nonzero derivative there. A collision suspends the good-prime calculation.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The factor degrees determine a cycle type. To understand why changing P only conjugates the element, we will follow a residue congruence through an automorphism.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p = 7 check the root 5. Divide f by X − 5, use the quadratic discriminant to determine the other orbit and predict the trace and sign on the plane.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The squares modulo seven are 0, 1, 2 and 4. Remember to subtract the constant line when computing the trace.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We have f(5) = 119, divisible by 7. The quotient modulo seven is X² + 5X + 3. Its discriminant is 13, which reduces to 6 and is a nonsquare. The pattern is 1, 2. The plane trace is 1 − 1 = 0 and the determinant is the sign −1 since the constant line has determinant 1.</p>
+<p class="answer-note">The discriminant condition gives an injective reduction of the roots. A repeated factor invalidates that step even if the residue calculation itself is correct.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a></p>
+
+<div class="book-links">
+<a href="let-a-prime-permute-the-roots.html">Review · 923 · How does a prime choose a permutation?</a>
+<a href="a-field-in-two-bits.html">Previous · 1163 · How far does squaring move a field element?</a>
+<a href="a-prime-moves-with-its-frobenius.html">Next · 1165 · What changes if we choose another prime?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p) {
+  const roots=Array.from({length:p},(_,x)=>x).filter(x=>(x*x*x-x-1)%p===0);
+  const simple=roots.filter(x=>(3*x*x-1)%p!==0);
+  return {message:"Roots "+(roots.join(", ")||"none")+". "+(simple.length===roots.length?"Plane trace "+experiment.signed(roots.length-1)+".":"Repeated root. Check inertia."),svg:experiment.bars("Test for a collision",[["Distinct",roots.length],["Simple",simple.length]])};
+});
+</script>
+</body>
+</html>

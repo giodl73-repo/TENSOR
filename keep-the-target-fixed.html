@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1124 · Why is the average still a projection? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-4">Recovery path · 14 of 48</a>
+<a aria-label="Previous on the Recovery path · 1121 · What is wrong with a perfectly good projection?" href="the-reflection-moves-the-kernel.html#recovery-track">Previous · 1121</a>
+<a aria-label="Next on the Recovery path · 1126 · What exactly does a reindexing proof consume?" href="the-list-must-come-back.html#recovery-track">Next · 1126</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1124 · Averaging over a finite group</p>
+<h1>Why is the average still a projection?</h1>
+<p>Averages of projections can be deceptive. Average the projections onto the two coordinate axes and you get half the identity, whose square is only a quarter of the identity. Why did the two drops in the last example work?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#projection-by-restriction">Recognizing a projection by its range and restriction</a></p>
+<p>Let a finite group G of order m act by invertible linear maps on V over a field in which m has an inverse. Let W be stable under G. Choose a projection P onto W. Write P[g] for the operation gPg⁻¹. The <a href="concepts/book-average-projection.html#averaged-reflection">two-drop experiment</a> suggests averaging all m conjugates.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The middle arrow does nothing because the inverse also belongs to the group and preserves W." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What happens to w in W</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">g⁻¹w</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">apply inverse</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g⁻¹w</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">g⁻¹w</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">apply P</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g⁻¹w</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">apply g</text>
+</svg>
+<figcaption>The middle arrow does nothing because the inverse also belongs to the group and preserves W.</figcaption>
+</figure>
+<h2>Which two facts replace an expansion of the square?</h2>
+<p class="math" data-tex-display="Q=\frac1m\sum_{g\in G}gPg^{-1}" style="--fit:11.95cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi>g</mi><mi>P</mi><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">Q=\frac1m\sum_{g\in G}gPg^{-1}</annotation></semantics></math></span></p>
+<p>First test a general v, then a vector w already in W. Predict the effect of applying Q twice without multiplying out m² terms.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>On v the projection P sends g⁻¹v into W. The final g keeps it there. Sums and scalar multiples stay in W, so Qv belongs to W. On w each conjugate returns exactly w. The sum gives mw, and scaling gives w.</p>
+<p>These two facts imply Q(Qv) = Qv. They also give both inclusions for the image. Every output lies in W and every w is its own preimage. No pair of distinct summands had to commute.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The failed example on the last row averages projections with different target lines. Work over the rationals in that row." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A second pass</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">one pass</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">two passes</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">w in W</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">w</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">w</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">any v</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">Qv</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">Qv</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">axes mean</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">v/2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">v/4</text>
+</svg>
+<figcaption>The failed example on the last row averages projections with different target lines. Work over the rationals in that row.</figcaption>
+</figure>
+</details>
+<p class="reason">The range and restriction settle the projection question. To prove stability of the kernel we still have to commute Q past a group element.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let P₁ and P₂ project onto the same subspace W over the rationals. Show that 3P₁ − 2P₂ is again a projection. Is P₁ + P₂ always a projection? Test a nonzero w in W.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Track the sum of the coefficients when the input already lies in W.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both terms take values in W and the weighted combination sends w to 3w − 2w = w. It therefore projects onto W. In contrast the unscaled sum sends w to 2w and its second application gives 4w. On a nonzero w these differ.</p>
+<p class="answer-note">Equal weights will matter for symmetry. A sum of weights equal to one suffices for the projection test alone.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="average-one-orbit.html">Review · 371 · Why does averaging select exactly the fixed vectors?</a>
+<a href="undo-a-left-translation.html">Previous · 1123 · Why does moving every group element keep the list intact?</a>
+<a href="the-unchanged-average.html">Next · 1125 · Why does a translated average stay put?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

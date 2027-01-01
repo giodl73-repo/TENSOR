@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1166 · Can a name change manufacture a fixed point? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-8">Recovery path · 31 of 48</a>
+<a aria-label="Previous on the Recovery path · 1164 · How does a factor degree become a cycle length?" href="let-the-factors-give-the-orbits.html#recovery-track">Previous · 1164</a>
+<a aria-label="Next on the Recovery path · 1170 · Workshop · When two reduced roots collide" href="workshop-a-broken-orbit-at-twenty-three.html#recovery-track">Next · 1170</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1166 · Frobenius at unramified primes</p>
+<h1>Can a name change manufacture a fixed point?</h1>
+<p>A table stores one bit per label to show whether Frobenius fixes it. A renaming scrambles the rows. We want to keep the total while allowing every individual mark to move. What proof of correctness could work without a case split on the group?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#lean-conjugate-count">Fixed-point indicators under relabeling</a></p>
+<p>Let <code>xs</code> enumerate labels. In the <a href="concepts/book-frobenius-test.html#frobenius-transport">transport formula</a>, let f and g denote the old and new permutations so that g(h(x)) = h(f(x)). A fixed-point indicator is one at fixed inputs and zero elsewhere. Lean’s <code>DecidableEq</code> supplies a procedure for testing equality of labels.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="If f fixes a and swaps b with c, a turn h moves the fixed label to b. The transported permutation g must then exchange a and c." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Move the fixed label</text>
+<line x1="122" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="190.71" y1="183.3" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="198.48" y1="177.12" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="268.71" y1="183.3" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="276.48" y1="177.12" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="126.71" y1="178.18" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="131.99" y1="186.59" x2="122" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">a</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">b</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">c</text>
+</svg>
+<figcaption>If f fixes a and swaps b with c, a turn h moves the fixed label to b. The transported permutation g must then exchange a and c.</figcaption>
+</figure>
+<h2>Which implication needs injectivity?</h2>
+<p class="math" data-tex-display="g(hx)=hx\iff f(x)=x" style="--fit:8.54cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>h</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>h</mi><mi>x</mi><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">g(hx)=hx\iff f(x)=x</annotation></semantics></math></span></p>
+<p>Assume first that f(x) = x. Use the square to obtain the left side. Now run backward. Which additional premise lets us compare the sums over the same list of names?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the forward direction g(hx) = h(fx) = hx. Conversely equality of h(fx) and hx implies fx = x by injectivity. Thus the indicator of g evaluated at hx equals the indicator of f at x.</p>
+<p>To sum over the same list, use the separate hypothesis <code>perm</code> saying that mapping h over the list permutes its entries with multiplicity. The lemma <code>left_reindex</code> from the averaging unit changes the sum to one over the renamed inputs. The function equality <code>same</code> then identifies it with the original count.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last and first data rows agree entry by entry. The middle row has the same sum for a different reason, the permutation of the list." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the new list in the old order</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">c</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f fixed</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">g fixed</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">g at h(x)</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>The last and first data rows agree entry by entry. The middle row has the same sum for a different reason, the permutation of the list.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def indicator {X : Type} [DecidableEq X] (f : X → X) (x : X) : Int :=
+  if f x = x then 1 else 0
+
+theorem count_after_rename {X : Type} [DecidableEq X]
+    (xs : List X) (h f g : X → X)
+    (inj : ∀ x y, h x = h y → x = y)
+    (perm : (xs.map h).Perm xs) (square : ∀ x, g (h x) = h (f x)) :
+    (xs.map (indicator g)).sum = (xs.map (indicator f)).sum := by
+  have same : (fun x =&gt; indicator g (h x)) = indicator f := by
+    funext x
+    have test : g (h x) = h x ↔ f x = x := by
+      rw [square]
+      exact ⟨inj _ _, congrArg h⟩
+    simp only [indicator, test]
+  rw [← left_reindex h (indicator g) xs perm, same]</code></pre>
+</details>
+<p class="reason">This is a statement about counts. It cannot tell a three-cycle from its inverse. Next we need an example in which the direction changes the character itself.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let X be the two labels 0, 1. Take f fixing only 0 and sending 1 to 0, h exchanging the labels and g fixing only 1 and sending 0 to 1. Compute both sums on the list [0, 0, 1]. Which Lean hypothesis fails even though h is bijective?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Write down the renamed list including repeated entries.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>For f the indicators are 1, 1, 0, summing to two. For g they are 0, 0, 1, summing to one. The renamed list is [1, 1, 0], which has different multiplicities from the input. Thus <code>perm</code> fails. The commuting equation and injectivity still hold.</p>
+<p class="answer-note">A bijection of a label set need not preserve a sampling scheme with repeated labels. A complete list using each label exactly once avoids that extra complication.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-list-must-come-back.html">Review · 1126 · What exactly does a reindexing proof consume?</a>
+<a href="a-prime-moves-with-its-frobenius.html">Previous · 1165 · What changes if we choose another prime?</a>
+<a href="a-direction-the-cubic-misses.html">Next · 1167 · Which Frobenius does the Lean question ask for?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

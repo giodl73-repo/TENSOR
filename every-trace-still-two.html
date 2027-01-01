@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1105 · Could the determinant rescue the trace? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-2">Recovery path · 5 of 48</a>
+<a aria-label="Previous on the Recovery path · 1104 · How do we prove the next step?" href="a-shear-at-every-step.html#recovery-track">Previous · 1104</a>
+<a aria-label="Next on the Recovery path · 1106 · What is Lean still waiting for?" href="inducting-over-the-machine.html#recovery-track">Next · 1106</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-111">Volume XII</a>
+<a href="curriculum.html#unit-111">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1105 · The identity and the shear</p>
+<h1>Could the determinant rescue the trace?</h1>
+<p>The machine now supplies both a trace and a determinant at any requested power. One listener proposes a very high exponent to amplify the movement. Decide whether this extra budget can ever help.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-identity-shear.html#shear-power-invariants">The two diagonal measurements of a triangular action</a></p>
+<p>Use the <a href="concepts/book-identity-shear.html#shear-induction">power formula</a> on (1, 0) and (0, 1). The resulting columns are (1, 0) and (n, 1). The <a href="concepts/linear-algebra-and-tensors.html#determinant">determinant</a> of a matrix with rows (a, b) and (c, d) is ad − bc. Look for the multiplier of the growing entry.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="In a column pair the first entry of the first column and the second entry of the second column give the diagonal." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The two columns at each power</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">n</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">first</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">second</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">(0, 1)</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">(1, 1)</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(5, 1)</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">50</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">(1, 0)</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">(50, 1)</text>
+</svg>
+<figcaption>In a column pair the first entry of the first column and the second entry of the second column give the diagonal.</figcaption>
+</figure>
+<h2>What is the entire local polynomial?</h2>
+<p class="math" data-tex-display="\det(I-TS^n)=(1-T)^2" style="--fit:9.13cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>I</mi><mo>−</mo><mi>T</mi><msup><mi>S</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>T</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\det(I-TS^n)=(1-T)^2</annotation></semantics></math></span></p>
+<p>Here T is a formal variable. Compute the polynomial directly for n = 5. Then repeat with n undetermined. Where does the coefficient of n go?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At five the rows of I − TS⁵ are (1 − T, −5T) and (0, 1 − T). The product of the off-diagonal entries is zero. Replacing 5 by n leaves that product zero, so the answer is always 1 − 2T + T².</p>
+<p>In the convention 1 − trace · T + determinant · T², the trace is 2 and the determinant is 1. These are exactly the readings for the identity at every power. The term that grew with n was multiplied by zero.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="A detector that reads the upper right entry in this basis sees the growth immediately. Both polynomial coefficients miss it." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Same polynomial at every step</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">map</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">det</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">upper right</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">I</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">S⁵</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">S⁵⁰</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">50</text>
+</svg>
+<figcaption>A detector that reads the upper right entry in this basis sees the growth immediately. Both polynomial coefficients miss it.</figcaption>
+</figure>
+</details>
+<p class="reason">These identities quantify over all natural exponents. Translating the induction into Lean will expose the precise rewriting step behind that quantifier.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A different instrument returns det(I − TU) = 1 − 4T + 4T². Compare U = 2I with the matrix V having rows (2, 1) and (0, 2). Compute the second powers and the polynomials for those powers. Which vector distinguishes U² and V²?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply the two triangular matrices before extracting the coefficients.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square of U is 4I. The rows of V² are (4, 4) and (0, 4). Both squared matrices give 1 − 8T + 16T², but e₂ goes to (0, 4) under U² and to (4, 4) under V².</p>
+<p class="answer-note">A repeated root alone does not decide whether the matrix is scalar. This is the phenomenon in the earlier Jordan block, now seen through its local polynomial.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="make-the-traces-recur.html">Review · 383 · How can the first two traces determine every later one?</a>
+<a href="a-shear-at-every-step.html">Previous · 1104 · How do we prove the next step?</a>
+<a href="inducting-over-the-machine.html">Next · 1106 · What is Lean still waiting for?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

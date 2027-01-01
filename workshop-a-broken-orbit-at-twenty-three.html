@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1170 · Workshop · When two reduced roots collide · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-8">Recovery path · 32 of 48</a>
+<a aria-label="Previous on the Recovery path · 1166 · Can a name change manufacture a fixed point?" href="count-before-and-after-renaming.html#recovery-track">Previous · 1166</a>
+<a aria-label="Next on the Recovery path · 1171 · Which finite group should receive both reports?" href="the-group-that-both-reports-see.html#recovery-track">Next · 1171</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Workshop 1170 · Frobenius at unramified primes</p>
+<h1>Workshop · When two reduced roots collide</h1>
+<p>An algorithm treats every linear factor of a cubic as a separate fixed letter, even when the factors repeat. At 23 it returns a quadratic plane denominator. Audit the failure and build a second example that distinguishes a bad choice of generator from genuine ramification.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#inertia-before-denominator">Removing inertia before computing the denominator</a></p>
+<p>For f = X³ − X − 1 one has f ≡ (X − 3)(X − 10)² modulo 23. Choose P above 23 in its splitting field. Two roots reduce to 10 and one to 3. The <a href="concepts/book-frobenius-test.html#residue-action-kernel">inertia subgroup</a> fixes each residue. In fact every element of the decomposition group fixes the simple root because its residue is in the base field and is unique.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last two labels can exchange without any visible movement of the residues. Counting the repeated factor twice would silently assume they were fixed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What reduction can still see</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">root</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">residue</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">possible image</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">a</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">b</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">b or c</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">c</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">b or c</text>
+</svg>
+<figcaption>The last two labels can exchange without any visible movement of the residues. Counting the repeated factor twice would silently assume they were fixed.</figcaption>
+</figure>
+<h2>How much of the plane survives inertia?</h2>
+<p class="math" data-tex-display="D_{23}(t)=\det(1-tF\mid U^I)" style="--fit:8.6cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mn>23</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mi>F</mi><mo>∣</mo><msup><mi>U</mi><mi>I</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D_{23}(t)=\det(1-tF\mid U^I)</annotation></semantics></math></span></p>
+<p>Use the quadratic subfield ℚ(√−23) to prove that there is genuine ramification. Determine the largest possible decomposition group from the table. Find the inertia-fixed vectors in the sum-zero plane and the action of a Frobenius lift there.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The quadratic field has discriminant −23 since −23 is squarefree and congruent to 1 modulo four. Hence 23 ramifies there and must ramify in the splitting field. The decomposition group has at most two elements by the table. Inertia is nontrivial, so both groups equal the order-two group swapping b and c.</p>
+<p>In the plane, b and c coordinates must agree. The fixed line is spanned by (−2, 1, 1). Every lift in this decomposition group acts trivially there, giving 1 − t. The full two-dimensional action is ramified. In the linked StrongArtin statement the matching of full eigenvalue multisets has an unramified hypothesis.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="A lift differing by inertia acts identically on the surviving line. Choosing a lift on the full plane would leave the answer ambiguous." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Restrict before taking the determinant</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">plane</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">one line</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">inertia fixes</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">one line</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">identity</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">lift acts</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1 − t</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">determinant</text>
+</svg>
+<figcaption>A lift differing by inertia acts identically on the surviving line. Choosing a lift on the full plane would leave the answer ambiguous.</figcaption>
+</figure>
+</details>
+<p class="reason">A repeated factor interrupted the argument, and an independent field calculation established ramification. Keep those two statements separate when screening primes for a reconstruction theorem.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Audit ℚ(√5) at 2 using both X² − 5 and the element β = (1 + √5)/2. Compute the reduced polynomials, show that inertia is trivial despite the first collision and determine the denominator on the nonconstant line of the two-letter permutation action. Explain why the cubic argument cannot be copied from the repeated factor alone.</p>
+<p><strong>Scoring.</strong> Award two points for both reductions, two for the argument about inertia, two for the exchange and denominator and two for identifying the missing inference from a collision.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The new generator satisfies β² − β − 1 = 0. Check whether its two conjugates stay distinct modulo two and follow squaring on those roots.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first polynomial becomes (X + 1)². The new monic integral polynomial becomes X² + X + 1, irreducible and separable modulo two. Its roots generate the same number field before reduction. An inertia element must fix each of their distinct reductions and therefore both original roots, so inertia is trivial. Squaring exchanges the reduced roots. The nonconstant line has eigenvalue −1 and denominator 1 + t. The first collision came from the generator, while at 23 the quadratic subfield forced ramification.</p>
+<p class="answer-note">Here the two-letter representation has complex coefficients. The prime used to reduce the polynomial does not change its coefficient field to characteristic two.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=4">Andrew Sutherland · Galois extensions and the Artin map, decomposition and inertia</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf#page=8">Andrew Sutherland · Discriminants, Example 12.21 on the cubic of discriminant −23</a>
+<a href="https://www.columbia.edu/~abb2190/ArtinLFunctions.pdf#page=4">Adam Block · Artin L-Functions, §3 on the local action on inertia invariants</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean#L321-L339">openai/math · StrongArtin, regularity, exact unramified locus and matching</a></p>
+
+<div class="book-links">
+<a href="the-one-line-at-twenty-three.html">Review · 928 · Why is the factor at 23 exactly linear?</a>
+<a href="check-the-three-coefficients.html">Previous · 1169 · Why compare coefficients instead of samples?</a>
+<a href="the-group-that-both-reports-see.html">Next · 1171 · Which finite group should receive both reports?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

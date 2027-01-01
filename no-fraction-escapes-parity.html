@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1153 · Can parity rule out every rational root? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-7">Recovery path · 26 of 48</a>
+<a aria-label="Previous on the Recovery path · 1151 · How do we choose a cubic with enough symmetry?" href="choose-a-cubic-on-purpose.html#recovery-track">Previous · 1151</a>
+<a aria-label="Next on the Recovery path · 1157 · Can we run the cubic action with two registers?" href="a-basis-made-of-root-differences.html#recovery-track">Next · 1157</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1153 · A cubic as a finite Galois action</p>
+<h1>Can parity rule out every rational root?</h1>
+<p>The rational-root test gave a two-item shortlist. Try an independent proof that never invokes divisibility of a constant term. A fraction in lowest terms supplies one bit of information about each of two integers.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#lean-homogeneous-cubic">A parity certificate for a cubic</a></p>
+<p>Write a putative root as a/b with a, b integers, b nonzero, and no common prime factor. For the <a href="concepts/book-cubic-action.html#cubic-family-sieve">selected polynomial</a>, multiplying by b³ gives the displayed equation. At least one of a and b is odd. Lean records just that last requirement as <code>reduced</code>.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Entries are residues modulo two. Locate the only equal pair of outputs and compare its inputs with a reduced fraction." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare parities before reducing</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a³</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="18" fill="#fcfbf2" text-anchor="middle">ab² + b³</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="237" font-size="19" fill="#133830" text-anchor="middle">0</text>
+</svg>
+<figcaption>Entries are residues modulo two. Locate the only equal pair of outputs and compare its inputs with a reduced fraction.</figcaption>
+</figure>
+<h2>Which assumption eliminates the one surviving row?</h2>
+<p class="math" data-tex-display="a^3=ab^2+b^3" style="--fit:15.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">a^3=ab^2+b^3</annotation></semantics></math></span></p>
+<p>Check the four parity pairs including (0, 0). Why does the proof need only a disjunction? Explain why testing the numerator alone as if the denominator were always odd would leave a gap.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>An even denominator and odd numerator give 1 = 0 modulo two. An odd denominator gives a³ = a + 1 modulo two, impossible since each residue equals its cube. Both-even inputs are the sole surviving pair of residues, excluded by reducedness.</p>
+<p>The Lean helper rewrites each triple product using residues of the factors. <code>congrArg</code> transports the alleged equality through reduction. <code>omega</code> bounds each integer residue by zero and one. The remaining goals are either the contradiction with <code>reduced</code> or computations on explicit integers.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The Lean theorem starts after clearing denominators and states an obstruction on integer pairs. The passage from a rational number to such a pair is ordinary arithmetic." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">How a root would reach a conflict</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">a / b</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">a³, b³</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">clear powers</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">integers</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">two bits</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">take residues</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">00</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">excluded</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">lowest terms</text>
+</svg>
+<figcaption>The Lean theorem starts after clearing denominators and states an obstruction on integer pairs. The passage from a rational number to such a pair is ordinary arithmetic.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem triple_mod_two (a b c : Int) :
+    (a*b*c) % 2 = (((a%2)*(b%2))%2 * (c%2)) % 2 := by
+  rw [Int.mul_emod (a*b), Int.mul_emod a b]
+
+theorem no_reduced_root (a b : Int) (reduced : a%2 ≠ 0 ∨ b%2 ≠ 0) :
+    a*a*a ≠ a*b*b + b*b*b := by
+  intro h
+  have eq : (a*a*a)%2 = (a*b*b + b*b*b)%2 := congrArg (fun z =&gt; z%2) h
+  rw [Int.add_emod, triple_mod_two, triple_mod_two, triple_mod_two] at eq
+  have ha : a%2 = 0 ∨ a%2 = 1 := by omega
+  have hb : b%2 = 0 ∨ b%2 = 1 := by omega
+  rcases ha with ha | ha &lt;;&gt; rcases hb with hb | hb
+  · exact reduced.elim (fun h =&gt; h ha) (fun h =&gt; h hb)
+  all_goals rw [ha, hb] at eq; revert eq; decide</code></pre>
+</details>
+<p class="reason">The proof supplies irreducibility in degree three. It tells us nothing yet about the effect of permutations on the square root of the discriminant.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Try the same parity argument on X³ − 2. List the parity pairs satisfying the cleared equation and reducedness. Does the test decide irreducibility? Finish by an independent argument.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The right side of a³ = 2b³ vanishes modulo two for any b.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Parity forces a even, so b must be odd. The pair (0, 1) of residues survives. It need not lift to an integer solution. The rational-root theorem instead leaves ±1 and ±2, none of whose cubes equal 2. This cubic is irreducible over the rationals.</p>
+<p class="answer-note">A local obstruction can disprove a rational solution. Finding a residue solution at one prime supplies no rational root.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="choose-a-cubic-on-purpose.html">Review · 1151 · How do we choose a cubic with enough symmetry?</a>
+<a href="embeddings-as-three-labels.html">Previous · 1152 · How can one number have three addresses?</a>
+<a href="an-orientation-for-three-roots.html">Next · 1154 · Which square root remembers a swap?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

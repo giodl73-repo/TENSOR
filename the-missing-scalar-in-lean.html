@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1129 · Which line of the proof needs division? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-113">Volume XII</a>
+<a href="curriculum.html#unit-113">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1129 · Averaging over a finite group</p>
+<h1>Which line of the proof needs division?</h1>
+<p>A proposed formal proof supplies the unscaled group sum and announces a projection. Look for the precise premise that turns the sum into the identity on the target. A two-element type will show what can go wrong if the premise is missing.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-average-projection.html#undo-group-order">Normalization on a subspace</a></p>
+<p>Use <code>W : V → Prop</code> for the property that a vector belongs to W. The function <code>raw</code> models the sum of conjugate projections, <code>timesOrder</code> models multiplication by the group order and <code>scale</code> models division by it. The <a href="concepts/book-average-projection.html#projection-by-restriction">restriction test</a> needs a statement for every w satisfying W.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The first route counts the same w once per group element. Only the second route needs a way back from mw." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the premise visible</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w in W</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">mw</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">raw sum</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">mw</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">apply scale</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">w in W</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">w</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">full average</text>
+</svg>
+<figcaption>The first route counts the same w once per group element. Only the second route needs a way back from mw.</figcaption>
+</figure>
+<h2>What can a rewrite certify?</h2>
+<p class="math" data-tex-display="\operatorname{scale}(\operatorname{raw}(w))=w" style="--fit:11.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">scale</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">raw</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">\operatorname{scale}(\operatorname{raw}(w))=w</annotation></semantics></math></span></p>
+<p>The hypothesis <code>count</code> compares the first pair of operations only on W. Locate its membership argument. Can <code>undo</code> still be true if <code>timesOrder</code> collapses every element of a two-element set to the same point?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>In the proof, <code>count w hw</code> replaces <code>raw w</code> by <code>timesOrder w</code>. Now <code>undo</code> applies. Nothing about the enumeration of G was used at this stage. The Lean theorem checks this implication given the two premises.</p>
+<p>For the failure case take <code>Bool</code> with distinct values <code>false</code> and <code>true</code>. A function reversing the constant map to <code>false</code> would have to send <code>false</code> to both values. Their equality is impossible. The second proof uses this clash directly.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="No choice of the missing function can satisfy the highlighted demand and the first row together." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two demands on one output</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle">after collapse</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">needed</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">false</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">false</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">false</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">true</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">false</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">true</text>
+</svg>
+<figcaption>No choice of the missing function can satisfy the highlighted demand and the first row together.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem normalize_on {V : Type} (W : V → Prop) (raw scale timesOrder : V → V)
+    (count : ∀ w, W w → raw w = timesOrder w)
+    (undo : ∀ w, scale (timesOrder w) = w) (w : V) (hw : W w) :
+    scale (raw w) = w := by
+  rw [count w hw, undo]
+
+theorem cannot_undo_zero (s : Bool → Bool) : ¬ (∀ x : Bool, s false = x) := by
+  intro h
+  have clash := (h false).symm.trans (h true)
+  cases clash</code></pre>
+</details>
+<p class="reason">This settles why the usual normalization may be unavailable. The workshop asks for a stronger conclusion in one case by ruling out every possible stable complement.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Take a group of order six. In which of the fields with 2, 3 and 5 elements can you supply the usual scale by multiplication? Does failure imply that the two-dimensional trivial action has no invariant complement to a line?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce the scalar six in each field, then consider what the identity does to any chosen complement.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Six reduces to 0, 0 and 1 respectively. Only over the field of five elements is it invertible among these three cases, with inverse 1. For the trivial action every line is stable, so any vector-space complement is invariant in all three fields.</p>
+<p class="answer-note">Failure of one proof strategy is weaker than failure of the conclusion. The conditional theorem records exactly the step it justifies.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="when-averaging-breaks.html">Review · 373 · What exactly fails in characteristic two?</a>
+<a href="split-until-simple.html">Previous · 1128 · Why does the splitting process stop?</a>
+<a href="workshop-three-lines-on-trial.html">Next · 1130 · Can you rule out every possible repair?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

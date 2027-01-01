@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1160 · Workshop · Does the triangle plane stay simple? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-7">Recovery path · 28 of 48</a>
+<a aria-label="Previous on the Recovery path · 1157 · Can we run the cubic action with two registers?" href="a-basis-made-of-root-differences.html#recovery-track">Previous · 1157</a>
+<a aria-label="Next on the Recovery path · 1161 · Why does a rational prime need a second label?" href="choose-the-prime-upstairs.html#recovery-track">Next · 1161</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-116">Volume XII</a>
+<a href="curriculum.html#unit-116">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Workshop 1160 · A cubic as a finite Galois action</p>
+<h1>Workshop · Does the triangle plane stay simple?</h1>
+<p>A paper calculates the triangle plane once, then applies its irreducibility claim to every cubic by changing the coefficients in the first line. Referee the argument by reconstructing the group for a new cubic and checking the plane over the stated field.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-cubic-action.html#cubic-restriction-test">Changing the image of the root action</a></p>
+<p>Take h(X) = X³ − 3X + 1 over ℚ, with complex coefficients for the representation. First use the <a href="concepts/book-cubic-action.html#cubic-group-order">orbit and sign tests</a>. Next compute the character on the actual image group. Use the squared norm to test the claim before looking for a basis.</p>
+<figure>
+<svg viewBox="0 0 400 219" role="img" aria-label="There are no mirrors in this candidate. The full-group swap column cannot receive positive weight in an average over these three moves." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three moves in the candidate image</text>
+<line x1="70" y1="72" x2="28" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="112" y1="145" x2="70" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="28" y1="145" x2="112" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="70" cy="72" r="22" fill="#fcfbf2" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="70" cy="72" r="18" fill="#08614e"/>
+<text x="70" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="112" cy="145" r="22" fill="#fcfbf2" stroke="#58497e" stroke-width="1.6"/>
+<circle cx="112" cy="145" r="18" fill="#58497e"/>
+<text x="112" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="28" cy="145" r="22" fill="#fcfbf2" stroke="#a44320" stroke-width="1.6"/>
+<circle cx="28" cy="145" r="18" fill="#a44320"/>
+<text x="28" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<text x="70" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">e</text>
+<line x1="200" y1="72" x2="158" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="242" y1="145" x2="200" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="158" y1="145" x2="242" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="200" cy="72" r="18" fill="#a44320"/>
+<text x="200" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<circle cx="242" cy="145" r="18" fill="#08614e"/>
+<text x="242" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<circle cx="158" cy="145" r="18" fill="#58497e"/>
+<text x="158" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<text x="200" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r</text>
+<line x1="330" y1="72" x2="288" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<line x1="372" y1="145" x2="330" y2="72" stroke="#48695d" stroke-width="2.5"/>
+<line x1="288" y1="145" x2="372" y2="145" stroke="#48695d" stroke-width="2.5"/>
+<circle cx="330" cy="72" r="18" fill="#58497e"/>
+<text x="330" y="78" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b</text>
+<circle cx="372" cy="145" r="18" fill="#a44320"/>
+<text x="372" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">c</text>
+<circle cx="288" cy="145" r="18" fill="#08614e"/>
+<text x="288" y="151" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<text x="330" y="200" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">r²</text>
+</svg>
+<figcaption>There are no mirrors in this candidate. The full-group swap column cannot receive positive weight in an average over these three moves.</figcaption>
+</figure>
+<h2>Which step has to be redone after restriction?</h2>
+<p class="math" data-tex-display="\frac{2^2+(-1)^2+(-1)^2}{3}=2" style="--fit:8.24cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{2^2+(-1)^2+(-1)^2}{3}=2</annotation></semantics></math></span></p>
+<p>Check h at both possible rational roots and compute its discriminant. Determine the Galois group. Explain the three terms in the display, including why two identical trace values must both be counted. Identify the summands.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>We have h(1) = −1 and h(−1) = 3, so the cubic is irreducible. Its discriminant is 108 − 27 = 81. Hence the image is the group of three rotations. The fixed counts are 3, 0, 0, so the plane has values (2, −1, −1). The two rotations are distinct elements of this abelian group and each has its own conjugacy class.</p>
+<p>The norm squared is two, ruling out simplicity. If ω is a primitive complex cube root of unity then ω + ω² = −1. The lines with generator values ω and ω² have exactly the required sum of characters, so the restricted plane is their direct sum.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="Each line is stable under the rotations. A mirror in the larger group exchanges the lines and prevents either from being a subrepresentation there." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same two dimensions</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">All six symmetries</text>
+<rect x="18" y="70" width="359" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">simple plane</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Three rotations</text>
+<rect x="18" y="152" width="178" height="39" rx="3" fill="#e8e2f5"/>
+<text x="107" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">ω</text>
+<rect x="199" y="152" width="178" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">ω²</text>
+</svg>
+<figcaption>Each line is stable under the rotations. A mirror in the larger group exchanges the lines and prevents either from being a subrepresentation there.</figcaption>
+</figure>
+</details>
+<p class="reason">The fixed-letter formula survives a change of image. The character table and the simplicity test must refer to the new group. The next unit asks which moves individual primes supply.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Change to q(X) = (X − 2)(X² + 1) over the rationals. Determine the splitting field, the image and the orbits on the roots. Compute the complex plane character and split it into lines. Give one explicit fixed vector and explain which implication would fail if the author used only the nonsquare discriminant.</p>
+<p><strong>Scoring.</strong> Award two points for field and image, one for the orbits, two for the plane values and splitting, one for the fixed vector and two for explaining the failed divisor argument.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Complex conjugation fixes the rational root. List the coordinates in the order 2, i, −i and subtract the constant line.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The splitting field is ℚ(i). Its group has order two and swaps i with −i while fixing 2. The orbits have sizes one and two. Fixed counts 3 and 1 give plane values 2 and 0, the sum of trivial and sign. The vectors (−2, 1, 1) and (0, 1, −1) respectively span those lines. The discriminant is (2 − i)²(2 + i)²(2i)² = −100. An odd element exists, but reducibility removes the orbit of size three, so divisibility by three no longer follows.</p>
+<p class="answer-note">A cubic’s degree alone neither fixes the size of its splitting field nor guarantees simplicity of the associated plane. Check separability and the image before using a character table.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf">Keith Conrad · Galois groups of cubics and quartics, §§1–2</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+
+<div class="book-links">
+<a href="the-orbit-and-the-odd-move.html">Review · 1155 · What forces all six permutations?</a>
+<a href="two-computations-of-one-trace.html">Previous · 1159 · Can the two trace programs disagree?</a>
+<a href="choose-the-prime-upstairs.html">Next · 1161 · Why does a rational prime need a second label?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

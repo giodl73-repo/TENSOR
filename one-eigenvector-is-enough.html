@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1134 · How can one eigenvector control every direction? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1134 · Schur’s lemma and character inner products</p>
+<h1>How can one eigenvector control every direction?</h1>
+<p>A colleague claims that her device respects every symmetry of a simple complex representation. You measure one vector that it stretches by seven. Can you predict its effect on a second vector without asking whether the device is diagonalizable?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#schur-shift">The singular shift argument</a></p>
+<p>Use a nonzero finite-dimensional simple representation V of a group. Here simple means that its only invariant subspaces are zero and V. A device T is linear and commutes with every group element. An <a href="concepts/linear-algebra-and-tensors.html#eigenvalue">eigenvalue</a> λ of T gives at least one nonzero solution of Tv = λv.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="D = T − 7I inherits the symmetries and loses at least one direction." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Subtract the observed stretch</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Tv = 7v</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Dv = 0</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">subtract 7v</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">Tg = gT</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">Dg = gD</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">shift by 7I</text>
+</svg>
+<figcaption>D = T − 7I inherits the symmetries and loses at least one direction.</figcaption>
+</figure>
+<h2>What prevents a nonzero singular device?</h2>
+<p class="math" data-tex-display="\ker(T-\lambda I)\ne 0" style="--fit:13.87cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ker</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ker(T-\lambda I)\ne 0</annotation></semantics></math></span></p>
+<p>Check that D = T − λI commutes with the action. Apply the invariant kernel argument. Which step would fail if V were a sum of two simple lines?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For each g we have Dg = Tg − λg = gT − λg = gD. The kernel of D is therefore invariant. It contains the measured vector, so simplicity makes it all of V. This proves T = λI.</p>
+<p>To start without a measurement, use the characteristic polynomial of T. It has positive degree and over an algebraically closed field it has a root λ in the field. This supplies the eigenvector. No diagonalization theorem or finiteness of the group has been used.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle row uses two trivial lines. The last uses a real quarter-turn, which has no real eigenvector. Only the first row passes both gates." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test the two gates</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">operator</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">eigenvalue</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">simple?</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7I on V</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">diag(7, 9)</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">7</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">real J</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">none</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The middle row uses two trivial lines. The last uses a real quarter-turn, which has no real eigenvector. Only the first row passes both gates.</figcaption>
+</figure>
+</details>
+<p class="reason">Over the complex numbers we can now count intertwiners between simple representations. Two isomorphic copies admit a whole line of maps once we choose a single identification.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Suppose V and W are isomorphic simple complex representations of finite dimension. Fix an isomorphism F from V to W respecting the actions. For any other intertwiner H, which composite acts on V? Prove H is a multiple of F, including when H is zero.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>To apply the scalar result you must end in the same vector space where you started.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Use F⁻¹H. Both factors respect the actions, so this endomorphism commutes with the action on V. Write F⁻¹H = λI and multiply on the left by F. Then H = λF. Zero corresponds to λ = 0. Since F is nonzero the parameter is unique.</p>
+<p class="answer-note">The assertion that every commuting map is scalar requires control of the field. The zero-or-isomorphism alternative between simple objects works over any field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="the-eigenvalue-that-decides-everything.html">Review · 375 · Why must this operator be a scalar?</a>
+<a href="a-kernel-without-addition.html">Previous · 1133 · Can the kernel step dispense with addition?</a>
+<a href="passenger-or-coordinates.html">Next · 1135 · Why does the input move backward?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

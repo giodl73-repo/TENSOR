@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1140 · Workshop · Can a simple plane hide a second scalar? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-5">Recovery path · 20 of 48</a>
+<a aria-label="Previous on the Recovery path · 1136 · Which swap reaches the input first?" href="two-swaps-at-the-input.html#recovery-track">Previous · 1136</a>
+<a aria-label="Next on the Recovery path · 1141 · Which moves can a trace tell apart?" href="six-moves-three-observations.html#recovery-track">Next · 1141</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-114">Volume XII</a>
+<a href="curriculum.html#unit-114">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Workshop 1140 · Schur’s lemma and character inner products</p>
+<h1>Workshop · Can a simple plane hide a second scalar?</h1>
+<p>Review a proposed proof claiming that every endomorphism of a simple real representation is a real scalar. The author cites the invariant kernel argument and the existence of a complex eigenvalue. Locate the first step that changes the problem.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-character-multiplicity.html#real-rotation-centralizer">The commutant of a real quarter-turn</a></p>
+<p>Let the cyclic group of order four act on the real plane by J(x, y) = (−y, x). A stable real line would give Jv = tv with real t and v nonzero. The <a href="concepts/book-character-multiplicity.html#schur-shift">singular shift argument</a> needs a scalar in the chosen field. Keep track of that field on every page of your report.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="A real eigenvector could stay on its line or reverse. A quarter-turn does neither. Prove that for every vector using J²." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Four turns of a vector</text>
+<line x1="83" y1="89" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="151.71" y1="183.3" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="159.48" y1="177.12" x2="161" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="161" y1="89" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="229.71" y1="183.3" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="237.48" y1="177.12" x2="239" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="239" y1="89" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="307.71" y1="183.3" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="315.48" y1="177.12" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="317" y1="89" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="89.09" y1="179.06" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="92.92" y1="188.23" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<rect x="61" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<rect x="61" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">E</text>
+<rect x="139" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">N</text>
+<rect x="139" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">N</text>
+<rect x="217" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">W</text>
+<rect x="217" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">W</text>
+<rect x="295" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">S</text>
+<rect x="295" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">S</text>
+</svg>
+<figcaption>A real eigenvector could stay on its line or reverse. A quarter-turn does neither. Prove that for every vector using J².</figcaption>
+</figure>
+<h2>What survives the change of field?</h2>
+<p class="math" data-tex-display="J^2=-I,\qquad TJ=JT" style="--fit:10.06cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mi>I</mi><mo separator="true">,</mo><mspace width="2em"/><mi>T</mi><mi>J</mi><mo>=</mo><mi>J</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">J^2=-I,\qquad TJ=JT</annotation></semantics></math></span></p>
+<p>Rule out a real invariant line. Determine all commuting T by choosing Te₁ = (a, b). Compare this equation with the opposite rotations of lesson 1131. Then extend the scalars to the complex numbers.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A stable real line would force t² = −1. Thus this real plane is simple. The second column of T must be J(a, b) = (−b, a), hence T = aI + bJ. Conversely these maps commute with J. Their determinant a² + b² is positive for every nonzero pair. Taking a = 0, b = 1 gives a nonscalar automorphism.</p>
+<p>Over the complex numbers J has eigenvectors (1, −i) and (1, i) with eigenvalues i and −i respectively. The extended plane splits into these two lines. The eigenvalue used by the proposed proof exists only after a change that also destroys simplicity.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Over the complex numbers use the eigenbasis. The two diagonal entries a + bi and a − bi can be chosen independently once a and b are complex." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the field</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">stable lines</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">maps</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">real</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">aI + bJ</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">complex</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">diagonal</text>
+</svg>
+<figcaption>Over the complex numbers use the eigenbasis. The two diagonal entries a + bi and a − bi can be chosen independently once a and b are complex.</figcaption>
+</figure>
+</details>
+<p class="reason">A valid audit distinguishes failure of a hypothesis from failure of every conclusion. The isomorphism alternative remains available over the real numbers.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Test the same claim for the rational plane with S(x, y) = (−y, x − y). Establish that S defines an action of a cyclic group of order three. Decide simplicity over the rationals, exhibit a nonscalar commuting map and explain what changes over the complex numbers. Give a repaired claim.</p>
+<p><strong>Scoring.</strong> Award two points for the order calculation, two for rational simplicity, one for a commuting counterexample, two for the complex splitting and one for a correct repair.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute S² + S + I. A rational eigenvalue would be a rational root of the corresponding quadratic.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>S²(x, y) = (y − x, −x), so S² + S + I = 0. Multiplication by S − I gives S³ = I, and S differs from I. The polynomial t² + t + 1 has discriminant −3 and no rational root. Thus no rational line is stable. S itself commutes with the group and moves (1, 0) off its line. Over the complex numbers the two distinct primitive cube roots of unity give two eigenlines. A repaired statement assumes a simple representation over the original field and a commuting map with an eigenvalue in that field.</p>
+<p class="answer-note">An eigenvector found over a larger field belongs to the extended representation. Reapply the simplicity test there before drawing a scalar conclusion.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a>
+<a href="https://linear.axler.net/LADR4e.pdf">Sheldon Axler · Linear Algebra Done Right, chapters 3, 5 and 9</a></p>
+
+<div class="book-links">
+<a href="the-eigenvalue-that-decides-everything.html">Review · 375 · Why must this operator be a scalar?</a>
+<a href="three-boxes-six-elements.html">Previous · 1139 · Can a three-entry table count six group elements?</a>
+<a href="six-moves-three-observations.html">Next · 1141 · Which moves can a trace tell apart?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1161 · Why does a rational prime need a second label? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-8">Recovery path · 29 of 48</a>
+<a aria-label="Previous on the Recovery path · 1160 · Workshop · Does the triangle plane stay simple?" href="workshop-replace-the-cubic.html#recovery-track">Previous · 1160</a>
+<a aria-label="Next on the Recovery path · 1164 · How does a factor degree become a cycle length?" href="let-the-factors-give-the-orbits.html#recovery-track">Next · 1164</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1161 · Frobenius at unramified primes</p>
+<h1>Why does a rational prime need a second label?</h1>
+<p>A calculation says to reduce i modulo 5. Two students get different answers, 2 and 3. Both square to −1. To explain why both are legitimate we need the extra information hidden in each reduction map.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#chosen-decomposition-group">Decomposition group of a chosen prime</a></p>
+<p>Let L = ℚ(i) and use its ring of integers ℤ[i]. A <a href="concepts/book-prime-spectra.html#prime-ideal">prime ideal</a> P lies above p if its intersection with ℤ is (p). Sending i to 2 in the field of five elements gives kernel P = (5, i − 2). Sending i to 3 gives Q = (5, i − 3). Each pair of generators specifies an ideal.</p>
+<figure>
+<svg viewBox="0 0 400 256" role="img" aria-label="Start at a rational prime below. Each edge is a possible choice of prime ideal above it. The labels P and Q distinguish two reduction maps with isomorphic targets." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The Gaussian examples</text>
+<line x1="110.5" y1="188" x2="69.25" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="38.25" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="69.25" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">P</text>
+<line x1="110.5" y1="188" x2="151.75" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="120.75" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="151.75" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">Q</text>
+<rect x="82.5" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="110.5" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<text x="110.5" y="238" font-size="17" fill="#133830" text-anchor="middle">two fields of size 5</text>
+<line x1="289.5" y1="188" x2="289.5" y2="94" stroke="#48695d" stroke-width="2"/>
+<rect x="258.5" y="62" width="62" height="38" rx="5" fill="#d5e9dc"/>
+<text x="289.5" y="87" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">R</text>
+<rect x="261.5" y="166" width="56" height="41" rx="5" fill="#f9deca"/>
+<text x="289.5" y="193" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="289.5" y="238" font-size="17" fill="#133830" text-anchor="middle">one field of size 9</text>
+</svg>
+<figcaption>Start at a rational prime below. Each edge is a possible choice of prime ideal above it. The labels P and Q distinguish two reduction maps with isomorphic targets.</figcaption>
+</figure>
+<h2>Who can act on one chosen residue field?</h2>
+<p class="math" data-tex-display="D(P)=\{g\in G:gP=P\}" style="--fit:9.19cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mi>g</mi><mo>∈</mo><mi>G</mi><mo>:</mo><mi>g</mi><mi>P</mi><mo>=</mo><mi>P</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">D(P)=\{g\in G:gP=P\}</annotation></semantics></math></span></p>
+<p>Let τ be complex conjugation. Track the element i − 2 under τ and reduce the result at P and Q. Which automorphisms preserve P? Compare with 3, where X² + 1 has no root modulo 3.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The image is −i − 2. It reduces to −4 = 1 at P and to −5 = 0 at Q modulo five. Thus τ sends P to Q. Indeed τ(P) = (5, −i − 2) = (5, i − 3). Only the identity preserves P.</p>
+<p>At 3 the quotient by (3) is the field of nine elements because X² + 1 is irreducible modulo three. Hence R = (3) is itself prime and is the only prime above 3. Both automorphisms preserve R. For any chosen ideal, reduction of g(x) depends only on x modulo that ideal exactly when g preserves it.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both products give the group order. This is the orbit and stabilizer identity applied to primes instead of roots." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Stabilizers in a group of order two</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">choice</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">orbit size</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">D size</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">P over 5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">R over 3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>Both products give the group order. This is the orbit and stabilizer identity applied to primes instead of roots.</figcaption>
+</figure>
+</details>
+<p class="reason">Preserving the prime is the entrance condition. An automorphism that passes it may still become invisible on reduction. Next we will identify that kernel.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At p = 13, choose P with i reducing to 5. Find the other possible value of i and compute the decomposition group. Give one element of P whose conjugate is outside P.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use 5² = 25 and reduce modulo 13. Look at the image of i − 5.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The other value is −5 = 8 modulo 13. Both satisfy the equation and are distinct. Conjugation sends i − 5 to −i − 5, which evaluates to −10 = 3 at P. Thus it exchanges the two primes and D(P) contains just the identity.</p>
+<p class="answer-note">A rational prime, a chosen prime above it and an element of a residue field are three different objects. An identification of two residue fields does not identify their reduction maps.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=4">Andrew Sutherland · Galois extensions and the Artin map, decomposition and inertia</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a></p>
+
+<div class="book-links">
+<a href="a-prime-splits.html">Review · 283 · A product ring or one larger field?</a>
+<a href="workshop-replace-the-cubic.html">Previous · 1160 · Workshop · Does the triangle plane stay simple?</a>
+<a href="who-disappears-after-reduction.html">Next · 1162 · Which motions disappear in the residue field?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

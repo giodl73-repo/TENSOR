@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1183 · Where does the nilpotent part hide? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-10">Recovery path · 38 of 48</a>
+<a aria-label="Previous on the Recovery path · 1181 · What happens to a mirror in characteristic two?" href="a-reflection-turns-into-a-shear.html#recovery-track">Previous · 1181</a>
+<a aria-label="Next on the Recovery path · 1185 · Can three copies disappear from every trace?" href="three-invisible-signs.html#recovery-track">Next · 1185</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-119">Volume XII</a>
+<a href="curriculum.html#unit-119">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1183 · Changing the coefficient field</p>
+<h1>Where does the nilpotent part hide?</h1>
+<p>You receive a certificate that a program undoes itself after two applications. The identity program would pass too. Ask for the smallest extra facts that distinguish a nonidentity involution and explain its single eigenline.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-modular-reflection.html#lean-binary-involution">The binary shear as a unipotent involution</a></p>
+<p>Use <code>Bool × Bool</code> for two coordinates, each in the field of two elements. The addition <code>xor</code> is coordinate arithmetic modulo two. The map <code>binaryLift</code> models the <a href="concepts/book-modular-reflection.html#integral-mirror-reduction">reduced mirror</a>. It has the same bit rule as the squaring operation on the field with four elements when the latter is viewed as a vector space of dimension two over the smaller field.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each output occurs once. The tests for a round trip, a fixed vector and one moved input have different logical roles." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Three different questions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">image</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fixed?</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">00</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">00</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">01</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">11</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">01</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+</svg>
+<figcaption>Each output occurs once. The tests for a round trip, a fixed vector and one moved input have different logical roles.</figcaption>
+</figure>
+<h2>Which part vanishes after two steps?</h2>
+<p class="math" data-tex-display="N=T-I,\qquad N^2=0" style="--fit:9.77cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>I</mi><mo separator="true">,</mo><mspace width="2em"/><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=T-I,\qquad N^2=0</annotation></semantics></math></span></p>
+<p>Compute N on an arbitrary bit pair. Compare T² with N². Then predict the three Lean conclusions before reading their proofs. Which theorem supplies a counterexample to T being the identity?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>For T(x, y) = (x + y, y) we have N(x, y) = (y, 0). This map has square zero but sends (0, 1) to (1, 0). A linear map of the form I plus a nilpotent map is called unipotent. Here T² = I + 2N + N² = I because 2 = 0 in the field.</p>
+<p>The first Lean theorem checks the square of T on all four pairs. The second proves both directions of the fixed-vector criterion. The third gives the moved input (false, true). Taken together they specify the nonidentity involution and its fixed set. The calculation with N explains the structure behind the checks.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The first two arrows compose to zero. The last is a different experiment and returns the original input." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the difference</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">01</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">10</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">T minus I</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">00</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">T minus I</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">01</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">01</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">T twice</text>
+</svg>
+<figcaption>The first two arrows compose to zero. The last is a different experiment and returns the original input.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def binaryLift (v : Bool × Bool) := (xor v.1 v.2, v.2)
+
+theorem binary_square (v : Bool × Bool) : binaryLift (binaryLift v) = v := by
+  obtain ⟨x,y⟩ := v
+  cases x &lt;;&gt; cases y &lt;;&gt; rfl
+
+theorem binary_fixed (v : Bool × Bool) :
+    binaryLift v = v ↔ v.2 = false := by
+  obtain ⟨x,y⟩ := v
+  cases x &lt;;&gt; cases y &lt;;&gt; decide
+
+theorem binary_nontrivial : binaryLift (false, true) ≠ (false, true) := by decide</code></pre>
+</details>
+<p class="reason">The same formula I + N can have different orders in different characteristics. Next we will compare the order polynomial with the minimal polynomial.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use N(x, y) = (y, 0) over the field of three elements. Show that T = I + N is still unipotent but is no longer an involution. Determine the least positive number of applications giving the identity.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Calculate T² and T³ on (0, 1). Use N² = 0 to handle every other input at once.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>T² = I + 2N, which sends (0, 1) to (2, 1). T³ = I + 3N = I. Since the first and second powers both move (0, 1), the order is three. The nilpotent equation N² = 0 holds in either field.</p>
+<p class="answer-note">A finite test on two bits does not constitute a proof for other fields. The symbolic expansion is the reason the transfer works.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a>
+<a href="https://math.mit.edu/~etingof/replect.pdf">Pavel Etingof and coauthors · Introduction to representation theory, chapters 2–4</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-field-in-two-bits.html">Review · 1163 · How far does squaring move a field element?</a>
+<a href="two-lattices-one-rational-mirror.html">Previous · 1182 · Which lattice did you reduce?</a>
+<a href="a-repeated-root-in-the-order-test.html">Next · 1184 · Why can a finite-order map resist diagonalization?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

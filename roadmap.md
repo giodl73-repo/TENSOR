@@ -69,9 +69,9 @@ Our running example makes this concrete. At the prime 5 the curve gives eight po
 
 The course’s recurring question is **what data can travel between two descriptions, and what theorem justifies the trip?** The modularity example answers it through agreement of local factors. The explicit formula answers it through an identity linking zeros and prime powers. Keeping those mechanisms visible makes the unity something students can demonstrate.
 
-## Eleven volumes and the question that joins them
+## Twelve volumes and the question that joins them
 
-The [curriculum](curriculum.html) contains 1,100 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
+The [curriculum](curriculum.html) contains 1,200 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
 
 | Volume | Starting question | Cumulative task |
 | --- | --- | --- |
@@ -86,6 +86,7 @@ The [curriculum](curriculum.html) contains 1,100 lessons. Each has an [editorial
 | IX · Tensors and geometry, 801–900 | Which features survive changes of basis, position or place? | Defend a rank obstruction, test a comparison of local losses and follow a geometric Hecke operation. State the separate hypotheses of each argument. |
 | X · Research, 901–1000 | How would you verify a claim that joins several languages? | Recover a quartic from counts and modular forms, prove cuspidality using classical results and account for the extra assumptions of a research claim. |
 | XI · Grand Unified Seminar, 1001–1100 | Which observation could distinguish two claims that agree on the data you have? | Diagnose a lost sign, design independent probes and defend a forecast on a hidden curve. |
+| XII · What traces determine, 1101–1200 | When can even a complete trace record fail? | Distinguish a shear from the identity, recover a finite complex action from its character and state which part survives a change of field. |
 
 Take two routes through the later volumes. Follow the original curve from the count at five to a representation and its L-function. Follow a shared index from a rank test to a placed tensor and a comparison across completions. At each meeting point give the actual operation, its input and the precise conclusion it supports. In particular, distinguish tensoring representations from placing tensor legs in a metric space.
 
@@ -94,7 +95,7 @@ Take two routes through the later volumes. Follow the original curve from the co
 - Start at an unresolved question from the previous hundred. Keep a short route for a returning reader and a full sequence for someone working through the proofs.
 - Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
 - Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
-- Refine the [1,100 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
+- Refine the [1,200 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
 - Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](ACCEPTANCE.md) and make a local checkpoint before starting the next hundred.
 
 ## The core sequence
@@ -138,9 +139,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the eleven volumes
+## How to teach the twelve volumes
 
-The [complete curriculum](curriculum.html) contains 110 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. The [Synthesis path](synthesis-path.html) asks which new observation could distinguish two explanations of the same data. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 120 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. The [Synthesis path](synthesis-path.html) asks which new observation could distinguish two explanations of the same data. The [Recovery path](recovery-path.html) asks which assumptions make those observations conclusive. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -314,6 +315,32 @@ last one. Have a partner change one input without naming the new method.
 Ask the student to choose a test again and explain whether the original
 argument still works.
 
+### What traces determine
+
+Begin [Volume XII](recovery-book.html) with an identity matrix and a shear.
+Give the class a choice of one input vector. Let a second team change the
+basis before returning the matrix. Which measurement still makes sense?
+Save both answers for the final workshop.
+
+| Unit | Opening question | What the reader should defend |
+| --- | --- | --- |
+| [1101–1110 · Hidden motion](the-second-input.html) | Which vector moves? | Prove a power formula and separate equal traces by the dimension of a fixed space. |
+| [1111–1120 · Extensions](negative-steps-on-the-plane.html) | Can an invariant line be split off? | Try to lift one quotient vector and derive the obstruction to a section. |
+| [1121–1130 · Averaging](the-reflection-moves-the-kernel.html) | Can a projection be repaired? | Average its conjugates and locate the division by the group order. |
+| [1131–1140 · Intertwiners](the-quarter-turn-equations.html) | How many maps commute with the action? | Compute the trace on maps, recover orthogonality and test the field assumption. |
+| [1141–1150 · Triangle characters](six-moves-three-observations.html) | Which pieces make the observed row? | Recover multiplicities and predict a fixed dimension on restriction. |
+| [1151–1160 · Cubic fields](choose-a-cubic-on-purpose.html) | Why do these roots carry the full triangle action? | Separate the jobs of irreducibility and the discriminant. |
+| [1161–1170 · Frobenius](choose-the-prime-upstairs.html) | What can a factorization tell us? | Check inertia, orientation and the permutation polynomial at a prime. |
+| [1171–1180 · Class coverage](the-group-that-both-reports-see.html) | Can a finite sample suffice? | Take a common quotient, name the density input and construct two actions when a class is missing. |
+| [1181–1190 · Reduction](a-reflection-turns-into-a-shear.html) | Which evidence survives a change of field? | Reduce two lattices and separate equal simple factors from equal actions. |
+| [1191–1200 · Reconstruction](unpack-and-repack-the-layers.html) | Which hypotheses restore uniqueness? | Prove the comparison for finite-image actions and repair it after changing the group or field. |
+
+In each unit, pair six new mathematics lessons with three [Lean labs](proofs/Recovery.lean)
+and a research workshop. Use the [short path](recovery-path.html) for
+three stops per Red level. After [workshop 1200](workshop-what-traces-determine.html),
+change the cubic and the field in the [written defense](output/pdf/defend-the-reconstruction.pdf).
+Ask for one claim a finite calculation supports and one that requires a theorem.
+
 ## A proposed graduate sequence
 
 After [1100](workshop-defend-the-probes.html), what if even infinitely many
@@ -321,7 +348,9 @@ trace measurements cannot distinguish two actions? The [graduate plan](docs/prop
 starts with that problem and ends with an independent defense. Explore
 [the map of proposed lessons 1101–2000](docs/proposals/graduate/index.html)
 or use the [print guide and stripe record](output/pdf/graduate-roadmap.pdf).
-The current course and campaign still end at lesson 1100 and Level 24.
+This checkout covers the first four levels of that plan through lesson
+1200 and Red IV. [Copper I](docs/proposals/graduate/index.html#level-29)
+is the next proposal.
 
 ## Where more study would help
 

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1163 · How far does squaring move a field element? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-117">Volume XII</a>
+<a href="curriculum.html#unit-117">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1163 · Frobenius at unramified primes</p>
+<h1>How far does squaring move a field element?</h1>
+<p>A pair of bits can hold a field element. Addition is easy. The interesting part is where to send a product of the two nonconstant terms. Use this multiplication rule to watch the power map become a permutation of the roots.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-frobenius-test.html#lean-four-element-frobenius">Frobenius on a four-element field</a></p>
+<p>Start with the <a href="concepts/fields-curves-and-geometry.html#finite-field">field of two elements</a>. The polynomial X² + X + 1 has no root there, so adjoining a root w gives a field with basis 1, w. In <code>Four</code> use false for the coefficient zero and true for one. The first bit records the constant coefficient. The second records the coefficient of w.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="Look for fixed elements and for the orbit of w. Both roots of the irreducible polynomial lie in that one orbit." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Squaring four field elements</text>
+<line x1="83" y1="89" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="78.03" y1="178.32" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="87.97" y1="178.32" x2="83" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="161" y1="89" x2="161" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="156.03" y1="178.32" x2="161" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="165.97" y1="178.32" x2="161" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="239" y1="89" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="307.71" y1="183.3" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="315.48" y1="177.12" x2="317" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="317" y1="89" x2="239" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="240.52" y1="177.12" x2="239" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="248.29" y1="183.3" x2="239" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<rect x="61" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="61" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="83" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="139" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="139" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="161" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="217" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">w</text>
+<rect x="217" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="239" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">w</text>
+<rect x="295" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1+w</text>
+<rect x="295" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="317" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1+w</text>
+</svg>
+<figcaption>Look for fixed elements and for the orbit of w. Both roots of the irreducible polynomial lie in that one orbit.</figcaption>
+</figure>
+<h2>Where does the w² term go?</h2>
+<p class="math" data-tex-display="(a+bw)^2=(a+b)+bw" style="--fit:8.39cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>w</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi>b</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">(a+bw)^2=(a+b)+bw</annotation></semantics></math></span></p>
+<p>Expand (a + bw)(c + dw). Which coefficient receives bd after reducing w²? Then square each element, check that a second squaring undoes the first and predict the exact condition for a fixed point.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Since w² = 1 + w, both coefficients receive bd. The product has constant term ac + bd and w coefficient ad + bc + bd. With c = a and d = b, the mixed terms cancel and each bit equals its square. Squaring therefore adds the second bit to the first.</p>
+<p>The map exchanges w and 1 + w, fixes 0 and 1 and has square the identity. In the Lean model <code>xor</code> is bit addition and <code>&amp;&amp;</code> is multiplication. The first proof checks addition and multiplication for each of sixteen input pairs. The second checks the inverse and fixed-point description for all four elements.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The left bit is the constant coefficient. A zero right bit is exactly the condition for belonging to the fixed field." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the two bits</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">square</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">again</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">00</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">00</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">00</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">01</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">11</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">01</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">01</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">11</text>
+</svg>
+<figcaption>The left bit is the constant coefficient. A zero right bit is exactly the condition for belonging to the fixed field.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>abbrev Four := Bool × Bool
+
+def plus4 (x y : Four) : Four := (xor x.1 y.1, xor x.2 y.2)
+
+def times4 (x y : Four) : Four :=
+  (xor (x.1 &amp;&amp; y.1) (x.2 &amp;&amp; y.2),
+   xor (xor (x.1 &amp;&amp; y.2) (x.2 &amp;&amp; y.1)) (x.2 &amp;&amp; y.2))
+
+def sq4 (x : Four) := times4 x x
+
+theorem square_laws (x y : Four) :
+    sq4 (plus4 x y) = plus4 (sq4 x) (sq4 y) ∧
+    sq4 (times4 x y) = times4 (sq4 x) (sq4 y) := by
+  obtain ⟨a,b⟩ := x
+  obtain ⟨c,d⟩ := y
+  cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt; decide
+
+theorem square_orbits (x : Four) :
+    sq4 (sq4 x) = x ∧ (sq4 x = x ↔ x.2 = false) := by
+  obtain ⟨a,b⟩ := x
+  cases a &lt;;&gt; cases b &lt;;&gt; decide</code></pre>
+</details>
+<p class="reason">The code verifies identities for the specified arithmetic. Irreducibility of the quadratic supplies the field interpretation. Next we will read factor degrees by following longer power orbits.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep two bits but instead impose t² = 0. Compute the square of each of 0, 1, t and 1 + t. Which part of the Lean conclusion would fail? Why does the new quotient fail to be a field?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The mixed terms still cancel. Compare t and zero after one squaring.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The four squares are 0, 1, 0 and 1. The square map has lost injectivity. Squaring twice cannot send t back to t. The nonzero element t has square zero, so it has no inverse. This quotient has the same size as the field but different multiplication.</p>
+<p class="answer-note">A power map in positive characteristic can preserve addition and multiplication without being invertible. The finite field assumption makes the Frobenius endomorphism an automorphism.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf#page=7">Andrew Sutherland · Galois extensions and the Artin map, Frobenius elements and residue fields</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Theorem Proving in Lean 4 · Dependent type theory</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-return-without-a-field-extension.html">Review · 639 · What exchanges roots over an algebraically closed field?</a>
+<a href="who-disappears-after-reduction.html">Previous · 1162 · Which motions disappear in the residue field?</a>
+<a href="let-the-factors-give-the-orbits.html">Next · 1164 · How does a factor degree become a cycle length?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

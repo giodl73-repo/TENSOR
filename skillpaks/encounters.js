@@ -432,5 +432,77 @@ const encounters = {
     -11,
     "P gives the parity and V gives the exponent of five. Divide by the calibrations first.",
     "Parity is odd. The positive V ratio switches off the factor five. Only the −11 factor remains. The result uses the four-label assumption."
+  ],
+  "V1": [
+    "Over the rationals a step sends (x, y) to (x − 2y, y). Starting at (5, 3), what is the first coordinate after six steps?",
+    -31,
+    "Check whether the height ever changes.",
+    "The height stays three, so each step subtracts six from the first coordinate. The sixth reading is 5 − 6 × 6 = −31."
+  ],
+  "V2": [
+    "A map T sends (x, y) to (−x + 5y, −y) over the rationals. What is the dimension of the space where T acts by −1?",
+    1,
+    "Solve T(v) = −v, leaving both coordinates free until the equations decide them.",
+    "The second coordinates already agree. The first coordinates require 5y = 0, leaving one free coordinate x. The scalar map −I would leave two."
+  ],
+  "V3": [
+    "A lift of 1 for a quotient by the horizontal axis has the form (a, 1). The generator sends (x, y) to (x + 7y, y). Over the rationals, which lift could be the value of an equivariant section?",
+    ["No lift works.","The lift with a = −7.","The lift with a = 0."],
+    "The generator fixes 1 in the quotient. Compare a lift with its own image.",
+    "The first coordinate would have to satisfy a + 7 = a. Taking a = −7 lands at zero, but zero differs from the chosen first coordinate."
+  ],
+  "V4": [
+    "Let s(x, y) = (x + 6y, −y) and P(x, y) = (x, 0) over the rationals. What is the first coordinate of the average of P and sPs⁻¹ applied to (1, 3)?",
+    10,
+    "Apply s twice to see why it is its own inverse.",
+    "The two outputs are (1, 0) and (19, 0). The middle projection deletes the height before the last application of s. Averaging gives (10, 0)."
+  ],
+  "V5": [
+    "A generator of order six acts by a primitive sixth root z on a complex source line and by z⁴ on the target. What integer scalar does it induce on maps from source to target?",
+    -1,
+    "Multiply the target scalar by the inverse source scalar. What is z³?",
+    "The scalar is z⁴z⁻¹ = z³. It has order two, so it equals −1. No nonzero map between these lines commutes with the generator."
+  ],
+  "V6": [
+    "A complex representation of the symmetry group S₃ of a triangle has traces (8, 0, −1) on identity, swap and turn. How many copies of the standard plane occur?",
+    3,
+    "Use the plane row (2, 0, −1) and class sizes 1, 3, 2.",
+    "The inner product is (16 + 0 + 2)/6 = 3. The remaining two dimensions have row (2, 0, 2), the trivial and sign lines."
+  ],
+  "V7": [
+    "A separable cubic irreducible over the rationals has square discriminant. How many elements of its Galois group move all three roots?",
+    2,
+    "The action is transitive and every permutation is even.",
+    "The only transitive subgroup inside A₃ is A₃ itself. Its two nonidentity elements are the turns, each with no fixed root."
+  ],
+  "V8": [
+    "Away from the discriminant a polynomial has factor degrees 1, 2, 2, 4. What is the trace of the square of Frobenius on the complex permutation space after the global constant line is removed?",
+    4,
+    "Only cycles whose lengths divide two contribute fixed letters.",
+    "The singleton and both pairs contribute 1 + 2 + 2 = 5 fixed letters. The four-cycle squares to two pairs. Subtract one constant direction to obtain trace 4."
+  ],
+  "V9": [
+    "Two complex characters on a known S₃ quotient agree at the identity and on the swaps. Which extra unramified observation always suffices to compare their complete tables?",
+    ["A turn.","A different swap.","A second identity."],
+    "Compare the plane with the sum of the trivial and sign lines.",
+    "The rows (2, 0, −1) and (2, 0, 2) agree on both sampled classes. A turn fills the remaining class and distinguishes this pair. The common quotient tells us there are exactly three classes."
+  ],
+  "V10": [
+    "Over the field with two elements let s(x, y) = (x + y, y). How many vectors, including zero, does the generator fix?",
+    2,
+    "Solve the first coordinate equation modulo two.",
+    "The condition is y = 0. Both choices of x work. The identity fixes four vectors, although both maps have trace zero."
+  ],
+  "V11": [
+    "A complex operator has upper triangular matrix with diagonal 1, 1, −1, 1, −1. On its semisimplification, what is the dimension of the fixed space for the cyclic group it generates?",
+    3,
+    "Each successive coordinate quotient is one line. Which lines are trivial?",
+    "All three +1 lines become separate fixed summands. A nonzero entry above the diagonal in the original action could tie some of those lines into a larger block."
+  ],
+  "V12": [
+    "Two finite-dimensional complex actions of one group have equal traces on every group element. Without a splitting assumption what conclusion holds in general?",
+    ["Their semisimplifications are isomorphic.","Their original fixed spaces have equal dimension.","Every extension in either action splits."],
+    "Try the identity and a nonzero shear for the infinite cyclic group.",
+    "Trace adds across a filtration, and the characteristic-zero character criterion applies to the semisimple sums. A shear and the identity have the same two trivial pieces and different fixed dimensions."
   ]
 };

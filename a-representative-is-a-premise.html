@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1176 · Who supplies the representative? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="recovery-track" class="tensor-track" aria-label="Recovery path" data-standalone>
+<a href="recovery-path.html#stage-9">Recovery path · 35 of 48</a>
+<a aria-label="Previous on the Recovery path · 1172 · Why should swaps appear half the time?" href="weight-a-class-of-primes.html#recovery-track">Previous · 1172</a>
+<a aria-label="Next on the Recovery path · 1177 · Can prime traces recover a global action?" href="from-prime-traces-to-one-isomorphism.html#recovery-track">Next · 1177</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="recovery-book.html#unit-118">Volume XII</a>
+<a href="curriculum.html#unit-118">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XII · Lesson 1176 · Chebotarev and finite-image recovery</p>
+<h1>Who supplies the representative?</h1>
+<p>A proof script takes only a few lines to move from infinitely many primes to equality of two tables. Read its input carefully. The difficult arithmetic is visible there as a hypothesis with two pieces of evidence.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-class-recovery.html#lean-class-cover">Recovery from a supplied class cover</a></p>
+<p>Let <code>P</code> be a type of observations and <code>K</code> a type of classes. The function <code>tag</code> gives a class for each observation, and <code>good</code> records which observations may be used. Write f and g for the tables on K. The <a href="concepts/book-class-recovery.html#known-quotient-cover">coverage certificate</a> is the input named <code>cover</code>. One can take P to consist of the unramified primes and use good to discard further exceptions.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="The witness includes an observation, a proof that it is usable and a proof that it represents the requested class." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the witness</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">class k</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">p</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">cover k</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">prime p</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">good p</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">eligibility</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">prime p</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">tag p = k</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">correct label</text>
+</svg>
+<figcaption>The witness includes an observation, a proof that it is usable and a proof that it represents the requested class.</figcaption>
+</figure>
+<h2>Why are the two proofs attached to p different?</h2>
+<p class="math" data-tex-display="\forall k\ \exists p,\ \mathrm{good}(p)\land t(p)=k" style="--fit:8.31cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>k</mi><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>t</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\forall k\ \exists p,\ \mathrm{good}(p)\land t(p)=k</annotation></semantics></math></span></p>
+<p>Choose the swap class and use p = 7 in the cubic example with 2, 5, 23 and 59 excluded. Which part of the witness would fail for p = 5? Which would fail for p = 3?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The prime 7 is allowed and has the swap tag. The prime 5 has the correct tag but is excluded. The prime 3 is allowed but has the turn tag. Neither can fill the same role.</p>
+<p>In Lean, <code>obtain</code> extracts p, the proof <code>ok</code> and the label equality <code>here</code>. Rewriting k backward along <code>here</code> changes the goal to equality on the observed tag. The given <code>agree p ok</code> solves exactly that goal. No arithmetic property of primes enters this proof.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The third row supplies both requirements at once. A separate existential claim for each column would be insufficient." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to fail coverage</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">p</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">allowed</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">swap?</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+</svg>
+<figcaption>The third row supplies both requirements at once. A separate existential claim for each column would be insufficient.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the TraceRecovery namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem class_recovery {K P A : Type} (tag : P → K) (good : P → Prop)
+    (f g : K → A) (cover : ∀ k, ∃ p, good p ∧ tag p = k)
+    (agree : ∀ p, good p → f (tag p) = g (tag p)) :
+    ∀ k, f k = g k := by
+  intro k
+  obtain ⟨p, ok, here⟩ := cover k
+  rw [← here]
+  exact agree p ok</code></pre>
+</details>
+<p class="reason">This theorem accepts any codomain A. The next step specializes the conclusion to complex characters, where equal rows have consequences for entire representations.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace <code>cover</code> with two weaker claims. Some observation is good, and every class occurs among all observations. Give a two-class example satisfying both claims and the agreement premise with unequal tables.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Make only the observation of the first class eligible.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Take observations a and b tagged 0 and 1, with only a good. Let f have values (0, 0) and g have values (0, 1). There is a good observation and each class occurs. The tables agree at the sole good observation, yet disagree on class 1.</p>
+<p class="answer-note">The order of the quantifiers matters. For each class the same witness must certify both eligibility and the requested tag.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Tactics/">Theorem Proving in Lean 4 · Tactics</a></p>
+<p data-standalone><a href="proofs/Recovery.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Recovery.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="same-data-same-probes.html">Review · 1146 · What does equality of class functions buy us?</a>
+<a href="one-usable-prime-per-class.html">Previous · 1175 · When can three primes settle a comparison?</a>
+<a href="from-prime-traces-to-one-isomorphism.html">Next · 1177 · Can prime traces recover a global action?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
