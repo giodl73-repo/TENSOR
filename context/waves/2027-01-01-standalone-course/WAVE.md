@@ -24,7 +24,7 @@ The maintainer selected public distribution of all 1,000 lessons.
 | [01 · Independent checkout](pulses/pulse-01.md) | Rebuild a licensed offline edition with the original reviewed material. | Local package passed |
 | [02 · Browser and reader](pulses/pulse-02.md) | Follow paths and retain reading identities and source references. | Local and staged checks passed |
 | [03 · Grand Unified Seminar](pulses/pulse-03.md) | Try the missing comparison before deciding whether to write another unit. | Preview checked, teaching trial open |
-| [04 · Public delivery](pulses/pulse-04.md) | Verify a fresh public clone, browser and download. | In progress |
+| [04 · Public delivery](pulses/pulse-04.md) | Verify a fresh public clone, browser and download. | First deployment verified, navigation retest in progress |
 
 ## Boundaries
 

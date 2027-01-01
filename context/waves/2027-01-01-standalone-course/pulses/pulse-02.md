@@ -42,5 +42,8 @@ The staged OCTAVO preview read 1,000 lessons, 1,000 concepts and 109 routes,
 including the registered covers and thumbnails. All 2,109 identities, 109
 route sequences and 8,572 asset bindings checked out. Each work was opened at
 356 px with scripts off and on and at 1,220 px in two columns. No layout
-findings across 6,327 views. Real device, mounted storage, synchronization and
-publication through OCTAVO remain separate checks.
+findings across 6,327 views. The reading links now open the browser
+edition. The final staged catalog for TENSOR `825a7401b84750e017fb0f850bc278d760318f89`
+has SHA-256 `f556f49e988bf926382ebfa198711ac7ee8fa4b004712da19e1b25352b68df4e`.
+Real device, mounted storage, synchronization and publication through OCTAVO
+remain separate checks.

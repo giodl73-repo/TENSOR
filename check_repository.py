@@ -13,24 +13,27 @@ from check_study import Page
 
 def check_links():
     """Verify local documentation and candidate seminar links outside the published course."""
-    paths = list(ROOT.glob("*.md"))
+    site = "https://giodl73-repo.github.io/TENSOR/"
+    paths = sorted(ROOT.glob("*.md"))
     for folder in ["docs", "context", ".roles", ".claude/skills", ".signals"]:
         paths.extend((ROOT / folder).rglob("*.md"))
     seminar = ROOT / "docs/proposals/grand-unified-seminar.html"
     anchors = {}
     problems = []
     checked = 0
-    for path in [*paths, seminar]:
-        if path == seminar:
+    for path in [*paths, seminar, ROOT / "index.html"]:
+        if path == ROOT / "index.html":
+            links = [link for link in Page(path).links if link.startswith(site)]
+        elif path == seminar:
             links = Page(path).links
         else:
             links = re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8-sig"))
         for link in links:
             url = urlsplit(link)
-            if link.startswith("https://giodl73-repo.github.io/TENSOR/"):
-                url = urlsplit(link.split("/TENSOR/", 1)[1] or "index.html")
+            if link.startswith(site):
+                url = urlsplit(link.removeprefix(site) or "index.html")
                 base = ROOT
-                if url.path == "TENSOR-1000.zip":
+                if url.path in {"TENSOR-1000.zip", "TENSOR-1000.zip.sha256"}:
                     continue  # Generated after the link checks.
             elif url.scheme or url.netloc:
                 continue

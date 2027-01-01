@@ -80,7 +80,13 @@ and the seminar preview. The seminar stays outside the student archive.
 [Course verification](.github/workflows/course.yml) repeats this on a clean
 Linux runner. Only a successful push to this repository's main branch can
 deploy the staged files to GitHub Pages. Inspect the live home, a lesson,
-a concept link, the seminar and the downloaded ZIP before sharing a new edition.
+a concept link, the seminar and the downloaded ZIP before sharing a new edition. For a local preview, serve
+the generated directory using `python -m http.server 8858 --bind 127.0.0.1 --directory .local/site`.
+Run these checks in a second terminal. Replace the last argument with
+`https://giodl73-repo.github.io/TENSOR/` to exercise public delivery.
+
+    node check_delivery_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" http://127.0.0.1:8858/
+    node check_seminar_browser.cjs C:/src/FOLIO "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" http://127.0.0.1:8858/
 
 ## Record the reviewed revision
 

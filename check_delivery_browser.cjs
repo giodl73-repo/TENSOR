@@ -1,0 +1,99 @@
+/** Check the served edition at a local HTTP address or the public course URL. */
+const assert = require("node:assert/strict");
+const {createHash} = require("node:crypto");
+const {resolve} = require("node:path");
+
+async function checkDownload(page, site) {
+  const download = page.locator("a[download]");
+  const file = new URL(await download.getAttribute("href"), site);
+  assert.equal(file.href, "https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip");
+  const preview = page.locator('a[href$="/docs/proposals/grand-unified-seminar.html"]');
+  assert(await preview.isVisible());
+  // Local staging uses the same paths while the absolute links point to the public edition.
+  const name = file.pathname.split("/").pop();
+  const archive = await page.request.get(new URL(name, site).href);
+  const receipt = await page.request.get(new URL(name + ".sha256", site).href);
+  assert(archive.ok() && receipt.ok());
+  const digest = createHash("sha256").update(await archive.body()).digest("hex");
+  assert.equal((await receipt.text()).trim(), digest + "  " + name);
+  console.log(name, digest);
+}
+
+async function checkView(browser, site, width, js) {
+  const page = await browser.newPage({viewport:{width, height:860}, javaScriptEnabled:js});
+  const issues = [];
+  page.on("pageerror", e => issues.push(e.message));
+  page.on("response", r => {
+    if (r.status() >= 400) issues.push([r.status(), r.url()]);
+  });
+  const layout = async stage => {
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), stage);
+  };
+  page.setDefaultTimeout(15000);
+  await page.goto(site);
+  assert.equal(await page.locator("[data-concept]").count(), 1000);
+  await layout("home");
+  if (width === 390) await checkDownload(page, site);
+  if (js) await page.locator("#find").fill("cofinite");
+  const link = page.locator('a[href$="#cofinite-matching"]');
+  assert(await link.isVisible());
+  await link.press("Enter");
+  await page.waitForURL("**/concepts/book-reciprocity-source.html#cofinite-matching");
+  assert(await page.locator("#cofinite-matching").isVisible());
+  await layout("concept");
+  await page.goBack();
+  await page.locator('a[href="one-curve.html"]').first().press("Enter");
+  await page.waitForURL("**/one-curve.html");
+  await layout("one curve");
+  if (js) {
+    for (const p of [7, 5]) {
+      await page.locator('input[name="prime"][value="' + p + '"]').press("Space");
+      assert.equal(await page.locator("#finite-x option").count(), p);
+      assert.equal(await page.locator("#finite-total").innerText(), "7 grid points. The completed curve has 8 points.");
+      assert((await page.locator("#finite-desc").textContent()).includes("modulo " + p + "."));
+    }
+  }
+  await page.goBack();
+  await page.locator('a[href="curriculum.html"]').first().press("Enter");
+  await page.waitForURL("**/curriculum.html");
+  // Volume I has the same list structure as the other books without data-terms.
+  const items = "[data-lessons] ol > li";
+  assert.equal(await page.locator(items).count(), 1000);
+  if (js) {
+    const filter = page.locator("#lesson-find");
+    const results = page.locator(items + ":visible");
+    await filter.fill("grand-unified-no-match");
+    assert.equal(await results.count(), 0);
+    for (const n of ["1","100","101","500","999","1000"]) {
+      await filter.fill(n);
+      assert(await results.count() >= 1, n);
+    }
+    assert.equal(await results.count(), 1);
+  }
+  await layout("curriculum");
+  const finale = page.locator('a[href="workshop-defend-the-quartic.html"]').last();
+  assert(await finale.isVisible());
+  await finale.press("Enter");
+  await page.waitForURL("**/workshop-defend-the-quartic.html");
+  await layout("final workshop");
+  assert.match(await page.locator("h1").innerText(), /quartic/i);
+  assert.deepEqual(issues, []);
+  console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and workshop passed.");
+  await page.close();
+}
+
+async function main() {
+  const [deps, executablePath, site] = process.argv.slice(2);
+  if (!deps || !executablePath || !site || !site.endsWith("/")) {
+    throw Error("Usage: node check_delivery_browser.cjs DEPENDENCY_ROOT BROWSER_EXE SITE_URL/");
+  }
+  const {chromium} = require(resolve(deps, "node_modules/playwright"));
+  const browser = await chromium.launch({executablePath});
+  try {
+    for (const view of [[390,true],[1250,true],[360,false]]) await checkView(browser, site, ...view);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });
