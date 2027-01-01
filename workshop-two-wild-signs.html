@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1240 · Workshop · Which sign moves first? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-5">Reciprocity path · 20 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1238 · How can a staircase measure the different?" href="count-the-moving-automorphisms.html#reciprocity-track">Previous · 1238</a>
+<a aria-label="Next on the Reciprocity path · 1241 · Which linear combinations can keep an Euler factor?" href="three-coordinates-one-survivor.html#reciprocity-track">Next · 1241</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Workshop 1240 · The inertia filtration</p>
+<h1>Workshop · Which sign moves first?</h1>
+<p>Two quadratic fields at 2 have the same ramification index and residue degree. Both hide a sign at the first step. A detector can afford one more quotient test. Choose the precision that distinguishes them and verify its verdict without the detector.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#wild-quadratic-defense">Separating two wild quadratic fields</a></p>
+<p>Work over ℚ₂ with A = ℚ₂(i) and B = ℚ₂(√2). Use λ = i − 1 and π = √2. Both are Eisenstein generators. In each field write w for the normalized valuation. A <a href="concepts/book-lower-breaks.html#lower-break-coordinate">lower group</a> Gⱼ acts trivially modulo the (j + 1)-st power of the chosen uniformizer.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="To separate the fields buy a test whose two possible answers differ. Increasing precision too much can make both answers trivial." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What the detector already knows</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">test</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">A</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">B</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">e</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">f</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">order G₁</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>To separate the fields buy a test whose two possible answers differ. Increasing precision too much can make both answers trivial.</figcaption>
+</figure>
+<h2>Which single quotient would you buy?</h2>
+<p class="math" data-tex-display="r=w(\sigma\pi-\pi)" style="--fit:14.9cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mi>σ</mi><mi>π</mi><mo>−</mo><mi>π</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r=w(\sigma\pi-\pi)</annotation></semantics></math></span></p>
+<p>Use π as a generic uniformizer in this expression. Compare the depths of −2i and −2√2. Choose the quotient, give both group tables and verify the different exponents with derivatives.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The depths are 2 and 3. Test modulo the cube of the respective uniformizer. The order of G₂ is one for A and two for B. The tables from G₀ are (2,2,1) and (2,2,2,1), followed by ones. Modulo fourth powers the nonidentity symmetry moves something in both fields, so that yes-or-no test no longer distinguishes them.</p>
+<p>The different exponents are 2 and 3. The derivatives of X² + 2X + 2 at λ and X² − 2 at π are 2i and 2π. Their depths verify the sums.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="The bars show the number of symmetries invisible at a given precision. Only the central pair differs." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Last informative test is G₂</text>
+<line x1="40" y1="224" x2="366" y2="224" stroke="#133830" stroke-width="1.6"/>
+<line x1="40" y1="60" x2="40" y2="224" stroke="#133830" stroke-width="1.6"/>
+<rect x="43" y="88" width="49.5" height="136" rx="1" fill="#d5e9dc"/>
+<line x1="43" y1="88" x2="92.5" y2="88" stroke="#08614e" stroke-width="3"/>
+<text x="69.25" y="78" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="69.25" y="250" font-size="16" fill="#133830" text-anchor="middle">A at 1</text>
+<rect x="95.5" y="88" width="49.5" height="136" rx="1" fill="#f9deca"/>
+<line x1="95.5" y1="88" x2="145" y2="88" stroke="#a44320" stroke-width="3"/>
+<text x="121.75" y="78" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="121.75" y="250" font-size="16" fill="#133830" text-anchor="middle">B at 1</text>
+<rect x="148" y="156" width="49.5" height="68" rx="1" fill="#d5e9dc"/>
+<line x1="148" y1="156" x2="197.5" y2="156" stroke="#08614e" stroke-width="3"/>
+<text x="174.25" y="146" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="174.25" y="250" font-size="16" fill="#133830" text-anchor="middle">A at 2</text>
+<rect x="200.5" y="88" width="49.5" height="136" rx="1" fill="#f9deca"/>
+<line x1="200.5" y1="88" x2="250" y2="88" stroke="#a44320" stroke-width="3"/>
+<text x="226.75" y="78" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="226.75" y="250" font-size="16" fill="#133830" text-anchor="middle">B at 2</text>
+<rect x="253" y="156" width="49.5" height="68" rx="1" fill="#d5e9dc"/>
+<line x1="253" y1="156" x2="302.5" y2="156" stroke="#08614e" stroke-width="3"/>
+<text x="279.25" y="146" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="279.25" y="250" font-size="16" fill="#133830" text-anchor="middle">A at 3</text>
+<rect x="305.5" y="156" width="49.5" height="68" rx="1" fill="#f9deca"/>
+<line x1="305.5" y1="156" x2="355" y2="156" stroke="#a44320" stroke-width="3"/>
+<text x="331.75" y="146" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="331.75" y="250" font-size="16" fill="#133830" text-anchor="middle">B at 3</text>
+</svg>
+<figcaption>The bars show the number of symmetries invisible at a given precision. Only the central pair differs.</figcaption>
+</figure>
+<div class="lab">
+<h3>Budget one yes-or-no test</h3>
+<p>Compare i and √2. Then replace both fields by the ones in the assessment, recording the test before you check its output.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Lower index<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Pair<select>
+<option value="0">i and √2</option><option value="1">√3 and √6</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">At precision 2 the orders are 2 and 2. Inconclusive.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="At precision 2 the orders are 2 and 2. Inconclusive." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Test modulo power 2</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">i</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">2</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">√2</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>Each bar gives the number of automorphisms that fix every class through the chosen precision. A single identity always remains.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An element can move field digits yet leave some vectors unchanged in a representation. Next measure the directions lost at each group before pricing the conductor.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>A new pair is C = ℚ₂(√3) and D = ℚ₂(√6). Test √3 − 1 and √6 as uniformizers. Decide which sign moves first. Reconstruct both tables and verify the different exponents independently. Would a test only at G₃ distinguish the fields?</p>
+<p><strong>Scoring.</strong> Give two points for the uniformizers, two for the displacements, two for the tables and different exponents, and two for the derivative check and the verdict on G₃.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The first generator satisfies X² + 2X − 2 = 0. Check the two constant terms at 2, then use the conjugate differences.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Both polynomials are Eisenstein at 2. In C the gap −2√3 has depth 2 because √3 is a unit. In D the gap −2√6 has depth 3. C moves first. The orders are (2,2,1) and (2,2,2,1). The different exponents are 2 and 3, agreeing with the depths of the derivatives 2√3 and 2√6.</p>
+<p class="answer-note">Both G₃ groups are trivial. Greater resolution can waste a binary measurement when you record only whether any nonidentity symmetry is still invisible.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=29">Local Fields · §6.4, higher ramification groups</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf">Sutherland · MIT 18.785, Lecture 12 · The different and the discriminant</a></p>
+
+<div class="book-links">
+<a href="how-long-a-sign-stays-hidden.html">Review · 1235 · At what depth can you see a sign at two?</a>
+<a href="a-break-has-two-ends.html">Previous · 1239 · Did you count the last surviving index?</a>
+<a href="three-coordinates-one-survivor.html">Next · 1241 · Which linear combinations can keep an Euler factor?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (j,d) {
+  const a=j<2?2:1,b=j<3?2:1;
+  return {message:"At precision "+(j+1)+" the orders are "+a+" and "+b+". "+(a===b?"Inconclusive.":"The test separates the pair."),svg:experiment.bars("Test modulo power "+(j+1),[[d?"√3":"i",a],[d?"√6":"√2",b]])};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1202 · Can a ball have two centers? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1202 · Precision and completion</p>
+<h1>Can a ball have two centers?</h1>
+<p>A locator says the target is within 1/9 of 4. Its partner puts it within 1/9 of 13. At the prime 3 those reports name exactly the same set. Draw it and decide when the locators finally disagree.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#shared-digit-ball">A closed p-adic ball</a></p>
+<p>For distinct rational numbers take the difference, measure its <a href="concepts/book-adic-distance.html#signed-precision">depth</a> and raise p to the negative of that depth. Define the distance of a point from itself to be zero. A larger depth means a smaller distance. Work first with integers, where congruence means agreement of the lowest digits.</p>
+<figure>
+<svg viewBox="0 0 400 263" role="img" aria-label="The units and threes columns agree. The nines column cycles through all three choices." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read from the units place</text>
+<text x="126" y="60" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<text x="47" y="101" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="92.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="149" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">13</text>
+<rect x="92.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="197" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">22</text>
+<rect x="92.7" y="171" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="200" y="60" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+<rect x="166.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="166.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="166.7" y="171" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="274" y="60" font-size="16" fill="#48695d" text-anchor="middle">9</text>
+<rect x="240.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="240.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="240.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="348" y="60" font-size="16" fill="#48695d" text-anchor="middle">27</text>
+<rect x="314.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="200" y="244" font-size="16" fill="#133830" text-anchor="middle">Lowest place first  ·  base 3</text>
+</svg>
+<figcaption>The units and threes columns agree. The nines column cycles through all three choices.</figcaption>
+</figure>
+<h2>What does one more digit cost?</h2>
+<p class="math" data-tex-display="d_p(x,y)=p^{-v_p(x-y)}" style="--fit:10.62cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>p</mi><mrow><mo>−</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">d_p(x,y)=p^{-v_p(x-y)}</annotation></semantics></math></span></p>
+<p>Find the distances from 4 to 13, 22 and 7. Predict the number of balls of radius 1/27 inside the ball of radius 1/9. Count different residues, not just the points on the diagram.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The three differences have absolute values 9, 18 and 3 in the usual sense. At 3 their depths are 2, 2 and 1, so the distances are 1/9, 1/9 and 1/3. The first two points qualify. The third lies outside.</p>
+<p>Write any member as 4 + 9k and sort k modulo 3. This gives 4, 13 or 22 modulo 27. Two residue classes at the same precision coincide if they share one member. In particular replacing 4 by 13 in the original report changes nothing. For rational points use the same argument with k of nonnegative depth and reduce its unit denominator modulo 3.</p>
+<figure>
+<svg viewBox="0 0 400 273" role="img" aria-label="Each arrow appends one ternary digit, printed underneath. The three labels now represent disjoint classes modulo 27." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Children of 4 modulo 9</text>
+<rect x="154" y="51" width="92" height="42" rx="5" fill="#d5e9dc"/>
+<text x="200" y="79" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="200" y1="98" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="83.38" y1="165.18" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="88.66" y1="173.6" x2="78.67" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="24.07" y="182" width="109.2" height="42" rx="5" fill="#d5e9dc"/>
+<text x="78.67" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="78.67" y="253" font-size="16" fill="#08614e" text-anchor="middle">0</text>
+<line x1="200" y1="98" x2="200" y2="174" stroke="#a44320" stroke-width="3"/>
+<line x1="195.03" y1="165.32" x2="200" y2="174" stroke="#a44320" stroke-width="3"/>
+<line x1="204.97" y1="165.32" x2="200" y2="174" stroke="#a44320" stroke-width="3"/>
+<rect x="145.4" y="182" width="109.2" height="42" rx="5" fill="#f9deca"/>
+<text x="200" y="210" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<text x="200" y="253" font-size="16" fill="#a44320" text-anchor="middle">1</text>
+<line x1="200" y1="98" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="311.34" y1="173.6" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<line x1="316.62" y1="165.18" x2="321.33" y2="174" stroke="#08614e" stroke-width="1.6"/>
+<rect x="266.73" y="182" width="109.2" height="42" rx="5" fill="#d5e9dc"/>
+<text x="321.33" y="210" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">22</text>
+<text x="321.33" y="253" font-size="16" fill="#08614e" text-anchor="middle">2</text>
+</svg>
+<figcaption>Each arrow appends one ternary digit, printed underneath. The three labels now represent disjoint classes modulo 27.</figcaption>
+</figure>
+</details>
+<p class="reason">The nested balls suggest a triangle rule. If two pairs agree to the same depth and share a point, how far apart can the remaining two points be?</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>List the children of 3 modulo 5 at precision 25. Which contains −7? Is the distance from −7 to 43 exactly 1/25?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Sort 3 + 5k by the residue of k, then test the difference 43 − (−7).</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The labels modulo 25 are 3, 8, 13, 18 and 23. Since −7 = 18 − 25 it chooses 18. The difference 50 has depth two at 5, giving exactly 1/25.</p>
+<p class="answer-note">A common residue modulo 25 gives an upper bound on distance. You still need to check modulo 125 before declaring equality.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf">Sutherland · MIT 18.785, Lecture 8 · Complete fields and valuation rings</a></p>
+
+<div class="book-links">
+<a href="padic-distance.html">Review · 52 · Completions and p-adic distance</a>
+<a href="which-error-is-smaller.html">Previous · 1201 · Which approximation to a root wins?</a>
+<a href="turning-depth-around.html">Next · 1203 · Why does a lower bound become an upper bound?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

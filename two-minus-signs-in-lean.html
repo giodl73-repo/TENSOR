@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1249 · What does a proof of two minus signs establish? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1249 · Conductors and local factors</p>
+<h1>What does a proof of two minus signs establish?</h1>
+<p>An integer proof that (−x)(−y) = xy fits on a line. A claim that two lost lines can make a full fixed line again needs more. Locate what the calculation proves and what the choice of tensor basis supplies.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#lean-sign-product">A coordinate model for the tensor of sign lines</a></p>
+<p>Choose nonzero basis vectors e and f of complex sign lines. The generator sends e to −e and f to −f. Write x and y for coordinates. Bilinearity gives (xe) ⊗ (yf) = xy(e ⊗ f). The <a href="concepts/book-swan-terms.html#inertia-mixed-tensors">tensor action</a> changes both coordinates together. Use integer coordinates first so Lean can check the sign step directly.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The pairs are different. Both describe the same multiple of the chosen tensor basis vector." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two sign changes</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2, −3</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−2, 3</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−6</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">multiply</text>
+</svg>
+<figcaption>The pairs are different. Both describe the same multiple of the chosen tensor basis vector.</figcaption>
+</figure>
+<h2>Which test would fail if one sign stayed put?</h2>
+<p class="math" data-tex-display="(-x)(-y)=xy" style="--fit:12.48cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">(-x)(-y)=xy</annotation></semantics></math></span></p>
+<p>Prove the integer identity and show that a single integer sign fixes only zero. Then set x = y = 1. What further fact tells us there is a nonzero complex fixed vector?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Changing both signs cancels the two minus factors. Changing just one gives −xy, which differs for x = y = 1. The individual equation −x = x implies 2x = 0, hence x = 0 over the integers and over ℂ.</p>
+<p>The tensor basis theorem makes e ⊗ f a nonzero basis of the product line. Its coordinate after both signs is still 1. Linearity now fixes every multiple over ℂ. Lean checks the integer identities and the integer fixed-point implication. The tensor basis theorem and the extension to complex coordinates are mathematical steps on this page.</p>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="Each blank row comes from solving a scalar equation. The final row uses the existence of a nonzero product basis vector." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fixed dimensions</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">V</text>
+<text x="365" y="72" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">W</text>
+<text x="365" y="114" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">V ⊗ W</text>
+<circle cx="122" cy="150" r="10" fill="#a44320"/>
+<text x="365" y="156" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Each blank row comes from solving a scalar equation. The final row uses the existence of a nonzero product basis vector.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem both_negative (x y : Int) : (-x)*(-y) = x*y := by
+  grind
+
+theorem sign_fixed (x : Int) (h : -x = x) : x = 0 := by omega
+
+theorem one_negative : (-(1 : Int))*1 ≠ 1*1 := by decide</code></pre>
+</details>
+<p class="reason">The workshop will combine this recovered direction with a second representation whose conductor is hidden in the higher groups.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace only W by a trivial line. Evaluate the integer coordinate at (−4,3) before and after the generator. Find the fixed dimension and the tame exponent over ℂ.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compare −xy with xy. Do not infer an identity from a sample with x = 0.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The coordinate starts at −12 and becomes 12. The tensor action is the sign, so its invariant space has dimension zero. At a tame place its exponent is one.</p>
+<p class="answer-note">Testing x = 0 would return agreement even for the wrong action. A nonzero witness exposes the error, and the scalar equation proves the dimension.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="when-the-minus-sign-vanishes.html">Review · 1243 · Can Lean tell when a reflection loses its mirror?</a>
+<a href="fuse-before-discarding.html">Previous · 1248 · Can a missing direction come back in a tensor product?</a>
+<a href="workshop-restore-the-local-report.html">Next · 1250 · Workshop · Rebuild the report at a wild prime</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

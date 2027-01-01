@@ -6,7 +6,7 @@ const {resolve} = require("node:path");
 async function checkDownload(page, site) {
   const download = page.locator("a[download]");
   const file = new URL(await download.getAttribute("href"), site);
-  assert.equal(file.href, new URL("TENSOR-1200.zip", site).href);
+  assert.equal(file.href, new URL("TENSOR-1300.zip", site).href);
   const guide = page.locator('a[href$="/docs/proposals/grand-unified-seminar.html"]');
   assert(await guide.isVisible());
   assert(await page.locator('a[href="synthesis-book.html"]').first().isVisible());
@@ -21,6 +21,12 @@ async function checkDownload(page, site) {
   assert(recovery.ok() && labs.ok());
   assert.equal((await recovery.body()).subarray(0,5).toString(), "%PDF-");
   assert.equal((await labs.text()).match(/^theorem /gm).length, 49);
+  assert(await page.locator('a[href="reciprocity-book.html"]').first().isVisible());
+  const splitting = await page.request.get(new URL("output/pdf/defend-the-splitting-rule.pdf", site).href);
+  const reciprocity = await page.request.get(new URL("proofs/Reciprocity.lean", site).href);
+  assert(splitting.ok() && reciprocity.ok());
+  assert.equal((await splitting.body()).subarray(0,5).toString(), "%PDF-");
+  assert.equal((await reciprocity.text()).match(/^theorem /gm).length, 59);
   const name = file.pathname.split("/").pop();
   const archive = await page.request.get(file.href);
   const receipt = await page.request.get(new URL(name + ".sha256", site).href);
@@ -49,7 +55,7 @@ async function checkView(browser, site, width, js) {
     });
   }
   await page.goto(disk ? new URL("index.html", site).href : site);
-  assert.equal(await page.locator("[data-concept]").count(), 1200);
+  assert.equal(await page.locator("[data-concept]").count(), 1300);
   await layout("home");
   if (disk) assert.equal(await page.locator("a[download]").count(), 0);
   else if (width === 390) await checkDownload(page, site);
@@ -77,13 +83,13 @@ async function checkView(browser, site, width, js) {
   await page.waitForURL("**/curriculum.html");
   // Volume I has the same list structure as the other books without data-terms.
   const items = "[data-lessons] ol > li";
-  assert.equal(await page.locator(items).count(), 1200);
+  assert.equal(await page.locator(items).count(), 1300);
   if (js) {
     const filter = page.locator("#lesson-find");
     const results = page.locator(items + ":visible");
     await filter.fill("grand-unified-no-match");
     assert.equal(await results.count(), 0);
-    for (const n of ["1","100","101","500","999","1000","1001","1099","1101","1199","1200","1100"]) {
+    for (const n of ["1","100","101","500","999","1000","1001","1099","1101","1199","1200","1201","1251","1299","1300","1100"]) {
       await filter.fill(n);
       assert(await results.count() >= 1, n);
     }
@@ -131,6 +137,38 @@ async function checkView(browser, site, width, js) {
   await page.locator("details.solution summary").press("Enter");
   assert(await page.locator("details.solution p").first().isVisible());
   await layout("reconstruction defense");
+  await page.locator('main a[href="which-error-is-smaller.html"]').press("Enter");
+  await page.waitForURL("**/which-error-is-smaller.html");
+  assert.match(await page.locator("h1").innerText(), /approximation to a root/i);
+  await page.locator("details.compare summary").press("Enter");
+  if (js) {
+    await page.locator(".lab select").last().selectOption("4");
+    assert.match(await page.locator(".lab output").innerText(), /Depths 1 and 0.*first guess wins/);
+    await page.locator(".lab button").press("Enter");
+    assert.match(await page.locator(".lab output").innerText(), /Depths 1 and 2.*second guess wins/);
+  } else {
+    assert.match(await page.locator(".static-answer").innerText(), /Depths 1 and 2.*second guess wins/);
+  }
+  await layout("first Reciprocity problem");
+  await page.locator('a[href="reciprocity-book.html#unit-121"]').press("Enter");
+  await page.waitForURL("**/reciprocity-book.html#unit-121");
+  for (const refresher of ["one-more-residue-digit", "invariants-after-tensoring",
+                           "workshop-audit-the-artin-target"]) {
+    assert(await page.locator('main a[href="' + refresher + '.html"]').isVisible(), refresher);
+  }
+  await layout("Reciprocity placement");
+  await page.locator('a[href="workshop-defense-at-the-harbor.html"]').last().press("Enter");
+  await page.waitForURL("**/workshop-defense-at-the-harbor.html");
+  assert.match(await page.locator("h1").innerText(), /global splitting rule/i);
+  await page.locator("details.compare summary").press("Enter");
+  assert.match(await page.locator("details.compare").innerText(), /split 2 and an inert 3/);
+  await page.locator("details.solution summary").press("Enter");
+  assert.match(await page.locator("details.solution").innerText(), /2 and 5 are inert while 7 splits/);
+  await layout("global splitting defense");
+  await page.locator('main a[href="which-error-is-smaller.html"]').press("Enter");
+  await page.waitForURL("**/which-error-is-smaller.html");
+  await page.locator('main a[href="workshop-what-traces-determine.html"]').press("Enter");
+  await page.waitForURL("**/workshop-what-traces-determine.html");
   await page.locator('main a[href="the-second-input.html"]').press("Enter");
   await page.waitForURL("**/the-second-input.html");
   await page.locator('main a[href="workshop-defend-the-probes.html"]').press("Enter");
@@ -142,7 +180,7 @@ async function checkView(browser, site, width, js) {
   assert.match(await page.locator("h1").innerText(), /quartic/i);
   await layout("return to Volume X");
   assert.deepEqual(issues, []);
-  console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and both defenses passed.");
+  console.log(width + " px, scripts " + (js ? "on" : "off") + ", concept, curve and three defenses passed.");
   await page.close();
 }
 

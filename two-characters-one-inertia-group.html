@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1244 · Why can identical first terms cost different amounts? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1244 · Conductors and local factors</p>
+<h1>Why can identical first terms cost different amounts?</h1>
+<p>Two one-dimensional characters both lose their only vector direction to inertia. Their Euler polynomials both equal 1. Yet one conductor exponent is two and the other three. Find the two half charges responsible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#swan-by-character">Weighting the higher fixed spaces</a></p>
+<p>Use the <a href="concepts/book-lower-breaks.html#lean-eight-filtration">eighth-root extension</a> at 2. Its group consists of 1, 3, 5 and 7 under multiplication modulo 8. Let A be the sign on i and B the sign on √2 = ζ + ζ⁻¹. Each character gives a complex line, with an exponent acting by the indicated sign.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The group at indices 2 and 3 contains just 1 and 5. Check both entries before deciding whether a whole line is fixed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Read the signs</text>
+<rect x="17" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="52.8" y="73" font-size="14" fill="#fcfbf2" text-anchor="middle" font-weight="650">exponent</text>
+<rect x="90.6" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="126.4" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="164.2" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">3</text>
+<rect x="237.8" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="273.6" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">5</text>
+<rect x="311.4" y="47" width="71.6" height="39" rx="3" fill="#08614e"/>
+<text x="347.2" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">7</text>
+<rect x="17" y="88" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">A on i</text>
+<rect x="90.6" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="164.2" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="237.8" y="88" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="273.6" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">+</text>
+<rect x="311.4" y="88" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="114" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="129" width="71.6" height="39" rx="3" fill="#d5e9dc"/>
+<text x="52.8" y="155" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">B on √2</text>
+<rect x="90.6" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="126.4" y="155" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="164.2" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="237.8" y="129" width="71.6" height="39" rx="3" fill="#f9deca"/>
+<text x="273.6" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<rect x="311.4" y="129" width="71.6" height="39" rx="3" fill="#fcfbf2"/>
+<text x="347.2" y="155" font-size="19" fill="#133830" text-anchor="middle">+</text>
+</svg>
+<figcaption>The group at indices 2 and 3 contains just 1 and 5. Check both entries before deciding whether a whole line is fixed.</figcaption>
+</figure>
+<h2>Which rows contribute half a unit?</h2>
+<p class="math" data-tex-display="\operatorname{Sw}(V)=\sum_{j\ge1}\frac{|G_j|}{|G_0|}c_j" style="--fit:11.08cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Sw</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mn>0</mn></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{Sw}(V)=\sum_{j\ge1}\frac{|G_j|}{|G_0|}c_j</annotation></semantics></math></span></p>
+<p>Find c₁, c₂ and c₃ for each character. Add the index-zero term only after the weighted sum. Does the size of the image of a character determine this cost?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At G₁ the full group still acts, so both codimensions are 1. At G₂ and G₃ the element 5 acts as +1 on A and −1 on B. Thus the codimensions are (1,0,0) for A and (1,1,1) for B. Their Swan terms are 1 and 1 + 1/2 + 1/2 = 2.</p>
+<p>Each has c₀ = 1, so the total exponents are 2 and 3. Both images have order two. What matters is which deeper subgroups still act nontrivially. In the quadratic quotients the breaks are one and two, giving the same answers.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="The first strip is the index-zero term. The last two narrow strips survive only for B. Their widths together add one." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Charges in half units</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">A, total exponent 2</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="138.67" y="70" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="197.5" y="96" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">1</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">B, total exponent 3</text>
+<rect x="18" y="152" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">first</text>
+<rect x="138.67" y="152" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="197.5" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">1</text>
+<rect x="259.33" y="152" width="57.33" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">½</text>
+<rect x="319.67" y="152" width="57.33" height="39" rx="3" fill="#f9deca"/>
+<text x="348.33" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">½</text>
+</svg>
+<figcaption>The first strip is the index-zero term. The last two narrow strips survive only for B. Their widths together add one.</figcaption>
+</figure>
+<div class="lab">
+<h3>Choose an inertia character</h3>
+<p>Combine powers of A and B. Predict the last row that acts nontrivially. What happens when a power is even?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Exponent of A<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Exponent of B<select>
+<option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">First 1, Swan 1, exponent 2.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="First 1, Swan 1, exponent 2." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Charge for a product character</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">First</text>
+<line x1="165" y1="78.66666666666667" x2="243.5" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Swan</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Total</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The first two bars are the index-zero and higher costs. The third is their sum.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">To price a representation made from several lines, solve the fixed-space equations on each summand before combining the costs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compute the sign table and conductor for the product character AB. Compare its value at 5 with those of the original two characters.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply entries in the same column. A line is fixed by a subgroup only when every entry on that subgroup is positive.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>In the order 1, 3, 5, 7 the signs are +, +, −, −. The entry at 5 is negative as for B. The Swan term is 2 and the exponent is 3.</p>
+<p class="answer-note">A product of characters multiplies signs. It can restore or cancel a direction. Adding the two conductor exponents would describe a different construction.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://mathworld.wolfram.com/ArtinConductor.html">Artin conductor · the lower-group formula</a>
+<a href="https://warwick.ac.uk/fac/sci/maths/people/staff/fbouyer/galois_representations_study_group.pdf#page=7">Warwick · Galois representations study group, §3 on Artin conductors</a></p>
+
+<div class="book-links">
+<a href="a-weight-for-wild-inertia.html">Review · 535 · Why weight the deeper groups?</a>
+<a href="when-the-minus-sign-vanishes.html">Previous · 1243 · Can Lean tell when a reflection loses its mirror?</a>
+<a href="two-ledgers-one-direct-sum.html">Next · 1245 · How much conductor can a silent line add?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const first=(a%2||b%2)?1:0, wild=first+b%2;
+  return {message:"First "+first+", Swan "+wild+", exponent "+(first+wild)+".",svg:experiment.bars("Charge for a product character",[["First",first],["Swan",wild],["Total",first+wild]])};
+});
+</script>
+</body>
+</html>

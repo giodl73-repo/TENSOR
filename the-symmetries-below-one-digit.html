@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1232 · Who fixes every first digit? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1232 · The inertia filtration</p>
+<h1>Who fixes every first digit?</h1>
+<p>At both 3 and 5 the stabilizer in the last problem had two elements. A detector that reads only first digits sees one involution and misses the other. Choose the digit that exposes the first and prove no choice can expose the second.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#inertia-kernel-test">Computing inertia by a residue generator</a></p>
+<p>Return to ℚ(i,√5). Let s change i and t change √5. At the chosen prime above 3, the <a href="concepts/book-lower-breaks.html#prime-stabilizer-test">stabilizer</a> is {1, st} and i generates the residue field over 𝔽₃. At the chosen prime over 5 the stabilizer is {1, t} and the residues are the base field 𝔽₅.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Choose an element outside the base field in the first row. Explain why the second row offers no such choice." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two local actions</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">prime</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">nonidentity</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">residues</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">st</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">𝔽₉</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">t</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">𝔽₅</text>
+</svg>
+<figcaption>Choose an element outside the base field in the first row. Explain why the second row offers no such choice.</figcaption>
+</figure>
+<h2>What is the kernel of reduction?</h2>
+<p class="math" data-tex-display="1\longrightarrow I\longrightarrow D\longrightarrow\operatorname{Gal}(l/k)\longrightarrow1" style="--fit:7.42cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>⟶</mo><mi>I</mi><mo>⟶</mo><mi>D</mi><mo>⟶</mo><mi mathvariant="normal">Gal</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>l</mi><mi mathvariant="normal">/</mi><mi>k</mi><mo stretchy="false">)</mo><mo>⟶</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\longrightarrow I\longrightarrow D\longrightarrow\operatorname{Gal}(l/k)\longrightarrow1</annotation></semantics></math></span></p>
+<p>Here l and k are the upstairs and downstairs residue fields. Apply st to i at 3 and compare with cubing. Find the sizes of inertia I and of D/I at both primes.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>At 3, st sends i to −i, equal to i³ and different from i. Since every residue is a + bi, this is arithmetic Frobenius on the whole residue field. The kernel has size one. The quotient has size two. At 5, t fixes every base residue, so I has size two and the quotient has size one.</p>
+<p>In this finite Galois setting the quotient size is f. The decomposition group has size ef, so inertia has size e. The maps in the displayed sequence say that the quotient action accounts for every residue automorphism.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="A strip groups the elements giving one residue action. The strip containing the identity is the kernel." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Where the group order goes</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">At 3, two residue actions</text>
+<rect x="18" y="70" width="178" height="39" rx="3" fill="#d5e9dc"/>
+<text x="107" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">identity</text>
+<rect x="199" y="70" width="178" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="96" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">cubing</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">At 5, one residue action</text>
+<rect x="18" y="152" width="359" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">both fix all first digits</text>
+</svg>
+<figcaption>A strip groups the elements giving one residue action. The strip containing the identity is the kernel.</figcaption>
+</figure>
+</details>
+<p class="reason">For a quotient group to make sense, conjugating a kernel element must leave it in the kernel. The next lab proves this without listing the group.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Let a finite Galois extension of ℚ₇ have e = 3 and f = 2. An element g of D induces seventh powering on the 49 residues. Find the number of elements inducing the same action. Must g² be the identity?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>List the cosets of the residue kernel. Compare becoming trivial on residues with becoming trivial upstairs.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>There are six elements, split into two cosets of size three. Exactly three induce seventh powering. Its square acts trivially on the residue field, so g² lies in I. It need not be the identity. Take the compositum of the unramified quadratic and the cyclic cubic obtained by adjoining a cube root of 7. The cube roots of unity already lie in ℚ₇ by simple-root lifting at 1, 2 and 4. A generator of the product of these coprime cyclic groups has order six and acts by seventh powering.</p>
+<p class="answer-note">Squaring tests the residue action. A nontrivial automorphism of the cubic part can remain invisible on every residue.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf">Sutherland · MIT 18.785, Lecture 7 · Frobenius elements and the Artin map</a></p>
+
+<div class="book-links">
+<a href="twice-reversed-frobenius.html">Review · 532 · How can two Frobenius conventions give one polynomial?</a>
+<a href="who-keeps-the-chosen-prime.html">Previous · 1231 · Which symmetries can enter a completion?</a>
+<a href="why-inertia-survives-conjugation.html">Next · 1233 · Can changing the order of operations reveal a hidden action?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

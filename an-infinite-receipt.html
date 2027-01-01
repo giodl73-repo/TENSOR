@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1204 · What is the last digit of an endless sum? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1204 · Precision and completion</p>
+<h1>What is the last digit of an endless sum?</h1>
+<p>The running totals 1, 6, 31 and 156 keep growing. A machine with room for just two base-five digits stops changing after the second entry. Can every such machine eventually stop, even with no last total?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#cauchy-ledger">Stabilization at every precision</a></p>
+<p>A Cauchy sequence has arbitrarily close pairs throughout a sufficiently late tail. Use the <a href="concepts/book-adic-distance.html#shared-digit-ball">balls</a> of radius 5⁻ⁿ as the tests. Let Sₖ contain k terms starting with 1. To compare Sⱼ with Sₖ for j &gt; k, remove the first k terms and look at the common factor.</p>
+<figure>
+<svg viewBox="0 0 400 311" role="img" aria-label="Read down a column. Once a 1 appears it stays. Moving to a higher column delays that first appearance." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Partial sums at four precisions</text>
+<text x="126" y="60" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<text x="47" y="101" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="92.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="149" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">6</text>
+<rect x="92.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="197" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">31</text>
+<rect x="92.7" y="171" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="245" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">156</text>
+<rect x="92.7" y="219" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="245" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="200" y="60" font-size="16" fill="#48695d" text-anchor="middle">5</text>
+<rect x="166.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="166.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="166.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="166.7" y="219" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="245" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="274" y="60" font-size="16" fill="#48695d" text-anchor="middle">25</text>
+<rect x="240.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="240.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="240.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="240.7" y="219" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="245" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="348" y="60" font-size="16" fill="#48695d" text-anchor="middle">125</text>
+<rect x="314.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="219" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="245" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="200" y="292" font-size="16" fill="#133830" text-anchor="middle">Lowest place first  ·  base 5</text>
+</svg>
+<figcaption>Read down a column. Once a 1 appears it stays. Moving to a higher column delays that first appearance.</figcaption>
+</figure>
+<h2>Which rational number pays every bill?</h2>
+<p class="math" data-tex-display="4S_k=5^k-1" style="--fit:16.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo><msup><mn>5</mn><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4S_k=5^k-1</annotation></semantics></math></span></p>
+<p>Calculate S₄ modulo 25 and 125. If Sₖ is approaching a number L, what equation must L solve? Check your candidate by measuring its distance from Sₖ.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The residues of 156 are 6 and 31. For j &gt; k, every term left in Sⱼ − Sₖ contains 5ᵏ, so any tail starting at k ≥ n has stabilized modulo 5ⁿ. The displayed identity gives L = −1/4 and Sₖ − L = 5ᵏ/4. The distance is exactly 5⁻ᵏ.</p>
+<p>Any integral Cauchy sequence gives stable residues rₙ. Taking a term late enough for two successive precisions shows that rₙ₊₁ reduces to rₙ. Conversely choose integer representatives for such a compatible list. Two representatives from stages at least n agree modulo 5ⁿ. Changes of representatives vanish in the limit. These two constructions identify compatible lists with points of the completion of the integers.</p>
+<figure>
+<svg viewBox="0 0 400 290" role="img" aria-label="Follow the right column down. Each reduction throws away the highest known digit and preserves the earlier answers." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The same limit on two devices</text>
+<rect x="14" y="53" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="80" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">156</text>
+<rect x="250" y="53" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="80" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">31</text>
+<text x="200" y="80" font-size="16" fill="#133830" text-anchor="middle">mod 125</text>
+<line x1="82" y1="99" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="77.03" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="86.97" y1="124.32" x2="82" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="318" y1="99" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="313.03" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<line x1="322.97" y1="124.32" x2="318" y2="133" stroke="#48695d" stroke-width="2"/>
+<rect x="14" y="140" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="167" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">31</text>
+<rect x="250" y="140" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="167" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<text x="200" y="167" font-size="16" fill="#133830" text-anchor="middle">mod 25</text>
+<line x1="82" y1="186" x2="82" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="77.03" y1="211.32" x2="82" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="86.97" y1="211.32" x2="82" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="318" y1="186" x2="318" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="313.03" y1="211.32" x2="318" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="322.97" y1="211.32" x2="318" y2="220" stroke="#48695d" stroke-width="2"/>
+<rect x="14" y="227" width="136" height="42" rx="5" fill="#d5e9dc"/>
+<text x="82" y="254" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="250" y="227" width="136" height="42" rx="5" fill="#f9deca"/>
+<text x="318" y="254" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="200" y="254" font-size="16" fill="#133830" text-anchor="middle">mod 5</text>
+</svg>
+<figcaption>Follow the right column down. Each reduction throws away the highest known digit and preserves the earlier answers.</figcaption>
+</figure>
+</details>
+<p class="reason">The completed ring stores an infinite sequence of compatible answers. The next question is which of those answers you can divide by without leaving the ring.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>In base 3 take the partial sums of 2 + 6 + 18 + … . Name the first three stable residues, identify the limit and give the earliest term count that ensures distance at most 1/81.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Twice the geometric sum through k terms is 3ᵏ − 1.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The residues are 2 modulo 3, 8 modulo 9 and 26 modulo 27. The limit is −1. The error 3ᵏ has distance 3⁻ᵏ, so four terms are necessary and sufficient.</p>
+<p class="answer-note">No single finite total works at every precision. Switching the order of “for every precision” and “eventually” would discard this example.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf">Sutherland · MIT 18.785, Lecture 8 · Complete fields and valuation rings</a></p>
+
+<div class="book-links">
+<a href="padic-distance.html">Review · 52 · Completions and p-adic distance</a>
+<a href="turning-depth-around.html">Previous · 1203 · Why does a lower bound become an upper bound?</a>
+<a href="who-can-be-divided-out.html">Next · 1205 · Why can 4 divide 1 when 5 cannot?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

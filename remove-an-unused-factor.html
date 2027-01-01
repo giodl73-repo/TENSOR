@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1279 · Can a character forget the factor four? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-128">Volume XIII</a>
+<a href="curriculum.html#unit-128">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1279 · From ideals to ray classes</p>
+<h1>Can a character forget the factor four?</h1>
+<p>A source table has twelve entries and another has six. Both claim to describe the same quadratic sign on all inputs prime to 28. Test this claim without extending the larger table to nonunits by accident.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-ray-condition.html#lean-factor-character">Factoring a character on units</a></p>
+<p>For u a unit modulo 28, define F(u) to be +1 when u is a square modulo 7 and −1 otherwise. Compare the table with the <a href="concepts/book-ray-condition.html#quadratic-ray-sign">sign on six classes</a>. Each nonzero residue modulo 7 has two odd lifts modulo 28, distinguished by the residue modulo 4.</p>
+<figure>
+<svg viewBox="0 0 400 347" role="img" aria-label="The two lifts in each row differ by fourteen. Both avoid two and seven." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fibers over seven</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">mod 7</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">lifts</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">F</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1 and 15</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">9 and 23</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">3 and 17</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">11 and 25</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">5 and 19</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">−</text>
+<rect x="17" y="293" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="319" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">6</text>
+<rect x="139.67" y="293" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="319" font-size="19" fill="#133830" text-anchor="middle">13 and 27</text>
+<rect x="262.33" y="293" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="319" font-size="19" fill="#133830" text-anchor="middle">−</text>
+</svg>
+<figcaption>The two lifts in each row differ by fourteen. Both avoid two and seven.</figcaption>
+</figure>
+<h2>What exactly must the program prove?</h2>
+<p class="math" data-tex-display="u\equiv v\pmod7\ \Longrightarrow\ F(u)=F(v)" style="--fit:6.47cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>≡</mo><mi>v</mi><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>7</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi>F</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u\equiv v\pmod7\ \Longrightarrow\ F(u)=F(v)</annotation></semantics></math></span></p>
+<p>Represent F by a predicate on the twelve residues modulo 28. Can the equality be certified for all integer representatives of units? Does it extend to every pair of integers?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Use a hypothesis that each input is odd and has nonzero residue modulo 7. The positive rows are 1, 15, 9, 23, 11 and 25. The Lean proof reduces the explicit membership test to the three square residues modulo seven, then rewrites the common remainder.</p>
+<p>On integers extended by zero, 2 has value 0 for modulus 28 and 9 has value +1. These integers agree modulo 7. The factorization is an assertion on units.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The first input has no class among the twelve units. Changing the modulus changes which integers are excluded." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A failed comparison</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">input</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 7</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle">sign for 28</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">+1</text>
+</svg>
+<figcaption>The first input has no class among the twelve units. Changing the modulus changes which integers are excluded.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def positive28 (u : Int) :=
+  u%28 = 1 ∨ u%28 = 9 ∨ u%28 = 11 ∨ u%28 = 15 ∨ u%28 = 23 ∨ u%28 = 25
+
+def unit28 (u : Int) := u%2 = 1 ∧ u%7 ≠ 0
+
+theorem compress28 (u : Int) (hu : unit28 u) :
+    positive28 u ↔ u%7 = 1 ∨ u%7 = 2 ∨ u%7 = 4 := by
+  unfold unit28 at hu
+  unfold positive28
+  omega
+
+theorem fibers28 (u v : Int) (hu : unit28 u) (hv : unit28 v)
+    (same : u%7 = v%7) : positive28 u ↔ positive28 v := by
+  rw [compress28 u hu, compress28 v hv, same]</code></pre>
+</details>
+<p class="reason">In the final investigation use genuine primes away from both moduli. Then a disagreement can only come from the information retained by each comparison.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>On units modulo 20, mark residues 1, 9, 11 and 19 positive. Prove that this test factors through 5. Show that the pair 1 and 13 defeats factorization through 4.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce the list of positives modulo 5. For the converse rule out even lifts. Next compare 1 and 13 at both proposed smaller moduli.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The four positives are precisely the odd lifts of 1 and 4 modulo 5. Equal residues modulo 5 therefore give equal signs. The pair 1 and 13 agrees modulo 4 but has opposite signs.</p>
+<p class="answer-note">Testing only the kernel requires knowing that the table is multiplicative. The fiber check works even for an arbitrary function whose multiplicativity is still in doubt.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf">Sutherland · MIT 18.785, Lecture 18 · Dirichlet characters</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf">Sutherland · MIT 18.785, Lecture 21 · Ray classes and ray class fields</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="keep-the-generator-witness.html">Review · 1276 · How do two witnesses multiply?</a>
+<a href="a-sign-on-six-ideals.html">Previous · 1278 · Does a square detector respect the ideal class?</a>
+<a href="workshop-primes-in-two-moduli.html">Next · 1280 · Workshop · Separate two primes by changing the modulus</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

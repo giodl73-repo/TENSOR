@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1269 · Can Lean certify a least exponent? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1269 · Local class field theory</p>
+<h1>Can Lean certify a least exponent?</h1>
+<p>A program tested a thousand numbers congruent to 1 modulo 9. An examiner asks for a proof at all such inputs and evidence that the previous level fails. Encode both parts in the theorem statement.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#lean-minimal-level">A two-sided certificate for a conductor</a></p>
+<p>Use the <a href="concepts/book-artin-convention.html#multiplicative-conductor-depth">order-three character</a> from the prior calculation. Reduce integer inputs modulo 9. The kernel on the six unit residues consists of 1 and 8 because their exponents are multiples of three. Model membership in this kernel by a predicate on integer remainders.</p>
+<figure>
+<svg viewBox="0 0 400 308" role="img" aria-label="A plus marks a kernel element. A minus marks another unit. Unmarked positions are nonunits and carry no character value in this table." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Mark the kernel on nine residues</text>
+<line x1="200" y1="167" x2="200" y2="58" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="200" cy="58" r="17" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<text x="200" y="64" font-size="16" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<line x1="200" y1="167" x2="270.06" y2="83.5" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="270.06" cy="83.5" r="17" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="270.06" y="89.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="247.64" y="115.22" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<line x1="200" y1="167" x2="307.34" y2="148.07" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="307.34" cy="148.07" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="307.34" y="154.07" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="272.99" y="159.13" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="294.4" y2="221.5" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="294.4" cy="221.5" r="17" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<text x="294.4" y="227.5" font-size="16" fill="#48695d" text-anchor="middle" font-weight="650">3</text>
+<line x1="200" y1="167" x2="237.28" y2="269.43" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="237.28" cy="269.43" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="237.28" y="275.43" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<text x="225.35" y="241.65" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="162.72" y2="269.43" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="162.72" cy="269.43" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="162.72" y="275.43" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<text x="174.65" y="241.65" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="105.6" y2="221.5" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="105.6" cy="221.5" r="17" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<text x="105.6" y="227.5" font-size="16" fill="#48695d" text-anchor="middle" font-weight="650">6</text>
+<line x1="200" y1="167" x2="92.66" y2="148.07" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="92.66" cy="148.07" r="17" fill="#f9deca" stroke="#a44320" stroke-width="1.6"/>
+<text x="92.66" y="154.07" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">7</text>
+<text x="127.01" y="159.13" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−</text>
+<line x1="200" y1="167" x2="129.94" y2="83.5" stroke="#bdcfc0" stroke-width="1.7"/>
+<circle cx="129.94" cy="83.5" r="17" fill="#d5e9dc" stroke="#08614e" stroke-width="1.6"/>
+<text x="129.94" y="89.5" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<text x="152.36" y="115.22" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">+</text>
+<circle cx="200" cy="167" r="29" fill="#fcfbf2" stroke="#bdcfc0" stroke-width="1.6"/>
+<text x="200" y="173" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">/9</text>
+</svg>
+<figcaption>A plus marks a kernel element. A minus marks another unit. Unmarked positions are nonunits and carry no character value in this table.</figcaption>
+</figure>
+<h2>How many claims does minimality take?</h2>
+<p class="math" data-tex-display="4\equiv1\pmod3,\qquad4\not\equiv\pm1\pmod9" style="--fit:5.32cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mo>≡</mo><mn>1</mn><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>3</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mn>4</mn><mo>≢</mo><mo>±</mo><mn>1</mn><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\equiv1\pmod3,\qquad4\not\equiv\pm1\pmod9</annotation></semantics></math></span></p>
+<p>Prove every integer with remainder 1 modulo 9 passes the kernel test. Exhibit 4 as a failure one level earlier. What reason lets you read this as a statement about all 3-adic units?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first implication is the left alternative in the kernel predicate. For the second, 4 reduces to 1 modulo 3 and its remainder modulo 9 is neither 1 nor 8. These two facts suffice by nesting.</p>
+<p>Lean checks the integer statement. The character on local units factors through reduction modulo 9, every unit residue has an integer representative, and membership at the two levels depends only on that reduction. These observations transfer the result to the completed ring.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="The universal row gives an upper bound. The second row rules out all smaller exponents because the filtration descends." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two independent obligations</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Upper bound</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">U²</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 mod 9</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">passes</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Lower bound</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 in U¹</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4 mod 9</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="195" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">fails</text>
+</svg>
+<figcaption>The universal row gives an upper bound. The second row rules out all smaller exponents because the filtration descends.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def inKernel9 (n : Int) := n%9 = 1 ∨ n%9 = 8
+
+theorem second_layer (n : Int) (close : n%9 = 1) : inKernel9 n :=
+  Or.inl close
+
+theorem first_witness : (4 : Int)%3 = 1 ∧ ¬inKernel9 4 := by
+  unfold inKernel9
+  decide</code></pre>
+</details>
+<p class="reason">The kernel can remain identical under inversion. To compare two character tables we must also track the output label of a chosen generator.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Verify the parity character ψ from the last exercise with kernel residues 1, 4, 7. Give one implication for the entire first layer and one explicit witness from U⁰. Does the input −2 belong to the kernel?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>An integer with remainder 1 modulo 3 has one of three possible remainders modulo 9. Keep negative inputs in the same convention.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The residues of an integer congruent to 1 modulo 3 are exactly 1, 4, 7 modulo 9, all in the kernel. The unit 2 lies outside, proving exponent one. The input −2 reduces to 7 and passes.</p>
+<p class="answer-note">Testing every input in the claimed layer proves sufficiency. Without the witness before it, the same argument could overstate the conductor of a trivial character.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html">Sharifi · Algebraic Number Theory, §9.6 on ramification and units</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="how-many-digits-a-character-sees.html">Previous · 1268 · What is the last digit a character can hear?</a>
+<a href="workshop-opposite-artin-tables.html">Next · 1270 · Workshop · Reconcile two reciprocity tables</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

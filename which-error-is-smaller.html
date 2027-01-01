@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1201 · Which approximation to a root wins? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-1">Reciprocity path · 1 of 48</a>
+<a aria-label="Next on the Reciprocity path · 1203 · Why does a lower bound become an upper bound?" href="turning-depth-around.html#reciprocity-track">Next · 1203</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-121">Volume XIII</a>
+<a href="curriculum.html#unit-121">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1201 · Precision and completion</p>
+<h1>Which approximation to a root wins?</h1>
+<p>Two students try to solve x² + 1 = 0. One hands in 2, the other 7. Their errors are 5 and 50. A judge who reads digits at the prime 5 gives the prize to 7. Can you reproduce the verdict and find a prime where the two guesses tie?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-adic-distance.html#signed-precision">The depth of a rational error</a></p>
+<p>The last workshop compared traces at many primes. Hold one prime p fixed. A residue test to n places asks whether the error vanishes modulo pⁿ. Count the consecutive factors of p you can remove. This count is the <a href="concepts/number-fields-and-representations.html#p-adic-valuation">p-adic valuation</a> on nonzero integers. Give zero unlimited precision.</p>
+<figure>
+<svg viewBox="0 0 400 180" role="img" aria-label="Read each row from left to right. Stop at the first number that cannot be divided by five in the integers." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Repeated division by five</text>
+<text x="47" y="74" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<rect x="95.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="119" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<rect x="145.5" y="47" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="169" y="74" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<text x="47" y="145" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">50</text>
+<rect x="95.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="119" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">50</text>
+<rect x="145.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<rect x="195.5" y="118" width="47" height="42" rx="3" fill="#f9deca"/>
+<text x="219" y="145" font-size="18" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Read each row from left to right. Stop at the first number that cannot be divided by five in the integers.</figcaption>
+</figure>
+<h2>How many tests does each answer pass?</h2>
+<p class="math" data-tex-display="v_p(a/b)=v_p(a)-v_p(b)" style="--fit:8.81cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mi mathvariant="normal">/</mi><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_p(a/b)=v_p(a)-v_p(b)</annotation></semantics></math></span></p>
+<p>Allow fractions by subtracting the depth spent on the denominator. Does replacing 50 by 150/3 change its depth? Would 5/25 pass even the first test?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At 5 the first error is 5 · 1. It vanishes modulo 5 and survives modulo 25. The second is 5² · 2. It vanishes modulo 25 and survives modulo 125. Its depth is two. Both 150 and 50 have two factors of 5, so division by 3 changes nothing. The fraction 5/25 has depth −1.</p>
+<p>For nonzero products the exponents add. If a/b = c/d then ad = bc, so the two differences of exponents agree. Every integer depth occurs on some power of p, including negative powers. This is what makes the valuation discrete.</p>
+<figure>
+<svg viewBox="0 0 400 215" role="img" aria-label="The shared units digit is zero. Only the second row keeps a zero in the fives place. Ignore the zeros beyond the first nonzero digit when measuring depth." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Errors at the prime five</text>
+<text x="126" y="60" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<text x="47" y="101" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<rect x="92.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="47" y="149" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">50</text>
+<rect x="92.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<text x="200" y="60" font-size="16" fill="#48695d" text-anchor="middle">5</text>
+<rect x="166.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="166.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="274" y="60" font-size="16" fill="#48695d" text-anchor="middle">25</text>
+<rect x="240.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="240.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="348" y="60" font-size="16" fill="#48695d" text-anchor="middle">125</text>
+<rect x="314.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="200" y="196" font-size="16" fill="#133830" text-anchor="middle">Lowest place first  ·  base 5</text>
+</svg>
+<figcaption>The shared units digit is zero. Only the second row keeps a zero in the fives place. Ignore the zeros beyond the first nonzero digit when measuring depth.</figcaption>
+</figure>
+<div class="lab">
+<h3>Change the judge</h3>
+<p>Rank the errors at 5. Change just the prime, then change just the second guess. Find a tie and a win for each position if possible. Explain any missing result.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="5">5</option><option value="2">2</option><option value="3">3</option><option value="13">13</option><option value="29">29</option>
+</select></label>
+<label>Second guess<select>
+<option value="7">7</option><option value="12">12</option><option value="3">3</option><option value="18">18</option><option value="57">57</option><option value="4">4</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Depths 1 and 2. The second guess wins.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Depths 1 and 2. The second guess wins." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Depth at 5</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Guess 2</text>
+<line x1="165" y1="94.5" x2="243.5" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="100.5" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Guess 7</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>Each bar counts consecutive divisions by the chosen prime in the error x² + 1. A dot records depth zero.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A large ordinary error can buy more correct residue digits. For a distance between two guesses, apply the same test to their difference. That lets us compare guesses even before we know the root.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Compare 2 and 12 for the same polynomial at 5. Now rank them at 29. What happens to the better error at 29 if you divide it by 29²?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Factor 12² + 1 before you choose the prime. Ties are allowed.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The errors are 5 and 145 = 5 · 29. Both have depth one at 5. At 29 the depths are zero and one, so 12 wins. Division turns 145 into 5/29, with depth −1 at 29.</p>
+<p class="answer-note">A zero residue records at least one factor. To claim exactly one, divide once and show that the quotient is a unit at that prime.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes1.pdf">Sutherland · MIT 18.785, Lecture 1 · Absolute values and discrete valuations</a></p>
+
+<div class="book-links">
+<a href="padic-valuation.html">Review · 51 · Valuations and divisibility depth</a>
+<a href="workshop-what-traces-determine.html">Previous · 1200 · Workshop · Defend a reconstruction theorem</a>
+<a href="a-ball-made-of-digits.html">Next · 1202 · Can a ball have two centers?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,x) {
+  function depth(a) {
+    let n=0,e=a*a+1;
+    while(e%p===0){ n++; e/=p; }
+    return n;
+  }
+  const a=depth(2), b=depth(x);
+  return {message:"Depths "+a+" and "+b+". "+(a===b?"Equal precision.":a>b?"The first guess wins.":"The second guess wins."),svg:experiment.bars("Depth at "+p,[["Guess 2",a],["Guess "+x,b]])};
+});
+</script>
+</body>
+</html>

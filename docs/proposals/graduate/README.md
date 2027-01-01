@@ -1,16 +1,18 @@
 # The road to 2,000
 
 **Which observations identify an object, and which leave two explanations possible?**
-The [offline map](index.html) proposes lessons 1101–2000. It includes
+The [offline map](index.html) maps lessons 1101–2000. It includes
 a belt preview, a [first problem](index.html#opening), 900 learning objectives,
 36 trials and a CSV export of the current selection.
 The [print guide](../../../output/pdf/graduate-roadmap.pdf) gives one page
 per volume, a defense brief and a stripe record to mark by hand.
 
-The plan begins after lesson 1100 and Level 24. [Volume XII](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
-and the [Red trials](../../skillpaks.md#the-four-red-stripes) cover the
-first 100 objectives. The remaining 800 begin at
-[Copper I](index.html#level-29). The preview never reads or changes a character.
+[Volume XII](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
+and [Volume XIII](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html)
+cover the first 200 objectives. Select an underlined objective to open
+its lesson. Levels 25–28 earn Red I–IV. Levels 29–32 earn four of the
+six Copper stripes. The 700 planned lessons begin at
+[Copper V](index.html#level-33). The preview never reads or changes a character.
 
 ## From a hidden curve to a hidden extension
 
@@ -69,12 +71,11 @@ then one claim that survives independent review.
   A full campaign would contain 180 SkillPaks and 60 trials.
   The proposed extension contributes 108 SkillPaks and 36 trials.
 
-Before extending the game, replace four-level arithmetic in the campaign,
-map and checks with explicit first and last levels for each belt. Keep
-the earned Black Belt independent of the current color. Test old saves at
-20 and 24, mid-level progress, retry, import and export, each color change
-and the last trial. Keep prior IDs, XP, keepsakes, stamps and lesson
-checkmarks intact. This proposal leaves those production paths untouched.
+The campaign derives the start and capacity of each color from its
+stripe count. Copper spans Levels 29–34. Only the first four trials
+are playable today. Test old saves at 20, 24 and 28, mid-level progress,
+retry, import and export, each color change and the last trial. Keep
+prior IDs, XP, keepsakes, stamps and lesson checkmarks intact.
 
 ## What the balance means
 

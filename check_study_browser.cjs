@@ -127,7 +127,8 @@ async function main() {
                  "geometry-book.html",
                  "spectra-book.html",
                  "convolution-book.html",
-                 "research-book.html", "synthesis-book.html", "recovery-book.html"];
+                 "research-book.html", "synthesis-book.html", "recovery-book.html",
+                 "reciprocity-book.html"];
   const size = 100 + metadata.units.length * 10;
   assert.equal(books.length * 100, size - 300);
   try {

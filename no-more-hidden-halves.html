@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1222 · Can there be another missing row? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1222 · Prime ideals and integral bases</p>
+<h1>Can there be another missing row?</h1>
+<p>Finding one extra point did not rule out thirds, quarters or another half step. Two rational measurements can rule out every other denominator. The key is to test all rational coordinates together.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#trace-norm-integers">The quadratic integrality test</a></p>
+<p>Take α in K = ℚ(√5). The two roots α and its conjugate give a monic quadratic with coefficients −Tr(α) and N(α), the <a href="concepts/book-local-bases.html#quadratic-product-matrix">trace and norm</a>. If α is integral, so is its conjugate, and the sum and product are rational algebraic integers. Such a rational is an integer by the rational root test. Conversely integer coefficients in that quadratic certify α.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The middle choice passes the trace test. The final column shows what the trace missed." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Test three candidates</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">α</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">trace</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">√5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">−5</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">√5 / 2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">−5/4</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">ω</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">−1</text>
+</svg>
+<figcaption>The middle choice passes the trace test. The final column shows what the trace missed.</figcaption>
+</figure>
+<h2>Where do the only possible denominators hide?</h2>
+<p class="math" data-tex-display="4N(\alpha)=m^2-5b^2" style="--fit:11.67cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mi>N</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4N(\alpha)=m^2-5b^2</annotation></semantics></math></span></p>
+<p>Put m = Tr(α) and write α = (m + b√5)/2, with b initially rational. Prove b is an integer from the displayed equation. Then reduce squares modulo 4 to find the allowed parities.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Write b = r/s in lowest terms with s positive. The equation makes 5r²/s² an integer. Hence s² divides 5. Since 5 is squarefree, s = 1. Now m² ≡ 5b² ≡ b² modulo 4. The square of an even number is 0 and that of an odd number is 1 modulo 4, so m and b have matching parity.</p>
+<p>It follows that α = (m − b)/2 + bω with both coefficients integral. The opposite inclusion was proved by the monic relation for ω. We have the full basis 1, ω.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Only the diagonal gives an integer norm after division by 4. It also gives an integer coefficient of 1 in the new basis." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Remainder of m² − 5b²</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">m ∖ b</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">even</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">odd</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">even</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">odd</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>Only the diagonal gives an integer norm after division by 4. It also gives an integer coefficient of 1 in the new basis.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which halves are allowed?</h3>
+<p>Take α = (m + b√d)/2. Try one even and one odd coordinate. Then test two odd coordinates while switching d. Which radicands admit a half step?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Radicand<select>
+<option value="5">5</option><option value="6">6</option><option value="13">13</option><option value="17">17</option><option value="21">21</option><option value="-3">−3</option>
+</select></label>
+<label>Trace m<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<label>Numerator b<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Remainder 0 modulo 4. The candidate is integral.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Remainder 0 modulo 4. The candidate is integral." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Numerator of the norm</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">m²</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">d times b²</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Difference</text>
+<circle cx="165" cy="205.33333333333334" r="4" fill="#08614e"/>
+<text x="172" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The bars show remainders modulo 4. The last entry vanishes exactly when the norm is integral, since m is already an integer.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">This rules out an entire family of hypothetical missing rows. Next, formalize the multiplication rule in the new basis and see why closure alone would have been a weaker test.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Change the field to ℚ(√6). Find the parity condition on m and b in the same coordinates. Does (1 + √6)/2 belong to its ring of integers?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The squarefree denominator argument still works. Test m² ≡ 2b² modulo 4.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>If b were odd then m² would be 2 modulo 4, impossible. Thus b is even and m is even too. The integral basis is 1, √6. The proposed half has norm −5/4.</p>
+<p class="answer-note">A squarefree radicand limits denominators. Its residue modulo 4 decides whether the two half coordinates can occur together.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf">Sutherland · MIT 18.785, Lecture 12 · The different and the discriminant</a></p>
+
+<div class="book-links">
+<a href="one-product-two-readings.html">Review · 1217 · How can multiplication remember a square root?</a>
+<a href="the-missing-half-row.html">Previous · 1221 · What if the basis misses half the integers?</a>
+<a href="keep-the-pair-integral.html">Next · 1223 · Which coefficient catches a wrong multiplication rule?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,m,b) {
+  const rem=x=>(x%4+4)%4;
+  const a=rem(m*m),c=rem(d*b*b),e=rem(a-c);
+  return {message:"Remainder "+e+" modulo 4. "+(e?"This candidate is not integral.":"The candidate is integral."),svg:experiment.bars("Numerator of the norm",[["m²",a],["d times b²",c],["Difference",e]])};
+});
+</script>
+</body>
+</html>

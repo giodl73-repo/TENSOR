@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1260 · Workshop · Which unit is missing? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-8">Reciprocity path · 29 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1258 · Can divisibility alone solve a norm equation?" href="the-norm-subgroup-at-one-place.html#reciprocity-track">Previous · 1258</a>
+<a aria-label="Next on the Reciprocity path · 1261 · Can a subgroup name a field extension?" href="what-the-norm-kernel-remembers.html#reciprocity-track">Next · 1261</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Workshop 1260 · Local norm groups</p>
+<h1>Workshop · Which unit is missing?</h1>
+<p>A clerk accepts every number with the right valuation. For ℚ₃(√3) the clerk accepts everything. Find a unit the clerk must reject, repair the test, and compare with the unramified quadratic over the same base.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#ramified-norm-test">A ramified quadratic norm test at an odd prime</a></p>
+<p>Let π² = 3. An upstairs unit is a + bπ with a a base unit and b integral. Its norm is a² − 3b². The <a href="concepts/book-norm-depth.html#norm-depth-by-residue">depth formula</a> has f = 1. Thus a unit target forces a unit preimage, and the formula can test every possible preimage by reduction.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="The b coordinate is invisible. Compare the nonzero residues 1 and 2 with the final column." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Unit norms at three</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a mod 3</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">b mod 3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">norm mod 3</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">any</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">any</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>The b coordinate is invisible. Compare the nonzero residues 1 and 2 with the final column.</figcaption>
+</figure>
+<h2>Which ingredient gives sufficiency?</h2>
+<p class="math" data-tex-display="N(\pi^r u)=(-3)^r N(u)" style="--fit:9.81cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><msup><mi>π</mi><mi>r</mi></msup><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mi>r</mi></msup><mi>N</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(\pi^r u)=(-3)^r N(u)</annotation></semantics></math></span></p>
+<p>For a target x of depth r, divide by (−3)ʳ. Explain how to lift a square residue of the remaining unit. Apply the test to 2, −2, 3 and −3.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>A unit must reduce to 1. Conversely if v ≡ 1 modulo 3 then X² − v has the simple root 1 modulo 3. A <a href="concepts/book-adic-distance.html#linear-lift-correction">Hensel lift</a> supplies z in ℚ₃ with z² = v. As a scalar upstairs z has norm v. Hence πʳz supplies x.</p>
+<p>The unit 2 fails. The unit −2 passes, witnessed by 1 + π. The target 3 leaves unit −1 after removing −3, so fails. The target −3 is the norm of π. The unramified quadratic accepts both units and rejects both odd-depth targets.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Each pattern of two decisions occurs once. The norm groups both have index two, but they cut the base group in different ways." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Classify the same four targets</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">x</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">ramified</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">unramified</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−3</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+</svg>
+<figcaption>Each pattern of two decisions occurs once. The norm groups both have index two, but they cut the base group in different ways.</figcaption>
+</figure>
+<div class="lab">
+<h3>Different tests on the same input</h3>
+<p>Write the target as p raised to k times the chosen positive unit. Compare the unramified quadratic with the field obtained by adjoining √p. Try to reverse just one verdict.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Prime<select>
+<option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option>
+</select></label>
+<label>Exponent k<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="-1">−1</option><option value="-2">−2</option>
+</select></label>
+<label>Unit<select>
+<option value="1">1</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Unramified no, ramified no. Test residue 2 at 3.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Unramified no, ramified no. Test residue 2 at 3." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Norm test on the two fields</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Unramified</text>
+<circle cx="165" cy="94.5" r="4" fill="#08614e"/>
+<text x="172" y="100.5" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Ramified</text>
+<circle cx="165" cy="189.5" r="4" fill="#a44320"/>
+<text x="172" y="195.5" fill="#a44320" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>A bar of one means the norm test succeeds. A dot means it fails. In the ramified field, stripping off a power of the norm −p leaves a signed unit.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">Two norm subgroups distinguish two extensions with the same degree. Local reciprocity will turn each quotient into a Galois group and compare the results in a tower.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>Work over ℚ₇. Compare adjoining √7 with the unramified quadratic. Test the units 2 and 3 and the targets 7 and −7. Prove that the ramified unit test is sufficient. Give the index of that norm subgroup.</p>
+<p><strong>Scoring.</strong> Award two points for deriving the residue test, two for sufficiency, two for the four paired decisions and two for the sign and index explanations.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>List the nonzero squares modulo 7. For odd depth subtract the sign carried by the norm of √7 by dividing by the appropriate power of −7.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The square residues are 1, 2 and 4. The ramified test accepts 2 and −7, and rejects 3 and 7 since 7/(−7) = −1 has residue 6. Each square residue has a nonzero root with derivative twice that root, so it lifts. The unramified test accepts both units and rejects both elements of depth one. Sending x to the square class of x/(−7)ʳ modulo 7, with r its depth, is multiplicative and hits both square classes. Its kernel is precisely the ramified norm subgroup, so the index is two.</p>
+<p class="answer-note">Dropping the minus sign reverses the ramified decision at odd depth here. At the prime 2 the derivative test would also need to change.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf">Sutherland · MIT 18.785, Lecture 11 · Totally ramified extensions</a></p>
+
+<div class="book-links">
+<a href="workshop-two-quadratic-ports.html">Review · 1220 · Workshop · Which completion did you receive?</a>
+<a href="no-unit-repairs-an-odd-power.html">Previous · 1259 · Can you prove a negative norm claim in Lean?</a>
+<a href="what-the-norm-kernel-remembers.html">Next · 1261 · Can a subgroup name a field extension?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (p,k,u) {
+  const z=k%2===0?u:p-u;
+  let ok=false;
+  for(let a=1;a<p;a++)if(a*a%p===z)ok=true;
+  const unram=k%2===0;
+  return {message:"Unramified "+(unram?"yes":"no")+", ramified "+(ok?"yes":"no")+". Test residue "+z+" at "+p+".",svg:experiment.bars("Norm test on the two fields",[["Unramified",Number(unram)],["Ramified",Number(ok)]])};
+});
+</script>
+</body>
+</html>

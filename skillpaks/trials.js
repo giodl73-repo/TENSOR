@@ -260,5 +260,45 @@ const trials = [
     "Each fixed vector has height zero. Count the possible first coordinates. Subtract the fixed count from the size of the plane.",
     "Regard S and I as actions of a cyclic group of order three. Prove their traces agree on the whole group and show why the extension does not split. Give a valid replacement for the false conclusion. Identify what the checked trace lemma in lesson 1193 proves.",
     "Three steps add 3y = 0. Every power has diagonal (1, 1) and trace 2. The identity fixes nine vectors, while S fixes three and moves six. No lift (a, 1) of the fixed quotient generator is fixed, so no equivariant section exists. Both actions have two trivial composition factors and the same semisimplification. The checked block trace lemma over the integers adds the diagonal contributions independently of the upper block. Reducing that identity modulo three explains the equal traces. The factors here follow from the invariant line and quotient."
+  ],
+  [
+    "Tide house",
+    "The flooded lock",
+    "Lift a root two digits. At a multiple root, count the branches that survive.",
+    "The key must solve X² + 2 = 0 modulo 27 and agree with 1 modulo 3. Enter its representative between 0 and 26.",
+    22,
+    "Try 1 + 3t first. Then add a multiple of 9 to the successful lift.",
+    "Give a two-line certificate at the last step and explain why the derivative makes the branch unique at every precision. Now start with 0 modulo 3 for X² = 63. Count its lifts modulo 9 and 27. How many distinct 3-adic roots actually survive?",
+    "The first digit solves 1 + 2t ≡ 0 modulo 3, giving 4. The next solves 2 + 8t ≡ 0, giving digit 2. The input 22 reduces to 4 modulo nine and 22² + 2 = 486 is divisible by 27. The derivative stays 2 modulo three, so each next digit is unique. For X² = 63 the three multiples of 3 work modulo 9. Write X = 3u. Modulo 27 we need u² ≡ 7 ≡ 1 modulo 3. Six residues u modulo 9 qualify, hence six choices of X modulo 27. The exact equation u² = 7 has two simple roots modulo 3, each with one infinite lift. Multiplying those lifts by 3 gives exactly two 3-adic roots."
+  ],
+  [
+    "Foundry",
+    "The silent molds",
+    "Recover the conductor and the polynomial from the parts the inertia action leaves fixed.",
+    "The lower groups from index zero have orders 4, 4, 2, 2, 1. A five-dimensional complex action has fixed dimensions 2, 2, 3, 3, 5 in that order. What is its conductor exponent?",
+    8,
+    "Take the five codimensions first. Weight each by its group order divided by four.",
+    "Find the Swan term. The two inertia-fixed lines have geometric Frobenius values +1 and −1. Rebuild the polynomial and explain why replacing a lift F by hF for h in inertia has no effect there. Which fact in your argument uses normality?",
+    "The codimensions are 3, 3, 2, 2, 0. Weighting gives 3 + 3 + 1 + 1 = 8 with Swan term 5. The polynomial is (1 − T)(1 + T) = 1 − T². Normality ensures that F takes an inertia-fixed vector to another inertia-fixed vector. Then h acts as identity on that output. Taking the full determinant could introduce a choice of lift."
+  ],
+  [
+    "Bell arch",
+    "A reversed chime",
+    "Test a norm group, identify a uniformizer and use an odd degree to decide orientation.",
+    "Over the 7-adic numbers take the unramified quadratic extension. Among 2, 7, 49, 3/7 and 5/49 how many are norms?",
+    3,
+    "A norm has even valuation here. Every unit lifts to a norm.",
+    "Explain both directions of the test, then say what a uniformizer does. A second table sends that uniformizer to inverse Frobenius. Show why the quadratic cannot detect this. In the unramified cubic give both powers acting on a residue generator for the input 3/7.",
+    "The depths are 0, 1, 2, −1, −2. A norm doubles the upstairs depth, the base scalar 7 has norm 49 and unramified unit norms are onto. The quadratic uniformizer image is the nonidentity involution, equal to its inverse. In the cubic the signed depth −1 gives exponent 2 for arithmetic and 1 for geometric relative to arithmetic Frobenius. The residue powers are 49 and 7."
+  ],
+  [
+    "Chart hall",
+    "The missing bell",
+    "Use a different modulus and the real place to defend an all-prime splitting rule.",
+    "At modulus 19 with the real place, reduce the positive generator 2/5. Enter the integer residue from 1 through 18.",
+    8,
+    "Find the inverse of five modulo nineteen, then double it.",
+    "In the quadratic field of discriminant −19 the unramified splitting sign is the square sign modulo 19. Test 2 and 5. Rebuild the product for the principal idele −38/5 including 19 and infinity. Explain why deleting infinity from the ray modulus loses information. If only the first three tower layers had been observed, what claim about growth would remain unjustified?",
+    "Since 5 · 4 ≡ 1 the residue is 8. The squares are 1, 4, 9, 16, 6, 17, 11, 7 and 5. Two is inert and five splits, giving away product −1. At 19 remove one factor 19. The unit −2/5 reduces to 11, giving +1. The real sign is −1, so the total is +1. Omitting infinity identifies 1 with −1 even though their signs differ. Three early layers alone cannot locate the threshold of an eventual growth law or establish its parameters."
   ]
 ];

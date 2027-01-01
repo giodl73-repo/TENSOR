@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1294 · Where does a coefficient go when two actions merge? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-130">Volume XIII</a>
+<a href="curriculum.html#unit-130">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1294 · Compatible layers of a number field</p>
+<h1>Where does a coefficient go when two actions merge?</h1>
+<p>You are handed nine weights on nine automorphisms. To report the action on a smaller field, a colleague keeps the first three weights and deletes the rest. Test that procedure by following a single discarded term.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tower-layers.html#completed-cyclic-ring">The completed group ring</a></p>
+<p>Take Γ to be the <a href="concepts/book-tower-layers.html#pro-three-generator">growing group</a> over K₀ and choose its generator γ. A group ring uses group elements as basis symbols. Multiply basis symbols by the group law and extend by distributivity. At order nine let the element be 2 + 5γ + 7γ³ − 2γ⁴ + γ⁸. Use coefficients modulo nine.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="The last coefficient comes entirely from a term that the proposed deletion would lose." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fold by exponent modulo three</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">output</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="16" fill="#fcfbf2" text-anchor="middle">input powers</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">total</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0, 3, 6</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">γ</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1, 4, 7</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">γ²</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">2, 5, 8</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+</svg>
+<figcaption>The last coefficient comes entirely from a term that the proposed deletion would lose.</figcaption>
+</figure>
+<h2>Does changing coefficient precision commute with restriction?</h2>
+<p class="math" data-tex-display="\Lambda=\varprojlim_{n,k}(\mathbb Z/3^k\mathbb Z)[\Gamma_n]" style="--fit:10.07cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo>=</mo><munder><mrow><mi mathvariant="normal"><munder accentunder="true"><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="true">←</mo></munder></mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo separator="true">,</mo><mi>k</mi></mrow></munder><mo stretchy="false">(</mo><mi mathvariant="double-struck">Z</mi><mi mathvariant="normal">/</mi><msup><mn>3</mn><mi>k</mi></msup><mi mathvariant="double-struck">Z</mi><mo stretchy="false">)</mo><mo stretchy="false">[</mo><msub><mi mathvariant="normal">Γ</mi><mi>n</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\Lambda=\varprojlim_{n,k}(\mathbb Z/3^k\mathbb Z)[\Gamma_n]</annotation></semantics></math></span></p>
+<p>Calculate first at order three, then reduce coefficients modulo three. Repeat in reverse order. Explain the agreement and test the coefficient sum.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>At order three with coefficients modulo nine the totals give 0, 3, 1. Reducing further gives 0, 0, 1. Starting by reducing the original weights gives the nonzero terms 2, 2γ, γ³, γ⁴, γ⁸. Folding gives the same three coefficients.</p>
+<p>Reduction preserves addition. Each input coefficient lands in exactly one sum, so the total weight is preserved at fixed precision. The starting sum 13 and the folded sum 4 agree modulo nine. Deleting terms would lose that guarantee.</p>
+<figure>
+<svg viewBox="0 0 400 269" role="img" aria-label="Across each row restrict the group. Down each column reduce coefficients from modulo nine to modulo three. Both paths give γ²." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two independent reductions</text>
+<rect x="14" y="54" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="54" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="76" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="80.97" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="71.03" x2="272" y2="76" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="82" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">order 9</text>
+<text x="332" y="82" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">order 3</text>
+<text x="200" y="67" font-size="17" fill="#133830" text-anchor="middle">fold</text>
+<rect x="14" y="198" width="108" height="44" rx="5" fill="#d5e9dc"/>
+<rect x="278" y="198" width="108" height="44" rx="5" fill="#f9deca"/>
+<line x1="128" y1="220" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="224.97" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<line x1="263.32" y1="215.03" x2="272" y2="220" stroke="#48695d" stroke-width="2"/>
+<text x="68" y="226" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">order 9</text>
+<text x="332" y="226" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">order 3</text>
+<text x="200" y="211" font-size="17" fill="#133830" text-anchor="middle">fold</text>
+<line x1="68" y1="106" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="63.03" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="72.97" y1="182.32" x2="68" y2="191" stroke="#08614e" stroke-width="2"/>
+<line x1="332" y1="106" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="327.03" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+<line x1="336.97" y1="182.32" x2="332" y2="191" stroke="#a44320" stroke-width="2"/>
+</svg>
+<figcaption>Across each row restrict the group. Down each column reduce coefficients from modulo nine to modulo three. Both paths give γ².</figcaption>
+</figure>
+<div class="lab">
+<h3>Project a sum from order nine</h3>
+<p>In the worked example replace the coefficient of γ⁴ by b. Compare projections at three precisions. When do the two contributions to γ cancel?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Coefficient b<select>
+<option value="-2">−2</option><option value="-5">−5</option><option value="1">1</option><option value="4">4</option><option value="7">7</option>
+</select></label>
+<label>Reduce modulo<select>
+<option value="9">9</option><option value="3">3</option><option value="27">27</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Folded weights 0, 3, 1.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Folded weights 0, 3, 1." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Weights at order three</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">1</text>
+<circle cx="165" cy="78.66666666666667" r="4" fill="#08614e"/>
+<text x="172" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">0</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">γ</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="148" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">γ²</text>
+<line x1="165" y1="205.33333333333334" x2="217.33333333333334" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="224.33333333333334" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">1</text>
+</svg>
+<figcaption>Each target weight sums a complete fiber of exponents before reduction. Zero coefficients are drawn as dots.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">One formal variable can encode the compatible group rings of a single growing direction. Its definition explains why the coefficient sum deserves its own name.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At order nine take B = γ² + 2γ⁵ − γ⁸. Project B and γB to order three with coefficients modulo nine. Verify compatibility with multiplication. Is the projection injective?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>All three exponents of B have the same remainder. Multiplication by γ moves the remainder one step.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The projection gives 2γ² and the shifted element gives 2 since γ³ becomes 1. Multiplying the first image by γ gives the second. The map is not injective since γ³ − 1 is nonzero at order nine and maps to zero.</p>
+<p class="answer-note">One finite ring offers a view of the completed object. A full element must specify compatible data at every group order and coefficient precision.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch02.html">Sharifi · Iwasawa Theory, §2.3 on completed group rings</a>
+<a href="https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch03.html">Sharifi · Iwasawa Theory, Chapter 3</a></p>
+
+<div class="book-links">
+<a href="separate-the-sign-at-three.html">Review · 1292 · What is the growing part of the tower?</a>
+<a href="an-exponent-with-endless-ones.html">Previous · 1293 · What exponent has a one in every ternary place?</a>
+<a href="the-variable-is-a-difference.html">Next · 1295 · Why subtract one from a generator?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (b,m) {
+  const w=[2,5,0,7,b,0,0,0,1],c=[0,0,0];
+  w.forEach((v,i)=>c[i%3]+=v);
+  const r=c.map(x=>(x%m+m)%m);
+  return {message:"Folded weights "+r.join(", ")+".",svg:experiment.bars("Weights at order three",[["1",r[0]],["γ",r[1]],["γ²",r[2]]])};
+});
+</script>
+</body>
+</html>

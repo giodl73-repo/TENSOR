@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1256 · How much of the lifting proof can you check with integers? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-7">Reciprocity path · 27 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1253 · When does multiplication become addition?" href="one-digit-turns-products-into-sums.html#reciprocity-track">Previous · 1253</a>
+<a aria-label="Next on the Reciprocity path · 1258 · Can divisibility alone solve a norm equation?" href="the-norm-subgroup-at-one-place.html#reciprocity-track">Next · 1258</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-126">Volume XIII</a>
+<a href="curriculum.html#unit-126">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1256 · Local norm groups</p>
+<h1>How much of the lifting proof can you check with integers?</h1>
+<p>The norm 98 missed the target 8 by one digit in the last exercise. You can now fix that digit with a nonreal correction. Can Lean check the entire calculation without pretending to construct a completed field?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-norm-depth.html#lean-norm-remainder">The exact quadratic remainder</a></p>
+<p>Use the <a href="concepts/book-norm-depth.html#trace-corrects-norm">ratio rule</a>. Modulo 27 we have 98 ≡ 17 and 17 · 8 ≡ 1. Thus 8/98 ≡ 64 ≡ 10 = 1 + 9. We need trace 1 modulo 3. Choose a + bi = 2 + i, of trace 4.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="All of b’s influence on this norm lies in the last term. Predict which output digit stays fixed as b varies." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Inspect the three terms</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">part</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">value</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">mod 27</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">constant</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">linear</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">36</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">quadratic</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">405</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+</svg>
+<figcaption>All of b’s influence on this norm lies in the last term. Predict which output digit stays fixed as b varies.</figcaption>
+</figure>
+<h2>What does the missing term buy you?</h2>
+<p class="math" data-tex-display="(1+ta)^2+(tb)^2=1+2ta+t^2(a^2+b^2)" style="--fit:5.21cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mi>a</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>t</mi><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mi>a</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1+ta)^2+(tb)^2=1+2ta+t^2(a^2+b^2)</annotation></semantics></math></span></p>
+<p>Insert t = 9 and compare the norm with the linear part modulo 27. Prove the identity for arbitrary integer coordinates, then check the corrected product and test one higher precision.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The correction is 19 + 9i, of norm 361 + 81 = 442. Since 442 − 37 = 405 = 15 · 27, both give 10 modulo 27. Multiplying 98 by 442 gives 43316. Its difference from 8 is 43308 = 27 · 1604, which is not divisible by 81.</p>
+<p>Lean expands the universal integer identity. In the specialized congruence with t = 9 the quadratic term contains 81 and so is zero modulo 27 for any a and b. The numerical test verifies the new digit on this particular branch.</p>
+<figure>
+<svg viewBox="0 0 400 263" role="img" aria-label="The target and corrected product agree in their three lowest places. Compare the fourth column separately. Only the displayed low digits are relevant." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Norm before and after</text>
+<text x="126" y="60" font-size="16" fill="#48695d" text-anchor="middle">1</text>
+<text x="47" y="101" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">8</text>
+<rect x="92.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="47" y="149" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">98</text>
+<rect x="92.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="47" y="197" font-size="18" fill="#133830" text-anchor="middle" font-weight="650">43316</text>
+<rect x="92.7" y="171" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="126" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="200" y="60" font-size="16" fill="#48695d" text-anchor="middle">3</text>
+<rect x="166.7" y="75" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="101" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="166.7" y="123" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="149" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="166.7" y="171" width="66.6" height="38" rx="5" fill="#d5e9dc"/>
+<text x="200" y="197" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<text x="274" y="60" font-size="16" fill="#48695d" text-anchor="middle">9</text>
+<rect x="240.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="240.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="240.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="274" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<text x="348" y="60" font-size="16" fill="#48695d" text-anchor="middle">27</text>
+<rect x="314.7" y="75" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="101" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="123" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="149" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0</text>
+<rect x="314.7" y="171" width="66.6" height="38" rx="5" fill="#f9deca"/>
+<text x="348" y="197" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="200" y="244" font-size="16" fill="#133830" text-anchor="middle">Lowest place first  ·  base 3</text>
+</svg>
+<figcaption>The target and corrected product agree in their three lowest places. Compare the fourth column separately. Only the displayed low digits are relevant.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem norm_expand (t a b : Int) :
+    (1+t*a)^2 + (t*b)^2 = 1 + 2*t*a + t^2*(a^2+b^2) := by
+  grind
+
+theorem norm_digit (a b : Int) :
+    ((1+9*a)^2+(9*b)^2)%27 = (1+2*9*a)%27 := by
+  rw [norm_expand]
+  change (1+2*9*a+81*(a^2+b^2))%27 = _
+  omega
+
+theorem corrected_norm : (98 : Int)*(19^2+9^2)%27 = 8 ∧
+    (98 : Int)*(19^2+9^2)%81 ≠ 8 := by decide</code></pre>
+</details>
+<p class="reason">This proof controls units. What if the requested norm also carries a nonzero power of the prime? The next calculation will show which exponents a norm can reach.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Keep t = 9 and a = 2, but set b = 0. Compute the new norm, multiply by 98 and compare both corrections modulo 81. Could that change of b have fixed the fourth digit?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The original quadratic term involving b alone is 9²b².</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The new norm is 361 and the product is 35378. It differs from 43316 by 7938 = 98 · 81. Both products leave 62 modulo 81, so neither hits 8 at this precision.</p>
+<p class="answer-note">A correction can be freely chosen in several ways for the current digit. Whether a parameter influences the next digit needs a separate depth calculation.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=107">Milne · Class Field Theory, III, Proposition 1.2 on norms of units</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+
+<a href="lift-a-norm-with-the-trace.html">Previous · 1255 · Which trace corrects a norm?</a>
+<a href="count-the-depth-of-a-norm.html">Next · 1257 · Which degree multiplies the depth of a norm?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

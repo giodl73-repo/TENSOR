@@ -49,6 +49,8 @@ def check_pdf(filename, plan, links):
     pdf = PdfReader(filename)
     require(len(pdf.pages) == len(pdf.outline) == 12, "Expected 12 bookmarked pages")
     pages = [re.sub(r"\s+", " ", page.extract_text()) for page in pdf.pages]
+    require("1101-1300" in pages[0] and "Copper V at Level 33" in pages[0]
+            and "lesson 1301" in pages[0], "Check the handoff to Volume XIV")
     urls = []
     for page in pdf.pages:
         for ref in page.get("/Annots", []):

@@ -46,7 +46,8 @@ def course_links(plan):
     from check_lessons import Curriculum
     course = Curriculum()
     course.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
-    links = {}
+    require(len(course.lessons) >= 1300, "Missing graduate course lessons")
+    links = {i: SITE + course.lessons[i - 1] for i in range(1101, 1301)}
     for book in plan["books"]:
         require(len(set(book["review"])) == len(book["review"]) == 3, "Expect three refreshers")
         for n in book["review"]:
@@ -140,17 +141,20 @@ def region_card(belt, span):
 </a>"""
 
 
-def unit_html(unit, assignments):
+def unit_html(unit, assignments, links):
     u, rows = unit["unit"], []
     for i, lesson in enumerate(unit["lessons"], u * 10 - 9):
         kind, objective = lesson.split(" ", 1)
         tag = '<small>Volume defense</small>' if i % 100 == 0 else (
             '<small>Workshop</small>' if i % 10 == 0 else '')
         pak = assignments.get(i, "")
+        text = esc(objective)
+        if i in links:
+            text = f'<a class="live-lesson" href="{esc(links[i])}">{text}</a>'
         badge = f'<span class="pak">Pak {pak}</span>' if pak else ''
         rows.append(f'<li class="lesson" id="lesson-{i}" data-n="{i}" data-kind="{kind}" '
                     f'data-pak="{pak}" tabindex="-1"><a class="num" href="#lesson-{i}">{i}</a>'
-                    f'<span class="kind">{TRACK[kind]}</span><span class="objective">{esc(objective)}'
+                    f'<span class="kind">{TRACK[kind]}</span><span class="objective">{text}'
                     f'{tag}</span>{badge}</li>')
     return (f'<section class="unit"><h5>Unit {u} <span>{esc(unit["title"])}</span></h5>'
             f'<ol start="{u * 10 - 9}">' + "\n".join(rows) + '</ol></section>')
@@ -167,7 +171,7 @@ def level_html(level, plan, links):
         readings = ' '.join(f'<a href="#lesson-{i}">{i}</a>' for i in pak["readings"])
         paks.append(f'<div><span>SkillPak {k}</span><b>{esc(pak["title"])}</b>{readings}</div>')
         assigned.update({i: k for i in pak["readings"]})
-    units = "\n".join(unit_html(u, assigned) for u in level["units"])
+    units = "\n".join(unit_html(u, assigned, links) for u in level["units"])
     graduation = f'<strong>{color} graduation</strong> {esc(b["outcome"])}' if n == b["last"] else ""
     next_step = f'<a href="#level-{n+1}">Level {n+1} →</a>' if n < 60 else '<a href="#defense">Defense checklist →</a>'
     initial = " open" if n == 25 else ""
@@ -274,7 +278,7 @@ def main():
     if args.write:
         target.write_text(html, encoding="utf-8", newline="\n")
     require(target.read_text(encoding="utf-8") == html, "Map is stale. Run plan.py --write")
-    print("Proposal only. 9 volumes, 6 belts, 36 trials, 90 workshops, 27 refreshers, 36 return links.")
+    print("Live lessons 1101-1300. Planned 1301-2000. 9 volumes, 6 belts, 36 trials, 90 workshops, 27 refreshers, 36 return links.")
     print("1101-2000 in order. Math / Lean / research 450 / 270 / 180.")
     print("108 SkillPaks. 432 distinct readings 216 / 130 / 86. Standalone HTML agrees.")
 

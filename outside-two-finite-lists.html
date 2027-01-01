@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1286 · How many places must a verifier inspect? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-11">Reciprocity path · 43 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1285 · When must all the local automorphisms cancel?" href="from-local-arrows-to-one-product.html#reciprocity-track">Previous · 1285</a>
+<a aria-label="Next on the Reciprocity path · 1290 · Workshop · Identify the missing place" href="workshop-who-lost-a-place.html#reciprocity-track">Next · 1290</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-129">Volume XIII</a>
+<a href="curriculum.html#unit-129">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1286 · The Artin map on ideles</p>
+<h1>How many places must a verifier inspect?</h1>
+<p>Your routine stops after the first thousand primes. A reviewer hands you an idele with an exceptional coordinate beyond your cutoff. Replace the numerical cutoff by a certificate that applies to any place, however large its prime.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-products.html#lean-support-envelope">Bounding the support of local actions</a></p>
+<p>For a finite abelian extension, at an unramified finite place the local map kills units by the <a href="concepts/book-local-products.html#finite-global-reciprocity">local compatibility rule</a>. Record a finite list R containing the exceptional places for the map, and another list S for the input. Lean will take this local implication as a hypothesis.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Here the quadratic field has discriminant −7. Only 7 ramifies at finite places. The prime 11 happens to lie outside both lists." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">The diagonal −45/14</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">place</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in R</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">in S</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2, 3, 5</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">yes</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">∞</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">yes</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">11</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">no</text>
+</svg>
+<figcaption>Here the quadratic field has discriminant −7. Only 7 ramifies at finite places. The prime 11 happens to lie outside both lists.</figcaption>
+</figure>
+<h2>Can a nonidentity value escape the combined list?</h2>
+<p class="math" data-tex-display="c(v)\ne1\ \Longrightarrow\ v\in R\cup S" style="--fit:9.51cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mn>1</mn><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi>v</mi><mo>∈</mo><mi>R</mi><mo>∪</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">c(v)\ne1\ \Longrightarrow\ v\in R\cup S</annotation></semantics></math></span></p>
+<p>Prove the implication. What would be wrong with using only the list of nonunit places? Show why adding more places once the certificate holds cannot change the product.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Outside R the good-place rule applies. Outside S the finite input is a unit. Both exclusions force the identity, contradicting the assumed nonidentity. Appending the lists realizes their union for membership.</p>
+<p>Extra places outside the union contribute only identity factors. Omitting R can lose a ramified unit action or a real sign even when every finite component is a unit. The Lean exercise formalizes the implication for arbitrary labels and a specified identity.</p>
+<figure>
+<svg viewBox="0 0 400 318" role="img" aria-label="Use the combined list as a set when multiplying. The occurrence of 7 in both lists must not square its local term." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Separate two causes</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Map exceptions</text>
+<rect x="51.22" y="80" width="124.56" height="39" rx="5" fill="#d5e9dc"/>
+<text x="113.5" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<line x1="179.24" y1="99" x2="220.76" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="212.08" y1="103.97" x2="220.76" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="212.08" y1="94.03" x2="220.76" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="224.22" y="80" width="124.56" height="39" rx="5" fill="#d5e9dc"/>
+<text x="286.5" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">∞</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Input exceptions</text>
+<rect x="39.11" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="70.25" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="103.12" y1="188" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="192.97" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="183.03" x2="123.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="125.61" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="156.75" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<line x1="189.62" y1="188" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="192.97" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="183.03" x2="210.38" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="212.11" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="243.25" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="276.12" y1="188" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="192.97" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="183.03" x2="296.88" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="298.61" y="169" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="329.75" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<text x="16" y="247" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Visit once</text>
+<rect x="36.69" y="258" width="49.82" height="39" rx="5" fill="#d5e9dc"/>
+<text x="61.6" y="284" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="87.9" y1="277" x2="104.5" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="95.83" y1="281.97" x2="104.5" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="95.83" y1="272.03" x2="104.5" y2="277" stroke="#48695d" stroke-width="2"/>
+<rect x="105.89" y="258" width="49.82" height="39" rx="5" fill="#d5e9dc"/>
+<text x="130.8" y="284" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<line x1="157.1" y1="277" x2="173.7" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="165.03" y1="281.97" x2="173.7" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="165.03" y1="272.03" x2="173.7" y2="277" stroke="#48695d" stroke-width="2"/>
+<rect x="175.09" y="258" width="49.82" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="284" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="226.3" y1="277" x2="242.9" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="234.23" y1="281.97" x2="242.9" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="234.23" y1="272.03" x2="242.9" y2="277" stroke="#48695d" stroke-width="2"/>
+<rect x="244.29" y="258" width="49.82" height="39" rx="5" fill="#d5e9dc"/>
+<text x="269.2" y="284" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">7</text>
+<line x1="295.5" y1="277" x2="312.1" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="303.43" y1="281.97" x2="312.1" y2="277" stroke="#48695d" stroke-width="2"/>
+<line x1="303.43" y1="272.03" x2="312.1" y2="277" stroke="#48695d" stroke-width="2"/>
+<rect x="313.49" y="258" width="49.82" height="39" rx="5" fill="#d5e9dc"/>
+<text x="338.4" y="284" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">∞</text>
+</svg>
+<figcaption>Use the combined list as a set when multiplying. The occurrence of 7 in both lists must not square its local term.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem inspect_places {A B : Type} (r s : List A) (f : A → B) (one : B)
+    (good : ∀ v, v ∉ r → v ∉ s → f v = one)
+    (v : A) (acts : f v ≠ one) : v ∈ r ++ s := by
+  apply List.mem_append.mpr
+  by_cases hv : v ∈ r
+  · exact Or.inl hv
+  · exact Or.inr (Classical.byContradiction (fun hs =&gt; acts (good v hv hs)))</code></pre>
+</details>
+<p class="reason">A finite list gives a bound on where the action could live. The next step is to compute the entries and see how the real coordinate repairs a failed product.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use labels 0 for infinity and p for each finite prime p. For R = [0,7] and S = [2,7,13] prove that 17 acts trivially under the stated rule. Can you conclude that 13 acts nontrivially? Give a countermodel if needed.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Check both membership exclusions at 17. To defeat a converse try setting the function equal to the identity everywhere.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The label 17 is absent from both lists, so the rule forces identity. The constant identity function obeys the same rule and takes value one at 13. The support can be strictly smaller than the combined list.</p>
+<p class="answer-note">An exceptional place is a candidate for inspection. Neither ramification nor a nonzero valuation alone guarantees a nonidentity value.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf">Sutherland · MIT 18.785, Lecture 28 · Global class field theory</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-moving-exception.html">Review · 1281 · What does a moving prime look like to an idele?</a>
+<a href="from-local-arrows-to-one-product.html">Previous · 1285 · When must all the local automorphisms cancel?</a>
+<a href="when-seven-needs-infinity.html">Next · 1287 · Can the prime seven hear the sign?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -69,9 +69,11 @@ Our running example makes this concrete. At the prime 5 the curve gives eight po
 
 The course’s recurring question is **what data can travel between two descriptions, and what theorem justifies the trip?** The modularity example answers it through agreement of local factors. The explicit formula answers it through an identity linking zeros and prime powers. Keeping those mechanisms visible makes the unity something students can demonstrate.
 
-## Twelve volumes and the question that joins them
+<a name="twelve-volumes-and-the-question-that-joins-them"></a>
 
-The [curriculum](curriculum.html) contains 1,200 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
+## The question that joins the volumes
+
+The [curriculum](curriculum.html) contains 1,300 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
 
 | Volume | Starting question | Cumulative task |
 | --- | --- | --- |
@@ -87,6 +89,7 @@ The [curriculum](curriculum.html) contains 1,200 lessons. Each has an [editorial
 | X · Research, 901–1000 | How would you verify a claim that joins several languages? | Recover a quartic from counts and modular forms, prove cuspidality using classical results and account for the extra assumptions of a research claim. |
 | XI · Grand Unified Seminar, 1001–1100 | Which observation could distinguish two claims that agree on the data you have? | Diagnose a lost sign, design independent probes and defend a forecast on a hidden curve. |
 | XII · What traces determine, 1101–1200 | When can even a complete trace record fail? | Distinguish a shear from the identity, recover a finite complex action from its character and state which part survives a change of field. |
+| XIII · Local fields and reciprocity, 1201–1300 | Why can a rule about ordinary primes need a sign at infinity? | Lift roots, recover bad local factors and defend a global splitting rule with the correct modulus. |
 
 Take two routes through the later volumes. Follow the original curve from the count at five to a representation and its L-function. Follow a shared index from a rank test to a placed tensor and a comparison across completions. At each meeting point give the actual operation, its input and the precise conclusion it supports. In particular, distinguish tensoring representations from placing tensor legs in a metric space.
 
@@ -95,7 +98,7 @@ Take two routes through the later volumes. Follow the original curve from the co
 - Start at an unresolved question from the previous hundred. Keep a short route for a returning reader and a full sequence for someone working through the proofs.
 - Give each unit a ten-lesson argument and a scored workshop. Finish the volume with a cumulative examination on fresh data. Ask for a calculation, a justification and a boundary case. Use the teacher key only after recording a prediction.
 - Use the [eight dimensions](lesson-rubric.md) and [six review perspectives](.roles/ROLE.md) for each new lesson. Aim for a volume mean of 29/32. Preserve the page minimum of 24, the two required 3s and the blocker rule. Record the weakest pages and the specific learner checks they need.
-- Refine the [1,200 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
+- Refine the [1,300 concept cards](index.html#concepts) in response to reader questions. Give each card a definition, an example and a way back to the calculation. Check navigation on a phone, without scripts, on paper and in the reading editions.
 - Keep supplied theorems, student derivations, finite tests, formal source inspection and actual proof checks distinct. Preserve the [validation record](ACCEPTANCE.md) and make a local checkpoint before starting the next hundred.
 
 ## The core sequence
@@ -139,9 +142,9 @@ The natural numbers enter ζ(s) as terms n⁻ˢ. The Euler product reorganizes t
 
 **Illustrated lesson.** [Waves in the primes](zeta-waves.html) builds the staircase directly from prime powers and lets students add conjugate pairs of zeros.
 
-## How to teach the twelve volumes
+## How to teach the thirteen volumes
 
-The [complete curriculum](curriculum.html) contains 120 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. The [Synthesis path](synthesis-path.html) asks which new observation could distinguish two explanations of the same data. The [Recovery path](recovery-path.html) asks which assumptions make those observations conclusive. Each stop has an explanation to give and a reference back to the full unit.
+The [complete curriculum](curriculum.html) contains 130 ten-lesson units. Start with the [ten placement questions](instructor.html#diagnostic) or teach the [three-session sequence](instructor.html#volume-workshops). The [28-lesson tensor path](tensor-path.html) uses selected lessons from the first three volumes. The [proof path](proof-path.html) picks up the last question from Volume III and develops it in four stages. The [Langlands path](langlands-path.html) uses eight more stages to follow a local polynomial through the correspondence book. The [local to global path](local-global-path.html) takes the omitted primes to the center of a completed L-function. The [geometry path](geometry-path.html) reconstructs the spaces on which the returns act. The [spectra path](spectra-path.html) reads the same eigenvalues in an operator on a space of functions. The [tensors and geometry path](convolution-path.html) follows the geometric operation to the rank and placement of an alternating array. The [Research path](research-path.html) combines the two modular matches in a quartic and compares the outcome with the cited statements. The [Synthesis path](synthesis-path.html) asks which new observation could distinguish two explanations of the same data. The [Recovery path](recovery-path.html) asks which assumptions make those observations conclusive. The [Reciprocity path](reciprocity-path.html) reconstructs a global comparison one prime at a time. Each stop has an explanation to give and a reference back to the full unit.
 
 | Starting question | Foundations | Problem book | Tensor methods | Evidence of understanding |
 | --- | --- | --- | --- | --- |
@@ -341,16 +344,45 @@ three stops per Red level. After [workshop 1200](workshop-what-traces-determine.
 change the cubic and the field in the [written defense](output/pdf/defend-the-reconstruction.pdf).
 Ask for one claim a finite calculation supports and one that requires a theorem.
 
+## Local fields and reciprocity
+
+[Volume XIII](reciprocity-book.html) asks what a local observation actually
+measures. Start with an error divisible by five. Change the prime. By the
+last unit, students must account for the real place as well. The question
+from the first volume returns in sharper form. Why should a single rule
+predict what happens at infinitely many primes?
+
+| Lessons | Question to put to the class | What to listen for |
+| --- | --- | --- |
+| [1201–1210 · Precision](which-error-is-smaller.html) | When does a digit have exactly one successor? | Divide out the known error and test the derivative in the residue field. |
+| [1211–1220 · Local extensions](a-ninth-residue.html) | How can two quadratic extensions have different measuring scales? | Normalize the uniformizer and compute the residue degree as a separate step. |
+| [1221–1230 · Integral bases](the-missing-half-row.html) | When can a polynomial factorization give the wrong prime report? | Check the index of the order before reducing. |
+| [1231–1240 · Inertia](who-keeps-the-chosen-prime.html) | Which movements disappear on the residue field? | Separate the stabilizer, inertia and the higher ramification groups. |
+| [1241–1250 · Conductors](three-coordinates-one-survivor.html) | How can a missing factor carry an arithmetic cost? | Take the determinant on fixed vectors. Weight the lost dimensions along the filtration. |
+| [1251–1260 · Norms](strip-off-the-power.html) | Which targets can a norm miss? | Test valuations and units separately. Give a witness when claiming membership. |
+| [1261–1270 · Local reciprocity](what-the-norm-kernel-remembers.html) | Why can two opposite tables look identical? | An element of order two equals its inverse. Use order three to detect the convention. |
+| [1271–1280 · Ray classes](an-ideal-with-a-denominator.html) | Can equivalent ideals separate after changing the modulus? | Exhibit the required generator or an obstruction to its existence. |
+| [1281–1290 · Ideles](a-moving-exception.html) | Where does a missing sign belong? | List every nontrivial local factor and test a negative principal input. |
+| [1291–1300 · Towers](restrict-a-cyclotomic-action.html) | Can three layers settle the growth law? | Separate a proof of norm compatibility from a forecast conditional on a valid range. |
+
+The [short path](reciprocity-path.html) has twelve stops. After every three,
+try one of the [Copper trials](docs/skillpaks.md#the-first-four-copper-stripes).
+The [final workshop](workshop-defense-at-the-harbor.html) uses discriminant
+−7. The [written defense](output/pdf/defend-the-splitting-rule.pdf) changes it
+to −11. Listen for an argument at the prime two and an explanation of the
+sign at infinity.
+
 ## A proposed graduate sequence
 
 After [1100](workshop-defend-the-probes.html), what if even infinitely many
 trace measurements cannot distinguish two actions? The [graduate plan](docs/proposals/graduate/README.md)
 starts with that problem and ends with an independent defense. Explore
-[the map of proposed lessons 1101–2000](docs/proposals/graduate/index.html)
+[the map of lessons 1101–2000](docs/proposals/graduate/index.html)
 or use the [print guide and stripe record](output/pdf/graduate-roadmap.pdf).
-This checkout covers the first four levels of that plan through lesson
-1200 and Red IV. [Copper I](docs/proposals/graduate/index.html#level-29)
-is the next proposal.
+This checkout covers the first eight levels through lesson 1300 and
+Copper IV. [Copper V](docs/proposals/graduate/index.html#level-33) begins
+the proposed work at 1301. The last two Copper stripes take us from
+number fields to the geometry of special fibers.
 
 ## Where more study would help
 

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1229 · Why does one missing row leave a square? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-4">Reciprocity path · 15 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1224 · Which polynomial factors the prime eleven?" href="the-index-before-the-roots.html#reciprocity-track">Previous · 1224</a>
+<a aria-label="Next on the Reciprocity path · 1230 · Workshop · Audit a splitting table" href="workshop-correct-the-prime-ledger.html#reciprocity-track">Next · 1230</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1229 · Prime ideals and integral bases</p>
+<h1>Why does one missing row leave a square?</h1>
+<p>One missing coset at 2 seemed harmless. A second look at the determinant shows two extra factors of 2. Can both come from the same basis mistake? Track the two arguments of the trace pairing separately.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#lean-index-square">The square of a lattice index</a></p>
+<p>In O = ℤ[ω] with ω² = ω + 1 the traces of 1, ω and ω² are 2, 1 and 3. Hence G has rows (2,1) and (1,3). The <a href="concepts/book-index-trap.html#order-half-step">smaller basis</a> has columns (1,0) and (−1,2) in the full basis. Call that matrix C.</p>
+<figure>
+<svg viewBox="0 0 400 321" role="img" aria-label="The old basis encloses two coordinate squares in the new grid. The determinant of this change counts an index of two." font-family="system-ui, sans-serif">
+<line x1="105" y1="24" x2="105" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="50" x2="321" y2="50" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="152.5" y1="24" x2="152.5" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="97.5" x2="321" y2="97.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="247.5" y1="24" x2="247.5" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="192.5" x2="321" y2="192.5" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="295" y1="24" x2="295" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="240" x2="321" y2="240" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 247.5,145 200,50 152.5,50" fill="#d5e9dc"/>
+<line x1="247.5" y1="145" x2="200" y2="50" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="152.5" y1="50" x2="200" y2="50" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="247.5" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="238.82" y1="149.97" x2="247.5" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="238.82" y1="140.03" x2="247.5" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="152.5" y2="50" stroke="#a44320" stroke-width="3"/>
+<line x1="160.83" y1="55.54" x2="152.5" y2="50" stroke="#a44320" stroke-width="3"/>
+<line x1="151.94" y1="59.98" x2="152.5" y2="50" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(−1, 2)</text>
+</svg>
+<figcaption>The old basis encloses two coordinate squares in the new grid. The determinant of this change counts an index of two.</figcaption>
+</figure>
+<h2>Which side of the matrix gets the index?</h2>
+<p class="math" data-tex-display="\det(C^\top G C)=\det(C)^2\det G" style="--fit:8.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>C</mi><mi mathvariant="normal">⊤</mi></msup><mi>G</mi><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>C</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi>det</mi><mo>⁡</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">\det(C^\top G C)=\det(C)^2\det G</annotation></semantics></math></span></p>
+<p>First compute GC by expressing only the second argument in the old coordinates. Multiply on the left by Cᵀ and look at the off-diagonal entries. Check the determinant change in Lean.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The columns of GC are (2,1) and (0,5). The rows of Cᵀ are (1,0) and (−1,2). The result has diagonal 2,10 and zeros elsewhere. Its determinant 20 is four times 5.</p>
+<p>For a general basis change the pairing of vectors Cu and Cv is uᵀCᵀGCv. Each argument contributes a determinant. The Lean proof expands both sides for a symmetric two-dimensional pairing with arbitrary integer entries. The lattice interpretation further requires full rank.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="Two appearances of the same basis change multiply the determinant twice. The middle matrix need not be symmetric." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Change one argument at a time</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Determinants of G, GC and CᵀGC</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">10</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">20</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Number of transformed arguments</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="315.33" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Two appearances of the same basis change multiply the determinant twice. The middle matrix need not be symmetric.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def gramEntry (x y z a b c d : Int) :=
+  a*(x*c+y*d) + b*(y*c+z*d)
+
+theorem index_square (x y z a b c d : Int) :
+    gramEntry x y z a b a b * gramEntry x y z c d c d -
+    gramEntry x y z a b c d * gramEntry x y z c d a b =
+    (a*d-b*c)*(a*d-b*c)*(x*z-y*y) := by
+  unfold gramEntry
+  grind</code></pre>
+<div class="lab">
+<h3>Price a missing row</h3>
+<p>Take ω² = ω + c. Replace ω by kω − 1. First hold c fixed. How does increasing k move the second determinant relative to the first?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Constant c<select>
+<option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<label>Index k<select>
+<option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Discriminants 5 and 20. Ratio 4.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Discriminants 5 and 20. Ratio 4." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Determinants of trace matrices</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Full lattice</text>
+<line x1="165" y1="94.5" x2="204.25" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="211.25" y="100.5" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Sublattice</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">20</text>
+</svg>
+<figcaption>The two bars compare determinants in the bases 1, ω and 1, kω − 1. The horizontal scale adjusts to the larger value.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">A square factor can now be traced back to its source. The workshop gives you a report whose polynomial, lattice and prime data have been mixed.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>For η² = η + 3, use the basis 1, η and the smaller basis 1, 3η − 1. Compute both discriminants. Is 3 forced to ramify in the field?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The trace of η is 1. Compute the trace of η² and use the determinant of the basis change.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The full trace matrix has rows (2,1) and (1,7). Its determinant is 13. The change has determinant 3, giving 9 · 13 = 117 in the suborder. At 3 the full discriminant is a unit, so 3 is unramified.</p>
+<p class="answer-note">The index correction divides the suborder discriminant by a square. It gives the field discriminant only after the larger lattice has been proved maximal.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf">Sutherland · MIT 18.785, Lecture 12 · The different and the discriminant</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-missing-half-row.html">Review · 1221 · What if the basis misses half the integers?</a>
+<a href="a-discriminant-downstairs.html">Previous · 1228 · How far does a ramification mark travel?</a>
+<a href="workshop-correct-the-prime-ledger.html">Next · 1230 · Workshop · Audit a splitting table</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (c,k) {
+  const t=1+2*c,d=2*t-1,s=k-2,n=2*(k*k*t-2*k+2)-s*s;
+  return {message:"Discriminants "+d+" and "+n+". Ratio "+n/d+".",svg:experiment.bars("Determinants of trace matrices",[["Full lattice",d],["Sublattice",n]])};
+});
+</script>
+</body>
+</html>

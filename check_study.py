@@ -14,7 +14,8 @@ BOOKS = ("problem-book.html", "tensor-methods.html", "proof-book.html",
          "geometry-book.html",
          "spectra-book.html",
          "convolution-book.html",
-         "research-book.html", "synthesis-book.html", "recovery-book.html")
+         "research-book.html", "synthesis-book.html", "recovery-book.html",
+         "reciprocity-book.html")
 PATHS = (
     ("path", "tensor", 7),
     ("proof_path", "proof", 4),
@@ -26,6 +27,7 @@ PATHS = (
     ("research_path", "research", 8),
     ("synthesis_path", "synthesis", 12),
     ("recovery_path", "recovery", 12),
+    ("reciprocity_path", "reciprocity", 12),
 )
 
 
@@ -85,6 +87,8 @@ def check():
     problems = []
     references = 0
     for name, page in pages.items():
+        if name.startswith("concepts/") and f"All {LESSONS} lessons" not in (ROOT / name).read_text(encoding="utf-8"):
+            problems.append(f"Update the lesson total on {name}")
         if len(page.ids) != len(set(page.ids)):
             problems.append(f"{name} contains a duplicate HTML id")
         for href in page.links:

@@ -36,7 +36,8 @@ def check_links():
                 base = ROOT
                 if url.path in {f"TENSOR-{LESSONS}.zip", f"TENSOR-{LESSONS}.zip.sha256",
                                 "TENSOR-1000.zip", "TENSOR-1000.zip.sha256",
-                                "TENSOR-1100.zip", "TENSOR-1100.zip.sha256"}:
+                                "TENSOR-1100.zip", "TENSOR-1100.zip.sha256",
+                                "TENSOR-1200.zip", "TENSOR-1200.zip.sha256"}:
                     continue  # Generated after the link checks.
             elif url.scheme or url.netloc:
                 continue

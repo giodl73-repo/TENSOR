@@ -14,7 +14,7 @@ from check_study import Page
 from skillpaks import stage_pilot
 
 
-START = """TENSOR · 1200 lessons in twelve volumes
+START = """TENSOR · 1300 lessons in thirteen volumes
 TENSOR, by Gio Della-Libera · https://github.com/giodl73-repo/TENSOR
 Originally developed in RADIX · https://github.com/giodl73-repo/RADIX
 See LICENSE.md for content, software and attribution terms.
@@ -33,6 +33,7 @@ Where to begin
   research-path.html  32 lessons from eight points to a degree-four transfer
   synthesis-path.html 48 lessons from a lost sign to a four-curve defense
   recovery-path.html  48 lessons from one hidden movement to a reconstruction theorem
+  reciprocity-path.html  48 lessons from lifting roots to global reciprocity
   tensor-path.html     28 lessons from a price table to a tensor bound
   proof-path.html      16 lessons from seven columns to a proof for infinitely many primes
   output/pdf/two-ways-to-get-zero.pdf    Student sheet and teacher key at 47
@@ -45,6 +46,8 @@ Where to begin
   output/pdf/defend-the-probes.pdf       Volume XI written defense and separate teacher key
   output/pdf/defend-the-reconstruction.pdf  Volume XII exam and teacher key
   proofs/Recovery.lean The 30 labs for lessons 1101 to 1200
+  output/pdf/defend-the-splitting-rule.pdf  Volume XIII exam and teacher key
+  proofs/Reciprocity.lean The 30 labs for lessons 1201 to 1300
   proofs/Seminar.lean  The 20 course proofs in lessons 1071 to 1090
   instructor.html      ten placement questions, worked answers and teaching plans
   curriculum.html      search every lesson by number, topic or title
@@ -59,12 +62,14 @@ Where to begin
   research-book.html     Volume X, point counts, two modular forms and a global transfer
   synthesis-book.html    Volume XI, The Grand Unified Seminar
   recovery-book.html     Volume XII, What traces determine
+  reciprocity-book.html  Volume XIII, Local fields and reciprocity
 
 The Lean excerpts are readable without installing software. To replay the course
 proofs with Lean 4.34.1 installed, run these commands from this folder.
 
   lean proofs/Seminar.lean
   lean proofs/Recovery.lean
+  lean proofs/Reciprocity.lean
 
 The examples run locally. Links to books, papers and repositories need internet
 access. Browser storage for files opened from disk varies. For shared progress
@@ -95,7 +100,8 @@ def course_files():
                 "output/pdf/defend-the-quartic.pdf",
                 "output/pdf/defend-the-probes.pdf",
                 "output/pdf/defend-the-reconstruction.pdf",
-                "proofs/Seminar.lean", "proofs/Recovery.lean"}:
+                "output/pdf/defend-the-splitting-rule.pdf",
+                "proofs/Seminar.lean", "proofs/Recovery.lean", "proofs/Reciprocity.lean"}:
             raise ValueError(f"Review the linked file before packaging it: {key}")
         files[key] = path.read_bytes()
         if path.suffix == ".html":
@@ -136,7 +142,7 @@ def stage_site(directory, files, archive, data):
     # for local previews and Pages, without a stale download inside the ZIP.
     home = directory / "index.html"
     text = home.read_text(encoding="utf-8")
-    anchor = '<a href="recovery-book.html">Volume XII · What traces determine</a>'
+    anchor = '<a href="reciprocity-book.html">Volume XIII · Local fields and reciprocity</a>'
     if text.count(anchor) != 1:
         raise ValueError("Review the download position on the course home")
     download = f'<a href="{archive}" download>Download the offline course (ZIP)</a>'

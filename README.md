@@ -1,6 +1,6 @@
 # TENSOR
 
-[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,200-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XII](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
+[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,300-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XIII](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html)
 
 How can eight points on a curve predict a coefficient in a modular form?
 Take the curve y² = x³ − x. It has eight points over both the field of five
@@ -11,10 +11,10 @@ the counts are 32 and 64. Work out what changed in
 
 ## Open the course
 
-[Start in your browser](https://giodl73-repo.github.io/TENSOR/) or extract the [offline ZIP](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) and open `TENSOR/index.html`.
+[Start in your browser](https://giodl73-repo.github.io/TENSOR/) or extract the [offline ZIP](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip) and open `TENSOR/index.html`.
 Use the [course home](index.html) in a checkout or browse the
-[1,200 illustrated lessons](https://giodl73-repo.github.io/TENSOR/curriculum.html) across twelve volumes,
-[ten study paths](https://giodl73-repo.github.io/TENSOR/index.html#study-paths) and [1,200 concept cards](https://giodl73-repo.github.io/TENSOR/index.html#concepts).
+[1,300 illustrated lessons](https://giodl73-repo.github.io/TENSOR/curriculum.html) across thirteen volumes,
+[eleven study paths](https://giodl73-repo.github.io/TENSOR/index.html#study-paths) and [1,300 concept cards](https://giodl73-repo.github.io/TENSOR/index.html#concepts).
 See [the active wave](context/waves/PHASES.md) for release status.
 
 ### Run the example
@@ -35,9 +35,10 @@ To share progress across guides, serve the checkout from one address.
 FOLIO keeps its own record for each route.
 
 To give someone just the course, run `python package_course.py`. Extract
-`TENSOR-1200.zip` and open `TENSOR/index.html`. The exercises, guides and
+`TENSOR-1300.zip` and open `TENSOR/index.html`. The exercises, guides and
 printable exams work offline. External readings need a connection.
-Verify the [1,200-lesson download checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip.sha256).
+Verify the [1,300-lesson download checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip.sha256).
+The [1,200-lesson Recovery edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) and [its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip.sha256) remain at their original addresses.
 Classes using the [1,100-lesson seminar edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip) can still [verify its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip.sha256).
 The [original 1,000-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) and [its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip.sha256) remain available for classes already using it.
 
@@ -60,7 +61,12 @@ step. Four Red stripes take you to Level 28, the ruby prism and 2,800 XP.
 On the same site and browser, your Level 24 character resumes at Red I.
 To change devices, export your save and import it on the new character sheet.
 
-The campaign has 84 SkillPaks covering First Class and all 83 stops on the ten paths.
+**Finished Red IV?** [Enter the Harbor of Bells](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-29).
+Your Level 28 character keeps the ruby prism and begins Copper I. Four
+trials take you to 3,200 XP. Copper has six stripes, with V and VI planned
+for Volume XIV.
+
+The campaign has 96 SkillPaks covering First Class and all 95 stops on the eleven paths.
 Search the library for any lesson or roll a side quest in a ten-lesson unit.
 Your class changes the suggested starting point. Rolls select optional
 practice. The pilot checks short answers. You or a partner check the
@@ -102,6 +108,26 @@ would tell you what the machine does? What if someone hid the basis?
   [Defend the reconstruction](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-reconstruction.pdf)
   has four student sheets followed by the four-page key.
 
+## Volume XIII · Local fields and reciprocity
+
+Which is a better solution to x² + 1 = 0, the integer 2 or the integer 7?
+Their errors are 5 and 50. At the prime 5, the second error vanishes to
+twice the depth of the first. Change the prime and the answer can change.
+
+- [Try the lab at 1201](https://giodl73-repo.github.io/TENSOR/which-error-is-smaller.html), work through
+  [all ten units](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html) or choose the
+  [48-lesson Reciprocity path](https://giodl73-repo.github.io/TENSOR/reciprocity-path.html).
+- Learn how to lift a root, find the inertia-fixed part of an action
+  and rebuild a local factor. [Compare the Frobenius conventions](https://giodl73-repo.github.io/TENSOR/which-way-does-the-prime-turn.html)
+  in gln and openai/math. Test your choice on a cubic extension.
+- Work through the [30 Lean labs](proofs/Reciprocity.lean). After solving the
+  exercises, compare the [instructor checks](proofs/checks/ReciprocityPractice.lean).
+- [Defend a splitting rule at 1300](https://giodl73-repo.github.io/TENSOR/workshop-defense-at-the-harbor.html).
+  A finite list of primes is one test. Give an argument that works for
+  every unramified prime. The [workshop notes](https://giodl73-repo.github.io/TENSOR/instructor.html#reciprocity-workshops)
+  and [four exam sheets with a separate key](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-splitting-rule.pdf)
+  provide new cases.
+
 ## Choose a book
 
 Each book asks what survives a change of description. In the early chapters
@@ -125,11 +151,12 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [X · Research, 901–1000](https://giodl73-repo.github.io/TENSOR/research-book.html) | Combine a curve and a cubic field. Recover a quartic from two modular forms and defend the global transfer. |
 | [XI · The Grand Unified Seminar, 1001–1100](https://giodl73-repo.github.io/TENSOR/synthesis-book.html) | Recover a missing sign, test what different tensor measurements preserve and defend a prediction on a hidden curve. |
 | [XII · What traces determine, 1101–1200](https://giodl73-repo.github.io/TENSOR/recovery-book.html) | Detect a hidden extension and decide when prime traces determine a representation. |
+| [XIII · Local fields and reciprocity, 1201–1300](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html) | Work at a single prime and assemble a splitting rule that accounts for the real place. |
 
 **Picking up after a workshop?** Choose the last lesson you finished for
 the next problem and the matching instructor sheets.
 
-[400](docs/returning-readers.md#returning-from-lesson-400) · [500](docs/returning-readers.md#returning-from-lesson-500) · [600](docs/returning-readers.md#returning-from-lesson-600) · [700](docs/returning-readers.md#returning-from-lesson-700) · [800](docs/returning-readers.md#returning-from-lesson-800) · [900](docs/returning-readers.md#returning-from-lesson-900) · [1000](docs/returning-readers.md#returning-from-lesson-1000) · [1100](docs/returning-readers.md#returning-from-lesson-1100) · [1200](docs/returning-readers.md#returning-from-lesson-1200)
+[400](docs/returning-readers.md#returning-from-lesson-400) · [500](docs/returning-readers.md#returning-from-lesson-500) · [600](docs/returning-readers.md#returning-from-lesson-600) · [700](docs/returning-readers.md#returning-from-lesson-700) · [800](docs/returning-readers.md#returning-from-lesson-800) · [900](docs/returning-readers.md#returning-from-lesson-900) · [1000](docs/returning-readers.md#returning-from-lesson-1000) · [1100](docs/returning-readers.md#returning-from-lesson-1100) · [1200](docs/returning-readers.md#returning-from-lesson-1200) · [1300](docs/returning-readers.md#returning-from-lesson-1300)
 
 ## Prove a local match
 

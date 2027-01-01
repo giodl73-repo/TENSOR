@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1273 · Can an integer inequality replace π in a proof? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-10">Reciprocity path · 38 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1271 · Can half an ideal represent the same class?" href="an-ideal-with-a-denominator.html#reciprocity-track">Previous · 1271</a>
+<a aria-label="Next on the Reciprocity path · 1276 · How do two witnesses multiply?" href="keep-the-generator-witness.html#reciprocity-track">Next · 1276</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-128">Volume XIII</a>
+<a href="curriculum.html#unit-128">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1273 · From ideals to ray classes</p>
+<h1>Can an integer inequality replace π in a proof?</h1>
+<p>Suppose a notebook prints 2.85 and discards norm three. A rounded value gives no certificate of which side of an integer the true answer lies on. Hand the arithmetic part of the argument to Lean and keep the geometric input visible.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-ray-condition.html#lean-class-bound">A certificate for a norm cutoff</a></p>
+<p>Use the <a href="concepts/book-ray-condition.html#minkowski-representative">small representative theorem</a>. For a positive integer norm m the theorem gives πm ≤ 2√∣D∣. Both sides are nonnegative. Squaring and replacing π² by the smaller number 9 yields an integer inequality that Lean can accept as a premise.</p>
+<figure>
+<svg viewBox="0 0 400 226" role="img" aria-label="The cost 9m² of a representative at three would already exceed the budget. Costs rise from there." font-family="system-ui, sans-serif">
+<text x="200" y="30" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Lower costs at each norm</text>
+<text x="92" y="72" font-size="17" fill="#133830" text-anchor="end">m = 1</text>
+<rect x="108" y="55" width="25.78" height="22" rx="3" fill="#08614e"/>
+<text x="141.78" y="72" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">9</text>
+<text x="92" y="114" font-size="17" fill="#133830" text-anchor="end">m = 2</text>
+<rect x="108" y="97" width="103.11" height="22" rx="3" fill="#08614e"/>
+<text x="219.11" y="114" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">36</text>
+<text x="92" y="156" font-size="17" fill="#133830" text-anchor="end">budget</text>
+<rect x="108" y="139" width="229.14" height="22" rx="3" fill="#a44320"/>
+<text x="345.14" y="156" font-size="16" fill="#a44320" text-anchor="start" font-weight="650">80</text>
+<text x="92" y="198" font-size="17" fill="#133830" text-anchor="end">m = 3</text>
+<rect x="108" y="181" width="232" height="22" rx="3" fill="#08614e"/>
+<text x="348" y="198" font-size="16" fill="#08614e" text-anchor="start" font-weight="650">81</text>
+<line x1="108" y1="45" x2="108" y2="212" stroke="#48695d" stroke-width="1.4"/>
+</svg>
+<figcaption>The cost 9m² of a representative at three would already exceed the budget. Costs rise from there.</figcaption>
+</figure>
+<h2>How can Lean handle every larger m at once?</h2>
+<p class="math" data-tex-display="k\le m\ \Longrightarrow\ 9k^2\le9m^2" style="--fit:9.8cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>≤</mo><mi>m</mi><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mn>9</mn><msup><mi>k</mi><mn>2</mn></msup><mo>≤</mo><mn>9</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">k\le m\ \Longrightarrow\ 9k^2\le9m^2</annotation></semantics></math></span></p>
+<p>Assume 9m² ≤ 80. Which monotonicity lemma will contradict m ≥ 3? What happens if the premise contains 81 instead?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Use <code>Nat.mul_le_mul</code> with k ≤ m twice to compare the squares, then multiply by 9. Transitivity would force 81 ≤ 80. The general proof asks for the budget to be strictly below the cost at k.</p>
+<p>A budget of 81 admits m = 3 in this model. To exclude it one would need a stronger input, such as a strict inequality. This separation tells us which piece of the argument to improve when a certificate just misses.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Passing a numerical filter only keeps a candidate on the list. Existence of an ideal is a separate question." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Check the endpoint</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">budget</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">m = 3</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">m = 4</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">80</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">fails</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">fails</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">81</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">passes</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">fails</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">96</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">passes</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">fails</text>
+</svg>
+<figcaption>Passing a numerical filter only keeps a candidate on the list. Existence of an ideal is a separate question.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem cutoff (m k b : Nat) (small : 9*(m*m) ≤ b)
+    (strict : b &lt; 9*(k*k)) : m &lt; k := by
+  apply Nat.lt_of_not_ge
+  intro hkm
+  have sq := Nat.mul_le_mul hkm hkm
+  exact (Nat.not_le_of_lt strict) (Nat.le_trans (Nat.mul_le_mul_left 9 sq) small)
+
+theorem below_three (m : Nat) (small : 9*(m*m) ≤ 80) : m &lt; 3 :=
+  cutoff m 3 80 small (by decide)
+
+theorem budget_edge : 9*(3*3) ≤ 81 := by decide</code></pre>
+<div class="lab">
+<h3>How tight is the integer bound?</h3>
+<p>Use the absolute discriminant of an imaginary quadratic field. Try a cutoff k. Find an input where using π &gt; 3 alone leaves a candidate that a sharper estimate might remove.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Discriminant size<select>
+<option value="20">20</option><option value="15">15</option><option value="24">24</option><option value="31">31</option><option value="39">39</option><option value="43">43</option><option value="47">47</option>
+</select></label>
+<label>Cutoff k<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Cost 81, budget 80. Excluded.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Cost 81, budget 80. Excluded." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Lower cost against budget</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Cost</text>
+<line x1="165" y1="94.5" x2="322" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="100.5" fill="#08614e" font-size="17" text-anchor="start">81</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Budget</text>
+<line x1="165" y1="189.5" x2="320.0617283950617" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="327.0617283950617" y="195.5" fill="#a44320" font-size="17" text-anchor="start">80</text>
+</svg>
+<figcaption>The budget is four times the absolute discriminant. At or below that budget the integer test leaves the norm in play. Choose a larger k to force exclusion.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">In a real quadratic field the geometric constant changes. The two real embeddings also offer a way to refine equivalence by asking for signs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Instantiate the cutoff with budget 96. For ℚ(√−6), finish the classification from the previous exercise by multiplying P = (2,s) by Q = (3,s). Explain which step the Lean exercise certifies.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Use k = 4. Compare the product with (s) and the square P² with (2) by containment and norm. Test principality at norm two.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Lean gives m &lt; 4 from 9m² ≤ 96. Both PQ ⊆ (s) and P² ⊆ (2) are equalities by norms 6 and 4. Thus Q and P represent the same class, of order at most two. The equation a² + 6b² = 2 is impossible, so the class number is two.</p>
+<p class="answer-note">The code proves the integer cutoff and an endpoint test. It assumes the norm premise. Minkowski’s theorem, the list of ideals and their class relations remain mathematical arguments on the page.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf">Sutherland · MIT 18.785, Lecture 14 · The geometry of numbers</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="an-ideal-with-a-denominator.html">Review · 1271 · Can half an ideal represent the same class?</a>
+<a href="shrink-the-inverse-class.html">Previous · 1272 · How can one short vector bound every class?</a>
+<a href="one-ideal-two-signs.html">Next · 1274 · Can a principal ideal fail the sign test?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (d,k) {
+  const cost=9*k*k,budget=4*d;
+  return {message:"Cost "+cost+", budget "+budget+". "+(cost>budget?"Excluded.":"Still possible by this test."),svg:experiment.bars("Lower cost against budget",[["Cost",cost],["Budget",budget]])};
+});
+</script>
+</body>
+</html>

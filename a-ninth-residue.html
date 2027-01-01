@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1211 · Where could a square root of minus one live? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-2">Reciprocity path · 8 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1210 · Workshop · Can a branch die after splitting?" href="workshop-a-root-with-no-child.html#reciprocity-track">Previous · 1210</a>
+<a aria-label="Next on the Reciprocity path · 1214 · Is the depth of three one or two?" href="two-clocks-for-one-prime.html#reciprocity-track">Next · 1214</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1211 · Finite extensions of local fields</p>
+<h1>Where could a square root of minus one live?</h1>
+<p>At 5 the equation x² + 1 = 0 had two branches. At 3 no first digit works. Instead of asking for extra digits, try increasing the number of symbols available at each place. How many do you need?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#unramified-alphabet">Extending the residue field</a></p>
+<p>Over the <a href="concepts/fields-curves-and-geometry.html#finite-field">field with three elements</a> the squares are 0 and 1. A quadratic without a root is irreducible. Use i as a new symbol with i² = −1. In the quotient by X² + 1 every residue reduces to a + bi, with a and b in the original field. Subtract two such expressions. A nonzero polynomial of degree below two cannot be divisible by X² + 1.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="All entries are reduced modulo 3. The right column never shows a zero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Try the old alphabet</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">a</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a²</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">a² + 1</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+</svg>
+<figcaption>All entries are reduced modulo 3. The right column never shows a zero.</figcaption>
+</figure>
+<h2>How can you divide by a new symbol?</h2>
+<p class="math" data-tex-display="(a+bi)(a-bi)=a^2+b^2" style="--fit:8.26cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a+bi)(a-bi)=a^2+b^2</annotation></semantics></math></span></p>
+<p>List the nine coefficient pairs. Decide which give zero on the right. Use the result to invert 1 + i and to find the cube of i.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Each square is zero or one, so a sum of two squares is zero modulo 3 only for the zero pair. Every other pair has an inverse obtained by dividing the conjugate by a² + b². Thus (1 + i)⁻¹ = (1 − i)/2 = 2 + i. Also i³ = −i. Cubing exchanges the two square roots.</p>
+<p>Lift the polynomial itself to ℤ₃[X]. The unramified extension theorem applies because the reduction is irreducible and its derivative 2X has no common root with it. The integers of ℚ₃(i) have basis 1, i over ℤ₃. Reduction modulo 3 gives exactly the field just built.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Move one column to add 1 and one row to add i, wrapping around. The two highlighted entries multiply to one." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Nine possible first digits</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">b ∖ a</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">0</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">2</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">i</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="246" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1+i</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2+i</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2i</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1+2i</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="196" font-size="19" fill="#133830" text-anchor="middle">2+2i</text>
+</svg>
+<figcaption>Move one column to add 1 and one row to add i, wrapping around. The two highlighted entries multiply to one.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which symbols have inverses?</h3>
+<p>In the field with nine elements, find two different symbols whose products with their conjugates agree. Can a nonzero pair give zero?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Constant<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<label>Coefficient of i<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Constant 2. Inverse pair (2, 1).</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Constant 2. Inverse pair (2, 1)." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Multiply by the conjugate</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">a² mod 3</text>
+<line x1="165" y1="78.66666666666667" x2="243.5" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">b² mod 3</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Sum mod 3</text>
+<line x1="165" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The coordinates of the product are reduced modulo 3. A nonzero constant product lets you scale the conjugate to get the inverse.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The obstruction was a missing residue symbol. Another quadratic equation will need a smaller valuation step even though its residue field stays the same.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace 3 by 7. Does X² + 1 still enlarge the alphabet? Give its size and the inverse of 2 + i. Explain what goes wrong with the construction at 5.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>At 7 list the squares of 0 through 3. Invert the norm 2² + 1 in that field.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The squares are 0, 1, 4 and 2. The missing −1 gives an alphabet of 49 symbols. Since 5⁻¹ = 3 modulo 7, the inverse is 6 − 3i = 6 + 4i. At 5 the product (X − 2)(X + 2) vanishes in the quotient while both factors remain nonzero.</p>
+<p class="answer-note">A two-dimensional quotient has p² elements even when it has zero divisors. Make the irreducibility check before calling it a field.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a></p>
+
+<div class="book-links">
+<a href="four-residues-above-two.html">Review · 527 · How can a quadratic extension leave two unchanged?</a>
+<a href="workshop-a-root-with-no-child.html">Previous · 1210 · Workshop · Can a branch die after splitting?</a>
+<a href="two-ways-to-double-a-field.html">Next · 1212 · Does a double root mean a double residue field?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (a,b) {
+  const v=(a*a+b*b)%3;
+  const answer=v?"Inverse pair ("+a*v%3+", "+((3-b)*v)%3+").":"The zero pair has no inverse.";
+  return {message:"Constant "+v+". "+answer,svg:experiment.bars("Multiply by the conjugate",[["a² mod 3",a*a%3],["b² mod 3",b*b%3],["Sum mod 3",v]])};
+});
+</script>
+</body>
+</html>

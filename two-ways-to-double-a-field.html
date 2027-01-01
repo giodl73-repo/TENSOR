@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1212 · Does a double root mean a double residue field? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1212 · Finite extensions of local fields</p>
+<h1>Does a double root mean a double residue field?</h1>
+<p>Adjoin i with i² = −1 or π with π² = 3 to ℚ₃. In both calculations a pair of coefficients replaces a single number. Yet there are nine possible first digits in one field and three in the other. Which reduction is the right one?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#eisenstein-local-step">An Eisenstein generator</a></p>
+<p>In the <a href="concepts/book-local-bases.html#unramified-alphabet">unramified case</a> reduce a + bi modulo 3. The second field uses the Eisenstein theorem. Its integers have the form a + bπ with a, b in ℤ₃. The smallest positive valuation step is represented by π, a uniformizer. Its multiples form the maximal ideal.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="First compare the sizes after reducing by the same rational prime. The quotient sizes agree. Read the rows independently." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Choose the ideal</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ℤ₃[i]</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">9 elements</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">mod 3</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">ℤ₃[π]</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">9 elements</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">mod 3</text>
+</svg>
+<figcaption>First compare the sizes after reducing by the same rational prime. The quotient sizes agree. Read the rows independently.</figcaption>
+</figure>
+<h2>What becomes of π if you kill 3?</h2>
+<p class="math" data-tex-display="\mathbf F_3[X]/(X^2)" style="--fit:19.43cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">F</mi><mn>3</mn></msub><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf F_3[X]/(X^2)</annotation></semantics></math></span></p>
+<p>In this ring count the elements with zero constant term. Square one of the nonzero ones. Then reduce the original ring by π itself and count again.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Modulo 3 the classes 0, π and 2π have zero constant term. The last two are nonzero but square to zero because π² = 3. A field has no such elements. Reducing instead modulo π removes the entire second coordinate. The remaining constants are taken modulo 3 because π² = 3. This gives the three-element residue field.</p>
+<p>The same two dimensions have gone into two successive steps, from 1 to π and from π to 3. In the first field they entered one larger residue alphabet.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="Width measures dimension over the three-element field. Only the constant strip survives reduction by π." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two dimensions spent differently</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Unramified quotient by 3</text>
+<rect x="18" y="70" width="359" height="39" rx="3" fill="#d5e9dc"/>
+<text x="197.5" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">one field of size 9</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Ramified quotient by 3</text>
+<rect x="18" y="152" width="178" height="39" rx="3" fill="#d5e9dc"/>
+<text x="107" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">constant</text>
+<rect x="199" y="152" width="178" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">π term</text>
+</svg>
+<figcaption>Width measures dimension over the three-element field. Only the constant strip survives reduction by π.</figcaption>
+</figure>
+</details>
+<p class="reason">A repeated root in the reduction did not prevent a genuine quadratic field extension. The exact depth of the constant term will rule out a factorization upstairs.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At 5 compare X² − 2 and X² − 5. Give the size of each residue field and of each quotient by 5. Identify a nonzero square-zero element where possible.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>List the squares modulo 5 first. In the second field reduce the generator’s defining relation.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The squares modulo 5 are 0, 1 and 4. The first polynomial gives residue size 25. The Eisenstein polynomial gives residue size 5. Both quotients by 5 have 25 elements. Only the second has a nonzero class of the root with square zero.</p>
+<p class="answer-note">An element can vanish in the residue field while remaining nonzero in the quotient by the rational prime. The ideals are different when a prime ramifies.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf">Sutherland · MIT 18.785, Lecture 11 · Totally ramified extensions</a></p>
+
+<div class="book-links">
+<a href="a-half-step-in-the-valuation.html">Review · 526 · Where does a half step come from?</a>
+<a href="a-ninth-residue.html">Previous · 1211 · Where could a square root of minus one live?</a>
+<a href="a-constant-term-one-step-deep.html">Next · 1213 · Can two linear factors spend just one step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1233 · Can changing the order of operations reveal a hidden action? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-124">Volume XIII</a>
+<a href="curriculum.html#unit-124">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1233 · The inertia filtration</p>
+<h1>Can changing the order of operations reveal a hidden action?</h1>
+<p>A residue instrument cannot detect h. A colleague proposes first scrambling its inputs, applying h, then undoing the scramble. Can the trick succeed? State exactly how many inputs h must fix for your answer.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-lower-breaks.html#lean-inertia-normal">Normality of the kernel of an action</a></p>
+<p>Use the action of the <a href="concepts/book-lower-breaks.html#prime-stabilizer-test">decomposition group</a> on the residue field as motivation. In Lean the letters g, h and back denote functions on some type X. The hypothesis <code>undo</code> says g undoes back. The hypothesis <code>fixed</code> quantifies over every residue. Read the composition from the innermost argument outward.</p>
+<figure>
+<svg viewBox="0 0 400 140" role="img" aria-label="The middle argument can be any point reached by the inverse. Mark precisely where the universal hypothesis will be used." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Try to expose h</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Send x through three maps</text>
+<rect x="39.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="70.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">x</text>
+<line x1="103.12" y1="99" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="103.97" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="94.03" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="125.61" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="156.75" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">back x</text>
+<line x1="189.62" y1="99" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="103.97" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="94.03" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="212.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="243.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h(…)</text>
+<line x1="276.12" y1="99" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="103.97" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="94.03" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="298.61" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="329.75" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g(…)</text>
+</svg>
+<figcaption>The middle argument can be any point reached by the inverse. Mark precisely where the universal hypothesis will be used.</figcaption>
+</figure>
+<h2>Which substitution does Lean need?</h2>
+<p class="math" data-tex-display="g\big(h(g^{-1}x)\big)=x" style="--fit:12.55cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>h</mi><mo stretchy="false">(</mo><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>x</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">g\big(h(g^{-1}x)\big)=x</annotation></semantics></math></span></p>
+<p>Try applying the fixed-point equality at x. If it does not match, find the argument immediately inside h. Then give the two equalities that finish the proof.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Substitute back x for the variable in <code>fixed</code>. This reduces g(h(back x)) to g(back x), which is x by <code>undo</code>. In a group action the functions are the actions of g, h and g⁻¹. So every conjugate of a kernel element lies in the kernel.</p>
+<p>The kernel is a subgroup since compositions and inverses of functions fixing every point still fix every point. Together these facts prove normality. Lean checks the conjugation step with the precise hypotheses it uses.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="Each row replaces just one expression. The outer map remains in place during the first replacement." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two reductions</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">h(back x)</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">back x</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">fixed</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">g(back x)</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">x</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">undo</text>
+</svg>
+<figcaption>Each row replaces just one expression. The outer map remains in place during the first replacement.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem invisible_conjugate {X : Type} (g back h : X → X)
+    (undo : ∀ x, g (back x) = x) (fixed : ∀ y, h y = y) (x : X) :
+    g (h (back x)) = x := by
+  rw [fixed (back x), undo x]</code></pre>
+</details>
+<p class="reason">The kernel picks out symmetries invisible on the residue field. To resolve them, watch how they act on one step of positive depth.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace “every point” by “the point 0” for permutations of 0, 1, 2. Let h exchange 1 and 2 and let g exchange 0 and 1. Does ghg⁻¹ still fix 0?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Apply the rightmost swap first. Both swaps are their own inverses.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The successive images are 0 → 1 → 2 → 2. Although h fixes 0, the conjugate sends it to 2. The first step has moved the argument away from the point covered by the weaker hypothesis.</p>
+<p class="answer-note">The stabilizer of one point can fail to be normal. The residue kernel fixes every point at once.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf">Sutherland · MIT 18.785, Lecture 7 · Frobenius elements and the Artin map</a>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="who-keeps-the-chosen-prime.html">Review · 1231 · Which symmetries can enter a completion?</a>
+<a href="the-symmetries-below-one-digit.html">Previous · 1232 · Who fixes every first digit?</a>
+<a href="listen-to-the-first-motion.html">Next · 1234 · Which part of inertia moves the first step?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

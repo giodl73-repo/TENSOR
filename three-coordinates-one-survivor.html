@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1241 · Which linear combinations can keep an Euler factor? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-6">Reciprocity path · 21 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1240 · Workshop · Which sign moves first?" href="workshop-two-wild-signs.html#reciprocity-track">Previous · 1240</a>
+<a aria-label="Next on the Reciprocity path · 1242 · What does the first conductor term count?" href="how-to-count-a-missing-line.html#reciprocity-track">Next · 1242</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1241 · Conductors and local factors</p>
+<h1>Which linear combinations can keep an Euler factor?</h1>
+<p>A tamely ramified symmetry moves all three coordinate vectors. An observer deletes every moved vector and reports that no local information remains. Find the missed line and a second way to certify its dimension.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#solve-inertia-equations">Finding the fixed vectors of inertia</a></p>
+<p>Let the order-two <a href="concepts/book-lower-breaks.html#inertia-kernel-test">inertia group</a> act on ℂ³ by s(x,y,z) = (y,x,−z). Squaring s gives the identity. The problem is to find all vectors it leaves fixed. Comparing each axis with its image is a start, but it ignores sums.</p>
+<figure>
+<svg viewBox="0 0 400 282" role="img" aria-label="None of the displayed inputs stays put. Which two outputs add up to the sum of their inputs?" font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Follow the coordinate vectors</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₁</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e₂</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₂</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">e₁</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">swap</text>
+<rect x="14" y="219" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="219" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="246" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">e₃</text>
+<text x="336" y="246" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">−e₃</text>
+<line x1="120" y1="245" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="249.97" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="240.03" x2="279" y2="245" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="233" font-size="16" fill="#133830" text-anchor="middle">change sign</text>
+</svg>
+<figcaption>None of the displayed inputs stays put. Which two outputs add up to the sum of their inputs?</figcaption>
+</figure>
+<h2>Which equation uses the coefficient field?</h2>
+<p class="math" data-tex-display="s(x,y,z)=(x,y,z)" style="--fit:11.66cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(x,y,z)=(x,y,z)</annotation></semantics></math></span></p>
+<p>Solve the coordinates. Check the result by averaging v and s(v) at v = (5,1,7). Can you prove the average finds every fixed vector?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The first two equations say x = y. The third gives 2z = 0, hence z = 0 over ℂ. The line consists of (t,t,0). Averaging the sample gives (3,3,0). More generally (v + s(v))/2 is fixed because s² = 1. On a fixed vector this average is the vector itself. Thus its image equals the fixed space.</p>
+<p>The averaging matrix has diagonal entries 1/2, 1/2, 0. Its trace is one, as expected for a projection onto one dimension. For a larger group, an element fixed by the generators is fixed by their inverses and products as well.</p>
+<figure>
+<svg viewBox="0 0 400 310" role="img" aria-label="In the coordinate picture of the first two entries the diagonal carries the fixed line. The marked point (1,0) is off that line. The third coordinate must vanish separately." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Fixed diagonal</text>
+<line x1="98" y1="250" x2="98" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="250" x2="302" y2="250" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="132" y1="250" x2="132" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="216" x2="302" y2="216" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="166" y1="250" x2="166" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="182" x2="302" y2="182" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="200" y1="250" x2="200" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="148" x2="302" y2="148" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="234" y1="250" x2="234" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="114" x2="302" y2="114" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="268" y1="250" x2="268" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="80" x2="302" y2="80" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="302" y1="250" x2="302" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="98" y1="46" x2="302" y2="46" stroke="#bdcfc0" stroke-width="1.4"/>
+<line x1="75" y1="148" x2="328" y2="148" stroke="#48695d" stroke-width="1.6"/>
+<line x1="319.32" y1="152.97" x2="328" y2="148" stroke="#48695d" stroke-width="1.6"/>
+<line x1="319.32" y1="143.03" x2="328" y2="148" stroke="#48695d" stroke-width="1.6"/>
+<line x1="200" y1="267" x2="200" y2="38" stroke="#48695d" stroke-width="1.6"/>
+<line x1="204.97" y1="46.68" x2="200" y2="38" stroke="#48695d" stroke-width="1.6"/>
+<line x1="195.03" y1="46.68" x2="200" y2="38" stroke="#48695d" stroke-width="1.6"/>
+<line x1="98" y1="250" x2="302" y2="46" stroke="#08614e" stroke-width="4"/>
+<circle cx="234" cy="148" r="8" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="342" y="154" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="219" y="54" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="34" y1="285" x2="60" y2="285" stroke="#08614e" stroke-width="4"/>
+<text x="71" y="291" font-size="17" fill="#08614e" text-anchor="start">Fixed line</text>
+<circle cx="223" cy="285" r="6" fill="#a44320"/>
+<text x="237" y="291" font-size="17" fill="#a44320" text-anchor="start">(1, 0)</text>
+</svg>
+<figcaption>In the coordinate picture of the first two entries the diagonal carries the fixed line. The marked point (1,0) is off that line. The third coordinate must vanish separately.</figcaption>
+</figure>
+<div class="lab">
+<h3>Keep the fixed part</h3>
+<p>Apply the projection to pairs with the same x + y and different z. Which direction of change can you never detect in the result?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>First x<select>
+<option value="5">5</option><option value="3">3</option><option value="1">1</option><option value="-1">−1</option>
+</select></label>
+<label>Second y<select>
+<option value="1">1</option><option value="3">3</option><option value="-1">−1</option><option value="-3">−3</option>
+</select></label>
+<label>Third z<select>
+<option value="7">7</option><option value="0">0</option><option value="-7">−7</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Projection (3, 3, 0).</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Projection (3, 3, 0)." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Before and after projection</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="72" fill="#133830" font-size="17" text-anchor="start">x</text>
+<line x1="165" y1="66" x2="277.1428571428571" y2="66" stroke="#08614e" stroke-width="20"/>
+<text x="284.1428571428571" y="72" fill="#08614e" font-size="17" text-anchor="start">5</text>
+<text x="15" y="110" fill="#133830" font-size="17" text-anchor="start">y</text>
+<line x1="165" y1="104" x2="187.42857142857142" y2="104" stroke="#a44320" stroke-width="20"/>
+<text x="194.42857142857142" y="110" fill="#a44320" font-size="17" text-anchor="start">1</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">z</text>
+<line x1="165" y1="142" x2="322" y2="142" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="148" fill="#08614e" font-size="17" text-anchor="start">7</text>
+<text x="15" y="186" fill="#133830" font-size="17" text-anchor="start">First two each</text>
+<line x1="165" y1="180" x2="232.28571428571428" y2="180" stroke="#a44320" stroke-width="20"/>
+<text x="239.28571428571428" y="186" fill="#a44320" font-size="17" text-anchor="start">3</text>
+<text x="15" y="224" fill="#133830" font-size="17" text-anchor="start">Last</text>
+<circle cx="165" cy="218" r="4" fill="#08614e"/>
+<text x="172" y="224" fill="#08614e" font-size="17" text-anchor="start">0</text>
+</svg>
+<figcaption>The first and second projected entries are the mean of x and y. The last entry is the mean of z and −z.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">The dimension that remains sets the degree of the polynomial when monodromy is zero. The dimension that disappears enters the conductor.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Adjoin a second generator t(x,y,z) = (−x,−y,z). Find the common fixed space and compare it with the two individual fixed spaces. Work over ℂ.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Start with (a,a,0) and apply t. To find the fixed space of t alone, leave z free.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The first space is the diagonal line in the xy-plane. The second is the z-axis. Their intersection is zero because a = −a forces a = 0. No direction survives both tests.</p>
+<p class="answer-note">Taking a union of the fixed spaces would admit vectors moved by one generator. The question requires every generator at once.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a></p>
+
+<div class="book-links">
+<a href="which-weights-survive-inertia.html">Review · 446 · Which directions survive at a ramified place?</a>
+<a href="workshop-two-wild-signs.html">Previous · 1240 · Workshop · Which sign moves first?</a>
+<a href="how-to-count-a-missing-line.html">Next · 1242 · What does the first conductor term count?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (x,y,z) {
+  const a=(x+y)/2;
+  return {message:"Projection ("+experiment.signed(a)+", "+experiment.signed(a)+", 0).",svg:experiment.bars("Before and after projection",[["x",x],["y",y],["z",z],["First two each",a],["Last",0]])};
+});
+</script>
+</body>
+</html>

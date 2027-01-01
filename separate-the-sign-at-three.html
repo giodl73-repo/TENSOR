@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1292 · What is the growing part of the tower? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-12">Reciprocity path · 46 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1291 · Which automorphisms agree one floor down?" href="restrict-a-cyclotomic-action.html#reciprocity-track">Previous · 1291</a>
+<a aria-label="Next on the Reciprocity path · 1293 · What exponent has a one in every ternary place?" href="an-exponent-with-endless-ones.html#reciprocity-track">Next · 1293</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-130">Volume XIII</a>
+<a href="curriculum.html#unit-130">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1292 · Compatible layers of a number field</p>
+<h1>What is the growing part of the tower?</h1>
+<p>At every level one switch reverses all the roots by complex conjugation. The remaining choices keep multiplying by three. How can one number generate this whole growing direction at every finite resolution?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-tower-layers.html#pro-three-generator">A pro-three direction</a></p>
+<p>In the <a href="concepts/book-tower-layers.html#cyclotomic-layers-three">cyclotomic tower</a>, any unit a has residue 1 or −1 modulo 3. Choose the unique sign ε making εa congruent to 1. This splits off the sign. The remaining candidates have the form 1 + 3b, with b read modulo 3ⁿ.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="The full group includes the sign. The right column counts only the subgroup fixing the cube roots." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Order of the action of 4</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">root order</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">group size</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">order of 4</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">6</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">27</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">18</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="196" font-size="19" fill="#133830" text-anchor="middle">9</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">81</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">54</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">27</text>
+</svg>
+<figcaption>The full group includes the sign. The right column counts only the subgroup fixing the cube roots.</figcaption>
+</figure>
+<h2>Why does 4 keep gaining order?</h2>
+<p class="math" data-tex-display="v_3(4^{3^n}-1)=n+1" style="--fit:10.95cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo stretchy="false">(</mo><msup><mn>4</mn><msup><mn>3</mn><mi>n</mi></msup></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_3(4^{3^n}-1)=n+1</annotation></semantics></math></span></p>
+<p>Begin with 4 − 1 = 3. If x = 1 + 3ʳu with r ≥ 1 and 3 not dividing u, compare the depths of the three terms of x³ − 1. What does this prove about the inverse limit?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>The depths are r + 1, 2r + 1 and 3r. The first is strictly smallest, so cubing increases the depth by exactly one. Induction gives the formula. Modulo 3ⁿ⁺¹ the order of 4 therefore equals 3ⁿ, since it divides 3ⁿ and no smaller power of three works for n positive.</p>
+<p>Powers of 4 identify each of the growing groups with additive exponents modulo 3ⁿ. Restriction reduces these exponents. Compatible exponents form ℤ₃, with the topology of agreement on finite levels. The ordinary integer powers are dense.</p>
+<figure>
+<svg viewBox="0 0 400 268" role="img" aria-label="Every step gains one ternary digit of agreement with 1. The group order grows by a factor of three." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Depth after each cubing</text>
+<line x1="40" y1="224" x2="366" y2="224" stroke="#133830" stroke-width="1.6"/>
+<line x1="40" y1="60" x2="40" y2="224" stroke="#133830" stroke-width="1.6"/>
+<rect x="43" y="190" width="75.75" height="34" rx="1" fill="#d5e9dc"/>
+<line x1="43" y1="190" x2="118.75" y2="190" stroke="#08614e" stroke-width="3"/>
+<text x="82.38" y="180" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<text x="82.38" y="250" font-size="16" fill="#133830" text-anchor="middle">4</text>
+<rect x="121.75" y="156" width="75.75" height="68" rx="1" fill="#f9deca"/>
+<line x1="121.75" y1="156" x2="197.5" y2="156" stroke="#a44320" stroke-width="3"/>
+<text x="161.12" y="146" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="161.12" y="250" font-size="16" fill="#133830" text-anchor="middle">4³</text>
+<rect x="200.5" y="122" width="75.75" height="102" rx="1" fill="#d5e9dc"/>
+<line x1="200.5" y1="122" x2="276.25" y2="122" stroke="#08614e" stroke-width="3"/>
+<text x="239.88" y="112" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<text x="239.88" y="250" font-size="16" fill="#133830" text-anchor="middle">4⁹</text>
+<rect x="279.25" y="88" width="75.75" height="136" rx="1" fill="#f9deca"/>
+<line x1="279.25" y1="88" x2="355" y2="88" stroke="#a44320" stroke-width="3"/>
+<text x="318.62" y="78" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">4</text>
+<text x="318.62" y="250" font-size="16" fill="#133830" text-anchor="middle">4²⁷</text>
+</svg>
+<figcaption>Every step gains one ternary digit of agreement with 1. The group order grows by a factor of three.</figcaption>
+</figure>
+<div class="lab">
+<h3>Which generator reaches the whole layer?</h3>
+<p>Try a unit at successive root orders. Find one that generates the growing direction and one that still generates the full group including the sign.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Layer n<select>
+<option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option>
+</select></label>
+<label>Unit exponent<select>
+<option value="4">4</option><option value="2">2</option><option value="7">7</option><option value="10">10</option><option value="-1">−1</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Order 9 at root order 27. Fixes cube roots.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Order 9 at root order 27. Fixes cube roots." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Three group orders</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Full</text>
+<line x1="165" y1="78.66666666666667" x2="322" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="start">18</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Growing</text>
+<line x1="165" y1="142" x2="243.5" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="250.5" y="148" fill="#a44320" font-size="17" text-anchor="start">9</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Chosen</text>
+<line x1="165" y1="205.33333333333334" x2="243.5" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">9</text>
+</svg>
+<figcaption>The full group has twice the size of the subgroup fixing the cube roots. To generate that subgroup an exponent must equal 1 modulo three and have the right order.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An automorphism of the infinite tower can require an exponent that is a 3-adic integer outside ℤ. We can specify one by a digit rule.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Repeat the depth argument at an odd prime p with generator 1 + p. Why is the same claim false for 1 + 2 at the first squaring?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For 1 &lt; j &lt; p the binomial coefficient in the p-th power is divisible by p. Inspect the last term separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At depth r the linear term has depth r + 1, intermediate terms at least 2r + 1 and the last term pr &gt; r + 1. This proves the step for odd p. At two, 3² − 1 = 8 has depth three instead of two. The two terms of equal depth can cancel.</p>
+<p class="answer-note">A topological generator need only have dense powers. The ordinary powers of one element form a countable set and cannot exhaust ℤ₃.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes26.pdf">Sutherland · MIT 18.785, Lecture 26 · Ideles and profinite groups</a>
+<a href="https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch03.html">Sharifi · Iwasawa Theory, Chapter 3</a></p>
+
+<div class="book-links">
+<a href="one-digit-turns-products-into-sums.html">Review · 1253 · When does multiplication become addition?</a>
+<a href="restrict-a-cyclotomic-action.html">Previous · 1291 · Which automorphisms agree one floor down?</a>
+<a href="an-exponent-with-endless-ones.html">Next · 1293 · What exponent has a one in every ternary place?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (n,a) {
+  const m=3**(n+1);
+  let x=1,j=0;
+  do{x=(m+x*a%m)%m;j++;}while(x!==1);
+  return {message:"Order "+j+" at root order "+m+". "+((a-1)%3===0?"Fixes cube roots.":"Swaps cube roots."),svg:experiment.bars("Three group orders",[["Full",2*3**n],["Growing",3**n],["Chosen",j]])};
+});
+</script>
+</body>
+</html>

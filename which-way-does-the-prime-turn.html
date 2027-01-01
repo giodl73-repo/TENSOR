@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1264 · Can a quadratic test detect a reversed Artin map? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-9">Reciprocity path · 33 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1263 · What must a function forget to descend?" href="labels-that-survive-the-quotient.html#reciprocity-track">Previous · 1263</a>
+<a aria-label="Next on the Reciprocity path · 1266 · Does inverting a generator change the kernel?" href="reverse-every-exponent.html#reciprocity-track">Next · 1266</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1264 · Local class field theory</p>
+<h1>Can a quadratic test detect a reversed Artin map?</h1>
+<p>Two programs pass every unramified quadratic test. One program sends a uniformizer to arithmetic Frobenius, the other to its inverse. Design the smallest unramified extension that reveals the difference. Then trace both choices through the source definitions.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#reciprocity-direction">Arithmetic and geometric conventions</a></p>
+<p>Let q denote the base residue size and F arithmetic Frobenius. For an <a href="concepts/book-artin-convention.html#cyclic-norm-label">unramified degree f</a> its order is f. Inverting all values of the reciprocity map preserves its kernel. For the same input of valuation j, the two conventions read the exponents j and −j relative to F.</p>
+<figure>
+<svg viewBox="0 0 400 224" role="img" aria-label="Read both exponents modulo the degree. The first place a difference can appear in this list is degree three." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Uniformizer images</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">degree</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">j = 1</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">−j</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Read both exponents modulo the degree. The first place a difference can appear in this list is degree three.</figcaption>
+</figure>
+<h2>Where is the inverse taken?</h2>
+<p class="math" data-tex-display="F^{-1}(x)=x^{q^{f-1}}" style="--fit:14.1cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>F</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><msup><mi>q</mi><mrow><mi>f</mi><mo>−</mo><mn>1</mn></mrow></msup></msup></mrow><annotation encoding="application/x-tex">F^{-1}(x)=x^{q^{f-1}}</annotation></semantics></math></span></p>
+<p>In the formula x is a residue in the larger field. Verify it by composition. In gln find <code>IsFrob</code>, <code>IsPhiL</code> and <code>weilReciprocityMap</code>. In openai/math find <code>Site.Spec</code> and <code>FiniteMatch</code>. Which formulas put an inverse on the page?</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Applying F again gives x raised to qᶠ, which equals x. For f = 3 and q = 5 the two actions on a generator are fifth and 25th powering. Choosing a generator avoids an accidental agreement on the base field.</p>
+<p>In gln lines 1018–1019, <code>IsFrob</code> tests the residue power. Lines 1329–1337 use this test in the local uniformizer condition and put an inverse on the abelianized group element in the Weil-to-field relation. In openai/math lines 922–938 the distinguished lift has degree one and the arithmetic residue action. Line 1117 uses its inverse for the normalized roots. Compare arrow directions as well as signs. These declarations have separate hypotheses.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="The identity stays in place. The two possible generator labels exchange. A kernel check would see no movement." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Invert the cubic exponents</text>
+<line x1="122" y1="89" x2="122" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="117.03" y1="178.32" x2="122" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="126.97" y1="178.32" x2="122" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="268.71" y1="183.3" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="276.48" y1="177.12" x2="278" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="201.52" y1="177.12" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="209.29" y1="183.3" x2="200" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>The identity stays in place. The two possible generator labels exchange. A kernel check would see no movement.</figcaption>
+</figure>
+<div class="lab">
+<h3>Find a witness to direction</h3>
+<p>Choose the unramified degree and change the depth. For which depths would a test on a residue generator fail to distinguish the two conventions?</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Degree<select>
+<option value="3">3</option><option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option>
+</select></label>
+<label>Depth<select>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="-1">−1</option><option value="-2">−2</option><option value="0">0</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Arithmetic 1, geometric 2. Different actions.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Arithmetic 1, geometric 2. Different actions." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Exponents of the same generator</text>
+<line x1="165" y1="47" x2="165" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="100.5" fill="#133830" font-size="17" text-anchor="start">Arithmetic</text>
+<line x1="165" y1="94.5" x2="243.5" y2="94.5" stroke="#08614e" stroke-width="20"/>
+<text x="250.5" y="100.5" fill="#08614e" font-size="17" text-anchor="start">1</text>
+<text x="15" y="195.5" fill="#133830" font-size="17" text-anchor="start">Geometric</text>
+<line x1="165" y1="189.5" x2="322" y2="189.5" stroke="#a44320" stroke-width="20"/>
+<text x="329" y="195.5" fill="#a44320" font-size="17" text-anchor="start">2</text>
+</svg>
+<figcaption>The labels are least nonnegative exponents of the arithmetic generator. Zero means identity. The exponents agree exactly when the degree divides twice the depth.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">In a ramified extension even specifying the convention does not make all uniformizers interchangeable. Changing the unit can move the Artin image inside inertia.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>An unramified quartic has base residue size 3. A colleague tests an element of valuation 2 and sees agreement. Predict the two residue powers there and for valuation −1.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Reduce exponents modulo four before raising 3 to those exponents.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>At depth 2 both exponents equal 2 modulo 4, giving ninth powering. At depth −1 arithmetic has exponent 3 and geometric exponent 1, giving 27th and third powering. The second input separates the conventions on a field generator.</p>
+<p class="answer-note">Choosing a larger extension alone is insufficient. A depth of zero, or half a turn in even degree, still hides the difference.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L1018-L1019">gln · The residue power in IsFrob, 1018–1019</a>
+<a href="https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L1329-L1337">gln · Local reciprocity and its Weil-group convention · 1329–1337</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GaloisReciprocity.lean#L922-L938">openai/math · GaloisReciprocity, degree zero and arithmetic Frobenius · 922–938</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GaloisReciprocity.lean#L1101-L1117">openai/math · GaloisReciprocity, AtPrime, Match and FiniteMatch</a></p>
+
+<div class="book-links">
+<a href="twice-reversed-frobenius.html">Review · 532 · How can two Frobenius conventions give one polynomial?</a>
+<a href="labels-that-survive-the-quotient.html">Previous · 1263 · What must a function forget to descend?</a>
+<a href="which-units-move-a-prime.html">Next · 1265 · How much of reciprocity is carried by units?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (f,n) {
+  const a=((n%f)+f)%f,b=(f-a)%f;
+  return {message:"Arithmetic "+a+", geometric "+b+". "+(a===b?"Same action.":"Different actions."),svg:experiment.bars("Exponents of the same generator",[["Arithmetic",a],["Geometric",b]])};
+});
+</script>
+</body>
+</html>

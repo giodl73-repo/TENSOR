@@ -15,6 +15,8 @@ from itertools import permutations, product
 from check_lessons import Curriculum, LESSONS, ROOT
 from check_synthesis import synthesis_examples
 from check_recovery import UNIT_CHECKS, recovery_examples, check_exam as check_recovery_exam
+from check_reciprocity import (UNIT_CHECKS as RECIPROCITY_UNITS, reciprocity_examples,
+                               check_exam as check_reciprocity_exam)
 
 
 def dot(v, w):
@@ -3329,7 +3331,7 @@ class Reader(HTMLParser):
         self.words.append(data)
 
 
-def verify(recovery_unit=None):
+def verify(recovery_unit=None, reciprocity_unit=None):
     curriculum = Curriculum()
     curriculum.feed((ROOT / "curriculum.html").read_text(encoding="utf-8-sig"))
     findings = {}
@@ -3345,8 +3347,11 @@ def verify(recovery_unit=None):
             errors.append(f"{n}: page no longer states {marker!r} in {name}")
         findings[n] = marker
 
-    if recovery_unit is not None:
-        recovery_examples(check, curriculum.lessons, recovery_unit)
+    if recovery_unit is not None or reciprocity_unit is not None:
+        if recovery_unit is not None:
+            recovery_examples(check, curriculum.lessons, recovery_unit)
+        else:
+            reciprocity_examples(check, curriculum.lessons, reciprocity_unit)
         if errors:
             raise ValueError("\n".join(errors))
         return findings
@@ -3424,6 +3429,8 @@ def verify(recovery_unit=None):
     synthesis_examples(check)
     recovery_examples(check, curriculum.lessons)
     check_recovery_exam()
+    reciprocity_examples(check, curriculum.lessons)
+    check_reciprocity_exam()
     missing = set(range(1, LESSONS + 1)) - findings.keys()
     if missing:
         errors.append(f"No check for {sorted(missing)}")
@@ -3436,7 +3443,10 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recovery-unit", type=int, choices=UNIT_CHECKS,
-                        help="Check the examples, activity mix and reviews for one Volume XII unit")
+    unit = parser.add_mutually_exclusive_group()
+    unit.add_argument("--reciprocity-unit", type=int, choices=RECIPROCITY_UNITS,
+                      help="Check the examples, activity mix and reviews for one Volume XIII unit")
+    unit.add_argument("--recovery-unit", type=int, choices=UNIT_CHECKS,
+                      help="Check the examples, activity mix and reviews for one Volume XII unit")
     args = parser.parse_args()
-    print(f"{len(verify(args.recovery_unit))} worked examples checked against the lesson text.")
+    print(f"{len(verify(args.recovery_unit, args.reciprocity_unit))} worked examples checked against the lesson text.")

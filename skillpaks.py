@@ -17,12 +17,14 @@ from check_study import Page, PATHS
 
 HERE = ROOT / "skillpaks"
 CATALOG = HERE / "catalog.js"
-MAPS = ("valley", "coast", "grove", "ice", "stars", "meridian", "canyon")
+MAPS = ("valley", "coast", "grove", "ice", "stars", "meridian", "canyon", "harbor")
+# Copper spans two volumes. Only the first four of its six trials are available.
+STRIPES = (4, 4, 4, 4, 4, 4, 4, 6)
 ASSETS = ("index.html", "die.svg", "style.css", "catalog.js", "campaign.js", "encounters.js",
           "trials.js", "game.js") + tuple(f"maps/{name}.webp" for name in MAPS)
-CODES = "TPLAGSCRUV"
+CODES = "TPLAGSCRUVW"
 LABELS = ("Tensors", "Proof", "Langlands", "Local to global", "Geometry",
-          "Spectra", "Convolution", "Research", "Synthesis", "Recovery")
+          "Spectra", "Convolution", "Research", "Synthesis", "Recovery", "Reciprocity")
 FIRST = {
     "title": "One polynomial from two routes",
     "route": "First Class", "source": "index.html#routes", "lessons": [27, 47, 33],
@@ -42,6 +44,7 @@ PLAN = (
     "C5 C6 C7", "C8 R1 R2", "R3 R4 R5", "R6 R7 R8",
     "U1 U2 U3", "U4 U5 U6", "U7 U8 U9", "U10 U11 U12",
     "V1 V2 V3", "V4 V5 V6", "V7 V8 V9", "V10 V11 V12",
+    "W1 W2 W3", "W4 W5 W6", "W7 W8 W9", "W10 W11 W12",
 )
 # Suggested detours. Each ten-lesson unit has one home level.
 DETOURS = (
@@ -54,6 +57,7 @@ DETOURS = (
     (86, 87, 88), (89, 90, 91, 92), (93, 94, 95), (96, 97, 98, 99, 100),
     (101,), (102, 103, 104), (105, 106, 107), (108, 109, 110),
     (111, 112), (113, 114, 115), (116, 117, 118), (119, 120),
+    (121, 122), (123, 124, 125), (126, 127), (128, 129, 130),
 )
 
 
@@ -123,27 +127,29 @@ def catalog():
             paks[f"{code}{i}"] = dict(stop, route=label, source=f"{guide}#{anchor}",
                                       track=stem + "-track")
     levels = [codes.split() for codes in PLAN]
-    if (len(levels) != 4*len(MAPS) or any(len(level) != 3 for level in levels)
+    if (len(STRIPES) != len(MAPS) or not sum(STRIPES[:-1]) < len(levels) <= sum(STRIPES)
+            or any(len(level) != 3 for level in levels)
             or sorted(" ".join(PLAN).split()) != sorted(paks)):
-        raise ValueError("Each stop must be used once across the four levels per region")
+        raise ValueError("Check each region and assign each stop to one level")
     for number, units in enumerate(DETOURS, 1):
         for unit in units:
             library.units[unit - 1]["level"] = number
     if len(DETOURS) != len(levels) or sorted(sum(DETOURS, ())) != list(range(1, UNITS+1)):
         raise ValueError("Each unit needs one home level")
     core = [n for pak in paks.values() for n in pak["lessons"]]
-    if len(core) != 335 or len(set(core)) != len(core) or not set(core) <= set(range(1, LESSONS+1)):
-        raise ValueError("Review the 335 distinct readings")
+    if len(core) != 383 or len(set(core)) != len(core) or not set(core) <= set(range(1, LESSONS+1)):
+        raise ValueError("Review the 383 distinct readings")
     # Version-one saves identify paks by code. Keep the original Black Belt at 20.
     main = [code for level in levels[:20] for code in level]
     if (len(main) != 60 or sum(len(paks[k]["lessons"]) for k in main) != 239
             or [k for level in levels[20:24] for k in level] != [f"U{i}" for i in range(1, 13)]
-            or [k for level in levels[24:] for k in level] != [f"V{i}" for i in range(1, 13)]):
-        raise ValueError("Review the handoffs at Levels 20 and 24")
+            or [k for level in levels[24:28] for k in level] != [f"V{i}" for i in range(1, 13)]
+            or [k for level in levels[28:] for k in level] != [f"W{i}" for i in range(1, 13)]):
+        raise ValueError("Review the handoffs at Levels 20, 24 and 28")
     intro = [source.lessons[n - 1] for n in FIRST["lessons"]]
     if intro != ["one-curve.html", "euler-factor.html", "frobenius.html"]:
         raise ValueError("First Class changed")
-    return dict(lessons=library.lessons, units=library.units, paks=paks, levels=levels)
+    return dict(lessons=library.lessons, units=library.units, paks=paks, levels=levels, stripes=STRIPES)
 
 
 def render_catalog(data):
@@ -257,6 +263,12 @@ def check_cases(data):
         "V6": decompose((8, 0, -1))[2], "V7": sum(gcd(k, 3) == 1 for k in range(3)),
         "V8": sum(d for d in (1, 2, 2, 4) if 2 % d == 0) - 1,
         "V10": fixed(2), "V11": (1, 1, -1, 1, -1).count(1),
+        "W1": sum(375%5**i == 0 for i in range(1, 5)),
+        "W2": next(x for x in range(1, 25, 5) if (x*x-11)%25 == 0),
+        "W3": 2**2-5*3**2, "W4": -207//3**2, "W5": sum(q-1 for q in (6, 3, 3, 1)),
+        "W7": (15*22-1)//7%7, "W8": (-4)%3, "W9": -(-3)%5,
+        "W10": 1 if 19*pow(2, -1, 7)%7 in {n*n%7 for n in range(1, 7)} else -1,
+        "W12": 7+3**2,
     }
     expect({k: r[1] for k, r in encounters.items() if type(r[1]) is int}, numeric, "integer keys")
     expect((74**2-f[73]**2, probe_values(73)[1], sum(grid(17, 3)),
@@ -264,6 +276,20 @@ def check_cases(data):
     forecasts = [z for x, y, z in zip(probe_values(197), probe_values(409), probe_values(353))
                  if (x, y) == (2, -6)]
     expect(len(forecasts), 1, "unique sealed forecast")
+    # Independent inputs for the Harbor of Bells. Check the longer defense as well.
+    changes = [d for d in range(27) if (d*d+2)%27 == 0 and d%3 == 1]
+    expect(changes, [22], "Tide house, specified branch")
+    expect([sum((x*x-63)%m == 0 for x in range(m)) for m in (3, 9, 27)], [1, 3, 6],
+           "Tide house, multiple root")
+    expect([(u, (2*u)%3) for u in range(3) if (u*u-7)%3 == 0], [(1, 2), (2, 1)],
+           "Tide house, two simple branches after rescaling")
+    order, dims = [4, 4, 2, 2, 1], [2, 2, 3, 3, 5]
+    numerator = sum((5-d)*q for d, q in zip(dims, order, strict=True))
+    expect((numerator, numerator-4*(5-dims[0])), (32, 20), "Foundry, total and Swan numerators")
+    expect((7**(-1%3), 7**(1%3)), (49, 7), "Bell arch, degree three")
+    residues = {x*x%19 for x in range(1, 19)}
+    expect((residues, -2*pow(5, -1, 19)%19),
+           ({1, 4, 9, 16, 6, 17, 11, 7, 5}, 11), "Chart hall, signed unit")
     trial_keys = [
         f[13], 2*3, 3*5, prime_count(47), f[13]**2-14, 0, 0, 32*15**2,
         (-1)**((77-1)//2+(77**2-1)//8), sum(y*y % 5 == 2 for y in range(5)),
@@ -272,6 +298,8 @@ def check_cases(data):
         len(cubic_roots(13))-1, field_factor(5)[2],
         prime_count(73, -11), legendre_count(17, 3), 12+isqrt(9**2+12**2), forecasts[0],
         shear(0, 1, 3, 4), decompose(seats)[2], decompose((11, 1, -4))[2], 3**2 - fixed(3),
+        changes[0], numerator//4, sum(d%2 == 0 for d in [0, 1, 2, -1, -2]),
+        2*pow(5, -1, 19)%19,
     ]
     expect([t[4] for t in trials], trial_keys, "trial keys")
     print(f"Checked {len(numeric)} integer encounters, {len(encounters)-len(numeric)} choice formats "
@@ -315,7 +343,7 @@ def stage_pilot(directory):
     text = home.read_text(encoding="utf-8")
     anchor = 'Oral seminar guide</a>'
     expect(text.count(anchor), 1, "pilot launch location")
-    launch = ' · <a href="skillpaks/">Play SkillPaks · 28-level pilot</a>'
+    launch = ' · <a href="skillpaks/">Play SkillPaks · 32-level pilot</a>'
     home.write_text(text.replace(anchor, anchor + launch), encoding="utf-8", newline="\n")
     print(f"Staged the optional SkillPaks pilot with {len(ASSETS)} files.")
 
@@ -327,7 +355,7 @@ def check():
         raise SystemExit("SkillPaks catalog out of date. Run python skillpaks.py --write.")
     check_assets(data)
     check_cases(data)
-    print("28 levels, 84 SkillPaks, 335 main readings and 120 detours across 1,200 lessons.")
+    print("32 levels, 96 SkillPaks, 383 main readings and 130 detours across 1,300 lessons.")
 
 
 def main():

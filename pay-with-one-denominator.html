@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1246 · Can an integer checker catch a missing half? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-6">Reciprocity path · 23 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1242 · What does the first conductor term count?" href="how-to-count-a-missing-line.html#reciprocity-track">Previous · 1242</a>
+<a aria-label="Next on the Reciprocity path · 1248 · Can a missing direction come back in a tensor product?" href="fuse-before-discarding.html#reciprocity-track">Next · 1248</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1246 · Conductors and local factors</p>
+<h1>Can an integer checker catch a missing half?</h1>
+<p>A spreadsheet rounds each half charge down and reports an exponent of four. An instructor expects five. Write a Lean check that never divides until after all rows have been counted.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#lean-weighted-swan">A common denominator for conductor data</a></p>
+<p>Take the two-break case from the <a href="concepts/book-swan-terms.html#add-conductor-layers">direct sum</a>. Each pair (g,c) names a lower group order and a codimension. Start at index zero, where g is the common denominator. Stop once every further codimension is zero. The two lower breaks are 1 and 3.</p>
+<figure>
+<svg viewBox="0 0 400 265" role="img" aria-label="Check the entries of the last column before performing any division. A final row (1,0) would add zero." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the numerator integral</text>
+<rect x="17" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="62" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">index</text>
+<rect x="109" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="154" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">order</text>
+<rect x="201" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="246" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">codim</text>
+<rect x="293" y="47" width="90" height="39" rx="3" fill="#08614e"/>
+<text x="338" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">product</text>
+<rect x="17" y="88" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="109" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="114" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="114" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="88" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="114" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="129" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="109" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="155" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="201" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="155" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="293" y="129" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="338" y="155" font-size="19" fill="#133830" text-anchor="middle">8</text>
+<rect x="17" y="170" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="109" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="196" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="170" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="170" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<rect x="17" y="211" width="90" height="39" rx="3" fill="#d5e9dc"/>
+<text x="62" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="109" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="154" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="201" y="211" width="90" height="39" rx="3" fill="#fcfbf2"/>
+<text x="246" y="237" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="293" y="211" width="90" height="39" rx="3" fill="#f9deca"/>
+<text x="338" y="237" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>Check the entries of the last column before performing any division. A final row (1,0) would add zero.</figcaption>
+</figure>
+<h2>Which equality certifies five?</h2>
+<p class="math" data-tex-display="\sum_{j\ge0}|G_j|c_j=|G_0|a" style="--fit:12.13cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mn>0</mn></msub><mi mathvariant="normal">∣</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum_{j\ge0}|G_j|c_j=|G_0|a</annotation></semantics></math></span></p>
+<p>Use a recursive function to sum the products. Compare the complete list with a copy missing the last row. Does natural-number division of the shorter sum correctly signal the error?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The row products add to 20 = 4 · 5. Removing the last one gives 18. Dividing 18 by 4 in natural numbers returns 4 and hides a remainder of 2. A direct equality with 4 · 5 instead certifies the proposed result exactly.</p>
+<p>The snippet also tests the remainder on the damaged list. The Artin integrality theorem gives a reason to doubt that list when it purports to record a complete finite-image complex representation. Divisibility alone cannot establish that all groups and fixed spaces were supplied correctly.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="At the third row the running total is still between consecutive multiples of four. Stopping there changes the answer." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Keep the last two rows</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Full running numerator</text>
+<rect x="39.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="70.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">8</text>
+<line x1="103.12" y1="99" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="103.97" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="115.2" y1="94.03" x2="123.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="125.61" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="156.75" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">16</text>
+<line x1="189.62" y1="99" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="103.97" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="201.7" y1="94.03" x2="210.38" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="212.11" y="80" width="62.28" height="39" rx="5" fill="#d5e9dc"/>
+<text x="243.25" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">18</text>
+<line x1="276.12" y1="99" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="103.97" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="288.2" y1="94.03" x2="296.88" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="298.61" y="80" width="62.28" height="39" rx="5" fill="#f9deca"/>
+<text x="329.75" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">20</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Divide only at the end</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">20</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">÷ 4</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="195" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+</svg>
+<figcaption>At the third row the running total is still between consecutive multiples of four. Stopping there changes the answer.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def charge : List (Nat × Nat) → Nat
+  | [] =&gt; 0
+  | (g,c) :: tail =&gt; g*c + charge tail
+
+theorem full_charge : charge [(4,2),(4,2),(2,1),(2,1)] = 4*5 := by decide
+
+theorem missed_half : charge [(4,2),(4,2),(2,1)] % 4 = 2 := by decide</code></pre>
+</details>
+<p class="reason">These rows encode dimensions but omit the action of Frobenius on the surviving vectors. The next calculation needs a different input.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use the same lower sizes for A ⊕ A ⊕ B ⊕ U, with codimensions 3, 3, 1, 1. Write the pairs, certify the exponent and test what happens if you delete both last rows.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Double-check against the separate conductors of the four summands.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The pairs (4,3), (4,3), (2,1), (2,1) give 12 + 12 + 2 + 2 = 28 = 4 · 7. Dropping both final rows gives 24 = 4 · 6, still divisible by four.</p>
+<p class="answer-note">The remainder test is useful for a single missing half. Two omitted halves fool it. The independently known fixed dimensions are part of the evidence.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://www.lmfdb.org/knowledge/show/artin.conductor">LMFDB · Conductor of an Artin representation</a>
+<a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf#page=29">Local Fields · §6.4, higher ramification groups</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-break-has-two-ends.html">Review · 1239 · Did you count the last surviving index?</a>
+<a href="two-ledgers-one-direct-sum.html">Previous · 1245 · How much conductor can a silent line add?</a>
+<a href="two-different-frobenius-lifts.html">Next · 1247 · How can two Frobenius lifts give one factor?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

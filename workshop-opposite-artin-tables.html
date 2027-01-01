@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1270 · Workshop · Reconcile two reciprocity tables · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Workshop 1270 · Local class field theory</p>
+<h1>Workshop · Reconcile two reciprocity tables</h1>
+<p>Two research notes use the same symbol F for the arithmetic generator in degree six. Their numbers disagree on a uniformizer, agree on its cube and both give the correct quadratic quotient. Decide whether an inversion repairs the entire disagreement.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#opposite-table-defense">A test for a convention mismatch</a></p>
+<p>Use the unramified extension of degree six over a local field K. For x of depth n read F to the recorded exponent. Allow opposite <a href="concepts/book-artin-convention.html#reciprocity-direction">conventions</a>. Assume both tables are homomorphisms that kill all units. Then one entry, the image of a uniformizer, determines every other value. Test that assumption as far as the displayed data allow.</p>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="Start with the row for one step. Reduce both columns modulo 2 and then modulo 3. Which restriction detects the mismatch?" font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Laboratory reports</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">depth</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">North</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">South</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">−1</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">5</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">0</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="155" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="17" y="170" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="196" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="139.67" y="170" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="196" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="262.33" y="170" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="196" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">5</text>
+<rect x="17" y="211" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="237" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="139.67" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="237" font-size="19" fill="#133830" text-anchor="middle">2</text>
+<rect x="262.33" y="211" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="237" font-size="19" fill="#133830" text-anchor="middle">4</text>
+<rect x="17" y="252" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="278" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="139.67" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="278" font-size="19" fill="#133830" text-anchor="middle">3</text>
+<rect x="262.33" y="252" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="278" font-size="19" fill="#133830" text-anchor="middle">3</text>
+</svg>
+<figcaption>Start with the row for one step. Reduce both columns modulo 2 and then modulo 3. Which restriction detects the mismatch?</figcaption>
+</figure>
+<h2>How much can the tables alone prove?</h2>
+<p class="math" data-tex-display="j_{\rm S}(x)+j_{\rm N}(x)\equiv0\pmod6" style="--fit:7.78cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>j</mi><mi mathvariant="normal">S</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>j</mi><mi mathvariant="normal">N</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≡</mo><mn>0</mn><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">j_{\rm S}(x)+j_{\rm N}(x)\equiv0\pmod6</annotation></semantics></math></span></p>
+<p>Explain the agreement at 3. Locate the arithmetic lift and the inverse in openai/math. Then describe an edit that would refute a pure inversion even if both quadratic tests still passed.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Each pair sums to 0 modulo 6. The element F³ has order two and equals its inverse. Reducing labels modulo 2 gives identical results in every row. Modulo 3 the row at 1 reads 1 and 2. Under the homomorphism and unit assumptions this proves the inversion rule on all inputs.</p>
+<p>In the linked <code>Site.Spec</code> the distinguished lift has degree one and acts on residues by the q-th power. In <code>FiniteMatch</code> its inverse supplies geometric roots when the unramified test holds. Reading the generator before the inverse resolves the apparent conflict. Changing the South label at depth 2 to 2 would preserve parity but contradict doubling the label 5.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="Only labels 0 and 3 remain in the same position. Tracking labels modulo two loses every visible reversal." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Pair the two readings</text>
+<line x1="35" y1="89" x2="35" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="30.03" y1="178.32" x2="35" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="39.97" y1="178.32" x2="35" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="101" y1="89" x2="365" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="355.14" y1="188.64" x2="365" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="358.59" y1="179.32" x2="365" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="167" y1="89" x2="299" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="289.07" y1="185.82" x2="299" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="294.99" y1="177.84" x2="299" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="233" y1="89" x2="233" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="228.03" y1="178.32" x2="233" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="237.97" y1="178.32" x2="233" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="299" y1="89" x2="167" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="171.01" y1="177.84" x2="167" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="176.93" y1="185.82" x2="167" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="365" y1="89" x2="101" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="107.41" y1="179.32" x2="101" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="110.86" y1="188.64" x2="101" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<rect x="13" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="35" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="13" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="35" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="79" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="101" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="79" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="101" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="145" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="167" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="145" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="167" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="211" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="233" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="211" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="233" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="277" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="299" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="277" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="299" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="343" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="365" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+<rect x="343" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="365" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">5</text>
+</svg>
+<figcaption>Only labels 0 and 3 remain in the same position. Tracking labels modulo two loses every visible reversal.</figcaption>
+</figure>
+</details>
+<p class="reason">Over a global field the local inputs must also fit together. A principal element will force a relation between different places, including the real place.</p>
+</section>
+<section class="worked case-try">
+<h2>Check your work · 8 points</h2>
+<p>In degree eight, at depths 1, 2, 4 and −1, East prints 1, 2, 4, 7 and West prints 7, 6, 4, 3. Identify the wrong row if East is arithmetic and West intends the opposite convention. Repair it. Check the degree-four restriction and give a degree-two test that still cannot reveal the error.</p>
+<p><strong>Scoring.</strong> Give two points for detecting the erroneous row, two for the group law and repair, two for the two restriction checks and two for stating the assumptions behind the extension to every input.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Multiply a uniformizer and its inverse. Their images must sum to 0 in additive exponent notation. Now reduce the two disputed labels separately.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The wrong West entry is 3 at depth −1. Its correct value is 1 since 7 + 1 ≡ 0 modulo 8. The repaired West column reduces modulo 4 to 3, 2, 0, 1. The faulty label would reduce to 3 in the last row. Modulo 2 both 1 and 3 give 1, so even that input passes the quadratic test.</p>
+<p class="answer-note">An agreement on sampled exponents does not prove the assumptions about all units. For a ramified extension one must also compare the characters on the unit filtration.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GaloisReciprocity.lean#L922-L938">openai/math · GaloisReciprocity, degree zero and arithmetic Frobenius · 922–938</a>
+<a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GaloisReciprocity.lean#L1101-L1117">openai/math · GaloisReciprocity, AtPrime, Match and FiniteMatch</a></p>
+
+<div class="book-links">
+<a href="which-way-does-the-prime-turn.html">Review · 1264 · Can a quadratic test detect a reversed Artin map?</a>
+<a href="a-witness-at-the-previous-depth.html">Previous · 1269 · Can Lean certify a least exponent?</a>
+<a href="an-ideal-with-a-denominator.html">Next · 1271 · Can half an ideal represent the same class?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

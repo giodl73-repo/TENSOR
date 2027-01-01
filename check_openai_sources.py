@@ -150,6 +150,12 @@ def check_readings(data, guide):
             block = "L294-L319" if number == 1167 else "L321-L339"
             require(links == [BLOB + "lean/ComparatorChallenges/StrongArtin.lean#" + block],
                     f"Review the Strong Artin comparison in {file}")
+        if 1201 <= number <= 1300:
+            spans = {1247: ["L1101-L1117"], 1264: ["L922-L938", "L1101-L1117"],
+                     1270: ["L922-L938", "L1101-L1117"]}
+            target = BLOB + "lean/ComparatorChallenges/GaloisReciprocity.lean#"
+            require(links == [target + span for span in spans.get(number, [])],
+                    f"Review the Frobenius and local factor readings in {file}")
         if number in RETROSPECTIVE:
             require(links and html.count('class="source-case"') == 1, f"Missing comparison in {file}")
         if links:

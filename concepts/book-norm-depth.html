@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local norm groups · TENSOR</title>
+<link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="TENSOR course"><a href="../index.html">Course home</a><a href="../curriculum.html">All 1300 lessons</a><a href="../index.html#lessons">Books</a><a href="../index.html#study-paths">Study paths</a><a href="../index.html#concepts">Concepts</a><a href="../instructor.html">Teach</a></nav>
+<p class="kicker">Concepts · Volume XIII · Unit 126</p>
+<h1>Local norm groups</h1>
+<p>Local class field theory identifies a kernel using norms. Seeing that kernel requires a way to lift residue calculations through every layer of the units.</p>
+</div></header>
+<main class="shell">
+<p class="volume-links"><a href="../reciprocity-book.html#unit-126">View the ten lessons</a><a href="../index.html#concepts">Search all concepts</a></p>
+<div class="cards">
+<article class="card" id="valuation-splitting">
+<h3>Choosing a splitting of the valuation</h3>
+<p>For a discretely valued field K with normalized valuation v and uniformizer π, every nonzero x has a unique expression πⁿu with n integral and u a unit. Sending n to πⁿ splits the valuation map to ℤ.</p>
+<p class="illustration">In ℚ₃ the element 5/18 equals 3⁻² times 5/2. Replacing 3 by 6 as uniformizer changes the unit to 10 and keeps the exponent −2.</p>
+<p><a href="../strip-off-the-power.html">Apply it · 1251 · What does a local multiplicative group look like?</a></p>
+</article>
+<article class="card" id="unit-depth-layers">
+<h3>Principal units and their filtration</h3>
+<p>Write U⁰ for the group of units in O and Uⁿ = 1 + πⁿO for n ≥ 1. Membership at a positive level measures the depth of u − 1. Each Uⁿ is the kernel of reduction of units modulo πⁿ.</p>
+<p class="illustration">At 3 the unit 28 belongs to U³ because 28 − 1 = 27. It lies outside U⁴. The unit 2 is already different from 1 modulo 3.</p>
+<p><a href="../near-one-has-many-depths.html">Apply it · 1252 · How can all units have depth zero and still form layers?</a></p>
+</article>
+<article class="card" id="lean-unit-quotient">
+<h3>The first visible digit of a principal unit</h3>
+<p>For n ≥ 1 and a chosen uniformizer π, send 1 + πⁿa to the residue of a. This is a surjective homomorphism onto the additive residue group. Its kernel is Uⁿ⁺¹.</p>
+<p class="illustration">At 3 and n = 1, units 4 and 7 have digits 1 and 2. The product digit is 0 because the two digits add to 3.</p>
+<p><a href="../one-digit-turns-products-into-sums.html">Apply it · 1253 · When does multiplication become addition?</a></p>
+</article>
+<article class="card" id="norm-on-residue-units">
+<h3>Norm on a finite residue extension</h3>
+<p>The norm from the field with qᶠ elements to the field with q elements multiplies the f Frobenius conjugates. On nonzero elements it is surjective. Each fiber has (qᶠ − 1)/(q − 1) elements.</p>
+<p class="illustration">From nine elements to three, the norm on units is fourth powering. Four units map to 1 and four to −1.</p>
+<p><a href="../how-many-residue-preimages.html">Apply it · 1254 · Can a residue unit be missing from a norm table?</a></p>
+</article>
+<article class="card" id="trace-corrects-norm">
+<h3>Lifting a unit norm in an unramified extension</h3>
+<p>If L/K is finite unramified, a base uniformizer π works upstairs. Modulo πⁿ⁺¹ the norm of 1 + πⁿz is 1 + πⁿ times the residue trace of z for n ≥ 1. Surjectivity of that trace lets us correct one more digit.</p>
+<p class="illustration">For ℚ₃(i) start with 1 + i of norm 2. To reach 5 modulo 9, multiply by 4. Its norm is 16, so the new norm is 32 ≡ 5.</p>
+<p><a href="../lift-a-norm-with-the-trace.html">Apply it · 1255 · Which trace corrects a norm?</a></p>
+</article>
+<article class="card" id="lean-norm-remainder">
+<h3>The exact quadratic remainder</h3>
+<p>With i² = −1, the norm of 1 + t(a + bi) equals 1 + 2ta + t²(a² + b²). If t = 3ⁿ for n ≥ 1, the quadratic remainder is divisible by 3ⁿ⁺¹.</p>
+<p class="illustration">At t = 9, a = 2 and b = 1 the norm is 442. Its linear approximation 37 has the same remainder 10 modulo 27.</p>
+<p><a href="../one-more-norm-digit.html">Apply it · 1256 · How much of the lifting proof can you check with integers?</a></p>
+</article>
+<article class="card" id="norm-depth-by-residue">
+<h3>The depth of a local norm</h3>
+<p>For a finite extension L/K of p-adic fields with normalized integer valuations, the depth downstairs of N(x) is f times the depth upstairs of x for x nonzero. Here f is the residue degree.</p>
+<p class="illustration">From an unramified quadratic, the norm of the common uniformizer 3 is 9. From ℚ₃(√3), the norm of the upstairs uniformizer √3 is −3.</p>
+<p><a href="../count-the-depth-of-a-norm.html">Apply it · 1257 · Which degree multiplies the depth of a norm?</a></p>
+</article>
+<article class="card" id="unramified-norm-subgroup">
+<h3>The unramified norm subgroup</h3>
+<p>For an unramified extension of local fields of degree f, the norm image consists of the elements whose valuation is divisible by f. It contains all units and has index f in the multiplicative group.</p>
+<p class="illustration">In the unramified quadratic extension of ℚ₃, 5/9 is a norm and 5/3 is not. The unit 5 is available in both questions, but the powers differ.</p>
+<p><a href="../the-norm-subgroup-at-one-place.html">Apply it · 1258 · Can divisibility alone solve a norm equation?</a></p>
+</article>
+<article class="card" id="lean-odd-norm">
+<h3>A parity obstruction for local norms</h3>
+<p>When the normalized norm depth is twice the upstairs depth, an equation with target depth 2k + 1 is impossible for every integer k. The argument also applies to negative depths.</p>
+<p class="illustration">The depth −5 is 2(−3) + 1. No integer r solves 2r = −5. A target of depth −6 instead asks for r = −3.</p>
+<p><a href="../no-unit-repairs-an-odd-power.html">Apply it · 1259 · Can you prove a negative norm claim in Lean?</a></p>
+</article>
+<article class="card" id="ramified-norm-test">
+<h3>A ramified quadratic norm test at an odd prime</h3>
+<p>In ℚₚ(√p) for p odd, the norm of a unit reduces to a nonzero square. Conversely any base unit with square residue is itself a square by simple-root lifting and hence the norm of a base scalar.</p>
+<p class="illustration">Over ℚ₃ the unit 2 fails the residue test. The unit −2 passes it. The norm of √3 is −3, so this obstruction leaves every valuation represented.</p>
+<p><a href="../workshop-the-unit-that-fails.html">Apply it · 1260 · Workshop · Which unit is missing?</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

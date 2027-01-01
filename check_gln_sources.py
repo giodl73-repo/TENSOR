@@ -171,7 +171,12 @@ def check(checkout):
         *range(781, 791), 792, 793, 794, 795, 799, *range(951, 961),
         988, 989, 990, 999, 1000,
         1009, 1074, 1075, 1076, 1077, 1080, 1083, 1084, 1089,
-        1195, 1200,
+        1195, 1200, 1247, 1261, 1264, 1267, 1285, 1287, 1290,
+    }
+    local_readings = {
+        1247: ["L8104-L8115"], 1261: ["L8122-L8126"],
+        1264: ["L1018-L1019", "L1329-L1337"], 1267: ["L8273-L8292"],
+        1285: ["L1421-L1428", "L2318-L2323"], 1287: ["L1421-L1428"], 1290: ["L2318-L2323"],
     }
     files["Results/All.lean"] = entry
     files["comparator.json"] = source("comparator.json")
@@ -191,6 +196,9 @@ def check(checkout):
         if number in (1195, 1200):
             require(pointers == [prefix + "Challenge.lean#L9400-L9401"],
                     f"Review the Frobenius convention in {path.name}")
+        if number in local_readings:
+            require(pointers == [prefix + "Challenge.lean#" + span for span in local_readings[number]],
+                    f"Review the reciprocity reading in {path.name}")
         for link in pointers:
             file, _, fragment = link.removeprefix(prefix).partition("#")
             require(link.startswith(prefix) and file in files, f"Check pin or file in {path.name}: {link}")

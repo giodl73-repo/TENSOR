@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1219 · Do two norm calculations meet at the bottom? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-3">Reciprocity path · 12 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1217 · How can multiplication remember a square root?" href="one-product-two-readings.html#reciprocity-track">Previous · 1217</a>
+<a aria-label="Next on the Reciprocity path · 1221 · What if the basis misses half the integers?" href="the-missing-half-row.html#reciprocity-track">Next · 1221</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1219 · Finite extensions of local fields</p>
+<h1>Do two norm calculations meet at the bottom?</h1>
+<p>Put both quadratic generators in one field and give two students the same element 1 + i + π. One must eliminate π first. The other must eliminate i first. They disagree halfway. What do you expect when they reach ℚ₃?</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#lean-tower-norm">Transitivity in a quadratic tower</a></p>
+<p>The two quadratic fields are distinct because their <a href="concepts/book-local-bases.html#degree-by-layers">residue degrees</a> differ. They intersect in the base field, so adjoining both gives degree four with independent sign changes. Each elimination is the determinant of multiplication on a two-dimensional space over the intermediate field.</p>
+<figure>
+<svg viewBox="0 0 400 314" role="img" aria-label="Read downward from the top. Each edge uses a quadratic norm. Parallel edges remove the same generator." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two intermediate fields</text>
+<line x1="200" y1="73" x2="86" y2="158" stroke="#08614e" stroke-width="3"/>
+<line x1="314" y1="158" x2="200" y2="243" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="73" x2="314" y2="158" stroke="#a44320" stroke-width="3"/>
+<line x1="86" y1="158" x2="200" y2="243" stroke="#a44320" stroke-width="3"/>
+<rect x="143" y="52" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="200" y="80" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">ℚ₃(i,π)</text>
+<rect x="29" y="137" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="86" y="165" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">ℚ₃(i)</text>
+<rect x="257" y="137" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="314" y="165" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">ℚ₃(π)</text>
+<rect x="143" y="222" width="114" height="42" rx="6" fill="#d5e9dc"/>
+<text x="200" y="250" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">ℚ₃</text>
+<text x="200" y="294" font-size="16" fill="#133830" text-anchor="middle">Follow either pair of norm maps</text>
+</svg>
+<figcaption>Read downward from the top. Each edge uses a quadratic norm. Parallel edges remove the same generator.</figcaption>
+</figure>
+<h2>Which signs make the middle products?</h2>
+<p class="math" data-tex-display="N_d(a,b)=a^2-db^2" style="--fit:10.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mi>d</mi><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N_d(a,b)=a^2-db^2</annotation></semantics></math></span></p>
+<p>For a rational integer r replace the input by r + i + π. Expand the first norm in each order for r = 1. Predict the two pairs of coordinates before evaluating the second determinant in Lean.</p>
+<details class="compare">
+<summary>Check the reasoning and try another input</summary>
+<p>Eliminating π produces (1 + i)² − 3 = −3 + 2i. Its norm is 9 + 4 = 13. Eliminating i produces (1 + π)² + 1 = 5 + 2π. The last norm is 25 − 12 = 13. The determinant function in the excerpt uses the two columns (a,b) and (db,a).</p>
+<p>Both routes multiply all four conjugates once. For general r the intermediate pairs are (r² − 4, 2r) and (r² + 4, 2r). Expanding either final result gives r⁴ − 4r² + 16. The Lean excerpt checks these two routes at a fixed input.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="The first coordinate changes sign in one route. Keep that sign until the second matrix is built." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two last determinants</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">−3 + 2i</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">9 + 4</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">5 + 2π</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">13</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">25 − 12</text>
+</svg>
+<figcaption>The first coordinate changes sign in one route. Keep that sign until the second matrix is built.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def qNorm (d a b : Int) : Int := a*a - d*b*b
+
+def byI (r : Int) := qNorm (-1) (r*r - 4) (2*r)
+def byPi (r : Int) := qNorm 3 (r*r + 4) (2*r)
+
+theorem norm_routes : byI 1 = 13 ∧ byPi 1 = 13 := by decide</code></pre>
+<div class="lab">
+<h3>Take the other route</h3>
+<p>Keep r fixed and change the generator removed first. Record both intermediate pairs and compare the final values. Now change the sign of r.</p>
+<fieldset hidden>
+<legend>Try another input</legend>
+<div class="knobs">
+<label>Integer r<select>
+<option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="-1">−1</option><option value="-2">−2</option><option value="4">4</option>
+</select></label>
+<label>Remove first<select>
+<option value="0">π</option><option value="1">i</option>
+</select></label>
+<button type="button">Reset</button>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</fieldset>
+<p class="static-answer">Via i the norm is 13.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Via i the norm is 13." font-family="system-ui, sans-serif">
+<text x="200" y="30" fill="#133830" font-size="19" text-anchor="middle">Keep i until the last step</text>
+<line x1="194.4375" y1="47" x2="194.4375" y2="239" stroke="#133830" stroke-width="1.5"/>
+<text x="15" y="84.66666666666667" fill="#133830" font-size="17" text-anchor="start">Constant</text>
+<line x1="194.4375" y1="78.66666666666667" x2="165" y2="78.66666666666667" stroke="#08614e" stroke-width="20"/>
+<text x="158" y="84.66666666666667" fill="#08614e" font-size="17" text-anchor="end">−3</text>
+<text x="15" y="148" fill="#133830" font-size="17" text-anchor="start">Coefficient</text>
+<line x1="194.4375" y1="142" x2="214.0625" y2="142" stroke="#a44320" stroke-width="20"/>
+<text x="221.0625" y="148" fill="#a44320" font-size="17" text-anchor="start">2</text>
+<text x="15" y="211.33333333333334" fill="#133830" font-size="17" text-anchor="start">Norm</text>
+<line x1="194.4375" y1="205.33333333333334" x2="322" y2="205.33333333333334" stroke="#08614e" stroke-width="20"/>
+<text x="329" y="211.33333333333334" fill="#08614e" font-size="17" text-anchor="start">13</text>
+</svg>
+<figcaption>The first two bars show the intermediate coefficients. The final norm uses the relation satisfied by the remaining generator.</figcaption>
+</figure>
+</div>
+</details>
+<p class="reason">An agreed final norm does not identify the field in the middle. The workshop asks for evidence that separates two completions even when their degrees agree.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Try r = 3. State both intermediate pairs and evaluate their determinants. Would taking a trace in one of the two final steps still be a test of norm transitivity?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Both second coordinates should be 6. The first coordinates differ by eight.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The middle results are 5 + 6i and 13 + 6π. The norms are 25 + 36 = 61 and 169 − 108 = 61. The traces at this stage would be 10 and 26.</p>
+<p class="answer-note">A trace sums conjugates. Mixing addition into one route changes the operation being checked.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes4.pdf">Sutherland · MIT 18.785, Lecture 4 · Norm and trace</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="one-product-two-readings.html">Review · 1217 · How can multiplication remember a square root?</a>
+<a href="the-residue-norm-from-a-turn.html">Previous · 1218 · Which part of a norm survives reduction?</a>
+<a href="workshop-two-quadratic-ports.html">Next · 1220 · Workshop · Which completion did you receive?</a>
+</div>
+</footer>
+</main>
+<script src="experiment.js"></script>
+<script>
+experiment.run(function (r,s) {
+  const a=r*r+(s?4:-4),b=2*r,n=a*a-(s?3:-1)*b*b;
+  return {message:"Via "+(s?"π":"i")+" the norm is "+n+".",svg:experiment.bars("Keep "+(s?"π":"i")+" until the last step",[["Constant",a],["Coefficient",b],["Norm",n]])};
+});
+</script>
+</body>
+</html>

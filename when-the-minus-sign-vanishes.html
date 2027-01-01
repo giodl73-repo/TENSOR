@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1243 · Can Lean tell when a reflection loses its mirror? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-125">Volume XIII</a>
+<a href="curriculum.html#unit-125">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1243 · Conductors and local factors</p>
+<h1>Can Lean tell when a reflection loses its mirror?</h1>
+<p>At a place of odd residue characteristic an involution can act by a sign. If we write its matrix with coefficients in a second field, which prime decides whether that sign disappears? A two-point counterexample keeps the fields straight.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-swan-terms.html#lean-reflection-kernel">The field hypothesis in a reflection test</a></p>
+<p>Take a reflection s on a plane over a coefficient field k. It sends (x,y) to (x,−y). Being fixed is equivalent to −y = y. This is a question about the <a href="concepts/fields-curves-and-geometry.html#characteristic">characteristic</a> of k. Keep it separate from the characteristic of the local residue field that determined the wild subgroup.</p>
+<figure>
+<svg viewBox="0 0 400 180" role="img" aria-label="Compare the top and bottom entries in each column. Only one pair matches." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Negation on the vertical coordinate</text>
+<text x="47" y="74" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">y mod 5</text>
+<rect x="95.5" y="47" width="47" height="42" rx="3" fill="#fcfbf2"/>
+<text x="119" y="74" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="145.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="195.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="219" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="245.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="269" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="295.5" y="47" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="319" y="74" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<text x="47" y="145" font-size="16" fill="#133830" text-anchor="middle" font-weight="650">−y</text>
+<rect x="95.5" y="118" width="47" height="42" rx="3" fill="#fcfbf2"/>
+<text x="119" y="145" font-size="18" fill="#48695d" text-anchor="middle" font-weight="650">0</text>
+<rect x="145.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="169" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="195.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="219" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="245.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="269" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<rect x="295.5" y="118" width="47" height="42" rx="3" fill="#d5e9dc"/>
+<text x="319" y="145" font-size="18" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+</svg>
+<figcaption>Compare the top and bottom entries in each column. Only one pair matches.</figcaption>
+</figure>
+<h2>What must the general Lean lemma assume?</h2>
+<p class="math" data-tex-display="-y=y\ \Longrightarrow\ 2y=0" style="--fit:11.31cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi>y</mi><mo>=</mo><mi>y</mi><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-y=y\ \Longrightarrow\ 2y=0</annotation></semantics></math></span></p>
+<p>Use a function <code>neg</code> with a distinguished zero z. Suppose it fixes z and any point it fixes equals z. Can you identify all fixed pairs without any field operations in Lean? Find where field arithmetic supplies the two assumptions.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Equality of the pairs implies equality of second coordinates. Apply the assumed implication to get y = z. Conversely replacing y by z and using neg(z) = z fixes the pair. In a field of odd characteristic the first implication follows by adding y and dividing by two.</p>
+<p>A finite Lean test also checks all five residues by remainders. Modulo 2, negation fixes 1 as well. The hypothesis that forced y to be zero is now false.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="In both rows x can be arbitrary. The vertical freedom accounts for the change in dimension." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Compare the same written matrix</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle" font-weight="650">field</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">allowed y</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">fixed dim</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">𝔽₅</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">0</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="322.67" y="114" font-size="19" fill="#133830" text-anchor="middle">1</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">𝔽₂</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="200" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">0, 1</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+</svg>
+<figcaption>In both rows x can be arbitrary. The vertical freedom accounts for the change in dimension.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem reflection_axis {X : Type} (neg : X → X) (z : X)
+    (atZero : neg z = z) (onlyZero : ∀ y, neg y = y → y = z) (x y : X) :
+    (x, neg y) = (x, y) ↔ y = z := by
+  constructor
+  · intro h
+    exact onlyZero y (congrArg Prod.snd h)
+  · intro h
+    rw [h, atZero]
+
+theorem five_axis (y : Int) (h : (-y)%5 = y%5) : y%5 = 0 := by omega
+
+theorem two_fails : (-1 : Int)%2 = 1%2 := by decide</code></pre>
+</details>
+<p class="reason">For conductors in this volume we return to characteristic-zero coefficients. Even there the length of the higher filtration still depends on the residue prime.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Over residues modulo 9 check the implication 2y = 0 ⇒ y = 0 without claiming that the ring is a field. Give a nonzero failure modulo 6.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Find an inverse for 2 in the first ring and a nonzero element killed by 2 in the second.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Modulo 9, 2 · 5 = 10 ≡ 1. Multiplication by 5 proves the implication. Modulo 6, y = 3 has 2y ≡ 0 and −3 ≡ 3. Both 0 and 3 are allowed as second coordinates.</p>
+<p class="answer-note">The proof uses injectivity of doubling. Assigning a vector-space dimension over a composite residue ring would import a separate assumption.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Theorem Proving in Lean 4 · Propositions and proofs</a>
+<a href="https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=104">Weil–Deligne representations · L-factors and conductors</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="a-reflection-turns-into-a-shear.html">Review · 1181 · What happens to a mirror in characteristic two?</a>
+<a href="how-to-count-a-missing-line.html">Previous · 1242 · What does the first conductor term count?</a>
+<a href="two-characters-one-inertia-group.html">Next · 1244 · Why can identical first terms cost different amounts?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

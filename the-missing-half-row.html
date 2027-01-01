@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1221 · What if the basis misses half the integers? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-4">Reciprocity path · 13 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1219 · Do two norm calculations meet at the bottom?" href="a-tower-with-two-staircases.html#reciprocity-track">Previous · 1219</a>
+<a aria-label="Next on the Reciprocity path · 1224 · Which polynomial factors the prime eleven?" href="the-index-before-the-roots.html#reciprocity-track">Next · 1224</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1221 · Prime ideals and integral bases</p>
+<h1>What if the basis misses half the integers?</h1>
+<p>Last time a square-zero class signaled ramification. A student finds one modulo 2 in ℤ[√5]. Before accepting the diagnosis, find a missing point in the lattice. It sits halfway between two conspicuous points.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#order-half-step">An order inside the integers of a field</a></p>
+<p>Write K = ℚ(√5). Its elements have unique rational coordinates x + y√5. Call α integral over ℤ if some monic polynomial with integer coefficients vanishes at α. The <a href="concepts/number-fields-and-representations.html#number-field">number field</a> has a whole ring O of such elements, its integral closure of ℤ. Start with the order A whose two coordinates are integers.</p>
+<figure>
+<svg viewBox="0 0 400 321" role="img" aria-label="The horizontal vector represents 1 and the vertical vector represents √5. The missing candidate ω lies halfway along the diagonal of this square." font-family="system-ui, sans-serif">
+<line x1="118.57" y1="24" x2="118.57" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="63.57" x2="321" y2="63.57" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="200" y1="24" x2="200" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="145" x2="321" y2="145" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="281.43" y1="24" x2="281.43" y2="266" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="79" y1="226.43" x2="321" y2="226.43" stroke="#bdcfc0" stroke-width="1"/>
+<line x1="65" y1="145" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="149.97" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="329.32" y1="140.03" x2="338" y2="145" stroke="#48695d" stroke-width="1.8"/>
+<line x1="200" y1="274" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="204.97" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<line x1="195.03" y1="19.68" x2="200" y2="11" stroke="#48695d" stroke-width="1.8"/>
+<polygon points="200,145 281.43,145 281.43,63.57 200,63.57" fill="#d5e9dc"/>
+<line x1="281.43" y1="145" x2="281.43" y2="63.57" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="63.57" x2="281.43" y2="63.57" stroke="#08614e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="200" y1="145" x2="281.43" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="272.75" y1="149.97" x2="281.43" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="272.75" y1="140.03" x2="281.43" y2="145" stroke="#08614e" stroke-width="3"/>
+<line x1="200" y1="145" x2="200" y2="63.57" stroke="#a44320" stroke-width="3"/>
+<line x1="204.97" y1="72.25" x2="200" y2="63.57" stroke="#a44320" stroke-width="3"/>
+<line x1="195.03" y1="72.25" x2="200" y2="63.57" stroke="#a44320" stroke-width="3"/>
+<text x="358" y="151" font-size="17" fill="#133830" text-anchor="middle">x</text>
+<text x="229" y="21" font-size="17" fill="#133830" text-anchor="middle">y</text>
+<line x1="39" y1="298" x2="65" y2="298" stroke="#08614e" stroke-width="4"/>
+<text x="111" y="305" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">(1, 0)</text>
+<line x1="226" y1="298" x2="252" y2="298" stroke="#a44320" stroke-width="4"/>
+<text x="298" y="305" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">(0, 1)</text>
+<line x1="200" y1="145" x2="281.43" y2="63.57" stroke="#a44320" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="240.71" cy="104.29" r="7" fill="#a44320" stroke="#fcfbf2" stroke-width="1.6"/>
+<text x="229.71" y="99.29" font-size="17" fill="#a44320" text-anchor="end" font-weight="650">ω</text>
+</svg>
+<figcaption>The horizontal vector represents 1 and the vertical vector represents √5. The missing candidate ω lies halfway along the diagonal of this square.</figcaption>
+</figure>
+<h2>How can a point with halves be integral?</h2>
+<p class="math" data-tex-display="\omega^2-\omega-1=0" style="--fit:14.02cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>−</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega^2-\omega-1=0</annotation></semantics></math></span></p>
+<p>Square ω = (1 + √5)/2 in the old coordinates. If the equation works, find the old vertical vector in the new coordinates 1, ω. What parity condition describes every old point?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Squaring gives (6 + 2√5)/4 = (3 + √5)/2 = 1 + ω. This is a monic relation, so ω lies in O. Its √5 coefficient 1/2 rules out membership in A. Since √5 = 2ω − 1, an old point m + n√5 becomes (m − n) + 2nω.</p>
+<p>Conversely any even coefficient of ω arises this way. The candidate order B = ℤ + ℤω is closed under multiplication by the displayed relation. There are exactly two cosets of A in B, distinguished by that parity. We have yet to prove B = O.</p>
+<figure>
+<svg viewBox="0 0 400 325" role="img" aria-label="Filled rows have even second coordinate. The sloping arrow now reads (−1, 2), the old vector √5. The empty circles belong to the other coset." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Old points in the new coordinates</text>
+<line x1="53" y1="264" x2="351" y2="264" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="269" font-size="15" fill="#48695d" text-anchor="middle">−3</text>
+<circle cx="62" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="97" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="132" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="167" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="202" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="237" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="272" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="307" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="342" cy="264" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<line x1="53" y1="230" x2="351" y2="230" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="235" font-size="15" fill="#48695d" text-anchor="middle">−2</text>
+<circle cx="62" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="97" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="132" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="167" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="202" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="237" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="272" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="307" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="342" cy="230" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="53" y1="196" x2="351" y2="196" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="201" font-size="15" fill="#48695d" text-anchor="middle">−1</text>
+<circle cx="62" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="97" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="132" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="167" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="202" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="237" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="272" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="307" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="342" cy="196" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<line x1="53" y1="162" x2="351" y2="162" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="167" font-size="15" fill="#48695d" text-anchor="middle">0</text>
+<circle cx="62" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="97" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="132" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="167" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="202" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="237" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="272" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="307" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="342" cy="162" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="53" y1="128" x2="351" y2="128" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="133" font-size="15" fill="#48695d" text-anchor="middle">1</text>
+<circle cx="62" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="97" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="132" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="167" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="202" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="237" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="272" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="307" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="342" cy="128" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<line x1="53" y1="94" x2="351" y2="94" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="99" font-size="15" fill="#48695d" text-anchor="middle">2</text>
+<circle cx="62" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="97" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="132" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="167" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="202" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="237" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="272" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="307" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<circle cx="342" cy="94" r="6" fill="#08614e" stroke="#08614e" stroke-width="1.6"/>
+<line x1="53" y1="60" x2="351" y2="60" stroke="#bdcfc0" stroke-width="1.2"/>
+<text x="33" y="65" font-size="15" fill="#48695d" text-anchor="middle">3</text>
+<circle cx="62" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="97" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="132" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="167" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="202" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="237" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="272" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="307" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<circle cx="342" cy="60" r="4" fill="#fcfbf2" stroke="#48695d" stroke-width="1.6"/>
+<line x1="202" y1="162" x2="237" y2="162" stroke="#a44320" stroke-width="3"/>
+<line x1="228.32" y1="166.97" x2="237" y2="162" stroke="#a44320" stroke-width="3"/>
+<line x1="228.32" y1="157.03" x2="237" y2="162" stroke="#a44320" stroke-width="3"/>
+<line x1="202" y1="162" x2="167" y2="94" stroke="#a44320" stroke-width="3"/>
+<line x1="175.39" y1="99.44" x2="167" y2="94" stroke="#a44320" stroke-width="3"/>
+<line x1="166.55" y1="103.99" x2="167" y2="94" stroke="#a44320" stroke-width="3"/>
+<text x="198" y="305" font-size="17" fill="#08614e" text-anchor="middle">filled = chosen lattice</text>
+</svg>
+<figcaption>Filled rows have even second coordinate. The sloping arrow now reads (−1, 2), the old vector √5. The empty circles belong to the other coset.</figcaption>
+</figure>
+</details>
+<p class="reason">The index two makes the prime 2 especially suspect. To use the new lattice safely, we need to prove it misses no other integers.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Replace 5 by 13 and set η = (1 + √13)/2. Find its monic relation and the index of ℤ[√13] in ℤ[η]. Which coset contains 5 + 3η?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>Compute η² − η first. Express √13 using η.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>We obtain η² − η = 3, hence X² − X − 3. The old generator is 2η − 1, so the old lattice occupies the rows with even second coordinate. The index is two and 5 + 3η lies in η + ℤ[√13].</p>
+<p class="answer-note">A nonzero determinant tells us we span the same rational vector space. Equality of the integer lattices would require a determinant of absolute value one in integral coordinates.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a></p>
+
+<div class="book-links">
+
+<a href="workshop-two-quadratic-ports.html">Previous · 1220 · Workshop · Which completion did you receive?</a>
+<a href="no-more-hidden-halves.html">Next · 1222 · Can there be another missing row?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

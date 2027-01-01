@@ -23,7 +23,10 @@ const campaign = (() => {
       [[13, 64], [36, 48], [61, 36], [86, 22]]],
     ["Red", "The Hall of Mirrors", "canyon", "The ruby prism", "Decide when traces determine a representation",
       "A path through Vermilion Canyon passes a slanted gate, an amphitheater and three signal towers on its way to a ruby under a brass dome.",
-      [[14, 65], [37, 52], [62, 36], [86, 21]]]
+      [[14, 65], [37, 52], [62, 36], [86, 21]]],
+    ["Copper", "The Harbor of Bells", "harbor", null, "From local digits to global reciprocity",
+      "A stone road winds past a tide house, a foundry, a great bronze bell and a navigation hall. Beyond them lie a glass garden and a distant belfry.",
+      [[10, 66], [27, 55], [44, 44], [60, 34]]]
   ];
   const roles = [
     ["Scout", "compass", "Find a pattern", "Start with an example. Draw or tabulate what changes when you vary one input."],
@@ -35,7 +38,8 @@ const campaign = (() => {
     "012", "102", "012", "021", "021", "102", "210", "012", "120", "201",
     "201", "012", "012", "021", "120", "102", "021", "201", "012", "021",
     "012", "102", "210", "120",
-    "012", "102", "012", "021"
+    "012", "102", "012", "021",
+    "102", "210", "021", "120"
   ];
   const die = [
     "Draw the smallest example you can make work.",
@@ -66,12 +70,19 @@ const campaign = (() => {
   // Old version-one characters keep their belt at 20 and continue directly to 21.
   const blackAt = 20;
   const seminarAt = 24;
+  const recoveryAt = 28;
+  const reciprocityAt = 32;
   const earnedBlack = s => s.trials.length >= blackAt;
   const last = course.levels.length;
   const level = s => Math.min(last, s.trials.length + 1);
-  const region = n => Math.floor((n - 1) / 4);
+  // Count every planned stripe, but expose only levels backed by readings and trials.
+  const capacity = i => course.stripes[i];
+  const first = i => 1 + course.stripes.slice(0, i).reduce((a, b) => a + b, 0);
+  const end = i => Math.min(last, first(i + 1) - 1);
+  const region = n => course.stripes.findIndex((_, i) => n >= first(i) && n <= end(i));
+  const completesBelt = n => n === first(region(n) + 1) - 1;
   const belt = s => belts[region(level(s))][0];
-  const stripes = (s, i) => Math.max(0, Math.min(4, s.trials.length - 4 * i));
+  const stripes = (s, i) => Math.max(0, Math.min(capacity(i), s.trials.length + 1 - first(i)));
   const xp = s => 25 * (s.paks.length + s.trials.length);
   const available = (s, n) => course.levels[n - 1].filter(id => !s.paks.includes(id));
   const next = (s, n) => {
@@ -124,5 +135,6 @@ const campaign = (() => {
     return {unit: choices[Math.floor(random() * choices.length)].number, face};
   }
   return {key, belts, roles, paks, die, blackAt, seminarAt, earnedBlack, last, blank, restore, correct, pass, graduate, stamp,
-    level, region, stripes, belt, xp, home, specialty, available, next, detour};
+    level, region, stripes, belt, xp, home, specialty, available, next, detour,
+    recoveryAt, reciprocityAt, first, end, capacity, completesBelt};
 })();

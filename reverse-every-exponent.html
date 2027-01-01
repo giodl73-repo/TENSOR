@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1266 · Does inverting a generator change the kernel? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+<link href="study-path.css" rel="stylesheet" data-standalone>
+<script src="study.js" defer data-standalone></script>
+</head>
+<body>
+<header><div class="shell">
+<nav id="reciprocity-track" class="tensor-track" aria-label="Reciprocity path" data-standalone>
+<a href="reciprocity-path.html#stage-9">Reciprocity path · 34 of 48</a>
+<a aria-label="Previous on the Reciprocity path · 1264 · Can a quadratic test detect a reversed Artin map?" href="which-way-does-the-prime-turn.html#reciprocity-track">Previous · 1264</a>
+<a aria-label="Next on the Reciprocity path · 1267 · Why do two different arrows both involve norms?" href="restricting-a-turn.html#reciprocity-track">Next · 1267</a>
+<a href="index.html#concepts">Concepts</a>
+</nav>
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-127">Volume XIII</a>
+<a href="curriculum.html#unit-127">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1266 · Local class field theory</p>
+<h1>Does inverting a generator change the kernel?</h1>
+<p>One spreadsheet changes the generator label and forgets to change the other rows. A second negates every row and keeps a valid multiplication table. Ask Lean for a test that accepts the second practice and exposes the first.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-artin-convention.html#lean-inverse-exponent">Inversion on cyclic labels</a></p>
+<p>Use <a href="concepts/book-artin-convention.html#reciprocity-direction">arithmetic labels</a> measured in powers of a fixed F. Work with integer representatives. Write j ~ k when j − k = mt for some integer t. Negating the two labels reverses the difference. For a cyclic interpretation take m positive.</p>
+<figure>
+<svg viewBox="0 0 400 253" role="img" aria-label="Read each arrow as one entry of a new table. The label of the identity is fixed. The two nontrivial pairs trade places." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Invert a group of order five</text>
+<line x1="44" y1="89" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="39.03" y1="178.32" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="48.97" y1="178.32" x2="44" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="122" y1="89" x2="356" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="346.08" y1="188.23" x2="356" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="349.91" y1="179.06" x2="356" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="200" y1="89" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="268.71" y1="183.3" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="276.48" y1="177.12" x2="278" y2="187" stroke="#a44320" stroke-width="2.3"/>
+<line x1="278" y1="89" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="201.52" y1="177.12" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="209.29" y1="183.3" x2="200" y2="187" stroke="#08614e" stroke-width="2.3"/>
+<line x1="356" y1="89" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="128.09" y1="179.06" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<line x1="131.92" y1="188.23" x2="122" y2="187" stroke="#58497e" stroke-width="2.3"/>
+<rect x="22" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="44" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="22" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="44" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="122" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="100" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="122" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">1</text>
+<rect x="178" y="45" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="178" y="194" width="44" height="38" rx="5" fill="#f9deca"/>
+<text x="200" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">2</text>
+<rect x="256" y="45" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="278" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="256" y="194" width="44" height="38" rx="5" fill="#d5e9dc"/>
+<text x="278" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">3</text>
+<rect x="334" y="45" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="356" y="70" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+<rect x="334" y="194" width="44" height="38" rx="5" fill="#e8e2f5"/>
+<text x="356" y="219" font-size="17" fill="#133830" text-anchor="middle" font-weight="650">4</text>
+</svg>
+<figcaption>Read each arrow as one entry of a new table. The label of the identity is fixed. The two nontrivial pairs trade places.</figcaption>
+</figure>
+<h2>Which equation checks multiplication?</h2>
+<p class="math" data-tex-display="-(j+k)=(-j)+(-k)" style="--fit:8.45cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mo stretchy="false">(</mo><mi>j</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-(j+k)=(-j)+(-k)</annotation></semantics></math></span></p>
+<p>Give a witness for equivalence of −j and −k if t works for j and k. Prove the displayed identity and the recovery after two inversions. Then change only label 1 to 4 modulo 5 and test 1 + 1.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>A witness is −t since −j − (−k) = −(j − k) = m(−t). Integer addition gives the displayed identity and double negation restores each label. Zero is sent to zero, so the kernel of a map to the cyclic group is unchanged.</p>
+<p>If only the row for 1 changes, the images of 1 and 1 sum to 8 ≡ 3. The unchanged row for 2 still reads 2. It violates additivity. The Lean snippet separates the representative proof, the group law and the failed concrete test.</p>
+<figure>
+<svg viewBox="0 0 400 227" role="img" aria-label="Compare the first result to the proposed new row for 2. A consistent new row must display 3." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">A consistency check modulo five</text>
+<text x="17" y="68" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Consistent inversion</text>
+<rect x="15" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="154" y="78" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="105" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<rect x="293" y="78" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="105" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<text x="130" y="105" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<text x="270" y="105" font-size="19" fill="#133830" text-anchor="middle">≡</text>
+<text x="17" y="157" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Old row for the sum</text>
+<rect x="15" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="61" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="154" y="167" width="92" height="40" rx="5" fill="#d5e9dc"/>
+<text x="200" y="194" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1</text>
+<rect x="293" y="167" width="92" height="40" rx="5" fill="#f9deca"/>
+<text x="339" y="194" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">2</text>
+<text x="130" y="194" font-size="19" fill="#133830" text-anchor="middle">+</text>
+<text x="270" y="194" font-size="19" fill="#133830" text-anchor="middle">≡</text>
+</svg>
+<figcaption>Compare the first result to the proposed new row for 2. A consistent new row must display 3.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>theorem inverse_coset (j k m t : Int) (pair : j - k = m*t) :
+    -j - (-k) = m*(-t) := by
+  rw [Int.mul_neg, ← pair]
+  omega
+
+theorem inverse_law (j k : Int) :
+    -(j+k) = (-j)+(-k) ∧ -(-j) = j := by omega
+
+theorem bad_row : ((4 : Int)+4)%5 ≠ 2 := by decide</code></pre>
+</details>
+<p class="reason">One more check matters for a whole family of fields. A relabeling that works at one degree must commute with restriction to smaller degrees.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>At order eight find every class unchanged by inversion. Test the proposed rule j ↦ 1 − j by checking the identity element. Is it an inverse convention?</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>For a fixed point require 2j ≡ 0 modulo 8. An additive map must send zero to zero.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Only 0 and 4 are fixed. The shifted rule sends 0 to 1, so it fails the identity test. It is a permutation, but it cannot be a change of generator in a homomorphism.</p>
+<p class="answer-note">The two fixed labels explain why checking only the identity and the element of order two cannot distinguish the conventions.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf">Sutherland · MIT 18.785, Lecture 27 · Local class field theory</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="which-way-does-the-prime-turn.html">Review · 1264 · Can a quadratic test detect a reversed Artin map?</a>
+<a href="which-units-move-a-prime.html">Previous · 1265 · How much of reciprocity is carried by units?</a>
+<a href="restricting-a-turn.html">Next · 1267 · Why do two different arrows both involve norms?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1215 · How can degree six hide only nine digits? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-122">Volume XIII</a>
+<a href="curriculum.html#unit-122">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1215 · Finite extensions of local fields</p>
+<h1>How can degree six hide only nine digits?</h1>
+<p>You are told that a residue field has nine symbols and the element 3 vanishes only after three steps down a filtration. Could the field degree be five? Count the same objects in two ways before you multiply anything.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-local-bases.html#degree-by-layers">The degree formula for local fields</a></p>
+<p>Let L/K be a finite extension of p-adic fields. Let O denote the integers of L and let ϖ and π be uniformizers of K and L. Write q for the size of the residue field of K. The <a href="concepts/book-local-fields.html#ramification-index">ramification index</a> e satisfies ϖO = πᵉO. The <a href="concepts/book-local-fields.html#residue-degree">residue degree</a> f means O/πO has qᶠ elements.</p>
+<figure>
+<svg viewBox="0 0 400 209" role="img" aria-label="Each strip carries a number of choices. Multiply across one row. Width measures dimension over the base residue field." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">What reducing by 3 can cost</text>
+<text x="17" y="59" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Three layers in the extension</text>
+<rect x="18" y="70" width="117.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="76.83" y="96" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<rect x="138.67" y="70" width="117.67" height="39" rx="3" fill="#e8e2f5"/>
+<text x="197.5" y="96" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">9</text>
+<rect x="259.33" y="70" width="117.67" height="39" rx="3" fill="#f9deca"/>
+<text x="318.17" y="96" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">9</text>
+<text x="17" y="141" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Six base coordinates</text>
+<rect x="18" y="152" width="57.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="46.67" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="78.33" y="152" width="57.33" height="39" rx="3" fill="#d5e9dc"/>
+<text x="107" y="178" font-size="16" fill="#08614e" text-anchor="middle" font-weight="650">3</text>
+<rect x="138.67" y="152" width="57.33" height="39" rx="3" fill="#e8e2f5"/>
+<text x="167.33" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">3</text>
+<rect x="199" y="152" width="57.33" height="39" rx="3" fill="#e8e2f5"/>
+<text x="227.67" y="178" font-size="16" fill="#58497e" text-anchor="middle" font-weight="650">3</text>
+<rect x="259.33" y="152" width="57.33" height="39" rx="3" fill="#f9deca"/>
+<text x="288" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+<rect x="319.67" y="152" width="57.33" height="39" rx="3" fill="#f9deca"/>
+<text x="348.33" y="178" font-size="16" fill="#a44320" text-anchor="middle" font-weight="650">3</text>
+</svg>
+<figcaption>Each strip carries a number of choices. Multiply across one row. Width measures dimension over the base residue field.</figcaption>
+</figure>
+<h2>What is the size of the quotient?</h2>
+<p class="math" data-tex-display="\#(O/\varpi O)=q^n=(q^f)^e" style="--fit:9.46cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">#</mi><mo stretchy="false">(</mo><mi>O</mi><mi mathvariant="normal">/</mi><mi>ϖ</mi><mi>O</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>q</mi><mi>n</mi></msup><mo>=</mo><mo stretchy="false">(</mo><msup><mi>q</mi><mi>f</mi></msup><msup><mo stretchy="false">)</mo><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">\#(O/\varpi O)=q^n=(q^f)^e</annotation></semantics></math></span></p>
+<p>Use the local integral basis theorem. O is free of rank n = [L ∶ K] over the integers of K. Predict the count using the basis. Now filter by π and explain why the layers all have equal size.</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>Reduction of n free coefficients gives qⁿ choices. The layer πʲO/πʲ⁺¹O receives a bijection from O/πO by multiplication by πʲ. Surjectivity follows from the numerator and cancellation of πʲ proves injectivity. Each of the e layers has qᶠ choices. Multiplying those counts gives q raised to fe, hence n = ef.</p>
+<p>With q = 3 and nine symbols we get f = 2. If e = 3, the quotient has 9³ = 729 elements and the field has degree six. This count includes numbers that are zero modulo π but nonzero modulo 3.</p>
+<figure>
+<svg viewBox="0 0 400 229" role="img" aria-label="An additional layer multiplies the number of choices by nine and increases the dimension by two." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Count one layer at a time</text>
+<text x="16" y="69" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Choices after each successive layer</text>
+<rect x="43.15" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">9</text>
+<line x1="128.49" y1="99" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="103.97" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="94.03" x2="156.17" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="80" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="106" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">81</text>
+<line x1="243.83" y1="99" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="103.97" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="94.03" x2="271.51" y2="99" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="80" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="106" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">729</text>
+<text x="16" y="158" font-size="16" fill="#133830" text-anchor="start" font-weight="650">Base dimensions accumulated</text>
+<rect x="43.15" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="84.67" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">2</text>
+<line x1="128.49" y1="188" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="192.97" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="147.5" y1="183.03" x2="156.17" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="158.48" y="169" width="83.04" height="39" rx="5" fill="#d5e9dc"/>
+<text x="200" y="195" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">4</text>
+<line x1="243.83" y1="188" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="192.97" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<line x1="262.83" y1="183.03" x2="271.51" y2="188" stroke="#48695d" stroke-width="2"/>
+<rect x="273.81" y="169" width="83.04" height="39" rx="5" fill="#f9deca"/>
+<text x="315.33" y="195" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+</svg>
+<figcaption>An additional layer multiplies the number of choices by nine and increases the dimension by two.</figcaption>
+</figure>
+</details>
+<p class="reason">A count can hide different multiplication laws. We will check two sets of representatives explicitly, then look for an operation that separates the rings.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>A degree twelve extension of a field with residue size 5 has residue size 125. Find e and the size of the quotient by the square of a base uniformizer. Express the size in two ways.</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>First find the exponent of 5 in 125. Squaring the ideal doubles the number of layers.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>Here f = 3 and e = 12/3 = 4. The square cuts out eight layers. Their count is 125⁸ = 5²⁴. Equivalently each of twelve base coordinates has 5² choices.</p>
+<p class="answer-note">The product ef describes one finite local field extension. If a global prime has several completions, each contributes its own product.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf">Sutherland · MIT 18.785, Lecture 10 · Extensions of complete discrete valuation rings</a></p>
+
+<div class="book-links">
+<a href="two-ways-to-double-a-field.html">Review · 1212 · Does a double root mean a double residue field?</a>
+<a href="two-clocks-for-one-prime.html">Previous · 1214 · Is the depth of three one or two?</a>
+<a href="same-nine-different-products.html">Next · 1216 · How many pairs survive a change of multiplication?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>

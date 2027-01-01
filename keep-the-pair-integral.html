@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1223 · Which coefficient catches a wrong multiplication rule? · TENSOR</title>
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="correspondence.css">
+</head>
+<body>
+<header><div class="shell">
+<nav class="course-nav" aria-label="Course">
+<a href="index.html">Course home</a>
+<a href="reciprocity-book.html#unit-123">Volume XIII</a>
+<a href="curriculum.html#unit-123">Lesson list</a>
+<a href="index.html#concepts">Concept index</a>
+</nav>
+<p class="folio-num">Volume XIII · Lesson 1223 · Prime ideals and integral bases</p>
+<h1>Which coefficient catches a wrong multiplication rule?</h1>
+<p>A program handles 1 and ω correctly but replaces ω² by the constant 1. Which product exposes the missing term? Make an independent check by doubling the original coordinates before multiplying.</p>
+</div></header>
+<main class="shell correspondence">
+<section>
+<p class="premise">Key idea · <a href="concepts/book-index-trap.html#lean-half-product">Multiplication in a quadratic order</a></p>
+<p>For ω = (1 + √5)/2 an element a + bω has doubled coordinates (2a + b, b) in the old basis. Use the relation from the <a href="concepts/book-index-trap.html#order-half-step">larger order</a>. Represent pairs by integers in Lean. To avoid fractions, compare twice the doubled coordinates of the proposed result with the product of the two doubled inputs.</p>
+<figure>
+<svg viewBox="0 0 400 204" role="img" aria-label="Both right pairs represent twice the corresponding left inputs in the basis 1, √5. Multiplying them introduces a factor of four." font-family="system-ui, sans-serif">
+<text x="200" y="28" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Double the old coordinates</text>
+<rect x="14" y="63" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="63" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="90" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">1 + 2ω</text>
+<text x="336" y="90" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(4, 2)</text>
+<line x1="120" y1="89" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="93.97" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="84.03" x2="279" y2="89" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="77" font-size="16" fill="#133830" text-anchor="middle">2a + b, b</text>
+<rect x="14" y="141" width="100" height="43" rx="5" fill="#d5e9dc"/>
+<rect x="286" y="141" width="100" height="43" rx="5" fill="#f9deca"/>
+<text x="64" y="168" font-size="17" fill="#08614e" text-anchor="middle" font-weight="650">3 − ω</text>
+<text x="336" y="168" font-size="17" fill="#a44320" text-anchor="middle" font-weight="650">(5, −1)</text>
+<line x1="120" y1="167" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="171.97" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<line x1="270.32" y1="162.03" x2="279" y2="167" stroke="#48695d" stroke-width="2.4"/>
+<text x="200" y="155" font-size="16" fill="#133830" text-anchor="middle">2a + b, b</text>
+</svg>
+<figcaption>Both right pairs represent twice the corresponding left inputs in the basis 1, √5. Multiplying them introduces a factor of four.</figcaption>
+</figure>
+<h2>Where does the extra copy of bs belong?</h2>
+<p class="math" data-tex-display="\omega^2=1+\omega" style="--fit:18.96cqi"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega^2=1+\omega</annotation></semantics></math></span></p>
+<p>Expand (1 + 2ω)(3 − ω) in the new basis. Then multiply (4 + 2√5)(5 − √5) and check both coordinates. What factor is needed to compare the two calculations?</p>
+<details class="compare">
+<summary>Check your prediction</summary>
+<p>The first product is 3 + 5ω − 2ω² = 1 + 3ω. The doubled inputs multiply to 10 + 6√5, exactly four times 1 + 3ω. For general coefficients, ar + cbs and as + br + bs are integers. This proves closure by expansion.</p>
+<p>The Lean file defines the pair product for every integer c. It verifies both coordinate identities for c = 1 by polynomial arithmetic. The test at ω² detects the loss of the final bs even if the constant happens to be right.</p>
+<figure>
+<svg viewBox="0 0 400 183" role="img" aria-label="Both components must match. Using only the first can hide errors on other inputs." font-family="system-ui, sans-serif">
+<text x="200" y="29" font-size="19" fill="#133830" text-anchor="middle" font-weight="650">Two ways to get four times z</text>
+<rect x="17" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="77.33" y="73" font-size="17" fill="#fcfbf2" text-anchor="middle" font-weight="650">calculation</text>
+<rect x="139.67" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="200" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">1 part</text>
+<rect x="262.33" y="47" width="120.67" height="39" rx="3" fill="#08614e"/>
+<text x="322.67" y="73" font-size="19" fill="#fcfbf2" text-anchor="middle">√5 part</text>
+<rect x="17" y="88" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="114" font-size="19" fill="#08614e" text-anchor="middle" font-weight="650">4(1 + 3ω)</text>
+<rect x="139.67" y="88" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="114" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="88" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="114" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+<rect x="17" y="129" width="120.67" height="39" rx="3" fill="#d5e9dc"/>
+<text x="77.33" y="155" font-size="14" fill="#08614e" text-anchor="middle" font-weight="650">doubled inputs</text>
+<rect x="139.67" y="129" width="120.67" height="39" rx="3" fill="#fcfbf2"/>
+<text x="200" y="155" font-size="19" fill="#133830" text-anchor="middle">10</text>
+<rect x="262.33" y="129" width="120.67" height="39" rx="3" fill="#f9deca"/>
+<text x="322.67" y="155" font-size="19" fill="#a44320" text-anchor="middle" font-weight="650">6</text>
+</svg>
+<figcaption>Both components must match. Using only the first can hide errors on other inputs.</figcaption>
+</figure>
+<h3>Check the argument in Lean</h3>
+<p>Excerpt from the shared file, inside the LocalReciprocity namespace. Earlier definitions carry forward.</p>
+<pre class="seminar-lean"><code>def orderMul (c a b r s : Int) : Int × Int :=
+  (a*r + c*b*s, a*s + b*r + b*s)
+
+theorem doubled_check (a b r s : Int) :
+    let z := orderMul 1 a b r s
+    2*(2*z.1 + z.2) = (2*a+b)*(2*r+s) + 5*b*s ∧
+    2*z.2 = (2*a+b)*s + b*(2*r+s) := by
+  simp only [orderMul]
+  constructor &lt;;&gt; grind
+
+theorem omega_square : orderMul 1 0 1 0 1 = (1, 1) := by decide</code></pre>
+</details>
+<p class="reason">A valid ring rule still leaves the index to check. With a full basis in hand we can use polynomial factorization to follow a prime into the ring.</p>
+</section>
+<section class="worked case-try">
+<h2>Try a new case</h2>
+<p>Use η² = η + 3 in ℚ(√13). Multiply (2 + η)(1 − 2η). Compare the result with the one obtained by forgetting the η term of η².</p>
+<details class="hint">
+<summary>One hint</summary>
+<p>The product before reducing is 2 − 3η − 2η². Keep the coefficient −2 beside both pieces.</p>
+</details>
+<details class="solution">
+<summary>Worked answer</summary>
+<p>The correct result is −4 − 5η. The faulty result is −4 − 3η. Both have constant coefficient −4, so checking just that output coordinate fails.</p>
+<p class="answer-note">Closure is true even for the smaller order in the prior lesson. The separate trace and norm argument establishes that the larger order is maximal.</p>
+</details>
+</section>
+<footer>
+<p><strong>Further reading</strong>
+<a href="https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf">Sutherland · MIT 18.785, Lecture 6 · Ideal norms, orders and Dedekind–Kummer</a></p>
+<p data-standalone><a href="proofs/Reciprocity.lean" download>Download all 30 Lean labs for Lean 4.34.1</a> · Run <code>lean Reciprocity.lean</code> in the download folder.</p>
+<div class="book-links">
+<a href="the-missing-half-row.html">Review · 1221 · What if the basis misses half the integers?</a>
+<a href="no-more-hidden-halves.html">Previous · 1222 · Can there be another missing row?</a>
+<a href="the-index-before-the-roots.html">Next · 1224 · Which polynomial factors the prime eleven?</a>
+</div>
+</footer>
+</main>
+</body>
+</html>
