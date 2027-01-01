@@ -26,6 +26,8 @@ for every new or changed lesson. Review unresolved evidence separately.
 | Find a specific lesson | Run [the search plan](docs/search/plan.json) on a clean revision. | The 28 checks include 1200, 1201, “1296 Lean”, 1300 and two new concepts. 1301 has no result. |
 | Resume a reader checklist | [Compare the two catalogs](context/waves/2027-01-01-volume-xiii/pulses/04-edition.md#portable-edition) and open the new works through the local adapter. | Keep 2,533 existing IDs and 133 route sequences. The new catalog contains 2,745 works across 1,300 lessons, 1,300 concepts and 145 checklists. |
 
+The [clean-source comparison](context/waves/2027-01-01-volume-xiii/pulses/05-checkpoint.md)
+and [public release checks](context/waves/2027-01-01-volume-xiii/pulses/06-release.md) cover the distribution.
 The local checks support an editorial release. They do not measure
 independent proof review, classroom retention or use on a physical phone.
 A mounted reader update requires a separate release.

@@ -69,7 +69,9 @@ Our running example makes this concrete. At the prime 5 the curve gives eight po
 
 The course’s recurring question is **what data can travel between two descriptions, and what theorem justifies the trip?** The modularity example answers it through agreement of local factors. The explicit formula answers it through an identity linking zeros and prime powers. Keeping those mechanisms visible makes the unity something students can demonstrate.
 
-## Twelve volumes and the question that joins them
+<a name="twelve-volumes-and-the-question-that-joins-them"></a>
+
+## The question that joins the volumes
 
 The [curriculum](curriculum.html) contains 1,300 lessons. Each has an [editorial review](lesson-rubric.md). Judge the sequence by what readers can do with unfamiliar data. Use the cumulative tasks below to find where they need more argument or practice.
 

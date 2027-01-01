@@ -25,7 +25,7 @@ Use the [ten Volume V workshops](https://giodl73-repo.github.io/TENSOR/instructo
 - In [lesson 597](https://giodl73-repo.github.io/TENSOR/an-even-zero-at-forty-one.html), vary the cutoff for a count of triples. Try changing 41 to 17. Explain how the two curves can have the same reflection sign when only one central value vanishes.
 - In [lesson 599](https://giodl73-repo.github.io/TENSOR/a-local-claim-in-the-source.html), compare the exact local calculation with the quantifier in the pinned `gln` definition. Decide what a change at one omitted prime could affect.
 
-The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](../output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](../roadmap.md#twelve-volumes-and-the-question-that-joins-them) shows how this question returns in Volume X.
+The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#local-global-workshops) has ten workshops. Print [Defend the center](../output/pdf/defend-the-center.pdf) pages 1–4 for students and reserve pages 5–8 for the worked key. Use the new case at 19 before consulting the key. The [roadmap](../roadmap.md#the-question-that-joins-the-volumes) shows how this question returns in Volume X.
 
 ## Returning from lesson 600
 
@@ -35,7 +35,7 @@ The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#loc
 - In [652–655](https://giodl73-repo.github.io/TENSOR/a-class-at-all-levels.html) compare the reduction maps and a product calculation with the pinned `gln` source. In [unit 66](https://giodl73-repo.github.io/TENSOR/geometry-book.html#unit-66) identify which theorem a proposed matrix still needs.
 - In [lesson 695](https://giodl73-repo.github.io/TENSOR/remove-the-determinant-line.html) change the field and the operation. Predict which sum will stay at −3 before using the controls. In [workshop 700](https://giodl73-repo.github.io/TENSOR/workshop-delete-a-setting.html) remove one smooth setting and find the extra factor.
 
-Use the [ten instructor prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#geometry-workshops) and print [Defend the family](../output/pdf/defend-the-family.pdf). Give students pages 1–4 and reserve pages 5–8 for the key. The [roadmap](../roadmap.md#twelve-volumes-and-the-question-that-joins-them) connects the geometry to the question of which two eigenvalues to compare.
+Use the [ten instructor prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#geometry-workshops) and print [Defend the family](../output/pdf/defend-the-family.pdf). Give students pages 1–4 and reserve pages 5–8 for the key. The [roadmap](../roadmap.md#the-question-that-joins-the-volumes) connects the geometry to the question of which two eigenvalues to compare.
 
 ## Returning from lesson 700
 

@@ -1,6 +1,6 @@
 # TENSOR
 
-[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,300-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XII](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
+[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,300-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XIII](https://giodl73-repo.github.io/TENSOR/reciprocity-book.html)
 
 How can eight points on a curve predict a coefficient in a modular form?
 Take the curve y² = x³ − x. It has eight points over both the field of five
@@ -38,6 +38,7 @@ To give someone just the course, run `python package_course.py`. Extract
 `TENSOR-1300.zip` and open `TENSOR/index.html`. The exercises, guides and
 printable exams work offline. External readings need a connection.
 Verify the [1,300-lesson download checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1300.zip.sha256).
+The [1,200-lesson Recovery edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) and [its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip.sha256) remain at their original addresses.
 Classes using the [1,100-lesson seminar edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip) can still [verify its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip.sha256).
 The [original 1,000-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) and [its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip.sha256) remain available for classes already using it.
 

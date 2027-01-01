@@ -53,9 +53,9 @@ objectives, beginning with Copper V at 1301, are planning material.
     git diff --check
     git diff --cached --check
 
-The candidate passed the lesson, source, browser, graduate plan, archive
-and portable edition checks. At the first checkpoint, record the exact
-course commit, capture the visible searches from that revision and
-repeat the build from a clean archive. Check the pull request and the
-public deployment separately. The [acceptance record](../../../ACCEPTANCE.md)
+[Course commit 64ef67b](pulses/05-checkpoint.md) passed the lesson,
+source, browser, graduate plan, archive and portable edition checks.
+All 28 searches passed in Chrome and Edge. The clean archive rebuilt
+all 1,498 files byte for byte. The [release record](pulses/06-release.md)
+links to the live workflow and lists the public checks. The [acceptance record](../../../ACCEPTANCE.md)
 distinguishes observed tests from independent review and learner outcomes.

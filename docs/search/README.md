@@ -34,6 +34,15 @@ query. The observations carry the tested Git revision. The adapter reads
 no expected IDs when collecting hits. The [course workflow](../../.github/workflows/course.yml)
 retains the plan, results and checker reports in its `charter-evidence` artifact.
 
+## Volume XIII local results
+
+At [the 1,300-lesson revision](https://github.com/giodl73-repo/TENSOR/commit/64ef67bc93dcd1e91a728424f7ed69e468ec6670),
+Chrome and Edge returned identical results. All 28 checks passed. The
+new queries for 1201, “1296 Lean”, 1300, “depth of a rational error”
+and “abelian comparison with an evidence boundary” each found one result.
+All 24 ranked destinations appeared within the requested window. See
+[the two failure cases and restored capture](../../context/waves/2027-01-01-volume-xiii/pulses/05-checkpoint.md#search-and-recovery).
+
 ## Volume XII local results
 
 At `bbcf89fa4f6831e53d522eb8a9e46dc98cb6e3b6`, all 23 cases passed.
