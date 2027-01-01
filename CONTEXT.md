@@ -36,7 +36,7 @@ and the [optional SkillPaks pilot](docs/skillpaks.md) stay outside the ZIP.
 The student package includes both written defenses and the Lean sources.
 Keep the original Level 20 Black Belt and all four seminar stripes at
 Level 24. The [Red sequence](docs/skillpaks.md#the-four-red-stripes) adds
-Levels 25–28 in the local edition. The remaining graduate sequence is a
+Levels 25–28 in Volume XII. The remaining graduate sequence is a
 [proposal](docs/proposals/graduate/README.md). See the active wave for
 which editions have reached readers.
 

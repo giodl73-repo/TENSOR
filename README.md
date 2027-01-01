@@ -1,6 +1,6 @@
 # TENSOR
 
-[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,100-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XI](https://giodl73-repo.github.io/TENSOR/synthesis-book.html)
+[Open the course](https://giodl73-repo.github.io/TENSOR/) · [Download the 1,200-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) · [Play SkillPaks](https://giodl73-repo.github.io/TENSOR/skillpaks/) · [Start Volume XII](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
 
 How can eight points on a curve predict a coefficient in a modular form?
 Take the curve y² = x³ − x. It has eight points over both the field of five
@@ -11,11 +11,10 @@ the counts are 32 and 64. Work out what changed in
 
 ## Open the course
 
-[Start in your browser](https://giodl73-repo.github.io/TENSOR/) or extract the [offline ZIP](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip) and open `TENSOR/index.html`.
-That published edition ends with the Grand Unified Seminar.
-This checkout includes [Volume XII](recovery-book.html). Open [index.html](index.html)
-for all [1,200 illustrated lessons](curriculum.html) across twelve volumes,
-[ten study paths](index.html#study-paths) and [1,200 concept cards](index.html#concepts).
+[Start in your browser](https://giodl73-repo.github.io/TENSOR/) or extract the [offline ZIP](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip) and open `TENSOR/index.html`.
+Use the [course home](index.html) in a checkout or browse the
+[1,200 illustrated lessons](https://giodl73-repo.github.io/TENSOR/curriculum.html) across twelve volumes,
+[ten study paths](https://giodl73-repo.github.io/TENSOR/index.html#study-paths) and [1,200 concept cards](https://giodl73-repo.github.io/TENSOR/index.html#concepts).
 See [the active wave](context/waves/PHASES.md) for release status.
 
 ### Run the example
@@ -38,7 +37,8 @@ FOLIO keeps its own record for each route.
 To give someone just the course, run `python package_course.py`. Extract
 `TENSOR-1200.zip` and open `TENSOR/index.html`. The exercises, guides and
 printable exams work offline. External readings need a connection.
-For the published seminar edition, compare `TENSOR-1100.zip` with its [SHA-256](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip.sha256).
+Verify the [1,200-lesson download checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1200.zip.sha256).
+Classes using the [1,100-lesson seminar edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip) can still [verify its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1100.zip.sha256).
 The [original 1,000-lesson edition](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip) and [its checksum](https://giodl73-repo.github.io/TENSOR/TENSOR-1000.zip.sha256) remain available for classes already using it.
 
 ## SkillPaks
@@ -54,13 +54,13 @@ The Obsidian Meridian adds four optional stripes and an eclipse dial at
 Level 24. Your belt and earlier progress carry over. You can preview the
 map and practice before earning the stripes.
 
-**Finished the seminar?** [Start Red I in this checkout](skillpaks/index.html#level-25).
+**Finished the seminar?** [Start Red I](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-25).
 The first trial at the slanted gate asks you to prove a formula for every
 step. Four Red stripes take you to Level 28, the ruby prism and 2,800 XP.
-To bring a character from the public site, export your save there and
-import the file on the local character sheet.
+On the same site and browser, your Level 24 character resumes at Red I.
+To change devices, export your save and import it on the new character sheet.
 
-The local edition has 84 SkillPaks covering First Class and all 83 stops on the ten paths.
+The campaign has 84 SkillPaks covering First Class and all 83 stops on the ten paths.
 Search the library for any lesson or roll a side quest in a ten-lesson unit.
 Your class changes the suggested starting point. Rolls select optional
 practice. The pilot checks short answers. You or a partner check the
@@ -88,18 +88,18 @@ A machine either returns each vector unchanged or sends (x, y) to
 (x + y, y). Both power traces read two, forever. Which single input
 would tell you what the machine does? What if someone hid the basis?
 
-- [Start at 1101](the-second-input.html), work through the [ten units](recovery-book.html)
-  or take the [48-lesson Recovery path](recovery-path.html).
-- [Check a proof](a-pair-with-negative-height.html) in the [30 Lean labs](proofs/Recovery.lean).
+- [Start at 1101](https://giodl73-repo.github.io/TENSOR/the-second-input.html), work through the [ten units](https://giodl73-repo.github.io/TENSOR/recovery-book.html)
+  or take the [48-lesson Recovery path](https://giodl73-repo.github.io/TENSOR/recovery-path.html).
+- [Check a proof](https://giodl73-repo.github.io/TENSOR/a-pair-with-negative-height.html) in the [30 Lean labs](proofs/Recovery.lean).
   Change an input, predict a failure and explain which hypothesis matters.
-- [Compare the gln and openai/math conditions](three-jobs-in-one-recovery-proof.html).
+- [Compare the gln and openai/math conditions](https://giodl73-repo.github.io/TENSOR/three-jobs-in-one-recovery-proof.html).
   Explain how good primes recover an existing action and why constructing
   a matching object requires another argument.
-- [Defend the result at 1200](workshop-what-traces-determine.html).
-  The [instructor guide](instructor.html#recovery-workshops) includes ten
+- [Defend the result at 1200](https://giodl73-repo.github.io/TENSOR/workshop-what-traces-determine.html).
+  The [instructor guide](https://giodl73-repo.github.io/TENSOR/instructor.html#recovery-workshops) includes ten
   workshops. In the repository, [check a key step in each lab exercise](proofs/checks/RecoveryPractice.lean)
   with the [compiler instructions](lesson-production.md#build-and-review-one-lesson).
-  [Defend the reconstruction](output/pdf/defend-the-reconstruction.pdf)
+  [Defend the reconstruction](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-reconstruction.pdf)
   has four student sheets followed by the four-page key.
 
 ## Choose a book
@@ -124,7 +124,7 @@ TENSOR starts from rings, fields and linear algebra at the level of Artin’s *A
 | [IX · Tensors and geometry, 801–900](https://giodl73-repo.github.io/TENSOR/convolution-book.html) | Resolve a space of lattice choices. Find a generator of the determinant line and test its rank and its value over several places. |
 | [X · Research, 901–1000](https://giodl73-repo.github.io/TENSOR/research-book.html) | Combine a curve and a cubic field. Recover a quartic from two modular forms and defend the global transfer. |
 | [XI · The Grand Unified Seminar, 1001–1100](https://giodl73-repo.github.io/TENSOR/synthesis-book.html) | Recover a missing sign, test what different tensor measurements preserve and defend a prediction on a hidden curve. |
-| [XII · What traces determine, 1101–1200](recovery-book.html) | Detect a hidden extension and decide when prime traces determine a representation. |
+| [XII · What traces determine, 1101–1200](https://giodl73-repo.github.io/TENSOR/recovery-book.html) | Detect a hidden extension and decide when prime traces determine a representation. |
 
 **Picking up after a workshop?** Choose the last lesson you finished for
 the next problem and the matching instructor sheets.

@@ -19,12 +19,13 @@ still needs a reason for covering the relevant classes.
 ## Scope and status
 
 The [previous wave](../2027-01-01-graduate-plan/WAVE.md) ended on
-`faf067c5b7292c21a90e3fb2d020a2c1842484a8`. This local writing pass
+`faf067c5b7292c21a90e3fb2d020a2c1842484a8`. The writing pass
 on `codex/volume-xii` implements the first 100 objectives in the
 [graduate plan](../../../docs/proposals/graduate/README.md).
-The public baseline is the [seminar merge](https://github.com/giodl73-repo/TENSOR/commit/14e322535c06ef0ebbb0c04cb4d6715706c8732d)
-at 1,100 lessons. Publication, a remote catalog change and lessons
-1201–2000 are outside this pass. The proposed Copper belt starts at
+The preceding public edition was the [seminar merge](https://github.com/giodl73-repo/TENSOR/commit/14e322535c06ef0ebbb0c04cb4d6715706c8732d)
+at 1,100 lessons. The release covers TENSOR on GitHub and Pages.
+The FOLIO catalog stays staged and lessons 1201–2000 remain proposals.
+The proposed Copper belt starts at
 Level 29. Its preview cannot change a character.
 
 Read the [instructions](../../../AGENTS.md), [context](../../../CONTEXT.md),
@@ -52,6 +53,9 @@ and [license](../../../LICENSE.md).
 5. [Check the committed revision](pulses/05-checkpoint.md). Course commit
    `bbcf89fa4f6831e53d522eb8a9e46dc98cb6e3b6` passed the offline, browser,
    search and clean archive checks. The follow-up record changes documentation only.
+6. [Deliver Volume XII](pulses/06-release.md) through a checked pull request.
+   Compare the live edition with the student package and verify both
+   earlier downloads at their original addresses.
 
 ## Evidence still needed
 

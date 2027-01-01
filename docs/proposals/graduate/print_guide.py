@@ -120,8 +120,8 @@ class Guide:
         x = self.text(A+19, 103, "The road to ", 36, "Title", WHITE)
         self.text(x, 103, "2,000", 36, "Italic", GOLD)
         self.text(A+20, 127, "When do two descriptions determine the same object?", 12.4, "Bold", WHITE)
-        self.text(A+20, 146, "Nine volumes   /   900 proposed lessons   /   108 SkillPaks   /   36 new stripes", 11, "Body", GOLD)
-        self.para(A, 188, Z, "The live course ends at lesson 1100 and Black IV. Keep your Black Belt. Each new level adds one stripe when you defend a fresh case. A color can carry across a volume boundary.", 10.9, 14.8)
+        self.text(A+20, 146, "Nine volumes   /   900 lesson objectives   /   108 SkillPaks   /   36 new stripes", 11, "Body", GOLD)
+        self.para(A, 188, Z, "After Black IV, keep your Black Belt and earn four Red stripes in lessons 1101–1200. Copper I and later levels are proposed. Each trial asks you to defend a fresh case.", 10.9, 14.8)
         self.text(A, 230, "CHOOSE A BELT", 9, "Bold", MUTED)
         self.text(A+277, 230, "Select a belt to open its first volume", 9.2, "Body", MUTED, align="right")
         for i, (b, span) in enumerate(zip(plan["belts"], HANDOFFS)):

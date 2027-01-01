@@ -13,9 +13,10 @@ course content, software and external readings.
 
 The [writing wave](context/waves/2027-01-01-volume-xii/WAVE.md)
 starts at `faf067c5b7292c21a90e3fb2d020a2c1842484a8`.
-The [published edition](https://giodl73-repo.github.io/TENSOR/) still
-ends at 1100. The results below describe this checkout. The earlier
-acceptance records remain below for their respective editions.
+The results below describe the reviewed 1,200-lesson edition. See the
+[release procedure](context/waves/2027-01-01-volume-xii/pulses/06-release.md)
+for the public checks. The earlier acceptance records remain below for their
+respective editions.
 
 | Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
 | --- | --- | --- | --- |

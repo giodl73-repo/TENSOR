@@ -85,27 +85,27 @@ Try [Defend the probes](../output/pdf/defend-the-probes.pdf) with fresh data.
 Use pages 1–4 for the student and pages 5–8 for marking. The [ten teaching
 prompts](https://giodl73-repo.github.io/TENSOR/instructor.html#synthesis-workshops) help pinpoint which step to revisit.
 
-Then try [1101](../the-second-input.html) in this checkout. The two
+Then try [1101](https://giodl73-repo.github.io/TENSOR/the-second-input.html). The two
 actions agree on every power trace. Which vector would you test?
-Follow the [Recovery path](../recovery-path.html) through twelve stops
-or take [all ten units](../recovery-book.html). Your first three labs
+Follow the [Recovery path](https://giodl73-repo.github.io/TENSOR/recovery-path.html) through twelve stops
+or take [all ten units](https://giodl73-repo.github.io/TENSOR/recovery-book.html). Your first three labs
 introduce integer pairs, induction and a witness that a vector moves.
 
-[Open Red I](../skillpaks/index.html#level-25). A completed Level 24 save
+[Open Red I](https://giodl73-repo.github.io/TENSOR/skillpaks/#level-25). A completed Level 24 save
 keeps 2,400 XP and every journal entry. Export it first when changing
-browsers or moving from the public site to the checkout.
+browsers or devices.
 
 ## Returning from lesson 1200
 
-Cover the [last worked solution](../workshop-what-traces-determine.html).
+Cover the [last worked solution](https://giodl73-repo.github.io/TENSOR/workshop-what-traces-determine.html).
 Suppose two characters agree on every swap and the identity in S₃.
 Give two different two-dimensional actions that still fit.
-[Check what observation is missing](../the-complex-reconstruction-theorem.html)
+[Check what observation is missing](https://giodl73-repo.github.io/TENSOR/the-complex-reconstruction-theorem.html)
 and explain why changing fields can break the argument even with full coverage.
 
 For a new case, give a partner pages 5–8 of
-[Defend the reconstruction](../output/pdf/defend-the-reconstruction.pdf).
-Work through pages 1–4, then use [the workshop notes](../instructor.html#recovery-workshops)
+[Defend the reconstruction](https://giodl73-repo.github.io/TENSOR/output/pdf/defend-the-reconstruction.pdf).
+Work through pages 1–4, then use [the workshop notes](https://giodl73-repo.github.io/TENSOR/instructor.html#recovery-workshops)
 to choose a step to teach back. The [Copper sequence](proposals/graduate/index.html#level-29)
 is a preview. It awards no XP.
 
